@@ -1,0 +1,164 @@
+'use strict';
+const collections=[
+ ['winter','Первый снег','Снежные улицы, книжные лавки и тёплые встречи',[1,6,50,5,11,7,2],'#445e90'],
+ ['magic','Миры фэнтези','Магия, древние кланы и путешествия между мирами',[42,9,3,43,15,39,1,30],'#704982'],
+ ['twists','До последней улики','Детективы, в которых у каждого есть секрет',[33,35,12,34,60,36,17,18],'#374972'],
+ ['summer','Наше лето','Море, каникулы и первые признания',[24,25,27,26,58,41,40],'#98603f'],
+ ['romcom','Служебный роман','От случайного свидания до офисных сплетен',[8,28,14,30,51],'#914f75'],
+ ['time','Сквозь время','Герои, которым выпал шанс всё изменить',[23,59,45,12,15],'#685381'],
+ ['danger','Игра на выживание','Время на исходе, а доверять почти некому',[49,13,38,45,56,37],'#87404f'],
+ ['family','Как дома','Семейные ужины, старые друзья и добрые соседи',[44,10,52,25,24,6,54],'#87533c'],
+ ['school','После звонка','От школьных коридоров до встреч выпускников',[4,41,55,16,53,21,57,26,40,46],'#366e84'],
+ ['history','За стенами дворца','Борьба за власть и тайные союзы',[48,47,19,20,43,9],'#843e49'],
+ ['revenge','Время расплаты','Когда герои берут правосудие в свои руки',[32,31,37,48,18,56],'#35625f'],
+ ['tears','До слёз','Чувства, ради которых стоит запастись платками',[22,7,29,54,24,5,50,58],'#5d527e']
+].map(([key,title,desc,ids,color])=>({key,title,desc,ids,color}));
+const countries=[...new Set(dramas.map(d=>d.country))];
+const genres=[...new Set(dramas.flatMap(d=>d.genre.split(', ')))].sort((a,b)=>a.localeCompare(b,'ru'));
+const emptyFilters=()=>({countries:[],genres:[],from:'',to:'',videos:false,liked:false});
+const baseState=()=>({q:'',sort:'default',...emptyFilters()});
+let states={catalog:baseState(),favorites:baseState()},activeSet=null;
+const searchState=()=>states[activeSet?.key||page]??=baseState();
+const norm=s=>s.toLowerCase().replace(/ё/g,'е').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^а-яa-z0-9]/gu,'');
+const labelCount=n=>n+' '+(n%100>=11&&n%100<=14?'дорам':n%10===1?'дорама':[2,3,4].includes(n%10)?'дорамы':'дорам');
+function filterTitles(f,source,hearts){
+ const tokens=f.q.split(/[\s,]+/).map(norm).filter(Boolean);
+ const actorQuery=tokens.length>1&&dramas.some(d=>d.cast.split(', ').some(n=>norm(n)===tokens.join('')));
+ const result=source.filter(d=>{
+  if(f.countries.length&&!f.countries.includes(d.country))return false;
+  if(f.genres.some(g=>!d.genre.split(', ').includes(g)))return false;
+  if(f.from&&d.year<+f.from||f.to&&d.year>+f.to)return false;
+  if(f.videos&&!d.videos?.length||f.liked&&!hearts.has(d.id))return false;
+  if(actorQuery)return d.cast.split(", ").some(n=>norm(n)===tokens.join(""));
+  const fields=[d.title,d.original,d.alias,d.cast,d.country,d.genre,d.plot,d.year+''].map(norm);
+  return tokens.every(token=>fields.some(s=>s.includes(token)));
+ });
+ const compare={new:(a,b)=>b.year-a.year,old:(a,b)=>a.year-b.year,az:(a,b)=>a.title.localeCompare(b.title,'ru'),za:(a,b)=>b.title.localeCompare(a.title,'ru')};
+ if(compare[f.sort])result.sort(compare[f.sort]);
+ else if(tokens.length){
+  const rank=d=>tokens.every(t=>[d.title,d.alias,d.original].some(s=>norm(s).includes(t)))?0:1;
+  result.sort((a,b)=>rank(a)-rank(b));
+ }
+ return result;
+}
+function sourceTitles(){
+ if(activeSet)return activeSet.ids.map(id=>dramas[id-1]);
+ if(page==='favorites')return [...saved].reverse().map(id=>dramas[id-1]);
+ return dramas;
+}
+function posters(items){
+ return '<div class="grid">'+items.map(d=>`<article><button class="poster" data-open="${d.id}"><span><img src="assets/${d.id}.webp" alt="" loading="${d.id<=5?'eager':'lazy'}">${d.videos?.length?'<em>▶ '+d.videos.length+'</em>':''}</span><b>${escapeText(d.title)}</b><small>${d.year} · ${d.genre}</small></button><button class="like circle" data-like="${d.id}">${icon('heart')}</button></article>`).join('')+'</div>';
+}
+function shelves(list){
+ return '<div class="shelves">'+list.map(c=>`<button data-set="${c.key}" class="shelf" style="--shade:${c.color}"><span class="fan">${[1,2,0].map(i=>'<img loading="lazy" alt="" src="assets/'+c.ids[i]+'.webp">').join('')}</span><span class="shelfTitle"><b>${c.title}</b><small>${labelCount(c.ids.length)}</small></span></button>`).join('')+'</div>';
+}
+function badges(f){
+ return [...f.countries,...f.genres,...(f.from||f.to?[f.from&&f.to&&f.from===f.to?f.from:(f.from?'от '+f.from:'')+(f.to?' до '+f.to:'')]:[]),...(f.videos?['С видео']:[]),...(f.liked?['В избранном']:[])];
+}
+function drawList(){
+ const area=$('#list');
+ if(!area)return;
+ if(page==='home'){
+  area.innerHTML=posters([1,2,6,11,50].map(i=>dramas[i-1]))+
+  '<div class="row headingSpace"><h2>'+icon('sets')+'Подборки</h2><button data-nav="collections">Все подборки</button></div>'+shelves(collections.slice(0,3))+
+  '<div class="row headingSpace"><h2>'+icon('star')+'Новое в каталоге</h2><button data-nav="latest">Все дорамы</button></div>'+posters([24,23,48,22,40].map(i=>dramas[i-1]));
+ }else if(page==='collections'&&!activeSet){
+  area.innerHTML=shelves(collections);
+ }else{
+  const f=searchState(),items=filterTitles(f,sourceTitles(),saved),labels=badges(f);
+  $('#count').textContent=labelCount(items.length);
+  $('#filtersButton').innerHTML=icon('tune')+'Фильтры'+(labels.length?'<b>'+labels.length+'</b>':'');
+  $('#chosen').innerHTML=labels.map((v,i)=>'<button data-unset="'+i+'" aria-label="Убрать фильтр '+v+'">'+v+icon('close')+'</button>').join('')+(labels.length||f.q?'<button class="reset" data-reset>Сбросить всё</button>':'');
+  const empty=page==='favorites'&&!saved.size;
+  area.innerHTML=items.length?posters(items):`<div class="empty">${icon(empty?'heart':'search')}<h2>${empty?'Пока нет избранных дорам':'Ничего не нашлось'}</h2><p>${empty?'Нажми на сердечко на обложке, чтобы сохранить дораму.':'Попробуй другое название или убери часть фильтров.'}</p><button class="primary" ${empty?'data-nav="catalog"':'data-reset'}>${empty?'В каталог':'Сбросить фильтры'}</button></div>`;
+ }
+ refreshHearts();
+}
+function toolsRow(){
+ const f=searchState();
+ return `<div class="searchbar"><label class="field">${icon('search')}<input id="lookup" autocomplete="off" type="search" aria-label="Поиск по каталогу" placeholder="Название, актёр, сюжет" maxlength="100" value="${escapeText(f.q)}"></label><button id="filtersButton" data-filter></button></div>
+ <div id="chosen"></div><div class="resultbar"><strong id="count" role="status"></strong><label class="sort">${icon('sort')}<select id="sort" aria-label="Сортировка">${[['default','По умолчанию'],['new','Сначала новые'],['old','Сначала старые'],['az','От А до Я'],['za','От Я до А']].map(([k,t])=>'<option value="'+k+'" '+(f.sort===k?'selected':'')+'>'+t+'</option>').join('')}</select></label></div>`;
+}
+const offsets={};
+const routeKey=()=>activeSet?.key||page;
+function navigate(where,historyMove=false){
+ const next=collections.find(c=>c.key===where);
+ if(!next&&!['home','catalog','collections','favorites','search','latest'].includes(where))where='home';
+ const old=routeKey();offsets[old]=window.scrollY;
+ activeSet=next||null;
+ page=next?'collections':['search','latest'].includes(where)?'catalog':where;
+ if(where==='latest')states.catalog={...baseState(),sort:'new'};
+ if(!historyMove&&old!==routeKey()){
+  try{history.pushState(null,'',location.pathname+location.search+'#'+routeKey())}catch{}
+ }
+ document.querySelectorAll('nav button').forEach(el=>{
+  if(el.dataset.nav===page)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current');
+ });
+ if(page==='home'){
+ main.innerHTML=`<section class="hero"><h1>${icon('glint')}Новогодний <span>дорамометр</span>${icon('glint')}</h1>
+ <p>Узнай, какая дорама тебе подходит</p><button class="primary" data-quiz>${icon('star')}Пройти тест</button></section>
+ <div class="row"><h2>${icon('snow')}Зимняя подборка</h2><button data-nav="winter">Вся подборка</button></div>`;
+ }else{
+ const title=next?.title||({catalog:'Каталог дорам',collections:'Подборки',favorites:'Избранное'})[page];
+ main.innerHTML=(next?'<button class="link trail" data-nav="collections">'+icon('prev')+'Все подборки</button>':'')+'<div class="row inner"><h1>'+title+'</h1></div>'+(next?'<p class="subtitle">'+next.desc+'</p>':'')+(page!=='collections'||next?toolsRow():'');
+ }
+ main.insertAdjacentHTML('beforeend','<section id="list" aria-label="Дорамы"></section>');
+ if($('#lookup')){
+  $('#lookup').oninput=e=>{searchState().q=e.target.value;drawList()};
+  $('#sort').onchange=e=>{searchState().sort=e.target.value;drawList()};
+ }
+ drawList();
+ const top=where==='search'||where==='latest'||old===routeKey()?0:offsets[routeKey()]||0;
+ window.scrollTo(0,top);
+ if(where==='search')$('#lookup').focus();
+}
+function openFilters(){
+ const f=searchState();
+ let temp={...f,countries:[...f.countries],genres:[...f.genres]};
+ const years=dramas.map(d=>d.year);
+ const min=Math.min(...years),max=Math.max(...years);
+ const selectYear=(k,label)=>'<label>'+label+'<select name="'+k+'"><option value="">Любой</option>'+Array.from({length:max-min+1},(_,i)=>'<option>'+ (max-i)+'</option>').join('')+'</select></label>';
+ const chips=(arr,key)=>'<div class="filters">'+arr.map(name=>'<button type="button" data-choice="'+key+'" value="'+name+'">'+name+'</button>').join('')+'</div>';
+ const check=(key,title)=>'<label class="check"><input type="checkbox" name="'+key+'">'+title+'</label>';
+ show(`<h2 id="modal-title" tabindex="-1">Фильтры</h2><form id="filters"><h3>Страна</h3>${chips(countries,'countries')}<h3>Жанры</h3><p class="hint">Покажем дорамы со всеми выбранными жанрами.</p>${chips(genres,'genres')}<h3>Год выхода</h3><div class="years">${selectYear('from','От')}${selectYear('to','До')}</div>${page!=='favorites'?check('liked','Только избранные'):''}${dramas.some(d=>d.videos?.length)?check('videos','Есть видео в ВК'):''}<div class="bottom"><button type="button" id="clear" class="link">Сбросить</button><button type="submit" class="primary"></button></div></form>`);
+ const form=$('#filters'),submit=form.querySelector('[type=submit]');
+ function update(){
+  form.querySelectorAll('[data-choice]').forEach(b=>b.setAttribute('aria-pressed',String(temp[b.dataset.choice].includes(b.value))));
+  for(const k of ['from','to'])form.elements[k].value=temp[k];
+  for(const k of ['liked','videos'])if(form.elements[k])form.elements[k].checked=temp[k];
+  const count=filterTitles(temp,sourceTitles(),saved).length;
+  submit.textContent='Показать ('+count+')';
+ }
+ form.onclick=e=>{
+  const k=e.target.dataset.choice;
+  if(k){const v=e.target.value;temp[k]=temp[k].includes(v)?temp[k].filter(x=>x!==v):[...temp[k],v];update()}
+ };
+ form.onchange=({target:t})=>{
+  temp[t.name]=t.type==='checkbox'?t.checked:t.value;
+  if(temp.to&&temp.from&&+temp.from>+temp.to)temp[t.name==='from'?'to':'from']=t.value;
+  update();
+ };
+ $('#clear').onclick=()=>{Object.assign(temp,emptyFilters());update()};
+ form.onsubmit=e=>{e.preventDefault();Object.assign(f,temp);modal.close();drawList()};
+ update();
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ const a=b.dataset;
+ if(a.set)navigate(a.set);
+ if('filter' in a)openFilters();
+ if('reset' in a){
+  Object.assign(searchState(),baseState());$('#lookup').value='';$('#sort').value='default';drawList();
+ }
+ if('unset' in a){
+  const f=searchState(),v=badges(f)[+a.unset];
+  if(countries.includes(v))f.countries=f.countries.filter(x=>x!==v);
+  else if(genres.includes(v))f.genres=f.genres.filter(x=>x!==v);
+  else if(v==='С видео')f.videos=false;
+  else if(v==='В избранном')f.liked=false;
+  else f.from=f.to='';
+  drawList();
+ }
+ if(a.cast){modal.close();states.catalog={...baseState(),q:a.cast};navigate('catalog');window.scrollTo(0,0)}
+});
+
