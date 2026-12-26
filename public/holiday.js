@@ -1,0 +1,249 @@
+'use strict';
+const cards=[
+ ['winter','Новогодний','дорамометр','Узнай, какая дорама тебе подходит','Пройти тест','data-quiz'],
+ ['holiday-2','На связи','Вики','Подберу дораму под настроение','Спросить Вики','data-viki'],
+ ['holiday-0','Подарок','под ёлкой','Каждый день новая дорама и пожелание','Открыть подарок','data-present'],
+ ['holiday-1','Миры','фэнтези','Магия и любовь за стенами дворца','К подборке','data-nav="magic"']
+];
+const winterIds=[1,2,6,11,50,5,7];
+function winterPicks(){return winterIds.slice(0,5).map(i=>dramas[i-1])}
+const motion=matchMedia('(prefers-reduced-motion: reduce)');
+let current=0,paused=motion.matches,snow=!motion.matches,autoTimer,clockTimer;
+const earned=new Set();
+const quests=[
+ ['gift','Открой подарок дня','data-present'],
+ ['chat','Задай Вики вопрос','data-viki'],
+ ['like','Добавь дораму в избранное','data-nav="winter"'],
+ ['quiz','Пройди дорамометр','data-quiz']
+];
+function season(date){return date.getFullYear()+(date.getMonth()>=6?1:0)}
+function holidayKey(){return localKey+'_winter_'+season(new Date())}
+function storeHoliday(){
+ try{localStorage.setItem(holidayKey(),JSON.stringify({snow,paused,earned:[...earned]}))}catch{}
+}
+function earn(key){
+ if(earned.has(key))return;
+ earned.add(key);storeHoliday();updateTree();
+}
+function updateTree(){
+ const el=$('#treeCount');if(!el)return;
+ el.textContent=earned.size===quests.length?'Ёлка сияет!':earned.size+' из '+quests.length+' огней';
+}
+function countdown(now){
+ const diff=new Date(now.getFullYear()+1,0,1)-now;
+ const pad=n=>String(Math.floor(n)).padStart(2,'0');
+ return now.getMonth()===0&&now.getDate()<=8?'С Новым годом!':Math.floor(diff/86400000)+' д '+pad(diff/3600000%24)+':'+pad(diff/60000%60)+':'+pad(diff/1000%60);
+}
+function holidayHome(){
+ clearTimeout(autoTimer);clearInterval(clockTimer);
+ try{
+  const data=JSON.parse(localStorage.getItem(holidayKey()));
+  if(data){paused=data.paused??paused;snow=data.snow??snow;quests.forEach(([k])=>{if(data.earned?.includes(k))earned.add(k)})}
+ }catch{}
+ if(saved.size)earn('like');
+ return `<section class="hero" aria-roledescription="карусель" aria-label="Новогодние карточки">
+ ${cards.map(([img,line,accent,desc,action,attr],i)=>`<div class="slide" style="--image:url(assets/${img}.webp)" aria-hidden="${i!==current}" ${i!==current?'inert':''}>
+ <h1>${icon('glint')}${line} <span>${accent}</span>${icon('glint')}</h1>
+ <p>${desc}</p><button class="primary" ${attr}>${i===1?'<img alt="" src="assets/viki-3.webp">':icon('star')}${action}</button></div>`).join('')}
+ <div class="flakes" aria-hidden="true" ${snow?'':'hidden'}>${Array.from({length:42},(_,i)=>`<i style="left:${i*37%100}%;width:${i%4+2}px;animation-duration:${6+i%7}s;animation-delay:-${(i*5.79)%13}s"></i>`).join('')}</div>
+ <button class="frost" data-snow aria-label="Снег" title="Включить или выключить снег" aria-pressed="${snow}">${icon('snow')}</button>
+ <div class="controls"><button data-move="-1" aria-label="Предыдущая карточка">${icon('prev')}</button>
+ ${cards.map((c,i)=>`<button data-index="${i}" aria-label="${c[1]} ${c[2]}" aria-pressed="${current===i}"></button>`).join('')}
+ <button data-move="1" aria-label="Следующая карточка">${icon('prev')}</button><button data-pause></button></div>
+ </section>
+ <div class="festive">
+ <div><img src="assets/clock.webp" alt=""><span><b>До Нового года</b><small id="ticks"></small></span></div>
+ <button data-present><img src="assets/gift.webp" alt=""><span><b>Подарок дня</b><small>От Вики</small></span></button>
+ <button data-globe><img src="assets/globe.webp" alt=""><span><b>Снежный шар</b><small>Предсказание</small></span></button>
+ <button data-tree><img src="assets/tree.webp" alt=""><span><b>Моя ёлка</b><small id="treeCount"></small></span></button>
+ </div>
+ <div class="row winterRow"><h2>${icon('snow')}Зимняя подборка</h2><button class="mix" data-mix aria-label="Сменить дорамы" title="Сменить дорамы"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h3c4 0 8 12 12 12h3m-3-3 3 3-3 3M3 18h3q2 0 4-3m4-6q2-3 4-3h3m-3-3 3 3-3 3"/></svg></button><button data-nav="winter">Все</button></div>`;
+}
+function schedule(){
+ clearTimeout(autoTimer);
+ if(!paused&&page==='home')autoTimer=setTimeout(()=>{
+  const hero=$('.hero');
+  if(!hero)return;
+  if(document.hidden||modal.open||hero.querySelector('.slide :focus-visible')||(matchMedia('(hover:hover)').matches&&hero.matches(':hover'))||hero.getBoundingClientRect().bottom<0)schedule();
+  else changeCard(current+1);
+ },9000);
+}
+function changeCard(next){
+ current=(cards.length+next)%cards.length;
+ document.querySelectorAll('.slide').forEach((el,i)=>{
+  el.inert=i!==current;el.setAttribute('aria-hidden',i!==current);
+  $('[data-index="'+i+'"]').setAttribute('aria-pressed',i===current);
+ });
+ schedule();
+}
+function playButton(){
+ const b=$('[data-pause]');
+ b.innerHTML='<svg viewBox="0 0 24 24" fill="currentColor">'+(paused?'<path d="M7 4v16l13-8Z"/>':'<path d="M6 4h4v16H6zm8 0h4v16h-4z"/>')+'</svg>';
+ b.setAttribute('aria-label',paused?'Включить автосмену':'Остановить автосмену');
+}
+function mountHoliday(){
+ function tick(){
+  const el=$('#ticks');if(!el){clearInterval(clockTimer);return}
+  el.textContent=countdown(new Date());el.previousElementSibling.textContent=el.textContent.startsWith('С ')?new Date().getFullYear():'До Нового года';
+ }
+ tick();clockTimer=setInterval(tick,1000);updateTree();playButton();schedule();
+ const hero=$('.hero');let touch;
+ hero.ontouchstart=e=>{touch=e.touches.length===1?e.touches[0]:null};
+ hero.ontouchend=e=>{
+  if(!touch)return;
+  const dx=e.changedTouches[0].clientX-touch.clientX,dy=e.changedTouches[0].clientY-touch.clientY;
+  if(Math.abs(dx)>Math.max(45,Math.abs(dy)*1.5))changeCard(current+Math.sign(-dx));
+  touch=null;
+ };
+ hero.onkeydown=e=>{
+  if(!['ArrowLeft','ArrowRight'].includes(e.key))return;
+  e.preventDefault();changeCard(current+(e.key==='ArrowRight'?1:-1));$('[data-index="'+current+'"]').focus({preventScroll:true});
+ };
+}
+function smallPick(d,fromChat=false){
+ return `<div class="suggestion"><button data-open="${d.id}" ${fromChat?"data-from-chat":""}><img src="assets/${d.id}.webp" alt=""><span><b>${escapeText(d.title)}</b><small>${d.year} · ${escapeText(d.genre)}</small></span></button><button class="circle" data-like="${d.id}">${icon('heart')}</button></div>`;
+}
+function present(){
+ earn('gift');
+ const today=new Date(),day=Date.UTC(today.getFullYear(),today.getMonth(),today.getDate())/86400000;
+ const wishes=['Пусть случайная встреча окажется началом хорошей истории.','Пусть сегодня кто-нибудь скажет именно те слова, которых тебе так хотелось услышать.','Желаю тебе вечера без спешки, с горячим чаем и любимыми героями.','Пусть в новом году будет больше поводов смеяться до слёз.','Пусть твоя мечта сбудется ещё до финальных титров.','Желаю тебе найти своё место силы и людей, с которыми там тепло.','Пусть одна хорошая новость потянет за собой целую гирлянду!'];
+ const pick=dramas[(day*17)%dramas.length];
+ show(`<div class="surprise"><img src="assets/viki-1.webp" alt="Вики с подарком"><h2 id="modal-title" tabindex="-1">Подарок на ${today.toLocaleDateString('ru',{day:'numeric',month:'long'})}</h2><p>${wishes[day%wishes.length]}</p>${smallPick(pick)}<small>Новый подарок откроется в полночь</small><button class="link" data-tree>К моей ёлке</button></div>`);
+ refreshHearts();
+}
+const forecasts=[
+ ['На этой неделе старый друг напомнит о себе. А может, написать первым?','family'],
+ ['Жди неожиданного поворота. Самое интересное начнётся после слов «у меня есть идея».','twists'],
+ ['У обыкновенного вторника есть все шансы превратиться в сказку.','magic'],
+ ['Кто-то вспомнит вашу первую встречу и улыбнётся.','school'],
+ ['Впереди маленькое путешествие. Захвати с собой человека, который любит море.','summer'],
+ ['Один смелый шаг подарит тебе второй шанс.','time'],
+ ['В этом сезоне главный герой романтической истории — ты!','romcom']
+];
+let fortune=-1;
+function globe(){
+ fortune=(fortune+1+Math.floor(Math.random()*(forecasts.length-(fortune<0?0:1))))%forecasts.length;
+ const [line,key]=forecasts[fortune],c=collections.find(c=>c.key===key);
+ show(`<div class="surprise"><img class="shake" src="assets/globe.webp" alt=""><h2 id="modal-title" tabindex="-1">Снежный шар Вики</h2><p>${line}</p><button class="primary" data-globe>Встряхнуть ещё</button><button class="link" data-nav="${key}">Подборка «${c.title}»</button></div>`);
+}
+function tree(){
+ const full=earned.size===quests.length;
+ show(`<div class="surprise"><img class="fir" style="filter:saturate(${.25+earned.size*.25}) brightness(${.68+earned.size*.11})" src="assets/tree.webp" alt="">
+ <h2 tabindex="-1" id="modal-title">${full?'Ёлка сияет!':'Зажги огни на ёлке'}</h2><p>${full?'Все задания выполнены. Вики приготовила тебе сюрприз!':'Каждое задание зажигает один огонёк.'}</p>
+ ${full?'<button class="primary" data-bonus>Сюрприз от Вики</button>':''}
+ <div class="quests">${quests.map(([k,t,attr])=>`<button ${attr} class="${earned.has(k)?'lit':''}">${icon('star')}${t}<span>${earned.has(k)?'✓':'›'}</span></button>`).join('')}</div></div>`);
+}
+function bonus(){
+ const pool=dramas.filter(d=>!saved.has(d.id));
+ const pick=(pool.length?pool:dramas)[Math.floor(Math.random()*(pool.length||dramas.length))];
+ show(`<div class="surprise"><img src="assets/viki-3.webp" alt=""><h2 id="modal-title" tabindex="-1">Тайный кинозал</h2><p>Попкорн готов! На этот сеанс я выбрала «${escapeText(pick.title)}». ${escapeText(pick.why)}</p>${smallPick(pick)}<button class="link" data-bonus>Другой билет</button></div>`);refreshHearts();
+}
+
+// The helper only uses the current catalogue. No queries leave the browser.
+const genreTerms=[
+ [/романти|любов|любви|ромком|романтич/,'Романтика'],[/смешн|комеди|посме|весел|ромком/,'Комедия'],
+ [/триллер|страш|напряж|жутк/,'Триллер'],[/детектив|расслед|загад/,'Детектив'],
+ [/фэнт|фент|магич|маги[яю]|волшеб/,'Фэнтези'],[/историч|дворц/,'Исторический'],
+ [/мелодрам/,'Мелодрама'],[/фантаст/,'Фантастика'],[/спорт/,'Спорт'],[/кримин/,'Криминал'],
+ [/семейн/,'Семейная'],[/боеви|экшен/,'Боевик'],[/мистик/,'Мистика'],[/повседнев/,'Повседневность'],
+ [/молодеж/,'Молодёжный'],[/приключ/,'Приключения'],[/(^|\s)драм[аыуеой]*(\s|$)/,'Драма']
+];
+const countryTerms=[[/коре/,'Южная Корея'],[/япон/,'Япония'],[/кита/,'Китай'],[/таиланд|тайск/,'Таиланд'],[/тайван/,'Тайвань']];
+function recommend(query){
+ const q=query.toLowerCase().replace(/ё/g,'е'),flat=norm(q);
+ if(!flat)return [];
+ const exact=dramas.filter(d=>[d.title,d.original,d.alias].some(v=>v&&norm(v)===flat));
+ if(exact.length)return exact;
+ const mentioned=dramas.filter(d=>[d.title,d.original].some(v=>v&&norm(v).length>=6&&flat.includes(norm(v))));
+ if(mentioned.length)return mentioned;
+ const f=baseState();
+ f.genres=genreTerms.filter(([re])=>re.test(q)).map(t=>t[1]);
+ f.countries=countryTerms.filter(([re])=>re.test(q)).map(t=>t[1]);
+ const year=q.match(/(?:19|20)\d{2}/)?.[0];
+ if(year)f.from=f.to=year;
+ const actor=dramas.flatMap(d=>d.cast.split(', ')).find(name=>norm(name).length>3&&flat.includes(norm(name)));
+ if(actor)f.q=actor;
+ const list=[[/зим|новогод|снег|снеж|рождеств/,'winter'],[/плак|груст|слез/,'tears'],[/школ/,'school'],[/уют|тепл|добры/,'family'],[/выжив/,'danger'],[/летн|мор[ея]/,'summer'],[/месть|отомст/,'revenge'],[/времен/,'time']].find(([re])=>re.test(q));
+ const source=list?collections.find(c=>c.key===list[1]).ids.map(i=>dramas[i-1]):dramas;
+ if(/новин|свеж|новы[ехй]/.test(q))f.sort='new';
+ if(!list&&!actor&&!f.genres.length&&!f.countries.length&&!year&&f.sort==='default'){
+  const direct=filterTitles({...f,q},dramas,saved);
+  if(direct.length)return direct;
+  if(!/на вечер|что (бы )?посмотр|сюрприз|что угодно|случайн|посоветуй дораму$|подбери дораму$/.test(q))return [];
+  const shuffled=dramas.filter(d=>!saved.has(d.id));
+  for(let i=shuffled.length-1;i>0;i--){
+   const j=Math.floor(Math.random()*(i+1));[shuffled[i],shuffled[j]]=[shuffled[j],shuffled[i]];
+  }
+  return shuffled.length?shuffled:dramas;
+ }
+ return filterTitles(f,source,saved);
+}
+let conversation=[],matches=[],pointer=0;
+function reply(text){
+ const q=norm(text);
+ if(/^(еще|ещеварианты|дальше|другие|другойвариант)$/.test(q)&&pointer>=matches.length)
+  return {line:'Мы уже посмотрели все варианты. Как насчёт другого жанра?',tips:['Хочу комедию','Зимнее','На вечер']};
+ if(/^(привет|приветвики|вики|здравствуй|ктоты|помощь|чтотыумеешь|помоги)/.test(q))
+  return {line:'Я Вики, хранительница Wiki Dorama! Могу искать по названию, актёру, стране, жанру и году. Ещё я знаю, где найти видео и как зажечь ёлку.',tips:['Где видео?','Как искать?','Моя ёлка','Избранное']};
+ if(q.includes('спасибо'))return {line:'Всегда пожалуйста! Удачного просмотра.'};
+ if(/избран|сохранить|сердеч/.test(q))return {line:'Нажми сердечко на обложке. Твои дорамы соберутся в разделе «Избранное». Сейчас там '+labelCount(saved.size)+'.',action:['favorites','Избранное']};
+ if(/видео|гдесмотреть|серии|включить/.test(q)){
+  const videos=dramas.filter(d=>d.videos?.length);
+  return {line:videos.length?'В карточке дорамы нажми на название серии в разделе «VK Видео». Вот несколько тайтлов с видео.':'Когда создатель добавит серии, они появятся в карточках в разделе «VK Видео». Сейчас в каталоге нет прикреплённых роликов.',ids:videos.slice(0,3).map(d=>d.id)};
+ }
+ if(/фильтр|какискать|гдепоиск|какнайти/.test(q))return {line:'В каталоге нажми «Фильтры» и выбери страну, жанры и годы. Название или имя актёра введи в строку поиска.',action:['search','К поиску']};
+ if(/елк|огоньк|задани/.test(q))return {line:'Открой подарок, задай мне вопрос, сохрани дораму и пройди тест. За все четыре огонька откроется тайный кинозал.',action:['tree','Моя ёлка']};
+ if(/подар/.test(q))return {line:'Под ёлкой каждый день новая дорама с пожеланием. Открываем?',action:['present','Открыть подарок']};
+ if(/подборк/.test(q))return {line:'Я собрала истории по настроению. Моя любимая подборка — «Первый снег».',action:['collections','Все подборки']};
+ if(/тест|дорамометр/.test(q))return {line:'Ответь на четыре вопроса, и дорамометр подберёт варианты на вечер.',action:['quiz','Пройти тест']};
+ if(!/^(еще|ещеварианты|дальше|другие|другойвариант)$/.test(q)){
+  matches=recommend(text);pointer=0;
+ }
+ if(!matches.length)return {line:'Такого совпадения я не нашла. Попробуй короткий запрос, например «Китай фэнтези», «Ли Мин Хо» или «зимнее».',action:['search','Открыть поиск']};
+ const chunk=matches.slice(pointer,pointer+3);pointer+=chunk.length;
+ return {line:matches.length===1?chunk[0].plot:'Мой выбор для тебя. Нажми на название, чтобы узнать сюжет.',ids:chunk.map(d=>d.id),tips:pointer<matches.length?['Ещё','На вечер','Помощь']:['Зимнее','На вечер','Помощь']};
+}
+function bubbles(entry){
+ const {line,ids=[],action,user}=entry;
+ if(user)return '<div class="mine">'+escapeText(user)+'</div>';
+ const attr=action&&(['tree','quiz','present'].includes(action[0])?'data-'+action[0]:'data-nav="'+action[0]+'"');
+ return `<div class="bubble"><img alt="" src="assets/viki-${ids.length?3:2}.webp"><div>${escapeText(line)}
+ ${action?'<button class="link" '+attr+'>'+action[1]+' ›</button>':''}
+ ${ids.map(id=>smallPick(dramas[id-1],true)).join('')}</div></div>`;
+}
+function chat(){
+ show(`<div class="vikiChat"><div class="intro"><img src="assets/viki-0.webp" alt=""><div><h2 tabindex="-1" id="modal-title">Вики</h2><small>Помощница Wiki Dorama</small></div></div>
+ <div id="chatLog" role="log" aria-label="Переписка с Вики"><div class="hello"><img src="assets/viki-2.webp" alt="">Привет! Я Вики. Что посмотрим сегодня? Напиши жанр, страну, имя актёра или название дорамы.<div class="examples"><button data-ask>Китайское фэнтези</button><button data-ask>Что посмотреть с Ли Мин Хо?</button><button data-ask>Где найти видео?</button></div></div>${conversation.map(bubbles).join('')}</div>
+ <div class="tips"></div>
+ <form id="ask"><input autocomplete="off" maxlength="100" aria-label="Вопрос для Вики" placeholder="Например, комедия из Кореи"><button aria-label="Отправить" class="circle">${icon('prev')}</button></form></div>`);
+ const log=$('#chatLog');
+ function update(){
+  $('.tips').innerHTML=(conversation.at(-1)?.tips||['На вечер','Хочу комедию','Помощь']).map(v=>'<button data-ask>'+v+'</button>').join('');
+  refreshHearts();log.scrollTop=log.scrollHeight;
+ }
+ function ask(text){
+  if(!text)return;
+  earn('chat');
+  const pair=[{user:text},reply(text)];conversation.push(...pair);
+  if(conversation.length>40){conversation.splice(0,2);log.children[1].remove();log.children[1].remove()}
+  log.insertAdjacentHTML('beforeend',pair.map(bubbles).join(''));update();
+ }
+ $('.vikiChat').onclick=e=>{if(e.target.closest('[data-ask]'))ask(e.target.textContent)};
+ $('#ask').onsubmit=e=>{e.preventDefault();const field=$('#ask input');ask(field.value.trim());field.value=''};
+ update();
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ const a=b.dataset;
+ if(a.nav&&modal.open&&modal.contains(b))modal.close();
+ if('viki' in a)chat();
+ else if('present' in a)present();
+ else if('globe' in a)globe();
+ else if('tree' in a)tree();
+ else if('bonus' in a)bonus();
+ else if('mix' in a){winterIds.unshift(...winterIds.splice(-2));drawList()}
+ else if('snow' in a){snow=!snow;$('.flakes').hidden=!snow;b.setAttribute('aria-pressed',snow);storeHoliday()}
+ else if('move' in a)changeCard(current+Number(a.move));
+ else if('index' in a)changeCard(+a.index);
+ else if('pause' in a){paused=!paused;playButton();storeHoliday();schedule()}
+});

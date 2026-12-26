@@ -45,13 +45,14 @@ async function loadSaved(){
  const r=await vk.send('VKWebAppStorageGet',{keys:[key]});
  const raw=r.keys.find(k=>k.key===key)?.value;
  if(!dirty && raw){
- saved=decode(raw);cache();drawList();refreshHearts();
+ saved=decode(raw);if(saved.size)earn('like');cache();drawList();refreshHearts();
  }
  }catch{}
 }
 function toggle(id){
  dirty=true;
  if(saved.has(id))saved.delete(id);else saved.add(id);
+ if(saved.has(id))earn("like");
  const cached=cache();
  if(page==='favorites'||(page==='catalog'||activeSet)&&searchState().liked)drawList();
  refreshHearts();
@@ -82,7 +83,7 @@ function show(content){
 }
 function question(){
  const n=answers.length;
- if(n===quiz.length){picks=rankDramas(answers).slice(0,3);resultIndex=0;details(picks[0],true);return}
+ if(n===quiz.length){earn("quiz");picks=rankDramas(answers).slice(0,3);resultIndex=0;details(picks[0],true);return}
  const [title,...options]=quiz[n];
  show(`<div class="step">${icon('snow')}Вопрос ${n+1} из ${quiz.length}</div>
  <div class="progress">${quiz.map((_,i)=>'<i class="'+(i<=n?'done':'')+'"></i>').join('')}</div>
@@ -120,7 +121,10 @@ document.addEventListener('click',e=>{
  const a=b.dataset;
  if(a.nav)navigate(a.nav);
  else if(a.like)toggle(+a.like);
- else if(a.open)details(dramas[a.open-1]);
+ else if(a.open){
+  details(dramas[a.open-1]);
+  if('fromChat' in a)modal.insertAdjacentHTML('beforeend','<button class="link chatBack" data-viki>'+icon('prev')+'Вернуться к Вики</button>');
+ }
  else if('quiz' in a){answers=[];question()}
  else if('answer' in a){answers.push(+a.answer);question()}
  else if('back' in a){answers.pop();question()}

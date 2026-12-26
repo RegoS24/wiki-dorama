@@ -59,7 +59,7 @@ function drawList(){
  const area=$('#list');
  if(!area)return;
  if(page==='home'){
-  area.innerHTML=posters([1,2,6,11,50].map(i=>dramas[i-1]))+
+  area.innerHTML=posters(winterPicks())+
   '<div class="row headingSpace"><h2>'+icon('sets')+'Подборки</h2><button data-nav="collections">Все подборки</button></div>'+shelves(collections.slice(0,3))+
   '<div class="row headingSpace"><h2>'+icon('star')+'Новое в каталоге</h2><button data-nav="latest">Все дорамы</button></div>'+posters([24,23,48,22,40].map(i=>dramas[i-1]));
  }else if(page==='collections'&&!activeSet){
@@ -95,9 +95,7 @@ function navigate(where,historyMove=false){
   if(el.dataset.nav===page)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current');
  });
  if(page==='home'){
- main.innerHTML=`<section class="hero"><h1>${icon('glint')}Новогодний <span>дорамометр</span>${icon('glint')}</h1>
- <p>Узнай, какая дорама тебе подходит</p><button class="primary" data-quiz>${icon('star')}Пройти тест</button></section>
- <div class="row"><h2>${icon('snow')}Зимняя подборка</h2><button data-nav="winter">Вся подборка</button></div>`;
+ main.innerHTML=holidayHome();mountHoliday();
  }else{
  const title=next?.title||({catalog:'Каталог дорам',collections:'Подборки',favorites:'Избранное'})[page];
  main.innerHTML=(next?'<button class="link trail" data-nav="collections">'+icon('prev')+'Все подборки</button>':'')+'<div class="row inner"><h1>'+title+'</h1></div>'+(next?'<p class="subtitle">'+next.desc+'</p>':'')+(page!=='collections'||next?toolsRow():'');
