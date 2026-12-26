@@ -7,7 +7,7 @@ function videoSource(input){
  let u;
  try{u=new URL(raw)}catch{}
  const bad=()=>{throw Error('Нужна ссылка или код плеера VK Видео или Kodik.')};
- if(u&&u.protocol==='https:'&&['kodikplayer.com','kodikonline.com'].includes(u.hostname)&&!u.port&&!u.username&&!u.password&&/^\/(serial|seria|video|movie)\/[0-9]+\/[a-zA-Z0-9_-]{6,128}(?:\/\d{2,4}p)?\/?$/.test(u.pathname)){
+ if(u&&u.protocol==='https:'&&['kodikplayer.com','kodikonline.com','kodik.info'].includes(u.hostname)&&!u.port&&!u.username&&!u.password&&/^\/(serial|seria|video|movie)\/[0-9]+\/[a-zA-Z0-9_-]{6,128}(?:\/\d{2,4}p)?\/?$/.test(u.pathname)){
   const embed=u.origin+u.pathname;
   return {link:embed,embed,url:embed,kodik:true};
  }

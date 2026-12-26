@@ -122,3 +122,4 @@ assert.throws(()=>full.videoSource('javascript:alert(1)'));
 const translations=full.cleanTitle({...full.dramas.at(-1),videos:['dub','sub'].map((track,i)=>({name:'Серия 1',voice:'Русский',episode:1,track,url:'https://kodikplayer.com/seria/'+(i+1)+'/example/720p'}))});
 assert.equal(translations.videos[1].track,'sub');
 console.log('OK: 1894 entries, actors, original-language search, holiday cutoff, player URLs and tracks');
+assert.equal(full.videoSource('//kodik.info/serial/123/example/720p').kodik,true);

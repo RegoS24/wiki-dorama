@@ -1,7 +1,12 @@
 html[data-theme=dark][data-season="1"]{--bg:#0c1022;--panel:#191f39;--lilac:#d1bbff;--muted:#bbc3e2}
 html[data-theme=light]{--bg:#f6f7fc;--panel:#fff;--stroke:#dadff0;--muted:#515975;--lilac:#623c9a;--ink:#131936}
 body{padding-top:max(env(safe-area-inset-top),var(--vkTop,0px));background:radial-gradient(ellipse at 70% 8%,#8d79ee18,transparent 58vh),var(--bg)}
-html[data-theme] body header{background:transparent}
+html[data-theme] body header{background:var(--bg)}
+@media(min-width:691px){html[data-theme] body header{box-shadow:0 0 0 4vw var(--bg)}html[data-theme] body header nav{background:transparent}}
+html[data-theme=light] #stars :is(button.gold,button:hover){color:#996100}
+html[data-theme=light] :is(#lookup,textarea,input)::placeholder{color:#646984;opacity:1}
+html[data-theme=light] .level{accent-color:#7240b5}
+.level::-webkit-progress-bar{background:var(--stroke)}.level::-webkit-progress-value{background:#936ae1}
 header .search{margin:0}header .themeBtn{margin-left:auto;font-size:1.55rem;flex:none}
 header .circle,.fox{border:1px solid var(--stroke)}
 .hero,.poster span,.rail img,.account,.playerBox{box-shadow:0 12px 32px #0f173013}
