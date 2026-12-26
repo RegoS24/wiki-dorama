@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090f25">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Пройди новогодний тест Wiki Dorama, выбери дораму на зимний вечер и собери свою подборку.">
+<title>Wiki Dorama — Новогодний дорамометр</title>
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+<script src="assets/vk-bridge.js"></script>
+<script defer src="catalog.js"></script>
+<script defer src="schema.js"></script>
+<script defer src="editor.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header>
+<button class="brand" data-nav="home"><img src="icon.svg" width="50" height="40" alt="">Wiki Dorama</button>
+<nav aria-label="Меню">
+<button data-nav="home" data-icon="home">Главная</button>
+<button data-nav="catalog" data-icon="layers">Каталог</button>
+<button data-nav="favorites" data-icon="heart">Избранное</button>
+</nav>
+<button class="circle search" data-nav="search" data-icon="search" aria-label="Поиск"></button>
+</header>
+<main id="main"></main>
+<footer><a href="https://vk.ru/wiki_dorama" target="_blank" rel="noopener noreferrer"><svg width="23" height="23" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M1 6h4c.5 4 2.2 6.7 4.8 7.4V6H14v4.3c2.4-.3 4.5-2.5 5.3-4.3H23c-.6 2.5-2.6 5-4.6 6.1 2.1 1 4.1 3.2 5 6.1h-4.2c-.9-2.4-2.8-4.2-5.2-4.5v4.5h-.8C5.7 18.2 1.4 13.6 1 6"/></svg>Wiki Dorama ВКонтакте</a><button id="install" hidden>Добавить в сообщество</button></footer>
+<dialog id="modal" aria-labelledby="modal-title"></dialog>
+<div id="toast" role="status"></div>
+</body></html>

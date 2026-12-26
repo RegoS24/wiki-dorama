@@ -1,272 +1,34 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
+<base href="./public/">
+<meta name="catalog-mode" content="pages">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>WIKI-DORAMA — каталог дорам</title>
-<script src="https://unpkg.com/@vkontakte/vk-bridge/dist/browser.min.js"></script>
-<style>
-  :root{
-    --bg:#101014; --panel:#1a1a21; --panel2:#22222b; --line:#2e2e38;
-    --text:#f2f2f5; --muted:#9a9aa6; --accent:#ff4d5e; --accent2:#ffb02e;
-    --chip:#2a2a34;
-  }
-  body.light{
-    --bg:#f4f4f7; --panel:#ffffff; --panel2:#eef0f4; --line:#e2e4ea;
-    --text:#1b1b22; --muted:#6b6b78; --chip:#e8eaf0;
-  }
-  *{box-sizing:border-box; margin:0; padding:0}
-  html{-webkit-text-size-adjust:100%}
-  body{
-    background:var(--bg); color:var(--text);
-    font:16px/1.5 "PT Sans", Arial, sans-serif;
-    min-height:100vh;
-  }
-  header{
-    position:sticky; top:0; z-index:5;
-    background:var(--bg); border-bottom:1px solid var(--line);
-    padding:14px 16px 12px;
-  }
-  .brand{display:flex; align-items:center; gap:10px; margin-bottom:12px}
-  .logo{
-    width:34px; height:34px; border-radius:9px; flex:none;
-    background:linear-gradient(135deg, var(--accent), var(--accent2));
-    display:flex; align-items:center; justify-content:center;
-    font-weight:700; font-size:15px; color:#fff;
-  }
-  .brand h1{font-size:19px; letter-spacing:.3px}
-  .brand small{display:block; color:var(--muted); font-size:13px; font-weight:400}
-  .search{
-    width:100%; padding:11px 14px; font:inherit; color:var(--text);
-    background:var(--panel2); border:1px solid var(--line); border-radius:12px;
-    outline:none;
-  }
-  .search::placeholder{color:var(--muted)}
-  .search:focus{border-color:var(--accent)}
-  .chips{
-    display:flex; gap:8px; overflow-x:auto; padding:10px 0 4px;
-    scrollbar-width:none;
-  }
-  .chips::-webkit-scrollbar{display:none}
-  .chip{
-    flex:none; padding:7px 14px; border-radius:20px; font-size:14px;
-    background:var(--chip); color:var(--muted); border:1px solid transparent;
-    cursor:pointer; transition:.15s;
-  }
-  .chip:hover{color:var(--text)}
-  .chip.on{background:var(--accent); color:#fff; border-color:var(--accent)}
-  main{padding:14px 16px 40px; max-width:720px; margin:0 auto}
-  .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); gap:14px}
-  .card{
-    background:var(--panel); border:1px solid var(--line); border-radius:14px;
-    overflow:hidden; cursor:pointer; text-align:left; padding:0; font:inherit; color:inherit;
-    transition:transform .15s, border-color .15s;
-  }
-  .card:hover{transform:translateY(-2px); border-color:var(--accent)}
-  .card:focus-visible, .chip:focus-visible, .btn:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
-  .poster{
-    aspect-ratio:2/3; display:flex; align-items:flex-end;
-    padding:12px; color:#fff; font-size:13px;
-    text-shadow:0 1px 4px rgba(0,0,0,.5);
-  }
-  .poster b{font-size:26px; display:block; margin-bottom:auto; letter-spacing:1px}
-  .meta{padding:10px 12px 12px}
-  .meta h2{font-size:15px; line-height:1.3; margin-bottom:4px}
-  .meta p{font-size:13px; color:var(--muted)}
-  .tags{margin-top:8px; display:flex; flex-wrap:wrap; gap:5px}
-  .tag{
-    font-size:12px; padding:2px 8px; border-radius:10px;
-    background:var(--panel2); color:var(--muted);
-  }
-  .empty{color:var(--muted); text-align:center; padding:40px 0; font-size:15px}
-  /* экран карточки */
-  #detail{
-    position:fixed; inset:0; z-index:10; background:var(--bg);
-    display:none; overflow-y:auto;
-  }
-  #detail.open{display:block}
-  .d-hero{
-    aspect-ratio:4/3; display:flex; align-items:flex-end; padding:18px;
-    color:#fff; text-shadow:0 2px 6px rgba(0,0,0,.6);
-  }
-  .d-hero h2{font-size:24px}
-  .back{
-    position:absolute; top:14px; left:12px; z-index:2;
-    width:38px; height:38px; border-radius:50%; border:none; cursor:pointer;
-    background:rgba(0,0,0,.45); color:#fff; font-size:20px; line-height:1;
-  }
-  .d-body{padding:16px; max-width:640px; margin:0 auto 40px}
-  .d-row{color:var(--muted); font-size:14px; margin-bottom:14px}
-  .d-row b{color:var(--text); font-weight:400}
-  .d-desc{margin-bottom:20px; max-width:60ch}
-  .btn{
-    display:inline-block; padding:12px 22px; border:none; border-radius:12px;
-    background:var(--accent); color:#fff; font:inherit; font-weight:700;
-    cursor:pointer; transition:.15s;
-  }
-  .btn:hover{filter:brightness(1.1)}
-  .btn.ghost{background:var(--panel2); color:var(--text); border:1px solid var(--line); margin-left:8px}
-  footer{padding:18px 16px 30px; text-align:center; color:var(--muted); font-size:13px}
-  footer a{color:var(--accent); text-decoration:none}
-  footer a:hover{text-decoration:underline}
-  .reveal{opacity:0; transform:translateY(14px); transition:opacity .4s, transform .4s}
-  .reveal.show{opacity:1; transform:none}
-  @media (prefers-reduced-motion:reduce){
-    .card, .reveal{transition:none}
-    .reveal{opacity:1; transform:none}
-  }
-</style>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090f25">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Пройди новогодний тест Wiki Dorama, выбери дораму на зимний вечер и собери свою подборку.">
+<title>Wiki Dorama — Новогодний дорамометр</title>
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+<script src="assets/vk-bridge.js"></script>
+<script defer src="catalog.js"></script>
+<script defer src="schema.js"></script>
+<script defer src="editor.js"></script>
+<script defer src="app.js"></script>
 </head>
 <body>
 <header>
-  <div class="brand">
-    <div class="logo">WD</div>
-    <h1>WIKI-DORAMA<small>каталог дорам сообщества</small></h1>
-  </div>
-  <input class="search" id="q" type="search" placeholder="Поиск по названию..." autocomplete="off">
-  <div class="chips" id="chips"></div>
+<button class="brand" data-nav="home"><img src="icon.svg" width="50" height="40" alt="">Wiki Dorama</button>
+<nav aria-label="Меню">
+<button data-nav="home" data-icon="home">Главная</button>
+<button data-nav="catalog" data-icon="layers">Каталог</button>
+<button data-nav="favorites" data-icon="heart">Избранное</button>
+</nav>
+<button class="circle search" data-nav="search" data-icon="search" aria-label="Поиск"></button>
 </header>
-
-<main>
-  <div class="grid" id="grid"></div>
-  <p class="empty" id="empty" hidden>Ничего не нашлось — попробуйте другой запрос.</p>
-</main>
-
-<footer>
-  Сообщество <a href="https://vk.com/wiki_dorama" target="_blank" rel="noopener">@wiki_dorama</a> ·
-  раздел вики закрыт ВКонтакте, каталог теперь живёт здесь
-</footer>
-
-<section id="detail" aria-modal="true" role="dialog">
-  <button class="back" id="back" aria-label="Назад">‹</button>
-  <div class="d-hero" id="dHero">
-    <h2 id="dTitle"></h2>
-  </div>
-  <div class="d-body">
-    <p class="d-row" id="dMeta"></p>
-    <div class="tags" id="dTags"></div>
-    <p class="d-desc" id="dDesc" style="margin-top:14px"></p>
-    <button class="btn" id="share">Поделиться</button>
-    <button class="btn ghost" id="close">Закрыть</button>
-  </div>
-</section>
-
-<script>
-const DATA = [
-  {title:"Игра в кальмара", orig:"Squid Game", country:"Южная Корея", year:2021, genres:["Триллер","Драма"], hue:0,
-   desc:"Долгами задавленные люди соглашаются на серию детских игр с огромным денежным призом — не зная, что проигравшие платят жизнью."},
-  {title:"Что случилось с секретарём Ким?", orig:"What's Wrong with Secretary Kim", country:"Южная Корея", year:2018, genres:["Романтика","Комедия"], hue:40,
-   desc:"Идеальный секретарь с девятилетним стажем решает уволиться, и тщеславный вице-президент компании внезапно понимает, что не может без неё жить."},
-  {title:"Король: вечный монарх", orig:"The King: Eternal Monarch", country:"Южная Корея", year:2020, genres:["Фэнтези","Романтика"], hue:200,
-   desc:"Император параллельной Кореи находит портал между мирами и встречает детектива из обычной Республики Корея, где нет его королевства."},
-  {title:"Наследники", orig:"The Heirs", country:"Южная Корея", year:2013, genres:["Романтика","Драма"], hue:300,
-   desc:"Наследники богатых семей и обычная девушка из бедного района оказываются в одной элитной школе, где деньги решают не всё."},
-  {title:"Я слышу твой голос", orig:"I Can Hear Your Voice", country:"Южная Корея", year:2013, genres:["Детектив","Фэнтези"], hue:160,
-   desc:"Парень умеет читать мысли, а адвокат ищет справедливости по старому делу — их пути пересекаются из-за одного убийства."},
-  {title:"Тетрадь смерти", orig:"Death Note", country:"Япония", year:2015, genres:["Детектив","Триллер"], hue:120,
-   desc:"Студент находит тетрадь, в которой можно записать имя любого человека — и тот умрёт. Начинается игра умов с детективом Л."},
-  {title:"Хваран", orig:"Hwarang", country:"Южная Корея", year:2016, genres:["Исторический","Молодёжный"], hue:20,
-   desc:"Отряд элитных юношей-цветов Силлы учится не только бою, но и чести — а один из них вовсе не тот, кем себя называет."},
-  {title:"Мистер Саншайн", orig:"Mr. Sunshine", country:"Южная Корея", year:2018, genres:["Исторический","Драма"], hue:220,
-   desc:"Мальчик из корейской бедности возвращается в страну американским офицером накануне бурных событий конца XIX века."},
-  {title:"Красотка с Чхоннамдона", orig:"My ID is Gangnam Beauty", country:"Южная Корея", year:2019, genres:["Романтика","Мелодрама"], hue:330,
-   desc:"Девушка после пластической операции поступает в университет и учится не зависеть от чужих взглядов — рядом с честным однокурсником."}
-];
-const GENRES = ["Триллер","Драма","Романтика","Комедия","Фэнтези","Детектив","Исторический"];
-const $ = id => document.getElementById(id);
-let genre = null, query = "", current = -1;
-
-const grad = (h, big) => {
-  const a = "hsl(" + h + ",55%,45%)", b = "hsl(" + ((h+40)%360) + ",60%,30%)";
-  return "linear-gradient(160deg," + a + "," + b + ")";
-};
-const initials = t => t.split(" ").slice(0,2).map(w => w[0]).join("").toUpperCase();
-
-function cardHTML(d, i){
-  return '<button class="card reveal" data-i="' + i + '">' +
-    '<div class="poster" style="background:' + grad(d.hue) + '">' +
-    '<b>' + initials(d.title) + '</b>' +
-    '<span>' + d.year + " · " + d.country + '</span></div>' +
-    '<div class="meta"><h2></h2><p></p><div class="tags">' +
-    d.genres.map(g => '<span class="tag"></span>').join("") +
-    '</div></div></button>';
-}
-
-function filtered(){
-  return DATA.map((d,i) => i).filter(i => {
-    const d = DATA[i];
-    const okGenre = !genre || d.genres.includes(genre);
-    const okQuery = !query || (d.title + " " + d.orig).toLowerCase().includes(query);
-    return okGenre && okQuery;
-  });
-}
-
-function render(){
-  const list = filtered(), grid = $("grid");
-  grid.innerHTML = list.map(i => cardHTML(DATA[i], i)).join("");
-  list.forEach((idx, k) => {
-    const card = grid.children[k];
-    card.querySelector("h2").textContent = DATA[idx].title;
-    card.querySelector("p").textContent = DATA[idx].orig;
-    card.querySelectorAll(".tag").forEach((t, j) => t.textContent = DATA[idx].genres[j]);
-    card.addEventListener("click", () => open(idx));
-  });
-  $("empty").hidden = list.length > 0;
-  requestAnimationFrame(() =>
-    document.querySelectorAll(".reveal").forEach(el => el.classList.add("show")));
-}
-
-function open(i){
-  current = i; const d = DATA[i];
-  $("dTitle").textContent = d.title;
-  $("dHero").style.background = grad(d.hue);
-  $("dMeta").innerHTML = "";
-  $("dMeta").append(d.orig + " · " + d.year + " · " + d.country + " · ");
-  const b = document.createElement("b");
-  b.textContent = d.genres.join(", ");
-  $("dMeta").append(b);
-  $("dTags").innerHTML = "";
-  $("dDesc").textContent = d.desc;
-  $("detail").classList.add("open");
-  document.body.style.overflow = "hidden";
-}
-function close(){ $("detail").classList.remove("open"); document.body.style.overflow = ""; }
-
-GENRES.forEach(g => {
-  const el = document.createElement("button");
-  el.className = "chip"; el.textContent = g;
-  el.addEventListener("click", () => {
-    genre = genre === g ? null : g;
-    document.querySelectorAll(".chip").forEach(c => c.classList.toggle("on", c === el && genre));
-    render();
-  });
-  $("chips").appendChild(el);
-});
-$("q").addEventListener("input", e => { query = e.target.value.trim().toLowerCase(); render(); });
-$("back").addEventListener("click", close);
-$("close").addEventListener("click", close);
-$("share").addEventListener("click", () => {
-  const d = DATA[current];
-  const text = d.title + " — каталог дорам сообщества @wiki_dorama";
-  if (window.vkBridge) {
-    window.vkBridge.send("VKWebAppShare", {link: "https://vk.com/wiki_dorama"}).catch(() => {});
-  } else {
-    navigator.clipboard && navigator.clipboard.writeText(text).catch(() => {});
-    $("share").textContent = "Ссылка скопирована";
-    setTimeout(() => $("share").textContent = "Поделиться", 1600);
-  }
-});
-document.addEventListener("keydown", e => { if (e.key === "Escape") close(); });
-
-// тема ВКонтакте
-if (window.vkBridge) {
-  window.vkBridge.send("VKWebAppInit").then(() => window.vkBridge.send("VKWebAppGetConfig")).then(cfg => {
-    if (cfg && cfg.scheme && /dark|nord|space|moon/i.test(cfg.scheme)) document.body.classList.remove("light");
-    else document.body.classList.add("light");
-  }).catch(() => {});
-}
-
-render();
-</script>
-</body>
-</html>
+<main id="main"></main>
+<footer><a href="https://vk.ru/wiki_dorama" target="_blank" rel="noopener noreferrer"><svg width="23" height="23" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M1 6h4c.5 4 2.2 6.7 4.8 7.4V6H14v4.3c2.4-.3 4.5-2.5 5.3-4.3H23c-.6 2.5-2.6 5-4.6 6.1 2.1 1 4.1 3.2 5 6.1h-4.2c-.9-2.4-2.8-4.2-5.2-4.5v4.5h-.8C5.7 18.2 1.4 13.6 1 6"/></svg>Wiki Dorama ВКонтакте</a><button id="install" hidden>Добавить в сообщество</button></footer>
+<dialog id="modal" aria-labelledby="modal-title"></dialog>
+<div id="toast" role="status"></div>
+</body></html>
