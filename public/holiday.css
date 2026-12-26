@@ -136,3 +136,7 @@ dialog:has(.vikiChat){padding:0;overflow:hidden}
 .examples button:hover{text-decoration:underline}
 .chatBack{margin-top:12px}
 @media(max-height:570px){.hello img,.examples{display:none!important}.intro{padding-block:5px}.intro img{width:44px}.tips{padding-block:5px}}
+
+.batch{margin:0 0 16px}
+.newHeading button{white-space:nowrap}
+@media(max-width:365px){.newHeading h2{font-size:1.04rem}}

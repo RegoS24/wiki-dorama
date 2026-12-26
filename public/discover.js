@@ -1,18 +1,25 @@
 'use strict';
 const collections=[
- ['winter','Первый снег','Снежные улицы, книжные лавки и тёплые встречи',[1,6,50,5,11,7,2],'#445e90'],
- ['magic','Миры фэнтези','Магия, древние кланы и путешествия между мирами',[42,9,3,43,15,39,1,30],'#704982'],
- ['twists','До последней улики','Детективы, в которых у каждого есть секрет',[33,35,12,34,60,36,17,18],'#374972'],
- ['summer','Наше лето','Море, каникулы и первые признания',[24,25,27,26,58,41,40],'#98603f'],
- ['romcom','Служебный роман','От случайного свидания до офисных сплетен',[8,28,14,30,51],'#914f75'],
- ['time','Сквозь время','Герои, которым выпал шанс всё изменить',[23,59,45,12,15],'#685381'],
- ['danger','Игра на выживание','Время на исходе, а доверять почти некому',[49,13,38,45,56,37],'#87404f'],
- ['family','Как дома','Семейные ужины, старые друзья и добрые соседи',[44,10,52,25,24,6,54],'#87533c'],
- ['school','После звонка','От школьных коридоров до встреч выпускников',[4,41,55,16,53,21,57,26,40,46],'#366e84'],
- ['history','За стенами дворца','Борьба за власть и тайные союзы',[48,47,19,20,43,9],'#843e49'],
- ['revenge','Время расплаты','Когда герои берут правосудие в свои руки',[32,31,37,48,18,56],'#35625f'],
- ['tears','До слёз','Чувства, ради которых стоит запастись платками',[22,7,29,54,24,5,50,58],'#5d527e']
+ ['winter','Первый снег','Снежные улицы, книжные лавки и тёплые встречи',[1,6,50,5,11,7,2,130,61,86,129,148],'#445e90'],
+ ['magic','Миры фэнтези','Магия, древние кланы и путешествия между мирами',[42,9,3,43,15,39,1,30,61,62,66,68,71,72,73,74,75,111,112,113,114,136],'#704982'],
+ ['twists','До последней улики','Детективы, в которых у каждого есть секрет',[33,35,12,34,60,36,17,18,64,65,67,81,91,92,100,134,135,138,139,140,146,147,148,150,159],'#374972'],
+ ['summer','Наше лето','Море, каникулы и первые признания',[24,25,27,26,58,41,40,62,110,127,131,144,155],'#98603f'],
+ ['romcom','Служебный роман','От случайного свидания до офисных сплетен',[8,28,14,30,51,74,85,106,121,123,145,158],'#914f75'],
+ ['time','Сквозь время','Герои, которым выпал шанс всё изменить',[23,59,45,12,15,67,76,77,101,102,103,113,148,149],'#685381'],
+ ['danger','Игра на выживание','Время на исходе, а доверять почти некому',[49,13,38,45,56,37,92,94,95,96,97,98,99,150,154],'#87404f'],
+ ['family','Как дома','Семейные ужины, старые друзья и добрые соседи',[44,10,52,25,24,6,54,70,71,82,86,88,89,90,110,131,132,149,156],'#87533c'],
+ ['school','После звонка','От школьных коридоров до встреч выпускников',[4,41,55,16,53,21,57,26,40,46,68,69,90,94,97,99,108,109,124,125,126,127,128,141,143,144,151,153,154,156,157],'#366e84'],
+ ['history','За стенами дворца','Борьба за власть и тайные союзы',[48,47,19,20,43,9,76,77,78,79,80,96,115,116,117,118,119,120],'#843e49'],
+ ['revenge','Время расплаты','Когда герои берут правосудие в свои руки',[32,31,37,48,18,56,91,95,101,102,103,107,116,117],'#35625f'],
+ ['tears','До слёз','Чувства, ради которых стоит запастись платками',[22,7,29,54,24,5,50,58,63,75,76,78,86,89,93,112,113,130,155],'#5d527e'],
+ ["medicine", "На дежурстве", "Истории врачей, пациентов и тех, кто ждёт их дома", [82, 83, 85, 84, 145, 121, 63, 80, 146], "#236770"],
+ ["arena", "На пути к победе", "От ледовой арены до финала киберспортивного турнира", [69, 129, 123, 70, 122, 136, 137, 26, 46, 124, 95], "#654890"],
+ ["action", "На пределе", "Тайные агенты, курьеры и мастера боевых искусств", [64, 92, 99, 63, 71, 91, 93, 94, 95, 119, 120, 138, 152], "#794330"],
+ ["dark", "После полуночи", "Мрачные тайны, монстры и встречи с необъяснимым", [96, 97, 98, 150, 56, 38, 49, 134, 135, 154], "#47365c"],
+ ["city", "Большие амбиции", "Карьера, конкуренция и цена успеха в большом городе", [133, 106, 160, 81, 86, 87, 100, 104, 105, 107, 115, 125, 158, 159, 52, 10], "#70506f"],
+ ["music", "Музыка между нами", "Классика, рок-группы и первые концерты", [142, 144, 151, 82, 90, 104, 122, 23], "#4e5182"]
 ].map(([key,title,desc,ids,color])=>({key,title,desc,ids,color}));
+const newTitles={key:'new100',title:'100 новых дорам',desc:'Южная Корея, Китай, Япония, Таиланд и Тайвань',ids:additions.map(row=>row[0])};
 const countries=[...new Set(dramas.map(d=>d.country))];
 const genres=[...new Set(dramas.flatMap(d=>d.genre.split(', ')))].sort((a,b)=>a.localeCompare(b,'ru'));
 const emptyFilters=()=>({countries:[],genres:[],from:'',to:'',videos:false,liked:false});
@@ -36,7 +43,7 @@ function filterTitles(f,source,hearts){
  const compare={new:(a,b)=>b.year-a.year,old:(a,b)=>a.year-b.year,az:(a,b)=>a.title.localeCompare(b.title,'ru'),za:(a,b)=>b.title.localeCompare(a.title,'ru')};
  if(compare[f.sort])result.sort(compare[f.sort]);
  else if(tokens.length){
-  const rank=d=>tokens.every(t=>[d.title,d.alias,d.original].some(s=>norm(s).includes(t)))?0:1;
+  const rank=d=>norm(d.title)===tokens.join('')?-2:norm(d.original)===tokens.join('')?-1:tokens.every(t=>[d.title,d.alias,d.original].some(s=>norm(s).includes(t)))?0:1;
   result.sort((a,b)=>rank(a)-rank(b));
  }
  return result;
@@ -59,11 +66,12 @@ function drawList(){
  const area=$('#list');
  if(!area)return;
  if(page==='home'){
-  area.innerHTML=posters(winterPicks())+
+  area.innerHTML=posters([130,74,143,151,159].map(i=>dramas[i-1]))+
+  winterHeading()+posters(winterPicks())+
   '<div class="row headingSpace"><h2>'+icon('sets')+'Подборки</h2><button data-nav="collections">Все подборки</button></div>'+shelves(collections.slice(0,3))+
-  '<div class="row headingSpace"><h2>'+icon('star')+'Новое в каталоге</h2><button data-nav="latest">Все дорамы</button></div>'+posters([24,23,48,22,40].map(i=>dramas[i-1]));
+  '<div class="row headingSpace"><h2>'+icon('star')+'По году выхода</h2><button data-nav="latest">Все дорамы</button></div>'+posters(filterTitles({...baseState(),sort:'new'},dramas,saved).slice(0,5));
  }else if(page==='collections'&&!activeSet){
-  area.innerHTML=shelves(collections);
+  area.innerHTML='<button class="link batch" data-nav="new100">'+icon('star')+'100 новых дорам ›</button>'+shelves(collections);
  }else{
   const f=searchState(),items=filterTitles(f,sourceTitles(),saved),labels=badges(f);
   $('#count').textContent=labelCount(items.length);
@@ -82,7 +90,7 @@ function toolsRow(){
 const offsets={};
 const routeKey=()=>activeSet?.key||page;
 function navigate(where,historyMove=false){
- const next=collections.find(c=>c.key===where);
+ const next=where===newTitles.key?newTitles:collections.find(c=>c.key===where);
  if(!next&&!['home','catalog','collections','favorites','search','latest'].includes(where))where='home';
  const old=routeKey();offsets[old]=window.scrollY;
  activeSet=next||null;
@@ -159,4 +167,3 @@ document.addEventListener('click',e=>{
  }
  if(a.cast){modal.close();states.catalog={...baseState(),q:a.cast};navigate('catalog');window.scrollTo(0,0)}
 });
-

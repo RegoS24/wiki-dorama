@@ -140,7 +140,7 @@ modal.onclick=e=>{
 modal.onclose=()=>{modal.querySelector("iframe")?.remove();toast.textContent='';document.body.append(toast)};
 if('scrollRestoration' in history)history.scrollRestoration='manual';
 function deepLink(){
- const match=location.hash.match(/^#dorama-(\d{1,2})$/);
+ const match=location.hash.match(/^#dorama-(\d+)$/);
  if(match&&dramas[+match[1]-1])details(dramas[+match[1]-1]);
  else navigate(location.hash.slice(1)||'home',true);
 }

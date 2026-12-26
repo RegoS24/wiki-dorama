@@ -5,7 +5,7 @@ const cards=[
  ['holiday-0','Подарок','под ёлкой','Каждый день новая дорама и пожелание','Открыть подарок','data-present'],
  ['holiday-1','Миры','фэнтези','Магия и любовь за стенами дворца','К подборке','data-nav="magic"']
 ];
-const winterIds=[1,2,6,11,50,5,7];
+const winterIds=[1,2,6,11,50,5,7,130,61,86,129,148];
 function winterPicks(){return winterIds.slice(0,5).map(i=>dramas[i-1])}
 const motion=matchMedia('(prefers-reduced-motion: reduce)');
 let current=0,paused=motion.matches,snow=!motion.matches,autoTimer,clockTimer;
@@ -57,7 +57,10 @@ function holidayHome(){
  <button data-globe><img src="assets/globe.webp" alt=""><span><b>Снежный шар</b><small>Предсказание</small></span></button>
  <button data-tree><img src="assets/tree.webp" alt=""><span><b>Моя ёлка</b><small id="treeCount"></small></span></button>
  </div>
- <div class="row winterRow"><h2>${icon('snow')}Зимняя подборка</h2><button class="mix" data-mix aria-label="Сменить дорамы" title="Сменить дорамы"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h3c4 0 8 12 12 12h3m-3-3 3 3-3 3M3 18h3q2 0 4-3m4-6q2-3 4-3h3m-3-3 3 3-3 3"/></svg></button><button data-nav="winter">Все</button></div>`;
+ <div class="row newHeading"><h2>${icon('star')}100 новых дорам</h2><button data-nav="new100">Все 100 ›</button></div>`;
+}
+function winterHeading(){
+ return `<div class="row winterRow"><h2>${icon('snow')}Зимняя подборка</h2><button class="mix" data-mix aria-label="Сменить дорамы" title="Сменить дорамы"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h3c4 0 8 12 12 12h3m-3-3 3 3-3 3M3 18h3q2 0 4-3m4-6q2-3 4-3h3m-3-3 3 3-3 3"/></svg></button><button data-nav="winter">Все</button></div>`;
 }
 function schedule(){
  clearTimeout(autoTimer);
@@ -146,6 +149,7 @@ const genreTerms=[
  [/фэнт|фент|магич|маги[яю]|волшеб/,'Фэнтези'],[/историч|дворц/,'Исторический'],
  [/мелодрам/,'Мелодрама'],[/фантаст/,'Фантастика'],[/спорт/,'Спорт'],[/кримин/,'Криминал'],
  [/семейн/,'Семейная'],[/боеви|экшен/,'Боевик'],[/мистик/,'Мистика'],[/повседнев/,'Повседневность'],
+ [/медицин|врач|доктор/,'Медицина'],[/ужас|хоррор/,'Ужасы'],[/музык/,'Музыка'],[/сатир/,'Сатира'],[/политик/,'Политика'],
  [/молодеж/,'Молодёжный'],[/приключ/,'Приключения'],[/(^|\s)драм[аыуеой]*(\s|$)/,'Драма']
 ];
 const countryTerms=[[/коре/,'Южная Корея'],[/япон/,'Япония'],[/кита/,'Китай'],[/таиланд|тайск/,'Таиланд'],[/тайван/,'Тайвань']];
@@ -183,7 +187,7 @@ function reply(text){
  const q=norm(text);
  if(/^(еще|ещеварианты|дальше|другие|другойвариант)$/.test(q)&&pointer>=matches.length)
   return {line:'Мы уже посмотрели все варианты. Как насчёт другого жанра?',tips:['Хочу комедию','Зимнее','На вечер']};
- if(/^(привет|приветвики|вики|здравствуй|ктоты|помощь|чтотыумеешь|помоги)/.test(q))
+ if(!dramas.some(d=>norm(d.title)===q||norm(d.original)===q)&&/^(привет|приветвики|вики|здравствуй|ктоты|помощь|чтотыумеешь|помоги)/.test(q))
   return {line:'Я Вики, хранительница Wiki Dorama! Могу искать по названию, актёру, стране, жанру и году. Ещё я знаю, где найти видео и как зажечь ёлку.',tips:['Где видео?','Как искать?','Моя ёлка','Избранное']};
  if(q.includes('спасибо'))return {line:'Всегда пожалуйста! Удачного просмотра.'};
  if(/избран|сохранить|сердеч/.test(q))return {line:'Нажми сердечко на обложке. Твои дорамы соберутся в разделе «Избранное». Сейчас там '+labelCount(saved.size)+'.',action:['favorites','Избранное']};
@@ -194,6 +198,7 @@ function reply(text){
  if(/фильтр|какискать|гдепоиск|какнайти/.test(q))return {line:'В каталоге нажми «Фильтры» и выбери страну, жанры и годы. Название или имя актёра введи в строку поиска.',action:['search','К поиску']};
  if(/елк|огоньк|задани/.test(q))return {line:'Открой подарок, задай мне вопрос, сохрани дораму и пройди тест. За все четыре огонька откроется тайный кинозал.',action:['tree','Моя ёлка']};
  if(/подар/.test(q))return {line:'Под ёлкой каждый день новая дорама с пожеланием. Открываем?',action:['present','Открыть подарок']};
+ if(/^(новинки|чтодобавили|100новых|новыедорамы)$/.test(q))return {line:'Собрала все сто новых дорам в одном месте. Выбирай страну и жанр в фильтрах.',action:['new100','Посмотреть все 100']};
  if(/подборк/.test(q))return {line:'Я собрала истории по настроению. Моя любимая подборка — «Первый снег».',action:['collections','Все подборки']};
  if(/тест|дорамометр/.test(q))return {line:'Ответь на четыре вопроса, и дорамометр подберёт варианты на вечер.',action:['quiz','Пройти тест']};
  if(!/^(еще|ещеварианты|дальше|другие|другойвариант)$/.test(q)){
@@ -218,7 +223,7 @@ function chat(){
  <form id="ask"><input autocomplete="off" maxlength="100" aria-label="Вопрос для Вики" placeholder="Например, комедия из Кореи"><button aria-label="Отправить" class="circle">${icon('prev')}</button></form></div>`);
  const log=$('#chatLog');
  function update(){
-  $('.tips').innerHTML=(conversation.at(-1)?.tips||['На вечер','Хочу комедию','Помощь']).map(v=>'<button data-ask>'+v+'</button>').join('');
+  $('.tips').innerHTML=(conversation.at(-1)?.tips||['На вечер','Новинки','Помощь']).map(v=>'<button data-ask>'+v+'</button>').join('');
   refreshHearts();log.scrollTop=log.scrollHeight;
  }
  function ask(text){
