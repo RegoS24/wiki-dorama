@@ -31,7 +31,7 @@ const labelCount=n=>n+' '+(n%100>=11&&n%100<=14?'дорам':n%10===1?'дора�
 function filterTitles(f,source,hearts){
  const tokens=f.q.split(/[\s,]+/).map(norm).filter(Boolean);
  const actorQuery=tokens.length>1&&dramas.some(d=>d.cast.split(', ').some(n=>norm(n)===tokens.join('')));
- const result=source.filter(d=>{
+ const result=source.filter(d=>{if(!d||d.hidden)return false;
   if(f.countries.length&&!f.countries.includes(d.country))return false;
   if(f.genres.some(g=>!d.genre.split(', ').includes(g)))return false;
   if(f.from&&d.year<+f.from||f.to&&d.year>+f.to)return false;
@@ -54,10 +54,10 @@ function sourceTitles(){
  return dramas;
 }
 function posters(items){
- return '<div class="grid">'+items.map(d=>`<article><button class="poster" data-open="${d.id}"><span><img src="assets/${d.id}.webp" alt="" loading="${d.id<=5?'eager':'lazy'}">${d.videos?.length?'<em>▶ '+d.videos.length+'</em>':''}</span><b>${escapeText(d.title)}</b><small>${d.year} · ${d.genre}</small></button><button class="like circle" data-like="${d.id}">${icon('heart')}</button></article>`).join('')+'</div>';
+ return '<div class="grid">'+items.filter(available).map(d=>`<article><button class="poster" data-open="${d.id}"><span><img src="${art(d)}" alt="" loading="${d.id<=5?'eager':'lazy'}">${d.videos?.length?'<em>▶ '+d.videos.length+'</em>':''}</span><b>${escapeText(d.title)}</b><small>${d.year} · ${esc(d.genre)}</small></button><button class="like circle" data-like="${d.id}">${icon('heart')}</button></article>`).join('')+'</div>';
 }
 function shelves(list){
- return '<div class="shelves">'+list.map(c=>`<button data-set="${c.key}" class="shelf" style="--shade:${c.color}"><span class="fan">${[1,2,0].map(i=>'<img loading="lazy" alt="" src="assets/'+c.ids[i]+'.webp">').join('')}</span><span class="shelfTitle"><b>${c.title}</b><small>${labelCount(c.ids.length)}</small></span></button>`).join('')+'</div>';
+ return '<div class="shelves">'+list.map(c=>`<button data-set="${c.key}" class="shelf" style="--shade:${c.color}"><span class="fan">${[1,2,0].map(i=>'<img loading="lazy" alt="" src="'+art(movie(c.ids[i%c.ids.length]))+'">').join('')}</span><span class="shelfTitle"><b>${esc(c.title)}</b><small>${labelCount(c.ids.length)}</small></span></button>`).join('')+'</div>';
 }
 function badges(f){
  return [...f.countries,...f.genres,...(f.from||f.to?[f.from&&f.to&&f.from===f.to?f.from:(f.from?'от '+f.from:'')+(f.to?' до '+f.to:'')]:[]),...(f.videos?['С видео']:[]),...(f.liked?['В избранном']:[])];
@@ -66,17 +66,15 @@ function drawList(){
  const area=$('#list');
  if(!area)return;
  if(page==='home'){
-  area.innerHTML=posters([130,74,143,151,159].map(i=>dramas[i-1]))+
-  winterHeading()+posters(winterPicks())+
-  '<div class="row headingSpace"><h2>'+icon('sets')+'Подборки</h2><button data-nav="collections">Все подборки</button></div>'+shelves(collections.slice(0,3))+
-  '<div class="row headingSpace"><h2>'+icon('star')+'По году выхода</h2><button data-nav="latest">Все дорамы</button></div>'+posters(filterTitles({...baseState(),sort:'new'},dramas,saved).slice(0,5));
+  area.innerHTML=homeRows();
+ }else if(page==="profile"){area.innerHTML=profileView();
  }else if(page==='collections'&&!activeSet){
   area.innerHTML='<button class="link batch" data-nav="new100">'+icon('star')+'100 новых дорам ›</button>'+shelves(collections);
  }else{
   const f=searchState(),items=filterTitles(f,sourceTitles(),saved),labels=badges(f);
   $('#count').textContent=labelCount(items.length);
   $('#filtersButton').innerHTML=icon('tune')+'Фильтры'+(labels.length?'<b>'+labels.length+'</b>':'');
-  $('#chosen').innerHTML=labels.map((v,i)=>'<button data-unset="'+i+'" aria-label="Убрать фильтр '+v+'">'+v+icon('close')+'</button>').join('')+(labels.length||f.q?'<button class="reset" data-reset>Сбросить всё</button>':'');
+  $('#chosen').innerHTML=labels.map((v,i)=>'<button data-unset="'+i+'" aria-label="Убрать фильтр '+esc(v)+'">'+esc(v)+icon('close')+'</button>').join('')+(labels.length||f.q?'<button class="reset" data-reset>Сбросить всё</button>':'');
   const empty=page==='favorites'&&!saved.size;
   area.innerHTML=items.length?posters(items):`<div class="empty">${icon(empty?'heart':'search')}<h2>${empty?'Пока нет избранных дорам':'Ничего не нашлось'}</h2><p>${empty?'Нажми на сердечко на обложке, чтобы сохранить дораму.':'Попробуй другое название или убери часть фильтров.'}</p><button class="primary" ${empty?'data-nav="catalog"':'data-reset'}>${empty?'В каталог':'Сбросить фильтры'}</button></div>`;
  }
@@ -91,7 +89,7 @@ const offsets={};
 const routeKey=()=>activeSet?.key||page;
 function navigate(where,historyMove=false){
  const next=where===newTitles.key?newTitles:collections.find(c=>c.key===where);
- if(!next&&!['home','catalog','collections','favorites','search','latest'].includes(where))where='home';
+ if(!next&&!['home','catalog','collections','favorites','profile','search','latest'].includes(where))where='home';
  const old=routeKey();offsets[old]=window.scrollY;
  activeSet=next||null;
  page=next?'collections':['search','latest'].includes(where)?'catalog':where;
@@ -102,11 +100,12 @@ function navigate(where,historyMove=false){
  document.querySelectorAll('nav button').forEach(el=>{
   if(el.dataset.nav===page)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current');
  });
+ clearTimeout(autoTimer);clearInterval(clockTimer);
  if(page==='home'){
  main.innerHTML=holidayHome();mountHoliday();
  }else{
- const title=next?.title||({catalog:'Каталог дорам',collections:'Подборки',favorites:'Избранное'})[page];
- main.innerHTML=(next?'<button class="link trail" data-nav="collections">'+icon('prev')+'Все подборки</button>':'')+'<div class="row inner"><h1>'+title+'</h1></div>'+(next?'<p class="subtitle">'+next.desc+'</p>':'')+(page!=='collections'||next?toolsRow():'');
+ const title=next?.title||({catalog:'Каталог дорам',collections:'Подборки',favorites:'Избранное',profile:'Мой профиль'})[page];
+ main.innerHTML=(next?'<button class="link trail" data-nav="collections">'+icon('prev')+'Все подборки</button>':'')+'<div class="row inner"><h1>'+esc(title)+'</h1></div>'+(next?'<p class="subtitle">'+esc(next.desc)+'</p>':'')+(page!=='collections'&&page!=='profile'||next?toolsRow():'');
  }
  main.insertAdjacentHTML('beforeend','<section id="list" aria-label="Дорамы"></section>');
  if($('#lookup')){
@@ -124,7 +123,7 @@ function openFilters(){
  const years=dramas.map(d=>d.year);
  const min=Math.min(...years),max=Math.max(...years);
  const selectYear=(k,label)=>'<label>'+label+'<select name="'+k+'"><option value="">Любой</option>'+Array.from({length:max-min+1},(_,i)=>'<option>'+ (max-i)+'</option>').join('')+'</select></label>';
- const chips=(arr,key)=>'<div class="filters">'+arr.map(name=>'<button type="button" data-choice="'+key+'" value="'+name+'">'+name+'</button>').join('')+'</div>';
+ const chips=(arr,key)=>'<div class="filters">'+arr.map(name=>'<button type="button" data-choice="'+key+'" value="'+esc(name)+'">'+esc(name)+'</button>').join('')+'</div>';
  const check=(key,title)=>'<label class="check"><input type="checkbox" name="'+key+'">'+title+'</label>';
  show(`<h2 id="modal-title" tabindex="-1">Фильтры</h2><form id="filters"><h3>Страна</h3>${chips(countries,'countries')}<h3>Жанры</h3><p class="hint">Покажем дорамы со всеми выбранными жанрами.</p>${chips(genres,'genres')}<h3>Год выхода</h3><div class="years">${selectYear('from','От')}${selectYear('to','До')}</div>${page!=='favorites'?check('liked','Только избранные'):''}${dramas.some(d=>d.videos?.length)?check('videos','Есть видео в ВК'):''}<div class="bottom"><button type="button" id="clear" class="link">Сбросить</button><button type="submit" class="primary"></button></div></form>`);
  const form=$('#filters'),submit=form.querySelector('[type=submit]');
@@ -165,5 +164,5 @@ document.addEventListener('click',e=>{
   else f.from=f.to='';
   drawList();
  }
- if(a.cast){modal.close();states.catalog={...baseState(),q:a.cast};navigate('catalog');window.scrollTo(0,0)}
+ if(a.cast)actorPage(a.cast)
 });

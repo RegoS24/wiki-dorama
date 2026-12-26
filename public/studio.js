@@ -1,0 +1,151 @@
+'use strict';
+function field(k,title,value='',type='text',required=false){
+ const attrs=`name="${k}" ${required?'required':''}`;
+ return `<label>${title}${type==='area'?`<textarea ${attrs}>${esc(value)}</textarea>`:`<input type="${type}" ${attrs} value="${esc(value)}">`}</label>`;
+}
+const fileField=title=>`<label>${title}<input type="file" accept="image/jpeg,image/png,image/webp"></label>`;
+const cancelBtn='<button type="button" class="link" data-studio>‹ Студия</button>';
+const saveBtn='<div class="bar"><button class="primary" type="submit">Опубликовать</button>'+cancelBtn+'</div>';
+async function uploadPic(box,original=''){
+ const f=box.querySelector('input[type=file]').files[0];
+ if(!f)return original;
+ const bitmap=await createImageBitmap(f),ratio=Math.min(1,1440/Math.max(bitmap.width,bitmap.height));
+ const canvas=document.createElement('canvas');
+ canvas.width=bitmap.width*ratio;canvas.height=bitmap.height*ratio;
+ canvas.getContext('2d').drawImage(bitmap,0,0,canvas.width,canvas.height);bitmap.close();
+ const data=canvas.toDataURL('image/webp',.84);
+ if(!data.startsWith('data:image/webp'))throw Error('Для загрузки нужен браузер с поддержкой WebP');
+ return (await rpc('upload',{image:data.split(',')[1]})).image;
+}
+async function publish(button,task){
+ button.disabled=true;
+ try{
+  await task();await loadCatalog(true);
+  if(button.isConnected){await studio();message(online?'Изменения опубликованы':'Сохранено. Обнови каталог.')}
+ }catch(e){message(e.message)}
+ finally{button.disabled=false}
+}
+function selectTitle(id){
+ return '<select aria-label="Тайтл">'+visible().map(d=>opt(d.id,id,d.id+' · '+d.title)).join('')+'</select>';
+}
+function tools(){
+ const {roles,comments,stats}=report;
+ return `<div class="studio">${titleBar(auth.owner?'Студия создателя':'Студия редактора')}
+ <div class="bar"><button class="primary" data-edit="0">+ Тайтл</button><button class="secondary" data-settings>Главная и события</button></div>
+ <details><summary>Обсуждения · ${comments.length} на проверке</summary>${comments.map(c=>`<div class="box"><b>${esc(movie(c.title)?.title)} · ${c.kind==='review'?'Отзыв':'Комментарий'}</b><p>${esc(c.comment)}</p><div class="bar"><button class="link" data-approve="${c.id}">Одобрить</button><button class="link" data-reject="${c.id}">Удалить</button></div></div>`).join('')}</details>
+ <details><summary>Статистика за 7 дней</summary><p>Один зритель с одного устройства учитывается один раз за сутки для каждого тайтла и типа действия.</p><table><tr><th>Тайтл</th><th>Открытия</th><th>Запуски</th></tr>${stats.map(x=>`<tr><td>${esc(movie(x.title)?.title)}</td><td>${x.opens}</td><td>${x.plays}</td></tr>`).join('')}</table></details>
+ ${auth.owner?`<details><summary>Редакторы · ${roles.length}</summary><p>Укажи код из профиля редактора на его устройстве. Редактор сможет менять каталог, главную страницу и проверять отзывы.</p><form class="form" id="role">${field('person','Код из профиля','','text',true)}${field('label','Имя для владельца','','text',true)}<button class="primary">Назначить</button></form>${roles.map(x=>`<div class="bar">${esc(x.label)} <button class="link" data-revoke="${x.person}">Отозвать права</button></div>`).join('')}</details>`:''}
+ <label class="form">Поиск по названию или номеру<input id="findTitle" type="search"></label><div id="titles"></div></div>`;
+}
+async function studio(){
+ if(!editor)return;
+ try{
+  report=await rpc('panel');show(tools());
+  const search=$('#findTitle');
+  search.oninput=()=>$('#titles').innerHTML=dramas.filter(d=>!search.value||norm(d.title+' '+d.original).includes(norm(search.value))||String(d.id)===search.value).map(d=>`<div class="bar entry"><b>${d.id} · ${esc(d.title)}</b>${d.hidden?'':`<button class="link" data-edit="${d.id}">Изменить</button>`}<button class="link" data-archive="${d.id}">${d.hidden?'Вернуть':'В архив'}</button></div>`).join('');
+  search.oninput();
+  if($('#role'))$('#role').onsubmit=e=>{
+   e.preventDefault();const f=e.target;
+   publish(f.querySelector('button'),()=>rpc('role',Object.fromEntries(new FormData(f))));
+  };
+ }catch(e){message(e.message)}
+}
+const removeRow='<button type="button" class="link" data-cut>Удалить строку</button>';
+function episodeForm(v){
+ return `<fieldset class="ep">${field('name','Подпись',v.name,'text',true)}${field('url','Ссылка или iframe ВК',v.url,'text',true)}<div class="bar">${field('season','Сезон',v.season||1,'number',true)}${field('episode','Серия',v.episode,'number',true)}</div>${field('voice','Озвучка',v.voice||'Оригинал','text',true)}${removeRow}</fieldset>`;
+}
+const values=row=>Object.fromEntries(Array.from(row.querySelectorAll('[name]'),x=>[x.name,x.value.trim()]));
+function editTitle(id,restore=false){
+ if(!editor)return;
+ const originalRevision=id?movie(id).rev||0:0;
+ const d=id?{...movie(id),...(restore?oldDrafts[id]:{})}:{year:new Date().getFullYear()};
+ show(`<div class="studio">${titleBar(id?'Изменить тайтл':'Новый тайтл')}
+ ${oldDrafts[id]&&!restore?'<button class="link" data-restore="'+id+'">Вставить старый личный черновик</button>':''}
+ <form class="form" id="editMovie"><div class="meta form">
+ ${[['title','Название'],['original','Оригинальное название'],['year','Год','number'],['country','Страна'],['genre','Жанры через запятую'],['cast','Актёры через запятую'],['plot','Описание','area'],['why','Почему стоит посмотреть','area']].map(([k,t,type])=>field(k,t,d[k],type,k!=='original')).join('')}
+ ${id?'<img class="mini" src="'+art(d)+'" alt="">':''}${fileField('Новая обложка')}</div>
+ <details><summary>Фото актёров</summary><div id="photos"></div><button type="button" class="link" id="plusPhoto">+ Фото</button></details>
+ <h3>VK Видео</h3><div id="episodeList">${(d.videos||[]).map((v,i)=>episodeForm({...v,episode:v.episode||i+1})).join('')}</div>
+ <fieldset id="bulk"><legend>Импорт серий</legend>${field('links','Каждая ссылка или iframe с новой строки','','area')}<div class="bar">${field('season','Сезон',1,'number')}${field('episode','С серии',(d.videos||[]).length+1,'number')}</div>${field('voice','Озвучка','Оригинал')}<button class="secondary" type="button" id="plusVideo">+ Добавить в список</button></fieldset>
+ <p class="hint">Пустое поле ссылок создаёт одну строку. Добавляй видео с разрешённым встраиванием. Публикация изменит каталог у всех зрителей.</p>${saveBtn}</form></div>`);
+ const addPhoto=(name='',pic='')=>$('#photos').insertAdjacentHTML('beforeend',`<fieldset data-pic="${pic}">${field('person','Актёр',name,'text',true)}${pic?'<img class="mini" src="'+mediaURL(pic)+'" alt="">':''}${fileField('Фото')}${removeRow}</fieldset>`);
+ Object.entries(d.photos||{}).forEach(([n,pic])=>addPhoto(n,pic));
+ $('#plusPhoto').onclick=()=>addPhoto();
+ function append(){
+  const {links,season,episode,voice}=values($('#bulk'));
+  const urls=links?links.split(/\n/).filter(s=>s.trim()).map(s=>videoSource(s).url):[''];
+  urls.forEach((url,i)=>$('#episodeList').insertAdjacentHTML('beforeend',episodeForm({name:'Серия '+(+episode+i),season,episode:+episode+i,voice,url})));
+  $('#bulk textarea').value='';$('#bulk [name=episode]').value=+episode+urls.length;
+ }
+ $('#plusVideo').onclick=()=>{try{append()}catch(e){message(e.message)}};
+ $('#editMovie').onsubmit=e=>{
+  e.preventDefault();const form=e.target;
+  publish(form.querySelector('[type=submit]'),async()=>{
+   if($('#bulk textarea').value.trim())append();
+   const meta=form.querySelector('.meta'),record=values(meta);
+   for(const k of ['cast','genre'])record[k]=uniq(record[k].split(',').map(s=>s.trim()).filter(Boolean)).join(', ');
+   record.videos=Array.from(form.querySelectorAll('.ep'),values);cleanTitle(record);
+   const photos=Array.from(form.querySelectorAll('[data-pic]'));
+   record.photos={};record.cover=await uploadPic(meta,d.cover);
+   for(const row of photos){
+    const name=values(row).person;
+    if(!castOf(record).includes(name))throw Error('Проверь имя актёра в составе');
+    record.photos[name]=await uploadPic(row,row.dataset.pic);
+   }
+   await rpc(id?'save':'add',{id,rev:originalRevision,record});
+  });
+ };
+}
+function settingsForm(){
+ const rev=prefs.rev||0;
+ show(`<div class="studio">${titleBar('Главная и события')}<form class="form" id="settings">
+ <label><input type="checkbox" name="event" ${prefs.event?'checked':''}> Праздничные игры и подарки</label>${field('name','Название события',prefs.name)}${field('greeting','Приветствие Вики',prefs.greeting,'area')}
+ <h3>Баннеры · до 8</h3><p>Порядок показа сверху вниз. Без баннеров вернутся три стандартных.</p><div id="banners"></div><button type="button" class="link" id="plusBanner">+ Баннер</button>
+ <h3>Мои подборки · до 50</h3><div id="sets"></div><button type="button" class="link" id="plusSet">+ Подборка</button>
+ <details><summary>Показывать стандартные подборки</summary>${basicSets.map(c=>`<label><input type="checkbox" data-standard="${c.key}" ${prefs.hiddenSets.includes(c.key)?'':'checked'}>${esc(c.title)}</label>`).join('')}</details>${saveBtn}</form></div>`);
+ function banner(h={}){
+  $('#banners').insertAdjacentHTML('beforeend',`<fieldset data-image="${h.image||''}">${selectTitle(h.id)}${fileField('Фон 3 к 1, по умолчанию обложка')}<div class="bar"><button type="button" class="link" data-higher>↑ Выше</button>${removeRow}</div></fieldset>`);
+ }
+ function addSet(c={}){
+  $('#sets').insertAdjacentHTML('beforeend',`<fieldset>${field('title','Название',c.title,'text',true)}${field('desc','Подпись',c.desc)}${field('ids','Номера тайтлов через запятую',c.ids?.join(', '),'text',true)}${selectTitle()}<button type="button" data-include class="link">Добавить в подборку</button>${removeRow}</fieldset>`);
+ }
+ (prefs.heroes.length?prefs.heroes:defaultBanners.map(id=>({id}))).forEach(banner);prefs.sets.forEach(addSet);
+ $('#plusSet').onclick=()=>addSet();$('#plusBanner').onclick=()=>banner();
+ $('#settings').onsubmit=e=>{
+  e.preventDefault();const f=e.target;
+  publish(f.querySelector('[type=submit]'),async()=>{
+   const out=values(f);
+   out.event=f.elements.event.checked;
+   out.hiddenSets=Array.from(f.querySelectorAll('[data-standard]:not(:checked)'),x=>x.dataset.standard);
+   out.sets=Array.from(f.querySelectorAll('#sets fieldset'),row=>{
+    const c=values(row);c.ids=c.ids.split(/[\s,]+/).filter(Boolean).map(Number);
+    if(c.ids.some(id=>!Number.isInteger(id)||!available(movie(id))))throw Error('Проверь номера тайтлов в подборке');
+    return c;
+   });
+   const banners=Array.from(f.querySelectorAll('#banners fieldset'));
+   if(banners.length>8||out.sets.length>50)throw Error('Слишком много баннеров или подборок');
+   out.heroes=[];
+   for(const row of banners)out.heroes.push({id:+row.querySelector('select').value,image:await uploadPic(row,row.dataset.image)});
+   await rpc('prefs',{prefs:out,rev});
+  });
+ };
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!editor||!b)return;
+ const a=b.dataset,row=b.closest('fieldset');
+ if('studio'in a)studio();
+ if('settings'in a)settingsForm();
+ if('cut'in a)row.remove();
+ if('higher'in a&&row.previousElementSibling)row.previousElementSibling.before(row);
+ if('include'in a){const x=row.querySelector('[name=ids]');x.value+=(x.value?', ':'')+row.querySelector('select').value}
+ if(a.edit)editTitle(+a.edit);
+ if(a.restore)editTitle(+a.restore,true);
+ if(a.archive){
+  const d=movie(+a.archive);
+  if(!d.hidden&&visible().length===1)return message('Оставь хотя бы один тайтл');
+  if(confirm((d.hidden?'Вернуть в каталог':'Убрать из каталога')+' «'+d.title+'»?'))publish(b,()=>rpc('archive',{id:d.id,hidden:!d.hidden,rev:d.rev||0}));
+ }
+ if(a.approve||a.reject)publish(b,()=>rpc(a.approve?'approve':'remove',{id:+(a.approve||a.reject)}));
+ if(a.revoke)publish(b,()=>rpc('role',{person:a.revoke,remove:true}));
+});
+

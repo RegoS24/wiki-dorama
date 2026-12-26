@@ -36,7 +36,9 @@ function cleanTitle(data){
   const parsed=videoSource(v.url);
   if(seen.has(parsed.link))throw Error('Это видео уже добавлено. Проверь строку '+(i+1)+'.');
   seen.add(parsed.link);
-  return {name,url:parsed.url};
+  const season=Number(v.season||1),episode=Number(v.episode||i+1),voice=field(v.voice||'Оригинал',60,'Озвучка');
+  if(![season,episode].every(x=>Number.isInteger(x)&&x>0&&x<=9999))throw Error('Проверь сезон и номер серии.');
+  return {name,url:parsed.url,season,episode,voice};
  });
  return {title,plot,year,why,videos};
 }

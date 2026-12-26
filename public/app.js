@@ -2,6 +2,7 @@
 const $=s=>document.querySelector(s);
 const main=$('#main'), modal=$('#modal'), toast=$('#toast');
 const icons={
+ user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 7 0 0 1 16 0"/>',
  sets:'<rect x="3" y="6" width="18" height="15" rx="3"/><path d="M7 3h10"/><path d="m10 11 5 2.5-5 2.5z" fill="currentColor"/>',
  tune:'<path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/>',
  sort:'<path d="M6 4v16m-3-3 3 3 3-3M12 5h9m-9 6h7m-7 6h4"/>',
@@ -45,7 +46,7 @@ async function loadSaved(){
  const r=await vk.send('VKWebAppStorageGet',{keys:[key]});
  const raw=r.keys.find(k=>k.key===key)?.value;
  if(!dirty && raw){
- saved=decode(raw);if(saved.size)earn('like');cache();drawList();refreshHearts();
+ saved=decode(raw);cache();drawList();refreshHearts();
  }
  }catch{}
 }
@@ -54,7 +55,7 @@ function toggle(id){
  if(saved.has(id))saved.delete(id);else saved.add(id);
  if(saved.has(id))earn("like");
  const cached=cache();
- if(page==='favorites'||(page==='catalog'||activeSet)&&searchState().liked)drawList();
+ if(page==='profile'||page==='favorites'||(page==='catalog'||activeSet)&&searchState().liked)drawList();
  refreshHearts();
  message(!cached&&!vk?'Избранное доступно до закрытия страницы':saved.has(id)?'Добавлено в избранное':'Удалено из избранного');
  if(vk){
@@ -74,7 +75,7 @@ function refreshHearts(){
  if(b.classList.contains('secondary'))b.innerHTML=icon('heart')+(liked?'В избранном':'В избранное');
  });
 }
-function show(content){
+function show(content){stopVideo();
  delete modal.dataset.titleId;
  toast.textContent='';document.body.append(toast);
  modal.innerHTML='<button class="circle close" data-close aria-label="Закрыть">'+icon('close')+'</button>'+content;
@@ -83,7 +84,7 @@ function show(content){
 }
 function question(){
  const n=answers.length;
- if(n===quiz.length){earn("quiz");picks=rankDramas(answers).slice(0,3);resultIndex=0;details(picks[0],true);return}
+ if(n===quiz.length){earn("quiz");picks=rankDramas(answers).filter(available).slice(0,3);resultIndex=0;details(picks[0],true);return}
  const [title,...options]=quiz[n];
  show(`<div class="step">${icon('snow')}Вопрос ${n+1} из ${quiz.length}</div>
  <div class="progress">${quiz.map((_,i)=>'<i class="'+(i<=n?'done':'')+'"></i>').join('')}</div>
@@ -91,22 +92,10 @@ function question(){
  <div>${options.map((o,i)=>'<button class="answer" data-answer="'+i+'">'+o+'</button>').join('')}</div>
  ${n?'<button class="link back" data-back>Назад</button>':''}`);
 }
-function details(d,result=false){
- if(!d)return;
- show(`<div class="step">${icon(result?'star':'snow')}${result?'Твоя дорама на вечер':'Wiki Dorama'}</div>
- <div class="info"><img src="assets/${d.id}.webp" alt=""><div><h2 id="modal-title" tabindex="-1">${escapeText(d.title)}</h2><p>${d.original?escapeText(d.original)+"<br>":""}${d.country} · ${d.year}<br>${d.genre}</p></div></div>
- <div class="cast">${d.cast.split(', ').map(n=>'<button class="link" data-cast="'+escapeText(n)+'">'+escapeText(n)+'</button>').join('')}</div>
- <p class="story">${escapeText(result?d.why:d.plot)}</p>
- ${result?'<details><summary class="link" style="cursor:pointer;padding-top:12px">О сюжете</summary><p class="story">'+escapeText(d.plot)+'</p></details>':''}
- ${videoBlock(d)}
- <div class="actions"><button class="secondary" data-like="${d.id}"></button><button class="primary" data-share="${d.id}">${icon('share')}Поделиться</button></div>
- ${result?'<div class="links"><button class="link" data-quiz>Пройти заново</button><button class="link" data-next>Ещё вариант</button></div>':''}`);
- modal.dataset.titleId=d.id;modal.dataset.result=String(result);refreshHearts();
-}
+function details(d,result=false){if(available(d))openMovie(d,result);else message("Дорама недоступна")}
 async function share(d){
  const text='Моя дорама на вечер — «'+d.title+'» ('+d.year+'). Подборка Wiki Dorama';
- const link=vk?'https://vk.ru/app'+appId+'#dorama-'+d.id:
-  staticCatalog?location.origin+location.pathname+'#dorama-'+d.id:'https://vk.ru/wiki_dorama';
+ const link='https://vk.ru/app54996619#dorama-'+d.id;
  if(vk){
  try{await vk.send('VKWebAppShare',{link});return}catch(e){if(e?.error_data?.error_code===4)return}
  }else if(navigator.share){
@@ -137,7 +126,7 @@ modal.onclick=e=>{
  const r=modal.getBoundingClientRect();
  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close();
 };
-modal.onclose=()=>{modal.querySelector("iframe")?.remove();toast.textContent='';document.body.append(toast)};
+modal.onclose=()=>{stopVideo();if(page==="profile"||page==="home")drawList();modal.querySelector("iframe")?.remove();toast.textContent='';document.body.append(toast)};
 if('scrollRestoration' in history)history.scrollRestoration='manual';
 function deepLink(){
  const match=location.hash.match(/^#dorama-(\d+)$/);
@@ -149,7 +138,7 @@ if(vk&&!Number(params.get('vk_group_id'))){
  const add=$('#install');add.hidden=false;
  add.onclick=async()=>{try{await vk.send('VKWebAppAddToCommunity',{});message('Приложение добавлено')}catch{message('Сообщество не выбрано или добавление недоступно')}};
 }
-navigate(location.hash.slice(1)||'home',true);loadSaved();loadCatalog().finally(()=>{if(location.hash.startsWith('#dorama-'))deepLink()});
+boot();
 const goUp=$('#up');
 window.addEventListener('scroll',()=>goUp.hidden=window.scrollY<650,{passive:true});
 goUp.onclick=()=>window.scrollTo(0,0);

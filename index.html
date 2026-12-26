@@ -6,9 +6,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#090f25">
-<meta name="referrer" content="no-referrer">
+<meta name="referrer" content="strict-origin">
 <meta name="description" content="Пройди новогодний тест Wiki Dorama, выбери дораму на зимний вечер и собери свою подборку.">
-<title>Wiki Dorama — Новогодний дорамометр</title>
+<title>Wiki Dorama — Твой кинотеатр</title>
 <link rel="icon" href="icon.svg">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="holiday.css">
@@ -18,7 +18,11 @@
 <script defer src="editor.js"></script>
 <script defer src="discover.js"></script>
 <script defer src="holiday.js"></script>
+<script defer src="cinema.js"></script>
+<script defer src="games.js"></script>
+<script defer src="studio.js"></script>
 <script defer src="app.js"></script>
+<link rel="stylesheet" href="cinema.css">
 </head>
 <body>
 <header>
@@ -28,6 +32,7 @@
 <button data-nav="catalog" data-icon="layers">Каталог</button>
 <button data-nav="collections" data-icon="sets">Подборки</button>
 <button data-nav="favorites" data-icon="heart">Избранное<span id="favCount" aria-hidden="true"></span></button>
+<button data-nav="profile" data-icon="user">Профиль</button>
 </nav>
 <button class="circle search" data-nav="search" data-icon="search" aria-label="Поиск"></button>
 <button class="fox" data-viki aria-label="Вики, помощница по дорамам"><img src="assets/viki-0.webp" alt="">Вики</button>
