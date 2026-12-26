@@ -19,6 +19,7 @@ const quests=[
 function season(date){return date.getFullYear()+(date.getMonth()>=6?1:0)}
 function holidayKey(){return localKey+'_winter_'+season(new Date())}
 function storeHoliday(){
+ if(account){queueProfile();return}
  try{localStorage.setItem(holidayKey(),JSON.stringify({snow,paused,earned:[...earned]}))}catch{}
 }
 function earn(key){
@@ -38,7 +39,7 @@ function countdown(now){
 function holidayHome(){
  clearTimeout(autoTimer);clearInterval(clockTimer);
  try{
-  const data=JSON.parse(localStorage.getItem(holidayKey()));
+  const data=account?null:JSON.parse(localStorage.getItem(holidayKey()));
   if(data){paused=data.paused??paused;snow=data.snow??snow;quests.forEach(([k])=>{if(data.earned?.includes(k))earned.add(k)})}
  }catch{}
  

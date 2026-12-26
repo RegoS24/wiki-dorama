@@ -22,7 +22,7 @@ document.querySelectorAll('[data-icon]').forEach(el=>el.insertAdjacentHTML('afte
 const params=new URLSearchParams(location.search);
 const appId=params.get('vk_app_id');
 const vk=window.vkBridge && /^[1-9]\d*$/.test(appId) ? window.vkBridge : null;
-const init=vk? vk.send('VKWebAppInit').then(()=>true).catch(()=>false):Promise.resolve(false);
+const init=vk? bridgeRequest('VKWebAppInit').then(()=>true).catch(()=>false):Promise.resolve(false);
 const key='wiki_dorama_likes_v1';
 const localKey=key+'_'+(vk?params.get('vk_user_id')||'vk':'browser');
 let page='home', answers=[], picks=[], resultIndex=0, timer;
@@ -38,6 +38,7 @@ function decode(s){
 let saved=new Set(), dirty=false, writes=Promise.resolve();
 try{saved=decode(localStorage.getItem(localKey))}catch{}
 function cache(){
+ if(account){queueProfile();return true}
  try{localStorage.setItem(localKey,JSON.stringify([...saved]));return true}catch{return false}
 }
 async function loadSaved(){
@@ -45,7 +46,7 @@ async function loadSaved(){
  try{
  const r=await vk.send('VKWebAppStorageGet',{keys:[key]});
  const raw=r.keys.find(k=>k.key===key)?.value;
- if(!dirty && raw){
+ if(!dirty && !account && raw){
  saved=decode(raw);cache();drawList();refreshHearts();
  }
  }catch{}
@@ -58,7 +59,7 @@ function toggle(id){
  if(page==='profile'||page==='favorites'||(page==='catalog'||activeSet)&&searchState().liked)drawList();
  refreshHearts();
  message(!cached&&!vk?'Избранное доступно до закрытия страницы':saved.has(id)?'Добавлено в избранное':'Удалено из избранного');
- if(vk){
+ if(vk&&!account){
  const value=JSON.stringify([...saved]);
  writes=writes.then(async()=>{
  if(!await init)throw Error();
@@ -122,11 +123,12 @@ document.addEventListener('click',e=>{
  else if(a.share)share(dramas[a.share-1]);
 });
 modal.onclick=e=>{
+ if(modal.querySelector(".passport[inert]"))return;
  if(e.target!==modal)return;
  const r=modal.getBoundingClientRect();
  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close();
 };
-modal.onclose=()=>{stopVideo();if(page==="profile"||page==="home")drawList();modal.querySelector("iframe")?.remove();toast.textContent='';document.body.append(toast)};
+modal.onclose=()=>{stopVideo();if(account?.pending&&!account.conflict)flushProfile().catch(()=>{});if(modal.querySelector(".passport"))modal.replaceChildren();if(page==="profile"||page==="home")drawList();modal.querySelector("iframe")?.remove();toast.textContent='';document.body.append(toast)};
 if('scrollRestoration' in history)history.scrollRestoration='manual';
 function deepLink(){
  const match=location.hash.match(/^#dorama-(\d+)$/);

@@ -1,7 +1,7 @@
 'use strict';
 let me,tabState=1;
 const level=()=>1+Math.floor(me.xp/50);
-const saveMe=()=>persist('_cinema',me);
+const saveMe=()=>account?queueProfile():persist('_cinema',me);
 const tasks={open:'Открой дораму',like:'Добавь в избранное',chat:'Спроси Вики',quiz:'Пройди дорамометр',gift:'Забери подарок',guess:'Угадай дораму',rate:'Оцени дораму',episode:'Посмотри серию'};
 const looks=['По сезону','Зима','Весна','Лето','Осень'];
 const decor=['⭐','🔔','🎀','🍬','🧸','💎'];
@@ -43,10 +43,10 @@ function awards(){
 function profileView(){
  resetDay();
  const list=visible().filter(d=>progress(d).state===tabState).sort(byTime);
- return `<section class="box account"><div class="bar">${viewer.photo_100?'<img class="avatar" src="'+esc(viewer.photo_100)+'" alt="">':fox()}<div><h2>${esc(viewer.first_name||'Гость')}</h2><small>Дружба с Вики · уровень ${level()} · ${me.xp%50}/50</small></div></div>
+ return `<section class="box account">${profileHeader()}
  <div class="metrics"><b>${me.finished.length}<small>Серий</small></b><b>${Math.floor(me.seconds/3600)} ч ${Math.floor(me.seconds/60%60)} м<small>В плеере</small></b><b>${me.coins} ❄<small>Снежинок</small></b></div>
  <div class="bar"><button class="secondary" data-theme>${me.theme==='dark'?'☀ Светлая':'☾ Тёмная'} тема</button><button class="link" data-look>Образ Вики</button><button class="link" data-tree>Задания</button>${editor?'<button class="primary" data-studio>Студия редактора</button>':''}</div>
- <small>${online?'Каталог подключён':'Нет связи с каталогом'} · Прогресс хранится на этом устройстве.</small>
+ <small>${online?'Каталог подключён':'Нет связи с каталогом'}</small>
  ${auth.person?'<details><summary>Код для назначения редактором</summary><code>'+auth.person+'</code> <button class="link" data-code>Копировать</button></details>':''}</section>
  ${heading('Мои дорамы')}<div class="filters">${statusNames.slice(1).map((n,i)=>`<button data-tab="${i+1}" aria-pressed="${i+1===tabState}">${n}</button>`).join('')}</div>
  ${list.length?rail(list):'<p class="hint">Выбери статус в карточке дорамы. <button data-nav="catalog" class="link">В каталог ›</button></p>'}

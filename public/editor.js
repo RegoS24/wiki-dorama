@@ -72,12 +72,10 @@ function boot(){
  persist('_identity',identity);
  applyData(local('_catalog',{items:{},prefs:null,hits:[],votes:[]}));
  saved=decode(JSON.stringify([...saved]));try{saved=decode(localStorage.getItem(localKey))}catch{}
+ const winter=local('_winter_'+season(new Date()),{});for(const k of winter.earned||[])earned.add(k);
  startProfile();navigate(location.hash.slice(1)||'home',true);loadSaved();loadCatalog();
- if(vk)init.then(async ok=>{
-  if(!ok)return;
-  try{viewer=await vk.send('VKWebAppGetUserInfo');if(page==='profile')drawList()}catch{}
- });
- else $('footer').insertAdjacentHTML('beforeend','<a href="https://vk.ru/app54996619">Открыть в ВК</a>');
+ connectProfile();
+ if(!vk) $('footer').insertAdjacentHTML('beforeend','<a href="https://vk.ru/app54996619">Открыть в ВК</a>');
  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!modal.open)loadCatalog(true)});
 }
 
