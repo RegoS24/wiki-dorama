@@ -43,7 +43,7 @@ function holidayHome(){
   if(data){paused=data.paused??paused;snow=data.snow??snow;quests.forEach(([k])=>{if(data.earned?.includes(k))earned.add(k)})}
  }catch{}
  
- return `<section class="hero" aria-roledescription="карусель" aria-label="Новогодние карточки">
+ return `<section class="hero" aria-roledescription="карусель" aria-label="Рекомендуем">
  ${cards.map(([img,line,accent,desc,action,attr],i)=>`<div class="slide" style="--image:url(${img})" aria-hidden="${i!==current}" ${i!==current?'inert':''}>
  <small class="tag">${i===cards.length-1?'ВЫБОР ВИКИ':'WIKI DORAMA　 /　 В ФОКУСЕ'}</small><h1>${line}</h1>
  <p>${desc}</p><div class="bar"><button class="primary" ${attr}>${icon('star')}${action}</button><button class="glass" data-lucky>Мне повезёт</button></div></div>`).join('')}
@@ -89,7 +89,11 @@ function playButton(){
 function mountHoliday(){
  function tick(){
   const el=$('#ticks');if(!el){clearInterval(clockTimer);return}
-  el.textContent=countdown(new Date());el.previousElementSibling.textContent=el.textContent.startsWith('С ')?new Date().getFullYear():'До Нового года';
+  const now=new Date(Date.now()+10800000);
+  const left=Date.UTC(now.getUTCFullYear()+1,0,1)-now;
+  const pad=x=>String(Math.floor(x)).padStart(2,'0');
+  el.textContent=now.getUTCMonth()===0?'С Новым годом!':Math.floor(left/86400000)+' д '+pad(left/3600000%24)+':'+pad(left/60000%60)+':'+pad(left/1000%60);
+  el.previousElementSibling.textContent=now.getUTCMonth()===0?now.getUTCFullYear():'До Нового года';
  }
  tick();clockTimer=setInterval(tick,1000);updateTree();playButton();schedule();
  const hero=$('.hero');let touch;
@@ -188,17 +192,19 @@ function recommend(query){
 let conversation=[],matches=[],pointer=0;
 function reply(text){
  const q=norm(text);
+ if(typeof festival==='function'&&!festival()&&/^(привет|приветвики|вики|здравствуй|ктоты|помощь|чтотыумеешь)$/.test(q))return {line:'Я Вики. Могу подобрать дораму по жанру, стране, актёрам и году.',tips:['Где видео?','Как искать?','Избранное']};
  if(/^(еще|ещеварианты|дальше|другие|другойвариант)$/.test(q)&&pointer>=matches.length)
   return {line:'Мы уже посмотрели все варианты. Как насчёт другого жанра?',tips:['Хочу комедию','Зимнее','На вечер']};
  if(!dramas.some(d=>norm(d.title)===q||norm(d.original)===q)&&/^(привет|приветвики|вики|здравствуй|ктоты|помощь|чтотыумеешь|помоги)/.test(q))
   return {line:'Я Вики, хранительница Wiki Dorama! Могу искать по названию, актёру, стране, жанру и году. Ещё я знаю, где найти видео и как зажечь ёлку.',tips:['Где видео?','Как искать?','Моя ёлка','Избранное']};
  if(q.includes('спасибо'))return {line:'Всегда пожалуйста! Удачного просмотра.'};
  if(/избран|сохранить|сердеч/.test(q))return {line:'Нажми сердечко на обложке. Твои дорамы соберутся в разделе «Избранное». Сейчас там '+labelCount(saved.size)+'.',action:['favorites','Избранное']};
- if(/видео|гдесмотреть|серии|включить/.test(q)){
+ if(/видео|гдесмотреть|серии|включить|озвуч|субтит|кодик|kodik/.test(q)){
   const videos=dramas.filter(d=>!d.hidden&&d.videos?.length);
-  return {line:videos.length?'В карточке дорамы нажми на название серии в разделе «VK Видео». Вот несколько тайтлов с видео.':'Когда создатель добавит серии, они появятся в карточках в разделе «VK Видео». Сейчас в каталоге нет прикреплённых роликов.',ids:videos.slice(0,3).map(d=>d.id)};
+  return {line:'Открой дораму и раздел «Серии и перевод». Если серия доступна, выбирай озвучку или субтитры, затем студию. Серии из VK Видео и Kodik появляются только при наличии ссылок.',ids:videos.slice(0,3).map(d=>d.id)};
  }
  if(/фильтр|какискать|гдепоиск|какнайти/.test(q))return {line:'В каталоге нажми «Фильтры» и выбери страну, жанры и годы. Название или имя актёра введи в строку поиска.',action:['search','К поиску']};
+ if(typeof festival==='function'&&!festival()&&/елк|огоньк|подар/.test(q))return {line:'Праздничные игры доступны с 1 декабря по 8 января. А пока подберём дораму?',action:['quiz','Дорамометр']};
  if(/елк|огоньк|задани/.test(q))return {line:'Открой подарок, задай мне вопрос, сохрани дораму и пройди тест. За все четыре огонька откроется тайный кинозал.',action:['tree','Моя ёлка']};
  if(/подар/.test(q))return {line:'Под ёлкой каждый день новая дорама с пожеланием. Открываем?',action:['present','Открыть подарок']};
  if(/^(новинки|чтодобавили|100новых|новыедорамы)$/.test(q))return {line:'Собрала все сто новых дорам в одном месте. Выбирай страну и жанр в фильтрах.',action:['new100','Посмотреть все 100']};

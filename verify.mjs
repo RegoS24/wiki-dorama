@@ -95,3 +95,30 @@ assert.equal(search({q:'Первый мороз'})[0].id,130);
 assert.equal(search({q:'Wave Makers'})[0].id,160);
 assert.deepEqual([...search({q:'Meteor Garden'})].map(d=>d.year),[2018,2001]);
 console.log('OK: 100 new cards, distinct art, names, aliases, regional adaptations and editor boundaries');
+
+// Проверяем именно те файлы, которые загружает мини-приложение.
+const scripts=Array.from(readFileSync('public/index.html','utf8').matchAll(/<script defer src="([\w-]+\.js)"/g),x=>x[1]);
+const librarySource=scripts.slice(0,scripts.indexOf('editor.js')).concat('discover.js').map(n=>readFileSync('public/'+n,'utf8')).join('\n');
+const full=runInNewContext(librarySource+'\n;({dramas,isHoliday,filterTitles,baseState,actorIndex,actorArticles,videoSource,cleanTitle})',{URL,document:{addEventListener(){}}});
+assert.equal(full.dramas.length,1894);
+for(const field of ['title','poster'])assert.equal(new Set(full.dramas.map(x=>x[field])).size,1894);
+for(const [i,d] of full.dramas.entries()){
+ assert.equal(d.id,i+1);
+ assert.ok(d.original&&d.genre&&d.cast&&d.country&&d.year);
+ assert.match(d.poster,/^https:\/\/(i\.mydramalist\.com|images\.metahub\.space)\//);
+ assert.ok(d.slug||d.imdb);
+ full.cleanTitle({...d,videos:[]});
+ for(const name of d.cast.split(', '))assert.ok(full.actorIndex.get(name)?.[1]||full.actorArticles.has(name),name);
+}
+for(const [q,id] of [['Красавица кампуса',1894],['贴身校花',1894],['Мерцающий арбуз',161],['Gong Yoo',1]]){
+ assert.ok(full.filterTitles({...full.baseState(),q},full.dramas,new Set()).some(d=>d.id===id));
+}
+assert.ok(full.isHoliday(Date.parse('2027-01-08T20:59:59Z')));
+assert.ok(!full.isHoliday(Date.parse('2027-01-08T21:00:00Z')));
+const frame=full.videoSource('<iframe src="//kodikplayer.com/seria/1/example/720p"></iframe>');
+assert.equal(frame.kodik,true);
+assert.throws(()=>full.videoSource('https://kodikplayer.com.example.org/seria/1/example/720p'));
+assert.throws(()=>full.videoSource('javascript:alert(1)'));
+const translations=full.cleanTitle({...full.dramas.at(-1),videos:['dub','sub'].map((track,i)=>({name:'Серия 1',voice:'Русский',episode:1,track,url:'https://kodikplayer.com/seria/'+(i+1)+'/example/720p'}))});
+assert.equal(translations.videos[1].track,'sub');
+console.log('OK: 1894 entries, actors, original-language search, holiday cutoff, player URLs and tracks');

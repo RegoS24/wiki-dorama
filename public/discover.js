@@ -26,18 +26,27 @@ const emptyFilters=()=>({countries:[],genres:[],from:'',to:'',videos:false,liked
 const baseState=()=>({q:'',sort:'default',...emptyFilters()});
 let states={catalog:baseState(),favorites:baseState()},activeSet=null;
 const searchState=()=>states[activeSet?.key||page]??=baseState();
-const norm=s=>s.toLowerCase().replace(/ё/g,'е').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^а-яa-z0-9]/gu,'');
+const norm=s=>s.toLowerCase().replace(/ё/g,'е').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^\p{L}\p{N}]/gu,'');
 const labelCount=n=>n+' '+(n%100>=11&&n%100<=14?'дорам':n%10===1?'дорама':[2,3,4].includes(n%10)?'дорамы':'дорам');
+const normalizedIndex=new WeakMap();
+function indexedFields(d){
+ if(!normalizedIndex.has(d)){
+  const extra=typeof actorAliases==='function'?d.cast.split(', ').map(actorAliases).join(' '):'';
+  normalizedIndex.set(d,[d.title,d.original,d.alias,d.cast,d.country,d.genre,d.plot,d.year+'',extra].map(v=>norm(v||'')));
+ }
+ return normalizedIndex.get(d);
+}
 function filterTitles(f,source,hearts){
  const tokens=f.q.split(/[\s,]+/).map(norm).filter(Boolean);
- const actorQuery=tokens.length>1&&dramas.some(d=>d.cast.split(', ').some(n=>norm(n)===tokens.join('')));
+ const actorQuery=tokens.length>1&&dramas.some(d=>indexedFields(d)[3].includes(tokens.join(''))&&d.cast.split(', ').some(n=>norm(n)===tokens.join('')));
  const result=source.filter(d=>{if(!d||d.hidden)return false;
   if(f.countries.length&&!f.countries.includes(d.country))return false;
   if(f.genres.some(g=>!d.genre.split(', ').includes(g)))return false;
   if(f.from&&d.year<+f.from||f.to&&d.year>+f.to)return false;
   if(f.videos&&!d.videos?.length||f.liked&&!hearts.has(d.id))return false;
   if(actorQuery)return d.cast.split(", ").some(n=>norm(n)===tokens.join(""));
-  const fields=[d.title,d.original,d.alias,d.cast,d.country,d.genre,d.plot,d.year+''].map(norm);
+  if(!tokens.length)return true;
+  const fields=indexedFields(d);
   return tokens.every(token=>fields.some(s=>s.includes(token)));
  });
  const compare={new:(a,b)=>b.year-a.year,old:(a,b)=>a.year-b.year,az:(a,b)=>a.title.localeCompare(b.title,'ru'),za:(a,b)=>b.title.localeCompare(a.title,'ru')};
@@ -62,6 +71,7 @@ function shelves(list){
 function badges(f){
  return [...f.countries,...f.genres,...(f.from||f.to?[f.from&&f.to&&f.from===f.to?f.from:(f.from?'от '+f.from:'')+(f.to?' до '+f.to:'')]:[]),...(f.videos?['С видео']:[]),...(f.liked?['В избранном']:[])];
 }
+let listSize=36, listQuery;
 function drawList(){
  const area=$('#list');
  if(!area)return;
@@ -76,7 +86,10 @@ function drawList(){
   $('#filtersButton').innerHTML=icon('tune')+'Фильтры'+(labels.length?'<b>'+labels.length+'</b>':'');
   $('#chosen').innerHTML=labels.map((v,i)=>'<button data-unset="'+i+'" aria-label="Убрать фильтр '+esc(v)+'">'+esc(v)+icon('close')+'</button>').join('')+(labels.length||f.q?'<button class="reset" data-reset>Сбросить всё</button>':'');
   const empty=page==='favorites'&&!saved.size;
-  area.innerHTML=items.length?posters(items):`<div class="empty">${icon(empty?'heart':'search')}<h2>${empty?'Пока нет избранных дорам':'Ничего не нашлось'}</h2><p>${empty?'Нажми на сердечко на обложке, чтобы сохранить дораму.':'Попробуй другое название или убери часть фильтров.'}</p><button class="primary" ${empty?'data-nav="catalog"':'data-reset'}>${empty?'В каталог':'Сбросить фильтры'}</button></div>`;
+  const stamp=JSON.stringify([routeKey(),f]);
+  if(stamp!==listQuery){listSize=36;listQuery=stamp}
+  area.innerHTML=items.length?posters(items.slice(0,listSize))+(items.length>listSize?'<button class="secondary more" id="more">Показать ещё · '+(items.length-listSize)+'</button>':''):`<div class="empty">${icon(empty?'heart':'search')}<h2>${empty?'Пока нет избранных дорам':'Ничего не нашлось'}</h2><p>${empty?'Нажми на сердечко на обложке, чтобы сохранить дораму.':'Попробуй другое название или убери часть фильтров.'}</p><button class="primary" ${empty?'data-nav="catalog"':'data-reset'}>${empty?'В каталог':'Сбросить фильтры'}</button></div>`;
+  if($('#more'))$('#more').onclick=()=>{listSize+=36;drawList()};
  }
  refreshHearts();
 }
@@ -125,7 +138,7 @@ function openFilters(){
  const selectYear=(k,label)=>'<label>'+label+'<select name="'+k+'"><option value="">Любой</option>'+Array.from({length:max-min+1},(_,i)=>'<option>'+ (max-i)+'</option>').join('')+'</select></label>';
  const chips=(arr,key)=>'<div class="filters">'+arr.map(name=>'<button type="button" data-choice="'+key+'" value="'+esc(name)+'">'+esc(name)+'</button>').join('')+'</div>';
  const check=(key,title)=>'<label class="check"><input type="checkbox" name="'+key+'">'+title+'</label>';
- show(`<h2 id="modal-title" tabindex="-1">Фильтры</h2><form id="filters"><h3>Страна</h3>${chips(countries,'countries')}<h3>Жанры</h3><p class="hint">Покажем дорамы со всеми выбранными жанрами.</p>${chips(genres,'genres')}<h3>Год выхода</h3><div class="years">${selectYear('from','От')}${selectYear('to','До')}</div>${page!=='favorites'?check('liked','Только избранные'):''}${dramas.some(d=>d.videos?.length)?check('videos','Есть видео в ВК'):''}<div class="bottom"><button type="button" id="clear" class="link">Сбросить</button><button type="submit" class="primary"></button></div></form>`);
+ show(`<h2 id="modal-title" tabindex="-1">Фильтры</h2><form id="filters"><h3>Страна</h3>${chips(countries,'countries')}<h3>Жанры</h3><p class="hint">Покажем дорамы со всеми выбранными жанрами.</p>${chips(genres,'genres')}<h3>Год выхода</h3><div class="years">${selectYear('from','От')}${selectYear('to','До')}</div>${page!=='favorites'?check('liked','Только избранные'):''}${dramas.some(d=>d.videos?.length)?check('videos','С добавленным видео'):''}<div class="bottom"><button type="button" id="clear" class="link">Сбросить</button><button type="submit" class="primary"></button></div></form>`);
  const form=$('#filters'),submit=form.querySelector('[type=submit]');
  function update(){
   form.querySelectorAll('[data-choice]').forEach(b=>b.setAttribute('aria-pressed',String(temp[b.dataset.choice].includes(b.value))));

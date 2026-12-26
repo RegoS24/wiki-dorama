@@ -21,7 +21,7 @@ function icon(key){return '<svg aria-hidden="true" viewBox="0 0 24 24" fill="non
 document.querySelectorAll('[data-icon]').forEach(el=>el.insertAdjacentHTML('afterbegin',icon(el.dataset.icon)));
 const params=new URLSearchParams(location.search);
 const appId=params.get('vk_app_id');
-const vk=window.vkBridge && /^[1-9]\d*$/.test(appId) ? window.vkBridge : null;
+const vk=window.vkBridge && appId==='54996619' ? window.vkBridge : null;
 const init=vk? bridgeRequest('VKWebAppInit').then(()=>true).catch(()=>false):Promise.resolve(false);
 const key='wiki_dorama_likes_v1';
 const localKey=key+'_'+(vk?params.get('vk_user_id')||'vk':'browser');
@@ -86,7 +86,10 @@ function show(content){stopVideo();
 function question(){
  const n=answers.length;
  if(n===quiz.length){earn("quiz");picks=rankDramas(answers).filter(available).slice(0,3);resultIndex=0;details(picks[0],true);return}
- const [title,...options]=quiz[n];
+ const [title,...options]=festival()?quiz[n]:[
+ ['Чего хочется сегодня?','Романтики','Смеха','Волшебства','Интриги'],
+ ['Куда отправимся?','На прогулку','В гости','В другой мир','В большой город'],
+ ['Что выберешь?','Любовное письмо','Билет на вечеринку','Ключ от тайной двери','Старую фотографию'],quiz[3]][n];
  show(`<div class="step">${icon('snow')}Вопрос ${n+1} из ${quiz.length}</div>
  <div class="progress">${quiz.map((_,i)=>'<i class="'+(i<=n?'done':'')+'"></i>').join('')}</div>
  <h2 tabindex="-1" id="modal-title">${title}</h2>

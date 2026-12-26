@@ -6,7 +6,7 @@ const tasks={open:'Открой дораму',like:'Добавь в избран
 const looks=['По сезону','Зима','Весна','Лето','Осень'];
 const decor=['⭐','🔔','🎀','🍬','🧸','💎'];
 function startProfile(){
- me={history:{},finished:[],seconds:0,auto:true,xp:0,coins:0,daily:[],cards:[],toys:[],gifts:[],look:0,theme:'dark',...local('_cinema',{})};
+ me={history:{},finished:[],seconds:0,auto:true,xp:0,coins:0,daily:[],cards:[],toys:[],gifts:[],look:0,theme:'auto',...local('_cinema',{})};
  applyLook();resetDay();
 }
 function resetDay(){
@@ -21,18 +21,18 @@ function quest(k){
  document.querySelectorAll('[data-balance]').forEach(x=>x.textContent=me.coins);
 }
 function fox(){
- const index=me.look?me.look-1:Math.floor((new Date().getMonth()+1)%12/3);
- return `<span class="mascot"><img src="assets/season-${index}.webp" alt="Вики"><img src="assets/season-${index+4}.webp" alt=""></span>`;
+ const index=me.look?me.look-1:festival()?0:Math.floor((new Date().getMonth()+1)%12/3)||1;
+ return `<span class="mascot" style="animation-delay:-${performance.now()%5400}ms"><img src="assets/season-${index}.webp" alt="Вики"></span>`;
 }
 function applyLook(){
- document.documentElement.dataset.theme=me.theme;
+ paintTheme();
  document.documentElement.dataset.season=me.look||1+Math.floor((new Date().getMonth()+1)%12/3);
  $('.fox').innerHTML=fox()+'Вики';
 }
 function activities(){
  const d=dayMovie();
  return `<div class="activity"><button data-open="${d.id}"><img src="${art(d)}" alt=""><span><small>Дорама дня</small><b>${esc(d.title)}</b></span></button>
- ${prefs.event?`<button data-tree>${fox()}<span><small>${esc(prefs.name||'Зимний фестиваль')}</small><b>Игры и подарки ›</b></span></button>`:'<button data-quiz>'+fox()+'Дорамометр ›</button>'}</div>`;
+ ${festival()?`<button data-tree>${fox()}<span><small>${esc(prefs.name||'Зимний фестиваль')}</small><b>Игры и подарки ›</b></span></button>`:'<button data-quiz>'+fox()+'Дорамометр ›</button>'}</div>`;
 }
 function album(){
  return me.cards.length?'<div class="bar people">'+me.cards.map(actorChip).join('')+'</div>':'<small>Выиграй карточку в колесе Вики или обменяй 20 снежинок.</small>';
@@ -44,8 +44,8 @@ function profileView(){
  resetDay();
  const list=visible().filter(d=>progress(d).state===tabState).sort(byTime);
  return `<section class="box account">${profileHeader()}
- <div class="metrics"><b>${me.finished.length}<small>Серий</small></b><b>${Math.floor(me.seconds/3600)} ч ${Math.floor(me.seconds/60%60)} м<small>В плеере</small></b><b>${me.coins} ❄<small>Снежинок</small></b></div>
- <div class="bar"><button class="secondary" data-theme>${me.theme==='dark'?'☀ Светлая':'☾ Тёмная'} тема</button><button class="link" data-look>Образ Вики</button><button class="link" data-tree>Задания</button>${editor?'<button class="primary" data-studio>Студия редактора</button>':''}</div>
+ <progress class="level" max="50" value="${me.xp%50}" aria-label="Прогресс уровня"></progress><div class="metrics"><b>${me.finished.length}<small>Серий</small></b><b>${Math.floor(me.seconds/3600)} ч ${Math.floor(me.seconds/60%60)} м<small>В плеере</small></b><b>${me.coins} ❄<small>Снежинок</small></b></div>
+ <div class="bar"><button class="secondary" data-theme>${document.documentElement.dataset.theme==='dark'?'☀ Светлая':'☾ Тёмная'} тема</button><button class="link" data-auto-theme>Как в ВК</button><button class="link" data-posts>Мои публикации</button><button class="link" data-look>Образ Вики</button><button class="link" data-tree>Задания</button>${editor?'<button class="primary" data-studio>Студия редактора</button>':''}</div>
  <small>${online?'Каталог подключён':'Нет связи с каталогом'}</small>
  ${auth.person?'<details><summary>Код для назначения редактором</summary><code>'+auth.person+'</code> <button class="link" data-code>Копировать</button></details>':''}</section>
  ${heading('Мои дорамы')}<div class="filters">${statusNames.slice(1).map((n,i)=>`<button data-tab="${i+1}" aria-pressed="${i+1===tabState}">${n}</button>`).join('')}</div>
@@ -60,13 +60,13 @@ function gameRoom(){
  const now=new Date(),days=new Date(now.getFullYear(),now.getMonth()+1,0).getDate();
  const giftDays=Array.from({length:days},(_,i)=>today().slice(0,8)+String(i+1).padStart(2,'0'));
  const keys={open:'data-lucky',like:'data-lucky',chat:'data-viki',quiz:'data-quiz',gift:'data-present',guess:'data-guess',rate:'data-lucky',episode:'data-nav="catalog"'};
- show(`<div class="games">${titleBar(prefs.event?prefs.name||'Зимний фестиваль':'Задания Вики')}<p>${esc(prefs.greeting||'Каждое задание приносит 5 снежинок один раз в день. За подарок дня получишь 15!')}</p>
+ show(`<div class="games">${titleBar(festival()?prefs.name||'Зимний фестиваль':'Задания Вики')}<p>${esc(prefs.greeting||'Каждое задание приносит 5 снежинок один раз в день. За подарок дня получишь 15!')}</p>
  <div class="bar"><b>❄ <span data-balance>${me.coins}</span></b> · Дружба ур. ${level()}<button data-look class="link">Гардероб</button></div>
- ${prefs.event?`<div class="firBox"><img src="assets/tree.webp" alt="Моя ёлка">${me.toys.map(i=>`<span style="left:${[50,40,59,32,49,66][i]}%;top:${[14,38,38,64,64,64][i]}%">${decor[i]}</span>`).join('')}</div>
+ ${festival()?`<div class="firBox"><img src="assets/tree.webp" alt="Моя ёлка">${me.toys.map(i=>`<span style="left:${[50,40,59,32,49,66][i]}%;top:${[14,38,38,64,64,64][i]}%">${decor[i]}</span>`).join('')}</div>
  <small>Укрась ёлку · 10 ❄ за игрушку</small><div class="bar">${decor.map((x,i)=>`<button aria-label="Игрушка ${i+1}" data-toy="${i}" ${me.toys.includes(i)?'disabled':''}>${x}</button>`).join('')}</div>
  <h3>Адвент · ${now.toLocaleString('ru',{month:'long'})}</h3><div class="week">${giftDays.map(day=>`<button data-present ${day!==today()?'disabled':''}>${day.slice(8)}<br>${me.gifts.includes(day)?'✓':day===today()?'🎁':day>today()?'◇':'·'}</button>`).join('')}</div>
  <div class="bar"><button class="primary" data-wheel>Колесо удачи</button><button class="secondary" data-guess>Угадай дораму</button></div>`:''}
- ${earned.size>=4?'<button class="link" data-bonus>Тайный кинозал ›</button>':''}<h3>Задания на сегодня</h3><div class="quests">${Object.keys(tasks).filter(k=>(prefs.event||!['gift','guess'].includes(k))&&(k!=='episode'||visible().some(d=>d.videos?.length))).map(k=>`<button ${keys[k]} class="${me.daily.includes(k)?'lit':''}">${icon('star')}${tasks[k]}<span>${me.daily.includes(k)?'✓':'›'}</span></button>`).join('')}</div>
+ ${earned.size>=4?'<button class="link" data-bonus>Тайный кинозал ›</button>':''}<h3>Задания на сегодня</h3><div class="quests">${Object.keys(tasks).filter(k=>(festival()||!['gift','guess'].includes(k))&&(k!=='episode'||visible().some(d=>d.videos?.length))).map(k=>`<button ${keys[k]} class="${me.daily.includes(k)?'lit':''}">${icon('star')}${tasks[k]}<span>${me.daily.includes(k)?'✓':'›'}</span></button>`).join('')}</div>
  <button class="link" data-card>Новая карточка актёра · 20 ❄</button>${album()}<button class="link" data-secret>✦</button></div>`);
 }
 function drawActor(cost){
@@ -90,8 +90,9 @@ function wheel(){
  };
 }
 function guess(){
- const pool=visible(),choices=[];
+ const pool=visible().filter(d=>d.id<=160),choices=[];
  while(choices.length<Math.min(4,pool.length)){const d=sample(pool);if(!choices.includes(d))choices.push(d)}
+ if(!choices.length)return message('Сейчас нет дорам для игры');
  const right=sample(choices);
  show(`<div id="riddle">${titleBar('Угадай дораму')}<p>${esc(right.plot)}</p>${choices.map(d=>`<button class="answer" value="${d.id}">${esc(d.title)}</button>`).join('')}</div>`);
  $('#riddle').onclick=e=>{
@@ -105,7 +106,7 @@ let taps=0;
 document.addEventListener('click',async e=>{
  const b=e.target.closest('button');if(!b)return;
  const a=b.dataset;
- if('theme'in a){me.theme=me.theme==='dark'?'light':'dark';applyLook();saveMe();drawList()}
+ if('theme'in a){me.theme=document.documentElement.dataset.theme==='dark'?'light':'dark';paintTheme();saveMe();if(page==='profile')drawList()}
  if(a.tab){tabState=+a.tab;drawList()}
  if('lucky'in a)details(sample(visible()));
  if('look'in a)costume();

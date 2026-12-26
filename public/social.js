@@ -1,0 +1,108 @@
+'use strict';
+let vkTheme='';
+function paintTheme(){
+ const theme=['light','dark'].includes(me.theme)?me.theme:vkTheme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+ document.documentElement.dataset.theme=theme;
+ $('meta[name=theme-color]').content=theme==='dark'?'#0c1022':'#f6f7fc';
+ $('.themeBtn').textContent=theme==='dark'?'☼':'☾';
+}
+function watchAppearance(){
+ const apply=data=>{
+  const mode=data?.appearance||data?.scheme;
+  if(mode)vkTheme=/dark|space_gray/i.test(mode)?'dark':'light';
+  if(me)paintTheme();
+ };
+ if(vk){
+  apply({scheme:params.get('vk_scheme')});
+  vk.subscribe(({detail})=>{
+   if(detail?.type==='VKWebAppUpdateConfig'){
+    apply(detail.data);
+    const top=Number(detail.data?.insets?.top);
+    if(top>=0&&top<=160)document.documentElement.style.setProperty('--vkTop',top+'px');
+   }
+  });
+  init.then(ready=>ready&&bridgeRequest('VKWebAppGetConfig').then(apply).catch(()=>{}));
+ }
+ matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',()=>paintTheme());
+ let holiday=isHoliday();
+ const refresh=()=>{
+  if(holiday===isHoliday())return;
+  holiday=isHoliday();applyLook();document.body.classList.toggle('no-event',!festival());
+  cards.at(-1)[0]=festival()?'assets/winter.webp':'assets/feature-1.webp';
+  if(page==='home')navigate('home',true);
+  if(!festival()&&modal.querySelector('.games,.surprise'))modal.close();
+ };
+ setInterval(refresh,15000);document.addEventListener('visibilitychange',refresh);
+}
+function publication(row,mine=false){
+ const author=esc(row.author||'Зритель'),day=new Date(row.stamp).toLocaleDateString('ru-RU',{day:'numeric',month:'short',year:'numeric'});
+ const text=`<p>${esc(row.comment)}</p>`;
+ return `<article class="post" data-post="${row.id}">
+ ${mine?`<button class="link" data-open="${row.title}">${esc(movie(row.title)?.title||'К дораме')} ›</button>`:''}
+ <div class="byline"><img src="${portraits[row.portrait]||portraits[0]}" alt=""><div><b>${author}</b> ${row.stars?'<span class="stars">'+row.stars+' ★</span>':''}<br><small>${day} · ${row.kind==='review'?'Отзыв':'Комментарий'}${row.edited?' · изменено':''}${row.visible?'':' · На проверке'}</small></div></div>
+ ${row.parent?'<small>В ответ · '+esc(row.replied||'Запись недоступна')+'</small>':''}
+ ${row.spoiler?'<details><summary>Показать спойлер</summary>'+text+'</details>':text}
+ <div class="bar">${!mine&&row.visible?'<button class="link" data-post-action="reply">Ответить</button>':''}
+ ${row.mine&&!mine?'<button class="link" data-post-action="edit">Изменить</button>':''}
+ ${row.mine||editor?'<button class="link" data-post-action="remove">Удалить</button>':''}</div></article>`;
+}
+function reviews(d,kind='review'){
+ const box=d?$('#reviews'):$('#myPosts');
+ let seq=0,rows=[],mode='',target;
+ if(d)box.innerHTML=`<div class="filters tracks"><button data-feed="review">Отзывы</button><button data-feed="comment">Комментарии</button></div><div class="write"></div>`;
+ box.insertAdjacentHTML('beforeend','<section class="feed" aria-live="polite"></section>');
+ const feed=box.querySelector('.feed'),write=box.querySelector('.write');
+ function composePost(action='',row){
+  if(!write)return;
+  mode=action;target=row;
+  for(const button of box.querySelectorAll('[data-feed]'))button.setAttribute('aria-pressed',String(button.dataset.feed===kind));
+  const editing=mode==='edit',reply=mode==='reply';
+  write.innerHTML=`<form class="form" id="feedback">
+  ${mode?'<b>'+(editing?'Редактирование':'Ответ · '+esc(row.author||'Зритель'))+'</b>':''}
+  <label>Имя для публикации<input name="author" required maxlength="32" autocomplete="off" value="${esc((editing&&row.author)||account?.name||'Зритель')}"></label>
+  <textarea name="body" required maxlength="1000" aria-label="Текст" placeholder="${reply?'Твой ответ':kind==='review'?'Что запомнилось после просмотра?':'Начни обсуждение'}">${editing?esc(row.comment):''}</textarea>
+  <div class="bar"><label><input name="spoiler" type="checkbox" ${editing&&row.spoiler?'checked':''}> Есть спойлер</label>
+  <button class="primary">${editing?'Сохранить':'На проверку'}</button>${mode?'<button type="button" class="link" data-cancel-post>Отмена</button>':''}</div>
+  <small>После проверки будут видны имя, текст и оценка.${account?'':' Гостевой записью можно управлять только на этом устройстве.'}</small></form>`;
+  const form=write.querySelector('form');
+  if(mode)form.elements.body.focus();
+  form.onsubmit=async e=>{
+   e.preventDefault();const button=form.querySelector('button'),data=new FormData(form);
+   button.disabled=true;
+   try{
+    await rpc(editing?'revise':'feedback',{id:d.id,entry:editing?row.id:undefined,parent:reply?row.id:undefined,kind,author:data.get('author').trim(),text:data.get('body').trim(),portrait:account?.portrait||0,spoiler:data.has('spoiler')});
+    if(form.isConnected){if(reply)kind='comment';composePost();load();message('Запись отправлена на проверку')}
+   }catch(err){message(err.message)}finally{button.disabled=false}
+  };
+ }
+ async function load(append=false){
+  const n=++seq;
+  if(!append){rows=[];feed.textContent='Загрузка…'}
+  const more=feed.querySelector('button[data-post-more]');if(more)more.disabled=true;
+  try{
+   const result=await rpc(d?'reviews':'myPosts',{id:d?.id,kind,offset:rows.length});
+   if(n!==seq||!feed.isConnected)return;
+   rows=rows.concat(result);
+   feed.innerHTML=rows.length?rows.map(r=>publication(r,!d)).join(''):'<p class="hint">'+(d?'Здесь пока нет публикаций.':'Твои отзывы и комментарии появятся здесь.')+'</p>';
+   if(result.length===50)feed.insertAdjacentHTML('beforeend','<button data-post-more class="secondary">Показать ещё</button>');
+  }catch{if(n===seq)feed.innerHTML='<button data-post-retry class="link">Не удалось загрузить. Повторить</button>'}
+ }
+ box.onclick=async e=>{
+  const b=e.target.closest('button');if(!b)return;
+  const a=b.dataset;
+  if(a.feed){if(kind!==a.feed){kind=a.feed;composePost();load()}return}
+  if('postMore'in a)return load(true);
+  if('postRetry'in a)return load();
+  if('cancelPost'in a)return composePost();
+  if(!a.postAction)return;
+  const row=rows.find(x=>x.id===+b.closest('[data-post]').dataset.post);if(!row)return;
+  if(a.postAction!=='remove')return composePost(a.postAction,row);
+  if(!confirm('Удалить эту запись?'))return;
+  try{await rpc('remove',{id:row.id});if(target===row)composePost();load()}catch{message('Не удалось удалить запись')}
+ };
+ composePost();load();
+}
+document.addEventListener('click',e=>{
+ if(e.target.closest('[data-posts]')){show(titleBar('Мои публикации')+'<section id="myPosts"></section>');reviews(null)}
+ if(e.target.closest('[data-auto-theme]')){me.theme='auto';paintTheme();saveMe();drawList();message('Тема следует за ВК или устройством')}
+});

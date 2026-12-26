@@ -15,8 +15,10 @@ function affinity(d,seed){
  return d.genre.split(', ').filter(x=>seed.genre.split(', ').includes(x)).length*3+castOf(seed).filter(x=>castOf(d).includes(x)).length*5+(d.country===seed.country);
 }
 function suggest(seed){
- const pool=visible(),favs=seed?[seed]:pool.filter(d=>saved.has(d.id)||[1,3].includes(progress(d).state)||ratings.some(x=>x.title===d.id&&x.mine>=4));
- const score=d=>favs.reduce((n,f)=>n+affinity(d,f),0);
+ const pool=visible(),liked=new Set(ratings.filter(x=>x.mine>=4).map(x=>x.title)),favs=seed?[seed]:pool.filter(d=>saved.has(d.id)||[1,3].includes(progress(d).state)||liked.has(d.id));
+ const points=new Map(),keys=d=>[d.country,...d.genre.split(', ').map(g=>'g'+g),...castOf(d).map(n=>'a'+n)];
+ for(const f of favs)for(const k of keys(f))points.set(k,(points.get(k)||0)+(k[0]==='g'?3:k[0]==='a'?5:1));
+ const scores=new Map(pool.map(d=>[d,keys(d).reduce((n,k)=>n+(points.get(k)||0),0)])),score=d=>scores.get(d);
  return pool.filter(d=>!favs.includes(d)&&(seed||![3,4].includes(progress(d).state))).sort((a,b)=>score(b)-score(a)||b.year-a.year).slice(0,10);
 }
 function rail(list,subtitle=d=>d.year+' · '+d.genre,top=false){
@@ -35,12 +37,12 @@ function homeRows(){
  heading('Топ-10 недели','<button class="link" data-nav="catalog">Каталог ›</button>')+
  '<p class="note">'+(hits.length?'По открытиям за 7 дней'+(hits.length<10?' · остальные места выбрала редакция':''):'Выбор редакции · собираем первые просмотры')+'</p>'+
  rail(top,d=>hits.includes(d)?'Открытий за неделю · '+popular.find(h=>h.title===d.id).n:d.country,true)+
- heading('Новые серии')+(latest.length?rail(latest.slice(0,12),d=>episodeLabel(fresh(d))+' · '+fresh(d).voice):'<div class="box slim">Здесь появятся серии, когда редакция добавит видео из ВК.</div>')+
+ (latest.length?heading('Новые серии')+rail(latest.slice(0,12),d=>episodeLabel(fresh(d))+' · '+fresh(d).voice):'')+
  heading('Для тебя','<button class="link" data-quiz>Дорамометр ›</button>')+
  '<p class="note">'+(saved.size||Object.keys(me.history).length||ratings.some(r=>r.mine>=4)?'По твоим избранным дорамам, оценкам и просмотрам':'Начни с новинок или отметь любимые дорамы')+'</p>'+rail(suggest())+
  heading('Недавно добавили','<button data-nav="new100">Подборка 100 ›</button>')+rail(pool.slice(-10).reverse())+
  heading('Подборки','<button data-nav="collections">Все подборки ›</button>')+shelves(collections.slice(0,3))+
- winterHeading()+posters(winterPicks());
+ (festival()?winterHeading()+posters(winterPicks()):'');
 }
 let playing,apiLoader;
 function stopVideo(){
@@ -54,7 +56,8 @@ function episodes(d){
 }
 function following(d,v){
  const later=episodes(d).filter(x=>x.season>v.season||x.season===v.season&&x.episode>v.episode);
- return later.find(x=>x.voice===v.voice&&x.season===later[0].season&&x.episode===later[0].episode)||later[0];
+ const group=later.filter(x=>x.season===later[0].season&&x.episode===later[0].episode);
+ return group.find(x=>typeOfVideo(x)===typeOfVideo(v)&&x.voice===v.voice)||group.find(x=>typeOfVideo(x)===typeOfVideo(v))||group[0];
 }
 function mark(d,state,v=null,time=0){
  const p=progress(d);
@@ -64,9 +67,9 @@ function mark(d,state,v=null,time=0){
 function finish(d,v,auto){
  const next=following(d,v);
  me.finished=uniq([...me.finished,d.id+'/'+v.season+'/'+v.episode]);
- quest('episode');mark(d,next?1:3,next||v,0);
+ quest('episode');mark(d,next||d.count>v.episode?1:3,next||v,0);
  stopVideo();renderEpisodes(d,next||v);
- if(next&&auto&&me.auto)playVideo(d,next);
+ if(next&&auto&&me.auto&&typeOfVideo(next)===typeOfVideo(v))playVideo(d,next);
  else message(next?'Следующая серия готова':'Все доступные серии просмотрены');
 }
 function videoAPI(){
@@ -83,6 +86,14 @@ async function playVideo(d,v){
  const frame=host.querySelector('iframe'),session=playing={frame};
  $('#done').onclick=()=>finish(d,v,false);
  host.scrollIntoView({block:'nearest'});
+ if(src.kodik){
+  frame.title='Kodik · '+d.title;
+  frame.setAttribute('sandbox','allow-scripts allow-same-origin allow-forms allow-presentation');
+  host.querySelector('a').textContent='Открыть в Kodik ↗';
+  $('#playInfo').textContent='После просмотра отметь серию, чтобы перейти к следующей.';
+  frame.src=src.embed;mark(d,1,v);rpc('visit',{id:d.id,kind:'play'}).catch(()=>{});
+  return;
+ }
  const api=videoAPI();
  frame.src=src.embed.replace('vkvideo.ru','vk.com')+'&js_api=1&autoplay=1&t='+start;
  let started=false,previous=null,wall=0;
@@ -106,19 +117,46 @@ async function playVideo(d,v){
   player.on('ended',()=>{if(playing===session)finish(d,v,true)});
  }catch{if(playing===session)$('#playInfo').textContent='Автопереход недоступен. Отметь серию вручную.'}
 }
+function loadEpisodes(d){
+ const host=$('#series');
+ renderEpisodes(d);
+ if(!auth.kodik||d.id>1894)return;
+ const info=document.createElement('small');info.textContent='Ищу серии на Kodik…';host.append(info);
+ rpc('kodik',{id:d.id}).then(({videos})=>{
+  if(!host.isConnected||!modal.open)return;if(playing){info.remove();return}
+  info.remove();
+  const manual=d.videos||[],links=new Set(manual.map(v=>v.url));
+  const extra=videos.filter(v=>!links.has(v.url)&&videoSource(v.url).kodik);
+  if(extra.length)renderEpisodes({...d,videos:manual.concat(extra)},manual.find(v=>v.url===host.dataset.selected));
+ }).catch(()=>{info.textContent='Поиск Kodik временно недоступен.'});
+}
 function renderEpisodes(d,selected){
  const list=episodes(d),host=$('#series');
- if(!list.length){host.innerHTML='<small>Редакция пока не добавила видео.</small>';return}
- const p=progress(d),v=selected||list.find(x=>x.url===p.url)||list[0];
- const seasons=list.filter(x=>x.season===v.season),voices=seasons.filter(x=>x.episode===v.episode);
- host.innerHTML=`<div class="bar"><select aria-label="Сезон">${uniq(list.map(x=>x.season)).map(n=>opt(n,v.season,'Сезон '+n)).join('')}</select><select aria-label="Серия">${uniq(seasons.map(x=>x.episode)).map(n=>opt(n,v.episode,'Серия '+n)).join('')}</select><select aria-label="Озвучка">${voices.map(x=>opt(x.voice,v.voice)).join('')}</select></div>
- <div class="bar"><button class="primary" id="watch">▶ ${p.url===v.url&&p.time?'С '+clock(p.time):esc(v.name)}</button><label><input id="auto" type="checkbox" ${me.auto?'checked':''}> Автопереход</label></div><div id="screen"></div>`;
+ if(!list.length){host.innerHTML='<p class="hint">Для просмотра в приложении пока нет доступных серий.</p>';return}
+ const p=progress(d),first=list.filter(x=>x.season===list[0].season&&x.episode===list[0].episode);
+ const v=selected||list.find(x=>x.url===p.url)||first.find(x=>typeOfVideo(x)===me.track)||first[0];
+ const seasons=list.filter(x=>x.season===v.season),versions=seasons.filter(x=>x.episode===v.episode),track=typeOfVideo(v);
+ const voices=versions.filter(x=>typeOfVideo(x)===track),kodik=videoSource(v.url).kodik;
+ host.dataset.selected=v.url;
+ host.innerHTML=`<p class="hint">Доступно серий · ${uniq(list.map(x=>x.season+'/'+x.episode)).length}</p><div class="bar"><select aria-label="Сезон">${uniq(list.map(x=>x.season)).map(n=>opt(n,v.season,'Сезон '+n)).join('')}</select><select aria-label="Серия">${uniq(seasons.map(x=>x.episode)).map(n=>opt(n,v.episode,'Серия '+n)).join('')}</select></div>
+ <div class="filters tracks">${Object.entries(trackNames).filter(([k])=>k!=='original'||versions.some(x=>typeOfVideo(x)===k)).map(([k,t])=>`<button data-mode="${k}" aria-pressed="${k===track}" ${versions.some(x=>typeOfVideo(x)===k)?'':'disabled'}>${t}</button>`).join('')}</div>
+ ${me.track&&me.track!==track?'<small>Предпочитаемый перевод для этой серии недоступен.</small>':''}
+ <div class="bar"><select aria-label="Студия перевода">${voices.map(x=>opt(x.url,v.url,x.voice+' · '+(videoSource(x.url).kodik?'Kodik':'VK Видео'))).join('')}</select>
+ <button class="primary" id="watch">▶ ${p.url===v.url&&p.time&&!kodik?'С '+clock(p.time):esc(v.name)}</button>${kodik?'':`<label><input id="auto" type="checkbox" ${me.auto?'checked':''}> Автопереход</label>`}</div><div id="screen"></div>`;
  const [s,e,a]=host.querySelectorAll('select');
  s.onchange=e.onchange=a.onchange=ev=>{
-  const pool=list.filter(x=>x.season==s.value&&(ev.target===s||x.episode==e.value));
-  stopVideo();renderEpisodes(d,pool.find(x=>x.voice===a.value&&x.episode===pool[0].episode)||pool[0]);
+  let pool=list.filter(x=>x.season==s.value&&(ev.target===s||x.episode==e.value));
+  pool=pool.filter(x=>x.episode===pool[0].episode);
+  const preferred=pool.filter(x=>typeOfVideo(x)===(me.track||track));
+  const next=ev.target===a?voices.find(x=>x.url===a.value):preferred.find(x=>x.voice===v.voice)||preferred[0]||pool[0];
+  stopVideo();renderEpisodes(d,next);
  };
- $('#auto').onchange=ev=>{me.auto=ev.target.checked;saveMe()};
+ for(const btn of host.querySelectorAll('[data-mode]'))btn.onclick=()=>{
+  me.track=btn.dataset.mode;saveMe();
+  if(me.track===track)return;
+  stopVideo();renderEpisodes(d,versions.find(x=>typeOfVideo(x)===me.track));
+ };
+ if($('#auto'))$('#auto').onchange=ev=>{me.auto=ev.target.checked;saveMe()};
  $('#watch').onclick=()=>playVideo(d,v);
 }
 function voteView(d){
@@ -132,52 +170,45 @@ function voteView(d){
   }catch{message('Не удалось сохранить оценку')}
  };
 }
-async function reviews(d){
- const box=$('#reviews');
- try{
-  const comments=await rpc('reviews',{id:d.id});
-  box.innerHTML=comments.map(r=>`<div class="box"><small>${r.kind==='review'?'Отзыв':'Комментарий'} · ${new Date(r.stamp).toLocaleDateString('ru')} ${r.visible?'':'· На проверке'}</small><p>${esc(r.comment)}</p>${r.mine||editor?'<button class="link" data-remove="'+r.id+'">Удалить</button>':''}</div>`).join('')||'<small>Пока нет записей. Поделись впечатлениями без спойлеров.</small>';
-  box.onclick=async e=>{if(e.target.dataset.remove)try{await rpc('remove',{id:+e.target.dataset.remove});if(box.isConnected)reviews(d)}catch{message('Удалить запись не удалось')}};
- }catch{box.textContent='Обсуждение временно недоступно'}
-}
 function openMovie(d,result){
  show(`<div class="film"><div class="still" style="--still:url(${coverHero(d)})"><img src="${art(d)}" alt=""><div><small>${result?'Твоя дорама на вечер':esc(d.original)}</small>${titleBar(d.title)}<p>${d.year} · ${esc(d.country)}<br>${esc(d.genre)}</p></div></div>
  <div class="bar"><select aria-label="Статус" id="myState">${statusNames.map((x,i)=>opt(i,progress(d).state||0,x)).join('')}</select><button class="secondary" data-like="${d.id}"></button><button class="circle" aria-label="Поделиться" data-share="${d.id}">${icon('share')}</button>${editor?'<button class="link" data-edit="'+d.id+'">Изменить</button>':''}</div>
  ${result?'<p>'+esc(d.why)+'</p><div class="links"><button class="link" data-quiz>Пройти заново</button><button class="link" data-next>Ещё вариант ›</button></div>':''}
  <div class="bar" id="stars"></div><p>${esc(d.plot)}</p>
- <h3>VK Видео</h3><section id="series"></section>
+ <div class="bar refs">${officialLinks(d)}</div>
+ <div class="playerBox"><h3>Серии и перевод</h3>${d.count?'<small>Серий по каталогу · '+d.count+'</small>':''}<section id="series"></section>
+ ${d.viki?'<small>На Viki доступность и языки зависят от региона.</small>':''}</div>
  <h3>В ролях</h3><div class="bar people">${castOf(d).map(actorChip).join('')}</div>
  <h3>Похожие дорамы</h3>${rail(suggest(d).slice(0,6))}
- <h3>Обсуждение</h3><form id="feedback" class="form"><textarea required maxlength="1000" placeholder="Напиши о дораме без спойлеров" aria-label="Текст"></textarea><div class="bar"><select aria-label="Вид записи"><option value="review">Отзыв</option><option value="comment">Комментарий</option></select><button class="primary">На проверку</button></div></form><section id="reviews">Загрузка…</section></div>`);
- modal.dataset.titleId=d.id;refreshHearts();voteView(d);reviews(d);renderEpisodes(d);quest('open');
+ <h3>Обсуждение</h3><section id="reviews">Загрузка…</section></div>`);
+ modal.dataset.titleId=d.id;refreshHearts();voteView(d);reviews(d);loadEpisodes(d);quest('open');
  $('#myState').onchange=e=>{mark(d,+e.target.value);message('Статус сохранён')};
- $('#feedback').onsubmit=async e=>{
-  e.preventDefault();const f=e.target;f.querySelector('button').disabled=true;
-  try{await rpc('feedback',{id:d.id,text:f.querySelector('textarea').value.trim(),kind:f.querySelector('select').value});if(f.isConnected){f.reset();reviews(d);message('Запись отправлена на проверку')}}
-  catch(err){message(err.message)}finally{f.querySelector('button').disabled=false}
- };
  rpc('visit',{id:d.id,kind:'open'}).catch(()=>{});
 }
 function photoFor(n){
- const d=visible().find(d=>Object.hasOwn(d.photos||{},n)&&d.photos[n]);
- return d?mediaURL(d.photos[n]):'';
+ const d=dramas.find(d=>available(d)&&d.photos&&Object.hasOwn(d.photos,n)&&d.photos[n]);
+ const file=actorIndex.get(n)?.[1];return d?mediaURL(d.photos[n]):file?mdlImage(file):'';
 }
 function actorChip(n){
  const pic=photoFor(n);
- return `<button data-cast="${esc(n)}">${pic?'<img alt="" src="'+pic+'">':'<i>'+esc(n[0])+'</i>'}${esc(n)}</button>`;
+ return `<button data-cast="${esc(n)}">${pic?'<img data-actor="'+esc(n)+'" alt="" src="'+pic+'">':'<i>'+esc(n[0])+'</i>'}${esc(n)}</button>`;
 }
 async function actorPage(n){
- const list=visible().filter(d=>castOf(d).includes(n)),pic=photoFor(n);
- show(`<div class="portrait">${pic?'<img alt="" src="'+pic+'">':''}</div>${titleBar(n)}<p class="hint">В каталоге · ${labelCount(list.length)}</p>${list.map(d=>smallPick(d)).join('')}`);
- refreshHearts();if(pic)return;
- const node=$('.portrait');
- try{
-  const url='https://ru.wikipedia.org/w/api.php?origin=*&action=query&format=json&prop=pageimages%7Cpageterms&piprop=thumbnail&pithumbsize=320&pilicense=free&redirects=1&titles='+encodeURIComponent(n+'|'+n+' (актёр)|'+n+' (актриса)');
-  const data=await (await fetch(url,{credentials:'omit'})).json();
-  const person=Object.values(data.query.pages).find(p=>p.thumbnail&&/акт[её]р|актрис/i.test(p.terms?.description?.join(' ')));
-  if(person&&new URL(person.thumbnail.source).origin==='https://upload.wikimedia.org'){
-   node.innerHTML=`<img src="${esc(person.thumbnail.source)}" alt=""><a class="link" target="_blank" rel="noopener" href="https://ru.wikipedia.org/?curid=${Number(person.pageid)}">Фото и авторство · Википедия ↗</a>`;
-  }
- }catch{}
+ const list=visible().filter(d=>castOf(d).some(x=>personKey(x)===personKey(n))),pic=photoFor(n);
+ const [name,,slug,birth,localName,place]=actorIndex.get(n)||[];
+ list.sort((a,b)=>a.year-b.year);
+ const intro=[name!==n?name||actorArticles.get(n):'',localName].filter(Boolean).join(' · ');
+ const geography=uniq(list.map(d=>d.country)).join(', ');
+ const first=list[0],last=list.at(-1);
+ const appearances=new Map();
+ for(const role of list)for(const peer of castOf(role))if(personKey(n)!==personKey(peer))appearances.set(peer,(appearances.get(peer)||0)+1);
+ const [peer,times]=[...appearances].sort((a,b)=>b[1]-a[1])[0]||[];
+ const bio=first?`${esc(n)} — в актёрском составе ${list.length>1?'сериалов':'сериала'} «${esc(first.title)}» (${first.year})${list.length>1?' и «'+esc(last.title)+'» ('+last.year+')':''}. ${times>1?'Совместных работ с '+esc(peer)+' в каталоге — '+times+'. ':''}Производство · ${esc(geography)}.`:'';
+ show(`<section class="actorCard"><div class="portrait">${pic?'<img data-actor="'+esc(n)+'" alt="" src="'+pic+'">':''}</div><div>${titleBar(n)}<small>${esc(intro)}</small>
+ ${birth?'<p>Дата рождения · '+esc(new Date(birth).toLocaleDateString('ru-RU',{timeZone:'UTC',dateStyle:'long'}))+'</p>':''}
+ ${place?'<small>Место рождения · '+esc(place)+'</small>':''}
+ <p class="bio">${bio}</p>${slug?'<a class="link" target="_blank" rel="noopener noreferrer" href="https://mydramalist.com/people/'+esc(slug)+'">Профиль на MyDramaList ↗</a>':''}</div></section>
+ <h3>Фильмография · ${list.length}</h3>${list.reverse().map(d=>smallPick(d)).join('')}`);
+ refreshHearts();
+ moreAbout(n,list,$('.actorCard'),pic,birth);
 }
-

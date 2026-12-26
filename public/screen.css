@@ -1,0 +1,66 @@
+html[data-theme=dark][data-season="1"]{--bg:#0c1022;--panel:#191f39;--lilac:#d1bbff;--muted:#bbc3e2}
+html[data-theme=light]{--bg:#f6f7fc;--panel:#fff;--stroke:#dadff0;--muted:#515975;--lilac:#623c9a;--ink:#131936}
+body{padding-top:max(env(safe-area-inset-top),var(--vkTop,0px));background:radial-gradient(ellipse at 70% 8%,#8d79ee18,transparent 58vh),var(--bg)}
+html[data-theme] body header{background:transparent}
+header .search{margin:0}header .themeBtn{margin-left:auto;font-size:1.55rem;flex:none}
+header .circle,.fox{border:1px solid var(--stroke)}
+.hero,.poster span,.rail img,.account,.playerBox{box-shadow:0 12px 32px #0f173013}
+.hero{outline:1px solid #ffffff20;outline-offset:-1px}
+.hero .slide{color:white}
+.hero .tag{background:#121c3b75;border:1px solid #ffffff38;padding:7px 12px;border-radius:20px;color:#ffe4b2}
+.hero .glass{color:white;background:#10132b99}
+.rail img,.poster span,.still img{aspect-ratio:2/3;background:var(--panel)}
+.rail button{flex-basis:clamp(139px,15.4%,205px)}
+.rail small,.poster small,.rail b,.poster b{overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow-wrap:anywhere}
+.rail small,.poster small{-webkit-line-clamp:1}
+.mascot{aspect-ratio:1;align-items:center;justify-items:center;transform-origin:50% 92%;animation:vikiBreath 5.4s ease-in-out infinite;will-change:transform}
+.mascot img:first-child,.fox img,.intro .mascot img{object-fit:contain;aspect-ratio:1;height:auto;opacity:1;animation:none!important;transition:none}
+@keyframes vikiBreath{0%,100%{transform:translate3d(0,0,0) rotate(-1deg)}50%{transform:translate3d(0,-3px,0) rotate(1deg)}}
+.level{height:6px;border:0;width:100%;margin:16px auto;accent-color:#9060df;display:block;border-radius:8px;overflow:hidden}
+.account{background:linear-gradient(120deg,#8865d61c,transparent),var(--panel);border-radius:24px;padding:clamp(14px,3vw,32px)}
+.byline{display:flex;align-items:center;gap:12px}
+.byline img{width:44px;height:44px;object-fit:contain;border-radius:50%;background:#a694e42a}
+.byline div,.still div,.actorCard div,.post{min-width:0;overflow-wrap:anywhere}
+.post{padding:18px 0;border-bottom:1px solid var(--stroke)}.post p{white-space:pre-wrap}
+.stars{font-weight:800;color:var(--lilac)}
+.tracks{gap:6px;margin:12px 0}
+.tracks button:disabled{opacity:.52;text-decoration:line-through;cursor:default}
+.playerBox,.write{border-radius:18px;padding:16px;margin:16px 0;background:var(--bg);border:1px solid var(--stroke)}
+.playerBox h3{margin:0 0 12px}
+#series select{min-width:0;max-width:100%;flex:auto}
+#screen iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:10px}
+.refs{gap:16px}
+.more{margin:26px auto;display:flex}
+.actorCard{display:flex;gap:18px;align-items:flex-start}
+.actorCard .portrait{flex:0 0 28%}.portrait:empty{display:none}
+.actorCard img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.actorCard h2{margin-top:0;padding-right:2rem}.byline small{line-height:1.55}.actorCard .link{white-space:normal}.write label:has(input[type=checkbox]){display:flex;align-items:center;gap:6px;white-space:nowrap}
+[data-theme=light] :is(.playerBox,.write,.post,.actorCard,.account,.passport,.film){color:var(--ink)}
+[data-theme=light] :is(.link,.refs a,.row button,.trail){color:#623c9a}
+[data-theme=light] :is(input:not([type=checkbox],[type=radio]),select,textarea,.box,.filters button:not([aria-pressed=true]),.activity button){background:var(--panel);color:var(--ink);border-color:var(--stroke)}
+[data-theme=light] .hero :is(.controls button,.frost,.tag),[data-theme=light] .still :is(p,h2){color:#fff}
+[data-theme=light] .hero .tag{color:#ffe4b2}
+[data-theme=light] .hero .primary{background:#f5eaff;color:#291744}
+[data-theme=light] .hero .primary:hover{background:#fff}
+[data-theme=light] :is(.rail small,.poster small,.note,.hint,.activity small){color:var(--muted)}
+[data-theme=light] .ranked strong{color:white}
+:focus-visible{outline:3px solid #9684fa;outline-offset:3px}
+@media(min-width:691px) and (max-width:1160px){header{gap:1vw}nav{gap:1.35vw}nav button svg{display:none}.brand{font-size:1.8vw}header .fox{padding:0;font-size:0;width:44px}.fox .mascot{width:44px}}
+@media(max-width:690px){
+ header{gap:8px}header .circle{width:40px}header .fox{padding:0;font-size:0;width:43px}.fox .mascot{width:44px}
+ nav{border-top-color:var(--stroke);box-shadow:0 -8px 26px #0a102111}
+ nav button[aria-current]{background:#9982ee21;border-radius:13px}
+ .slide .tag{padding:5px 9px}
+ .rail button{flex-basis:35%}
+ .film .rail button{flex-basis:40%}
+ .bar.refs{gap:6px 14px}
+ .account,.playerBox,.write{padding:12px}
+ .actorCard{gap:12px}.actorCard p{font-size:.87rem}
+ .still{gap:12px;padding:45px 12px 14px}.still h2{font-size:1.45rem}
+ .people button{font-size:.85rem;padding:6px 10px}
+ .tracks button{padding:9px 13px}
+ .filters{max-width:100%}.filters button{max-width:100%;white-space:normal}
+ .intro .mascot{width:62px}#screen{margin-inline:-8px}
+}
+@media(max-width:370px){header{gap:5px}.brand{font-size:.97rem}.brand img{width:28px}header .circle{width:35px}}
+@media(prefers-reduced-motion:reduce){*,*::after,*::before{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

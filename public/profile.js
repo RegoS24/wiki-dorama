@@ -81,6 +81,7 @@ async function flushProfile(){
  return profileFlight;
 }
 function installProfile(acc,data,version){
+ if(account?.key!==acc.key)ratings=ratings.map(r=>({...r,mine:0}));
  account=Object.assign(acc,{name:data.name,portrait:data.portrait,version,pending:false,conflict:false,label:'Синхронизировано'});
  me=data.me;saved=new Set(data.likes);dirty=true;
  earned.clear();
@@ -88,7 +89,7 @@ function installProfile(acc,data,version){
   snow=data.holiday.snow;paused=data.holiday.paused;
   for(const k of data.holiday.earned)earned.add(k);
  }
- tabState=1;applyLook();resetDay();updateViewer();refreshHearts();
+ tabState=1;applyLook();resetDay();updateViewer();refreshHearts();loadCatalog(true);
  if(page!=='profile')drawList();
 }
 async function reloadProfile(acc){
@@ -123,10 +124,10 @@ async function connectProfile(tryVK=false){
   if(vk){
    if(tryVK)await bridgeRequest('VKWebAppInit');
    else if(!await init)throw Error();
-   const user=await bridgeRequest('VKWebAppGetUserInfo');
+   try{const user=await bridgeRequest('VKWebAppGetUserInfo');
    if(!user?.id||!user.first_name||params.get('vk_user_id')&&String(user.id)!==params.get('vk_user_id'))throw Error();
    vkViewer={first_name:user.first_name,photo_100:/^https:\/\//.test(user.photo_100)?user.photo_100:''};
-   updateViewer();
+   updateViewer()}catch{sessionMessage='ВК не передал имя. Можно войти по личному коду.'}
    try{
     const r=await bridgeRequest('VKWebAppStorageGet',{keys:[profileSlot]});
     code=r.keys.find(x=>x.key===profileSlot)?.value||'';
@@ -134,7 +135,7 @@ async function connectProfile(tryVK=false){
   }else{try{code=localStorage.getItem(rememberKey())||''}catch{}}
   if(code){
    const acc=await accountKeys(code),r=await reloadProfile(acc);
-   acc.linked=!!vk;
+   acc.linked=!!vk;sessionMessage='';
    installProfile(acc,r.data,r.version);
   }
  }catch(e){
@@ -148,12 +149,13 @@ async function connectProfile(tryVK=false){
 function logoutProfile(deleted=false){
  clearTimeout(profileTimer);profileTimer=null;
  try{localStorage.removeItem(rememberKey())}catch{}
+ ratings=ratings.map(r=>({...r,mine:0}));
  account=null;vkViewer=null;sessionMessage='';dirty=false;tabState=1;
  saved=decode(JSON.stringify(local('',[])));conversation=[];matches=[];pointer=0;earned.clear();
  const state=local('_winter_'+season(new Date()),{});
  snow=state.snow??!motion.matches;paused=state.paused??motion.matches;
  for(const k of state.earned||[])earned.add(k);
- startProfile();updateViewer();refreshHearts();if(modal.open)modal.close();
+ startProfile();updateViewer();refreshHearts();loadCatalog(true);if(modal.open)modal.close();
  message(deleted?'Профиль удалён':'Выход выполнен');
 }
 
@@ -167,7 +169,7 @@ function profileHeader(){
  <div class="accessArea">
  ${account?`<div class="bar"><button class="secondary" data-account="edit">Изменить профиль</button><button class="link" data-account="code">Личный код</button><button class="link" data-account="sync">Синхронизация</button><button class="link" data-account="logout">Выйти</button></div><small id="syncState">${esc(account.label)}</small>`:
  loginBusy?'<small>Проверяю сохранённый профиль…</small>':`<div class="bar">${vkViewer?'':vkButton}
- <button class="primary" data-account="new">${vkViewer?'Сохранить профиль':'Создать профиль'}</button>
+ <button class="primary" data-account="new">${vkViewer?'Продолжить с ВК':'Создать профиль'}</button>
  <button class="link" data-account="login">Войти по коду</button>${vkViewer?'<button class="link" data-account="logout">Выйти</button>':''}</div>
  <small>${vkViewer?'Сохрани имя, аватар и прогресс, чтобы открыть профиль на другом устройстве.':vk?'Пока прогресс хранится на этом устройстве.':'Вход через ВК откроет мини-приложение. Для входа здесь создай профиль или введи личный код.'}</small>`}
  ${sessionMessage?'<p role="status">'+esc(sessionMessage)+'</p>':''}</div>`;
@@ -196,7 +198,7 @@ function editAccount(mode){
  `<label>Твоё имя или ник<input required name="nick" autocomplete="nickname" maxlength="32" placeholder="Например, Сора" value="${esc(account?.name||vkViewer?.first_name||'')}"></label>
  <fieldset class="faces"><legend>Выбери аватар</legend>${choices.map(([url,i])=>`<label><input type="radio" name="face" value="${i}" ${i===idx||idx===-1&&!vkViewer?.photo_100&&i===0?'checked':''} aria-label="${i<0?'Фото ВК':'Вики '+(i+1)}"><img alt="" src="${esc(url)}"></label>`).join('')}</fieldset>
  ${edit?'':'<p>Скопирую в профиль избранное, историю просмотра, награды и настройки. Для входа на другом устройстве ты получишь личный код.</p>'}`}
- ${edit?'':vk&&!vkViewer?'':`<label class="remember"><input type="checkbox" name="remember" ${vk?'':'checked'}>${vk?'Сохранить код в хранилище ВК для автовхода':'Запомнить на этом устройстве'}</label>`}
+ ${edit?'':vk&&!vkViewer?'':`<label class="remember"><input type="checkbox" name="remember" checked>${vk?'Сохранить код в хранилище ВК для автовхода':'Запомнить на этом устройстве'}</label>`}
  <button class="primary">${login?'Войти':edit?'Сохранить':'Создать профиль'}</button>
  ${edit?'<button type="button" class="link danger" data-account="delete">Удалить профиль</button>':''}</form>`);
  const form=$('#profileForm');
@@ -237,7 +239,7 @@ function codeDialog(first=false){
  $('#copyAccess').onclick=async()=>{try{await navigator.clipboard.writeText(code);message('Код скопирован')}catch{message('Выдели код и скопируй вручную')}};
 }
 function syncDialog(){
- accountDialog('Синхронизация',`<p>${esc(account.label)}. В облаке хранятся имя, выбор аватара, избранное, история просмотра, коллекция и настройки. Отзывы, оценки и права редактора привязаны к устройству.</p>
+ accountDialog('Синхронизация',`<p>${esc(account.label)}. В облаке хранятся имя, выбор аватара, избранное, история просмотра, коллекция и настройки. Оценки и публикации, сделанные в профиле, доступны после входа. Гостевые записи и права редактора остаются на устройстве.</p>
  ${account.conflict?'<p>На другом устройстве есть изменения. Выбери, какую версию оставить. Данные второй версии будут заменены.</p><div class="bar"><button class="secondary" data-account="remote">Из облака</button><button class="secondary" data-account="local">С этого устройства</button></div>':'<button class="primary" data-account="refresh">Обновить сейчас</button>'}`);
 }
 function leaveDialog(remove){

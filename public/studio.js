@@ -32,17 +32,22 @@ function tools(){
  const {roles,comments,stats}=report;
  return `<div class="studio">${titleBar(auth.owner?'Студия создателя':'Студия редактора')}
  <div class="bar"><button class="primary" data-edit="0">+ Тайтл</button><button class="secondary" data-settings>Главная и события</button></div>
- <details><summary>Обсуждения · ${comments.length} на проверке</summary>${comments.map(c=>`<div class="box"><b>${esc(movie(c.title)?.title)} · ${c.kind==='review'?'Отзыв':'Комментарий'}</b><p>${esc(c.comment)}</p><div class="bar"><button class="link" data-approve="${c.id}">Одобрить</button><button class="link" data-reject="${c.id}">Удалить</button></div></div>`).join('')}</details>
+ <details><summary>Обсуждения · ${comments.length} на проверке</summary>${comments.map(c=>`<div class="box"><b>${esc(movie(c.title)?.title)} · ${c.kind==='review'?'Отзыв':'Комментарий'}</b><small>${esc(c.author)} ${c.spoiler?"· Спойлер":""}</small><p>${esc(c.comment)}</p><div class="bar"><button class="link" data-edited="${c.edited}" data-approve="${c.id}">Одобрить</button><button class="link" data-reject="${c.id}">Удалить</button></div></div>`).join('')}</details>
  <details><summary>Статистика за 7 дней</summary><p>Один зритель с одного устройства учитывается один раз за сутки для каждого тайтла и типа действия.</p><table><tr><th>Тайтл</th><th>Открытия</th><th>Запуски</th></tr>${stats.map(x=>`<tr><td>${esc(movie(x.title)?.title)}</td><td>${x.opens}</td><td>${x.plays}</td></tr>`).join('')}</table></details>
- ${auth.owner?`<details><summary>Редакторы · ${roles.length}</summary><p>Укажи код из профиля редактора на его устройстве. Редактор сможет менять каталог, главную страницу и проверять отзывы.</p><form class="form" id="role">${field('person','Код из профиля','','text',true)}${field('label','Имя для владельца','','text',true)}<button class="primary">Назначить</button></form>${roles.map(x=>`<div class="bar">${esc(x.label)} <button class="link" data-revoke="${x.person}">Отозвать права</button></div>`).join('')}</details>`:''}
- <label class="form">Поиск по названию или номеру<input id="findTitle" type="search"></label><div id="titles"></div></div>`;
+ ${auth.owner?`<details><summary>Kodik · ${auth.kodik?'подключён':'подключить'}</summary><p>Поиск серий при открытии дорамы по ID. Используй ключ поставщика, выданный для твоего сайта. Без ключа доступны отдельные ссылки на плеер.</p><form class="form" id="provider"><label>Ключ API Kodik<input autocomplete="off" type="password" required name="token" maxlength="256"></label><button class="primary">Проверить и подключить</button></form>${auth.kodik?'<button class="link" id="unlink">Отключить Kodik</button>':''}</details><details><summary>Редакторы · ${roles.length}</summary><p>Укажи код из профиля редактора на его устройстве. Редактор сможет менять каталог, главную страницу и проверять отзывы.</p><form class="form" id="role">${field('person','Код из профиля','','text',true)}${field('label','Имя для владельца','','text',true)}<button class="primary">Назначить</button></form>${roles.map(x=>`<div class="bar">${esc(x.label)} <button class="link" data-revoke="${x.person}">Отозвать права</button></div>`).join('')}</details>`:''}
+ <label class="form">Поиск по названию или номеру · до 80 совпадений<input id="findTitle" type="search"></label><div id="titles"></div></div>`;
 }
 async function studio(){
  if(!editor)return;
  try{
   report=await rpc('panel');show(tools());
+  if($('#provider'))$('#provider').onsubmit=e=>{
+   e.preventDefault();const f=e.target,token=f.elements.token.value.trim();f.reset();
+   publish(f.querySelector('button'),()=>rpc('configurePlayer',{token}));
+  };
+  if($('#unlink'))$('#unlink').onclick=e=>{if(confirm('Отключить поиск серий Kodik?'))publish(e.target,()=>rpc('configurePlayer',{disconnect:true}))};
   const search=$('#findTitle');
-  search.oninput=()=>$('#titles').innerHTML=dramas.filter(d=>!search.value||norm(d.title+' '+d.original).includes(norm(search.value))||String(d.id)===search.value).map(d=>`<div class="bar entry"><b>${d.id} · ${esc(d.title)}</b>${d.hidden?'':`<button class="link" data-edit="${d.id}">Изменить</button>`}<button class="link" data-archive="${d.id}">${d.hidden?'Вернуть':'В архив'}</button></div>`).join('');
+  search.oninput=()=>$('#titles').innerHTML=dramas.filter(d=>!search.value||norm(d.title+' '+d.original).includes(norm(search.value))||String(d.id)===search.value).slice(0,80).map(d=>`<div class="bar entry"><b>${d.id} · ${esc(d.title)}</b>${d.hidden?'':`<button class="link" data-edit="${d.id}">Изменить</button>`}<button class="link" data-archive="${d.id}">${d.hidden?'Вернуть':'В архив'}</button></div>`).join('');
   search.oninput();
   if($('#role'))$('#role').onsubmit=e=>{
    e.preventDefault();const f=e.target;
@@ -52,7 +57,7 @@ async function studio(){
 }
 const removeRow='<button type="button" class="link" data-cut>Удалить строку</button>';
 function episodeForm(v){
- return `<fieldset class="ep">${field('name','Подпись',v.name,'text',true)}${field('url','Ссылка или iframe ВК',v.url,'text',true)}<div class="bar">${field('season','Сезон',v.season||1,'number',true)}${field('episode','Серия',v.episode,'number',true)}</div>${field('voice','Озвучка',v.voice||'Оригинал','text',true)}${removeRow}</fieldset>`;
+ return `<fieldset class="ep">${field('name','Подпись',v.name,'text',true)}${field('url','Ссылка или iframe VK Видео / Kodik',v.url,'text',true)}<div class="bar">${field('season','Сезон',v.season||1,'number',true)}${field('episode','Серия',v.episode,'number',true)}</div>${trackSelect(v)}${field('voice','Студия или язык',v.voice||'Оригинал','text',true)}${removeRow}</fieldset>`;
 }
 const values=row=>Object.fromEntries(Array.from(row.querySelectorAll('[name]'),x=>[x.name,x.value.trim()]));
 function editTitle(id,restore=false){
@@ -65,16 +70,16 @@ function editTitle(id,restore=false){
  ${[['title','Название'],['original','Оригинальное название'],['year','Год','number'],['country','Страна'],['genre','Жанры через запятую'],['cast','Актёры через запятую'],['plot','Описание','area'],['why','Почему стоит посмотреть','area']].map(([k,t,type])=>field(k,t,d[k],type,k!=='original')).join('')}
  ${id?'<img class="mini" src="'+art(d)+'" alt="">':''}${fileField('Новая обложка')}</div>
  <details><summary>Фото актёров</summary><div id="photos"></div><button type="button" class="link" id="plusPhoto">+ Фото</button></details>
- <h3>VK Видео</h3><div id="episodeList">${(d.videos||[]).map((v,i)=>episodeForm({...v,episode:v.episode||i+1})).join('')}</div>
- <fieldset id="bulk"><legend>Импорт серий</legend>${field('links','Каждая ссылка или iframe с новой строки','','area')}<div class="bar">${field('season','Сезон',1,'number')}${field('episode','С серии',(d.videos||[]).length+1,'number')}</div>${field('voice','Озвучка','Оригинал')}<button class="secondary" type="button" id="plusVideo">+ Добавить в список</button></fieldset>
+ <h3>VK Видео и Kodik</h3><div id="episodeList">${(d.videos||[]).map((v,i)=>episodeForm({...v,episode:v.episode||i+1})).join('')}</div>
+ <fieldset id="bulk"><legend>Импорт серий</legend>${field('links','Каждая ссылка или iframe с новой строки','','area')}<div class="bar">${field('season','Сезон',1,'number')}${field('episode','С серии',(d.videos||[]).length+1,'number')}</div>${trackSelect({track:'dub'})}${field('voice','Студия или язык','Русский')}<button class="secondary" type="button" id="plusVideo">+ Добавить в список</button></fieldset>
  <p class="hint">Пустое поле ссылок создаёт одну строку. Добавляй видео с разрешённым встраиванием. Публикация изменит каталог у всех зрителей.</p>${saveBtn}</form></div>`);
  const addPhoto=(name='',pic='')=>$('#photos').insertAdjacentHTML('beforeend',`<fieldset data-pic="${pic}">${field('person','Актёр',name,'text',true)}${pic?'<img class="mini" src="'+mediaURL(pic)+'" alt="">':''}${fileField('Фото')}${removeRow}</fieldset>`);
  Object.entries(d.photos||{}).forEach(([n,pic])=>addPhoto(n,pic));
  $('#plusPhoto').onclick=()=>addPhoto();
  function append(){
-  const {links,season,episode,voice}=values($('#bulk'));
+  const {links,season,episode,voice,track}=values($('#bulk'));
   const urls=links?links.split(/\n/).filter(s=>s.trim()).map(s=>videoSource(s).url):[''];
-  urls.forEach((url,i)=>$('#episodeList').insertAdjacentHTML('beforeend',episodeForm({name:'Серия '+(+episode+i),season,episode:+episode+i,voice,url})));
+  urls.forEach((url,i)=>$('#episodeList').insertAdjacentHTML('beforeend',episodeForm({name:'Серия '+(+episode+i),season,episode:+episode+i,voice,track,url})));
   $('#bulk textarea').value='';$('#bulk [name=episode]').value=+episode+urls.length;
  }
  $('#plusVideo').onclick=()=>{try{append()}catch(e){message(e.message)}};
@@ -145,7 +150,7 @@ document.addEventListener('click',e=>{
   if(!d.hidden&&visible().length===1)return message('Оставь хотя бы один тайтл');
   if(confirm((d.hidden?'Вернуть в каталог':'Убрать из каталога')+' «'+d.title+'»?'))publish(b,()=>rpc('archive',{id:d.id,hidden:!d.hidden,rev:d.rev||0}));
  }
- if(a.approve||a.reject)publish(b,()=>rpc(a.approve?'approve':'remove',{id:+(a.approve||a.reject)}));
+ if(a.approve||a.reject)publish(b,()=>rpc(a.approve?'approve':'remove',{id:+(a.approve||a.reject),edited:+a.edited||0}));
  if(a.revoke)publish(b,()=>rpc('role',{person:a.revoke,remove:true}));
 });
 

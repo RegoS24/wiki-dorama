@@ -6,7 +6,7 @@ function escapeText(v){return String(v).replace(/[&<>"']/g,x=>({'&':'&amp;','<':
 const esc=escapeText,service='https://wiki-dorama-cinema.buddingpanel17.chatgpt.site';
 const ownerSite=location.hostname==='wiki-dorama-snow.buddingpanel17.chatgpt.site';
 const mediaURL=name=>service+'/media/'+name;
-const art=d=>d.cover?mediaURL(d.cover):'assets/'+(d.id<=160?d.id:'winter')+'.webp';
+const art=d=>d.cover?mediaURL(d.cover):d.poster||'icon.svg';
 const available=d=>!!d&&!d.hidden,visible=()=>dramas.filter(available);
 const movie=id=>dramas[id-1];
 let identity,ticket,viewer={},prefs={},report={},auth={},ratings=[],popular=[],online=false,oldDrafts={};
@@ -22,7 +22,7 @@ async function rpc(op,fields={}){
   if(!r.ok)throw Error('Открой панель под аккаунтом владельца');
   ticket=await r.json();
  }
- const r=await fetch(service+'/api',{method:'POST',credentials:'omit',referrerPolicy:'strict-origin',body:JSON.stringify({op,key:identity,ticket,...fields}),signal:AbortSignal.timeout(op==='upload'?45000:14000)});
+ const r=await fetch(service+'/api',{method:'POST',credentials:'omit',referrerPolicy:'strict-origin',body:JSON.stringify({op,key:identity,ticket,...fields,profileKey:['load','rate','reviews','feedback','revise','remove','myPosts'].includes(op)?account?.key:undefined}),signal:AbortSignal.timeout(op==='upload'?45000:14000)});
  const result=await r.json();
  if(!r.ok||result.error)throw Error(result.error||'Нет подключения к каталогу');
  return result;
@@ -45,29 +45,36 @@ function applyData(data){
  cards.splice(0,cards.length,...list.map(({id,image})=>{
    const d=movie(id);
    return [image?mediaURL(image):coverHero(d),esc(d.title),'',esc([d.year,d.country,d.genre].join(' · ')),d.videos?.length?'Смотреть':'О дораме','data-open="'+id+'"'];
- }),['assets/winter.webp','Дорамометр','','Четыре вопроса для идеального вечера','Пройти тест','data-quiz']);
+ }),[festival()?'assets/winter.webp':'assets/feature-1.webp','Дорамометр','','Четыре вопроса для идеального вечера','Пройти тест','data-quiz']);
  current%=cards.length;
- document.body.classList.toggle('no-event',!prefs.event);
+ document.body.classList.toggle('no-event',!festival());
 }
+let loadGeneration=0,initialLink=true;
 async function loadCatalog(quiet=false){
+ const caller=account,version=++loadGeneration;
  try{
   const data=await rpc('load');
+  if(caller!==account||loadGeneration!==version)return;
   if(!data.person)throw Error();
   auth=data;editor=data.editor;online=true;
   const {items,prefs,hits,votes}=data;
-  persist('_catalog',{items,prefs,hits,votes});
+  persist('_catalog',{items,prefs,hits,votes:votes.map(v=>({...v,mine:0}))});
   applyData(data);
   if(ownerSite)fetch('/api/catalog').then(r=>r.json()).then(r=>oldDrafts=r.items||{}).catch(()=>{});
  }catch{
+  if(caller!==account||loadGeneration!==version)return;
   online=false;
   if(!quiet)message('Нет связи с общей базой. Открыта сохранённая версия.');
  }
  const top=scrollY;
  if(page==='home'||page==='profile'||activeSet||location.hash.startsWith('#custom'))navigate(location.hash.startsWith('#custom')?location.hash.slice(1):routeKey(),true);else drawList();
  scrollTo(0,top);
- if(!modal.open&&location.hash.startsWith('#dorama-')&&!quiet)deepLink();
+ if(initialLink&&!modal.open&&location.hash.startsWith('#dorama-'))deepLink();
+ initialLink=false;
 }
 function boot(){
+ document.addEventListener('error',imageFallback,true);
+ watchAppearance();
  identity=local('_identity',null)||Array.from(crypto.getRandomValues(new Uint8Array(32)),x=>x.toString(16).padStart(2,'0')).join('');
  persist('_identity',identity);
  applyData(local('_catalog',{items:{},prefs:null,hits:[],votes:[]}));
