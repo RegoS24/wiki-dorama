@@ -262,7 +262,7 @@ document.addEventListener('click',e=>{
   if(action==='leave'||action==='erase'){
    if(action==='leave'){
     try{await flushProfile()}catch{
-     if(!confirm('Сохранить последние изменения не удалось. Выйти без них?'))return;
+     if(!await askFirst('Сохранить последние изменения не удалось. Выйти без них?'))return;
     }
    }else if(profileFlight)await profileFlight;
    clearTimeout(profileTimer);profileTimer=null;

@@ -54,7 +54,7 @@ async function loadSaved(){
 function toggle(id){
  dirty=true;
  if(saved.has(id))saved.delete(id);else saved.add(id);
- if(saved.has(id))earn("like");
+ if(saved.has(id)){earn("like");emotion("♥")}
  const cached=cache();
  if(page==='profile'||page==='favorites'||(page==='catalog'||activeSet)&&searchState().liked)drawList();
  refreshHearts();
@@ -77,7 +77,7 @@ function refreshHearts(){
  if(b.classList.contains('secondary'))b.innerHTML=icon('heart')+(liked?'В избранном':'В избранное');
  });
 }
-function show(content){stopVideo();
+function show(content){stopVideo();clearPreview();
  delete modal.dataset.titleId;
  toast.textContent='';document.body.append(toast);
  modal.innerHTML='<button class="circle close" data-close aria-label="Закрыть">'+icon('close')+'</button>'+content;
@@ -132,9 +132,10 @@ modal.onclick=e=>{
  const r=modal.getBoundingClientRect();
  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close();
 };
-modal.onclose=()=>{stopVideo();if(account?.pending&&!account.conflict)flushProfile().catch(()=>{});if(modal.querySelector(".passport"))modal.replaceChildren();if(page==="profile"||page==="home")drawList();modal.querySelector("iframe")?.remove();toast.textContent='';document.body.append(toast)};
+modal.onclose=()=>{stopVideo();if(account?.pending&&!account.conflict)flushProfile().catch(()=>{});if(modal.querySelector(".passport"))modal.replaceChildren();if(page==="profile"||page==="home"||page==='collections'||page==='catalog'&&searchState().air)drawList();modal.querySelector("iframe")?.remove();toast.textContent='';document.body.append(toast)};
 if('scrollRestoration' in history)history.scrollRestoration='manual';
 function deepLink(){
+ if(clubLink(location.hash))return;
  const match=location.hash.match(/^#dorama-(\d+)$/);
  if(match&&dramas[+match[1]-1])details(dramas[+match[1]-1]);
  else navigate(location.hash.slice(1)||'home',true);
@@ -148,3 +149,7 @@ boot();
 const goUp=$('#up');
 window.addEventListener('scroll',()=>goUp.hidden=window.scrollY<650,{passive:true});
 goUp.onclick=()=>window.scrollTo(0,0);
+
+if(staticCatalog&&location.hostname.endsWith('.github.io')&&'serviceWorker'in navigator){
+ window.addEventListener('load',()=>navigator.serviceWorker.register(new URL('../poster-worker.js',document.baseURI)).catch(()=>{}));
+}

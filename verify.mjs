@@ -144,3 +144,24 @@ assert.ok(el.src.startsWith('data:image/svg+xml'));
 assert.ok(el.dataset.posterFailed);
 console.log('OK: 11 packaged covers and bounded poster fallback');
 
+
+const clubApi=runInNewContext(librarySource+'\n'+['editor','holiday','cinema','games','club','play','desk'].map(n=>readFileSync('public/'+n+'.js','utf8')).join('\n')+
+ `;me={years:{},seconds:0,history:{},finished:[],stars:[],genres:[]};let saved=new Set();({dramas,baseState,filterTitles,nearWord,parseSchedule,following,yearRecord,rememberEpisode,watchSeconds,preferVoice,setupPlayerTools,airState,inspectTitle})`,
+ {URL,location:{hostname:'regos24.github.io'},document:{addEventListener(){},querySelector(){}},window:{addEventListener(){}},matchMedia:()=>({matches:false})});
+const c=clubApi,find=opts=>c.filterTitles({...c.baseState(),...opts},c.dramas,new Set());
+assert.equal(find({q:'Гоблни'})[0].id,1);
+assert.ok(find({q:'Гоблен'}).approx);
+const cheerful=find({mood:'Хочу смеяться',exclude:['Боевик']});
+assert.ok(cheerful.length&&cheerful.every(d=>/Комедия/.test(d.genre)&&!/Боевик/.test(d.genre)));
+assert.equal(c.airState({schedule:[{date:'2099-01-01'}]}),'soon');
+assert.equal(c.airState({schedule:[{date:'2099-01-01'},{date:'2020-01-01'}]}),'live');
+assert.equal(c.airState({schedule:[{date:'2020-01-01'}],count:1}),'done');
+assert.throws(()=>c.parseSchedule('2026-02-29 1:1'));
+assert.throws(()=>c.parseSchedule('2027-01-01 1:1\n2027-01-02 1:1'));
+assert.equal(c.parseSchedule('2027-01-02 1:1')[0].key,'1:1');
+const video={season:1,episode:1,voice:'А',track:'dub'},film={id:1,videos:[video,{...video,voice:'Б',episode:2},{...video,episode:2}]};
+assert.equal(c.following(film,video).voice,'А');
+c.rememberEpisode(film,video);c.rememberEpisode(film,video);c.watchSeconds(8);
+assert.equal(c.yearRecord().episodes.length,1);assert.equal(c.yearRecord().seconds,8);
+assert.ok(c.dramas.every(d=>Array.isArray(c.inspectTitle(d))));
+console.log('OK: typo recovery, exclusion, mood, episode calendar, playback order, yearly stats and 1894 metadata checks');

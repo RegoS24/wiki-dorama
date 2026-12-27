@@ -30,6 +30,7 @@ function watchAppearance(){
   holiday=isHoliday();applyLook();document.body.classList.toggle('no-event',!festival());
   cards.at(-1)[0]=festival()?'assets/winter.webp':'assets/feature-1.webp';
   if(page==='home')navigate('home',true);
+  if(!festival())stopMusic();
   if(!festival()&&modal.querySelector('.games,.surprise'))modal.close();
  };
  setInterval(refresh,15000);document.addEventListener('visibilitychange',refresh);
@@ -39,7 +40,9 @@ function publication(row,mine=false){
  const text=`<p>${esc(row.comment)}</p>`;
  return `<article class="post" data-post="${row.id}">
  ${mine?`<button class="link" data-open="${row.title}">${esc(movie(row.title)?.title||'К дораме')} ›</button>`:''}
- <div class="byline"><img src="${portraits[row.portrait]||portraits[0]}" alt=""><div><b>${author}</b> ${row.stars?'<span class="stars">'+row.stars+' ★</span>':''}<br><small>${day} · ${row.kind==='review'?'Отзыв':'Комментарий'}${row.edited?' · изменено':''}${row.visible?'':' · На проверке'}</small></div></div>
+ <div class="byline"><img src="${portraits[row.portrait]||portraits[0]}" alt=""><div>${row.slug?`<button class="link" data-viewer="${row.slug}">${author} ›</button>`:`<b>${author}</b>`} ${row.stars?'<span class="stars">'+row.stars+' ★</span>':''}<br><small>${day} · ${row.kind==='review'?'Отзыв':'Комментарий'}${row.edited?' · изменено':''}${row.visible?'':' · На проверке'}</small></div></div>
+ ${row.episode?'<small>'+epText(row.episode)+'</small>':''}
+ ${row.visible&&!mine?reactionBar(row):''}
  ${row.parent?'<small>В ответ · '+esc(row.replied||'Запись недоступна')+'</small>':''}
  ${row.spoiler?'<details><summary>Показать спойлер</summary>'+text+'</details>':text}
  <div class="bar">${!mine&&row.visible?'<button class="link" data-post-action="reply">Ответить</button>':''}
@@ -49,12 +52,15 @@ function publication(row,mine=false){
 function reviews(d,kind='review'){
  const box=d?$('#reviews'):$('#myPosts');
  let seq=0,rows=[],mode='',target;
- if(d)box.innerHTML=`<div class="filters tracks feedTabs"><button data-feed="review">Отзывы</button><button data-feed="comment">Комментарии</button></div><div class="write"></div>`;
+ if(d)box.innerHTML=`<div class="filters tracks feedTabs"><button data-feed="review">Отзывы</button><button data-feed="comment">Комментарии</button></div><div id="threadFilters" class="bar"><select aria-label="Обсуждение серии" hidden></select><select aria-label="Порядок обсуждения"><option value="">Сначала новые</option><option value="best">Сначала полезные</option></select></div><div class="write"></div>`;
  box.insertAdjacentHTML('beforeend','<section class="feed" aria-live="polite"></section>');
  const feed=box.querySelector('.feed'),write=box.querySelector('.write');
+ const [topic,order]=box.querySelectorAll('#threadFilters select');
+ if(d){topic.onchange=()=>{composePost();load()};order.onchange=()=>load()}
  function composePost(action='',row){
   if(!write)return;
   mode=action;target=row;
+  topic.hidden=kind!=='comment';
   for(const button of box.querySelectorAll('[data-feed]'))button.setAttribute('aria-pressed',String(button.dataset.feed===kind));
   const editing=mode==='edit',reply=mode==='reply';
   write.innerHTML=`<form class="form" id="feedback">
@@ -70,7 +76,7 @@ function reviews(d,kind='review'){
    e.preventDefault();const button=form.querySelector('button'),data=new FormData(form);
    button.disabled=true;
    try{
-    await rpc(editing?'revise':'feedback',{id:d.id,entry:editing?row.id:undefined,parent:reply?row.id:undefined,kind,author:data.get('author').trim(),text:data.get('body').trim(),portrait:account?.portrait||0,spoiler:data.has('spoiler')});
+    await rpc(editing?'revise':'feedback',{id:d.id,entry:editing?row.id:undefined,parent:reply?row.id:undefined,kind,episode:topic.value,author:data.get('author').trim(),text:data.get('body').trim(),portrait:account?.portrait||0,spoiler:data.has('spoiler')});
     if(form.isConnected){if(reply)kind='comment';composePost();load();message('Запись отправлена на проверку')}
    }catch(err){message(err.message)}finally{button.disabled=false}
   };
@@ -80,7 +86,7 @@ function reviews(d,kind='review'){
   if(!append){rows=[];feed.textContent='Загрузка…'}
   const more=feed.querySelector('button[data-post-more]');if(more)more.disabled=true;
   try{
-   const result=await rpc(d?'reviews':'myPosts',{id:d?.id,kind,offset:rows.length});
+   const result=await rpc(d?'reviews':'myPosts',{id:d?.id,kind,episode:kind==="comment"?topic?.value:"",best:order?.value==="best",offset:rows.length});
    if(n!==seq||!feed.isConnected)return;
    rows=rows.concat(result);
    feed.innerHTML=rows.length?rows.map(r=>publication(r,!d)).join(''):'<p class="hint">'+(d?'Здесь пока нет публикаций.':'Твои отзывы и комментарии появятся здесь.')+'</p>';
@@ -94,10 +100,22 @@ function reviews(d,kind='review'){
   if('postMore'in a)return load(true);
   if('postRetry'in a)return load();
   if('cancelPost'in a)return composePost();
+  if('react'in a){
+   const el=b.closest('[data-post]'),id=+el.dataset.post,record=rows.find(x=>x.id===id);
+   if(!record||record.busy)return;
+   record.busy=true;
+   const prev=record.reaction,next=prev===a.react?'':a.react;
+   try{await rpc('react',{id,reaction:next});
+    const cols={useful:'helpful',heart:'hearts',wow:'wow'};
+    if(prev)record[cols[prev]]--;if(next)record[cols[next]]++;
+    record.reaction=next;el.querySelector('.reactions').outerHTML=reactionBar(record);
+   }catch(err){message(err.message)}finally{record.busy=false}
+   return
+  }
   if(!a.postAction)return;
   const row=rows.find(x=>x.id===+b.closest('[data-post]').dataset.post);if(!row)return;
   if(a.postAction!=='remove')return composePost(a.postAction,row);
-  if(!confirm('Удалить эту запись?'))return;
+  if(!await askFirst('Удалить эту запись?'))return;
   try{await rpc('remove',{id:row.id});if(target===row)composePost();load()}catch{message('Не удалось удалить запись')}
  };
  composePost();load();

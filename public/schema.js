@@ -43,7 +43,9 @@ function cleanTitle(data){
   const season=Number(v.season||1),episode=Number(v.episode||i+1),voice=field(v.voice||'Оригинал',60,'Озвучка');
   if(![season,episode].every(x=>Number.isInteger(x)&&x>0&&x<=9999))throw Error('Проверь сезон и номер серии.');
   const track=['dub','sub','original'].includes(v.track)?v.track:/субтит|subs?/i.test(voice)?'sub':voice==='Оригинал'?'original':'dub';
-  return {name,url:parsed.url,season,episode,voice,track};
+  const intro=Number(v.intro||0);
+  if(!Number.isInteger(intro)||intro<0||intro>3600)throw Error('Проверь окончание заставки.');
+  return {...(intro?{intro}:{}),name,url:parsed.url,season,episode,voice,track};
  });
  return {title,plot,year,why,videos};
 }

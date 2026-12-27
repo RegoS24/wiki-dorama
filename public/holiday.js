@@ -59,7 +59,7 @@ function holidayHome(){
  <button data-globe><img src="assets/globe.webp" alt=""><span><b>Снежный шар</b><small>Предсказание</small></span></button>
  <button data-tree><img src="assets/tree.webp" alt=""><span><b>Моя ёлка</b><small id="treeCount"></small></span></button>
  </div>
- ${activities()}`;
+ ${activities()}${clubStrip()}`;
 }
 function winterHeading(){
  return `<div class="row winterRow"><h2>${icon('snow')}Зимняя подборка</h2><button class="mix" data-mix aria-label="Сменить дорамы" title="Сменить дорамы"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h3c4 0 8 12 12 12h3m-3-3 3 3-3 3M3 18h3q2 0 4-3m4-6q2-3 4-3h3m-3-3 3 3-3 3"/></svg></button><button data-nav="winter">Все</button></div>`;
@@ -113,12 +113,12 @@ function smallPick(d,fromChat=false){
  return `<div class="suggestion"><button data-open="${d.id}" ${fromChat?"data-from-chat":""}><img src="${art(d)}" alt=""><span><b>${escapeText(d.title)}</b><small>${d.year} · ${escapeText(d.genre)}</small></span></button><button class="circle" data-like="${d.id}">${icon('heart')}</button></div>`;
 }
 function present(){
- if(!me.gifts.includes(today())){me.gifts.push(today());saveMe()}
+ resetDay();if(!me.gifts.includes(today())){me.gifts.push(today());saveMe()}
  earn('gift');
- const today=new Date(),day=Date.UTC(today.getFullYear(),today.getMonth(),today.getDate())/86400000;
+ const giftDate=new Date(today()+'T12:00Z'),day=dayNumber();emotion('✦');
  const wishes=['Пусть случайная встреча окажется началом хорошей истории.','Пусть сегодня кто-нибудь скажет именно те слова, которых тебе так хотелось услышать.','Желаю тебе вечера без спешки, с горячим чаем и любимыми героями.','Пусть в новом году будет больше поводов смеяться до слёз.','Пусть твоя мечта сбудется ещё до финальных титров.','Желаю тебе найти своё место силы и людей, с которыми там тепло.','Пусть одна хорошая новость потянет за собой целую гирлянду!'];
  const pick=dayMovie();
- show(`<div class="surprise"><img src="assets/viki-1.webp" alt="Вики с подарком"><h2 id="modal-title" tabindex="-1">Подарок на ${today.toLocaleDateString('ru',{day:'numeric',month:'long'})}</h2><p>${wishes[day%wishes.length]}</p>${smallPick(pick)}<small>Новый подарок откроется в полночь</small><button class="link" data-tree>К моей ёлке</button></div>`);
+ show(`<div class="surprise"><img src="assets/viki-1.webp" alt="Вики с подарком"><h2 id="modal-title" tabindex="-1">Подарок на ${giftDate.toLocaleDateString('ru',{day:'numeric',month:'long'})}</h2><p>${wishes[day%wishes.length]}</p>${smallPick(pick)}<small>Новый подарок откроется в полночь по Москве</small><button class="link" data-tree>К моей ёлке</button></div>`);
  refreshHearts();
 }
 const forecasts=[
@@ -163,6 +163,7 @@ const countryTerms=[[/коре/,'Южная Корея'],[/япон/,'Япони
 function recommend(query){
  const q=query.toLowerCase().replace(/ё/g,'е'),flat=norm(q);
  if(!flat)return [];
+ if(/по моему вкусу|мои предпочтения/.test(q)&&typeof suggest==='function')return suggest();
  const exact=dramas.filter(d=>!d.hidden&&[d.title,d.original,d.alias].some(v=>v&&norm(v)===flat));
  if(exact.length)return exact;
  const mentioned=dramas.filter(d=>[d.title,d.original].some(v=>v&&norm(v).length>=6&&flat.includes(norm(v))));
@@ -227,7 +228,7 @@ function bubbles(entry){
 }
 function chat(){
  show(`<div class="vikiChat"><div class="intro">${fox()}<div><h2 tabindex="-1" id="modal-title">Вики</h2><small>Дружба · уровень ${level()}</small></div></div>
- <div class="bar ai"><button class="link" data-ai>${aiLabel()}</button><button class="link" data-look>Образ Вики</button></div><div id="chatLog" role="log" aria-label="Переписка с Вики"><div class="hello"><img src="assets/viki-2.webp" alt="">Привет${viewer.first_name?", "+esc(viewer.first_name):""}! Я Вики. Что посмотрим сегодня? Напиши жанр, страну, имя актёра или название дорамы.<div class="examples"><button data-ask>Хочу посмеяться</button><button data-ask>Хочется уюта</button><button data-ask>Хочу поплакать</button><button data-ask>Что посмотреть с Ли Мин Хо?</button><button data-ask>Где найти видео?</button></div></div>${conversation.map(bubbles).join('')}</div>
+ <div class="bar ai"><button class="link" data-ai>${aiLabel()}</button><button class="link" data-look>Образ Вики</button></div><div id="chatLog" role="log" aria-label="Переписка с Вики"><div class="hello"><img src="assets/viki-2.webp" alt="">Привет${viewer.first_name?", "+esc(viewer.first_name):""}! Я Вики. Что посмотрим сегодня? Напиши жанр, страну, имя актёра или название дорамы.<div class="examples"><button data-ask>По моему вкусу</button><button data-ask>Хочу посмеяться</button><button data-ask>Хочется уюта</button><button data-ask>Хочу поплакать</button><button data-ask>Что посмотреть с Ли Мин Хо?</button><button data-ask>Где найти видео?</button></div></div>${conversation.map(bubbles).join('')}</div>
  <div class="tips"></div>
  <form id="ask"><input autocomplete="off" maxlength="100" aria-label="Вопрос для Вики" placeholder="Например, комедия из Кореи"><button aria-label="Отправить" class="circle">${icon('prev')}</button></form></div>`);
  const log=$('#chatLog');
@@ -237,7 +238,7 @@ function chat(){
  }
  function ask(text){
   if(!text)return;
-  earn('chat');
+  earn('chat');emotion('✦');
   const pair=[{user:text},reply(text)];conversation.push(...pair);
   if(conversation.length>40){conversation.splice(0,2);log.children[1].remove();log.children[1].remove()}
   log.insertAdjacentHTML('beforeend',pair.map(bubbles).join(''));update();

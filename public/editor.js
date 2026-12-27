@@ -23,7 +23,7 @@ async function rpc(op,fields={}){
   if(!r.ok)throw Error('Открой панель под аккаунтом владельца');
   ticket=await r.json();
  }
- const r=await fetch(service+'/api',{method:'POST',credentials:'omit',referrerPolicy:'strict-origin',body:JSON.stringify({op,key:identity,ticket,...fields,profileKey:['load','rate','reviews','feedback','revise','remove','myPosts'].includes(op)?account?.key:undefined}),signal:AbortSignal.timeout(op==='upload'?45000:14000)});
+ const r=await fetch(service+'/api',{method:'POST',credentials:'omit',referrerPolicy:'strict-origin',body:JSON.stringify({op,key:identity,ticket,...fields,profileKey:['load','rate','reviews','feedback','revise','remove','myPosts','myCard','react','publishCard','problem'].includes(op)?account?.key:undefined}),signal:AbortSignal.timeout(op==='upload'?45000:14000)});
  const result=await r.json();
  if(!r.ok||result.error)throw Error(result.error||'Нет подключения к каталогу');
  return result;
@@ -70,12 +70,12 @@ async function loadCatalog(quiet=false){
  const top=scrollY;
  if(page==='home'||page==='profile'||activeSet||location.hash.startsWith('#custom'))navigate(location.hash.startsWith('#custom')?location.hash.slice(1):routeKey(),true);else drawList();
  scrollTo(0,top);
- if(initialLink&&!modal.open&&location.hash.startsWith('#dorama-'))deepLink();
+ if(initialLink&&!modal.open&&/^#(dorama-|viewer-|year-)/.test(location.hash))deepLink();
  initialLink=false;
 }
 function boot(){
  document.addEventListener('error',imageFallback,true);
- window.addEventListener('online',retryPosters);
+ window.addEventListener('online',()=>{retryPosters();loadCatalog(true);if(account?.pending&&!account.conflict)flushProfile().catch(()=>{})});
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)retryPosters()});
  watchAppearance();
  identity=local('_identity',null)||Array.from(crypto.getRandomValues(new Uint8Array(32)),x=>x.toString(16).padStart(2,'0')).join('');
