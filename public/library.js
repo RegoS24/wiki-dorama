@@ -34,13 +34,24 @@ const officialLinks=d=>[
 function retryPosters(){
  for(const img of document.querySelectorAll('img[data-poster-failed]')){
   const d=movie(+img.dataset.posterId);
-  if(!d)continue;
+  const source=d?art(d):img.dataset.actor&&photoFor(img.dataset.actor);
+  if(!source)continue;
   delete img.dataset.posterFailed;
-  img.src=art(d);
+  img.src=source;
  }
 }
 function imageFallback({target:el}){
  if(el.tagName!=='IMG'||el.src.startsWith('data:'))return;
+ if(el.dataset.actor){
+  const [,file,slug]=actorIndex.get(el.dataset.actor)||[];
+  const code=slug?.match(/^(\d+)-/)?.[1];
+  if(file&&code){
+   const urls=[mdlImage(file),service+'/cast/'+code];
+   const next=urls[urls.indexOf(el.src)+1];
+   if(next){el.referrerPolicy='no-referrer';el.src=next;return}
+   el.dataset.posterFailed=Date.now();
+  }
+ }
  const id=+(el.dataset.posterId||posterMap.get(el.src)||el.closest('[data-open]')?.dataset.open||el.closest('.film .still')?.closest('dialog')?.dataset.titleId||0);
  const d=movie(id);
  if(d){

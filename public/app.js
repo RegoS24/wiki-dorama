@@ -150,6 +150,6 @@ const goUp=$('#up');
 window.addEventListener('scroll',()=>goUp.hidden=window.scrollY<650,{passive:true});
 goUp.onclick=()=>window.scrollTo(0,0);
 
-if(staticCatalog&&location.hostname.endsWith('.github.io')&&'serviceWorker'in navigator){
- window.addEventListener('load',()=>navigator.serviceWorker.register(new URL('../poster-worker.js',document.baseURI)).catch(()=>{}));
+if(staticCatalog&&'serviceWorker'in navigator&&(location.hostname==='regos24.github.io'||location.origin===service)){
+ navigator.serviceWorker.register(new URL('../poster-worker.js',document.baseURI),{updateViaCache:'none'}).catch(()=>{});
 }

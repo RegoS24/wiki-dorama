@@ -23,7 +23,7 @@ async function rpc(op,fields={}){
   if(!r.ok)throw Error('Открой панель под аккаунтом владельца');
   ticket=await r.json();
  }
- const r=await fetch(service+'/api',{method:'POST',credentials:'omit',referrerPolicy:'strict-origin',body:JSON.stringify({op,key:identity,ticket,...fields,profileKey:['load','rate','reviews','feedback','revise','remove','myPosts','myCard','react','publishCard','problem'].includes(op)?account?.key:undefined}),signal:AbortSignal.timeout(op==='upload'?45000:14000)});
+ const r=await serviceRequest(op,JSON.stringify({op,key:identity,ticket,...fields,profileKey:['load','rate','reviews','feedback','revise','remove','myPosts','myCard','react','publishCard','problem'].includes(op)?account?.key:undefined}));
  const result=await r.json();
  if(!r.ok||result.error)throw Error(result.error||'Нет подключения к каталогу');
  return result;
@@ -52,7 +52,7 @@ function applyData(data){
 }
 let loadGeneration=0,initialLink=true;
 async function loadCatalog(quiet=false){
- const caller=account,version=++loadGeneration;
+ const caller=account,version=++loadGeneration,recovered=!online&&!initialLink;
  try{
   const data=await rpc('load');
   if(caller!==account||loadGeneration!==version)return;
@@ -60,12 +60,18 @@ async function loadCatalog(quiet=false){
   auth=data;editor=data.editor;online=true;
   const {items,prefs,hits,votes}=data;
   persist('_catalog',{items,prefs,hits,votes:votes.map(v=>({...v,mine:0}))});
-  applyData(data);
+  applyData(data);watchCatalog(true);
+  if(recovered){
+   retryPosters();
+   const retry=modal.open&&modal.querySelector('[data-post-retry]');
+   if(retry)retry.click();
+  }
   if(ownerSite)fetch('/api/catalog').then(r=>r.json()).then(r=>oldDrafts=r.items||{}).catch(()=>{});
  }catch{
   if(caller!==account||loadGeneration!==version)return;
-  online=false;
+  online=false;watchCatalog(false);
   if(!quiet)message('Нет связи с общей базой. Открыта сохранённая версия.');
+  if(quiet&&recovered)return;
  }
  const top=scrollY;
  if(page==='home'||page==='profile'||activeSet||location.hash.startsWith('#custom'))navigate(location.hash.startsWith('#custom')?location.hash.slice(1):routeKey(),true);else drawList();
@@ -74,7 +80,7 @@ async function loadCatalog(quiet=false){
  initialLink=false;
 }
 function boot(){
- document.addEventListener('error',imageFallback,true);
+ document.addEventListener('error',imageFallback,true);monitorArt();
  window.addEventListener('online',()=>{retryPosters();loadCatalog(true);if(account?.pending&&!account.conflict)flushProfile().catch(()=>{})});
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)retryPosters()});
  watchAppearance();
@@ -86,6 +92,6 @@ function boot(){
  startProfile();navigate(location.hash.slice(1)||'home',true);loadSaved();loadCatalog();
  connectProfile();
  if(!vk) $('footer').insertAdjacentHTML('beforeend','<a href="https://vk.ru/app54996619">Открыть в ВК</a>');
- document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!modal.open)loadCatalog(true)});
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&(!modal.open||!online))loadCatalog(true)});
 }
 

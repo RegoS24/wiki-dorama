@@ -31,7 +31,7 @@ async function openProfile(acc,payload){
 async function profileRequest(acc,op,data={}){
  let r,body;
  try{
-  r=await fetch(service+'/api',{method:'POST',credentials:'omit',referrerPolicy:'strict-origin',body:JSON.stringify({op:'profile.'+op,key:acc.key,version:acc.version,...data}),signal:AbortSignal.timeout(14000)});
+  r=await serviceRequest('profile.'+op,JSON.stringify({op:'profile.'+op,key:acc.key,version:acc.version,...data}));
   body=await r.json();
  }catch{throw Error('Проверь интернет и повтори попытку.')}
  if(!r.ok||body.error)throw Object.assign(Error(body.error||'Не удалось открыть профиль.'),{status:r.status});

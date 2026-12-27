@@ -179,14 +179,18 @@ function agenda(rows){
 }
 async function fetchDates(d){
  if(!d.imdb||!/^tt\d+$/.test(d.imdb))throw Error('Для этой дорамы нет связи с TVmaze.');
+ const record=await guideBackup('title/'+d.id,async()=>{
  const opts={credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(9000)};
  const series=await (await fetch('https://api.tvmaze.com/lookup/shows?imdb='+d.imdb,opts)).json();
  if(series.externals?.imdb!==d.imdb||!Number.isInteger(series.id))throw Error();
  const episodes=await (await fetch('https://api.tvmaze.com/shows/'+series.id+'/episodes',opts)).json();
  const rows=episodes.filter(r=>r.season>0&&r.number>0&&/^\d{4}-\d\d-\d\d$/.test(r.airdate)).map(r=>({date:r.airdate,key:epKey({season:r.season,episode:r.number})}));
  if(!rows.length)throw Error();
- datesCache.set(d.id,{rows,ended:series.status==='Ended'});
- return rows;
+ return {rows,ended:series.status==='Ended'};
+ });
+ if(!record?.rows?.length)throw Error();
+ datesCache.set(d.id,record);
+ return record.rows;
 }
 function attribution(){return '<small>Даты из <a class="link" href="https://www.tvmaze.com/" target="_blank" rel="noopener">TVmaze</a> · <a class="link" href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA</a></small>'}
 const airNetworks={KR:'Южная Корея',CN:'Китай',JP:'Япония',TW:'Тайвань',TH:'Таиланд'};
@@ -199,9 +203,12 @@ async function requestGuide(box){
  const b=box.querySelector('button');b.disabled=true;out.textContent='Загружаю эфиры…';
  try{
   if(!dailyAir.has(query)){
+   const rows=await guideBackup('day/'+country+'/'+date,async()=>{
    const r=await fetch('https://api.tvmaze.com/schedule?country='+query,{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(8500)});
    if(!r.ok)throw Error();
-   const rows=await r.json();if(!Array.isArray(rows))throw Error();
+   return r.json();
+   });
+   if(!Array.isArray(rows))throw Error();
    dailyAir.set(query,rows.filter(x=>x.show?.name&&x.number&&x.season&&x.show.type==='Scripted'));
   }
   if(!box.isConnected)return;
