@@ -31,10 +31,30 @@ const officialLinks=d=>[
  d.slug&&['MyDramaList','https://mydramalist.com/'+d.slug],
  d.imdb&&['IMDb','https://www.imdb.com/title/'+d.imdb+'/']
 ].filter(Boolean).map(([label,url])=>`<a class="link" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${label} ↗</a>`).join('');
+function retryPosters(){
+ for(const img of document.querySelectorAll('img[data-poster-failed]')){
+  const d=movie(+img.dataset.posterId);
+  if(!d)continue;
+  delete img.dataset.posterFailed;
+  img.src=art(d);
+ }
+}
 function imageFallback({target:el}){
  if(el.tagName!=='IMG'||el.src.startsWith('data:'))return;
- const d=movie(posterMap.get(el.src));
- if(d?.imdb&&el.src!==imdbPoster(d.imdb)){el.src=imdbPoster(d.imdb);return}
+ const id=+(el.dataset.posterId||posterMap.get(el.src)||el.closest('[data-open]')?.dataset.open||el.closest('.film .still')?.closest('dialog')?.dataset.titleId||0);
+ const d=movie(id);
+ if(d){
+  el.dataset.posterId=id;
+  const sources=[pinnedPoster(id),d.poster,d.imdb&&imdbPoster(d.imdb),id<=1894&&service+'/poster/'+id].filter(Boolean);
+  const urls=[...new Set(sources.map(x=>new URL(x,document.baseURI).href))];
+  const next=urls[urls.indexOf(el.src)+1];
+  if(next){
+   el.referrerPolicy='no-referrer';el.src=next;
+   if(el.closest('.still')&&!defaultBanners.includes(id))el.closest('.still').style.setProperty('--still','url("'+next+'")');
+   return;
+  }
+  el.dataset.posterFailed=Date.now();
+ }
  const text=d?d.title:el.dataset.actor||'Wiki Dorama';
  const words=text.match(/.{1,14}(?:\s|$)|.{1,14}/gu).slice(0,5);
  const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 450"><defs><linearGradient id="a" x2="1" y2="1"><stop stop-color="#685598"/><stop offset="1" stop-color="#152141"/></linearGradient></defs><rect fill="url(#a)" width="300" height="450"/><g text-anchor="middle" fill="#faf6ff" font-family="sans-serif"><text x="150" y="130" font-size="25">✦</text>${words.map((w,i)=>'<text x="150" y="'+(205-words.length*12+i*32)+'" font-size="24">'+esc(w)+'</text>').join('')}<text font-size="14" x="150" y="363">W I K I　D O R A M A</text></g></svg>`;

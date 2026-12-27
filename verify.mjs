@@ -123,3 +123,24 @@ const translations=full.cleanTitle({...full.dramas.at(-1),videos:['dub','sub'].m
 assert.equal(translations.videos[1].track,'sub');
 console.log('OK: 1894 entries, actors, original-language search, holiday cutoff, player URLs and tracks');
 assert.equal(full.videoSource('//kodik.info/serial/123/example/720p').kodik,true);
+
+const images=runInNewContext(librarySource+'\n'+readFileSync('public/editor.js','utf8')+'\n;({art,movie,imageFallback})',{
+ URL,location:{hostname:'regos24.github.io'},document:{addEventListener(){},querySelector(){},baseURI:'https://regos24.github.io/wiki-dorama/public/'}
+});
+for(const id of [636,...Array.from({length:10},(_,i)=>1885+i)]){
+ const path=images.art(images.movie(id));
+ assert.equal(path,'assets/posters/'+id+'.webp');
+ const content=readFileSync('public/'+path);
+ assert.equal(content.toString('ascii',8,12),'WEBP');
+ assert.ok(content.length>12000);
+}
+const el={tagName:'IMG',dataset:{},src:images.art(images.movie(1)),closest:()=>null};
+images.imageFallback({target:el});
+assert.match(el.src,/images\.metahub\.space/);
+images.imageFallback({target:el});
+assert.ok(el.src.endsWith('/poster/1'));
+images.imageFallback({target:el});
+assert.ok(el.src.startsWith('data:image/svg+xml'));
+assert.ok(el.dataset.posterFailed);
+console.log('OK: 11 packaged covers and bounded poster fallback');
+

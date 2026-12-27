@@ -6,7 +6,8 @@ function escapeText(v){return String(v).replace(/[&<>"']/g,x=>({'&':'&amp;','<':
 const esc=escapeText,service='https://wiki-dorama-cinema.buddingpanel17.chatgpt.site';
 const ownerSite=location.hostname==='wiki-dorama-snow.buddingpanel17.chatgpt.site';
 const mediaURL=name=>service+'/media/'+name;
-const art=d=>d.cover?mediaURL(d.cover):d.poster||'icon.svg';
+const pinnedPoster=id=>id===636||id>=1885&&id<=1894?'assets/posters/'+id+'.webp':'';
+const art=d=>d.cover?mediaURL(d.cover):pinnedPoster(d.id)||d.poster||'icon.svg';
 const available=d=>!!d&&!d.hidden,visible=()=>dramas.filter(available);
 const movie=id=>dramas[id-1];
 let identity,ticket,viewer={},prefs={},report={},auth={},ratings=[],popular=[],online=false,oldDrafts={};
@@ -74,6 +75,8 @@ async function loadCatalog(quiet=false){
 }
 function boot(){
  document.addEventListener('error',imageFallback,true);
+ window.addEventListener('online',retryPosters);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)retryPosters()});
  watchAppearance();
  identity=local('_identity',null)||Array.from(crypto.getRandomValues(new Uint8Array(32)),x=>x.toString(16).padStart(2,'0')).join('');
  persist('_identity',identity);

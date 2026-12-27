@@ -49,7 +49,7 @@ function publication(row,mine=false){
 function reviews(d,kind='review'){
  const box=d?$('#reviews'):$('#myPosts');
  let seq=0,rows=[],mode='',target;
- if(d)box.innerHTML=`<div class="filters tracks"><button data-feed="review">Отзывы</button><button data-feed="comment">Комментарии</button></div><div class="write"></div>`;
+ if(d)box.innerHTML=`<div class="filters tracks feedTabs"><button data-feed="review">Отзывы</button><button data-feed="comment">Комментарии</button></div><div class="write"></div>`;
  box.insertAdjacentHTML('beforeend','<section class="feed" aria-live="polite"></section>');
  const feed=box.querySelector('.feed'),write=box.querySelector('.write');
  function composePost(action='',row){
@@ -61,9 +61,9 @@ function reviews(d,kind='review'){
   ${mode?'<b>'+(editing?'Редактирование':'Ответ · '+esc(row.author||'Зритель'))+'</b>':''}
   <label>Имя для публикации<input name="author" required maxlength="32" autocomplete="off" value="${esc((editing&&row.author)||account?.name||'Зритель')}"></label>
   <textarea name="body" required maxlength="1000" aria-label="Текст" placeholder="${reply?'Твой ответ':kind==='review'?'Что запомнилось после просмотра?':'Начни обсуждение'}">${editing?esc(row.comment):''}</textarea>
-  <div class="bar"><label><input name="spoiler" type="checkbox" ${editing&&row.spoiler?'checked':''}> Есть спойлер</label>
-  <button class="primary">${editing?'Сохранить':'На проверку'}</button>${mode?'<button type="button" class="link" data-cancel-post>Отмена</button>':''}</div>
-  <small>После проверки будут видны имя, текст и оценка.${account?'':' Гостевой записью можно управлять только на этом устройстве.'}</small></form>`;
+  <div class="postControls"><label class="spoilerCheck"><input name="spoiler" type="checkbox" ${editing&&row.spoiler?'checked':''}><span>Есть спойлер</span></label>
+  <button class="primary" type="submit">${editing?'Сохранить':reply?'Ответить':kind==='review'?'Отправить отзыв':'Отправить комментарий'}</button>${mode?'<button type="button" class="link" data-cancel-post>Отмена</button>':''}</div>
+  <small>После проверки появятся имя, текст и оценка.${account?'':' Гостевую запись можно изменить только на этом устройстве.'}</small></form>`;
   const form=write.querySelector('form');
   if(mode)form.elements.body.focus();
   form.onsubmit=async e=>{

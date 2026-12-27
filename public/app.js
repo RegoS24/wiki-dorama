@@ -68,6 +68,7 @@ function toggle(id){
  }
 }
 function refreshHearts(){
+ bindRails();
  $('#favCount').textContent=saved.size||'';
  document.querySelectorAll('[data-like]').forEach(b=>{
  const id=Number(b.dataset.like), liked=saved.has(id);

@@ -22,7 +22,7 @@ function suggest(seed){
  return pool.filter(d=>!favs.includes(d)&&(seed||![3,4].includes(progress(d).state))).sort((a,b)=>score(b)-score(a)||b.year-a.year).slice(0,10);
 }
 function rail(list,subtitle=d=>d.year+' · '+d.genre,top=false){
- return `<div class="rail ${top?'ranked':''}">${list.map((d,i)=>`<button data-open="${d.id}">${top?'<strong>'+(i+1)+'</strong>':''}<img loading="lazy" src="${art(d)}" alt=""><b>${esc(d.title)}</b><small>${esc(subtitle(d))}</small></button>`).join('')}</div>`;
+ return `<div class="shelfRail"><button class="scrollArrow" hidden data-slide-by="-1" aria-label="Предыдущие дорамы">${icon('prev')}</button><div class="rail ${top?'ranked':''}">${list.map((d,i)=>`<button data-open="${d.id}">${top?'<strong>'+(i+1)+'</strong>':''}<img loading="lazy" src="${art(d)}" alt=""><b>${esc(d.title)}</b><small>${esc(subtitle(d))}</small></button>`).join('')}</div><button class="scrollArrow" hidden data-slide-by="1" aria-label="Следующие дорамы">${icon('prev')}</button></div>`;
 }
 const episodeLabel=v=>`С${v.season} · Серия ${v.episode}`;
 const clock=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
@@ -62,7 +62,7 @@ function following(d,v){
 function mark(d,state,v=null,time=0){
  const p=progress(d);
  me.history[d.id]={...p,state,stamp:Date.now(),...(v?{url:v.url,season:v.season,episode:v.episode,time}:{})};
- saveMe();if($('#myState'))$('#myState').value=state;
+ saveMe();if(+modal.dataset.titleId===d.id)setStatusLabel(state);
 }
 function finish(d,v,auto){
  const next=following(d,v);
@@ -172,7 +172,7 @@ function voteView(d){
 }
 function openMovie(d,result){
  show(`<div class="film"><div class="still" style="--still:url(${coverHero(d)})"><img src="${art(d)}" alt=""><div><small>${result?'Твоя дорама на вечер':esc(d.original)}</small>${titleBar(d.title)}<p>${d.year} · ${esc(d.country)}<br>${esc(d.genre)}</p></div></div>
- <div class="bar"><select aria-label="Статус" id="myState">${statusNames.map((x,i)=>opt(i,progress(d).state||0,x)).join('')}</select><button class="secondary" data-like="${d.id}"></button><button class="circle" aria-label="Поделиться" data-share="${d.id}">${icon('share')}</button>${editor?'<button class="link" data-edit="'+d.id+'">Изменить</button>':''}</div>
+ <div class="bar movieTools">${statusPicker()}<button class="secondary" data-like="${d.id}"></button><button class="circle" aria-label="Поделиться" data-share="${d.id}">${icon('share')}</button>${editor?'<button class="link" data-edit="'+d.id+'">Изменить</button>':''}</div>
  ${result?'<p>'+esc(d.why)+'</p><div class="links"><button class="link" data-quiz>Пройти заново</button><button class="link" data-next>Ещё вариант ›</button></div>':''}
  <div class="bar" id="stars"></div><p>${esc(d.plot)}</p>
  <div class="bar refs">${officialLinks(d)}</div>
@@ -182,7 +182,7 @@ function openMovie(d,result){
  <h3>Похожие дорамы</h3>${rail(suggest(d).slice(0,6))}
  <h3>Обсуждение</h3><section id="reviews">Загрузка…</section></div>`);
  modal.dataset.titleId=d.id;refreshHearts();voteView(d);reviews(d);loadEpisodes(d);quest('open');
- $('#myState').onchange=e=>{mark(d,+e.target.value);message('Статус сохранён')};
+ bindStatusPicker(d);
  rpc('visit',{id:d.id,kind:'open'}).catch(()=>{});
 }
 function photoFor(n){
@@ -212,3 +212,75 @@ async function actorPage(n){
  refreshHearts();
  moreAbout(n,list,$('.actorCard'),pic,birth);
 }
+
+function statusPicker(){
+ return `<div class="statePicker"><button type="button" class="stateChoice" id="myState" aria-haspopup="listbox" aria-controls="stateList" aria-expanded="false"><span></span><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+ <div id="stateList" role="listbox" aria-label="Статус просмотра" hidden>${statusNames.map((s,i)=>`<button role="option" tabindex="-1" type="button" data-choice-state="${i}">${s}</button>`).join('')}</div></div>`;
+}
+function setStatusLabel(n){
+ const trigger=$('#myState');if(!trigger)return;
+ trigger.querySelector('span').textContent=statusNames[n];
+ trigger.setAttribute('aria-label','Статус просмотра · '+statusNames[n]);
+ trigger.dataset.state=n;
+ for(const b of document.querySelectorAll('#stateList [role=option]'))b.setAttribute('aria-selected',String(+b.dataset.choiceState===n));
+}
+function bindStatusPicker(d){
+ const trigger=$('#myState'),root=trigger.parentElement,panel=$('#stateList'),options=[...panel.children];
+ setStatusLabel(progress(d).state||0);
+ const close=(focus=true)=>{
+  panel.hidden=true;trigger.setAttribute('aria-expanded','false');
+  if(focus)trigger.focus({preventScroll:true});
+ };
+ const open=()=>{
+  panel.hidden=false;trigger.setAttribute('aria-expanded','true');
+  panel.classList.remove('above');
+  const box=modal.getBoundingClientRect(),at=trigger.getBoundingClientRect();
+  if(panel.getBoundingClientRect().bottom>box.bottom-10&&at.top-box.top>panel.offsetHeight+12)panel.classList.add('above');
+  panel.scrollIntoView({block:'nearest'});
+  options[+trigger.dataset.state].focus({preventScroll:true});
+ };
+ trigger.onclick=()=>panel.hidden?open():close();
+ root.onkeydown=e=>{
+  if(e.key==='Escape'&&!panel.hidden){e.preventDefault();e.stopPropagation();close();return}
+  if(!['ArrowDown','ArrowUp','Home','End'].includes(e.key))return;
+  e.preventDefault();
+  if(panel.hidden)return open();
+  const i=options.indexOf(e.target),len=options.length;
+  options[e.key==='Home'?0:e.key==='End'?len-1:(i+(e.key==='ArrowDown'?1:-1)+len)%len].focus();
+ };
+ root.onfocusout=e=>{if(e.relatedTarget&&!root.contains(e.relatedTarget))close(false)};
+ for(const btn of options)btn.onclick=()=>{
+  const n=+btn.dataset.choiceState;
+  if(+trigger.dataset.state!==n){mark(d,n);message('Статус сохранён')}
+  close();
+ };
+}
+document.addEventListener('pointerdown',e=>{
+ const panel=document.querySelector('#stateList:not([hidden])');
+ if(panel&&!panel.parentElement.contains(e.target)){
+  panel.hidden=true;$('#myState').setAttribute('aria-expanded','false');
+ }
+});
+function updateRail(el){
+ if(!el?.isConnected)return;
+ const max=el.scrollWidth-el.clientWidth;
+ el.previousElementSibling.hidden=el.scrollLeft<2;
+ el.nextElementSibling.hidden=el.scrollLeft>=max-2;
+}
+function bindRails(){
+ document.querySelectorAll('.shelfRail .rail').forEach(el=>{
+  if(!el.onscroll){
+   el.onscroll=()=>updateRail(el);
+   for(const btn of [el.previousElementSibling,el.nextElementSibling])btn.onclick=()=>{
+    const [a,b]=el.children;
+    if(!b)return;
+    const step=b.offsetLeft-a.offsetLeft;
+    const size=Math.max(1,Math.round(el.clientWidth/step));
+    el.scrollBy({left:Number(btn.dataset.slideBy)*step*size,behavior:motion.matches?'instant':'smooth'});
+   };
+  }
+  updateRail(el);
+ });
+}
+window.addEventListener('resize',()=>requestAnimationFrame(bindRails));
+
