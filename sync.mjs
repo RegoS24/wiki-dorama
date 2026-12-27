@@ -9,4 +9,6 @@ writeFileSync('index.html',page.replace('<head>','<head>\n<base href="./public/"
 
 const digest=createHash('sha256').update(readFileSync('index.html')).digest('hex').slice(0,12);
 const worker=readFileSync('poster-worker.js','utf8');
-writeFileSync('poster-worker.js',worker.replace(/const release='[a-f0-9]{12}';/,"const release='"+digest+"';"));
+const snapshot=JSON.stringify(readFileSync('index.html','utf8'));
+writeFileSync('poster-worker.js',worker.replace(/const release='[a-f0-9]{12}';/,"const release='"+digest+"';")
+ .replace(/^const offlineDocument=.*;$/m,()=> 'const offlineDocument='+snapshot+';'));

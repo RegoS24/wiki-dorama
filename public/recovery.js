@@ -68,19 +68,22 @@ async function guideBackup(path,source){
 }
 
 // Check the active worker, not a leftover cache from an earlier version.
+let offlineRegistrationError='';
 async function offlineStatus(){
  if(!('serviceWorker'in navigator))return 'не поддерживается в этом браузере';
  try{
   const registration=await navigator.serviceWorker.getRegistration(new URL('../',document.baseURI).href);
+  if(registration?.waiting)return 'обновится после закрытия вкладок приложения';
   const worker=registration?.active;
   if(!worker||worker.scriptURL!==new URL('../poster-worker.js',document.baseURI).href){
+   if(offlineRegistrationError)return 'браузер не смог включить автономный режим';
    return registration?.installing?'идёт загрузка':'копия пока не сохранена';
   }
   return await new Promise(resolve=>{
    const channel=new MessageChannel();
    const finish=text=>{clearTimeout(timer);channel.port1.close();resolve(text)};
    const timer=setTimeout(()=>finish('не удалось проверить'),4000);
-   channel.port1.onmessage=e=>finish(e.data===true?'готов к открытию без сети':'копия пока не сохранена');
+   channel.port1.onmessage=e=>finish(e.data===true?'копия готова':'копия пока не сохранена');
    worker.postMessage('wiki-dorama:offline-status',[channel.port2]);
   });
  }catch{return 'не удалось проверить'}

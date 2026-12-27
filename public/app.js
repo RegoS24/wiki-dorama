@@ -151,5 +151,8 @@ window.addEventListener('scroll',()=>goUp.hidden=window.scrollY<650,{passive:tru
 goUp.onclick=()=>window.scrollTo(0,0);
 
 if(staticCatalog&&'serviceWorker'in navigator&&(location.hostname==='regos24.github.io'||location.origin===service)){
- navigator.serviceWorker.register(new URL('../poster-worker.js',document.baseURI),{updateViaCache:'none'}).catch(()=>{});
+ navigator.serviceWorker.register(new URL('../poster-worker.js',document.baseURI),{updateViaCache:'none'}).catch(error=>{
+  offlineRegistrationError=error.name;
+  console.warn('Wiki Dorama: offline registration failed',error.name);
+ });
 }
