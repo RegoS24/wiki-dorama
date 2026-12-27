@@ -1,7 +1,26 @@
 'use strict';
 let me,tabState=1;
 const level=()=>1+Math.floor(me.xp/50);
-const saveMe=()=>account?queueProfile():persist('_cinema',me);
+function mergeGuestHistory(){
+ if(account||!me)return;
+ const recent=local('_cinema',null)?.history;
+ if(!recent)return;
+ for(const [id,p] of Object.entries(recent)){
+  if(!/^[1-9]\d*$/.test(id)||!p||!Number.isFinite(p.stamp)||p.stamp<=(me.history[id]?.stamp||0))continue;
+  me.history[id]=p;
+  if(modal.open&&modal.dataset.titleId===id)setStatusLabel(p.state);
+ }
+}
+function saveMe(){
+ if(account)return queueProfile();
+ mergeGuestHistory();
+ persist('_cinema',me);
+}
+window.addEventListener('storage',e=>{
+ if(account||e.key!==localKey+'_cinema')return;
+ mergeGuestHistory();
+ if(page==='profile'&&!modal.open)drawList();
+});
 const tasks={open:'Открой дораму',like:'Добавь в избранное',chat:'Спроси Вики',quiz:'Пройди дорамометр',gift:'Забери подарок',guess:'Угадай дораму',rate:'Оцени дораму',episode:'Посмотри серию'};
 const looks=['По сезону','Зима','Весна','Лето','Осень'];
 const decor=['⭐','🔔','🎀','🍬','🧸','💎'];
