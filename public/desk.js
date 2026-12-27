@@ -134,7 +134,13 @@ async function healthCheck(){
  const box=$('#diagnostics');
  const provider=document.createElement('p');box.append(provider);
  provider.textContent=!online?'Каталог · статус источников неизвестен':'Kodik · '+(auth.kodik?'поиск подключён':'поиск не подключён')+' · с добавленными видео '+visible().filter(d=>d.videos?.length).length+' из '+visible().length;
- const tests=[['Интерфейс',testPicture('assets/season-0.webp')],['Каталог и обсуждения',fetch(service+'/api',{signal:AbortSignal.timeout(8000)}).then(r=>r.ok)],['Резервная обложка',testPicture(service+'/poster/636')],['Источник постеров',testPicture(movie(1).poster)],['ВК',vk?init:Promise.resolve(null)]];
+ const tests=[['Интерфейс',testPicture('assets/season-0.webp')],['Каталог и обсуждения',fetch(service+'/api',{credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',signal:requestTimeout(8000)}).then(r=>r.ok)],['Резервная обложка',testPicture(service+'/poster/636')],['Источник постеров',testPicture(movie(1).poster)],['ВК',vk?init:Promise.resolve(null)]];
+ if(staticCatalog){
+  const copy=document.createElement('p');box.append(copy);
+  copy.textContent='Каталог без сети · проверка…';
+  offlineStatus().then(result=>copy.textContent='Каталог без сети · '+result);
+  tests.push([location.origin===service?'Основной адрес':'Резервный адрес',checkSecondAddress()]);
+ }
  for(const [name,promise] of tests){
   const row=document.createElement('p');box.append(row);row.textContent=name+' · проверка…';
   promise.catch(()=>false).then(ok=>row.textContent=name+' · '+(ok===null?'вне приложения':ok?'доступно':'нет ответа'));

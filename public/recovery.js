@@ -66,3 +66,27 @@ async function guideBackup(path,source){
  }catch{}
  return source();
 }
+
+// Check the active worker, not a leftover cache from an earlier version.
+async function offlineStatus(){
+ if(!('serviceWorker'in navigator))return 'не поддерживается в этом браузере';
+ try{
+  const registration=await navigator.serviceWorker.getRegistration(new URL('../',document.baseURI).href);
+  const worker=registration?.active;
+  if(!worker||worker.scriptURL!==new URL('../poster-worker.js',document.baseURI).href){
+   return registration?.installing?'идёт загрузка':'копия пока не сохранена';
+  }
+  return await new Promise(resolve=>{
+   const channel=new MessageChannel();
+   const finish=text=>{clearTimeout(timer);channel.port1.close();resolve(text)};
+   const timer=setTimeout(()=>finish('не удалось проверить'),4000);
+   channel.port1.onmessage=e=>finish(e.data===true?'готов к открытию без сети':'копия пока не сохранена');
+   worker.postMessage('wiki-dorama:offline-status',[channel.port2]);
+  });
+ }catch{return 'не удалось проверить'}
+}
+async function checkSecondAddress(){
+ const target=location.origin===service?'https://regos24.github.io/wiki-dorama/':service+'/app/';
+ const res=await fetch(target+'index.html',{method:'HEAD',credentials:'omit',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer',signal:requestTimeout(6500)});
+ return res.ok&&res.headers.get('Content-Type')?.includes('text/html');
+}

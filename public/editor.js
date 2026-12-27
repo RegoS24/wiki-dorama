@@ -50,14 +50,14 @@ function applyData(data){
  current%=cards.length;
  document.body.classList.toggle('no-event',!festival());
 }
-let loadGeneration=0,initialLink=true;
+let loadGeneration=0,initialLink=true,catalogChecked=false;
 async function loadCatalog(quiet=false){
  const caller=account,version=++loadGeneration,recovered=!online&&!initialLink;
  try{
   const data=await rpc('load');
   if(caller!==account||loadGeneration!==version)return;
   if(!data.person)throw Error();
-  auth=data;editor=data.editor;online=true;
+  auth=data;editor=data.editor;online=true;catalogChecked=true;
   const {items,prefs,hits,votes}=data;
   persist('_catalog',{items,prefs,hits,votes:votes.map(v=>({...v,mine:0}))});
   applyData(data);watchCatalog(true);
@@ -69,7 +69,7 @@ async function loadCatalog(quiet=false){
   if(ownerSite)fetch('/api/catalog').then(r=>r.json()).then(r=>oldDrafts=r.items||{}).catch(()=>{});
  }catch{
   if(caller!==account||loadGeneration!==version)return;
-  online=false;watchCatalog(false);
+  online=false;catalogChecked=true;watchCatalog(false);
   if(!quiet)message('Нет связи с общей базой. Открыта сохранённая версия.');
   if(quiet&&recovered)return;
  }

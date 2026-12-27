@@ -15,7 +15,7 @@ for(const base of [primary,mirror]){
    return {
     put:async(k,v)=>bucket.set(urlOf(k),v.clone()),
     match:async k=>bucket.get(urlOf(k))?.clone(),
-    keys:async()=>Array.from(bucket.keys()),
+    keys:async()=>Array.from(bucket.keys(),url=>({url})),
     delete:async k=>bucket.delete(k)
    };
   },
@@ -49,12 +49,20 @@ for(const base of [primary,mirror]){
   let result;
   events.fetch({request:{url:base+'?vk_user_id=123&sign=test',headers:new Headers(),mode:'navigate',method:'GET',...extra},respondWith:p=>result=p});return result;
  };
+ async function offlineStatus(){
+  let task,status;
+  events.message({data:'wiki-dorama:offline-status',ports:[{postMessage:value=>status=value}],waitUntil:p=>task=p});
+  await task;return status;
+ }
+ assert.equal(await offlineStatus(),true);
  mode='failed';assert.equal(await (await call()).text(),html);
  mode='offline';assert.equal(await (await call()).text(),html);
  for(const [,path]of html.matchAll(/(?:src|href)="([\w./-]+\.(?:js|css)\?v=[a-f0-9]{12})"/g)){
   const r=await call({url:base+'public/'+path,mode:'no-cors'});
   assert.equal(await r.text(),fs.readFileSync('public/'+path.split('?')[0],'utf8'));
  }
+ assets.delete([...assets.keys()].find(p=>p.includes('catalog.js')));
+ assert.equal(await offlineStatus(),false);
  for(const opts of [{method:'POST'},{headers:new Headers({Authorization:'Bearer example'})},{url:base+'public/app.js?v=abcd&sign=test'},{url:service+'/api'},{url:service+'/cast/440?key=test',destination:'image'},{url:'https://vk.ru/video_ext.php'},{url:'https://other.invalid/app/'}])assert.equal(call(opts),undefined);
 }
 console.log('OK: both origins, integrity, unavailable asset, failed navigation, offline catalogue, scope and VK privacy');

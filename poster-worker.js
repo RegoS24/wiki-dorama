@@ -1,5 +1,5 @@
 // Static Wiki Dorama assets only. No sessions, account requests, VK launch URLs or players.
-const release='23f93b59b102';
+const release='bc68d6d2a486';
 const scope=new URL(self.registration.scope);
 const shell='wiki-dorama-shell-'+scope.pathname+'-'+release;
 const artCache='wiki-dorama-art-v2';
@@ -95,4 +95,21 @@ self.addEventListener('fetch',event=>{
  const remote=u.origin===serviceOrigin&&/^\/(?:poster|cast)\/\d+$/.test(u.pathname);
  const local=own&&/^public\/(?:icon\.svg|assets\/[\w/-]+\.(?:webp|woff2))$/.test(relative);
  if(remote&&req.destination==='image'||local&&['image','font'].includes(req.destination))event.respondWith(publicImage(req,remote));
+});
+
+self.addEventListener('message',e=>{
+ if(e.data!=='wiki-dorama:offline-status'||!e.ports?.[0])return;
+ e.waitUntil((async()=>{
+  let ready=false;
+  try{
+   const bucket=await caches.open(shell);
+   const page=await bucket.match(root);
+   if(page){
+    const files=Array.from((await page.text()).matchAll(/(?:src|href)="([\w./-]+\.(?:js|css)\?v=[a-f0-9]{12})"/g));
+    const saved=new Set((await bucket.keys()).map(k=>k.url));
+    ready=files.length>=30&&files.every(([,path])=>saved.has(file(path)));
+   }
+  }catch{}
+  e.ports[0].postMessage(ready);
+ })());
 });

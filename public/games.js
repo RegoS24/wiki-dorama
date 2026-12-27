@@ -74,7 +74,7 @@ function profileView(){
  return `<section class="box account">${coverView(me)}${profileHeader()}
  <progress class="level" max="50" value="${me.xp%50}" aria-label="Прогресс уровня"></progress><div class="metrics"><b>${me.finished.length}<small>Серий</small></b><b>${Math.floor(me.seconds/3600)} ч ${Math.floor(me.seconds/60%60)} м<small>В плеере</small></b><b>${me.coins} ❄<small>Снежинок</small></b></div>
  <div class="bar"><button class="secondary" data-theme>${document.documentElement.dataset.theme==='dark'?'☀ Светлая':'☾ Тёмная'} тема</button><button class="link" data-auto-theme>Как в ВК</button><button class="link" data-posts>Мои публикации</button><button class="link" data-look>Образ Вики</button><button class="link" data-tree>Задания</button>${editor?'<button class="primary" data-studio>Студия редактора</button>':''}</div>
- <small>${online?'Каталог подключён':'Нет связи с каталогом'}</small>
+ <small>${online?'Каталог подключён':catalogChecked?'Нет связи с каталогом':'Подключаюсь к каталогу…'}</small>
  ${auth.person?'<details><summary>Код для назначения редактором</summary><code>'+auth.person+'</code> <button class="link" data-code>Копировать</button></details>':''}</section>
  ${clubProfile()}${heading('Мои дорамы')}<div class="filters">${statusNames.slice(1).map((n,i)=>`<button data-tab="${i+1}" aria-pressed="${i+1===tabState}">${n}</button>`).join('')}</div>
  ${list.length?rail(list):'<p class="hint">Выбери статус в карточке дорамы. <button data-nav="catalog" class="link">В каталог ›</button></p>'}
