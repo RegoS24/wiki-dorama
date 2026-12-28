@@ -103,12 +103,12 @@ function googleLibrary(){
 }
 async function signGoogle(){
  if(fileEdition||vk||window.self!==window.top||!['regos24.github.io','localhost','127.0.0.1'].includes(location.hostname)||!validClient()){
-  accountDialog('Вход через Google',`<p>${!validClient()?'Вход через Google ещё не подключён. Пока можно войти через ВК или создать профиль на этом устройстве.':'Для входа через Google открой Wiki Dorama в обычном браузере.'}</p>
+  accountDialog('Вход через Google',`<div class="authFlow authGoogle"><p class="authLead">${!validClient()?'Вход через Google ещё не подключён. Пока можно войти через ВК или создать профиль на этом устройстве.':'Для входа через Google открой Wiki Dorama в обычном браузере.'}</p>
    ${validClient()?`<a class="provider" href="${googleSite}" target="_blank" rel="noopener noreferrer">Открыть сайт в браузере ↗</a>`:providerButtons(false)}
-   <button class="link returnBtn" data-account="device">${devicePerson?'Настроить профиль':'Создать профиль на устройстве'}</button>`);
+   <button class="secondary authBack" data-member="signin">Другой способ входа</button></div>`);
   return;
  }
- accountDialog('Вход через Google',`<p>Выбери аккаунт Google. Имя и фото появятся в профиле. Дорамы и настройки останутся в этом браузере. После перезагрузки нужно будет войти заново.</p><div id="googleButton" role="status">Загружаем Google…</div><button class="link returnBtn" data-member="signin">Другой способ входа</button>`);
+ accountDialog('Вход через Google',`<div class="authFlow authGoogle"><p class="authLead">Выбери аккаунт Google, чтобы использовать своё имя и фото в профиле.</p><div class="authProviderFrame"><div id="googleButton" role="status">Загружаем Google…</div></div><p class="authNote">Дорамы и настройки хранятся в этом браузере. После перезагрузки нужно войти заново.</p><button class="secondary authBack" data-member="signin">← Другой способ входа</button></div>`);
  const host=$('#googleButton'),active=()=>modal.open&&host.isConnected;
  try{
   const google=await googleLibrary();if(!active())return;
@@ -125,7 +125,7 @@ async function signGoogle(){
    }catch{if(active())host.innerHTML='<span>Google не подтвердил вход.</span><button class="link" data-member="google">Повторить</button>'}
   }});
   host.replaceChildren();
-  google.renderButton(host,{type:'standard',size:'large',theme:'outline',shape:'pill',text:'signin_with',locale:'ru',width:Math.min(350,host.clientWidth)});
+  google.renderButton(host,{type:'standard',size:'large',theme:document.documentElement.dataset.theme==='dark'?'filled_black':'outline',shape:'pill',text:'signin_with',locale:'ru',width:Math.min(400,Math.max(1,host.clientWidth-20))});
  }catch(e){if(active())host.textContent=e.message}
 }
 
@@ -145,9 +145,9 @@ function cloudActions(){
 }
 function signInChoices(){
  if(loginBusy)return message('Проверяем профиль…');
- accountDialog('Вход в Wiki Dorama',`<div data-signin><p>${vk?'Войди через ВК, чтобы использовать своё имя и фото.':'Вход через ВК откроет мини-приложение. На сайте можно создать отдельный профиль на этом устройстве.'}</p>
- ${providerButtons()}<button class="secondary deviceChoice" data-account="device">${icon('user')}${devicePerson?'Настроить профиль':'Создать профиль на устройстве'}</button>
- ${cloudActions()}${page!=='profile'?'<button class="link guestContinue" data-member="library">Открыть мой профиль</button>':''}</div>`);
+ accountDialog('Вход в Wiki Dorama',`<div class="authFlow" data-signin><p class="authLead">${vk?'Выбери удобный способ входа, чтобы настроить личный профиль.':'Сохраняй любимые дорамы, историю и настройки в своём профиле.'}</p>
+ ${providerButtons()}<div class="authDivider"><span>или</span></div><button class="secondary deviceChoice" data-account="device">${icon('user')}${devicePerson?'Настроить профиль':'Создать профиль на устройстве'}</button>
+ ${cloudActions()}${page!=='profile'?'<button class="link guestContinue" data-member="library">Открыть мой профиль</button>':''}<p class="authNote">${vk?'Вход через ВК использует имя и фото аккаунта.':'Вход через ВК откроет мини-приложение. Google и гостевой профиль доступны в браузере.'}</p></div>`);
 }
 function guestLibrary(){
  if(localKey===guestKey||account||!connection()||me.guestCopied)return null;
