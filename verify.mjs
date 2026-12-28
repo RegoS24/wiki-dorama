@@ -140,8 +140,10 @@ for(const id of [191,636,...Array.from({length:10},(_,i)=>1885+i)]){
  const path=images.art(images.movie(id));assert.equal(path,'assets/posters/'+id+'.webp');
  const content=readFileSync('public/'+path);assert.equal(content.toString('ascii',8,12),'WEBP');
 }
+const originals=JSON.parse(readFileSync('poster-sources.json','utf8'));assert.equal(Object.keys(originals).length,251);
+for(const id of Object.keys(originals)){const url=images.art(images.movie(+id));assert.equal(url,'assets/posters/'+id+'.webp');assert.equal(readFileSync('public/'+url).toString('ascii',8,12),'WEBP');}
 const el={tagName:'IMG',dataset:{posterId:'1'},src:images.art(images.movie(1)),closest:()=>null};
-assert.match(el.src,/vikiplatform/);images.imageFallback({target:el});assert.match(el.src,/i\.mydramalist\.com\/JkD8Xc/);
+assert.equal(el.src,'assets/posters/1.webp');images.imageFallback({target:el});assert.match(el.src,/vikiplatform/);images.imageFallback({target:el});assert.match(el.src,/i\.mydramalist\.com\/JkD8Xc/);
 images.imageFallback({target:el});assert.match(el.src,/images\.metahub\.space/);
 images.imageFallback({target:el});assert.ok(el.src.endsWith('/poster/1'));
 images.imageFallback({target:el});assert.match(decodeURIComponent(el.src),/Постер недоступен/);assert.ok(el.dataset.posterFailed);
@@ -150,7 +152,8 @@ assert.ok(miss.src.endsWith('assets/posters/191.webp'));images.imageFallback({ta
 const actor={tagName:'IMG',dataset:{actor:'Кон Ю'},src:images.photoFor('Кон Ю'),closest:()=>null};
 assert.match(actor.src,/thumb.wikimedia.org/);images.imageFallback({target:actor});assert.match(actor.src,/mydramalist.com/);images.imageFallback({target:actor});assert.ok(actor.src.endsWith('/cast/440'));images.imageFallback({target:actor});assert.match(decodeURIComponent(actor.src),/Фото недоступно/);assert.equal(actor.dataset.posterId,undefined);
 assert.ok(images.actorWikiPhotos.size>=740);assert.match(images.actorWikiPhotos.get('Пэ Ён Джун').url,/thumb.wikimedia.org/);assert.match(images.actorWikiPhotos.get('Пэ Ён Джун').link,/commons.wikimedia.org\/wiki\/File:/);assert.equal(images.wikiPhoto('https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Kaho-sign.png/330px-Kaho-sign.png'),null);
-console.log('OK: 1894 authentic catalogue poster references, 35 distributor posters, no old illustrations or hero art, every cast name has a photo source');
+assert.ok(images.posterSources(images.movie(8)).some(x=>x.includes('tt14819828')));
+console.log('OK: 263 local authentic thumbnails, all 251 provenance records, no old illustrations, verified Business Proposal fallback and every cast name has a photo source');
 
 const clubApi=runInNewContext(librarySource+'\n'+['editor','holiday','cinema','games','club','play','desk'].map(n=>readFileSync('public/'+n+'.js','utf8')).join('\n')+
  `;me={years:{},seconds:0,history:{},finished:[],stars:[],genres:[]};let saved=new Set();({dramas,baseState,filterTitles,nearWord,parseSchedule,following,yearRecord,rememberEpisode,watchSeconds,preferVoice,setupPlayerTools,airState,inspectTitle})`,

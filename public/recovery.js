@@ -58,6 +58,8 @@ function monitorArt(){
  document.addEventListener('load',e=>{if(e.target.tagName==='IMG')cancel(e.target)},true);
  document.addEventListener('error',e=>{if(e.target.tagName==='IMG'&&e.target.matches(selector))arm(e.target)},true);
  inspect(document.body,true);
+ // A failed visible card can recover without scrolling it out and back in.
+ setInterval(()=>{if(!document.hidden&&navigator.onLine!==false)retryPosters()},30000);
 }
 async function guideBackup(path,source){
  if(fileEdition)throw Error('Для обновления расписания нужна сеть.');
