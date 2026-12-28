@@ -211,7 +211,7 @@ function openMovie(d,result){
 function photoFor(n){
  if(fileEdition)return '';
  const d=dramas.find(d=>available(d)&&d.photos&&Object.hasOwn(d.photos,n)&&d.photos[n]);
- const file=actorIndex.get(n)?.[1];return d?mediaURL(d.photos[n]):file?mdlImage(file):actorWikiPhotos.get(n)?.url||'';
+ const file=actorIndex.get(n)?.[1];return d?mediaURL(d.photos[n]):actorWikiPhotos.get(n)?.url||actorOtherPhotos.get(n)?.url||(file?mdlImage(file):'');
 }
 function actorChip(n){
  const pic=photoFor(n);
@@ -228,7 +228,7 @@ async function actorPage(n){
  for(const role of list)for(const peer of castOf(role))if(personKey(n)!==personKey(peer))appearances.set(peer,(appearances.get(peer)||0)+1);
  const [peer,times]=[...appearances].sort((a,b)=>b[1]-a[1])[0]||[];
  const bio=first?`${esc(n)} — в актёрском составе ${list.length>1?'сериалов':'сериала'} «${esc(first.title)}» (${first.year})${list.length>1?' и «'+esc(last.title)+'» ('+last.year+')':''}. ${times>1?'Совместных работ с '+esc(peer)+' в каталоге — '+times+'. ':''}Производство · ${esc(geography)}.`:'';
- show(`<section class="actorCard"><div class="portrait">${pic?'<img data-actor="'+esc(n)+'" alt="" decoding="async" referrerpolicy="no-referrer" src="'+esc(pic)+'">':''}${pic&&pic===actorWikiPhotos.get(n)?.url?'<a class="link" data-wiki-photo-credit href="'+esc(actorWikiPhotos.get(n).link)+'" target="_blank" rel="noopener noreferrer">Фото и авторство ↗</a>':''}</div><div>${titleBar(n)}<button class="link" data-fav-actor="${esc(n)}">${actorLike(n)}</button><br><small>${esc(intro)}</small>
+ show(`<section class="actorCard"><div class="portrait">${pic?'<img data-actor="'+esc(n)+'" alt="" decoding="async" referrerpolicy="no-referrer" src="'+esc(pic)+'">':''}${pic&&portraitCredit(n,pic)?'<a class="link" data-wiki-photo-credit href="'+esc(portraitCredit(n,pic).link)+'" target="_blank" rel="noopener noreferrer">Источник фото ↗</a>':''}</div><div>${titleBar(n)}<button class="link" data-fav-actor="${esc(n)}">${actorLike(n)}</button><br><small>${esc(intro)}</small>
  ${birth?'<p>Дата рождения · '+esc(new Date(birth).toLocaleDateString('ru-RU',{timeZone:'UTC',dateStyle:'long'}))+'</p>':''}
  ${place?'<small>Место рождения · '+esc(place)+'</small>':''}
  <p class="bio">${bio}</p>${slug?'<a class="link" target="_blank" rel="noopener noreferrer" href="https://mydramalist.com/people/'+esc(slug)+'">Профиль на MyDramaList ↗</a>':''}</div></section>

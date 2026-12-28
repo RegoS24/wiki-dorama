@@ -48,7 +48,7 @@ function holidayHome(){
  ${cards.map(([img,line,accent,desc,action,attr,id],i)=>{
  const d=movie(id),blurb=d?.plot||(id?'':'Вики выберет историю под твоё настроение. Ответь на четыре коротких вопроса.');
  return `<div class="slide" aria-hidden="${i!==current}" ${i!==current?'inert':''}>
- <img class="keyArt" alt="" fetchpriority="${i?'low':'high'}" src="${esc(img)}">
+ <img class="keyArt" alt="" ${d?'data-poster-id="'+d.id+'" decoding="async" referrerpolicy="no-referrer"':''} fetchpriority="${i?'low':'high'}" src="${esc(img)}">
  <div class="slideCopy">
  <small class="tag">${icon('glint')}${d?(festival()?'Зимний выбор':'В центре внимания'):'Выбор Вики'}</small>
  <h1 class="${line.length>23?'longTitle':''}">${line}</h1>

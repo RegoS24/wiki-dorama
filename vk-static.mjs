@@ -13,5 +13,5 @@ execFileSync(process.execPath,['portable.mjs',temp]);
 const html=fs.readFileSync(temp,'utf8').replace('<base href="../public/">','<base href="./public/">');
 fs.writeFileSync(temp,html);
 fs.copyFileSync('public/icon.svg',root+'/public/icon.svg');
-fs.cpSync('public/assets',root+'/public/assets',{recursive:true,filter:f=>fs.statSync(f).isDirectory()||/\.(webp|woff2|mp3|txt)$/.test(f)});
+fs.cpSync('public/assets',root+'/public/assets',{recursive:true,filter:f=>fs.statSync(f).isDirectory()||/\.(webp|woff2|mp3|txt)$/.test(f)&&!/^public\/assets\/\d+\.webp$/.test(f)});
 console.log('VK Mini Apps 54996619 · '+fs.readdirSync(root,{recursive:true}).length+' public build entries');

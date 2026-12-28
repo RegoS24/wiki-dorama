@@ -11,8 +11,8 @@ const esc=escapeText,service='https://wiki-dorama-cinema.buddingpanel17.chatgpt.
 const ownerSite=location.hostname==='wiki-dorama-snow.buddingpanel17.chatgpt.site';
 const mediaURL=name=>service+'/media/'+name;
 const pinnedPoster=id=>id===191||id===636||id>=1885&&id<=1894?'assets/posters/'+id+'.webp':'';
-const storedArt=id=>id>=1&&id<=160?'assets/'+id+'.webp':pinnedPoster(id);
-const art=d=>fileEdition?fileCover(d):!localEdition&&d.cover?mediaURL(d.cover):storedArt(d.id)||d.poster||'icon.svg';
+const storedArt=id=>pinnedPoster(id);
+const art=d=>fileEdition?fileCover(d):!localEdition&&d.cover?mediaURL(d.cover):storedArt(d.id)||publisherPosters[d.id]||d.poster||'icon.svg';
 const available=d=>!!d&&!d.hidden,visible=()=>dramas.filter(available);
 const movie=id=>dramas[id-1];
 let identity,ticket,viewer={},prefs={},report={},auth={},ratings=[],popular=[],online=false,oldDrafts={};
@@ -34,7 +34,7 @@ async function rpc(op,fields={}){
  if(!r.ok||result.error)throw Error(result.error||'Нет подключения к каталогу');
  return result;
 }
-const defaultBanners=[130,74,111],coverHero=d=>defaultBanners.includes(d.id)?'assets/feature-'+defaultBanners.indexOf(d.id)+'.webp':art(d);
+const defaultBanners=[130,74,111],coverHero=d=>art(d);
 let basicSets,stock;
 function applyData(data){
  if(!stock){stock=copyData(dramas);basicSets=copyData(collections)}

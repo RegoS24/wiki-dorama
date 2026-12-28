@@ -20,16 +20,16 @@ function asData(path){
 function assets(){
  const files={};
  for(const name of readdirSync('public/assets',{recursive:true})){
-  if(/\.(webp|mp3|woff2)$/.test(name))files[name]=asData('assets/'+name);
+  if(/\.(webp|mp3|woff2)$/.test(name)&&!/^\d+\.webp$/.test(name))files[name]=asData('assets/'+name);
  }
- if(!files['1.webp']||!files['160.webp']||!files['posters/1894.webp'])throw Error('Missing offline images');
+ if(!files['posters/191.webp']||!files['posters/1894.webp'])throw Error('Missing offline images');
  return inline('const offlineAssets='+JSON.stringify(files)+';\n'+String.raw`
  function fileCover(d){
-  const image=offlineAssets[d.id+'.webp']||offlineAssets['posters/'+d.id+'.webp'];
+  const image=offlineAssets['posters/'+d.id+'.webp'];
   if(image)return image;
   const lines=(d.title.match(/.{1,14}(?:\s|$)|.{1,14}/gu)||[]).slice(0,5);
   const title=lines.map((word,i)=>'<text x="150" y="'+(206-14*lines.length+i*31)+'" font-size="21">'+esc(word)+'</text>').join('');
-  const svg='<svg xmlns="http://www.w3.org/2000/svg" width="300" height="450"><defs><linearGradient id="a" x2="1" y2="1"><stop stop-color="'+tone(d)+'"/><stop offset="1" stop-color="#15192e"/></linearGradient></defs><rect width="300" height="450" fill="url(#a)"/><g text-anchor="middle" fill="#fff" font-family="sans-serif"><text x="150" y="78" font-size="28">✦</text>'+title+'<text x="150" y="388" font-size="18">'+d.year+'</text></g></svg>';
+  const svg='<svg xmlns="http://www.w3.org/2000/svg" width="300" height="450"><defs><linearGradient id="a" x2="1" y2="1"><stop stop-color="'+tone(d)+'"/><stop offset="1" stop-color="#15192e"/></linearGradient></defs><rect width="300" height="450" fill="url(#a)"/><g text-anchor="middle" fill="#fff" font-family="sans-serif"><text x="150" y="78" font-size="28">✦</text>'+title+'<text x="150" y="388" font-size="18">'+d.year+'</text><text x="150" y="415" font-size="13">Постер недоступен без сети</text></g></svg>';
   return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg).replaceAll('(','%28').replaceAll(')','%29');
  }
  `);
