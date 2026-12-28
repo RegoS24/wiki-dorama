@@ -1,0 +1,22 @@
+{
+  "633": {
+    "name": "Yoo In Na",
+    "path": "public/assets/actor-633.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Yoo_In-na_for_Marie_Claire_Korea_X_Didier_Dubot_on_07032023_(2).png",
+    "artist": "Marie Claire Korea",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/",
+    "changes": "Resized; converted to WebP",
+    "sha256": "604570fbd4aa4df966208a5f855694994bc7be05300fd05c4fe61cdadc41c591"
+  },
+  "5451": {
+    "name": "Yook Sung Jae",
+    "path": "public/assets/actor-5451.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Yook_Sung-jae_in_September_2025.png",
+    "artist": "티비텐",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/",
+    "changes": "Resized; converted to WebP",
+    "sha256": "eed26a449b39646ceb99498d01d37c05d6e8eb0516c91777865911d9fd4ad0bb"
+  }
+}

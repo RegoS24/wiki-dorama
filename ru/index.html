@@ -7794,16 +7794,37 @@ actorWikiPhotos.set('Кахо',commonsPortrait("a/ac/Kaho_Cannes_2015.jpg"));
 const actorOtherPhotos=new Map([["Харука Фукухара","https://i.mydramalist.com/JBmRNm_5_c.jpg","https://mydramalist.com/people/11555-fukuhara-haruka"],["Рё Нисикидо","https://i.mydramalist.com/WDgxm_5_c.jpg","https://mydramalist.com/people/184-nishikido-ryo"],["Джерри Янь","https://i.mydramalist.com/YYpz5Q_5_c.jpg","https://mydramalist.com/people/317-yan-jerry"],["Кахо","https://i.mydramalist.com/QYEJ4_5_c.jpg","https://mydramalist.com/people/575-kaho"],["Каору Кобаяси","https://i.mydramalist.com/Qk1d7_5_c.jpg","https://mydramalist.com/people/715-kobayashi-kaoru"],["Одзи Судзука","https://i.mydramalist.com/JBbElo_5_c.jpg","https://mydramalist.com/people/22452-suzuka-oji"],["Мио Юки","https://i.mydramalist.com/wbEVn_5_c.jpg","https://mydramalist.com/people/5392-yuki-mio"],["Джо Чэн","https://i.mydramalist.com/g0dLVv_5_c.jpg","https://mydramalist.com/people/1160-cheng-joe"]].map(([n,url,link])=>[n,{url,link}]));
 actorOtherPhotos.set('Грег Сюй',{url:'https://i.mydramalist.com/zBJmne_5_c.jpg',link:'https://mydramalist.com/people/12898-han-greg'});
 const actorLocalPhotos=new Map([['Грег Сюй',{url:'assets/'+'actor-12898.webp',link:'https://commons.wikimedia.org/wiki/File:%E7%AC%AC60%E5%B1%86%E9%87%91%E9%A6%AC%E7%8D%8E%E6%98%9F%E5%85%89%E5%A4%A7%E9%81%93_%E8%A8%B1%E5%85%89%E6%BC%A2.png',label:'Фото: Play大明星 · CC BY 3.0',license:'https://creativecommons.org/licenses/by/3.0/'}]]);
+// Two open-licensed photos from the exact Goblin cast identities, hosted locally.
+actorLocalPhotos.set('Yoo In Na',{url:'assets/'+'actor-633.webp',link:'https://commons.wikimedia.org/wiki/File:Yoo_In-na_for_Marie_Claire_Korea_X_Didier_Dubot_on_07032023_(2).png',label:'Фото: Marie Claire Korea · CC BY 3.0',license:'https://creativecommons.org/licenses/by/3.0/'});
+actorLocalPhotos.set('Yook Sung Jae',{url:'assets/'+'actor-5451.webp',link:'https://commons.wikimedia.org/wiki/File:Yook_Sung-jae_in_September_2025.png',label:'Фото: 티비텐 · CC BY 3.0',license:'https://creativecommons.org/licenses/by/3.0/'});
 const actorAgencyPhoto=new Map([['Одзи Судзука',{url:"https://www.web-foster.com/wp-content/uploads/2022/06/d6d5e58d32344cc7704074342e8a7af6.jpg",link:"https://www.web-foster.com/artists/suzuka-ouji/"}]]);
 const portraitCredit=(n,src)=>[actorLocalPhotos.get(n),actorWikiPhotos.get(n),actorOtherPhotos.get(n),actorAgencyPhoto.get(n)].find(p=>p?.url&&new URL(p.url,document.baseURI).href===new URL(src,document.baseURI).href);
 function wikiPhoto(value){
  try{const u=new URL(value);if(!['https://upload.wikimedia.org','https://thumb.wikimedia.org'].includes(u.origin)||!u.pathname.startsWith('/wikipedia/commons/'))return null;
+ u.search='';u.hash='';
  const parts=u.pathname.split('/'),file=parts.includes('thumb')?parts.at(-2):parts.at(-1);
- if(!file||/(?:signature|[-_]sign[._-]|logo|coat_of_arms)/i.test(file))return null;
+ if(!file||! /\.(?:jpg|jpeg|png|webp)$/i.test(file)||/(?:signature|[-_]sign[._-]|logo|coat_of_arms)/i.test(file))return null;
  return {url:u.href,link:'https://commons.wikimedia.org/wiki/File:'+file};
  }catch{return null}
 }
 
+// Verified Wikipedia discoveries must survive navigation and reload; the
+// previous in-memory map was discarded when the user refreshed the page.
+const discoveredActorKey='wiki_dorama_actor_wiki_v1';
+let discoveredActors=Object.create(null);
+try{
+ const stored=JSON.parse(localStorage.getItem(discoveredActorKey)||'{}');
+ for(const [name,value] of Object.entries(stored).slice(-2000)){
+  const photo=wikiPhoto(value);if(photo&&(actorIndex.has(name)||actorWikiPhotos.has(name))&&!actorWikiPhotos.has(name)){actorWikiPhotos.set(name,photo);discoveredActors[name]=photo.url;}
+ }
+}catch{}
+function rememberWikiActor(name,photo){
+ const verified=wikiPhoto(photo?.url);if(!verified||actorWikiPhotos.has(name))return actorWikiPhotos.get(name)||null;
+ actorWikiPhotos.set(name,verified);delete discoveredActors[name];discoveredActors[name]=verified.url;
+ const keys=Object.keys(discoveredActors);for(const key of keys.slice(0,Math.max(0,keys.length-2000)))delete discoveredActors[key];
+ try{localStorage.setItem(discoveredActorKey,JSON.stringify(discoveredActors))}catch{}
+ return verified;
+}
 const imageURLs=sources=>[...new Set(sources.filter(Boolean).flatMap(x=>{try{return [new URL(x,document.baseURI).href]}catch{return []}}))];
 const posterSources=d=>imageURLs([!localEdition&&d.cover&&mediaURL(d.cover),storedArt(d.id),publisherPosters[d.id],d.poster,d.imdb&&imdbPoster(d.imdb),!fileEdition&&d.id>=1&&d.id<=1894&&service+'/poster/'+d.id]);
 // Keep only known catalogue sources. A successful alternative remains preferred on reload.
@@ -7854,7 +7875,7 @@ function imageFallback({target:el}){
   const urls=actor?actorSources(actor):posterSources(d);
   const current=new URL(el.src,document.baseURI).href;
   let next;
-  if(actor){const attempted=actorAttempts.get(el)||new Set();attempted.add(current);actorAttempts.set(el,attempted);next=urls.find(url=>!attempted.has(url));}
+  if(actor){const attempted=actorAttempts.get(el)||new Set();attempted.add(current);actorAttempts.set(el,attempted);next=urls.find(url=>!attempted.has(url));if(el.isConnected&&!actorWikiPhotos.has(actor))recoverActorPortrait(actor,el);}
   else next=urls[urls.indexOf(current)+1];
   if(next){
    el.referrerPolicy='no-referrer';el.src=next;
@@ -7883,8 +7904,32 @@ function actorAliases(n){
  const [english,,,,native]=actorIndex.get(n)||[];
  return [english,actorArticles.get(n),native].filter(Boolean).join(' ');
 }
-async function moreAbout(n,credits,node,photo,birth){
- if(fileEdition)return;
+// The same identity-checked Wikipedia lookup is used by cast chips and actor
+// cards. It never requires the visitor to open an actor to discover a photo.
+const actorPersonPending=new Map(),actorPersonResults=new Map();
+let actorLookupActive=0;const actorLookupQueue=[];
+function runActorLookups(){
+ while(actorLookupActive<2&&actorLookupQueue.length){
+  actorLookupActive++;
+  const job=actorLookupQueue.shift();
+  job().finally(()=>{actorLookupActive--;setTimeout(runActorLookups,250)});
+ }
+}
+function lookupActorPerson(n,credits,birth){
+ const cached=actorPersonResults.get(n);
+ if(cached&&Date.now()-cached.at<(cached.person?86400000:300000))return Promise.resolve(cached.person);
+ if(actorPersonPending.has(n))return actorPersonPending.get(n);
+ if(fileEdition)return Promise.resolve(null);
+ const promise=new Promise(resolve=>{
+  actorLookupQueue.push(async()=>{let person=null;
+   try{person=await fetchActorPerson(n,credits,birth)}catch{}
+   actorPersonResults.set(n,{person,at:Date.now()});actorPersonPending.delete(n);resolve(person);
+  });
+  runActorLookups();
+ });
+ actorPersonPending.set(n,promise);return promise;
+}
+async function fetchActorPerson(n,credits,birth){
  const canonical=actorArticles.get(n);
  const name=canonical||actorIndex.get(n)?.[0]||n;
  const abbr=name.split(' ');
@@ -7894,22 +7939,58 @@ async function moreAbout(n,credits,node,photo,birth){
   spellings.add(abbr[0]+' '+abbr[1]+abbr[2].toLowerCase());
  }
  const request=new URLSearchParams({origin:'*',format:'json',action:'query',redirects:'1',prop:'pageimages|pageterms|extracts|langlinks',exintro:'1',explaintext:'1',exlimit:'5',lllang:'ru',lllimit:'5',piprop:'thumbnail',pithumbsize:'300',pilicense:'free',titles:[...spellings].join('|')});
+ const result=await fetch('https://en.wikipedia.org/w/api.php?'+request,{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(6000)});
+ if(!result.ok)return null;
+ const pages=Object.values((await result.json()).query.pages);
+ const known=credits.map(d=>norm(d.original)).filter(x=>x.length>=6);
+ const day=birth&&new Date(birth).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
+ const matches=pages.filter(p=>{
+  if(!p.pageid||!/\b(actor|actress)\b/i.test(p.terms?.description?.join(' ')||''))return false;
+  if(canonical)return norm(p.title.split(' (')[0])===norm(canonical.split(' (')[0]);
+  const normalized=norm(p.title.split(' (')[0]).replace(/[^\p{L}\p{N}]/gu,'');
+  const expected=norm(name).replace(/[^\p{L}\p{N}]/gu,'');
+  if(normalized!==expected)return false;
+  return !!(day&&p.extract?.includes(day)||known.some(t=>norm(p.extract||'').includes(t)));
+ });
+ return matches.length===1?matches[0]:null;
+}
+function showRecoveredPortrait(n,el,photo){
+ if(!el?.isConnected||!photo||el.dataset.actor!==n||!el.dataset.posterFailed)return;
+ const tried=actorAttempts.get(el);
+ if(tried?.has(photo.url))return;
+ delete el.dataset.posterFailed;el.referrerPolicy='no-referrer';el.src=photo.url;
+ const portrait=el.closest('.portrait');
+ if(portrait){
+  portrait.querySelector('[data-wiki-photo-credit]')?.remove();
+  portrait.insertAdjacentHTML('beforeend','<a class="link" data-wiki-photo-credit href="'+esc(photo.link)+'" target="_blank" rel="noopener noreferrer">Фото и авторство ↗</a>');
+ }
+}
+const recoveringActorElements=new WeakSet();
+async function recoverActorPortrait(n,el){
+ if(fileEdition||!el?.isConnected||recoveringActorElements.has(el))return;
+ recoveringActorElements.add(el);
+ const credits=dramas.filter(d=>available(d)&&castOf(d).some(x=>personKey(x)===personKey(n)));
+ const person=await lookupActorPerson(n,credits,actorIndex.get(n)?.[3]);
+ recoveringActorElements.delete(el);
+ if(!person)return;
+ const found=rememberWikiActor(n,wikiPhoto(person.thumbnail?.source));
+ if(!found)return;
+ showRecoveredPortrait(n,el,found);
+ for(const img of document.querySelectorAll('img[data-actor][data-poster-failed]'))showRecoveredPortrait(n,img,found);
+}
+async function moreAbout(n,credits,node,photo,birth){
+ if(fileEdition)return;
  try{
-  const result=await fetch('https://en.wikipedia.org/w/api.php?'+request,{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(6000)});
-  const pages=Object.values((await result.json()).query.pages);
-  const known=credits.map(d=>norm(d.original)).filter(x=>x.length>=6);
-  const day=birth&&new Date(birth).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
-  const person=pages.find(p=>{
-   if(!p.pageid||!/\b(actor|actress)\b/i.test(p.terms?.description?.join(' ')||''))return false;
-   if(canonical)return norm(p.title.split(' (')[0])===norm(canonical.split(' (')[0]);
-   return day&&p.extract?.includes(day)||known.some(t=>norm(p.extract||'').includes(t));
-  });
-  if(!node.isConnected||!person)return;
+  const person=await lookupActorPerson(n,credits,birth);
+  if(!person)return;
+  const verified=rememberWikiActor(n,wikiPhoto(person.thumbnail?.source));
+  if(!node.isConnected)return;
   const link='https://en.wikipedia.org/?curid='+Number(person.pageid);
-  const verified=actorWikiPhotos.get(n)||wikiPhoto(person.thumbnail?.source);
   if(verified){
-   actorWikiPhotos.set(n,verified);const current=node.querySelector('.portrait img');
-   if(!current||current.dataset.posterFailed&&current.src!==verified.url)node.querySelector('.portrait').innerHTML=`<img data-actor="${esc(n)}" src="${esc(verified.url)}" alt="${esc(n)}" decoding="async" referrerpolicy="no-referrer"><a class="link" data-wiki-photo-credit href="${esc(verified.link)}" target="_blank" rel="noopener noreferrer">Фото и авторство ↗</a>`;
+   const current=node.querySelector('.portrait img');
+   if(!current)node.querySelector('.portrait').innerHTML=`<img data-actor="${esc(n)}" src="${esc(verified.url)}" alt="${esc(n)}" decoding="async" referrerpolicy="no-referrer"><a class="link" data-wiki-photo-credit href="${esc(verified.link)}" target="_blank" rel="noopener noreferrer">Фото и авторство ↗</a>`;
+   else showRecoveredPortrait(n,current,verified);
+   for(const img of document.querySelectorAll('img[data-actor][data-poster-failed]'))showRecoveredPortrait(n,img,verified);
   }
   const russian=person.langlinks?.[0]?.['*'];
   const url=russian?'https://ru.wikipedia.org/wiki/'+encodeURIComponent(russian):link;
