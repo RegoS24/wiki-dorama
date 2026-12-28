@@ -15,3 +15,12 @@ for(const p of ['index.html','public/index.html']){const html=fs.readFileSync(p,
 assert.ok(fs.readFileSync('ru/index.html','utf8').includes('Хвойный иней'));
 assert.match(fs.readFileSync('public/social.js','utf8'),/#10191E.*#F2F5F1/);
 console.log('OK: 38 theme contrast pairs and early/portable theme assets');console.log(JSON.stringify(report,null,2))
+
+const holiday=fs.readFileSync('public/holiday.js','utf8');
+assert.match(holiday,/const greeting=festival\(\)\?/);
+assert.match(holiday,/class="newYearFestival" data-tree/);
+assert.match(css,/body\.no-event \.newYearWelcome\{display:none\}/);
+assert.match(css,/prefers-reduced-motion:reduce\)\{html\[data-theme\] body:not\(\.no-event\) \.hero \.flakes\{display:none\}/);
+assert.match(css,/header:after\{[^}]*pointer-events:none/);
+assert.ok(fs.readFileSync('ru/index.html','utf8').includes('Новогодняя сказка'));
+console.log('OK: seasonal greeting, festival button, opt-out, static decoration and reduced-motion behavior');

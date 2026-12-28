@@ -44,7 +44,11 @@ function holidayHome(){
   if(data){paused=data.paused??paused;snow=data.snow??snow;quests.forEach(([k])=>{if(data.earned?.includes(k))earned.add(k)})}
  }catch{}
  
- return `<section class="hero" aria-roledescription="карусель" aria-label="Рекомендуем">
+ const greeting=festival()?`<aside class="newYearWelcome" aria-label="Новогоднее оформление">
+ <div class="newYearMessage"><span class="newYearEyebrow">✦ &nbsp; Зимние каникулы</span><strong>Новогодняя сказка</strong><small>Уютные вечера и любимые дорамы</small></div>
+ <button class="newYearFestival" data-tree><span aria-hidden="true">❄</span> Зимний фестиваль <span aria-hidden="true">›</span></button>
+ </aside>`:'';
+ return greeting+`<section class="hero" aria-roledescription="карусель" aria-label="Рекомендуем">
  ${cards.map(([img,line,accent,desc,action,attr,id],i)=>{
  const d=movie(id),blurb=d?.plotAvailable===false?'Описание сюжета пока отсутствует.':d?.plot||(id?'':'Вики выберет историю под твоё настроение. Ответь на четыре коротких вопроса.');
  return `<div class="slide" aria-hidden="${i!==current}" ${i!==current?'inert':''}>
