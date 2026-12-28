@@ -20,7 +20,7 @@ function local(name,def){
  try{return JSON.parse(localStorage.getItem(localKey+name))??def}catch{return def}
 }
 function persist(name,value){
- try{localStorage.setItem(localKey+name,JSON.stringify(value));return true}catch{message('Память недоступна. Прогресс сохранится до закрытия страницы.');return false}
+ try{localStorage.setItem(localKey+name,JSON.stringify(value));if(account&&['_notes','_privateRatings'].includes(name))queueProfile();return true}catch{message('Память недоступна. Прогресс сохранится до закрытия страницы.');return false}
 }
 async function rpc(op,fields={}){
  if(localEdition||personalMode()&&op!=='load')throw Error('Общий сервис недоступен. Изменения не опубликованы.');
@@ -105,10 +105,10 @@ function boot(){
  try{applyData(localEdition?initial:local('_catalog',initial))}catch{applyData(initial)}
  saved=decode(JSON.stringify([...saved]));try{saved=decode(localStorage.getItem(localKey))}catch{}
  const winter=local('_winter_'+season(new Date()),{});for(const k of winter.earned||[])earned.add(k);
- loadDevicePerson();startProfile();updateViewer();navigate(location.hash.slice(1)||'home',true);
+ loadDevicePerson();startProfile();updateViewer();navigate(typeof pairingCode!=='undefined'&&pairingCode?'profile':location.hash.slice(1)||'home',true);
  if(/^#dorama-[1-9]\d*$/.test(location.hash)&&available(movie(+location.hash.slice(8)))){deepLink();initialLink=false}
  loadCatalog();
- if(!localEdition||vk)connectProfile();
+ if(!fileEdition&&(!localEdition||vk||location.hostname==='regos24.github.io'))connectProfile().then(()=>{if(typeof handlePairAfterBoot==='function')handlePairAfterBoot()});
  if(!vk) $('footer').insertAdjacentHTML('beforeend','<a href="https://vk.ru/app54996619">Открыть в ВК</a>');
  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&(!modal.open||!online))loadCatalog(true)});
 }

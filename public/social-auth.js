@@ -1,0 +1,129 @@
+'use strict';
+// Provider access to one encrypted cloud profile. Google tokens are never stored.
+const socialSessionSlot='wiki_dorama_google_session_v2';
+const pairPattern=/^[a-f0-9]{64}$/;
+const googleOrigin=()=>location.hostname==='regos24.github.io'&&!vk&&window.self===window.top;
+const pendingPair=()=>location.hash.match(/^#link-([a-f0-9]{64})$/)?.[1]||'';
+let pairingCode=pendingPair();
+const socialSession=()=>{try{return localStorage.getItem(socialSessionSlot)||''}catch{return ''}};
+function keepSocialSession(token){try{localStorage.setItem(socialSessionSlot,token);return true}catch{return false}}
+function clearSocialSession(){
+ const session=socialSession();try{localStorage.removeItem(socialSessionSlot)}catch{}
+ if(pairPattern.test(session))socialRequest('auth.logout',{session}).catch(()=>{});
+}
+async function socialRequest(op,fields={}){
+ const r=await serviceRequest(op,JSON.stringify({op,...fields}));
+ let data;try{data=await r.json()}catch{throw Error('Сервис профилей недоступен. Повтори попытку.')}
+ if(!r.ok||data.error)throw Object.assign(Error(data.error||'Не удалось открыть профиль.'),{status:r.status});return data;
+}
+async function confirmedVKStorage(code){
+ if(!vkViewer||!trustedVKFrame())throw Error('Подтверди вход в мини-приложении ВК.');
+ await bridgeRequest('VKWebAppStorageSet',{key:profileSlot,value:code});
+ const r=await bridgeRequest('VKWebAppStorageGet',{keys:[profileSlot]});
+ if(r.keys?.find(k=>k.key===profileSlot)?.value!==code)throw Error('ВК не подтвердил сохранение. Попробуй снова.');
+}
+async function socialLoad(data,provider){
+ const acc=await accountKeys(data.code),record=await openProfile(acc,data.payload);
+ acc.socialLinks=data.links||{};acc.linked=provider==='vk';
+ if(provider==='google'){
+  const user=data.viewer;if(!user||!/^[a-f0-9]{64}$/.test(user.id)||!viewerName(user.first_name))throw Error('Не удалось подтвердить профиль Google.');
+  if(!googleViewer)activateViewer('google',{id:user.id,first_name:viewerName(user.first_name),photo_100:providerPhoto(user.photo_100,true)});
+  else if(googleViewer.id!==user.id)throw Error('Сначала выйди из текущего профиля.');
+ }
+ installProfile(acc,record,data.version);
+}
+async function resumeGoogle(){
+ const session=socialSession();if(!googleOrigin()||!pairPattern.test(session))return false;
+ try{const r=await socialRequest('auth.resume',{session});await socialLoad(r,'google');return true}
+ catch(e){if(e.status===401||e.status===404){try{localStorage.removeItem(socialSessionSlot)}catch{};sessionMessage='Срок входа истёк. Войди через Google снова.'}else sessionMessage='Не удалось восстановить вход Google. При подключении к сети попробуем снова.';return false}
+}
+async function completeGoogle(result,nonce,pair,active=()=>true){
+ if(account||connection())throw Error('Сначала выйди из текущего профиля.');
+ const user=await checkGoogleToken(result.credential,nonce,googleWebClientId);
+ const previous=localKey;let candidate=null;
+ try{
+  activateViewer('google',user);
+  // Migrate a previously local Google profile only when creating its first cloud copy.
+  const code=newProfileCode(),keys=await accountKeys(code);
+  candidate={code,payload:await sealProfile(keys,snapshotProfile(profileName(),devicePerson?.portrait??-1))};
+  const data=await socialRequest('auth.google',{...candidate,nonce,credential:result.credential,pair:pair||undefined});
+  if(!active()){socialRequest('auth.logout',{session:data.session}).catch(()=>{});throw Error('Вход отменён.')}
+  await socialLoad(data,'google');
+  if(!keepSocialSession(data.session))sessionMessage='Браузер запрещает сохранять автовход. Разреши хранение данных сайта.';
+  pairingCode='';return true;
+ }catch(e){if(!account){googleViewer=null;switchStorage(previous)}throw e}
+}
+async function refreshSocialLinks(){
+ if(!account)return;
+ try{const result=await socialRequest('auth.status',{code:account.code});if(account)account.socialLinks=result.links}catch{}
+}
+async function ensureVKCloud(){
+ if(!vkViewer||!trustedVKFrame())throw Error('Войди через ВК в мини-приложении.');
+ if(account){await confirmedVKStorage(account.code);account.linked=true}
+ else{
+  const acc=await accountKeys(newProfileCode()),record=snapshotProfile(profileName(),devicePerson?.portrait??-1);
+  const payload=await sealProfile(acc,record),r=await profileRequest(acc,'register',{payload});
+  // Install only after VK has acknowledged the storage write and read-back.
+  await confirmedVKStorage(acc.code);acc.linked=true;installProfile(acc,record,r.version);
+ }
+ try{const data=await socialRequest('auth.vkconfirm',{code:account.code});account.socialLinks=data.links}catch{}
+ return account;
+}
+function connectionsPanel(){
+ if(!connection()&&!account)return message('Сначала войди в профиль.');
+ if(fileEdition)return message('Для привязки нужна версия с интернетом.');
+ const l=account?.socialLinks||{},google=!!googleViewer||!!l.google,vkLinked=!!vkViewer&&!!account?.linked||!!l.vk;
+ accountDialog('Связанные аккаунты',`<div class="authFlow"><p class="authLead">Два способа входа, одна библиотека. Избранное, история просмотра и настройки хранятся в общем профиле.</p>
+ <div class="authConnection"><span><b>Google</b><small>${google?'Подключён':'Не подключён'}</small></span>${google?'<span class="authConnected">✓</span>':vkViewer?'<button class="secondary" data-member="pair-google">Привязать</button>':'<small>Открой ВК</small>'}</div>
+ <div class="authConnection"><span><b>ВКонтакте</b><small>${vkLinked?'Подключённое хранилище ВК':vkViewer?'Вход выполнен, облако не настроено':'Не подключён'}</small></span>${vkLinked?'<span class="authConnected">✓</span>':googleViewer||account&&!vkViewer?'<button class="secondary" data-member="pair-vk">Привязать</button>':vkViewer?'<button class="secondary" data-member="vk-cloud">Подключить облако</button>':''}</div>
+ ${vkViewer&&!account?'<button class="secondary authBack" data-member="vk-code">У меня есть код привязки</button>':''}
+ <p class="authNote">Google запоминает вход на 30 дней с последнего открытия. ВК сохраняет личный код в хранилище своего аккаунта. Код привязки действует 10 минут; не передавай его другим.</p><button class="secondary authBack" data-member="connections-back">К настройкам профиля</button></div>`);
+}
+async function showConnections(){await refreshSocialLinks();connectionsPanel()}
+async function startPair(target){
+ if(target==='google')await ensureVKCloud();
+ if(!account)throw Error('Сначала войди в облачный профиль.');
+ const {pair}=await socialRequest('auth.pair',{code:account.code,target});
+ const url=(target==='google'?'https://regos24.github.io/wiki-dorama/':'https://vk.ru/app54996619')+'#link-'+pair;
+ accountDialog(target==='google'?'Привязать Google':'Привязать ВКонтакте',`<div class="authFlow"><p class="authLead">${target==='google'?'Открой ссылку в обычном браузере и подтверди свой Google-аккаунт.':'Открой мини-приложение ВК под нужным аккаунтом и подтверди привязку.'}</p><a class="provider" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${target==='google'?'Открыть Google-вход':'Открыть Wiki Dorama в ВК'}</a><button class="secondary" id="copyPair">Скопировать одноразовый код</button><p class="authNote">Код действует 10 минут. Если ссылка не передала код, вставь его в разделе «Связанные аккаунты». Не отправляй код другим людям.</p><button class="secondary authBack" data-member="connections">Назад к аккаунтам</button></div>`);
+ $('#copyPair').onclick=async()=>{try{await navigator.clipboard.writeText(pair);message('Код скопирован')}catch{accountDialog('Одноразовый код',`<p>Скопируй этот код вручную. Он действителен 10 минут.</p><div class="secretBox"><code>${esc(pair)}</code></div><button class="secondary" data-member="connections">Назад</button>`)}};
+}
+function googleCodeDialog(){
+ if(!googleOrigin()||account||connection())return message('Открой сайт без входа в другом профиле.');
+ accountDialog('Код привязки Google',`<form class="form authFlow" id="googlePairForm"><p>Вставь одноразовый код из настроек профиля ВК.</p><label>Код привязки<input name="pair" autocomplete="off" spellcheck="false" maxlength="64" required></label><button class="primary">Продолжить</button></form>`);
+ $('#googlePairForm').onsubmit=e=>{e.preventDefault();const p=String(new FormData(e.target).get('pair')||'').trim();if(!pairPattern.test(p))return message('Проверь код привязки.');googlePairDialog(p)};
+}
+function googlePairDialog(pair){
+ if(account||connection())return accountDialog('Связать Google с профилем',`<p>В этом браузере уже открыт профиль. Чтобы не объединить разные аккаунты случайно, выйди из него и снова открой ссылку привязки.</p><button class="secondary" data-account="logout">Выйти</button>`);
+ accountDialog('Привязать Google',`<div class="authFlow"><p class="authLead">Вход добавит твой Google-аккаунт к библиотеке, из которой создана ссылка.</p><button class="primary" data-member="confirm-google-pair">Подтвердить через Google</button><button class="secondary authBack" data-close>Отмена</button></div>`);
+ pairingCode=pair;
+}
+function vkPairDialog(pair=''){
+ if(!vkViewer||!trustedVKFrame())return message('Открой Wiki Dorama внутри ВК.');
+ if(account)return accountDialog('Привязать ВК',`<p>У ВК уже есть облачный профиль. Чтобы не перезаписать данные, привязка другого профиля заблокирована. Открой настройки связанного профиля.</p><button class="secondary" data-member="connections">К аккаунтам</button>`);
+ accountDialog('Привязать ВКонтакте',`<form class="form authFlow" id="vkPairForm"><p class="authLead">Вставь одноразовый код, полученный в настройках Google-профиля Wiki Dorama.</p><label>Код привязки<input name="pair" autocomplete="off" spellcheck="false" maxlength="64" value="${esc(pair)}" required></label><p class="authNote">После подтверждения ВК откроет тот же облачный профиль. Локальные избранное и история будут добавлены без замены уже сохранённых данных.</p><button class="primary">Привязать аккаунт</button></form>`);
+ $('#vkPairForm').onsubmit=e=>{e.preventDefault();const p=String(new FormData(e.target).get('pair')||'').trim();guarded(async()=>{
+  if(!pairPattern.test(p))throw Error('Проверь одноразовый код.');
+  const localLikes=[...saved],localHistory=copyData(me.history||{}),localFinished=[...(me.finished||[])];
+  const result=await socialRequest('auth.vk',{pair:p});const acc=await accountKeys(result.code),record=await openProfile(acc,result.payload);
+  // Read-back avoids saying VK is linked if its own persistent storage failed.
+  await confirmedVKStorage(result.code);acc.linked=true;acc.socialLinks=result.links;installProfile(acc,record,result.version);
+  for(const id of localLikes)if(movie(id))saved.add(id);
+  for(const [id,value] of Object.entries(localHistory))if(movie(+id)&&!me.history[id])me.history[id]=value;
+  me.finished=[...new Set([...me.finished,...localFinished])];queueProfile();
+  try{const r=await socialRequest('auth.vkconfirm',{code:account.code});account.socialLinks=r.links}catch{}
+  pairingCode='';try{await flushProfile()}catch{}modal.close();navigate('profile');message('ВКонтакте подключён к общему профилю.');
+ })};
+}
+function handlePairAfterBoot(){if(!pairingCode)return;if(vkViewer)vkPairDialog(pairingCode);else if(googleOrigin())googlePairDialog(pairingCode)}
+window.addEventListener('online',()=>{if(!account&&!connection()&&socialSession()&&googleOrigin())connectProfile().catch(()=>{})});
+document.addEventListener('click',e=>{
+ const a=e.target.closest('[data-member]')?.dataset.member;
+ if(a==='connections')return showConnections();
+ if(a==='connections-back')return viewerSettings();
+ if(a==='confirm-google-pair')return signGoogle(pairingCode);
+ if(a==='pair-google'||a==='pair-vk')return guarded(()=>startPair(a==='pair-google'?'google':'vk'));
+ if(a==='vk-code')return vkPairDialog();
+ if(a==='google-code')return googleCodeDialog();
+ if(a==='vk-cloud')return guarded(async()=>{await ensureVKCloud();connectionsPanel()});
+});

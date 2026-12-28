@@ -342,3 +342,7 @@ html[data-theme] .identityHero .providers .provider{min-height:50px;border-radiu
 .authGoogle #googleButton>div:has(>iframe){overflow:hidden;border-radius:999px;max-width:100%;box-shadow:0 0 0 1px var(--stroke)}
 .authGoogle #googleButton>div:has(>iframe):focus-within{outline:2px solid var(--lilac);outline-offset:3px}
 .authGoogle .authBack{max-width:400px;justify-self:center}
+
+/* Linked providers */
+.authConnection{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border:1px solid var(--stroke);border-radius:14px;background:var(--wash)}
+.authConnection span:first-child{display:grid;gap:3px;min-width:0}.authConnection b{font-size:15px}.authConnection small{color:var(--muted);font-size:12px}.authConnection .authConnected{color:#69bd88;font-weight:800}.authConnection button.secondary{min-height:44px;padding:10px 12px}.authSettingsLink{width:100%;margin:8px 0 16px;min-height:44px}.authFlow .provider:not(.vkLogin):not(.google){color:var(--ink);background:var(--wash);border-color:var(--stroke)}

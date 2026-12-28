@@ -50,7 +50,7 @@ function updateViewer(){
  if(page==='profile')drawList();
 }
 function snapshotProfile(name,portrait){
- return {name,portrait,me,likes:[...saved],holiday:{year:season(new Date()),snow,paused,earned:[...earned]}};
+ return {name,portrait,me,likes:[...saved],privateData:{notes:local('_notes',{}),ratings:local('_privateRatings',{})},holiday:{year:season(new Date()),snow,paused,earned:[...earned]}};
 }
 function syncLabel(value){
  if(!account)return;
@@ -88,6 +88,7 @@ function installProfile(acc,data,version){
  if(account?.key!==acc.key)ratings=ratings.map(r=>({...r,mine:0}));
  account=Object.assign(acc,{name:data.name,portrait:data.portrait,version,pending:false,conflict:false,label:'Синхронизировано'});
  me=data.me;saved=new Set(data.likes);dirty=true;
+ if(data.privateData&&typeof data.privateData==='object'){try{for(const [field,storage] of [['notes','_notes'],['ratings','_privateRatings']])if(data.privateData[field]&&typeof data.privateData[field]==='object')localStorage.setItem(localKey+storage,JSON.stringify(data.privateData[field]));}catch{}}
  earned.clear();
  if(data.holiday?.year===season(new Date())){
   snow=data.holiday.snow;paused=data.holiday.paused;
@@ -133,16 +134,17 @@ async function connectProfile(tryVK=false){
    const user=readVKViewer(await bridgeRequest('VKWebAppGetUserInfo'));
    activateViewer('vk',user);
    loadSaved();
-   if(localEdition||!vkViewer)return;
+   if(!vkViewer)return;
    try{
     const r=await bridgeRequest('VKWebAppStorageGet',{keys:[profileSlot]});
     code=r.keys.find(x=>x.key===profileSlot)?.value||'';
    }catch{sessionMessage='ВК не ответил на запрос синхронизации. Можно войти по коду.'}
-  }else{try{code=localStorage.getItem(rememberKey())||''}catch{}}
+  }else{if(typeof resumeGoogle==='function'&&await resumeGoogle())return;try{code=localStorage.getItem(rememberKey())||''}catch{}}
   if(code){
    const acc=await accountKeys(code),r=await reloadProfile(acc);
    acc.linked=!!vk;sessionMessage='';
    installProfile(acc,r.data,r.version);
+   if(vkViewer&&typeof socialRequest==='function'){try{const status=await socialRequest('auth.vkconfirm',{code:acc.code});acc.socialLinks=status.links}catch{}}
   }
  }catch(e){
   sessionMessage=code?'Автовход не удался. Проверь подключение или введи личный код.':'ВК не передал данные. Открой мини-приложение внутри ВК или создай профиль на устройстве.';
@@ -159,7 +161,7 @@ async function connectProfile(tryVK=false){
 function logoutProfile(deleted=false){
  clearTimeout(profileTimer);profileTimer=null;
  try{localStorage.removeItem(rememberKey())}catch{}
- if(googleViewer)window.google?.accounts?.id?.disableAutoSelect();
+ if(googleViewer){window.google?.accounts?.id?.disableAutoSelect();if(typeof clearSocialSession==='function')clearSocialSession()}
  account=null;vkViewer=null;googleViewer=null;sessionMessage='';
  switchStorage(guestKey);
  if(vk)persist('_signedOut',true);
@@ -238,7 +240,7 @@ function syncDialog(){
 function leaveDialog(remove){
  if(!account)return logoutProfile();
  accountDialog(remove?'Удалить профиль?':'Выйти из профиля?',`<p>${remove?'Сотрутся облачный профиль, избранное, награды и история просмотра. Отменить удаление нельзя.':'Для повторного входа потребуется личный код. Сохрани его перед выходом.'}</p>
- ${account.linked?'<p>Код автовхода будет убран из хранилища ВК.</p>':''}
+ ${account.linked?'<p>'+(remove?'Код автовхода будет убран из хранилища ВК.':'ВК запомнит привязанный профиль для следующего входа.')+'</p>':''}
  <div class="bar"><button class="secondary" data-account="${remove?'erase':'leave'}">${remove?'Удалить навсегда':'Выйти'}</button>
  ${remove?'':'<button class="link" data-account="code">Личный код</button>'}<button class="link" data-close>Отмена</button></div>`);
 }
@@ -263,7 +265,7 @@ document.addEventListener('click',e=>{
     }
    }else if(profileFlight)await profileFlight;
    clearTimeout(profileTimer);profileTimer=null;
-   if(acc.linked){
+   if(acc.linked&&action==='erase'){
     try{await bridgeRequest('VKWebAppStorageSet',{key:profileSlot,value:''})}
     catch{throw Error('Не удалось отключить автовход ВК. Проверь подключение.')}
    }

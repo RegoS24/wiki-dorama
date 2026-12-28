@@ -1,8 +1,7 @@
 'use strict';
-// A social sign-in selects a local viewing library. Only a separate, encrypted
-// Wiki Dorama account can authorise cloud synchronisation. No token is stored.
+// A social sign-in can open the same encrypted cloud profile across providers.
 const signedIn=()=>!!(account||connection()||devicePerson);
-const providerName=()=>googleViewer?'Google':vkViewer?'ВКонтакте':account?'Wiki Dorama':devicePerson?'На устройстве':'Без входа';
+const providerName=()=>account?.socialLinks?.google&&account?.socialLinks?.vk?'Google + ВКонтакте':googleViewer?'Google':vkViewer?'ВКонтакте':account?'Wiki Dorama':devicePerson?'На устройстве':'Без входа';
 const validClient=()=>/^[0-9]+-[A-Za-z0-9_-]+\.apps\.googleusercontent\.com$/.test(googleWebClientId);
 const googleSite='https://regos24.github.io/wiki-dorama/ru/#profile';
 function providerPhoto(value,google){
@@ -101,28 +100,27 @@ function googleLibrary(){
   document.head.append(script);
  });
 }
-async function signGoogle(){
+async function signGoogle(pair=''){
  if(fileEdition||vk||window.self!==window.top||!['regos24.github.io','localhost','127.0.0.1'].includes(location.hostname)||!validClient()){
   accountDialog('Вход через Google',`<div class="authFlow authGoogle"><p class="authLead">${!validClient()?'Вход через Google ещё не подключён. Пока можно войти через ВК или создать профиль на этом устройстве.':'Для входа через Google открой Wiki Dorama в обычном браузере.'}</p>
    ${validClient()?`<a class="provider" href="${googleSite}" target="_blank" rel="noopener noreferrer">Открыть сайт в браузере ↗</a>`:providerButtons(false)}
    <button class="secondary authBack" data-member="signin">Другой способ входа</button></div>`);
   return;
  }
- accountDialog('Вход через Google',`<div class="authFlow authGoogle"><p class="authLead">Выбери аккаунт Google, чтобы использовать своё имя и фото в профиле.</p><div class="authProviderFrame"><div id="googleButton" role="status">Загружаем Google…</div></div><p class="authNote">Дорамы и настройки хранятся в этом браузере. После перезагрузки нужно войти заново.</p><button class="secondary authBack" data-member="signin">← Другой способ входа</button></div>`);
+ accountDialog('Вход через Google',`<div class="authFlow authGoogle"><p class="authLead">Выбери аккаунт Google, чтобы использовать своё имя и фото в профиле.</p><div class="authProviderFrame"><div id="googleButton" role="status">Загружаем Google…</div></div><p class="authNote">Избранное, история и настройки сохраняются в облаке. Вход запоминается на этом устройстве.</p><button class="secondary authBack" data-member="signin">← Другой способ входа</button></div>`);
  const host=$('#googleButton'),active=()=>modal.open&&host.isConnected;
  try{
   const google=await googleLibrary();if(!active())return;
-  const nonce=newProfileCode()+newProfileCode();
+  const {nonce}=await socialRequest('auth.begin');if(!active())return;
   let used=false;
   google.initialize({client_id:googleWebClientId,nonce,auto_select:false,ux_mode:'popup',callback:async result=>{
    if(used||!active())return;
    used=true;host.textContent='Подтверждаем вход…';
    try{
-    const user=await checkGoogleToken(result.credential,nonce,googleWebClientId);
     if(!active())return;
-    activateViewer('google',user);modal.close();navigate('profile');
+    await completeGoogle(result,nonce,pair,active);modal.close();navigate('profile');
     message('Вход через Google выполнен');
-   }catch{if(active())host.innerHTML='<span>Google не подтвердил вход.</span><button class="link" data-member="google">Повторить</button>'}
+   }catch(e){if(active())host.innerHTML='<span>'+esc(e.message||'Google не подтвердил вход.')+'</span><button class="link" data-member="'+(pair?'confirm-google-pair':'google')+'">Повторить</button>'}
   }});
   host.replaceChildren();
   google.renderButton(host,{type:'standard',size:'large',theme:document.documentElement.dataset.theme==='dark'?'filled_black':'outline',shape:'pill',text:'signin_with',locale:'ru',width:Math.min(400,Math.max(1,host.clientWidth))});
@@ -138,8 +136,8 @@ function providerButtons(google=true){
  ${google?`<button class="provider google" data-member="google">${googleMark}Войти через Google${!validClient()?'<small>Пока недоступно</small>':''}</button>`:''}</div>`;
 }
 function cloudActions(){
- if(localEdition)return '';
  if(account)return `<div class="accountLinks"><button class="link" data-account="sync">Синхронизация</button><button class="link" data-account="code">Личный код</button><button class="link" data-account="delete">Удалить профиль</button></div><small id="syncState">${esc(account.label)}</small>`;
+ if(localEdition)return '';
  if(personalMode())return '<button class="link" data-account="checkOnline">Проверить связь с облаком</button>';
  return '<div class="accountLinks"><button class="link" data-account="login">Войти по коду</button><button class="link" data-account="new">Создать облачный профиль</button></div>';
 }
@@ -147,7 +145,7 @@ function signInChoices(){
  if(loginBusy)return message('Проверяем профиль…');
  accountDialog('Вход в Wiki Dorama',`<div class="authFlow" data-signin><p class="authLead">${vk?'Выбери удобный способ входа, чтобы настроить личный профиль.':'Сохраняй любимые дорамы, историю и настройки в своём профиле.'}</p>
  ${providerButtons()}<div class="authDivider"><span>или</span></div><button class="secondary deviceChoice" data-account="device">${icon('user')}${devicePerson?'Настроить профиль':'Создать профиль на устройстве'}</button>
- ${cloudActions()}${page!=='profile'?'<button class="link guestContinue" data-member="library">Открыть мой профиль</button>':''}<p class="authNote">${vk?'Вход через ВК использует имя и фото аккаунта.':'Вход через ВК откроет мини-приложение. Google и гостевой профиль доступны в браузере.'}</p></div>`);
+ ${cloudActions()}${!vk&&typeof googleOrigin==='function'&&googleOrigin()?'<button class="secondary authBack" data-member="google-code">У меня есть код привязки</button>':''}${page!=='profile'?'<button class="link guestContinue" data-member="library">Открыть мой профиль</button>':''}<p class="authNote">${vk?'Вход через ВК использует имя и фото аккаунта.':'Вход через ВК откроет мини-приложение. Google и гостевой профиль доступны в браузере.'}</p></div>`);
 }
 function guestLibrary(){
  if(localKey===guestKey||account||!connection()||me.guestCopied)return null;
@@ -194,9 +192,9 @@ function profileHeader(){
  <div class="friendship"><b>Уровень ${level()}</b><span>Дружба с Вики · ${me.xp%50}/50</span><progress class="level" max="50" value="${me.xp%50}" aria-label="Прогресс уровня"></progress></div>
  </div>
  <div class="accessArea">
- ${!account?`<small>${googleViewer?'Вход через Google действует до перезагрузки. ':''}Настройки и прогресс хранятся в этом браузере.${!vk&&!active&&!fileEdition?' Вход через ВК откроет мини-приложение.':''}</small>`:''}
+ ${!account?`<small>Настройки и прогресс хранятся в этом браузере.${!vk&&!active&&!fileEdition?' Вход через ВК откроет мини-приложение.':''}</small>`:''}
  ${guestLibrary()?'<button class="link" data-member="import">Перенести гостевые дорамы</button>':''}
- ${cloudActions()}${sessionMessage?'<small role="status">'+esc(sessionMessage)+'</small>':''}</div></div>`;
+ ${connection()||account?'<button class="link" data-member="connections">Связанные аккаунты</button>':''}${!vk&&!active&&typeof googleOrigin==='function'&&googleOrigin()?'<button class="link" data-member="google-code">Ввести код привязки</button>':''}${cloudActions()}${sessionMessage?'<small role="status">'+esc(sessionMessage)+'</small>':''}</div></div>`;
 }
 function viewerSettings(){
  if(loginBusy)return message('Подожди завершения входа.');
@@ -212,6 +210,7 @@ function viewerSettings(){
  <div class="miniBanner">${coverView(me)}<img referrerpolicy="no-referrer" alt="" id="facePreview" src="${esc(images.find(([,i])=>i===face)[0])}"></div>
  <fieldset class="faces"><legend>Аватар</legend>${images.map(([url,i])=>`<label><input type="radio" name="face" value="${i}" ${face===i?'checked':''} aria-label="${i<0?'Фото профиля':'Вики '+(i+1)}"><img alt="" referrerpolicy="no-referrer" src="${esc(url)}"></label>`).join('')}</fieldset>
  <label class="editText">Имя или ник<input required autocomplete="nickname" name="nick" placeholder="Например, Сора" maxlength="32" value="${esc(signedIn()?profileName():'')}"></label>
+ ${connection()||account?'<button type="button" class="secondary authSettingsLink" data-member="connections">Связанные аккаунты · Google и ВК</button>':''}
  <label class="editText">О себе<textarea rows="2" name="bio" maxlength="120" placeholder="Что тебе нравится смотреть?">${esc(me.bio||'')}</textarea></label>
  <fieldset class="faces backgrounds"><legend>Обложка</legend>${covers.map((name,i)=>`<label><input type="radio" name="cover" value="${i}" ${i===(me.cover||0)?'checked':''} aria-label="Обложка ${i+1}"><img alt="" src="assets/${name}.webp"></label>`).join('')}</fieldset>
  </section>
