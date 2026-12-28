@@ -35,7 +35,9 @@ const tasks={open:'Открой дораму',like:'Добавь в избран
 const looks=['По сезону','Зима','Весна','Лето','Осень'];
 const decor=['⭐','🔔','🎀','🍬','🧸','💎'];
 function startProfile(){
+ const starting=!me||loginBusy,mode=window.wikiInitialAppearance?.mode;
  me={history:{},finished:[],seconds:0,auto:true,xp:0,coins:0,daily:[],cards:[],toys:[],gifts:[],look:0,theme:vk?'auto':'dark',...local('_cinema',{})};
+ if(starting&&['auto','dark','light'].includes(mode))me.theme=mode;
  rememberGuest();applyLook();resetDay();
 }
 function resetDay(){

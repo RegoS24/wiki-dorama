@@ -1,8 +1,12 @@
 'use strict';
 let vkTheme='';
 function paintTheme(){
- const theme=['light','dark'].includes(me.theme)?me.theme:vkTheme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+ const mode=['light','dark','auto'].includes(me.theme)?me.theme:'dark';
+ const theme=mode!=='auto'?mode:vkTheme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
  document.documentElement.dataset.theme=theme;
+ document.documentElement.style.colorScheme=theme;
+ window.wikiInitialAppearance={mode,theme};
+ try{localStorage.setItem('wiki_dorama_appearance_v1',mode)}catch{}
  $('meta[name=theme-color]').content=theme==='dark'?'#0b0c14':'#f5f6fb';
  $('.themeBtn').innerHTML=icon(theme==='dark'?'sun':'moon');
  $('.themeBtn').title=theme==='dark'?'Светлая тема':'Тёмная тема';
