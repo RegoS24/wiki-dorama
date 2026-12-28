@@ -196,10 +196,10 @@ html[data-theme]{--winter-fir:url(assets/winter-fir-photo.webp);--winter-lights:
 html[data-theme=dark]{--welcome-a:#203a32;--welcome-b:#283d34;--welcome-gold:#F2D18B;--welcome-line:#557263;--light-opacity:.98}
 html[data-theme=light]{--welcome-a:#E2EDE3;--welcome-b:#F4EDDD;--welcome-gold:#805419;--welcome-line:#B8CAB8;--light-opacity:.9}
 /* Continuous single warm garland, positioned below the navigation controls. */
-html[data-theme] body:not(.no-event)>header{border-bottom-color:var(--welcome-line);padding-bottom:23px}
-html[data-theme] body:not(.no-event)>header:after{content:"";position:absolute;inset:auto 0 0;height:32px;background:var(--winter-lights) repeat-x center 2px/323px auto;opacity:var(--light-opacity);pointer-events:none}
+html[data-theme] body:not(.no-event)>header{border-bottom-color:var(--welcome-line);padding-bottom:27px}
+html[data-theme] body:not(.no-event)>header:after{content:"";position:absolute;inset:auto 0 0;height:38px;background:var(--winter-lights) repeat-x center 1px/300px auto;opacity:var(--light-opacity);pointer-events:none}
 html[data-theme] .newYearWelcome{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px clamp(25px,6.2vw,86px) 18px clamp(130px,17vw,222px);min-height:110px;margin:12px 0 14px;border:1px solid var(--welcome-line);border-radius:20px;overflow:hidden;background:linear-gradient(112deg,var(--welcome-a),var(--welcome-b) 56%,var(--welcome-a));isolation:isolate;color:var(--ink)}
-html[data-theme] .newYearWelcome:before,html[data-theme] .newYearWelcome:after{content:"";position:absolute;inset:0 auto 0 0;width:clamp(130px,23vw,300px);background:var(--winter-fir) left top/100% auto no-repeat;z-index:-1;pointer-events:none}
+html[data-theme] .newYearWelcome:before,html[data-theme] .newYearWelcome:after{content:"";position:absolute;inset:0 auto 0 0;width:clamp(115px,16vw,215px);background:var(--winter-fir) left top/100% auto no-repeat;z-index:-1;pointer-events:none}
 html[data-theme] .newYearWelcome:after{inset:0 0 0 auto;transform:scaleX(-1);opacity:.74}
 .newYearMessage{display:grid;gap:3px;min-width:0}
 .newYearEyebrow{font-size:10px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--welcome-gold)}
@@ -222,14 +222,14 @@ html[data-theme] body:not(.no-event) dialog[open] .surprise{background-image:non
 html[data-theme] body:not(.no-event) dialog[open] .firBox{height:245px;width:175px}
 html[data-theme] body:not(.no-event) dialog[open] .firBox img{filter:drop-shadow(0 4px 11px var(--shadow))}
 html[data-theme] body:not(.no-event) footer{position:relative;border-top:1px solid var(--welcome-line);background-image:none}
-html[data-theme] body:not(.no-event) footer:after{content:"";position:absolute;inset:0 0 auto;height:30px;background:var(--winter-lights) repeat-x left top/310px auto;pointer-events:none}
+html[data-theme] body:not(.no-event) footer:after{content:"";position:absolute;inset:0 0 auto;height:39px;background:var(--winter-lights) repeat-x left top/300px auto;pointer-events:none}
 @media(min-width:1091px){html[data-theme] body:not(.no-event)>header{height:102px}}
 @media(max-width:1090px) and (min-width:691px){html[data-theme] body:not(.no-event)>header{height:92px}}
 @media(max-width:690px){
- html[data-theme] body:not(.no-event)>header{height:82px;padding-bottom:19px}
- html[data-theme] body:not(.no-event)>header:after{height:24px;background-size:235px auto}
+ html[data-theme] body:not(.no-event)>header{height:86px;padding-bottom:23px}
+ html[data-theme] body:not(.no-event)>header:after{height:30px;background-size:220px auto}
  html[data-theme] .newYearWelcome{min-height:95px;padding:13px 10px 13px 76px;gap:8px;margin:8px 0 11px;border-radius:16px}
- html[data-theme] .newYearWelcome:before{width:150px;left:-51px;background-position:left top}
+ html[data-theme] .newYearWelcome:before{width:115px;left:-42px;background-position:left top}
  html[data-theme] .newYearWelcome:after{width:110px;right:-43px;opacity:.32;background-position:left top}
  .newYearMessage strong{font-size:clamp(18px,4.6vw,24px)}
  .newYearMessage small{font-size:11px;line-height:1.3}
@@ -238,7 +238,7 @@ html[data-theme] body:not(.no-event) footer:after{content:"";position:absolute;i
  .newYearFestival span:last-child{display:none}
  .newYearFestival span:first-child{width:14px;height:14px;flex:none}
  html[data-theme] .hero+.festive button:last-child img{width:42px;height:51px}
- html[data-theme] body:not(.no-event) footer:after{background-size:230px auto;height:22px}
+ html[data-theme] body:not(.no-event) footer:after{background-size:220px auto;height:30px}
 }
-@media(max-width:340px){html[data-theme] .newYearWelcome{padding-left:54px}html[data-theme] .newYearWelcome:before{left:-68px}}
+@media(max-width:340px){html[data-theme] .newYearWelcome{padding-left:54px}html[data-theme] .newYearWelcome:before{left:-64px}}
 @media(prefers-reduced-motion:reduce){html[data-theme] body:not(.no-event) .hero .flakes{display:none}}
