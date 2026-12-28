@@ -6,3 +6,6 @@ assert.equal(f.previewBounds(image,{left:200,right:700,top:0,bottom:500},765,491
 const meta=f.previewText({plot:'Оригинальное название — «단». Режиссура — Lee Jeong Seop. Премьера на KBS2',original:'단',cast:'Ким, Шин'});assert.equal(meta.kind,'О дораме');assert.equal(meta.body,'Режиссура — Lee Jeong Seop. Премьера на KBS2');assert.equal(meta.cast,'Ким · Шин');
 assert.equal(f.previewText({plot:'Адвокат и наследница вспоминают отношения.',cast:'Ким'}).kind,'Сюжет');
 console.log('OK: preview stays inside its card, clipped rail cards skipped, metadata distinguished from plot');
+
+const draw=readFileSync('public/discover.js','utf8');const drawPart=draw.slice(draw.indexOf('function drawList(){'),draw.indexOf('function toolsRow(){'));let cleared=0;runInNewContext(drawPart+'\n;drawList()',{$:()=>null,resetListLoader(){},clearPreview(){cleared++}});assert.equal(cleared,1,'redrawing the list dismisses any preview of a removed card');
+console.log('OK: no orphaned preview after catalogue search or redraw');

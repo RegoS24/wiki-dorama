@@ -125,6 +125,7 @@ function bindListLoader(area,items){
  }
 }
 function drawList(){
+ if(typeof clearPreview==='function')clearPreview();
  resetListLoader();
  const area=$('#list');
  if(!area)return;
