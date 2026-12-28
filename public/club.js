@@ -280,23 +280,48 @@ function emotion(symbol){
  document.body.classList.add('happy');
  feelTimer=setTimeout(()=>document.body.classList.remove('happy'),1500);
 }
-function clearPreview(){document.getElementById('hoverCard')?.remove()}
+let previewTimer,previewOwner;
+function clearPreview(){
+ clearTimeout(previewTimer);previewTimer=null;previewOwner=null;
+ document.getElementById('hoverCard')?.remove();
+}
+function previewBounds(image,clip,w,h){
+ // Keep the entire overlay within the visible part of its own poster.
+ const left=Math.max(8,image.left,clip?.left??0),right=Math.min(w-8,image.right,clip?.right??w);
+ const top=Math.max(8,image.top,clip?.top??0),bottom=Math.min(h-8,image.bottom,clip?.bottom??h);
+ if(right-left<142||bottom-top<155)return null;
+ const width=Math.min(image.width-16,right-left-16),x=left+(right-left-width)/2;
+ return {x,width,bottom:bottom-8,top:top+8,maxHeight:Math.min(bottom-top-16,Math.max(130,image.height*.72),256)};
+}
+function previewText(d){
+ const plot=String(d.plot||'').trim(),metadata=/^(Оригинальное название|Оригинальное наименование)\s*[—–:-]/i.test(plot);
+ const facts=metadata?plot.replace(/^Оригинальное название\s*[—–:-]\s*«[^»]+»\.?\s*/i,''):'';
+ return {kind:metadata||!plot?'О дораме':'Сюжет',body:metadata?facts||d.original||'':plot||d.original||'',cast:castOf(d).slice(0,2).join(' · ')};
+}
+function showPreview(b){
+ if(!b.isConnected||(!b.matches(':hover')&&!b.matches(':focus-visible'))||modal.open)return;
+ const d=movie(+b.dataset.open),picture=b.querySelector('img');if(!d||!picture)return;
+ const bounds=previewBounds(picture.getBoundingClientRect(),b.closest('.rail')?.getBoundingClientRect(),innerWidth,innerHeight);if(!bounds)return;
+ const el=document.createElement('aside'),summary=previewText(d);el.id='hoverCard';el.setAttribute('aria-hidden','true');
+ el.innerHTML=`<div class="previewMeta"><span>${d.year||'—'}</span><span>${esc(d.country||'')}</span>${d.count?'<span>'+esc(d.count)+' сер.</span>':''}</div><b>${esc(d.title)}</b>${summary.body?`<p title="${esc(summary.kind)}">${esc(summary.body)}</p>`:''}${summary.cast?`<small class="previewCast">${esc(summary.cast)}</small>`:''}<span class="previewHint">Подробнее о дораме <i aria-hidden="true">›</i></span>`;
+ el.style.width=bounds.width+'px';el.style.left=bounds.x+'px';el.style.maxHeight=bounds.maxHeight+'px';
+ document.body.append(el);el.style.top=Math.max(bounds.top,bounds.bottom-el.offsetHeight)+'px';
+}
+function queuePreview(b){
+ if(!b||previewOwner===b||!matchMedia('(hover:hover) and (min-width:800px)').matches)return;
+ clearPreview();previewOwner=b;previewTimer=setTimeout(()=>{if(previewOwner===b)showPreview(b)},420);
+ b.addEventListener('pointerleave',()=>{if(previewOwner===b)clearPreview()},{once:true});
+}
 document.addEventListener('pointerover',e=>{
- const b=e.target.closest('main .poster,main .rail button[data-open]');if(!b||e.pointerType!=='mouse'||!matchMedia('(hover:hover) and (min-width:800px)').matches||b.contains(e.relatedTarget))return;
- const d=movie(+b.dataset.open);
- const timer=setTimeout(()=>{
-  if(!b.isConnected||!b.matches(':hover'))return;
-  clearPreview();
-  const el=document.createElement('aside');el.id='hoverCard';el.setAttribute('aria-hidden','true');
-  el.style.setProperty('--tone',tone(d));
-  el.innerHTML=`<b>${esc(d.title)}</b><small>${d.year} · ${esc(d.country)}${d.count?' · '+d.count+' сер.':''}</small><p>${esc(d.plot)}</p><small>${esc(castOf(d).slice(0,2).join(' · '))}</small>`;
-  (modal.open?modal:document.body).append(el);
-  const r=b.getBoundingClientRect();el.style.left=Math.max(12,Math.min(innerWidth-el.offsetWidth-18,r.left+r.width/2-el.offsetWidth/2))+'px';
-  el.style.top=Math.max(8,Math.min(innerHeight-el.offsetHeight-8,r.bottom-el.offsetHeight-48))+'px';
- },480);
- b.addEventListener('pointerleave',()=>{clearTimeout(timer);clearPreview()},{once:true});
+ const b=e.target.closest('main .poster,main .rail button[data-open]');
+ if(!b||e.pointerType!=='mouse'||b.contains(e.relatedTarget))return;
+ queuePreview(b);
 });
+document.addEventListener('focusin',e=>{const b=e.target.closest('main .poster,main .rail button[data-open]');if(b?.matches(':focus-visible'))queuePreview(b)});
+document.addEventListener('focusout',e=>{if(previewOwner===e.target)clearPreview()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')clearPreview()});
 window.addEventListener('scroll',clearPreview,true);
+window.addEventListener('resize',clearPreview);
 document.addEventListener('load',e=>{if(e.target.tagName==='IMG')e.target.classList.add('ready')},true);
 
 
@@ -352,7 +377,7 @@ function fate(){
  const options=(pool.length?pool:visible()).slice();
  const six=Array.from({length:Math.min(6,options.length)},()=>options.splice(Math.floor(Math.random()*options.length),1)[0]);
  if(!six.length)return message('Каталог пуст');
- show(`<div class="games">${titleBar('Колесо судьбы')}<p>Какая история выпадет сегодня?</p><div class="wheel fate">${six.map((d,i)=>`<b style="transform:rotate(${i*60}deg) translateY(-76px)"><img alt="${esc(d.title)}" src="${art(d)}"></b>`).join('')}</div><button class="primary" id="roll">Крутить</button><div id="winner" role="status"></div></div>`);
+ show(`<div class="games">${titleBar('Колесо судьбы')}<p>Какая история выпадет сегодня?</p><div class="wheel fate">${six.map((d,i)=>`<b style="transform:rotate(${i*60}deg) translateY(-76px)"><img alt="${esc(d.title)}" data-poster-id="${d.id}" decoding="async" referrerpolicy="no-referrer" src="${esc(art(d))}"></b>`).join('')}</div><button class="primary" id="roll">Крутить</button><div id="winner" role="status"></div></div>`);
  const btn=$('#roll'),out=$('#winner');
  btn.onclick=()=>{
   btn.disabled=true;const i=Math.floor(Math.random()*six.length);

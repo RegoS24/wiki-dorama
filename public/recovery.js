@@ -36,16 +36,16 @@ function monitorArt(){
   cancel(el);
   const src=el.src;
   if(!el.isConnected||el.complete||!src||src.startsWith('data:'))return;
-  const ms=src.startsWith(service+'/')?10500:4400;
+  const ms=src.startsWith(service+'/')?12000:8500;
   waits.set(el,setTimeout(()=>{
    if(!el.isConnected||el.complete||el.src!==src)return;
    imageFallback({target:el});if(el.src!==src)arm(el);
   },ms));
  }
  const observer=new IntersectionObserver(items=>{
-  for(const entry of items)if(entry.isIntersecting)arm(entry.target);else cancel(entry.target);
- },{rootMargin:'140px'});
- const selector='.poster img,.rail img,.still img,.suggestion img,img[data-actor],.activity [data-open] img,.fan img';
+  for(const entry of items)if(entry.isIntersecting){if(entry.target.dataset.posterFailed)retryPoster(entry.target);if(entry.target.loading==='lazy')entry.target.loading='eager';arm(entry.target)}else cancel(entry.target);
+ },{rootMargin:'320px'});
+ const selector='.poster img,.rail img,.still img,.suggestion img,img[data-actor],.activity [data-open] img,.fan img,img[data-poster-id]';
  function inspect(node,added){
   if(node.nodeType!==1)return;
   const apply=el=>{if(added)observer.observe(el);else{observer.unobserve(el);cancel(el)}};

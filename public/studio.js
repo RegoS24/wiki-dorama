@@ -69,7 +69,7 @@ function editTitle(id,restore=false){
  ${oldDrafts[id]&&!restore?'<button class="link" data-restore="'+id+'">Вставить старый личный черновик</button>':''}
  <form class="form" id="editMovie"><div class="meta form">
  ${[['title','Название'],['original','Оригинальное название'],['year','Год','number'],['country','Страна'],['genre','Жанры через запятую'],['cast','Актёры через запятую'],['plot','Описание','area'],['why','Почему стоит посмотреть','area']].map(([k,t,type])=>field(k,t,d[k],type,k!=='original')).join('')}
- ${id?'<img class="mini" src="'+art(d)+'" alt="">':''}${fileField('Новая обложка')}</div>
+ ${id?'<img class="mini" data-poster-id="'+d.id+'" decoding="async" referrerpolicy="no-referrer" src="'+esc(art(d))+'" alt="">':''}${fileField('Новая обложка')}</div>
  ${airEditor(d)}
  <details><summary>Фото актёров</summary><div id="photos"></div><button type="button" class="link" id="plusPhoto">+ Фото</button></details>
  <h3>VK Видео и Kodik</h3><div id="episodeList">${(d.videos||[]).map((v,i)=>episodeForm({...v,episode:v.episode||i+1})).join('')}</div>

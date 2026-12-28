@@ -43,8 +43,22 @@ html[data-theme] :is(.chip,.clubStrip button,.games [data-music],.reactions butt
 .recap small{color:#ffe8b7;letter-spacing:.25em}.recap strong{display:block;font-size:4rem;line-height:1.1}.recap p{color:white;line-height:1.65;font-weight:700}
 .wheel.fate img{width:42px;height:62px;object-fit:cover;border-radius:6px;box-shadow:0 5px 12px #1117}
 .fate:after{content:'✦';position:absolute;display:grid;place-items:center;width:53px;height:53px;background:#1a203e;border:2px solid #ffd397;border-radius:50%;color:#ffdc91;font-size:1.6rem}
-#hoverCard{pointer-events:none;position:fixed;z-index:12;display:grid;gap:6px;width:272px;padding:16px;background:var(--panel);color:var(--ink);box-shadow:0 12px 40px #10193455;border:1px solid var(--stroke);border-top:4px solid var(--tone);border-radius:15px;overflow-wrap:anywhere;animation:softIn .2s ease-out}
-#hoverCard p{margin:0;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;font-size:.9rem}
+#hoverCard{pointer-events:none;position:fixed;z-index:11;display:flex;flex-direction:column;gap:7px;padding:13px;border:1px solid #ffffff25;border-radius:12px;background:#141720f5;color:#f5f4fb;box-shadow:0 6px 24px #0005;backdrop-filter:blur(16px);overflow:hidden;overflow-wrap:anywhere;animation:previewAppear .17s ease-out;font-size:13px;line-height:1.35;text-align:left}
+#hoverCard .previewMeta{display:flex;align-items:center;gap:4px;flex-wrap:wrap;font-size:10px;font-weight:650;color:#d9d4e5;flex:none}
+#hoverCard .previewMeta span{background:#ffffff13;border-radius:5px;padding:3px 6px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#hoverCard>b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14px;letter-spacing:-.02em;line-height:1.25;font-weight:800;flex:none}
+#hoverCard p{margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:12px;line-height:1.45;color:#e1deea;min-height:0}
+#hoverCard .previewCast{color:#b4afc2;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:none}
+#hoverCard .previewHint{display:flex;align-items:center;justify-content:space-between;font-size:11px;font-weight:750;color:#cbb6fa;border-top:1px solid #ffffff18;padding-top:7px;margin-top:1px;flex:none}
+#hoverCard .previewHint i{font-style:normal;font-size:17px;line-height:.7}
+html[data-theme=light] #hoverCard{background:#fffffff5;color:#232034;border-color:#31274c20;box-shadow:0 6px 24px #1e163b3d}
+html[data-theme=light] #hoverCard .previewMeta{color:#64557b}
+html[data-theme=light] #hoverCard .previewMeta span{background:#eae5f3}
+html[data-theme=light] #hoverCard p{color:#3e374f}
+html[data-theme=light] #hoverCard .previewCast{color:#655e77}
+html[data-theme=light] #hoverCard .previewHint{color:#6b43ad;border-color:#31274c20}
+@keyframes previewAppear{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){#hoverCard{animation:none}}
 .film .still{box-shadow:inset 0 -4px 0 var(--tone)}
 #toast:not(:empty){border-radius:18px;box-shadow:0 12px 26px #15093538;animation:toastIn .22s ease-out}
 #toast:not(:empty):before{content:'✦';margin-right:8px}
@@ -55,8 +69,8 @@ html[data-theme] :is(.chip,.clubStrip button,.games [data-music],.reactions butt
 @keyframes toastIn{from{opacity:0;transform:translate(-50%,8px)}}
 .grid article,.rail button[data-open]{animation:softIn .32s ease-out}
 .poster span,.rail button img:not(.ready){background:linear-gradient(108deg,var(--panel) 30%,var(--stroke) 48%,var(--panel) 65%);background-size:220% 100%}
-.poster img.ready,.rail img.ready{animation:posterFade .38s ease}
-@keyframes posterFade{from{opacity:.1}}
+.poster img.ready,.rail img.ready{animation:posterFade .16s ease}
+@keyframes posterFade{from{opacity:.65}}
 .mascot{position:relative;isolation:isolate}
 .mascot i{position:absolute;inset:0;background:var(--fur) center/contain no-repeat;pointer-events:none}
 .mascot .eyes{clip-path:ellipse(26% 10.2% at 57% 46%);opacity:0;animation:foxEyes 6.3s linear infinite}

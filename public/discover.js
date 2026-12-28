@@ -70,16 +70,62 @@ function sourceTitles(){
  return dramas;
 }
 function posters(items){
- return '<div class="grid">'+items.filter(available).map(d=>`<article><button class="poster" data-open="${d.id}"><span><img src="${art(d)}" alt="" loading="${d.id<=5?'eager':'lazy'}">${d.videos?.length?'<em>▶ '+d.videos.length+'</em>':''}</span><b>${escapeText(d.title)}</b><small>${d.year} · ${esc(d.genre)}</small></button><button class="like circle" data-like="${d.id}">${icon('heart')}</button></article>`).join('')+'</div>';
+ return '<div class="grid">'+items.filter(available).map((d,i)=>`<article><button class="poster" data-open="${d.id}"><span><img src="${esc(art(d))}" alt="" data-poster-id="${d.id}" decoding="async" referrerpolicy="no-referrer" loading="${i<6?'eager':'lazy'}" fetchpriority="${i<2?'high':'auto'}">${d.videos?.length?'<em>▶ '+d.videos.length+'</em>':''}</span><b>${escapeText(d.title)}</b><small>${d.year} · ${esc(d.genre)}</small></button><button class="like circle" data-like="${d.id}">${icon('heart')}</button></article>`).join('')+'</div>';
 }
 function shelves(list){
- return '<div class="shelves">'+list.map(c=>`<button data-set="${c.key}" class="shelf" style="--shade:${c.color}"><span class="fan">${[1,2,0].map(i=>'<img loading="lazy" alt="" src="'+art(movie(c.ids[i%c.ids.length]))+'">').join('')}</span><span class="shelfTitle"><b>${esc(c.title)}</b><small>${labelCount(c.ids.length)}</small></span></button>`).join('')+'</div>';
+ return '<div class="shelves">'+list.map(c=>`<button data-set="${c.key}" class="shelf" style="--shade:${c.color}"><span class="fan">${[1,2,0].map(i=>{const d=movie(c.ids[i%c.ids.length]);return '<img data-poster-id="'+d.id+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="" src="'+esc(art(d))+'">'}).join('')}</span><span class="shelfTitle"><b>${esc(c.title)}</b><small>${labelCount(c.ids.length)}</small></span></button>`).join('')+'</div>';
 }
 function badges(f){
  return [...f.countries,...f.genres,...(f.exclude||[]).map(g=>"Без жанра · "+g),...(f.air?[airLabels[f.air]]:[]),...(f.mood?[f.mood]:[]),...(f.from||f.to?[f.from&&f.to&&f.from===f.to?f.from:(f.from?'от '+f.from:'')+(f.to?' до '+f.to:'')]:[]),...(f.videos?['С видео']:[]),...(f.liked?['В избранном']:[])];
 }
-let listSize=36, listQuery;
+const listBatch=36;
+let listSize=listBatch,listQuery,listObserver,listRevision=0;
+function resetListLoader(){
+ listRevision++;
+ if(listObserver){listObserver.disconnect();listObserver=null}
+}
+function bindListLoader(area,items){
+ const button=area.querySelector('#more'),grid=area.querySelector('.grid'),status=area.querySelector('#listProgress');
+ if(!button||!grid)return;
+ const revision=listRevision;
+ let shown=Math.min(listSize,items.length),loading=false;
+ const load=()=>{
+  if(loading||revision!==listRevision||!button.isConnected||!grid.isConnected||shown>=items.length)return;
+  loading=true;
+  const observer=listObserver;
+  if(observer)observer.disconnect();
+  try{
+   const next=Math.min(items.length,shown+listBatch),template=document.createElement('template');
+   template.innerHTML=posters(items.slice(shown,next));
+   const cards=Array.from(template.content.querySelector('.grid')?.children||[]);
+   const wasFocused=document.activeElement===button;
+   grid.append(...cards);
+   shown=next;listSize=Math.max(listSize,shown);
+   if(wasFocused)cards[0]?.querySelector('button')?.focus({preventScroll:true});
+   const remaining=items.length-shown;
+   if(status)status.textContent='Показано '+shown+' из '+items.length;
+   if(remaining)button.textContent='Загрузить ещё · '+remaining;
+   else button.remove();
+   refreshHearts();
+  }finally{
+   loading=false;
+   if(observer===listObserver&&revision===listRevision&&button.isConnected&&shown<items.length)observer?.observe(button);
+  }
+ };
+ button.onclick=load;
+ if(typeof IntersectionObserver==='function'){
+  try{
+   listObserver=new IntersectionObserver(entries=>{
+    if(revision!==listRevision||!entries.some(entry=>entry.target===button&&entry.isIntersecting))return;
+    const rect=button.getBoundingClientRect();
+    if(rect.top<=(window.innerHeight||document.documentElement.clientHeight)+500&&rect.bottom>=-500)load();
+   },{rootMargin:'500px 0px',threshold:0});
+   listObserver.observe(button);
+  }catch{listObserver=null}
+ }
+}
 function drawList(){
+ resetListLoader();
  const area=$('#list');
  if(!area)return;
  if(page==='home'){
@@ -96,12 +142,12 @@ function drawList(){
   const empty=page==='favorites'&&!saved.size;
   const guideOnly=page==='catalog'&&!activeSet&&!items.length&&['live','soon'].includes(f.air)&&!f.q&&labels.length===1;
   const stamp=JSON.stringify([routeKey(),f]);
-  if(stamp!==listQuery){listSize=36;listQuery=stamp}
-  area.innerHTML=items.length?(items.approx?'<p class="hint">Точного совпадения нет. Похожие названия и имена</p>':'')+posters(items.slice(0,listSize))+(items.length>listSize?'<button class="secondary more" id="more">Показать ещё · '+(items.length-listSize)+'</button>':''):`<div class="empty">${icon(empty?'heart':'search')}<h2>${empty?'Пока нет избранных дорам':'Ничего не нашлось'}</h2><p>${empty?'Нажми на сердечко на обложке, чтобы сохранить дораму.':'Попробуй другое название или убери часть фильтров.'}</p><button class="primary" ${empty?'data-nav="catalog"':'data-reset'}>${empty?'В каталог':'Сбросить фильтры'}</button></div>`;
+  if(stamp!==listQuery){listSize=listBatch;listQuery=stamp}
+  area.innerHTML=items.length?(items.approx?'<p class="hint">Точного совпадения нет. Похожие названия и имена</p>':'')+posters(items.slice(0,listSize))+(items.length>listSize?'<div class="catalogPagination"><p class="hint" id="listProgress" role="status">Показано '+listSize+' из '+items.length+'</p><button class="secondary more" id="more">Загрузить ещё · '+(items.length-listSize)+'</button></div>':''):`<div class="empty">${icon(empty?'heart':'search')}<h2>${empty?'Пока нет избранных дорам':'Ничего не нашлось'}</h2><p>${empty?'Нажми на сердечко на обложке, чтобы сохранить дораму.':'Попробуй другое название или убери часть фильтров.'}</p><button class="primary" ${empty?'data-nav="catalog"':'data-reset'}>${empty?'В каталог':'Сбросить фильтры'}</button></div>`;
   if(f.air==='done')area.insertAdjacentHTML('afterbegin','<p class="airHint">Если редактор не указал статус, учитываем число серий и год выпуска. Статус может быть неточным.</p>');
   if(guideOnly)area.innerHTML='<p class="hint">В каталоге пока нет подтверждённых дат для этого раздела.</p>';
   if(['live','soon'].includes(f.air)&&!f.q&&page==='catalog'&&!activeSet&&labels.length===1)area.insertAdjacentHTML('beforeend',broadcasts(f.air));
-  if($('#more'))$('#more').onclick=()=>{listSize+=36;drawList()};
+  bindListLoader(area,items);
  }
  refreshHearts();
 }

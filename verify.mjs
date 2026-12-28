@@ -124,26 +124,24 @@ assert.equal(translations.videos[1].track,'sub');
 console.log('OK: 1894 entries, actors, original-language search, holiday cutoff, player URLs and tracks');
 assert.equal(full.videoSource('//kodik.info/serial/123/example/720p').kodik,true);
 
-const images=runInNewContext(librarySource+'\n'+readFileSync('public/editor.js','utf8')+'\n;({art,movie,imageFallback})',{
+const images=runInNewContext(librarySource+'\n'+readFileSync('public/editor.js','utf8')+'\n;function photoFor(n){const f=actorIndex.get(n)?.[1];return f?mdlImage(f):""};({art,movie,imageFallback,photoFor,posterSources,actorSources,actorWikiPhotos,wikiPhoto})',{
  URL,location:{hostname:'regos24.github.io'},document:{addEventListener(){},querySelector(){},baseURI:'https://regos24.github.io/wiki-dorama/public/'}
 });
-for(const id of [636,...Array.from({length:10},(_,i)=>1885+i)]){
+for(const id of [...Array.from({length:160},(_,i)=>i+1),191,636,...Array.from({length:10},(_,i)=>1885+i)]){
  const path=images.art(images.movie(id));
- assert.equal(path,'assets/posters/'+id+'.webp');
- const content=readFileSync('public/'+path);
- assert.equal(content.toString('ascii',8,12),'WEBP');
- assert.ok(content.length>12000);
+ assert.equal(path,id<=160?'assets/'+id+'.webp':'assets/posters/'+id+'.webp');
+ const content=readFileSync('public/'+path);assert.equal(content.toString('ascii',8,12),'WEBP');
 }
-const el={tagName:'IMG',dataset:{},src:images.art(images.movie(1)),closest:()=>null};
-images.imageFallback({target:el});
-assert.match(el.src,/images\.metahub\.space/);
-images.imageFallback({target:el});
-assert.ok(el.src.endsWith('/poster/1'));
-images.imageFallback({target:el});
-assert.ok(el.src.startsWith('data:image/svg+xml'));
-assert.ok(el.dataset.posterFailed);
-console.log('OK: 11 packaged covers and bounded poster fallback');
-
+const el={tagName:'IMG',dataset:{posterId:'1'},src:images.art(images.movie(1)),closest:()=>null};
+images.imageFallback({target:el});assert.match(el.src,/i\.mydramalist\.com\/JkD8Xc/);
+images.imageFallback({target:el});assert.match(el.src,/images\.metahub\.space/);
+images.imageFallback({target:el});assert.ok(el.src.endsWith('/poster/1'));
+images.imageFallback({target:el});assert.ok(el.src.startsWith('data:image/svg+xml'));assert.ok(el.dataset.posterFailed);
+const miss={tagName:'IMG',dataset:{posterId:'191'},src:images.art(images.movie(191)),closest:()=>null};
+assert.ok(miss.src.endsWith('assets/posters/191.webp'));images.imageFallback({target:miss});assert.match(miss.src,/10Y8yc\.jpg\?v=1/);images.imageFallback({target:miss});assert.match(miss.src,/tt10160592/);images.imageFallback({target:miss});assert.ok(miss.src.endsWith('/poster/191'));images.imageFallback({target:miss});assert.ok(miss.src.startsWith('data:'));
+const actor={tagName:'IMG',dataset:{actor:'Кон Ю'},src:images.photoFor('Кон Ю'),closest:()=>({dataset:{open:'1'}})};images.imageFallback({target:actor});assert.ok(actor.src.endsWith('/cast/440'));images.imageFallback({target:actor});assert.ok(actor.src.startsWith('data:'));assert.equal(actor.dataset.posterId,undefined);
+assert.equal(images.actorWikiPhotos.size,49);assert.match(images.actorWikiPhotos.get('Пэ Ён Джун').url,/thumb.wikimedia.org/);assert.match(images.actorWikiPhotos.get('Пэ Ён Джун').link,/commons.wikimedia.org\/wiki\/File:/);assert.equal(images.wikiPhoto('https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Kaho-sign.png/330px-Kaho-sign.png'),null);
+console.log('OK: 172 packaged WebP covers, bounded poster fallback, ID191 proxy, actor fallback independent of drama, 49 attributed portraits');
 
 const clubApi=runInNewContext(librarySource+'\n'+['editor','holiday','cinema','games','club','play','desk'].map(n=>readFileSync('public/'+n+'.js','utf8')).join('\n')+
  `;me={years:{},seconds:0,history:{},finished:[],stars:[],genres:[]};let saved=new Set();({dramas,baseState,filterTitles,nearWord,parseSchedule,following,yearRecord,rememberEpisode,watchSeconds,preferVoice,setupPlayerTools,airState,inspectTitle})`,

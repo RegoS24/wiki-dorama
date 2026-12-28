@@ -120,7 +120,7 @@ function mountHoliday(){
  };
 }
 function smallPick(d,fromChat=false){
- return `<div class="suggestion"><button data-open="${d.id}" ${fromChat?"data-from-chat":""}><img src="${art(d)}" alt=""><span><b>${escapeText(d.title)}</b><small>${d.year} · ${escapeText(d.genre)}</small></span></button><button class="circle" data-like="${d.id}">${icon('heart')}</button></div>`;
+ return `<div class="suggestion"><button data-open="${d.id}" ${fromChat?"data-from-chat":""}><img data-poster-id="${d.id}" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="${esc(art(d))}" alt=""><span><b>${escapeText(d.title)}</b><small>${d.year} · ${escapeText(d.genre)}</small></span></button><button class="circle" data-like="${d.id}">${icon('heart')}</button></div>`;
 }
 function present(){
  resetDay();if(!me.gifts.includes(today())){me.gifts.push(today());saveMe()}

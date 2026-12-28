@@ -10,9 +10,9 @@ function escapeText(v){return String(v).replace(/[&<>"']/g,x=>({'&':'&amp;','<':
 const esc=escapeText,service='https://wiki-dorama-cinema.buddingpanel17.chatgpt.site';
 const ownerSite=location.hostname==='wiki-dorama-snow.buddingpanel17.chatgpt.site';
 const mediaURL=name=>service+'/media/'+name;
-const pinnedPoster=id=>id===636||id>=1885&&id<=1894?'assets/posters/'+id+'.webp':'';
+const pinnedPoster=id=>id===191||id===636||id>=1885&&id<=1894?'assets/posters/'+id+'.webp':'';
 const storedArt=id=>id>=1&&id<=160?'assets/'+id+'.webp':pinnedPoster(id);
-const art=d=>fileEdition?fileCover(d):localEdition?storedArt(d.id)||d.poster||'icon.svg':d.cover?mediaURL(d.cover):pinnedPoster(d.id)||d.poster||'icon.svg';
+const art=d=>fileEdition?fileCover(d):!localEdition&&d.cover?mediaURL(d.cover):storedArt(d.id)||d.poster||'icon.svg';
 const available=d=>!!d&&!d.hidden,visible=()=>dramas.filter(available);
 const movie=id=>dramas[id-1];
 let identity,ticket,viewer={},prefs={},report={},auth={},ratings=[],popular=[],online=false,oldDrafts={};

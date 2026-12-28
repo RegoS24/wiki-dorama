@@ -828,8 +828,22 @@ html[data-theme] :is(.chip,.clubStrip button,.games [data-music],.reactions butt
 .recap small{color:#ffe8b7;letter-spacing:.25em}.recap strong{display:block;font-size:4rem;line-height:1.1}.recap p{color:white;line-height:1.65;font-weight:700}
 .wheel.fate img{width:42px;height:62px;object-fit:cover;border-radius:6px;box-shadow:0 5px 12px #1117}
 .fate:after{content:'✦';position:absolute;display:grid;place-items:center;width:53px;height:53px;background:#1a203e;border:2px solid #ffd397;border-radius:50%;color:#ffdc91;font-size:1.6rem}
-#hoverCard{pointer-events:none;position:fixed;z-index:12;display:grid;gap:6px;width:272px;padding:16px;background:var(--panel);color:var(--ink);box-shadow:0 12px 40px #10193455;border:1px solid var(--stroke);border-top:4px solid var(--tone);border-radius:15px;overflow-wrap:anywhere;animation:softIn .2s ease-out}
-#hoverCard p{margin:0;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;font-size:.9rem}
+#hoverCard{pointer-events:none;position:fixed;z-index:11;display:flex;flex-direction:column;gap:7px;padding:13px;border:1px solid #ffffff25;border-radius:12px;background:#141720f5;color:#f5f4fb;box-shadow:0 6px 24px #0005;backdrop-filter:blur(16px);overflow:hidden;overflow-wrap:anywhere;animation:previewAppear .17s ease-out;font-size:13px;line-height:1.35;text-align:left}
+#hoverCard .previewMeta{display:flex;align-items:center;gap:4px;flex-wrap:wrap;font-size:10px;font-weight:650;color:#d9d4e5;flex:none}
+#hoverCard .previewMeta span{background:#ffffff13;border-radius:5px;padding:3px 6px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#hoverCard>b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14px;letter-spacing:-.02em;line-height:1.25;font-weight:800;flex:none}
+#hoverCard p{margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:12px;line-height:1.45;color:#e1deea;min-height:0}
+#hoverCard .previewCast{color:#b4afc2;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:none}
+#hoverCard .previewHint{display:flex;align-items:center;justify-content:space-between;font-size:11px;font-weight:750;color:#cbb6fa;border-top:1px solid #ffffff18;padding-top:7px;margin-top:1px;flex:none}
+#hoverCard .previewHint i{font-style:normal;font-size:17px;line-height:.7}
+html[data-theme=light] #hoverCard{background:#fffffff5;color:#232034;border-color:#31274c20;box-shadow:0 6px 24px #1e163b3d}
+html[data-theme=light] #hoverCard .previewMeta{color:#64557b}
+html[data-theme=light] #hoverCard .previewMeta span{background:#eae5f3}
+html[data-theme=light] #hoverCard p{color:#3e374f}
+html[data-theme=light] #hoverCard .previewCast{color:#655e77}
+html[data-theme=light] #hoverCard .previewHint{color:#6b43ad;border-color:#31274c20}
+@keyframes previewAppear{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){#hoverCard{animation:none}}
 .film .still{box-shadow:inset 0 -4px 0 var(--tone)}
 #toast:not(:empty){border-radius:18px;box-shadow:0 12px 26px #15093538;animation:toastIn .22s ease-out}
 #toast:not(:empty):before{content:'✦';margin-right:8px}
@@ -840,8 +854,8 @@ html[data-theme] :is(.chip,.clubStrip button,.games [data-music],.reactions butt
 @keyframes toastIn{from{opacity:0;transform:translate(-50%,8px)}}
 .grid article,.rail button[data-open]{animation:softIn .32s ease-out}
 .poster span,.rail button img:not(.ready){background:linear-gradient(108deg,var(--panel) 30%,var(--stroke) 48%,var(--panel) 65%);background-size:220% 100%}
-.poster img.ready,.rail img.ready{animation:posterFade .38s ease}
-@keyframes posterFade{from{opacity:.1}}
+.poster img.ready,.rail img.ready{animation:posterFade .16s ease}
+@keyframes posterFade{from{opacity:.65}}
 .mascot{position:relative;isolation:isolate}
 .mascot i{position:absolute;inset:0;background:var(--fur) center/contain no-repeat;pointer-events:none}
 .mascot .eyes{clip-path:ellipse(26% 10.2% at 57% 46%);opacity:0;animation:foxEyes 6.3s linear infinite}
@@ -1261,6 +1275,8 @@ html[data-theme] .identityHero .providers .provider{min-height:50px;border-radiu
 /* Linked providers */
 .authConnection{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border:1px solid var(--stroke);border-radius:14px;background:var(--wash)}
 .authConnection span:first-child{display:grid;gap:3px;min-width:0}.authConnection b{font-size:15px}.authConnection small{color:var(--muted);font-size:12px}.authConnection .authConnected{color:#69bd88;font-weight:800}.authConnection button.secondary{min-height:44px;padding:10px 12px}.authSettingsLink{width:100%;margin:8px 0 16px;min-height:44px}.authFlow .provider:not(.vkLogin):not(.google){color:var(--ink);background:var(--wash);border-color:var(--stroke)}
+
+.catalogPagination{display:grid;justify-items:center;gap:8px;margin:20px auto 28px}.catalogPagination .hint{margin:0}.catalogPagination .more{margin:0;min-height:44px;padding:10px 24px}
 </style></head>
 <body>
 <div id="opening" role="status"><div><svg viewBox="0 0 64 50" aria-hidden="true"><g transform="rotate(-10 32 25)"><rect x="3" y="6" width="58" height="38" rx="5" fill="#c6a9fb"/><path fill="#131634" d="M32 13l4 7.6 8.5 1.4-6.1 6 1.4 8.5-7.8-4-7.8 4 1.4-8.5-6.1-6 8.5-1.4z"/></g></svg><strong>Wiki Dorama</strong><p id="openingLine">Открываем каталог…</p>
@@ -5989,7 +6005,7 @@ atlas.push([187,"14457","tt4741110","957393",16,"YEKpoc.jpg?v=1","23141c-cheese-
 atlas.push([188,"716735","tt27838483","",12,"0wBjD4_4c.jpg?v=1","","716735-see-you-in-my-19th-life","Увидимся в моей 19-й жизни","See You in My 19th Life","이번 생도 잘 부탁해",2023,true,["Комедия","Романтика","Драма","Фэнтези"],["Шин Хе Сон","Ан Бо Хён","Ha Yoon Kyoung","Ahn Dong Goo","Kim Si A","Park So Yi"],["tvN"],["Lee Na Jung"]]);
 atlas.push([189,"733445","tt26225038","",4,"QJKVK7_4c.jpg?v=1","","733445-i-will-die-soon","Игра смерти","Death's Game","이재",2023,true,["Триллер","Драма","Фэнтези"],["Со Ин Гук","Park So Dam","Go Youn Jung","Nam Kyung Eup","Lee Ju Mi","Kim Mi Kyung"],["TVING"],["Ha Byung Hoon"]]);
 atlas.push([190,"13386","tt5087824","922162",16,"jqPyJc.jpg?v=1","27117c-who-are-you","13386-who-are-you-school-2015","Кто ты – школа 2015","Who Are You: School 2015","후아유: 학교 2015",2015,true,["Детектив","Романтика","Молодёжный","Драма"],["Ким Со Хён","Нам Джу Хёк","Yook Sung Jae","Lee Pil Mo","Jo Soo Hyang","Kim Hee Jung"],["KBS2"],["Baek Sang Hun","Kim Seong Yoon"]]);
-atlas.push([191,"32362","","",32,"10Y8yc.jpg?v=1","36575c-angels-last-mission-love","32362-love-of-my-life","Последняя миссия ангела. Любовь","Angel's Last Mission: Love","단",2019,true,["Комедия","Романтика","Драма","Фэнтези"],["Kim Myung Soo","Шин Хе Сон","Lee Dong Gun","Kim Bo Mi","Woo Hee Jin","Gil Eun Hye"],["KBS2"],["Lee Jeong Seop"]]);
+atlas.push([191,"32362","tt10160592","",32,"10Y8yc.jpg?v=1","36575c-angels-last-mission-love","32362-love-of-my-life","Последняя миссия ангела. Любовь","Angel's Last Mission: Love","단, 하나의 사랑",2019,true,["Комедия","Романтика","Драма","Фэнтези"],["Kim Myung Soo","Шин Хе Сон","Lee Dong Gun","Kim Bo Mi","Woo Hee Jin","Gil Eun Hye"],["KBS2"],["Lee Jeong Seop"]]);
 atlas.push([192,"734875","tt27974068","",16,"eY8Q0Y_4c.jpg?v=1","","734875-irresistible-love","Предназначено судьбой","Destined with You","이 연애는 불가항력",2023,true,["Комедия","Романтика","Драма","Фэнтези"],["Чо Бо А","Ро Ун","Ha Jun","Yura","Hyun Bong Sik","Park Kyung Hye"],["JTBC"],["Nam Ki Hoon"]]);
 atlas.push([193,"750795","tt27539317","",10,"l0QRLe_4c.jpg?v=1","","750795-mr-plankton","Мистер Планктон","Mr. Plankton","Mr. 플랑크톤",2024,true,["Комедия","Романтика","Драма"],["У До Хван","Ли Ю Ми","Oh Jung Se","Kim Hae Sook","Kim Min Seok","Lee El"],["Netflix"],["Hong Jong Chan"]]);
 atlas.push([194,"34221","","",10,"27Ry2c.jpg?v=1","","34221-human-lessons","Внеклассные занятия","Extracurricular","인간수업",2020,true,["Психология","Криминал","Молодёжный","Драма"],["Kim Dong Hee","Park Ju Hyun","Jung Da Bin","Nam Yoon Su","Choi Min Soo","Park Hyuk Kwon"],["Netflix"],["Kim Jin Min"]]);
@@ -7739,7 +7755,7 @@ for(const [id,mdl,imdb,kp,count,image,viki,slug,title,original,alias,year,kr,tag
  }
  const country=kr?'Южная Корея':'Китай',genre=tags.join(', ');
  const mood=/Фэнтези|Мистика|Фантастика/.test(genre)?2:/Комедия/.test(genre)?1:/Романтика/.test(genre)?0:3;
- const plot=[alias&&'Оригинальное название — «'+alias+'»',dirs.length&&'Режиссура — '+dirs.join(', '),net.length&&'Премьера на '+net.join(', ')].filter(Boolean).join('. ')||country+' · '+year;
+ const plot=id===191?'Ангел Дан должен помочь балерине Ёнсо, которая разуверилась в любви. Неожиданно для самого Дана эта миссия становится его собственной историей любви.':[alias&&'Оригинальное название — «'+alias+'»',dirs.length&&'Режиссура — '+dirs.join(', '),net.length&&'Премьера на '+net.join(', ')].filter(Boolean).join('. ')||country+' · '+year;
  dramas.push({...data,id,title,original,alias:alias||'',year,country,genre,cast:cast.join(', '),plot,why:'В твоём вкусе · '+genre,profile:''+mood+(/Истор/.test(genre)?2:1)+mood+mood});
 }
 function isHoliday(date=Date.now()){
@@ -7753,46 +7769,48 @@ const officialLinks=d=>[
  d.slug&&['MyDramaList','https://mydramalist.com/'+d.slug],
  d.imdb&&['IMDb','https://www.imdb.com/title/'+d.imdb+'/']
 ].filter(Boolean).map(([label,url])=>`<a class="link" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${label} ↗</a>`).join('');
-function retryPosters(){
- for(const img of document.querySelectorAll('img[data-poster-failed]')){
-  const d=movie(+img.dataset.posterId);
-  const source=d?art(d):img.dataset.actor&&photoFor(img.dataset.actor);
-  if(!source)continue;
-  delete img.dataset.posterFailed;
-  img.src=source;
- }
+// Free Wikimedia Commons portraits; exact canonical actor matches from Wikipedia pageimages (pilicense=free).
+const actorWikiPhotos=new Map([["Пэ Ён Джун","1/1f/Bae_Yong_Joon.jpg"],["Хикари Мицусима","a/af/Mitsushima_Hikari_at_Opening_Ceremony_of_the_Tokyo_International_Film_Festival_2017_%2828423651399%29.jpg"],["Такэру Сато","4/41/Sato_Takeru_from_%22One_Night%22_at_Opening_Ceremony_of_the_Tokyo_International_Film_Festival_2019_%2849013876096%29.jpg"],["Масатака Кубота","e/ed/%E3%80%8E%E6%9D%B1%E4%BA%AC%E5%96%B0%E7%A8%AE_%E3%83%88%E3%83%BC%E3%82%AD%E3%83%A7%E3%83%BC%E3%82%B0%E3%83%BC%E3%83%AB%E3%80%90S%E3%80%91%E3%80%8F_%E8%88%9E%E5%8F%B0%E6%8C%A8%E6%8B%B6_-_%E7%AA%AA%E7%94%B0%E6%AD%A3%E5%AD%9D.png"],["Кэнто Ямадзаки","5/5d/Kingdom%2BSingapore%2BPremiere%2BPress%2BConference%2Bcaagvhp5Gwax.jpg"],["Тао Цутия","0/05/Tao_Tsuchiya_IMG_0919-30_20181111.jpg"],["Харуна Кавагути","3/37/Haruna_Kawaguchi_20230623.jpg"],["Рэн Мэгуро","4/44/Ren_Meguro_Snow_Man.jpg"],["Юи Арагаки","1/14/Aragaki_Yui_from_%22%28Ab%29normal_Desire%22_at_Red_Carpet_of_the_Tokyo_International_Film_Festival_2023_%2853348431124%29.jpg"],["Гэн Хосино","d/d9/GenHoshino2017.jpg"],["Сюнъя Сираиси","9/9d/39th_Tokyo_International_Film_Festival_-_Shunya_Shiraishi.png"],["Эрика Савадзири","9/94/ERIKA_SAWAJIRI_%E2%80%93_2026_BIFF_%E2%80%93_P2.jpg"],["Тонтаван Тантиветчакун","5/52/Tontawan_Tantivejakul_at_2026_Shanghai_International_Film_Festival_01_%28cropped3%29.jpg"],["Брайт Вачиравит","2/2e/BrightVC.jpg"],["Чича Аматаякул","3/3b/Yokohama_International_Film_Festival_2024_Chicha_Amatayakul_%2853869357639%29.jpg"],["Ом Пават","6/6d/Pawat_Chittsawangdee_Doi_Kham_2022.jpg"],["Нанон Корапат","4/45/Nanon_Korapat_Kirdpan_at_GMMTV%27s_2024_Up%26Above_Part_2_event%2C_23_April_2024.png"],["Биллкин","5/59/Billkin_%40_LAHNMAH_%28cropped%29.png",true],["Пи Пи Крит","5/5c/Ppkrit_profile_pic.jpg"],["Элис Кэ","0/00/ELLE_DIOR_%E8%83%BD%E9%87%8F%E5%A4%A7%E4%BD%BF%EF%BC%8D%E6%9F%AF%E4%BD%B3%E5%AC%BF_%28cropped%29.png"],["Грег Сюй","4/4d/%E3%80%8A%E4%BB%96%E5%B9%B4%E6%97%A5%E3%80%8B%E8%87%BA%E5%8C%97%E9%A6%96%E6%98%A0%E5%85%B8%E7%A6%AE%EF%BC%8D%E8%A8%B1%E5%85%89%E6%BC%A2_01.png"],["Джозеф Чан","f/f1/Joseph_Chang_20150318_2.jpg"],["Мао Иноуэ","e/ea/Inoue_Mao_from_%22Sunset_Sunrise%22_at_Red_Carpet_of_the_Tokyo_International_Film_Festival_2024_%2854578082078%29_%28cropped%29.jpg"],["Дзюн Мацумото","5/56/Jun_Matsumoto_%28Arashi%29.jpg",true],["Дзюри Уэно","b/b7/Juri_Ueno_in_PIFF_2008.jpg"],["Хироси Тамаки","d/d4/Jurassic_World_Fallen_Kingdom_Japan_Premiere_Red_Carpet_Tamaki_Hiroshi_%2842383307614%29.jpg"],["Сара Минами","1/19/Minami_Sara_from_%22The_Dogs_of_Karma%22_at_Red_Carpet_of_the_Tokyo_International_Film_Festival_2024_%2854578072765%29.jpg"],["Сатоси Цумабуки","9/90/Satoshi_Tsumabuki_Cannes_2015.jpg"],["Ко Сибасаки","5/56/Ko_Shibasaki_20200527_728_2.png"],["Монэ Камисираиси","3/3f/Mone_Kamishiraishi_headshot_2024.jpg"],["Сатоми Исихара","7/72/Godzilla_Resurgence_World_Premiere_Red_Carpet_Ishihara_Satomi_%28cropped%29.jpg"],["Арата Иура","8/8c/Iura_Arata_from_%22Adabana%22_at_Red_Carpet_of_the_Tokyo_International_Film_Festival_2024_%2854578250110%29.jpg"],["Го Аяно","f/fc/Go_Ayano_20151028.jpg",true],["Юки Фурукава","e/ed/Yuki_Furukawa.jpg"],["Сакура Андо","f/f0/Ando_Sakura_at_Opening_Ceremony_of_the_Tokyo_International_Film_Festival_2017_%2828423646269%29.jpg"],["Юя Ягира","b/bf/Yagira_Yuya_from_%22Gannibal%22_at_Red_Carpet_of_the_Tokyo_International_Film_Festival_2022_%2852461443328%29.jpg"],["Сё Касамацу","d/db/Kasamatsu_Show_at_2026_Busan_International_Film_Festival.jpg"],["Вин Метавин","d/d9/Metawin-opas-iakajorn-at-world-fashion-spring-summer-2025-at-siam-paragon.jpg"],["Майл Пхакпхум","5/59/240314_Mile_%281%29.jpg"],["Апо Наттавин","2/27/ApoChongQing.jpg"],["Крист Пирават","a/a1/Perawat_Sangpotirat_2025-05-06.png"],["Сингто Прачайя","1/13/Prachaya_Ruangroj_2025-05-06.png"],["Чимон Вачиравит","8/81/Wachirawit_2026-12-09.jpg"],["Микс Сахапхап","d/d9/Sahaphap_2026-12-09.jpg"],["Эрт Пирапат","3/3a/Pirapat_2026-12-09.jpg"],["Барби Сюй","0/09/Barbie_Hsu_%28cropped%29.jpg"],["Шерил Ян","5/53/Cheryl_Yang_20221022.jpg"],["Се Ин Сюань","c/ce/Hsieh_Ying-xuan_at_the_83rd_Venice_International_Film_Festival-21_%28cropped%29.jpg"],["Ван Цзин","b/b8/Gingle_Wang_20220611.jpg"]].map(([n,path,original])=>{const file=path.split('/').at(-1);return [n,{url:original?'https://upload.wikimedia.org/wikipedia/commons/'+path:'https://thumb.wikimedia.org/wikipedia/commons/thumb/'+path+'/330px-'+file,link:'https://commons.wikimedia.org/wiki/File:'+file}]}));
+function wikiPhoto(value){
+ try{const u=new URL(value);if(!['https://upload.wikimedia.org','https://thumb.wikimedia.org'].includes(u.origin)||!u.pathname.startsWith('/wikipedia/commons/'))return null;
+ const parts=u.pathname.split('/'),file=parts.includes('thumb')?parts.at(-2):parts.at(-1);
+ if(!file||/(?:signature|[-_]sign[._-]|logo|coat_of_arms)/i.test(file))return null;
+ return {url:u.href,link:'https://commons.wikimedia.org/wiki/File:'+file};
+ }catch{return null}
 }
+
+const imageURLs=sources=>[...new Set(sources.filter(Boolean).flatMap(x=>{try{return [new URL(x,document.baseURI).href]}catch{return []}}))];
+const posterSources=d=>imageURLs([!localEdition&&d.cover&&mediaURL(d.cover),storedArt(d.id),d.poster,d.imdb&&imdbPoster(d.imdb),!fileEdition&&d.id>=1&&d.id<=1894&&service+'/poster/'+d.id]);
+const actorSources=n=>{const [,file,slug]=actorIndex.get(n)||[];const code=slug?.match(/^(\d+)-/)?.[1];return imageURLs([photoFor(n),file&&mdlImage(file),!fileEdition&&code&&service+'/cast/'+code,actorWikiPhotos.get(n)?.url])};
+function retryPoster(img){
+ if(!img.dataset.posterFailed||img.dataset.posterRetried||Date.now()-Number(img.dataset.posterFailed)<30000)return false;
+ const r=img.getBoundingClientRect();if(r.bottom<-320||r.top>innerHeight+320||r.right<-320||r.left>innerWidth+320)return false;
+ const d=movie(+img.dataset.posterId),source=img.dataset.actor?actorSources(img.dataset.actor)[0]:d&&posterSources(d)[0];
+ if(!source)return false;
+ delete img.dataset.posterFailed;img.dataset.posterRetried='1';img.referrerPolicy='no-referrer';img.src=source;return true;
+}
+function retryPosters(){for(const img of document.querySelectorAll('img[data-poster-failed]'))retryPoster(img)}
 function imageFallback({target:el}){
  if(el.tagName!=='IMG'||el.src.startsWith('data:'))return;
- if(el.matches?.('#member img,.identityHero .avatar,.miniBanner img,.faces img')&&el.src.startsWith('https://')&&new URL(el.src).origin!==location.origin){
-  el.src=portraits[0];return;
- }
- if(el.dataset.actor){
-  const [,file,slug]=actorIndex.get(el.dataset.actor)||[];
-  const code=slug?.match(/^(\d+)-/)?.[1];
-  if(file&&code){
-   const urls=personalMode()?[mdlImage(file)]:[mdlImage(file),service+'/cast/'+code];
-   const next=urls[urls.indexOf(el.src)+1];
-   if(next){el.referrerPolicy='no-referrer';el.src=next;return}
-   el.dataset.posterFailed=Date.now();
-  }
- }
- const id=+(el.dataset.posterId||posterMap.get(el.src)||el.closest('[data-open]')?.dataset.open||el.closest('.film .still')?.closest('dialog')?.dataset.titleId||0);
+ if(el.matches?.('#member img,.identityHero .avatar,.miniBanner img,.faces img')&&el.src.startsWith('https://')&&new URL(el.src).origin!==location.origin){el.src=portraits[0];return;}
+ const actor=el.dataset.actor;
+ const id=actor?0:+(el.dataset.posterId||posterMap.get(el.src)||el.closest('[data-open]')?.dataset.open||el.closest('.film .still')?.closest('dialog')?.dataset.titleId||0);
  const d=movie(id);
- if(d){
-  el.dataset.posterId=id;
-  const sources=[localEdition?storedArt(id):pinnedPoster(id),d.poster,d.imdb&&imdbPoster(d.imdb),!personalMode()&&id<=1894&&service+'/poster/'+id,personalMode()&&!localEdition&&id<=160?'assets/'+id+'.webp':''].filter(Boolean);
-  const urls=[...new Set(sources.map(x=>new URL(x,document.baseURI).href))];
-  const next=urls[urls.indexOf(el.src)+1];
+ if(actor||d){
+  if(d)el.dataset.posterId=id;
+  const urls=actor?actorSources(actor):posterSources(d);
+  const current=new URL(el.src,document.baseURI).href;
+  const next=urls[urls.indexOf(current)+1];
   if(next){
    el.referrerPolicy='no-referrer';el.src=next;
-   if(el.closest('.still')&&!defaultBanners.includes(id))el.closest('.still').style.setProperty('--still','url("'+next+'")');
+   if(d&&el.closest('.still')&&!defaultBanners.includes(id))el.closest('.still').style.setProperty('--still','url("'+next+'")');
+   if(actor&&next===actorWikiPhotos.get(actor)?.url){const portrait=el.closest('.portrait');if(portrait&&!portrait.querySelector('[data-wiki-photo-credit]'))portrait.insertAdjacentHTML('beforeend','<a class="link" data-wiki-photo-credit href="'+esc(actorWikiPhotos.get(actor).link)+'" target="_blank" rel="noopener noreferrer">Фото и авторство ↗</a>')}
    return;
   }
   el.dataset.posterFailed=Date.now();
  }
- const text=d?d.title:el.dataset.actor||'Wiki Dorama';
- const words=text.match(/.{1,14}(?:\s|$)|.{1,14}/gu).slice(0,5);
+ const text=actor||d?.title||'Wiki Dorama';
+ const words=(text.match(/.{1,14}(?:\s|$)|.{1,14}/gu)||[text]).slice(0,5);
  const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 450"><defs><linearGradient id="a" x2="1" y2="1"><stop stop-color="#685598"/><stop offset="1" stop-color="#152141"/></linearGradient></defs><rect fill="url(#a)" width="300" height="450"/><g text-anchor="middle" fill="#faf6ff" font-family="sans-serif"><text x="150" y="130" font-size="25">✦</text>${words.map((w,i)=>'<text x="150" y="'+(205-words.length*12+i*32)+'" font-size="24">'+esc(w)+'</text>').join('')}<text font-size="14" x="150" y="363">W I K I　D O R A M A</text></g></svg>`;
  el.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
 }
@@ -7829,8 +7847,10 @@ async function moreAbout(n,credits,node,photo,birth){
   });
   if(!node.isConnected||!person)return;
   const link='https://en.wikipedia.org/?curid='+Number(person.pageid);
-  if(!photo&&person.thumbnail&&new URL(person.thumbnail.source).origin==='https://upload.wikimedia.org'){
-   node.querySelector('.portrait').innerHTML=`<img src="${esc(person.thumbnail.source)}" alt="${esc(n)}"><a class="link" href="${link}" target="_blank" rel="noopener noreferrer">Фото и авторство ↗</a>`;
+  const verified=actorWikiPhotos.get(n)||wikiPhoto(person.thumbnail?.source);
+  if(verified){
+   actorWikiPhotos.set(n,verified);const current=node.querySelector('.portrait img');
+   if(!current||current.dataset.posterFailed&&current.src!==verified.url)node.querySelector('.portrait').innerHTML=`<img data-actor="${esc(n)}" src="${esc(verified.url)}" alt="${esc(n)}" decoding="async" referrerpolicy="no-referrer"><a class="link" data-wiki-photo-credit href="${esc(verified.link)}" target="_blank" rel="noopener noreferrer">Фото и авторство ↗</a>`;
   }
   const russian=person.langlinks?.[0]?.['*'];
   const url=russian?'https://ru.wikipedia.org/wiki/'+encodeURIComponent(russian):link;
@@ -8094,16 +8114,16 @@ function monitorArt(){
   cancel(el);
   const src=el.src;
   if(!el.isConnected||el.complete||!src||src.startsWith('data:'))return;
-  const ms=src.startsWith(service+'/')?10500:4400;
+  const ms=src.startsWith(service+'/')?12000:8500;
   waits.set(el,setTimeout(()=>{
    if(!el.isConnected||el.complete||el.src!==src)return;
    imageFallback({target:el});if(el.src!==src)arm(el);
   },ms));
  }
  const observer=new IntersectionObserver(items=>{
-  for(const entry of items)if(entry.isIntersecting)arm(entry.target);else cancel(entry.target);
- },{rootMargin:'140px'});
- const selector='.poster img,.rail img,.still img,.suggestion img,img[data-actor],.activity [data-open] img,.fan img';
+  for(const entry of items)if(entry.isIntersecting){if(entry.target.dataset.posterFailed)retryPoster(entry.target);if(entry.target.loading==='lazy')entry.target.loading='eager';arm(entry.target)}else cancel(entry.target);
+ },{rootMargin:'320px'});
+ const selector='.poster img,.rail img,.still img,.suggestion img,img[data-actor],.activity [data-open] img,.fan img,img[data-poster-id]';
  function inspect(node,added){
   if(node.nodeType!==1)return;
   const apply=el=>{if(added)observer.observe(el);else{observer.unobserve(el);cancel(el)}};
@@ -8168,9 +8188,9 @@ function escapeText(v){return String(v).replace(/[&<>"']/g,x=>({'&':'&amp;','<':
 const esc=escapeText,service='https://wiki-dorama-cinema.buddingpanel17.chatgpt.site';
 const ownerSite=location.hostname==='wiki-dorama-snow.buddingpanel17.chatgpt.site';
 const mediaURL=name=>service+'/media/'+name;
-const pinnedPoster=id=>id===636||id>=1885&&id<=1894?'assets/posters/'+id+'.webp':'';
+const pinnedPoster=id=>id===191||id===636||id>=1885&&id<=1894?'assets/posters/'+id+'.webp':'';
 const storedArt=id=>id>=1&&id<=160?'assets/'+id+'.webp':pinnedPoster(id);
-const art=d=>fileEdition?fileCover(d):localEdition?storedArt(d.id)||d.poster||'icon.svg':d.cover?mediaURL(d.cover):pinnedPoster(d.id)||d.poster||'icon.svg';
+const art=d=>fileEdition?fileCover(d):!localEdition&&d.cover?mediaURL(d.cover):storedArt(d.id)||d.poster||'icon.svg';
 const available=d=>!!d&&!d.hidden,visible=()=>dramas.filter(available);
 const movie=id=>dramas[id-1];
 let identity,ticket,viewer={},prefs={},report={},auth={},ratings=[],popular=[],online=false,oldDrafts={};
@@ -8346,16 +8366,62 @@ function sourceTitles(){
  return dramas;
 }
 function posters(items){
- return '<div class="grid">'+items.filter(available).map(d=>`<article><button class="poster" data-open="${d.id}"><span><img src="${art(d)}" alt="" loading="${d.id<=5?'eager':'lazy'}">${d.videos?.length?'<em>▶ '+d.videos.length+'</em>':''}</span><b>${escapeText(d.title)}</b><small>${d.year} · ${esc(d.genre)}</small></button><button class="like circle" data-like="${d.id}">${icon('heart')}</button></article>`).join('')+'</div>';
+ return '<div class="grid">'+items.filter(available).map((d,i)=>`<article><button class="poster" data-open="${d.id}"><span><img src="${esc(art(d))}" alt="" data-poster-id="${d.id}" decoding="async" referrerpolicy="no-referrer" loading="${i<6?'eager':'lazy'}" fetchpriority="${i<2?'high':'auto'}">${d.videos?.length?'<em>▶ '+d.videos.length+'</em>':''}</span><b>${escapeText(d.title)}</b><small>${d.year} · ${esc(d.genre)}</small></button><button class="like circle" data-like="${d.id}">${icon('heart')}</button></article>`).join('')+'</div>';
 }
 function shelves(list){
- return '<div class="shelves">'+list.map(c=>`<button data-set="${c.key}" class="shelf" style="--shade:${c.color}"><span class="fan">${[1,2,0].map(i=>'<img loading="lazy" alt="" src="'+art(movie(c.ids[i%c.ids.length]))+'">').join('')}</span><span class="shelfTitle"><b>${esc(c.title)}</b><small>${labelCount(c.ids.length)}</small></span></button>`).join('')+'</div>';
+ return '<div class="shelves">'+list.map(c=>`<button data-set="${c.key}" class="shelf" style="--shade:${c.color}"><span class="fan">${[1,2,0].map(i=>{const d=movie(c.ids[i%c.ids.length]);return '<img data-poster-id="'+d.id+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="" src="'+esc(art(d))+'">'}).join('')}</span><span class="shelfTitle"><b>${esc(c.title)}</b><small>${labelCount(c.ids.length)}</small></span></button>`).join('')+'</div>';
 }
 function badges(f){
  return [...f.countries,...f.genres,...(f.exclude||[]).map(g=>"Без жанра · "+g),...(f.air?[airLabels[f.air]]:[]),...(f.mood?[f.mood]:[]),...(f.from||f.to?[f.from&&f.to&&f.from===f.to?f.from:(f.from?'от '+f.from:'')+(f.to?' до '+f.to:'')]:[]),...(f.videos?['С видео']:[]),...(f.liked?['В избранном']:[])];
 }
-let listSize=36, listQuery;
+const listBatch=36;
+let listSize=listBatch,listQuery,listObserver,listRevision=0;
+function resetListLoader(){
+ listRevision++;
+ if(listObserver){listObserver.disconnect();listObserver=null}
+}
+function bindListLoader(area,items){
+ const button=area.querySelector('#more'),grid=area.querySelector('.grid'),status=area.querySelector('#listProgress');
+ if(!button||!grid)return;
+ const revision=listRevision;
+ let shown=Math.min(listSize,items.length),loading=false;
+ const load=()=>{
+  if(loading||revision!==listRevision||!button.isConnected||!grid.isConnected||shown>=items.length)return;
+  loading=true;
+  const observer=listObserver;
+  if(observer)observer.disconnect();
+  try{
+   const next=Math.min(items.length,shown+listBatch),template=document.createElement('template');
+   template.innerHTML=posters(items.slice(shown,next));
+   const cards=Array.from(template.content.querySelector('.grid')?.children||[]);
+   const wasFocused=document.activeElement===button;
+   grid.append(...cards);
+   shown=next;listSize=Math.max(listSize,shown);
+   if(wasFocused)cards[0]?.querySelector('button')?.focus({preventScroll:true});
+   const remaining=items.length-shown;
+   if(status)status.textContent='Показано '+shown+' из '+items.length;
+   if(remaining)button.textContent='Загрузить ещё · '+remaining;
+   else button.remove();
+   refreshHearts();
+  }finally{
+   loading=false;
+   if(observer===listObserver&&revision===listRevision&&button.isConnected&&shown<items.length)observer?.observe(button);
+  }
+ };
+ button.onclick=load;
+ if(typeof IntersectionObserver==='function'){
+  try{
+   listObserver=new IntersectionObserver(entries=>{
+    if(revision!==listRevision||!entries.some(entry=>entry.target===button&&entry.isIntersecting))return;
+    const rect=button.getBoundingClientRect();
+    if(rect.top<=(window.innerHeight||document.documentElement.clientHeight)+500&&rect.bottom>=-500)load();
+   },{rootMargin:'500px 0px',threshold:0});
+   listObserver.observe(button);
+  }catch{listObserver=null}
+ }
+}
 function drawList(){
+ resetListLoader();
  const area=$('#list');
  if(!area)return;
  if(page==='home'){
@@ -8372,12 +8438,12 @@ function drawList(){
   const empty=page==='favorites'&&!saved.size;
   const guideOnly=page==='catalog'&&!activeSet&&!items.length&&['live','soon'].includes(f.air)&&!f.q&&labels.length===1;
   const stamp=JSON.stringify([routeKey(),f]);
-  if(stamp!==listQuery){listSize=36;listQuery=stamp}
-  area.innerHTML=items.length?(items.approx?'<p class="hint">Точного совпадения нет. Похожие названия и имена</p>':'')+posters(items.slice(0,listSize))+(items.length>listSize?'<button class="secondary more" id="more">Показать ещё · '+(items.length-listSize)+'</button>':''):`<div class="empty">${icon(empty?'heart':'search')}<h2>${empty?'Пока нет избранных дорам':'Ничего не нашлось'}</h2><p>${empty?'Нажми на сердечко на обложке, чтобы сохранить дораму.':'Попробуй другое название или убери часть фильтров.'}</p><button class="primary" ${empty?'data-nav="catalog"':'data-reset'}>${empty?'В каталог':'Сбросить фильтры'}</button></div>`;
+  if(stamp!==listQuery){listSize=listBatch;listQuery=stamp}
+  area.innerHTML=items.length?(items.approx?'<p class="hint">Точного совпадения нет. Похожие названия и имена</p>':'')+posters(items.slice(0,listSize))+(items.length>listSize?'<div class="catalogPagination"><p class="hint" id="listProgress" role="status">Показано '+listSize+' из '+items.length+'</p><button class="secondary more" id="more">Загрузить ещё · '+(items.length-listSize)+'</button></div>':''):`<div class="empty">${icon(empty?'heart':'search')}<h2>${empty?'Пока нет избранных дорам':'Ничего не нашлось'}</h2><p>${empty?'Нажми на сердечко на обложке, чтобы сохранить дораму.':'Попробуй другое название или убери часть фильтров.'}</p><button class="primary" ${empty?'data-nav="catalog"':'data-reset'}>${empty?'В каталог':'Сбросить фильтры'}</button></div>`;
   if(f.air==='done')area.insertAdjacentHTML('afterbegin','<p class="airHint">Если редактор не указал статус, учитываем число серий и год выпуска. Статус может быть неточным.</p>');
   if(guideOnly)area.innerHTML='<p class="hint">В каталоге пока нет подтверждённых дат для этого раздела.</p>';
   if(['live','soon'].includes(f.air)&&!f.q&&page==='catalog'&&!activeSet&&labels.length===1)area.insertAdjacentHTML('beforeend',broadcasts(f.air));
-  if($('#more'))$('#more').onclick=()=>{listSize+=36;drawList()};
+  bindListLoader(area,items);
  }
  refreshHearts();
 }
@@ -8596,7 +8662,7 @@ function mountHoliday(){
  };
 }
 function smallPick(d,fromChat=false){
- return `<div class="suggestion"><button data-open="${d.id}" ${fromChat?"data-from-chat":""}><img src="${art(d)}" alt=""><span><b>${escapeText(d.title)}</b><small>${d.year} · ${escapeText(d.genre)}</small></span></button><button class="circle" data-like="${d.id}">${icon('heart')}</button></div>`;
+ return `<div class="suggestion"><button data-open="${d.id}" ${fromChat?"data-from-chat":""}><img data-poster-id="${d.id}" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="${esc(art(d))}" alt=""><span><b>${escapeText(d.title)}</b><small>${d.year} · ${escapeText(d.genre)}</small></span></button><button class="circle" data-like="${d.id}">${icon('heart')}</button></div>`;
 }
 function present(){
  resetDay();if(!me.gifts.includes(today())){me.gifts.push(today());saveMe()}
@@ -8780,7 +8846,7 @@ function suggest(seed){
  return pool.filter(d=>!favs.includes(d)&&(seed||![3,4].includes(progress(d).state))).sort((a,b)=>score(b)-score(a)||b.year-a.year).slice(0,10);
 }
 function rail(list,subtitle=d=>d.year+' · '+d.genre,top=false){
- return `<div class="shelfRail"><button class="scrollArrow" hidden data-slide-by="-1" aria-label="Предыдущие дорамы">${icon('prev')}</button><div class="rail ${top?'ranked':''}">${list.map((d,i)=>`<button data-open="${d.id}">${top?'<strong>'+(i+1)+'</strong>':''}<img loading="lazy" src="${art(d)}" alt=""><b>${esc(d.title)}</b><small>${esc(subtitle(d))}</small></button>`).join('')}</div><button class="scrollArrow" hidden data-slide-by="1" aria-label="Следующие дорамы">${icon('prev')}</button></div>`;
+ return `<div class="shelfRail"><button class="scrollArrow" hidden data-slide-by="-1" aria-label="Предыдущие дорамы">${icon('prev')}</button><div class="rail ${top?'ranked':''}">${list.map((d,i)=>`<button data-open="${d.id}">${top?'<strong>'+(i+1)+'</strong>':''}<img loading="lazy" data-poster-id="${d.id}" decoding="async" referrerpolicy="no-referrer" src="${esc(art(d))}" alt=""><b>${esc(d.title)}</b><small>${esc(subtitle(d))}</small></button>`).join('')}</div><button class="scrollArrow" hidden data-slide-by="1" aria-label="Следующие дорамы">${icon('prev')}</button></div>`;
 }
 const episodeLabel=v=>`С${v.season} · Серия ${v.episode}`;
 const clock=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
@@ -8948,7 +9014,7 @@ function voteView(d){
  };
 }
 function openMovie(d,result){
- show(`<div class="film" style="--tone:${tone(d)}"><div class="still" style="--still:url(${coverHero(d)})"><img src="${art(d)}" alt=""><div><small>${result?'Твоя дорама на вечер':esc(d.original)}</small>${titleBar(d.title)}<p>${d.year} · ${esc(d.country)}<br>${esc(d.genre)}</p></div></div>
+ show(`<div class="film" style="--tone:${tone(d)}"><div class="still" style="--still:url(${coverHero(d)})"><img data-poster-id="${d.id}" decoding="async" fetchpriority="high" referrerpolicy="no-referrer" src="${esc(art(d))}" alt=""><div><small>${result?'Твоя дорама на вечер':esc(d.original)}</small>${titleBar(d.title)}<p>${d.year} · ${esc(d.country)}<br>${esc(d.genre)}</p></div></div>
  <div class="bar movieTools">${statusPicker()}<button class="secondary" data-list-add="${d.id}">＋ В подборку</button><button class="secondary" data-like="${d.id}"></button><button class="circle" aria-label="Поделиться" data-share="${d.id}">${icon('share')}</button>${editor?'<button class="link" data-edit="'+d.id+'">Изменить</button>':''}</div>
  ${result?'<p>'+esc(d.why)+'</p><div class="links"><button class="link" data-quiz>Пройти заново</button><button class="link" data-next>Ещё вариант ›</button></div>':''}
  <div class="bar" id="stars"></div><p>${esc(d.plot)}</p>
@@ -8965,11 +9031,11 @@ function openMovie(d,result){
 function photoFor(n){
  if(fileEdition)return '';
  const d=dramas.find(d=>available(d)&&d.photos&&Object.hasOwn(d.photos,n)&&d.photos[n]);
- const file=actorIndex.get(n)?.[1];return d?mediaURL(d.photos[n]):file?mdlImage(file):'';
+ const file=actorIndex.get(n)?.[1];return d?mediaURL(d.photos[n]):file?mdlImage(file):actorWikiPhotos.get(n)?.url||'';
 }
 function actorChip(n){
  const pic=photoFor(n);
- return `<button data-cast="${esc(n)}">${pic?'<img data-actor="'+esc(n)+'" alt="" src="'+pic+'">':'<i>'+esc(n[0])+'</i>'}${esc(n)}</button>`;
+ return `<button data-cast="${esc(n)}">${pic?'<img data-actor="'+esc(n)+'" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" src="'+esc(pic)+'">':'<i>'+esc(n[0])+'</i>'}${esc(n)}</button>`;
 }
 async function actorPage(n){
  const list=visible().filter(d=>castOf(d).some(x=>personKey(x)===personKey(n))),pic=photoFor(n);
@@ -8982,7 +9048,7 @@ async function actorPage(n){
  for(const role of list)for(const peer of castOf(role))if(personKey(n)!==personKey(peer))appearances.set(peer,(appearances.get(peer)||0)+1);
  const [peer,times]=[...appearances].sort((a,b)=>b[1]-a[1])[0]||[];
  const bio=first?`${esc(n)} — в актёрском составе ${list.length>1?'сериалов':'сериала'} «${esc(first.title)}» (${first.year})${list.length>1?' и «'+esc(last.title)+'» ('+last.year+')':''}. ${times>1?'Совместных работ с '+esc(peer)+' в каталоге — '+times+'. ':''}Производство · ${esc(geography)}.`:'';
- show(`<section class="actorCard"><div class="portrait">${pic?'<img data-actor="'+esc(n)+'" alt="" src="'+pic+'">':''}</div><div>${titleBar(n)}<button class="link" data-fav-actor="${esc(n)}">${actorLike(n)}</button><br><small>${esc(intro)}</small>
+ show(`<section class="actorCard"><div class="portrait">${pic?'<img data-actor="'+esc(n)+'" alt="" decoding="async" referrerpolicy="no-referrer" src="'+esc(pic)+'">':''}${pic&&pic===actorWikiPhotos.get(n)?.url?'<a class="link" data-wiki-photo-credit href="'+esc(actorWikiPhotos.get(n).link)+'" target="_blank" rel="noopener noreferrer">Фото и авторство ↗</a>':''}</div><div>${titleBar(n)}<button class="link" data-fav-actor="${esc(n)}">${actorLike(n)}</button><br><small>${esc(intro)}</small>
  ${birth?'<p>Дата рождения · '+esc(new Date(birth).toLocaleDateString('ru-RU',{timeZone:'UTC',dateStyle:'long'}))+'</p>':''}
  ${place?'<small>Место рождения · '+esc(place)+'</small>':''}
  <p class="bio">${bio}</p>${slug?'<a class="link" target="_blank" rel="noopener noreferrer" href="https://mydramalist.com/people/'+esc(slug)+'">Профиль на MyDramaList ↗</a>':''}</div></section>
@@ -9129,7 +9195,7 @@ function applyLook(){
 }
 function activities(){
  const d=dayMovie();
- return `<div class="activity"><button data-open="${d.id}"><img src="${art(d)}" alt=""><span><small>Дорама дня</small><b>${esc(d.title)}</b></span></button>
+ return `<div class="activity"><button data-open="${d.id}"><img data-poster-id="${d.id}" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="${esc(art(d))}" alt=""><span><small>Дорама дня</small><b>${esc(d.title)}</b></span></button>
  ${festival()?`<button data-tree>${fox()}<span><small>${esc(prefs.name||'Зимний фестиваль')}</small><b>Игры и подарки ›</b></span></button>`:'<button data-quiz>'+fox()+'Дорамометр ›</button>'}</div>`;
 }
 function album(){
@@ -9329,7 +9395,7 @@ function editTitle(id,restore=false){
  ${oldDrafts[id]&&!restore?'<button class="link" data-restore="'+id+'">Вставить старый личный черновик</button>':''}
  <form class="form" id="editMovie"><div class="meta form">
  ${[['title','Название'],['original','Оригинальное название'],['year','Год','number'],['country','Страна'],['genre','Жанры через запятую'],['cast','Актёры через запятую'],['plot','Описание','area'],['why','Почему стоит посмотреть','area']].map(([k,t,type])=>field(k,t,d[k],type,k!=='original')).join('')}
- ${id?'<img class="mini" src="'+art(d)+'" alt="">':''}${fileField('Новая обложка')}</div>
+ ${id?'<img class="mini" data-poster-id="'+d.id+'" decoding="async" referrerpolicy="no-referrer" src="'+esc(art(d))+'" alt="">':''}${fileField('Новая обложка')}</div>
  ${airEditor(d)}
  <details><summary>Фото актёров</summary><div id="photos"></div><button type="button" class="link" id="plusPhoto">+ Фото</button></details>
  <h3>VK Видео и Kodik</h3><div id="episodeList">${(d.videos||[]).map((v,i)=>episodeForm({...v,episode:v.episode||i+1})).join('')}</div>
@@ -9995,23 +10061,48 @@ function emotion(symbol){
  document.body.classList.add('happy');
  feelTimer=setTimeout(()=>document.body.classList.remove('happy'),1500);
 }
-function clearPreview(){document.getElementById('hoverCard')?.remove()}
+let previewTimer,previewOwner;
+function clearPreview(){
+ clearTimeout(previewTimer);previewTimer=null;previewOwner=null;
+ document.getElementById('hoverCard')?.remove();
+}
+function previewBounds(image,clip,w,h){
+ // Keep the entire overlay within the visible part of its own poster.
+ const left=Math.max(8,image.left,clip?.left??0),right=Math.min(w-8,image.right,clip?.right??w);
+ const top=Math.max(8,image.top,clip?.top??0),bottom=Math.min(h-8,image.bottom,clip?.bottom??h);
+ if(right-left<142||bottom-top<155)return null;
+ const width=Math.min(image.width-16,right-left-16),x=left+(right-left-width)/2;
+ return {x,width,bottom:bottom-8,top:top+8,maxHeight:Math.min(bottom-top-16,Math.max(130,image.height*.72),256)};
+}
+function previewText(d){
+ const plot=String(d.plot||'').trim(),metadata=/^(Оригинальное название|Оригинальное наименование)\s*[—–:-]/i.test(plot);
+ const facts=metadata?plot.replace(/^Оригинальное название\s*[—–:-]\s*«[^»]+»\.?\s*/i,''):'';
+ return {kind:metadata||!plot?'О дораме':'Сюжет',body:metadata?facts||d.original||'':plot||d.original||'',cast:castOf(d).slice(0,2).join(' · ')};
+}
+function showPreview(b){
+ if(!b.isConnected||(!b.matches(':hover')&&!b.matches(':focus-visible'))||modal.open)return;
+ const d=movie(+b.dataset.open),picture=b.querySelector('img');if(!d||!picture)return;
+ const bounds=previewBounds(picture.getBoundingClientRect(),b.closest('.rail')?.getBoundingClientRect(),innerWidth,innerHeight);if(!bounds)return;
+ const el=document.createElement('aside'),summary=previewText(d);el.id='hoverCard';el.setAttribute('aria-hidden','true');
+ el.innerHTML=`<div class="previewMeta"><span>${d.year||'—'}</span><span>${esc(d.country||'')}</span>${d.count?'<span>'+esc(d.count)+' сер.</span>':''}</div><b>${esc(d.title)}</b>${summary.body?`<p title="${esc(summary.kind)}">${esc(summary.body)}</p>`:''}${summary.cast?`<small class="previewCast">${esc(summary.cast)}</small>`:''}<span class="previewHint">Подробнее о дораме <i aria-hidden="true">›</i></span>`;
+ el.style.width=bounds.width+'px';el.style.left=bounds.x+'px';el.style.maxHeight=bounds.maxHeight+'px';
+ document.body.append(el);el.style.top=Math.max(bounds.top,bounds.bottom-el.offsetHeight)+'px';
+}
+function queuePreview(b){
+ if(!b||previewOwner===b||!matchMedia('(hover:hover) and (min-width:800px)').matches)return;
+ clearPreview();previewOwner=b;previewTimer=setTimeout(()=>{if(previewOwner===b)showPreview(b)},420);
+ b.addEventListener('pointerleave',()=>{if(previewOwner===b)clearPreview()},{once:true});
+}
 document.addEventListener('pointerover',e=>{
- const b=e.target.closest('main .poster,main .rail button[data-open]');if(!b||e.pointerType!=='mouse'||!matchMedia('(hover:hover) and (min-width:800px)').matches||b.contains(e.relatedTarget))return;
- const d=movie(+b.dataset.open);
- const timer=setTimeout(()=>{
-  if(!b.isConnected||!b.matches(':hover'))return;
-  clearPreview();
-  const el=document.createElement('aside');el.id='hoverCard';el.setAttribute('aria-hidden','true');
-  el.style.setProperty('--tone',tone(d));
-  el.innerHTML=`<b>${esc(d.title)}</b><small>${d.year} · ${esc(d.country)}${d.count?' · '+d.count+' сер.':''}</small><p>${esc(d.plot)}</p><small>${esc(castOf(d).slice(0,2).join(' · '))}</small>`;
-  (modal.open?modal:document.body).append(el);
-  const r=b.getBoundingClientRect();el.style.left=Math.max(12,Math.min(innerWidth-el.offsetWidth-18,r.left+r.width/2-el.offsetWidth/2))+'px';
-  el.style.top=Math.max(8,Math.min(innerHeight-el.offsetHeight-8,r.bottom-el.offsetHeight-48))+'px';
- },480);
- b.addEventListener('pointerleave',()=>{clearTimeout(timer);clearPreview()},{once:true});
+ const b=e.target.closest('main .poster,main .rail button[data-open]');
+ if(!b||e.pointerType!=='mouse'||b.contains(e.relatedTarget))return;
+ queuePreview(b);
 });
+document.addEventListener('focusin',e=>{const b=e.target.closest('main .poster,main .rail button[data-open]');if(b?.matches(':focus-visible'))queuePreview(b)});
+document.addEventListener('focusout',e=>{if(previewOwner===e.target)clearPreview()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')clearPreview()});
 window.addEventListener('scroll',clearPreview,true);
+window.addEventListener('resize',clearPreview);
 document.addEventListener('load',e=>{if(e.target.tagName==='IMG')e.target.classList.add('ready')},true);
 
 
@@ -10067,7 +10158,7 @@ function fate(){
  const options=(pool.length?pool:visible()).slice();
  const six=Array.from({length:Math.min(6,options.length)},()=>options.splice(Math.floor(Math.random()*options.length),1)[0]);
  if(!six.length)return message('Каталог пуст');
- show(`<div class="games">${titleBar('Колесо судьбы')}<p>Какая история выпадет сегодня?</p><div class="wheel fate">${six.map((d,i)=>`<b style="transform:rotate(${i*60}deg) translateY(-76px)"><img alt="${esc(d.title)}" src="${art(d)}"></b>`).join('')}</div><button class="primary" id="roll">Крутить</button><div id="winner" role="status"></div></div>`);
+ show(`<div class="games">${titleBar('Колесо судьбы')}<p>Какая история выпадет сегодня?</p><div class="wheel fate">${six.map((d,i)=>`<b style="transform:rotate(${i*60}deg) translateY(-76px)"><img alt="${esc(d.title)}" data-poster-id="${d.id}" decoding="async" referrerpolicy="no-referrer" src="${esc(art(d))}"></b>`).join('')}</div><button class="primary" id="roll">Крутить</button><div id="winner" role="status"></div></div>`);
  const btn=$('#roll'),out=$('#winner');
  btn.onclick=()=>{
   btn.disabled=true;const i=Math.floor(Math.random()*six.length);
