@@ -193,10 +193,18 @@ function voteView(d){
   }catch{message('Не удалось сохранить оценку')}
  };
 }
+const plotPublisherHosts=new Set(["about.netflix.com","bkso.baidu.com","content.mbc.co.kr","dl.hunantv.com","ent.people.com.cn","gdj.beijing.gov.cn","kbsworld.kbs.co.kr","lulb.fncent.com","news.66wz.com","news.sina.com.cn","open.tving.com","piaofang.maoyan.com","tv.apple.com","tv.sohu.com","w.mgtv.com","welcon.kocca.kr","wetv.vip","www.chinawriter.com.cn","www.disneyplus.com","www.gagaoolala.com","www.huacemedia.com","www.imdb.com","www.iq.com","www.iqiyi.com","www.mgtv.com","www.netflix.com","www.primevideo.com","www.studiodragon.net","www.tving.com","www.tvmaze.com","www.viki.com","www.youtube.com","yule.360.com"]);
+function safePlotSource(value){
+ try{const u=new URL(value);if(u.protocol!=='https:'||u.username||u.password||u.port)return false;
+  if(u.hostname==='www.tvmaze.com')return /^\/shows\/\d+\//.test(u.pathname);
+  if(['ru.wikipedia.org','en.wikipedia.org'].includes(u.hostname))return u.pathname==='/w/index.php'&&/^\d+$/.test(u.searchParams.get('oldid')||'');
+  return plotPublisherHosts.has(u.hostname)&&u.pathname!=='/'||u.hostname==='lulb.fncent.com'&&u.searchParams.get('uid')==='46790';
+ }catch{return false}
+}
 function plotView(d){
  const available=d.plotAvailable!==false&&String(d.plot||'').trim();
  const source=d.plotSource;
- const safe=source&&available&&/^https:\/\/(?:www\.tvmaze\.com\/shows\/|(?:ru|en)\.wikipedia\.org\/w\/index\.php\?oldid=|(?:www\.netflix\.com|about\.netflix\.com|www\.viki\.com|www\.primevideo\.com)\/)/.test(source.url);
+ const safe=source&&available&&safePlotSource(source.url);
  const credit=safe?`<small class="plotCredit">${source.manual?'По материалам':'Источник'}: <a class="link" href="${esc(source.url)}" target="_blank" rel="noopener noreferrer">${esc(source.name)}</a>${source.license?' · '+(source.translated?'автоматический перевод и сокращение':'сокращённое описание')+' · <a class="link" href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>':''}</small>`:'';
  return `<section class="plotSection"><h3>Сюжет</h3>${available?'<p>'+esc(d.plot)+'</p>'+credit:'<p class="hint">Описание сюжета пока отсутствует.</p>'+(d.plot?'<p class="hint">Сведения о дораме: '+esc(d.plot)+'</p>':'')}</section>`;
 }

@@ -101,15 +101,15 @@ const scripts=Array.from(readFileSync('public/index.html','utf8').matchAll(/<scr
 const librarySource=scripts.slice(0,scripts.indexOf('editor.js')).concat('discover.js').map(n=>readFileSync('public/'+n,'utf8')).join('\n');
 const full=runInNewContext(librarySource+'\n;({dramas,isHoliday,filterTitles,baseState,actorIndex,actorArticles,videoSource,cleanTitle,licensedPlots})',{URL,document:{addEventListener(){}}});
 assert.equal(full.dramas.length,1894);
-assert.equal(Object.keys(full.licensedPlots).length,1589);
-assert.equal(full.dramas.filter(d=>d.plotAvailable===true).length,1750);
-assert.equal(full.dramas.filter(d=>d.plotAvailable===false).length,144);
+assert.equal(Object.keys(full.licensedPlots).length,1733);
+assert.equal(full.dramas.filter(d=>d.plotAvailable===true).length,1894);
+assert.equal(full.dramas.filter(d=>d.plotAvailable===false).length,0);
 for(const [id,p] of Object.entries(full.licensedPlots)){
  const d=full.dramas[+id-1];assert.equal(d.plot,p.text);assert.ok(d.plotAvailable);assert.ok(p.text.length>=35&&p.text.length<=1400);assert.match(p.url,/^https:\/\//);assert.equal(d.plotSource.url,p.url);
  if(!p.manual)assert.equal(p.license,'CC BY-SA 4.0');
 }
 assert.ok(full.dramas[163].plotAvailable&&full.dramas[163].plotSource.manual);
-console.log('OK: 1589 new source-matched plots, 1750 total, 144 clearly marked missing');
+console.log('OK: 1733 source-matched additions, 1894 of 1894 titles have plots');
 
 for(const field of ['title','poster'])assert.equal(new Set(full.dramas.map(x=>x[field])).size,1894);
 for(const [i,d] of full.dramas.entries()){
@@ -134,9 +134,12 @@ assert.equal(translations.videos[1].track,'sub');
 console.log('OK: 1894 entries, actors, original-language search, holiday cutoff, player URLs and tracks');
 assert.equal(full.videoSource('//kodik.info/serial/123/example/720p').kodik,true);
 
-const images=runInNewContext(librarySource+'\n'+readFileSync('public/editor.js','utf8')+'\n'+readFileSync('public/cinema.js','utf8')+'\n;({art,coverHero,movie,dramas,imageFallback,photoFor,posterSources,actorSources,actorWikiPhotos,actorOtherPhotos,wikiPhoto,publisherPosters,actorPhotoLoaded,actorHistory})',{
+const images=runInNewContext(librarySource+'\n'+readFileSync('public/editor.js','utf8')+'\n'+readFileSync('public/cinema.js','utf8')+'\n;({art,coverHero,movie,dramas,imageFallback,photoFor,posterSources,actorSources,actorWikiPhotos,actorOtherPhotos,wikiPhoto,publisherPosters,actorPhotoLoaded,actorHistory,safePlotSource})',{
  URL,location:{hostname:'regos24.github.io'},window:{addEventListener(){}},document:{addEventListener(){},querySelector(){},baseURI:'https://regos24.github.io/wiki-dorama/public/'}
 });
+for(const plot of Object.values(full.licensedPlots))assert.ok(images.safePlotSource(plot.url),plot.url);
+assert.equal(images.safePlotSource('https://www.viki.com.evil.example/tv/123'),false);
+assert.equal(images.safePlotSource('https://www.viki.com@evil.example/tv/123'),false);
 for(const d of images.dramas){
  const path=images.art(d);
  assert.ok(!/^assets\/\d+\.webp$/.test(path),d.title);

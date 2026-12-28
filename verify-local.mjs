@@ -20,7 +20,7 @@ try{
   scripts.forEach(js=>new Script(js));
   const data=scripts.filter(js=>/^(?:\s*)(?:\/\/ Последняя колонка|const actorIndex=|const licensedPlots=|actorIndex\.set|atlas\.push)|const licensedPlots=\{|const posterMap=new Map\(\)/.test(js));
   const totals=runInNewContext(data.join('\n')+'\n;[dramas.length,actorIndex.size,new Set(dramas.map(d=>d.id)).size,dramas.filter(d=>d.plotAvailable===true).length]');
-  assert.deepEqual([...totals],[1894,4298,1894,1750]);
+  assert.deepEqual([...totals],[1894,4298,1894,1894]);
  }
  assert.match(standalone,/default-src 'none'/);
  assert.doesNotMatch(standalone,/<img [^>]+src="assets\//);
