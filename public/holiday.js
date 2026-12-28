@@ -71,7 +71,7 @@ function holidayHome(){
  <div><img src="assets/clock.webp" alt=""><span><b>До Нового года</b><small id="ticks"></small></span></div>
  <button data-present><img src="assets/gift.webp" alt=""><span><b>Подарок дня</b><small>От Вики</small></span></button>
  <button data-globe><img src="assets/globe.webp" alt=""><span><b>Снежный шар</b><small>Предсказание</small></span></button>
- <button data-tree><img src="assets/tree.webp" alt=""><span><b>Моя ёлка</b><small id="treeCount"></small></span></button>
+ <button data-tree><img src="assets/winter-tree-photo.webp" alt=""><span><b>Моя ёлка</b><small id="treeCount"></small></span></button>
  </div>
 `;
 }
@@ -152,7 +152,7 @@ function globe(){
 }
 function tree(){
  const full=earned.size===quests.length;
- show(`<div class="surprise"><img class="fir" style="filter:saturate(${.25+earned.size*.25}) brightness(${.68+earned.size*.11})" src="assets/tree.webp" alt="">
+ show(`<div class="surprise"><img class="fir" style="filter:saturate(${.25+earned.size*.25}) brightness(${.68+earned.size*.11})" src="assets/winter-tree-photo.webp" alt="">
  <h2 tabindex="-1" id="modal-title">${full?'Ёлка сияет!':'Зажги огни на ёлке'}</h2><p>${full?'Все задания выполнены. Вики приготовила тебе сюрприз!':'Каждое задание зажигает один огонёк.'}</p>
  ${full?'<button class="primary" data-bonus>Сюрприз от Вики</button>':''}
  <div class="quests">${quests.map(([k,t,attr])=>`<button ${attr} class="${earned.has(k)?'lit':''}">${icon('star')}${t}<span>${earned.has(k)?'✓':'›'}</span></button>`).join('')}</div></div>`);
