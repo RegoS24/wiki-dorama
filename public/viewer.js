@@ -118,8 +118,8 @@ async function signGoogle(pair=''){
    used=true;host.textContent='Подтверждаем вход…';
    try{
     if(!active())return;
-    await completeGoogle(result,nonce,pair,active);modal.close();navigate('profile');
-    message('Вход через Google выполнен');
+    if(!await completeGoogle(result,nonce,pair,active))return;modal.close();navigate('profile');
+    message('Вход выполнен · автовход проверен');
    }catch(e){if(active())host.innerHTML='<span>'+esc(e.message||'Google не подтвердил вход.')+'</span><button class="link" data-member="'+(pair?'confirm-google-pair':'google')+'">Повторить</button>'}
   }});
   host.replaceChildren();

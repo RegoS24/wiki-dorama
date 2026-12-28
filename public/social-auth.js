@@ -6,7 +6,10 @@ const googleOrigin=()=>location.hostname==='regos24.github.io'&&!vk&&window.self
 const pendingPair=()=>location.hash.match(/^#link-([a-f0-9]{64})$/)?.[1]||'';
 let pairingCode=pendingPair();
 const socialSession=()=>{try{return localStorage.getItem(socialSessionSlot)||''}catch{return ''}};
-function keepSocialSession(token){try{localStorage.setItem(socialSessionSlot,token);return true}catch{return false}}
+function keepSocialSession(token){
+ if(!pairPattern.test(token))return false;
+ try{localStorage.setItem(socialSessionSlot,token);return localStorage.getItem(socialSessionSlot)===token}catch{return false}
+}
 function clearSocialSession(){
  const session=socialSession();try{localStorage.removeItem(socialSessionSlot)}catch{}
  if(pairPattern.test(session))socialRequest('auth.logout',{session}).catch(()=>{});
@@ -34,24 +37,48 @@ async function socialLoad(data,provider){
 }
 async function resumeGoogle(){
  const session=socialSession();if(!googleOrigin()||!pairPattern.test(session))return false;
- try{const r=await socialRequest('auth.resume',{session});await socialLoad(r,'google');return true}
- catch(e){if(e.status===401||e.status===404){try{localStorage.removeItem(socialSessionSlot)}catch{};sessionMessage='Срок входа истёк. Войди через Google снова.'}else sessionMessage='Не удалось восстановить вход Google. При подключении к сети попробуем снова.';return false}
+ const previous=localKey;
+ try{
+  const r=await socialRequest('auth.resume',{session});await socialLoad(r,'google');
+  sessionMessage='Автовход Google восстановлен.';return true;
+ }catch(e){
+  if(!account&&googleViewer){googleViewer=null;switchStorage(previous)}
+  if(e.status===401||e.status===404){try{localStorage.removeItem(socialSessionSlot)}catch{};sessionMessage='Сессия Google больше не действует. Войди снова.'}
+  else sessionMessage='Сессия Google сохранена, но восстановление не удалось. Повтори проверку подключения.';
+  return false;
+ }
+}
+function googleLocalCandidate(user){
+ // Read the old Google-scoped library without showing a signed-in profile early.
+ const scope=key+'_google_'+user.id;
+ const read=(suffix,fallback)=>{try{return JSON.parse(localStorage.getItem(scope+suffix))??fallback}catch{return fallback}};
+ const object=(value,fallback)=>value&&typeof value==='object'&&!Array.isArray(value)?value:fallback;
+ const old=object(read('_cinema',{}),{}),person=object(read('_person',{}),{}),year=season(new Date()),winter=object(read('_winter_'+year,{}),{});
+ const state={history:{},finished:[],seconds:0,auto:true,xp:0,coins:0,daily:[],cards:[],toys:[],gifts:[],look:0,theme:'dark',...old};
+ state.history=object(state.history,{});for(const field of ['finished','daily','cards','toys','gifts'])if(!Array.isArray(state[field]))state[field]=[];
+ const portrait=Number.isInteger(person.portrait)&&(person.portrait===-1||portraits[person.portrait])?person.portrait:-1;
+ return {name:viewerName(person.name)||user.first_name,portrait,me:state,likes:[...decode(JSON.stringify(read('',[])))],privateData:{notes:object(read('_notes',{}),{}),ratings:object(read('_privateRatings',{}),{})},holiday:{year,snow:winter.snow??!motion.matches,paused:winter.paused??motion.matches,earned:Array.isArray(winter.earned)?winter.earned:[]}};
 }
 async function completeGoogle(result,nonce,pair,active=()=>true){
  if(account||connection())throw Error('Сначала выйди из текущего профиля.');
  const user=await checkGoogleToken(result.credential,nonce,googleWebClientId);
- const previous=localKey;let candidate=null;
- try{
-  activateViewer('google',user);
-  // Migrate a previously local Google profile only when creating its first cloud copy.
-  const code=newProfileCode(),keys=await accountKeys(code);
-  candidate={code,payload:await sealProfile(keys,snapshotProfile(profileName(),devicePerson?.portrait??-1))};
-  const data=await socialRequest('auth.google',{...candidate,nonce,credential:result.credential,pair:pair||undefined});
-  if(!active()){socialRequest('auth.logout',{session:data.session}).catch(()=>{});throw Error('Вход отменён.')}
-  await socialLoad(data,'google');
-  if(!keepSocialSession(data.session))sessionMessage='Браузер запрещает сохранять автовход. Разреши хранение данных сайта.';
-  pairingCode='';return true;
- }catch(e){if(!account){googleViewer=null;switchStorage(previous)}throw e}
+ const code=newProfileCode(),keys=await accountKeys(code),payload=await sealProfile(keys,googleLocalCandidate(user));
+ const data=await socialRequest('auth.google',{code,payload,nonce,credential:result.credential,pair:pair||undefined});
+ if(!active()){socialRequest('auth.logout',{session:data.session}).catch(()=>{});throw Error('Вход отменён.')}
+ if(data.viewer?.id!==user.id||!pairPattern.test(data.session))throw Error('Сервер не подтвердил постоянную сессию Google.');
+ // Store and read back the opaque session BEFORE activating the visible profile.
+ // Do not display success if the browser did not actually persist it.
+ if(!keepSocialSession(data.session)){
+  socialRequest('auth.logout',{session:data.session}).catch(()=>{});
+  throw Error('Браузер запрещает сохранять автовход. Разреши хранение данных сайта.');
+ }
+ // Verify the exact restore path used by a fresh page reload.
+ const restored=await socialRequest('auth.resume',{session:data.session});
+ if(restored.viewer?.id!==user.id||restored.code!==data.code){clearSocialSession();throw Error('Сервер не подтвердил восстановление сессии.')}
+ if(!active())return false; // Saved login remains recoverable if dialog was closed during confirmation.
+ await socialLoad(restored,'google');
+ sessionMessage='Автовход Google сохранён и проверен.';updateViewer();
+ pairingCode='';return true;
 }
 async function refreshSocialLinks(){
  if(!account)return;
@@ -116,7 +143,9 @@ function vkPairDialog(pair=''){
  })};
 }
 function handlePairAfterBoot(){if(!pairingCode)return;if(vkViewer)vkPairDialog(pairingCode);else if(googleOrigin())googlePairDialog(pairingCode)}
-window.addEventListener('online',()=>{if(!account&&!connection()&&socialSession()&&googleOrigin())connectProfile().catch(()=>{})});
+const retrySocialSession=()=>{if(!account&&!connection()&&socialSession()&&googleOrigin()&&!loginBusy&&!modal.open)connectProfile().catch(()=>{})};
+window.addEventListener('online',retrySocialSession);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)retrySocialSession()});
 document.addEventListener('click',e=>{
  const a=e.target.closest('[data-member]')?.dataset.member;
  if(a==='connections')return showConnections();
