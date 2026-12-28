@@ -15,7 +15,7 @@ function affinity(d,seed){
  return d.genre.split(', ').filter(x=>seed.genre.split(', ').includes(x)).length*3+castOf(seed).filter(x=>castOf(d).includes(x)).length*5+(d.country===seed.country);
 }
 function suggest(seed){
- const pool=visible(),liked=new Set(ratings.filter(x=>x.mine>=4).map(x=>x.title)),favs=seed?[seed]:pool.filter(d=>saved.has(d.id)||[1,3].includes(progress(d).state)||liked.has(d.id));
+ const pool=visible(),liked=new Set(ratings.filter(x=>x.mine>=4).map(x=>x.title).concat(!account&&personalMode()?Object.entries(local('_privateRatings',{})||{}).filter(([,n])=>n>=4).map(([id])=>+id):[])),favs=seed?[seed]:pool.filter(d=>saved.has(d.id)||[1,3].includes(progress(d).state)||liked.has(d.id));
  const points=new Map(),keys=d=>[d.country,...d.genre.split(', ').map(g=>'g'+g),...castOf(d).map(n=>'a'+n)];
  for(const f of favs)for(const k of keys(f))points.set(k,(points.get(k)||0)+(k[0]==='g'?3:k[0]==='a'?5:1));
  if(!seed){
@@ -177,10 +177,16 @@ function renderEpisodes(d,selected){
  $('#watch').onclick=()=>{preferVoice(d,v);playVideo(d,v)};
 }
 function voteView(d){
- const vote=ratings.find(x=>x.title===d.id);
- $('#stars').innerHTML=[1,2,3,4,5].map(n=>`<button aria-label="${n} из 5" data-stars="${n}" class="${vote?.mine>=n?'gold':''}">★</button>`).join('')+'<small>'+(vote?vote.average+' из 5 · оценок '+vote.n:'Оцени первым')+'</small>';
+ const deviceVote=personalMode()&&!account;
+ const vote=deviceVote?{mine:local('_privateRatings',{})?.[d.id]}:ratings.find(x=>x.title===d.id);
+ $('#stars').innerHTML=[1,2,3,4,5].map(n=>`<button aria-label="${n} из 5" data-stars="${n}" class="${vote?.mine>=n?'gold':''}">★</button>`).join('')+'<small>'+(deviceVote?(vote.mine?'Твоя оценка · '+vote.mine+' из 5':'Оценка на этом устройстве'):vote?vote.average+' из 5 · оценок '+vote.n:'Оцени первым')+'</small>';
  $('#stars').onclick=async e=>{
   const stars=+e.target.dataset.stars;if(!stars)return;
+  if((deviceVote||personalMode())&&!account){
+   const marks=local('_privateRatings',{})||{};marks[d.id]=stars;
+   if(persist('_privateRatings',marks)){quest('rate');voteView(d);message('Оценка сохранена на устройстве')}
+   return;
+  }
   try{
    const r=await rpc('rate',{stars,id:d.id});ratings=ratings.filter(x=>x.title!==d.id).concat({...r,mine:stars});
    if(+modal.dataset.titleId===d.id)voteView(d);quest('rate');
@@ -203,6 +209,7 @@ function openMovie(d,result){
  rpc('visit',{id:d.id,kind:'open'}).catch(()=>{});
 }
 function photoFor(n){
+ if(fileEdition)return '';
  const d=dramas.find(d=>available(d)&&d.photos&&Object.hasOwn(d.photos,n)&&d.photos[n]);
  const file=actorIndex.get(n)?.[1];return d?mediaURL(d.photos[n]):file?mdlImage(file):'';
 }

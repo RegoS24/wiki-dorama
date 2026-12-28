@@ -46,7 +46,7 @@ function imageFallback({target:el}){
   const [,file,slug]=actorIndex.get(el.dataset.actor)||[];
   const code=slug?.match(/^(\d+)-/)?.[1];
   if(file&&code){
-   const urls=[mdlImage(file),service+'/cast/'+code];
+   const urls=personalMode()?[mdlImage(file)]:[mdlImage(file),service+'/cast/'+code];
    const next=urls[urls.indexOf(el.src)+1];
    if(next){el.referrerPolicy='no-referrer';el.src=next;return}
    el.dataset.posterFailed=Date.now();
@@ -56,7 +56,7 @@ function imageFallback({target:el}){
  const d=movie(id);
  if(d){
   el.dataset.posterId=id;
-  const sources=[pinnedPoster(id),d.poster,d.imdb&&imdbPoster(d.imdb),id<=1894&&service+'/poster/'+id].filter(Boolean);
+  const sources=[localEdition?storedArt(id):pinnedPoster(id),d.poster,d.imdb&&imdbPoster(d.imdb),!personalMode()&&id<=1894&&service+'/poster/'+id,personalMode()&&!localEdition&&id<=160?'assets/'+id+'.webp':''].filter(Boolean);
   const urls=[...new Set(sources.map(x=>new URL(x,document.baseURI).href))];
   const next=urls[urls.indexOf(el.src)+1];
   if(next){
@@ -82,6 +82,7 @@ function actorAliases(n){
  return [english,actorArticles.get(n),native].filter(Boolean).join(' ');
 }
 async function moreAbout(n,credits,node,photo,birth){
+ if(fileEdition)return;
  const canonical=actorArticles.get(n);
  const name=canonical||actorIndex.get(n)?.[0]||n;
  const abbr=name.split(' ');

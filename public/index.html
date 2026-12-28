@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru">
+<html lang="ru" class="opening">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -8,9 +8,53 @@
 <meta name="description" content="Wiki Dorama — каталог дорам, актёры, подборки и обсуждения.">
 <title>Wiki Dorama — Твой кинотеатр</title>
 <link rel="icon" href="icon.svg">
-<link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="holiday.css">
-<script src="assets/vk-bridge.js"></script>
+<style>
+.opening body>:not(#opening){visibility:hidden}
+#opening{position:fixed;inset:0;display:grid;place-items:center;box-sizing:border-box;padding:24px;text-align:center;background:#f6f7fc;color:#16152e;z-index:10000;font:500 16px/1.5 system-ui,sans-serif}
+#opening strong{font-size:clamp(25px,6vw,36px);letter-spacing:-.04em}
+#opening svg{display:block;width:70px;margin:0 auto 12px}
+#opening p{margin:8px 0 18px;font-size:16px}
+#opening a{display:inline-flex;text-decoration:none;background:#6244a0;color:white;border-radius:28px;padding:12px 20px;font-weight:650}
+#opening .rescue{visibility:hidden;animation:openRescue .1s 4s both}
+#opening.interrupted .rescue{animation:none;visibility:visible}
+@keyframes openRescue{from{visibility:hidden}to{visibility:visible}}
+@media(prefers-color-scheme:dark){#opening{background:#0b1229;color:#f6f7ff}#opening a{background:#d3baff;color:#111927}}
+</style>
+<script>
+(function(){
+ function alertLoad(){
+  var splash=document.getElementById('opening');
+  if(!splash){window.wikiInterrupted=true;return}
+  splash.className='interrupted';
+  document.getElementById('openingLine').textContent='Не все файлы загрузились. Попробуй другую версию.';
+ }
+ window.addEventListener('error',function(e){
+  if(e.target.tagName==='LINK'&&e.target.rel==='stylesheet')e.target.dataset.failed='1';
+  if(e.target===window||e.target.tagName==='SCRIPT'||e.target.tagName==='LINK'&&e.target.rel==='stylesheet')alertLoad();
+ },true);
+ window.wikiStartVK=function(){
+  if(window.wikiVKReady||!window.vkBridge||new URLSearchParams(location.search).get('vk_app_id')!=='54996619')return;
+  try{
+   window.wikiVKReady=Promise.race([
+    window.vkBridge.send('VKWebAppInit').then(function(){return true},function(){return false}),
+    new Promise(function(done){setTimeout(function(){done(false)},7500)})
+   ]);
+  }catch(e){window.wikiVKReady=Promise.resolve(false)}
+ };
+ window.wikiOpened=function(){
+  if(!document.querySelector('meta[name="local-edition"]')&&document.querySelector('link[rel="stylesheet"][data-failed]')){
+   alertLoad();return;
+  }
+  var splash=document.getElementById('opening');
+  if(splash)splash.remove();
+  document.documentElement.classList.remove('opening');
+ };
+ window.wikiLoadIssue=alertLoad;
+})();
+</script>
+<script defer src="assets/vk-bridge.js" onload="window.wikiStartVK()"></script>
+<link rel="stylesheet" media="print" onload="this.media='all'" href="style.css">
+<link rel="stylesheet" media="print" onload="this.media='all'" href="holiday.css">
 <script defer src="catalog.js"></script>
 <script defer src="atlas00.js"></script>
 <script defer src="atlas01.js"></script>
@@ -41,12 +85,16 @@
 <script defer src="play.js"></script>
 <script defer src="desk.js"></script>
 <script defer src="app.js"></script>
-<link rel="stylesheet" href="cinema.css">
-<link rel="stylesheet" href="profile.css">
-<link rel="stylesheet" href="screen.css">
-<link rel="stylesheet" href="club.css">
+<link rel="stylesheet" media="print" onload="this.media='all'" href="cinema.css">
+<link rel="stylesheet" media="print" onload="this.media='all'" href="profile.css">
+<link rel="stylesheet" media="print" onload="this.media='all'" href="screen.css">
+<link rel="stylesheet" media="print" onload="this.media='all'" href="club.css">
 </head>
 <body>
+<div id="opening" role="status"><div><svg viewBox="0 0 64 50" aria-hidden="true"><g transform="rotate(-10 32 25)"><rect x="3" y="6" width="58" height="38" rx="5" fill="#c6a9fb"/><path fill="#131634" d="M32 13l4 7.6 8.5 1.4-6.1 6 1.4 8.5-7.8-4-7.8 4 1.4-8.5-6.1-6 8.5-1.4z"/></g></svg><strong>Wiki Dorama</strong><p id="openingLine">Открываем каталог…</p>
+<div class="rescue"><a id="openDirect" href="https://regos24.github.io/wiki-dorama/ru/">Открыть без облачного сервиса</a></div>
+<noscript>Для поиска и подбора дорам включи JavaScript в браузере.</noscript></div></div>
+<script>if(window.wikiInterrupted)window.wikiLoadIssue();</script>
 <header>
 <button class="brand" data-nav="home"><img src="icon.svg" width="50" height="40" alt="">Wiki Dorama</button>
 <nav aria-label="Меню">

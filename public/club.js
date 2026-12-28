@@ -23,9 +23,9 @@ function clubProfile(){
  return `<section class="profileClub">
  <div class="bar"><button class="secondary" data-custom="-1">＋ Подборка</button>
  <button class="secondary" data-personal>Оформление и вкусы</button>
- <button class="secondary" data-privacy>Публичный профиль</button></div>
+ ${personalMode()?'':'<button class="secondary" data-privacy>Публичный профиль</button>'}</div>
  <div class="bar"><button class="link" data-map>Дорамный паспорт ›</button>
- <button class="link" data-year>Мой год в дорамах ›</button><button class="link" data-health>Проверить подключение ›</button></div></section>
+ <button class="link" data-year>Мой год в дорамах ›</button>${fileEdition?'':'<button class="link" data-health>Проверить подключение ›</button>'}</div></section>
  ${me.stars?.length?heading('Любимые актёры')+'<div class="bar people">'+me.stars.map(actorChip).join('')+'</div>':''}
  ${personalSets()}${clubStrip()}`;
 }

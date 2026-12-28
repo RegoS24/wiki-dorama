@@ -132,6 +132,10 @@ function audit(){
 async function healthCheck(){
  show(titleBar('Проверка подключения')+'<p>Проверка идёт из текущей сети. Результат может отличаться в другой стране или у другого оператора.</p><div id="diagnostics"></div>');
  const box=$('#diagnostics');
+ if(localEdition){
+  box.innerHTML='<p>Каталог доступен · '+labelCount(visible().length)+'</p><p>Профиль и история хранятся на устройстве. В этой версии нет запросов к облачному сервису профилей и обсуждений.</p><p><a class="link" href="https://regos24.github.io/wiki-dorama/" rel="noreferrer">Основная версия</a></p>';
+  return;
+ }
  const provider=document.createElement('p');box.append(provider);
  provider.textContent=!online?'Каталог · статус источников неизвестен':'Kodik · '+(auth.kodik?'поиск подключён':'поиск не подключён')+' · с добавленными видео '+visible().filter(d=>d.videos?.length).length+' из '+visible().length;
  const tests=[['Интерфейс',testPicture('assets/season-0.webp')],['Каталог и обсуждения',fetch(service+'/api',{credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',signal:requestTimeout(8000)}).then(r=>r.ok)],['Резервная обложка',testPicture(service+'/poster/636')],['Источник постеров',testPicture(movie(1).poster)],['ВК',vk?init:Promise.resolve(null)]];

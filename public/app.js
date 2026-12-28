@@ -22,7 +22,7 @@ document.querySelectorAll('[data-icon]').forEach(el=>el.insertAdjacentHTML('afte
 const params=new URLSearchParams(location.search);
 const appId=params.get('vk_app_id');
 const vk=window.vkBridge && appId==='54996619' ? window.vkBridge : null;
-const init=vk? bridgeRequest('VKWebAppInit').then(()=>true).catch(()=>false):Promise.resolve(false);
+const init=vk?window.wikiVKReady||bridgeRequest('VKWebAppInit').then(()=>true).catch(()=>false):Promise.resolve(false);
 const key='wiki_dorama_likes_v1';
 const localKey=key+'_'+(vk?params.get('vk_user_id')||'vk':'browser');
 let page='home', answers=[], picks=[], resultIndex=0, timer;
@@ -145,12 +145,25 @@ if(vk&&!Number(params.get('vk_group_id'))){
  const add=$('#install');add.hidden=false;
  add.onclick=async()=>{try{await vk.send('VKWebAppAddToCommunity',{});message('Приложение добавлено')}catch{message('Сообщество не выбрано или добавление недоступно')}};
 }
-boot();
+if(typeof modal.showModal!=='function'){
+ modal.showModal=()=>{modal.open=true;modal.setAttribute('open','');modal.style.position='fixed';modal.style.zIndex='200';modal.style.inset='0';modal.style.margin='auto'};
+ modal.close=()=>{if(!modal.open)return;modal.open=false;modal.removeAttribute('open');modal.onclose?.()};
+}
+if(dramas.length<1894||typeof actorIndex==='undefined'||actorIndex.size<4298){
+ window.wikiLoadIssue?.();
+}else{
+ document.querySelectorAll('link[rel="stylesheet"]').forEach(link=>link.media='all');
+ boot();
+ if(main.children.length){
+  if(window.wikiOpened)window.wikiOpened();
+  else{document.getElementById('opening')?.remove();document.documentElement.classList.remove('opening')}
+ }
+}
 const goUp=$('#up');
 window.addEventListener('scroll',()=>goUp.hidden=window.scrollY<650,{passive:true});
 goUp.onclick=()=>window.scrollTo(0,0);
 
-if(staticCatalog&&'serviceWorker'in navigator&&(location.hostname==='regos24.github.io'||location.origin===service)){
+if(staticCatalog&&!localEdition&&'serviceWorker'in navigator&&(location.hostname==='regos24.github.io'||location.origin===service)){
  navigator.serviceWorker.register(new URL('../poster-worker.js',document.baseURI),{updateViaCache:'none'}).catch(error=>{
   offlineRegistrationError=error.name;
   console.warn('Wiki Dorama: offline registration failed',error.name);

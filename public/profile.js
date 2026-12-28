@@ -38,11 +38,12 @@ async function profileRequest(acc,op,data={}){
  return body;
 }
 let account=null,vkViewer=null,loginBusy=false,sessionMessage='',profileTimer,profileFlight;
-const profileName=()=>account?.name||vkViewer?.first_name||'Гость';
-const photoUrl=()=>account?portraits[account.portrait]||vkViewer?.photo_100||portraits[0]:vkViewer?.photo_100;
+let devicePerson=null;
+const profileName=()=>account?.name||devicePerson?.name||vkViewer?.first_name||'Гость';
+const photoUrl=()=>account?portraits[account.portrait]||vkViewer?.photo_100||portraits[0]:portraits[devicePerson?.portrait]||vkViewer?.photo_100;
 const rememberKey=()=>localKey+'_access';
 function updateViewer(){
- viewer={first_name:account||vkViewer?profileName():'',photo_100:photoUrl()};
+ viewer={first_name:account||vkViewer||devicePerson?profileName():'',photo_100:photoUrl()};
  if(page==='profile')drawList();
 }
 function snapshotProfile(name,portrait){
@@ -128,6 +129,7 @@ async function connectProfile(tryVK=false){
    if(!user?.id||!user.first_name||params.get('vk_user_id')&&String(user.id)!==params.get('vk_user_id'))throw Error();
    vkViewer={first_name:user.first_name,photo_100:/^https:\/\//.test(user.photo_100)?user.photo_100:''};
    updateViewer()}catch{sessionMessage='ВК не передал имя. Можно войти по личному коду.'}
+   if(localEdition)return;
    try{
     const r=await bridgeRequest('VKWebAppStorageGet',{keys:[profileSlot]});
     code=r.keys.find(x=>x.key===profileSlot)?.value||'';
@@ -160,8 +162,35 @@ function logoutProfile(deleted=false){
 }
 
 
+function loadDevicePerson(){
+ const record=local('_person',null);
+ if(record&&typeof record.name==='string'&&record.name.trim()&&record.name.length<=32&&Number.isInteger(record.portrait)&&portraits[record.portrait])devicePerson=record;
+}
+function editDevicePerson(){
+ const photo=devicePerson?.portrait??0;
+ accountDialog(devicePerson?'Профиль на устройстве':'Создать профиль на устройстве',`<form id="deviceForm" class="form">
+ <label>Имя или ник<input required name="nick" autocomplete="nickname" maxlength="32" placeholder="Например, Сора" value="${esc(devicePerson?.name||vkViewer?.first_name||'')}"></label>
+ <fieldset class="faces"><legend>Выбери аватар</legend>${portraits.map((url,i)=>`<label><input type="radio" name="face" value="${i}" ${photo===i?'checked':''} aria-label="Вики ${i+1}"><img alt="" src="${esc(url)}"></label>`).join('')}</fieldset>
+ <p>Профиль, история и подборки останутся в этом браузере. Если очистить данные сайта, они исчезнут.</p>
+ <button class="primary">Сохранить на устройстве</button></form>`);
+ const form=$('#deviceForm');
+ form.onsubmit=e=>{
+  e.preventDefault();
+  const data=new FormData(form),name=String(data.get('nick')||'').trim(),portrait=Number(data.get('face'));
+  if(!name||name.length>32||/[<>\x00-\x1f]/.test(name)||!portraits[portrait]){$('#accountError').textContent='Укажи имя и аватар.';return}
+  if(!persist('_person',{name,portrait})){$('#accountError').textContent='Браузер не разрешил сохранить профиль. Проверь доступ к памяти.';return}
+  devicePerson={name,portrait};updateViewer();modal.close();message('Профиль сохранён на устройстве');
+ };
+}
 function profileHeader(){
- const photo=photoUrl(),loginMode=vkViewer?'ВКонтакте':account?'Wiki Dorama':'Гостевой режим';
+ const photo=photoUrl(),loginMode=vkViewer?'ВКонтакте':account?'Wiki Dorama':devicePerson?'Профиль на устройстве':'Гостевой режим';
+ if(!account&&personalMode()){
+  return `<div class="personLine">${photo?'<img class="avatar" alt="" src="'+esc(photo)+'">':fox()}<div>
+  <small>${devicePerson?'Профиль на устройстве':vkViewer?'ВКонтакте':'Личный раздел'}</small><h2>${esc(devicePerson||vkViewer?profileName():'Мои дорамы')}</h2><small>Дружба с Вики · уровень ${level()}</small></div></div>
+  <div class="accessArea"><div class="bar"><button class="primary" data-account="device">${devicePerson?'Изменить профиль':'Создать профиль'}</button>
+  ${!localEdition?'<button class="link" data-account="checkOnline">Проверить связь</button>':''}</div>
+  <small>История, оценки и подборки доступны в этом браузере. Облачный профиль и общие обсуждения подключаются отдельно.</small></div>`;
+ }
  const busy=loginBusy&&!vkViewer;
  const vkButton=vk?'<button class="vkLogin" data-account="retry">Войти через ВК</button>':`<a class="vkLogin" href="${vkEntry}">Войти через ВК ↗</a>`;
  return `<div class="personLine">${photo?'<img class="avatar" alt="" src="'+esc(photo)+'">':fox()}<div>
@@ -169,7 +198,7 @@ function profileHeader(){
  <div class="accessArea">
  ${account?`<div class="bar"><button class="secondary" data-account="edit">Изменить профиль</button><button class="link" data-account="code">Личный код</button><button class="link" data-account="sync">Синхронизация</button><button class="link" data-account="logout">Выйти</button></div><small id="syncState">${esc(account.label)}</small>`:
  loginBusy?'<small>Проверяю сохранённый профиль…</small>':`<div class="bar">${vkViewer?'':vkButton}
- <button class="primary" data-account="new">${vkViewer?'Продолжить с ВК':'Создать профиль'}</button>
+ <button class="secondary" data-account="device">${devicePerson?'Изменить профиль на устройстве':'На этом устройстве'}</button><button class="primary" data-account="new">${vkViewer?'Продолжить с ВК':'Создать облачный профиль'}</button>
  <button class="link" data-account="login">Войти по коду</button>${vkViewer?'<button class="link" data-account="logout">Выйти</button>':''}</div>
  <small>${vkViewer?'Сохрани имя, аватар и прогресс, чтобы открыть профиль на другом устройстве.':vk?'Пока прогресс хранится на этом устройстве.':'Вход через ВК откроет мини-приложение. Для входа здесь создай профиль или введи личный код.'}</small>`}
  ${sessionMessage?'<p role="status">'+esc(sessionMessage)+'</p>':''}</div>`;
@@ -195,7 +224,7 @@ function editAccount(mode){
  accountDialog(login?'Войти по коду':edit?'Изменить профиль':'Создать профиль',`<form class="form" id="profileForm">
  ${login?`<p>Открой «Профиль» → «Личный код» на устройстве, где ты уже вошёл. Вставь код сюда.</p>
  <label>Личный код Wiki Dorama<input name="pass" type="password" maxlength="64" required spellcheck="false" autocomplete="off" placeholder="32 символа"></label><small>Гостевые данные останутся на этом устройстве отдельно.</small>`:
- `<label>Твоё имя или ник<input required name="nick" autocomplete="nickname" maxlength="32" placeholder="Например, Сора" value="${esc(account?.name||vkViewer?.first_name||'')}"></label>
+ `<label>Твоё имя или ник<input required name="nick" autocomplete="nickname" maxlength="32" placeholder="Например, Сора" value="${esc(account?.name||devicePerson?.name||vkViewer?.first_name||'')}"></label>
  <fieldset class="faces"><legend>Выбери аватар</legend>${choices.map(([url,i])=>`<label><input type="radio" name="face" value="${i}" ${i===idx||idx===-1&&!vkViewer?.photo_100&&i===0?'checked':''} aria-label="${i<0?'Фото ВК':'Вики '+(i+1)}"><img alt="" src="${esc(url)}"></label>`).join('')}</fieldset>
  ${edit?'':'<p>Скопирую в профиль избранное, историю просмотра, награды и настройки. Для входа на другом устройстве ты получишь личный код.</p>'}`}
  ${edit?'':vk&&!vkViewer?'':`<label class="remember"><input type="checkbox" name="remember" checked>${vk?'Сохранить код в хранилище ВК для автовхода':'Запомнить на этом устройстве'}</label>`}
@@ -252,6 +281,8 @@ function leaveDialog(remove){
 document.addEventListener('click',e=>{
  const action=e.target.closest('[data-account]')?.dataset.account;
  if(!action)return;
+ if(action==='device')return editDevicePerson();
+ if(action==='checkOnline'){message('Проверяю связь…');return loadCatalog(true).then(()=>{message(online?'Сервис доступен':'Общий сервис пока недоступен');if(online&&!account)connectProfile()})}
  if(['new','edit','login'].includes(action))return editAccount(action);
  if(action==='retry')return connectProfile(true);
  if(action==='code')return codeDialog();

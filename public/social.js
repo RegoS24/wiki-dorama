@@ -49,8 +49,33 @@ function publication(row,mine=false){
  ${row.mine&&!mine?'<button class="link" data-post-action="edit">Изменить</button>':''}
  ${row.mine||editor?'<button class="link" data-post-action="remove">Удалить</button>':''}</div></article>`;
 }
+function showPrivateNotes(box,d){
+ if(account){box.innerHTML='<p>Обсуждения временно недоступны. Попробуй позже.</p>';return}
+ const notes=local('_notes',{})||{};
+ if(!d){
+  const entries=Object.entries(notes).map(([id,line])=>[movie(+id),line]).filter(([film,line])=>available(film)&&typeof line==='string');
+  box.innerHTML=entries.length?entries.map(([film,line])=>`<article class="box"><button class="link" data-open="${film.id}">${esc(film.title)}</button><p>${esc(line)}</p></article>`).join(''):'<p>Открой дораму, чтобы оставить первую заметку.</p>';
+  return;
+ }
+ box.innerHTML=`<form class="form"><label>Моя заметка<textarea name="note" maxlength="1500" placeholder="Что запомнилось после просмотра?">${esc(notes[d.id]||'')}</textarea></label>
+ <small>Заметка хранится в этом браузере. Никто из зрителей её не увидит.</small>
+ <div class="bar"><button class="primary">Сохранить заметку</button><button type="button" class="link" data-clear-note>Удалить</button></div><small role="status"></small></form>`;
+ const form=box.querySelector('form'),area=form.elements.note,status=form.querySelector('[role="status"]');
+ function save(value){
+  const entries=local('_notes',{})||{};
+  if(value)entries[d.id]=value;else delete entries[d.id];
+  if(!persist('_notes',entries)){status.textContent='Не удалось сохранить заметку.';return}
+  area.value=value;status.textContent=value?'Заметка сохранена на устройстве':'Заметка удалена';
+ }
+ form.onsubmit=e=>{e.preventDefault();save(area.value.trim())};
+ form.querySelector('[data-clear-note]').onclick=async()=>{if(area.value&&await askFirst('Удалить заметку с этого устройства?'))save('')};
+}
 function reviews(d,kind='review'){
  const box=d?$('#reviews'):$('#myPosts');
+ if(personalMode()){
+  if(d)box.previousElementSibling.textContent='Личные заметки';
+  showPrivateNotes(box,d);return;
+ }
  let seq=0,rows=[],mode='',target;
  if(d)box.innerHTML=`<div class="filters tracks feedTabs"><button data-feed="review">Отзывы</button><button data-feed="comment">Комментарии</button></div><div id="threadFilters" class="bar"><select aria-label="Обсуждение серии" hidden></select><select aria-label="Порядок обсуждения"><option value="">Сначала новые</option><option value="best">Сначала полезные</option></select></div><div class="write"></div>`;
  box.insertAdjacentHTML('beforeend','<section class="feed" aria-live="polite"></section>');
@@ -91,7 +116,7 @@ function reviews(d,kind='review'){
    rows=rows.concat(result);
    feed.innerHTML=rows.length?rows.map(r=>publication(r,!d)).join(''):'<p class="hint">'+(d?'Здесь пока нет публикаций.':'Твои отзывы и комментарии появятся здесь.')+'</p>';
    if(result.length===50)feed.insertAdjacentHTML('beforeend','<button data-post-more class="secondary">Показать ещё</button>');
-  }catch{if(n===seq)feed.innerHTML='<button data-post-retry class="link">Не удалось загрузить. Повторить</button>'}
+  }catch{if(n===seq)feed.innerHTML='<button data-post-retry class="link">Обсуждения недоступны. Повторить</button>'}
  }
  box.onclick=async e=>{
   const b=e.target.closest('button');if(!b)return;
@@ -121,6 +146,6 @@ function reviews(d,kind='review'){
  composePost();load();
 }
 document.addEventListener('click',e=>{
- if(e.target.closest('[data-posts]')){show(titleBar('Мои публикации')+'<section id="myPosts"></section>');reviews(null)}
+ if(e.target.closest('[data-posts]')){show(titleBar(personalMode()?'Мои заметки':'Мои публикации')+'<section id="myPosts"></section>');reviews(null)}
  if(e.target.closest('[data-auto-theme]')){me.theme='auto';paintTheme();saveMe();drawList();message('Тема следует за ВК или устройством')}
 });

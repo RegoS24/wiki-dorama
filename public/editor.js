@@ -1,5 +1,9 @@
 'use strict';
 const staticCatalog=!!document.querySelector('meta[name="catalog-mode"]')||location.hostname.endsWith('.github.io');
+const localEdition=!!document.querySelector('meta[name="local-edition"]');
+const fileEdition=!!document.querySelector('meta[name="file-edition"]');
+const personalMode=()=>localEdition||(!ownerSite&&!online&&catalogChecked);
+const copyData=value=>typeof structuredClone==='function'?structuredClone(value):JSON.parse(JSON.stringify(value));
 let editor=false, draft=false;
 function escapeText(v){return String(v).replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]))}
 
@@ -7,7 +11,8 @@ const esc=escapeText,service='https://wiki-dorama-cinema.buddingpanel17.chatgpt.
 const ownerSite=location.hostname==='wiki-dorama-snow.buddingpanel17.chatgpt.site';
 const mediaURL=name=>service+'/media/'+name;
 const pinnedPoster=id=>id===636||id>=1885&&id<=1894?'assets/posters/'+id+'.webp':'';
-const art=d=>d.cover?mediaURL(d.cover):pinnedPoster(d.id)||d.poster||'icon.svg';
+const storedArt=id=>id>=1&&id<=160?'assets/'+id+'.webp':pinnedPoster(id);
+const art=d=>fileEdition?fileCover(d):localEdition?storedArt(d.id)||d.poster||'icon.svg':d.cover?mediaURL(d.cover):pinnedPoster(d.id)||d.poster||'icon.svg';
 const available=d=>!!d&&!d.hidden,visible=()=>dramas.filter(available);
 const movie=id=>dramas[id-1];
 let identity,ticket,viewer={},prefs={},report={},auth={},ratings=[],popular=[],online=false,oldDrafts={};
@@ -15,9 +20,10 @@ function local(name,def){
  try{return JSON.parse(localStorage.getItem(localKey+name))??def}catch{return def}
 }
 function persist(name,value){
- try{localStorage.setItem(localKey+name,JSON.stringify(value))}catch{message('Память недоступна. Прогресс сохранится до закрытия страницы.')}
+ try{localStorage.setItem(localKey+name,JSON.stringify(value));return true}catch{message('Память недоступна. Прогресс сохранится до закрытия страницы.');return false}
 }
 async function rpc(op,fields={}){
+ if(localEdition||personalMode()&&op!=='load')throw Error('Общий сервис недоступен. Изменения не опубликованы.');
  if(ownerSite&&(!ticket||ticket.exp<Date.now()+30000)){
   const r=await fetch('/api/permit',{method:'POST',headers:{'Content-Type':'application/json','X-Wiki-Editor':'1'},referrerPolicy:'strict-origin',body:JSON.stringify({key:identity})});
   if(!r.ok)throw Error('Открой панель под аккаунтом владельца');
@@ -31,8 +37,8 @@ async function rpc(op,fields={}){
 const defaultBanners=[130,74,111],coverHero=d=>defaultBanners.includes(d.id)?'assets/feature-'+defaultBanners.indexOf(d.id)+'.webp':art(d);
 let basicSets,stock;
 function applyData(data){
- if(!stock){stock=structuredClone(dramas);basicSets=structuredClone(collections)}
- dramas.splice(0,dramas.length,...structuredClone(stock));
+ if(!stock){stock=copyData(dramas);basicSets=copyData(collections)}
+ dramas.splice(0,dramas.length,...copyData(stock));
  for(const [k,d] of Object.entries(data.items)){
   dramas[k-1]={profile:'0121',alias:'',...movie(+k),...d,id:+k};
  }
@@ -52,6 +58,7 @@ function applyData(data){
 }
 let loadGeneration=0,initialLink=true,catalogChecked=false;
 async function loadCatalog(quiet=false){
+ if(localEdition){catalogChecked=true;return}
  const caller=account,version=++loadGeneration,recovered=!online&&!initialLink;
  try{
   const data=await rpc('load');
@@ -70,7 +77,11 @@ async function loadCatalog(quiet=false){
  }catch{
   if(caller!==account||loadGeneration!==version)return;
   online=false;catalogChecked=true;watchCatalog(false);
-  if(!quiet)message('Нет связи с общей базой. Открыта сохранённая версия.');
+  if(!quiet)message('Каталог работает на устройстве. Общие обсуждения пока недоступны.');
+  if(!account&&modal.open&&modal.querySelector('#reviews')&&!modal.querySelector('#feedback textarea')?.value){
+   const currentFilm=movie(+modal.dataset.titleId);
+   if(currentFilm){reviews(currentFilm);voteView(currentFilm)}
+  }
   if(quiet&&recovered)return;
  }
  const top=scrollY;
@@ -86,11 +97,15 @@ function boot(){
  watchAppearance();
  identity=local('_identity',null)||Array.from(crypto.getRandomValues(new Uint8Array(32)),x=>x.toString(16).padStart(2,'0')).join('');
  persist('_identity',identity);
- applyData(local('_catalog',{items:{},prefs:null,hits:[],votes:[]}));
+ const initial={items:{},prefs:null,hits:[],votes:[]};
+ catalogChecked=localEdition;
+ try{applyData(localEdition?initial:local('_catalog',initial))}catch{applyData(initial)}
  saved=decode(JSON.stringify([...saved]));try{saved=decode(localStorage.getItem(localKey))}catch{}
  const winter=local('_winter_'+season(new Date()),{});for(const k of winter.earned||[])earned.add(k);
- startProfile();navigate(location.hash.slice(1)||'home',true);loadSaved();loadCatalog();
- connectProfile();
+ loadDevicePerson();startProfile();if(devicePerson)updateViewer();navigate(location.hash.slice(1)||'home',true);
+ if(/^#dorama-[1-9]\d*$/.test(location.hash)&&available(movie(+location.hash.slice(8)))){deepLink();initialLink=false}
+ loadSaved();loadCatalog();
+ if(!localEdition||vk)connectProfile();
  if(!vk) $('footer').insertAdjacentHTML('beforeend','<a href="https://vk.ru/app54996619">Открыть в ВК</a>');
  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&(!modal.open||!online))loadCatalog(true)});
 }
