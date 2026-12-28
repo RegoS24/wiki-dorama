@@ -48,7 +48,7 @@ const actorOtherPhotos=new Map([["Харука Фукухара","https://i.mydr
 actorOtherPhotos.set('Грег Сюй',{url:'https://i.mydramalist.com/zBJmne_5_c.jpg',link:'https://mydramalist.com/people/12898-han-greg'});
 const actorLocalPhotos=new Map([['Грег Сюй',{url:'assets/'+'actor-12898.webp',link:'https://commons.wikimedia.org/wiki/File:%E7%AC%AC60%E5%B1%86%E9%87%91%E9%A6%AC%E7%8D%8E%E6%98%9F%E5%85%89%E5%A4%A7%E9%81%93_%E8%A8%B1%E5%85%89%E6%BC%A2.png',label:'Фото: Play大明星 · CC BY 3.0',license:'https://creativecommons.org/licenses/by/3.0/'}]]);
 const actorAgencyPhoto=new Map([['Одзи Судзука',{url:"https://www.web-foster.com/wp-content/uploads/2022/06/d6d5e58d32344cc7704074342e8a7af6.jpg",link:"https://www.web-foster.com/artists/suzuka-ouji/"}]]);
-const portraitCredit=(n,src)=>[actorLocalPhotos.get(n),actorWikiPhotos.get(n),actorOtherPhotos.get(n),actorAgencyPhoto.get(n)].find(p=>p?.url===src);
+const portraitCredit=(n,src)=>[actorLocalPhotos.get(n),actorWikiPhotos.get(n),actorOtherPhotos.get(n),actorAgencyPhoto.get(n)].find(p=>p?.url&&new URL(p.url,document.baseURI).href===new URL(src,document.baseURI).href);
 function wikiPhoto(value){
  try{const u=new URL(value);if(!['https://upload.wikimedia.org','https://thumb.wikimedia.org'].includes(u.origin)||!u.pathname.startsWith('/wikipedia/commons/'))return null;
  const parts=u.pathname.split('/'),file=parts.includes('thumb')?parts.at(-2):parts.at(-1);
@@ -59,13 +59,41 @@ function wikiPhoto(value){
 
 const imageURLs=sources=>[...new Set(sources.filter(Boolean).flatMap(x=>{try{return [new URL(x,document.baseURI).href]}catch{return []}}))];
 const posterSources=d=>imageURLs([!localEdition&&d.cover&&mediaURL(d.cover),storedArt(d.id),publisherPosters[d.id],d.poster,d.imdb&&imdbPoster(d.imdb),!fileEdition&&d.id>=1&&d.id<=1894&&service+'/poster/'+d.id]);
-const actorSources=n=>{const [,file,slug]=actorIndex.get(n)||[];const code=slug?.match(/^(\d+)-/)?.[1];return imageURLs([photoFor(n),actorWikiPhotos.get(n)?.url,actorOtherPhotos.get(n)?.url,actorAgencyPhoto.get(n)?.url,file&&mdlImage(file),!fileEdition&&code&&service+'/cast/'+code])};
+// Keep only known catalogue sources. A successful alternative remains preferred on reload.
+const actorHistoryKey='wiki_dorama_actor_source_v1',actorCacheName='wiki-dorama-portraits-v1';
+let actorHistory=Object.create(null);
+try{Object.assign(actorHistory,JSON.parse(localStorage.getItem(actorHistoryKey)||'{}'))}catch{}
+const actorCandidates=n=>{if(fileEdition)return [];const [,file,slug]=actorIndex.get(n)||[];const code=slug?.match(/^(\d+)-/)?.[1];
+ const edited=dramas.find(d=>available(d)&&d.photos&&Object.hasOwn(d.photos,n)&&d.photos[n]);
+ return imageURLs([edited&&mediaURL(edited.photos[n]),actorLocalPhotos.get(n)?.url,actorWikiPhotos.get(n)?.url,actorOtherPhotos.get(n)?.url,actorAgencyPhoto.get(n)?.url,file&&mdlImage(file),code&&service+'/cast/'+code])};
+const actorSources=n=>{const urls=actorCandidates(n),preferred=actorHistory[n];const first=urls[0];return first&&new URL(first).origin===new URL(document.baseURI).origin?urls:urls.includes(preferred)?[preferred,...urls.filter(x=>x!==preferred)]:urls};
+const actorAttempts=new WeakMap();
+function actorPhotoLoaded(el){
+ const n=el.dataset.actor;if(!n||!el.naturalWidth||!el.src||el.src.startsWith('data:'))return;
+ const src=new URL(el.src,document.baseURI).href;
+ if(!actorCandidates(n).includes(src))return;
+ delete el.dataset.posterFailed;delete el.dataset.posterRetried;actorAttempts.delete(el);
+ if(actorHistory[n]!==src){delete actorHistory[n];actorHistory[n]=src;
+  const keys=Object.keys(actorHistory);for(const key of keys.slice(0,Math.max(0,keys.length-1500)))delete actorHistory[key];
+  try{localStorage.setItem(actorHistoryKey,JSON.stringify(actorHistory))}catch{}
+ }
+ // A first visit may display portraits before the worker takes control. Save
+ // only successfully decoded public images, and never an opaque error response.
+ if(!('caches'in globalThis)||navigator.serviceWorker?.controller)return;
+ try{const u=new URL(src);if(!(/^https:\/\/i\.mydramalist\.com\/[\w.-]+\.(?:jpg|jpeg|png|webp)$/i.test(src)||['https://thumb.wikimedia.org','https://upload.wikimedia.org'].includes(u.origin)&&u.pathname.startsWith('/wikipedia/commons/')))return;
+  caches.open(actorCacheName).then(async bucket=>{if(await bucket.match(src))return;
+   const r=await fetch(src,{mode:'cors',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(8000)});
+   if(r.ok&&/^image\//i.test(r.headers.get('Content-Type')||''))await bucket.put(src,r);
+  }).catch(()=>{});
+ }catch{}
+}
 function retryPoster(img){
- if(!img.dataset.posterFailed||img.dataset.posterRetried||Date.now()-Number(img.dataset.posterFailed)<30000)return false;
+ const actor=img.dataset.actor,attempt=Number(img.dataset.posterRetried||0);
+ if(!img.dataset.posterFailed||attempt>=(actor?3:1)||Date.now()-Number(img.dataset.posterFailed)<(actor?[6000,20000,60000][attempt]:30000))return false;
  const r=img.getBoundingClientRect();if(r.bottom<-320||r.top>innerHeight+320||r.right<-320||r.left>innerWidth+320)return false;
  const d=movie(+img.dataset.posterId),source=img.dataset.actor?actorSources(img.dataset.actor)[0]:d&&posterSources(d)[0];
  if(!source)return false;
- delete img.dataset.posterFailed;img.dataset.posterRetried='1';img.referrerPolicy='no-referrer';img.src=source;return true;
+ delete img.dataset.posterFailed;img.dataset.posterRetried=String(attempt+1);if(actor)actorAttempts.delete(img);img.referrerPolicy='no-referrer';img.src=source;return true;
 }
 function retryPosters(){for(const img of document.querySelectorAll('img[data-poster-failed]'))retryPoster(img)}
 function imageFallback({target:el}){
@@ -78,7 +106,9 @@ function imageFallback({target:el}){
   if(d)el.dataset.posterId=id;
   const urls=actor?actorSources(actor):posterSources(d);
   const current=new URL(el.src,document.baseURI).href;
-  const next=urls[urls.indexOf(current)+1];
+  let next;
+  if(actor){const attempted=actorAttempts.get(el)||new Set();attempted.add(current);actorAttempts.set(el,attempted);next=urls.find(url=>!attempted.has(url));}
+  else next=urls[urls.indexOf(current)+1];
   if(next){
    el.referrerPolicy='no-referrer';el.src=next;
    if(d&&el.closest('.still'))el.closest('.still').style.setProperty('--still','url("'+next+'")');

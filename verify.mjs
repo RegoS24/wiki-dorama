@@ -134,8 +134,8 @@ assert.equal(translations.videos[1].track,'sub');
 console.log('OK: 1894 entries, actors, original-language search, holiday cutoff, player URLs and tracks');
 assert.equal(full.videoSource('//kodik.info/serial/123/example/720p').kodik,true);
 
-const images=runInNewContext(librarySource+'\n'+readFileSync('public/editor.js','utf8')+'\n;function photoFor(n){const f=actorIndex.get(n)?.[1];return actorWikiPhotos.get(n)?.url||actorOtherPhotos.get(n)?.url||(f?mdlImage(f):"")};({art,coverHero,movie,dramas,imageFallback,photoFor,posterSources,actorSources,actorWikiPhotos,actorOtherPhotos,wikiPhoto,publisherPosters})',{
- URL,location:{hostname:'regos24.github.io'},document:{addEventListener(){},querySelector(){},baseURI:'https://regos24.github.io/wiki-dorama/public/'}
+const images=runInNewContext(librarySource+'\n'+readFileSync('public/editor.js','utf8')+'\n'+readFileSync('public/cinema.js','utf8')+'\n;({art,coverHero,movie,dramas,imageFallback,photoFor,posterSources,actorSources,actorWikiPhotos,actorOtherPhotos,wikiPhoto,publisherPosters,actorPhotoLoaded,actorHistory})',{
+ URL,location:{hostname:'regos24.github.io'},window:{addEventListener(){}},document:{addEventListener(){},querySelector(){},baseURI:'https://regos24.github.io/wiki-dorama/public/'}
 });
 for(const d of images.dramas){
  const path=images.art(d);
@@ -161,6 +161,12 @@ const miss={tagName:'IMG',dataset:{posterId:'191'},src:images.art(images.movie(1
 assert.ok(miss.src.endsWith('assets/posters/191.webp'));images.imageFallback({target:miss});assert.match(miss.src,/10Y8yc\.jpg\?v=1/);images.imageFallback({target:miss});assert.match(miss.src,/tt10160592/);images.imageFallback({target:miss});assert.ok(miss.src.endsWith('/poster/191'));images.imageFallback({target:miss});assert.ok(miss.src.startsWith('data:'));
 const actor={tagName:'IMG',dataset:{actor:'Кон Ю'},src:images.photoFor('Кон Ю'),closest:()=>null};
 assert.match(actor.src,/thumb.wikimedia.org/);images.imageFallback({target:actor});assert.match(actor.src,/mydramalist.com/);images.imageFallback({target:actor});assert.ok(actor.src.endsWith('/cast/440'));images.imageFallback({target:actor});assert.match(decodeURIComponent(actor.src),/Фото недоступно/);assert.equal(actor.dataset.posterId,undefined);
+const alt=images.actorSources('Кон Ю')[1];
+images.actorPhotoLoaded({dataset:{actor:'Кон Ю'},naturalWidth:101,src:alt});
+assert.equal(images.photoFor('Кон Ю'),alt,'working alternate should be preferred');
+images.actorHistory['Кон Ю']='https://evil.invalid/photo.jpg';
+assert.match(images.photoFor('Кон Ю'),/thumb.wikimedia.org/,'stored URL must be a known source');
+delete images.actorHistory['Кон Ю'];
 assert.ok(images.actorWikiPhotos.size>=740);assert.match(images.actorWikiPhotos.get('Пэ Ён Джун').url,/thumb.wikimedia.org/);assert.match(images.actorWikiPhotos.get('Пэ Ён Джун').link,/commons.wikimedia.org\/wiki\/File:/);assert.equal(images.wikiPhoto('https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Kaho-sign.png/330px-Kaho-sign.png'),null);
 assert.ok(images.posterSources(images.movie(8)).some(x=>x.includes('tt14819828')));
 console.log('OK: 263 local authentic thumbnails, all 251 provenance records, no old illustrations, verified Business Proposal fallback and every cast name has a photo source');

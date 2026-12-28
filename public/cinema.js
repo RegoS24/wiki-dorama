@@ -215,11 +215,7 @@ function openMovie(d,result){
  bindStatusPicker(d);
  rpc('visit',{id:d.id,kind:'open'}).catch(()=>{});
 }
-function photoFor(n){
- if(fileEdition)return '';
- const d=dramas.find(d=>available(d)&&d.photos&&Object.hasOwn(d.photos,n)&&d.photos[n]);
- const file=actorIndex.get(n)?.[1];return d?mediaURL(d.photos[n]):actorLocalPhotos.get(n)?.url||actorWikiPhotos.get(n)?.url||actorOtherPhotos.get(n)?.url||(file?mdlImage(file):'');
-}
+function photoFor(n){return actorSources(n)[0]||'';}
 function actorChip(n){
  const pic=photoFor(n);
  return `<button data-cast="${esc(n)}">${pic?'<img data-actor="'+esc(n)+'" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" src="'+esc(pic)+'">':'<i>'+esc(n[0])+'</i>'}${esc(n)}</button>`;

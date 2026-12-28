@@ -36,7 +36,7 @@ function monitorArt(){
   cancel(el);
   const src=el.src;
   if(!el.isConnected||el.complete||!src||src.startsWith('data:'))return;
-  const ms=src.startsWith(service+'/')?12000:8500;
+  const ms=el.dataset.actor?6500:src.startsWith(service+'/')?12000:8500;
   waits.set(el,setTimeout(()=>{
    if(!el.isConnected||el.complete||el.src!==src)return;
    imageFallback({target:el});if(el.src!==src)arm(el);
@@ -48,18 +48,18 @@ function monitorArt(){
  const selector='.poster img,.rail img,.still img,.suggestion img,img[data-actor],.activity [data-open] img,.fan img,img[data-poster-id]';
  function inspect(node,added){
   if(node.nodeType!==1)return;
-  const apply=el=>{if(added)observer.observe(el);else{observer.unobserve(el);cancel(el)}};
+  const apply=el=>{if(added){observer.observe(el);if(el.dataset.actor&&el.complete&&el.naturalWidth)actorPhotoLoaded(el);}else{observer.unobserve(el);cancel(el)}};
   if(node.matches(selector))apply(node);
   node.querySelectorAll(selector).forEach(apply);
  }
  new MutationObserver(records=>{for(const r of records){
   r.addedNodes.forEach(n=>inspect(n,true));r.removedNodes.forEach(n=>inspect(n,false));
  }}).observe(document.body,{childList:true,subtree:true});
- document.addEventListener('load',e=>{if(e.target.tagName==='IMG')cancel(e.target)},true);
+ document.addEventListener('load',e=>{if(e.target.tagName==='IMG'){cancel(e.target);if(e.target.dataset.actor)actorPhotoLoaded(e.target)}},true);
  document.addEventListener('error',e=>{if(e.target.tagName==='IMG'&&e.target.matches(selector))arm(e.target)},true);
  inspect(document.body,true);
  // A failed visible card can recover without scrolling it out and back in.
- setInterval(()=>{if(!document.hidden&&navigator.onLine!==false)retryPosters()},30000);
+ setInterval(()=>{if(!document.hidden&&navigator.onLine!==false)retryPosters()},5000);
 }
 async function guideBackup(path,source){
  if(fileEdition)throw Error('Для обновления расписания нужна сеть.');

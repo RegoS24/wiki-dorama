@@ -26,6 +26,7 @@ for(const base of [primary,mirror]){
   const url=urlOf(input),backup=url.startsWith(other);
   if(mode==='offline')throw Error('offline');
   if(mode==='failed')return new Response('unavailable',{status:503});
+  if(url==='https://i.mydramalist.com/O8VAYg_5s.jpg'){return new Response(new Uint8Array([255,216,255,1,2]),{headers:{'Content-Type':'image/jpeg'}})}
   assert(url.startsWith(base)||backup);
   assert.equal(params.credentials,'omit');
   assert.equal(params.referrerPolicy,'no-referrer');
@@ -62,6 +63,12 @@ for(const base of [primary,mirror]){
   const r=await call({url:base+'public/'+path,mode:'no-cors'});
   assert.equal(await r.text(),fs.readFileSync('public/'+path.split('?')[0],'utf8'));
  }
+ mode='online';
+ const portrait={url:'https://i.mydramalist.com/O8VAYg_5s.jpg',destination:'image',mode:'no-cors'};
+ assert.equal((await call(portrait)).status,200);
+ mode='offline';
+ assert.deepEqual(new Uint8Array(await (await call(portrait)).arrayBuffer()),new Uint8Array([255,216,255,1,2]));
+ assert.equal(call({...portrait,url:'https://i.mydramalist.com/O8VAYg_5s.jpg?private=1'}),undefined);
  assets.delete([...assets.keys()].find(p=>p.includes('catalog.js')));
  assert.equal(await offlineStatus(),false);
  for(const opts of [{method:'POST'},{headers:new Headers({Authorization:'Bearer example'})},{url:base+'public/app.js?v=abcd&sign=test'},{url:service+'/api'},{url:service+'/cast/440?key=test',destination:'image'},{url:'https://vk.ru/video_ext.php'},{url:'https://other.invalid/app/'}])assert.equal(call(opts),undefined);
