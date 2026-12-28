@@ -53,7 +53,7 @@ function render(file){
  let style=styleNames.map(src).join('\n');
  if(file){
   style=style.replace(/url\((assets\/[\w.-]+)\)/g,(_,name)=>'url('+asData(name)+')');
-  shell=shell.replaceAll('="icon.svg"','="'+asData('icon.svg')+'"').replace('="assets/viki-0.webp"','="'+asData('assets/viki-0.webp')+'"');
+  shell=shell.replaceAll('="winter-icon.svg"','="'+asData('winter-icon.svg')+'"').replace('="assets/viki-0.webp"','="'+asData('assets/viki-0.webp')+'"');
  }
  const bridge=file?'':inline(src('assets/vk-bridge.js')+'\n;window.wikiStartVK()');
  const scripts=scriptNames.filter(n=>!n.startsWith('assets/')).map(name=>inline(file?packedStrings(src(name)):src(name))).join('\n');

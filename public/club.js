@@ -2,7 +2,7 @@
 const covers=['feature-0','feature-1','feature-2','winter'];
 const coverView=o=>`<div class="myCover" data-ring="${Number(o.frame)||0}" style="background-image:url(assets/${covers[o.cover]||covers[0]}.webp)"></div>`;
 const actorLike=n=>me.stars?.includes(n)?'♥ Любимый актёр':'♡ В любимые актёры';
-const tone=d=>/Триллер|Боевик/.test(d.genre)?'#329aa7':/Истор/.test(d.genre)?'#b68a50':/Романтика/.test(d.genre)?'#cc6485':'#8666de';
+const tone=d=>/Триллер|Боевик/.test(d.genre)?'#6BB7B5':/Истор/.test(d.genre)?'#D3AB69':/Романтика/.test(d.genre)?'#C67F91':'#A3B9C9';
 const preferences=()=>me.genres||[];
 const myLists=()=>me.lists||[];
 function personalSets(sets=myLists(),edit=true){
