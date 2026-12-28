@@ -42,12 +42,12 @@ html[data-theme] footer a svg{background:var(--wash);color:var(--lilac)}
 html[data-theme] :is(.story,.film,.actorCard,.studio,.passport,.games,.post,.hello,.subtitle,.info p,.surprise p){color:var(--ink)}
 html[data-theme] :is(.note,.hint,.badge,small,.surprise small,.rail small,.poster small,.activity small,.bio+.link,.airHint){color:var(--muted)}
 html[data-theme] :is(.link,.row button,.refs a,.trail,summary){color:var(--lilac)}
-html[data-theme] :is(.primary,#up){background:var(--accent-bg);color:var(--accent-ink);border-color:transparent}
-html[data-theme] :is(.primary,#up):hover{background:var(--accent-hover);color:var(--accent-ink)}
-html[data-theme] :is(.secondary,.answer,.filters button,.field,.sort,.sort select,.ai,.chip,.clubStrip button,.games [data-music],.reactions button,.people button,.stateChoice,.entry,.watch,#filtersButton,#chosen button,.circle:not(.like,.close),.deviceChoice,.guestContinue):not([aria-pressed=true]){
+html[data-theme] .primary,html[data-theme] #up{background:var(--accent-bg);color:var(--accent-ink);border-color:transparent}
+html[data-theme] .primary:hover,html[data-theme] #up:hover{background:var(--accent-hover);color:var(--accent-ink)}
+html[data-theme] :is(.secondary,.answer,.filters button,.field,.sort,.sort select,.ai,.chip,.clubStrip button,.games [data-music],.reactions button,.people button,.stateChoice,.entry,.watch,.circle:not(.like,.close),.deviceChoice,.guestContinue):not([aria-pressed=true]),html[data-theme] #filtersButton:not([aria-pressed=true]),html[data-theme] #chosen button:not([aria-pressed=true]){
  background:var(--panel);color:var(--ink);border-color:var(--control-border)
 }
-html[data-theme] :is(.secondary,.answer,.filters button,.field,.clubStrip button,.chip,.people button,.stateChoice,.entry,.watch,#filtersButton,#chosen button,.circle:not(.like,.close),.deviceChoice):not([aria-pressed=true]):hover{
+html[data-theme] :is(.secondary,.answer,.filters button,.field,.clubStrip button,.chip,.people button,.stateChoice,.entry,.watch,.circle:not(.like,.close),.deviceChoice):not([aria-pressed=true]):hover,html[data-theme] #filtersButton:not([aria-pressed=true]):hover,html[data-theme] #chosen button:not([aria-pressed=true]):hover{
  background:var(--wash);color:var(--ink);border-color:var(--lilac)
 }
 html[data-theme] :is(.filters button,.secondary,.chip,.clubStrip button,.games [data-music],.reactions button,.answer,.outfits button)[aria-pressed=true],
@@ -74,7 +74,7 @@ html[data-theme] :is(input:not([type=checkbox],[type=radio]),select,textarea,#ed
  color:var(--ink);background:var(--panel);border-color:var(--control-border)
 }
 html[data-theme] :is(.field input,#ask input){background:transparent}
-html[data-theme] :is(input,textarea)::placeholder{color:var(--muted);opacity:1}
+html[data-theme] :is(#lookup,input,textarea)::placeholder{color:var(--muted);opacity:1}
 html[data-theme] :is(select option,.sort option){color:var(--ink);background:var(--panel)}
 html[data-theme] :is(input,select,textarea):focus-visible{outline-color:var(--focus);border-color:var(--lilac)}
 html[data-theme] :is(.level,#feedback .spoilerCheck input,#series #auto){accent-color:var(--accent-bg)}
@@ -175,3 +175,10 @@ html[data-theme] .quickSearch button:hover{background:var(--chip)}
 html[data-theme] .prefToggle input[type=checkbox]{background:var(--control-border)}
 html[data-theme] .prefToggle input[type=checkbox]:checked{background:var(--accent-bg)}
 html[data-theme] .prefToggle input:checked:before{background:var(--accent-ink)}
+
+/* Keep the compact sorting field visually aligned with the rest of the catalog. */
+html[data-theme] .sort{background:var(--panel);color:var(--ink);border:1px solid var(--control-border);border-radius:12px;padding:0 10px;min-height:40px}
+html[data-theme] .sort select{background:transparent;border:0;color:var(--ink)}
+/* No greying out the entire content on route changes. */
+@keyframes appear{from{opacity:1;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:no-preference){html[data-theme] dialog[open],html[data-theme] #main>section{animation:appear .18s ease-out}}
