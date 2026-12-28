@@ -182,3 +182,11 @@ html[data-theme] .sort select{background:transparent;border:0;color:var(--ink)}
 /* No greying out the entire content on route changes. */
 @keyframes appear{from{opacity:1;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:no-preference){html[data-theme] dialog[open],html[data-theme] #main>section{animation:appear .18s ease-out}}
+
+/* Supersede the old light-only violet typography rule, including nav. */
+html[data-theme=light][data-theme] :is(nav button,.brand,.story,.info p,.subtitle,.surprise p,.filters label,.suggestion,.hello){color:var(--ink)}
+html[data-theme=light][data-theme] header nav button{color:var(--muted)}
+html[data-theme=light][data-theme] header nav button:is(:hover,[aria-current]),html[data-theme=light] .poster:hover b{color:var(--lilac)}
+html[data-theme=light] .hero .tag,html[data-theme=light] .won{color:var(--gold)}
+html[data-theme=light] .hero .tag{color:var(--media-gold)}
+html[data-theme=light] .suggestion small{color:var(--muted)}
