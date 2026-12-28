@@ -125,7 +125,7 @@ async function signGoogle(){
    }catch{if(active())host.innerHTML='<span>Google не подтвердил вход.</span><button class="link" data-member="google">Повторить</button>'}
   }});
   host.replaceChildren();
-  google.renderButton(host,{type:'standard',size:'large',theme:document.documentElement.dataset.theme==='dark'?'filled_black':'outline',shape:'pill',text:'signin_with',locale:'ru',width:Math.min(400,Math.max(1,host.clientWidth-20))});
+  google.renderButton(host,{type:'standard',size:'large',theme:document.documentElement.dataset.theme==='dark'?'filled_black':'outline',shape:'pill',text:'signin_with',locale:'ru',width:Math.min(400,Math.max(1,host.clientWidth))});
  }catch(e){if(active())host.textContent=e.message}
 }
 

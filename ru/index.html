@@ -1223,6 +1223,12 @@ html[data-theme] .identityHero .provider.google small{color:#dadce0;border-color
 html[data-theme] .identityHero .providers .provider{min-height:50px;border-radius:14px;-webkit-tap-highlight-color:transparent}
 @media(min-width:691px){.identityHero .providers .provider{min-width:190px}}
 @media(max-width:690px){.identityHero .providers{width:100%}.identityHero .providers .provider{width:100%}}
+/* The SDK's 420×44 iframe extends beyond its 400×40 button by 10px/2px.
+   Clip only the excess frame margins, preserving the Google control itself. */
+.authGoogle .authProviderFrame{background:transparent;border:0;border-radius:0;padding:0;overflow:visible}
+.authGoogle #googleButton>div:has(>iframe){overflow:hidden;border-radius:999px;max-width:100%;box-shadow:0 0 0 1px var(--stroke)}
+.authGoogle #googleButton>div:has(>iframe):focus-within{outline:2px solid var(--lilac);outline-offset:3px}
+.authGoogle .authBack{max-width:400px;justify-self:center}
 </style></head>
 <body>
 <div id="opening" role="status"><div><svg viewBox="0 0 64 50" aria-hidden="true"><g transform="rotate(-10 32 25)"><rect x="3" y="6" width="58" height="38" rx="5" fill="#c6a9fb"/><path fill="#131634" d="M32 13l4 7.6 8.5 1.4-6.1 6 1.4 8.5-7.8-4-7.8 4 1.4-8.5-6.1-6 8.5-1.4z"/></g></svg><strong>Wiki Dorama</strong><p id="openingLine">Открываем каталог…</p>
@@ -10467,7 +10473,7 @@ async function signGoogle(){
    }catch{if(active())host.innerHTML='<span>Google не подтвердил вход.</span><button class="link" data-member="google">Повторить</button>'}
   }});
   host.replaceChildren();
-  google.renderButton(host,{type:'standard',size:'large',theme:document.documentElement.dataset.theme==='dark'?'filled_black':'outline',shape:'pill',text:'signin_with',locale:'ru',width:Math.min(400,Math.max(1,host.clientWidth-20))});
+  google.renderButton(host,{type:'standard',size:'large',theme:document.documentElement.dataset.theme==='dark'?'filled_black':'outline',shape:'pill',text:'signin_with',locale:'ru',width:Math.min(400,Math.max(1,host.clientWidth))});
  }catch(e){if(active())host.textContent=e.message}
 }
 
