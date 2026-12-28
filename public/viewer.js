@@ -1,0 +1,270 @@
+'use strict';
+// A social sign-in selects a local viewing library. Only a separate, encrypted
+// Wiki Dorama account can authorise cloud synchronisation. No token is stored.
+const signedIn=()=>!!(account||connection()||devicePerson);
+const providerName=()=>googleViewer?'Google':vkViewer?'ВКонтакте':account?'Wiki Dorama':devicePerson?'На устройстве':'Без входа';
+const validClient=()=>/^[0-9]+-[A-Za-z0-9_-]+\.apps\.googleusercontent\.com$/.test(googleWebClientId);
+const googleSite='https://regos24.github.io/wiki-dorama/ru/#profile';
+function providerPhoto(value,google){
+ try{
+  const url=new URL(value);
+  if(url.protocol!=='https:'||url.username||url.password||url.port)return '';
+  const domain=google?/(^|\.)googleusercontent\.com$/:/(^|\.)(vk\.com|vk\.ru|vkuserphoto\.ru|userapi\.com|vk-cdn\.net|vkuser\.net|vkuseraudio\.net)$/;
+  return domain.test(url.hostname)?url.href:'';
+ }catch{return ''}
+}
+function viewerName(value){
+ return String(value||'').replace(/[<>\u0000-\u001f]/g,'').trim().slice(0,32);
+}
+function trustedVKFrame(){
+ if(!vk?.isEmbedded?.())return false;
+ if(vk.isWebView?.())return true;
+ try{
+  const referring=location.ancestorOrigins?.[0]||document.referrer;
+  const url=new URL(referring);
+  return url.protocol==='https:'&&/(^|\.)(vk\.com|vk\.ru|vk\.me|vk-apps\.com|vk-apps\.ru)$/.test(url.hostname);
+ }catch{return false}
+}
+function readVKViewer(user){
+ const id=String(user?.id||''),first_name=viewerName(user?.first_name);
+ if(!trustedVKFrame()||!first_name||!/^[1-9]\d{0,15}$/.test(id)||params.has('vk_user_id')&&id!==params.get('vk_user_id'))throw Error('Подтверди вход в приложении ВК.');
+ return {id,first_name,photo_100:providerPhoto(user.photo_200||user.photo_100,false)};
+}
+function switchStorage(scope){
+ stopVideo();stopMusic();
+ localKey=scope;dirty=false;tabState=1;
+ ratings=ratings.map(r=>({...r,mine:0}));
+ saved=decode(JSON.stringify(local('',[])));
+ conversation=[];matches=[];pointer=0;earned.clear();
+ const state=local('_winter_'+season(new Date()),{});
+ snow=state.snow??!motion.matches;paused=state.paused??motion.matches;
+ for(const k of state.earned||[])earned.add(k);
+ setIdentity();loadDevicePerson();startProfile();updateViewer();
+ if(page==='home')navigate('home',true);else if(page!=='profile')drawList();
+ refreshHearts();loadCatalog(true);
+}
+function activateViewer(provider,user){
+ if(account||connection())throw Error('Сначала выйди из текущего профиля.');
+ if(provider==='vk'){
+  persist('_signedOut',false);vkViewer=user;
+ }else if(provider==='google')googleViewer=user;
+ else throw Error('Неизвестный способ входа.');
+ switchStorage(key+'_'+(provider==='vk'?user.id:'google_'+user.id));
+}
+function paintMember(){
+ const btn=$('#member');if(!btn)return;
+ btn.disabled=loginBusy;
+ btn.classList.toggle('hasMember',signedIn());
+ btn.title=signedIn()?profileName()+' · Мой профиль':'Войти в Wiki Dorama';
+ btn.innerHTML=signedIn()?`<img referrerpolicy="no-referrer" alt="" src="${esc(photoUrl())}"><span>${esc(profileName())}</span>`:icon('user')+(loginBusy?'Входим…':'Войти');
+}
+function jwtBytes(chunk){
+ if(!/^[A-Za-z0-9_-]+$/.test(chunk))throw Error('Неверный формат ответа Google.');
+ return Uint8Array.from(atob(chunk.replaceAll('-','+').replaceAll('_','/')),x=>x.charCodeAt(0));
+}
+async function checkGoogleToken(token,nonce,client){
+ const invalid=()=>{throw Error('Не удалось подтвердить вход через Google. Попробуй ещё раз.')};
+ if(typeof token!=='string'||token.length>16384||!nonce||!client)return invalid();
+ const parts=token.split('.');if(parts.length!==3)return invalid();
+ const [header,data,sig]=parts,parse=part=>JSON.parse(new TextDecoder().decode(jwtBytes(part)));
+ const h=parse(header);
+ if(h.alg!=='RS256'||typeof h.kid!=='string'||!h.kid||h.crit)return invalid();
+ const ctrl=new AbortController(),timeout=setTimeout(()=>ctrl.abort(),8000);
+ let jwks;
+ try{
+  const r=await fetch('https://www.googleapis.com/oauth2/v3/certs',{credentials:'omit',referrerPolicy:'no-referrer',signal:ctrl.signal,redirect:'error'});
+  if(!r.ok)return invalid();
+  jwks=await r.json();
+ }finally{clearTimeout(timeout)}
+ const jwk=jwks.keys?.find(k=>k.kid===h.kid&&k.kty==='RSA'&&k.use==='sig'&&k.alg==='RS256');
+ if(!jwk)return invalid();
+ const algorithm={name:'RSASSA-PKCS1-v1_5',hash:'SHA-256'};
+ const pub=await crypto.subtle.importKey('jwk',jwk,algorithm,false,['verify']);
+ if(!await crypto.subtle.verify(algorithm,pub,jwtBytes(sig),profileEncoder.encode(header+'.'+data)))return invalid();
+ const claim=parse(data),now=Date.now()/1000;
+ if(!['https://accounts.google.com','accounts.google.com'].includes(claim.iss)||claim.aud!==client||
+   claim.azp!==undefined&&claim.azp!==client||claim.nonce!==nonce||typeof claim.sub!=='string'||!/^[\w.-]{1,255}$/.test(claim.sub)||
+   !Number.isSafeInteger(claim.exp)||claim.exp<=now||!Number.isSafeInteger(claim.iat)||claim.iat>now+90||claim.iat<now-600||
+   claim.nbf!==undefined&&(!Number.isSafeInteger(claim.nbf)||claim.nbf>now+90))return invalid();
+ const id=asHex(await crypto.subtle.digest('SHA-256',profileEncoder.encode('wiki-dorama:google:'+claim.sub)));
+ return {id,first_name:viewerName(claim.name||claim.given_name)||'Зритель',photo_100:providerPhoto(claim.picture,true)};
+}
+function googleLibrary(){
+ if(window.google?.accounts?.id)return Promise.resolve(window.google.accounts.id);
+ return new Promise((resolve,reject)=>{
+  const script=document.createElement('script'),timer=setTimeout(failed,8500);
+  function failed(){
+   clearTimeout(timer);script.remove();reject(Error('Google недоступен. Проверь подключение или выбери ВК.'));
+  }
+  script.async=true;script.src='https://accounts.google.com/gsi/client';script.referrerPolicy='strict-origin';
+  script.onerror=failed;script.onload=()=>{clearTimeout(timer);window.google?.accounts?.id?resolve(window.google.accounts.id):failed()};
+  document.head.append(script);
+ });
+}
+async function signGoogle(){
+ if(fileEdition||vk||window.self!==window.top||!['regos24.github.io','localhost','127.0.0.1'].includes(location.hostname)||!validClient()){
+  accountDialog('Вход через Google',`<p>${!validClient()?'Вход через Google ещё не подключён. Пока можно войти через ВК или создать профиль на этом устройстве.':'Для входа через Google открой Wiki Dorama в обычном браузере.'}</p>
+   ${validClient()?`<a class="provider" href="${googleSite}" target="_blank" rel="noopener noreferrer">Открыть сайт в браузере ↗</a>`:providerButtons(false)}
+   <button class="link returnBtn" data-account="device">${devicePerson?'Настроить профиль':'Создать профиль на устройстве'}</button>`);
+  return;
+ }
+ accountDialog('Вход через Google',`<p>Выбери аккаунт Google. Имя и фото появятся в профиле. Дорамы и настройки останутся в этом браузере. После перезагрузки нужно будет войти заново.</p><div id="googleButton" role="status">Загружаем Google…</div><button class="link returnBtn" data-member="signin">Другой способ входа</button>`);
+ const host=$('#googleButton'),active=()=>modal.open&&host.isConnected;
+ try{
+  const google=await googleLibrary();if(!active())return;
+  const nonce=newProfileCode()+newProfileCode();
+  let used=false;
+  google.initialize({client_id:googleWebClientId,nonce,auto_select:false,ux_mode:'popup',callback:async result=>{
+   if(used||!active())return;
+   used=true;host.textContent='Подтверждаем вход…';
+   try{
+    const user=await checkGoogleToken(result.credential,nonce,googleWebClientId);
+    if(!active())return;
+    activateViewer('google',user);modal.close();navigate('profile');
+    message('Вход через Google выполнен');
+   }catch{if(active())host.innerHTML='<span>Google не подтвердил вход.</span><button class="link" data-member="google">Повторить</button>'}
+  }});
+  host.replaceChildren();
+  google.renderButton(host,{type:'standard',size:'large',theme:'outline',shape:'pill',text:'signin_with',locale:'ru',width:Math.min(350,host.clientWidth)});
+ }catch(e){if(active())host.textContent=e.message}
+}
+
+const googleMark='<svg aria-hidden="true" viewBox="0 0 24 24"><path fill="#4285f4" d="M22.6 12.25c0-.76-.07-1.49-.19-2.19H12v4.15h5.94a5.1 5.1 0 0 1-2.21 3.34v2.76h3.58c2.1-1.93 3.29-4.77 3.29-8.06z"/><path fill="#34a853" d="M12 23c2.97 0 5.46-.98 7.31-2.69l-3.58-2.76c-.98.66-2.23 1.05-3.73 1.05-2.88 0-5.31-1.94-6.18-4.56H2.13v2.85A11 11 0 0 0 12 23z"/><path fill="#fbbc05" d="M5.82 14.04a6.72 6.72 0 0 1 0-4.08V7.11H2.13a11.07 11.07 0 0 0 0 9.78z"/><path fill="#ea4335" d="M12 5.4c1.62 0 3.06.56 4.2 1.65l3.14-3.14A10.54 10.54 0 0 0 12 1a11 11 0 0 0-9.87 6.11l3.69 2.85A6.55 6.55 0 0 1 12 5.4z"/></svg>';
+function providerButtons(google=true){
+ if(fileEdition)return '';
+ const brand=$('footer a svg').outerHTML+'Войти через ВК';
+ return `<div class="providers">
+ ${vk?`<button class="provider vkLogin" data-account="retry" ${loginBusy?'disabled':''}>${brand}</button>`:`<a class="provider vkLogin" href="${vkEntry}" rel="noreferrer">${brand}</a>`}
+ ${google?`<button class="provider google" data-member="google">${googleMark}Войти через Google${!validClient()?'<small>Пока недоступно</small>':''}</button>`:''}</div>`;
+}
+function cloudActions(){
+ if(localEdition)return '';
+ if(account)return `<div class="accountLinks"><button class="link" data-account="sync">Синхронизация</button><button class="link" data-account="code">Личный код</button><button class="link" data-account="delete">Удалить профиль</button></div><small id="syncState">${esc(account.label)}</small>`;
+ if(personalMode())return '<button class="link" data-account="checkOnline">Проверить связь с облаком</button>';
+ return '<div class="accountLinks"><button class="link" data-account="login">Войти по коду</button><button class="link" data-account="new">Создать облачный профиль</button></div>';
+}
+function signInChoices(){
+ if(loginBusy)return message('Проверяем профиль…');
+ accountDialog('Вход в Wiki Dorama',`<div data-signin><p>${vk?'Войди через ВК, чтобы использовать своё имя и фото.':'Вход через ВК откроет мини-приложение. На сайте можно создать отдельный профиль на этом устройстве.'}</p>
+ ${providerButtons()}<button class="secondary deviceChoice" data-account="device">${icon('user')}${devicePerson?'Настроить профиль':'Создать профиль на устройстве'}</button>
+ ${cloudActions()}${page!=='profile'?'<button class="link guestContinue" data-member="library">Открыть мой профиль</button>':''}</div>`);
+}
+function guestLibrary(){
+ if(localKey===guestKey||account||!connection()||me.guestCopied)return null;
+ try{
+  const likes=decode(localStorage.getItem(guestKey)),history=JSON.parse(localStorage.getItem(guestKey+'_cinema'))?.history||{};
+  if(likes.size||Object.keys(history).length)return {likes,history};
+ }catch{}
+ return null;
+}
+function offerImport(){
+ const other=guestLibrary();if(!other)return;
+ accountDialog('Перенос из гостевого режима',`<p>В избранном гостя — ${other.likes.size}, в истории — ${Object.keys(other.history).length}. Добавить их в профиль «${esc(profileName())}»? Уже сохранённый прогресс останется без изменений. Гостевая копия сохранится.</p>
+ <div class="bar"><button class="primary" data-member="copy">Добавить в профиль</button><button class="link" data-close>Отмена</button></div>`);
+}
+function copyGuestLibrary(){
+ const other=guestLibrary();if(!other)return;
+ for(const id of other.likes)saved.add(id);
+ for(const [id,p] of Object.entries(other.history))if(/^[1-9]\d*$/.test(id)&&movie(+id)&&!me.history[id])me.history[id]=p;
+ dirty=true;
+ if(!cache())return message('Не удалось записать избранное');
+ if(vkViewer)writeVKLiked(true);
+ me.guestCopied=true;saveMe();refreshHearts();modal.close();message('Гостевые дорамы добавлены');
+}
+function profileHeader(){
+ const active=signedIn(),title=loginBusy&&!active?'Открываем профиль…':active?profileName():'Твой киномир';
+ const badge=active?providerName()+(account&&connection()?' · Облако':''):'Wiki Dorama';
+ const bio=me.bio||(!active?'Собирай любимые дорамы, следи за сериями и выбирай, что посмотреть дальше.':'');
+ return `<div class="identityHero ${active?'identified':''}">
+ ${coverView(me)}<div class="personLine">
+ ${active?`<img class="avatar" referrerpolicy="no-referrer" alt="" src="${esc(photoUrl())}">`:fox()}
+ <div><small class="profileType">${esc(badge)}</small><h2>${esc(title)}</h2>${bio?'<p>'+esc(bio)+'</p>':''}</div></div>
+ <div class="welcomeActions">
+ ${loginBusy?'<span>Проверяем вход…</span>':!active?providerButtons():''}
+ <div class="actionLine"><button ${loginBusy?'disabled':''} class="${active||fileEdition?'primary':'link'}" data-account="device">${icon('edit')}${active?'Настроить профиль':'Создать профиль на устройстве'}</button>
+ ${devicePerson&&!connection()&&!account&&!fileEdition?'<button class="glass" data-member="signin">Войти</button>':''}
+ ${(account||connection())&&!loginBusy?'<button class="glass" data-account="logout">Выйти</button>':''}</div>
+ </div></div>
+ <div class="memberDetails">
+ <div class="viewerNumbers">
+ <div><b>${saved.size}</b><span>В избранном</span></div>
+ <div><b>${me.finished.length}</b><span>Серий</span></div>
+ <div><b>${Math.floor(me.seconds/3600)} ч ${Math.floor(me.seconds/60%60)} м</b><span>В плеере</span></div>
+ <div><b>${me.coins} ${icon('snow')}</b><span>Снежинок</span></div>
+ <div class="friendship"><b>Уровень ${level()}</b><span>Дружба с Вики · ${me.xp%50}/50</span><progress class="level" max="50" value="${me.xp%50}" aria-label="Прогресс уровня"></progress></div>
+ </div>
+ <div class="accessArea">
+ ${!account?`<small>${googleViewer?'Вход через Google действует до перезагрузки. ':''}Настройки и прогресс хранятся в этом браузере.${!vk&&!active&&!fileEdition?' Вход через ВК откроет мини-приложение.':''}</small>`:''}
+ ${guestLibrary()?'<button class="link" data-member="import">Перенести гостевые дорамы</button>':''}
+ ${cloudActions()}${sessionMessage?'<small role="status">'+esc(sessionMessage)+'</small>':''}</div></div>`;
+}
+function viewerSettings(){
+ if(loginBusy)return message('Подожди завершения входа.');
+ const person=account||devicePerson;
+ const images=portraits.map((url,i)=>[url,i]);
+ if(connection()?.photo_100)images.unshift([connection().photo_100,-1]);
+ const face=images.some(([,i])=>person?.portrait===i)?person.portrait:images[0][1];
+ const prefsToggle=(name,text,check)=>`<label class="prefToggle">${text}<input type="checkbox" name="${name}" ${check?'checked':''}></label>`;
+ accountDialog(signedIn()?'Настройки профиля':'Новый профиль',`<form id="memberForm" novalidate>
+ <div class="sectionTabs">${['Профиль','Интересы','Просмотр'].map((t,i)=>`<button type="button" aria-pressed="${i===0}" data-part="${i}">${t}</button>`).join('')}</div>
+ <div class="memberParts">
+ <section>
+ <div class="miniBanner">${coverView(me)}<img referrerpolicy="no-referrer" alt="" id="facePreview" src="${esc(images.find(([,i])=>i===face)[0])}"></div>
+ <fieldset class="faces"><legend>Аватар</legend>${images.map(([url,i])=>`<label><input type="radio" name="face" value="${i}" ${face===i?'checked':''} aria-label="${i<0?'Фото профиля':'Вики '+(i+1)}"><img alt="" referrerpolicy="no-referrer" src="${esc(url)}"></label>`).join('')}</fieldset>
+ <label class="editText">Имя или ник<input required autocomplete="nickname" name="nick" placeholder="Например, Сора" maxlength="32" value="${esc(signedIn()?profileName():'')}"></label>
+ <label class="editText">О себе<textarea rows="2" name="bio" maxlength="120" placeholder="Что тебе нравится смотреть?">${esc(me.bio||'')}</textarea></label>
+ <fieldset class="faces backgrounds"><legend>Обложка</legend>${covers.map((name,i)=>`<label><input type="radio" name="cover" value="${i}" ${i===(me.cover||0)?'checked':''} aria-label="Обложка ${i+1}"><img alt="" src="assets/${name}.webp"></label>`).join('')}</fieldset>
+ </section>
+ <section hidden><h3>Любимые жанры</h3><p>Отметь несколько жанров. Они помогут Вики подобрать дорамы для раздела «Для тебя».</p>
+ <div class="genreGrid">${genres.map(g=>`<label><input type="checkbox" name="genres" value="${esc(g)}" ${preferences().includes(g)?'checked':''}><span>${esc(g)}</span></label>`).join('')}</div></section>
+ <section hidden><h3>Тема сайта</h3><div class="genreGrid">${[['auto',vk?'Как в ВК':'Системная'],['light','Светлая'],['dark','Тёмная']].map(([value,label])=>`<label><input type="radio" name="theme" value="${value}" ${me.theme===value?'checked':''}><span>${label}</span></label>`).join('')}</div>
+ <h3>Воспроизведение</h3>
+ ${prefsToggle('auto','Следующая серия автоматически',me.auto)}
+ ${prefsToggle('rotate','Смена карточек на главной',!paused)}
+ ${festival()?prefsToggle('snow','Снег на главной',snow):''}
+ <p>${account?'Настройки сохранятся в облачном профиле Wiki Dorama.':'Изменения действуют в этом браузере. Очистка данных сайта удалит локальный профиль.'}</p></section>
+ </div>
+ <div class="saveBar"><button type="button" class="link" data-close>Отмена</button><button class="primary">Сохранить</button></div>
+ </form>`);
+ const form=$('#memberForm'),tabs=form.querySelectorAll('[data-part]');
+ const select=i=>{
+  tabs.forEach((b,k)=>b.setAttribute('aria-pressed',String(i===k)));
+  Array.from($('.memberParts').children).forEach((el,k)=>el.hidden=i!==k);
+  modal.scrollTop=0;
+ };
+ tabs.forEach((b,i)=>b.onclick=()=>select(i));
+ form.onchange=e=>{
+  const field=e.target;
+  if(field.name==='face')$('#facePreview').src=field.nextElementSibling.src;
+  if(field.name==='cover')$('.miniBanner .myCover').style.backgroundImage='url("'+field.nextElementSibling.src+'")';
+ };
+ form.onsubmit=e=>{
+  e.preventDefault();
+  const data=new FormData(form),name=String(data.get('nick')||'').trim(),portrait=Number(data.get('face')),bio=String(data.get('bio')||'').trim();
+  if(!name||name!==viewerName(name)||bio.length>120||/[<>]/.test(bio)||!images.some(([,i])=>i===portrait)){
+   select(0);form.elements.nick.focus();$('#accountError').textContent='Укажи имя до 32 символов. Убери угловые скобки из имени и описания.';return;
+  }
+  if(account){
+   Object.assign(account,{name,portrait});
+  }else{
+   if(!persist('_person',{name,portrait})){$('#accountError').textContent='Не удалось сохранить профиль в браузере.';return}
+   devicePerson={name,portrait};
+  }
+  Object.assign(me,{bio,genres:data.getAll('genres').filter(x=>genres.includes(x)),cover:+data.get('cover'),theme:data.get('theme'),auto:data.has('auto')});
+  if(festival())snow=data.has('snow');
+  paused=!data.has('rotate');
+  saveMe();storeHoliday();applyLook();updateViewer();
+  modal.close();if(page!=='profile')navigate('profile');
+  message(account?'Профиль обновлён. Проверяем синхронизацию…':'Профиль сохранён');
+ };
+}
+document.addEventListener('click',e=>{
+ const action=e.target.closest('[data-member]')?.dataset.member;
+ if(action==='open')return signedIn()?navigate('profile'):signInChoices();
+ if(action==='library'){modal.close();navigate('profile');return}
+ if(action==='google')return signGoogle();
+ if(action==='signin')return signInChoices();
+ if(action==='import')return offerImport();
+ if(action==='copy')return copyGuestLibrary();
+});
+

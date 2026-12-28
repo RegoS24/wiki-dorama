@@ -36,6 +36,7 @@ function countdown(now){
  const pad=n=>String(Math.floor(n)).padStart(2,'0');
  return now.getMonth()===0&&now.getDate()<=8?'С Новым годом!':Math.floor(diff/86400000)+' д '+pad(diff/3600000%24)+':'+pad(diff/60000%60)+':'+pad(diff/1000%60);
 }
+function seriesNoun(n){return n%10===1&&n%100!==11?'серия':[2,3,4].includes(n%10)&&![12,13,14].includes(n%100)?'серии':'серий'}
 function holidayHome(){
  clearTimeout(autoTimer);clearInterval(clockTimer);
  try{
@@ -44,13 +45,22 @@ function holidayHome(){
  }catch{}
  
  return `<section class="hero" aria-roledescription="карусель" aria-label="Рекомендуем">
- ${cards.map(([img,line,accent,desc,action,attr],i)=>`<div class="slide" style="--image:url(${img})" aria-hidden="${i!==current}" ${i!==current?'inert':''}>
- <small class="tag">${i===cards.length-1?'ВЫБОР ВИКИ':'WIKI DORAMA　 /　 В ФОКУСЕ'}</small><h1>${line}</h1>
- <p>${desc}</p><div class="bar"><button class="primary" ${attr}>${icon('star')}${action}</button><button class="glass" data-lucky>Мне повезёт</button></div></div>`).join('')}
- <div class="flakes" aria-hidden="true" ${snow?'':'hidden'}>${Array.from({length:42},(_,i)=>`<i style="left:${i*37%100}%;width:${i%4+2}px;animation-duration:${6+i%7}s;animation-delay:-${(i*5.79)%13}s"></i>`).join('')}</div>
+ ${cards.map(([img,line,accent,desc,action,attr,id],i)=>{
+ const d=movie(id),blurb=d?.plot||(id?'':'Вики выберет историю под твоё настроение. Ответь на четыре коротких вопроса.');
+ return `<div class="slide" aria-hidden="${i!==current}" ${i!==current?'inert':''}>
+ <img class="keyArt" alt="" fetchpriority="${i?'low':'high'}" src="${esc(img)}">
+ <div class="slideCopy">
+ <small class="tag">${icon('glint')}${d?(festival()?'Зимний выбор':'В центре внимания'):'Выбор Вики'}</small>
+ <h1 class="${line.length>23?'longTitle':''}">${line}</h1>
+ <div class="filmFacts">${d?[d.year,d.country,d.count?d.count+' '+seriesNoun(d.count):'',d.genre].filter(Boolean).map(x=>'<span>'+esc(x)+'</span>').join(''):desc}</div>
+ <p>${esc(blurb)}</p>
+ <div class="bar"><button class="primary" ${attr}>${icon(!id?'glint':d?.videos?.length?'play':'info')}${id&&!d?.videos?.length?'Подробнее':action}</button>
+ ${d?`<button class="glass favHero" data-like="${d.id}">${icon('heart')}</button>`:'<button class="glass" data-lucky>Мне повезёт</button>'}</div>
+ </div></div>`}).join('')}
+ <div class="flakes" aria-hidden="true" ${snow?'':'hidden'}>${Array.from({length:25},(_,i)=>`<i style="left:${i*37%100}%;width:${i%4+2}px;animation-duration:${6+i%7}s;animation-delay:-${(i*5.79)%13}s"></i>`).join('')}</div>
  <button class="frost" data-snow aria-label="Снег" title="Включить или выключить снег" aria-pressed="${snow}">${icon('snow')}</button>
  <div class="controls"><button data-move="-1" aria-label="Предыдущая карточка">${icon('prev')}</button>
- ${cards.map((c,i)=>`<button data-index="${i}" aria-label="${c[1]} ${c[2]}" aria-pressed="${current===i}"></button>`).join('')}
+ ${cards.map((c,i)=>`<button data-index="${i}" aria-label="${c[1]} ${c[2]}" aria-pressed="${current===i}"><img alt="" src="${esc(c[0])}"></button>`).join('')}
  <button data-move="1" aria-label="Следующая карточка">${icon('prev')}</button><button data-pause></button></div>
  </section>
  <div class="festive">
@@ -59,7 +69,7 @@ function holidayHome(){
  <button data-globe><img src="assets/globe.webp" alt=""><span><b>Снежный шар</b><small>Предсказание</small></span></button>
  <button data-tree><img src="assets/tree.webp" alt=""><span><b>Моя ёлка</b><small id="treeCount"></small></span></button>
  </div>
- ${activities()}${clubStrip()}`;
+`;
 }
 function winterHeading(){
  return `<div class="row winterRow"><h2>${icon('snow')}Зимняя подборка</h2><button class="mix" data-mix aria-label="Сменить дорамы" title="Сменить дорамы"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h3c4 0 8 12 12 12h3m-3-3 3 3-3 3M3 18h3q2 0 4-3m4-6q2-3 4-3h3m-3-3 3 3-3 3"/></svg></button><button data-nav="winter">Все</button></div>`;

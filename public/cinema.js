@@ -38,9 +38,9 @@ function homeRows(){
  const fresh=d=>[...d.videos].sort((a,b)=>b.added-a.added)[0];
  latest.sort((a,b)=>fresh(b).added-fresh(a).added);
  return (next.length?heading('Продолжить просмотр')+rail(next,d=>progress(d).url?episodeLabel(progress(d))+' · '+clock(progress(d).time):'Смотрю'):'')+
- heading('Топ-10 недели','<button class="link" data-nav="catalog">Каталог ›</button>')+
- '<p class="note">'+(hits.length?'По открытиям за 7 дней'+(hits.length<10?' · остальные места выбрала редакция':''):'Выбор редакции · собираем первые просмотры')+'</p>'+
+ heading(hits.length>=10?'Топ-10 недели':hits.length?'Популярно сейчас':'Выбор редакции','<button class="link" data-nav="catalog">Весь каталог '+icon('prev')+'</button>')+
  rail(top,d=>hits.includes(d)?'Открытий за неделю · '+popular.find(h=>h.title===d.id).n:d.country,true)+
+ activities()+clubStrip()+
  (latest.length?heading('Новые серии')+rail(latest.slice(0,12),d=>episodeLabel(fresh(d))+' · '+fresh(d).voice):'')+
  heading('Для тебя','<button class="link" data-quiz>Дорамометр ›</button>')+
  '<p class="note">'+(saved.size||me.stars?.length||me.genres?.length||Object.keys(me.history).length||ratings.some(r=>r.mine>=4)?'По твоим вкусам, оценкам и просмотрам':'Начни с новинок или отметь любимые дорамы')+'</p>'+rail(suggest())+

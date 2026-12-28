@@ -28,13 +28,14 @@ function saveMe(){
 window.addEventListener('storage',e=>{
  if(account||e.key!==localKey+'_cinema')return;
  mergeGuest();mergeGuestHistory();rememberGuest();
+ if(!modal.open)applyLook();
  if(page==='profile'&&!modal.open)drawList();
 });
 const tasks={open:'Открой дораму',like:'Добавь в избранное',chat:'Спроси Вики',quiz:'Пройди дорамометр',gift:'Забери подарок',guess:'Угадай дораму',rate:'Оцени дораму',episode:'Посмотри серию'};
 const looks=['По сезону','Зима','Весна','Лето','Осень'];
 const decor=['⭐','🔔','🎀','🍬','🧸','💎'];
 function startProfile(){
- me={history:{},finished:[],seconds:0,auto:true,xp:0,coins:0,daily:[],cards:[],toys:[],gifts:[],look:0,theme:'auto',...local('_cinema',{})};
+ me={history:{},finished:[],seconds:0,auto:true,xp:0,coins:0,daily:[],cards:[],toys:[],gifts:[],look:0,theme:vk?'auto':'dark',...local('_cinema',{})};
  rememberGuest();applyLook();resetDay();
 }
 function resetDay(){
@@ -71,15 +72,17 @@ function awards(){
 function profileView(){
  resetDay();
  const list=visible().filter(d=>progress(d).state===tabState).sort(byTime);
- return `<section class="box account">${coverView(me)}${profileHeader()}
- <progress class="level" max="50" value="${me.xp%50}" aria-label="Прогресс уровня"></progress><div class="metrics"><b>${me.finished.length}<small>Серий</small></b><b>${Math.floor(me.seconds/3600)} ч ${Math.floor(me.seconds/60%60)} м<small>В плеере</small></b><b>${me.coins} ❄<small>Снежинок</small></b></div>
- <div class="bar"><button class="secondary" data-theme>${document.documentElement.dataset.theme==='dark'?'☀ Светлая':'☾ Тёмная'} тема</button><button class="link" data-auto-theme>Как в ВК</button><button class="link" data-posts>${personalMode()?'Мои заметки':'Мои публикации'}</button><button class="link" data-look>Образ Вики</button><button class="link" data-tree>Задания</button>${editor?'<button class="primary" data-studio>Студия редактора</button>':''}</div>
- <small>${online?'Каталог подключён':catalogChecked?'Каталог на устройстве · '+labelCount(visible().length):'Подключаюсь к каталогу…'}</small>
- ${!localEdition&&!ownerSite?'<p><a class="link" href="https://regos24.github.io/wiki-dorama/ru/" rel="noreferrer">Версия без облачного сервиса</a></p>':''}
+ return `<section class="box account">${profileHeader()}
+ <div class="profileLinks">
+ <button class="link" data-posts>${personalMode()?'Мои заметки':'Мои публикации'}</button>
+ <button class="link" data-look>Образ Вики</button><button class="link" data-tree>Задания</button>
+ ${editor?'<button class="primary" data-studio>Студия редактора</button>':''}
+ ${!localEdition&&!ownerSite?'<a class="link" href="https://regos24.github.io/wiki-dorama/ru/" rel="noreferrer">Версия для России</a>':''}
+ </div>
  ${auth.person?'<details><summary>Код для назначения редактором</summary><code>'+auth.person+'</code> <button class="link" data-code>Копировать</button></details>':''}</section>
- ${clubProfile()}${heading('Мои дорамы')}<div class="filters">${statusNames.slice(1).map((n,i)=>`<button data-tab="${i+1}" aria-pressed="${i+1===tabState}">${n}</button>`).join('')}</div>
+ ${heading('Мои дорамы')}<div class="filters">${statusNames.slice(1).map((n,i)=>`<button data-tab="${i+1}" aria-pressed="${i+1===tabState}">${n}</button>`).join('')}</div>
  ${list.length?rail(list):'<p class="hint">Выбери статус в карточке дорамы. <button data-nav="catalog" class="link">В каталог ›</button></p>'}
- ${heading('Достижения')}<div class="bar">${awards()}</div>${heading('Карточки актёров · '+me.cards.length)}${album()}`;
+ ${clubProfile()}${heading('Достижения')}<div class="bar">${awards()}</div>${heading('Карточки актёров · '+me.cards.length)}${album()}`;
 }
 function costume(){
  show(titleBar('Гардероб Вики')+'<div class="outfits">'+looks.map((n,i)=>`<button class="box" data-costume="${i}" aria-pressed="${me.look===i}"><img src="assets/season-${i?i-1:Math.floor((new Date().getMonth()+1)%12/3)}.webp" alt="">${n}</button>`).join('')+'</div>'+foxSettings()+'<button class="link" data-viki>Спросить Вики ›</button>');

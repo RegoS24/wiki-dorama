@@ -51,7 +51,7 @@ function applyData(data){
  const list=(prefs.heroes.length?prefs.heroes:defaultBanners.map(id=>({id}))).filter(h=>available(movie(h.id)));
  cards.splice(0,cards.length,...list.map(({id,image})=>{
    const d=movie(id);
-   return [image?mediaURL(image):coverHero(d),esc(d.title),'',esc([d.year,d.country,d.genre].join(' · ')),d.videos?.length?'Смотреть':'О дораме','data-open="'+id+'"'];
+   return [image?mediaURL(image):coverHero(d),esc(d.title),'',esc([d.year,d.country,d.genre].join(' · ')),d.videos?.length?'Смотреть':'О дораме','data-open="'+id+'"',id];
  }),[festival()?'assets/winter.webp':'assets/feature-1.webp','Дорамометр','','Четыре вопроса для идеального вечера','Пройти тест','data-quiz']);
  current%=cards.length;
  document.body.classList.toggle('no-event',!festival());
@@ -90,21 +90,24 @@ async function loadCatalog(quiet=false){
  if(initialLink&&!modal.open&&/^#(dorama-|viewer-|year-)/.test(location.hash))deepLink();
  initialLink=false;
 }
+function setIdentity(){
+ identity=local('_identity',null)||Array.from(crypto.getRandomValues(new Uint8Array(32)),x=>x.toString(16).padStart(2,'0')).join('');
+ persist('_identity',identity);
+ ticket=null;auth={};editor=false;
+}
 function boot(){
  document.addEventListener('error',imageFallback,true);monitorArt();
  window.addEventListener('online',()=>{retryPosters();loadCatalog(true);if(account?.pending&&!account.conflict)flushProfile().catch(()=>{})});
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)retryPosters()});
- watchAppearance();
- identity=local('_identity',null)||Array.from(crypto.getRandomValues(new Uint8Array(32)),x=>x.toString(16).padStart(2,'0')).join('');
- persist('_identity',identity);
+ watchAppearance();setIdentity();
  const initial={items:{},prefs:null,hits:[],votes:[]};
  catalogChecked=localEdition;
  try{applyData(localEdition?initial:local('_catalog',initial))}catch{applyData(initial)}
  saved=decode(JSON.stringify([...saved]));try{saved=decode(localStorage.getItem(localKey))}catch{}
  const winter=local('_winter_'+season(new Date()),{});for(const k of winter.earned||[])earned.add(k);
- loadDevicePerson();startProfile();if(devicePerson)updateViewer();navigate(location.hash.slice(1)||'home',true);
+ loadDevicePerson();startProfile();updateViewer();navigate(location.hash.slice(1)||'home',true);
  if(/^#dorama-[1-9]\d*$/.test(location.hash)&&available(movie(+location.hash.slice(8)))){deepLink();initialLink=false}
- loadSaved();loadCatalog();
+ loadCatalog();
  if(!localEdition||vk)connectProfile();
  if(!vk) $('footer').insertAdjacentHTML('beforeend','<a href="https://vk.ru/app54996619">Открыть в ВК</a>');
  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&(!modal.open||!online))loadCatalog(true)});

@@ -102,7 +102,7 @@ async function privacy(){
   const {slug}=await rpc('myCard');if(!box.isConnected||owner!==account)return;
   const sets=myLists().filter(s=>s.shared).map(({title,ids})=>({title,ids}));
   box.innerHTML=`<h3>${slug?'Открыт по ссылке':'Закрыт'}</h3>
-  <p>Зрители увидят имя «${esc(owner.name)}», аватар Вики, обложку, рамку и выбранные подборки. Ссылка появится у твоих отзывов и комментариев, в том числе старых. История и фото ВК останутся личными.</p>
+  <p>Зрители увидят имя «${esc(owner.name)}», аватар Вики, обложку, рамку и выбранные подборки. Ссылка появится у твоих отзывов и комментариев, в том числе старых. История, описание и фото из ВК или Google останутся личными.</p>
   <p><b>В публикации</b> · ${sets.map(s=>esc(s.title)+' ('+s.ids.length+')').join(', ')||'без подборок'}</p>
   <small>После правок заново нажми «Обновить публикацию». Закрытие отключит старую ссылку.</small>
   <div class="bar"><button class="primary" id="publishCard">${slug?'Обновить публикацию':'Открыть профиль'}</button>

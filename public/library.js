@@ -42,6 +42,9 @@ function retryPosters(){
 }
 function imageFallback({target:el}){
  if(el.tagName!=='IMG'||el.src.startsWith('data:'))return;
+ if(el.matches?.('#member img,.identityHero .avatar,.miniBanner img,.faces img')&&el.src.startsWith('https://')&&new URL(el.src).origin!==location.origin){
+  el.src=portraits[0];return;
+ }
  if(el.dataset.actor){
   const [,file,slug]=actorIndex.get(el.dataset.actor)||[];
   const code=slug?.match(/^(\d+)-/)?.[1];

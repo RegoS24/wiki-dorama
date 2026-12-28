@@ -84,11 +84,14 @@
 <script defer src="club.js"></script>
 <script defer src="play.js"></script>
 <script defer src="desk.js"></script>
+<script defer src="provider-config.js"></script>
+<script defer src="viewer.js"></script>
 <script defer src="app.js"></script>
 <link rel="stylesheet" media="print" onload="this.media='all'" href="cinema.css">
 <link rel="stylesheet" media="print" onload="this.media='all'" href="profile.css">
 <link rel="stylesheet" media="print" onload="this.media='all'" href="screen.css">
 <link rel="stylesheet" media="print" onload="this.media='all'" href="club.css">
+<link rel="stylesheet" media="print" onload="this.media='all'" href="theatre.css">
 </head>
 <body>
 <div id="opening" role="status"><div><svg viewBox="0 0 64 50" aria-hidden="true"><g transform="rotate(-10 32 25)"><rect x="3" y="6" width="58" height="38" rx="5" fill="#c6a9fb"/><path fill="#131634" d="M32 13l4 7.6 8.5 1.4-6.1 6 1.4 8.5-7.8-4-7.8 4 1.4-8.5-6.1-6 8.5-1.4z"/></g></svg><strong>Wiki Dorama</strong><p id="openingLine">Открываем каталог…</p>
@@ -96,7 +99,7 @@
 <noscript>Для поиска и подбора дорам включи JavaScript в браузере.</noscript></div></div>
 <script>if(window.wikiInterrupted)window.wikiLoadIssue();</script>
 <header>
-<button class="brand" data-nav="home"><img src="icon.svg" width="50" height="40" alt="">Wiki Dorama</button>
+<button class="brand" data-nav="home"><img src="icon.svg" width="50" height="40" alt=""><span>Wiki <em>Dorama</em></span></button>
 <nav aria-label="Меню">
 <button data-nav="home" data-icon="home">Главная</button>
 <button data-nav="catalog" data-icon="layers">Каталог</button>
@@ -104,9 +107,10 @@
 <button data-nav="favorites" data-icon="heart">Избранное<span id="favCount" aria-hidden="true"></span></button>
 <button data-nav="profile" data-icon="user">Профиль</button>
 </nav>
+<button class="circle search" data-nav="search" data-icon="search" aria-label="Поиск"><span>Поиск</span></button>
 <button class="circle themeBtn" data-theme aria-label="Сменить тему">◐</button>
-<button class="circle search" data-nav="search" data-icon="search" aria-label="Поиск"></button>
 <button class="fox" data-viki aria-label="Вики, помощница по дорамам"><img src="assets/viki-0.webp" alt="">Вики</button>
+<button id="member" data-member="open" data-icon="user">Войти</button>
 </header>
 <main id="main"></main>
 <footer><a href="https://vk.ru/wiki_dorama" target="_blank" rel="noopener noreferrer"><svg width="23" height="23" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M1 6h4c.5 4 2.2 6.7 4.8 7.4V6H14v4.3c2.4-.3 4.5-2.5 5.3-4.3H23c-.6 2.5-2.6 5-4.6 6.1 2.1 1 4.1 3.2 5 6.1h-4.2c-.9-2.4-2.8-4.2-5.2-4.5v4.5h-.8C5.7 18.2 1.4 13.6 1 6"/></svg>Wiki Dorama ВКонтакте</a><button id="install" hidden>Добавить в сообщество</button></footer>

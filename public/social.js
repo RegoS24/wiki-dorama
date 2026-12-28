@@ -3,8 +3,9 @@ let vkTheme='';
 function paintTheme(){
  const theme=['light','dark'].includes(me.theme)?me.theme:vkTheme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
  document.documentElement.dataset.theme=theme;
- $('meta[name=theme-color]').content=theme==='dark'?'#0c1022':'#f6f7fc';
- $('.themeBtn').textContent=theme==='dark'?'☼':'☾';
+ $('meta[name=theme-color]').content=theme==='dark'?'#0b0c14':'#f5f6fb';
+ $('.themeBtn').innerHTML=icon(theme==='dark'?'sun':'moon');
+ $('.themeBtn').title=theme==='dark'?'Светлая тема':'Тёмная тема';
 }
 function watchAppearance(){
  const apply=data=>{
@@ -90,18 +91,18 @@ function reviews(d,kind='review'){
   const editing=mode==='edit',reply=mode==='reply';
   write.innerHTML=`<form class="form" id="feedback">
   ${mode?'<b>'+(editing?'Редактирование':'Ответ · '+esc(row.author||'Зритель'))+'</b>':''}
-  <label>Имя для публикации<input name="author" required maxlength="32" autocomplete="off" value="${esc((editing&&row.author)||account?.name||'Зритель')}"></label>
+  <label>Имя для публикации<input name="author" required maxlength="32" autocomplete="off" value="${esc((editing&&row.author)||account?.name||devicePerson?.name||'Зритель')}"></label>
   <textarea name="body" required maxlength="1000" aria-label="Текст" placeholder="${reply?'Твой ответ':kind==='review'?'Что запомнилось после просмотра?':'Начни обсуждение'}">${editing?esc(row.comment):''}</textarea>
   <div class="postControls"><label class="spoilerCheck"><input name="spoiler" type="checkbox" ${editing&&row.spoiler?'checked':''}><span>Есть спойлер</span></label>
   <button class="primary" type="submit">${editing?'Сохранить':reply?'Ответить':kind==='review'?'Отправить отзыв':'Отправить комментарий'}</button>${mode?'<button type="button" class="link" data-cancel-post>Отмена</button>':''}</div>
-  <small>После проверки появятся имя, текст и оценка.${account?'':' Гостевую запись можно изменить только на этом устройстве.'}</small></form>`;
+  <small>После проверки появятся имя, текст и оценка.${account?'':' Без облачного профиля запись можно изменить в этом браузере.'}</small></form>`;
   const form=write.querySelector('form');
   if(mode)form.elements.body.focus();
   form.onsubmit=async e=>{
    e.preventDefault();const button=form.querySelector('button'),data=new FormData(form);
    button.disabled=true;
    try{
-    await rpc(editing?'revise':'feedback',{id:d.id,entry:editing?row.id:undefined,parent:reply?row.id:undefined,kind,episode:topic.value,author:data.get('author').trim(),text:data.get('body').trim(),portrait:account?.portrait||0,spoiler:data.has('spoiler')});
+    await rpc(editing?'revise':'feedback',{id:d.id,entry:editing?row.id:undefined,parent:reply?row.id:undefined,kind,episode:topic.value,author:data.get('author').trim(),text:data.get('body').trim(),portrait:Math.max(0,(account||devicePerson)?.portrait||0),spoiler:data.has('spoiler')});
     if(form.isConnected){if(reply)kind='comment';composePost();load();message('Запись отправлена на проверку')}
    }catch(err){message(err.message)}finally{button.disabled=false}
   };

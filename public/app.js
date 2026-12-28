@@ -2,6 +2,11 @@
 const $=s=>document.querySelector(s);
 const main=$('#main'), modal=$('#modal'), toast=$('#toast');
 const icons={
+ moon:'<path d="M20.7 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.7 14Z"/>',
+ sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>',
+ play:'<path fill="currentColor" stroke="none" d="M5 4a1.5 1.5 0 0 1 2.4-1.3l13 8a1.5 1.5 0 0 1 0 2.6l-13 8A1.5 1.5 0 0 1 5 20z"/>',
+ info:'<circle cx="12" cy="12" r="9.5"/><path d="M12 11v5m0-9v.4"/>',
+ edit:'<path d="m4 15-1 6 6-1L21 8l-5-5L4 15Zm9-9 5 5"/>',
  user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 7 0 0 1 16 0"/>',
  sets:'<rect x="3" y="6" width="18" height="15" rx="3"/><path d="M7 3h10"/><path d="m10 11 5 2.5-5 2.5z" fill="currentColor"/>',
  tune:'<path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/>',
@@ -21,10 +26,11 @@ function icon(key){return '<svg aria-hidden="true" viewBox="0 0 24 24" fill="non
 document.querySelectorAll('[data-icon]').forEach(el=>el.insertAdjacentHTML('afterbegin',icon(el.dataset.icon)));
 const params=new URLSearchParams(location.search);
 const appId=params.get('vk_app_id');
-const vk=window.vkBridge && appId==='54996619' ? window.vkBridge : null;
+const vk=appId==='54996619'&&window.vkBridge?.isEmbedded?.()?window.vkBridge:null;
 const init=vk?window.wikiVKReady||bridgeRequest('VKWebAppInit').then(()=>true).catch(()=>false):Promise.resolve(false);
 const key='wiki_dorama_likes_v1';
-const localKey=key+'_'+(vk?params.get('vk_user_id')||'vk':'browser');
+const guestKey=key+(vk?'_vk_guest':'_browser');
+let localKey=guestKey;
 let page='home', answers=[], picks=[], resultIndex=0, timer;
 function message(s){
  clearTimeout(timer);
@@ -37,16 +43,23 @@ function decode(s){
 }
 let saved=new Set(), dirty=false, writes=Promise.resolve();
 try{saved=decode(localStorage.getItem(localKey))}catch{}
+window.addEventListener('storage',e=>{
+ if(account||e.key!==localKey)return;
+ saved=decode(e.newValue||'[]');dirty=true;
+ if(page==='profile'||page==='favorites'||page==='home')drawList();
+ refreshHearts();
+});
 function cache(){
  if(account){queueProfile();return true}
  try{localStorage.setItem(localKey,JSON.stringify([...saved]));return true}catch{return false}
 }
 async function loadSaved(){
- if(!await init)return;
+ if(!vkViewer||!await init)return;
+ const scope=localKey;
  try{
  const r=await vk.send('VKWebAppStorageGet',{keys:[key]});
  const raw=r.keys.find(k=>k.key===key)?.value;
- if(!dirty && !account && raw){
+ if(vkViewer&&scope===localKey&&!dirty && !account && raw){
  saved=decode(raw);cache();drawList();refreshHearts();
  }
  }catch{}
@@ -59,13 +72,14 @@ function toggle(id){
  if(page==='profile'||page==='favorites'||(page==='catalog'||activeSet)&&searchState().liked)drawList();
  refreshHearts();
  message(!cached&&!vk?'Избранное доступно до закрытия страницы':saved.has(id)?'Добавлено в избранное':'Удалено из избранного');
- if(vk&&!account){
- const value=JSON.stringify([...saved]);
+ if(vk&&vkViewer&&!account)writeVKLiked(cached);
+}
+function writeVKLiked(cached){
+ const value=JSON.stringify([...saved]),scope=localKey;
  writes=writes.then(async()=>{
- if(!await init)throw Error();
- await vk.send('VKWebAppStorageSet',{key,value});
+  if(!await init||!vkViewer||scope!==localKey||account)return;
+  await vk.send('VKWebAppStorageSet',{key,value});
  }).catch(()=>message(cached?'Сохранено только на этом устройстве':'Избранное доступно до закрытия страницы'));
- }
 }
 function refreshHearts(){
  bindRails();

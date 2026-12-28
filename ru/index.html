@@ -89,6 +89,9 @@
 
 
 
+
+
+
 <script>
 (()=>{"use strict";let e;var t={};let n="u">typeof window,o=!!(n&&window.AndroidBridge),r=!!(n&&window.webkit?.messageHandlers?.VKWebAppClose),i=!!(n&&window.ReactNativeWebView&&"function"==typeof window.ReactNativeWebView.postMessage),a=n&&!o&&!r,d=a&&/(^\?|&)vk_platform=mobile_web(&|$)/.test(location.search),l=a?"message":"VKWebAppEvent",p=["VKWebAppInit","VKWebAppGetCommunityAuthToken","VKWebAppAddToCommunity","VKWebAppAddToHomeScreenInfo","VKWebAppClose","VKWebAppCopyText","VKWebAppCreateHash","VKWebAppGetUserInfo","VKWebAppSetLocation","VKWebAppSendToClient","VKWebAppGetClientVersion","VKWebAppGetPhoneNumber","VKWebAppGetEmail","VKWebAppGetGroupInfo","VKWebAppGetGeodata","VKWebAppGetCommunityToken","VKWebAppGetConfig","VKWebAppGetLaunchParams","VKWebAppSetTitle","VKWebAppGetAuthToken","VKWebAppCallAPIMethod","VKWebAppJoinGroup","VKWebAppLeaveGroup","VKWebAppAllowMessagesFromGroup","VKWebAppDenyNotifications","VKWebAppAllowNotifications","VKWebAppOpenPayForm","VKWebAppOpenApp","VKWebAppShare","VKWebAppShowWallPostBox","VKWebAppScroll","VKWebAppShowOrderBox","VKWebAppShowLeaderBoardBox","VKWebAppShowInviteBox","VKWebAppShowRequestBox","VKWebAppAddToFavorites","VKWebAppShowStoryBox","VKWebAppStorageGet","VKWebAppStorageGetKeys","VKWebAppStorageSet","VKWebAppFlashGetInfo","VKWebAppSubscribeStoryApp","VKWebAppOpenWallPost","VKWebAppCheckAllowedScopes","VKWebAppCheckBannerAd","VKWebAppHideBannerAd","VKWebAppShowBannerAd","VKWebAppCheckNativeAds","VKWebAppShowNativeAds","VKWebAppRetargetingPixel","VKWebAppConversionHit","VKWebAppShowSubscriptionBox","VKWebAppCheckSurvey","VKWebAppShowSurvey","VKWebAppScrollTop","VKWebAppScrollTopStart","VKWebAppScrollTopStop","VKWebAppShowSlidesSheet","VKWebAppTranslate","VKWebAppRecommend","VKWebAppAddToProfile","VKWebAppGetFriends",...a&&!d?["VKWebAppResizeWindow","VKWebAppAddToMenu","VKWebAppShowInstallPushBox","VKWebAppShowCommunityWidgetPreviewBox","VKWebAppCallStart","VKWebAppCallJoin","VKWebAppCallGetStatus"]:["VKWebAppShowImages"]],s=n?window.AndroidBridge:void 0,c=r?window.webkit.messageHandlers:void 0,u=a?parent:void 0;function m(e){return"u">typeof navigator&&navigator.clipboard?.writeText?navigator.clipboard.writeText(e).catch(()=>f(e)):Promise.resolve(f(e))}function f(e){if("u"<typeof document)return;let t=document.createElement("textarea");t.value=e,t.style.position="fixed",t.style.top="0",t.style.left="0",t.style.opacity="0",document.body.appendChild(t),t.focus(),t.select();try{document.execCommand("copy")}catch{}t.remove()}let b="vk-bridge-log",x=`${b}-style`;function h(e){let t=new Date(e),n=e=>String(e).padStart(2,"0");return`${n(t.getHours())}:${n(t.getMinutes())}:${n(t.getSeconds())}.${String(t.getMilliseconds()).padStart(3,"0")}`}function g(e){return e.method.startsWith("VKWebApp")}function y(e,t){if(e.method.toLowerCase().includes(t))return!0;try{return JSON.stringify(e.data).toLowerCase().includes(t)}catch{return!1}}function w(e,t){let n=t.threshold??0,o=-1,r=0,i=0,a=!1;e.addEventListener("pointerdown",n=>{n.isPrimary&&t.onStart?.(n)!==!1&&(o=n.pointerId,r=n.clientX,i=n.clientY,a=!1,e.setPointerCapture(n.pointerId),n.preventDefault())}),e.addEventListener("pointermove",e=>{if(e.pointerId===o){if(!a){if(Math.abs(e.clientX-r)<n&&Math.abs(e.clientY-i)<n)return;a=!0}t.onMove(e,e.clientX-r,e.clientY-i)}});let d=e=>{if(e.pointerId!==o)return;o=-1;let n=a;a=!1,t.onEnd?.(n)};e.addEventListener("pointerup",d),e.addEventListener("pointercancel",d)}let v=`${b}-exec-methods`,S=function(t){var n,d;let m,f,b,x,h,g=[],y=Math.random().toString(36).substring(2,5);function w(e){g.push(e)}function v(e){return o?!!(s&&"function"==typeof s[e]):r?!!(c?.[e]&&"function"==typeof c[e].postMessage):!!a&&p.includes(e)}function S(){return r||o}function A(){return a&&window.parent!==window}function $(){return S()||A()}function W(e){if(r||o)return[...g].map(t=>t.call(null,e));let t=e?.data;if(!a||!t)return;if(i&&"string"==typeof t)try{t=JSON.parse(t)}catch{}let{type:n,data:d,frameId:l}=t;if(n){if("VKWebAppSettings"===n){m=l;return}[...g].map(e=>e({detail:{type:n,data:d}}))}}i&&/(android)/i.test(navigator.userAgent)?document.addEventListener(l,W):"u">typeof window&&"addEventListener"in window&&window.addEventListener(l,W);let V=(n=function(e,n){s?.[e]?s[e](JSON.stringify(n)):c?.[e]&&"function"==typeof c[e].postMessage?c[e].postMessage?.(n):i?window.ReactNativeWebView.postMessage(JSON.stringify({handler:e,params:n})):u&&"function"==typeof u.postMessage&&u.postMessage({handler:e,params:n,type:"vk-connect",webFrameId:m,connectVersion:t},"*")},d=(e,t)=>{f?.(e,t)},b={current:0,next(){return++this.current}},x={},h={add(e,t){let n=null!=t?t:`${b.next()}_${y}`;return x[n]=e,n},resolve(e,t,n){let o=x[e];o&&(n(t)?o.resolve(t):o.reject(t),x[e]=null)}},w(e=>{if(e.detail?.data&&"object"==typeof e.detail.data&&"request_id"in e.detail.data){let{request_id:t,...n}=e.detail.data;t&&h.resolve(t,n,e=>!("error_type"in e))}}),function(e,t={}){return new Promise((o,r)=>{let i=h.add({resolve:o,reject:r},t.request_id),a={...t,request_id:i};d?.(e,a),n(e,a)})});async function K(t){if(o||r)return v(t);if(e)return e.has(t);try{let t=await V("SetSupportedHandlers");e=new Set(t.supportedHandlers)}catch(t){e=new Set(["VKWebAppInit"])}return e.has(t)}return w(t=>{t.detail&&"SetSupportedHandlers"===t.detail.type&&(e=new Set(t.detail.data.supportedHandlers))}),{send:V,sendPromise:V,subscribe:w,unsubscribe:function(e){let t=g.indexOf(e);t>-1&&g.splice(t,1)},supports:function(e){return console.warn("bridge.supports method is deprecated. Use bridge.supportsAsync instead."),v(e)},supportsAsync:K,isWebView:S,isIframe:A,isEmbedded:$,isStandalone:function(){return!$()},__setOnSend(e){f=e}}}("3.1.0");!function(e){let t,n,o;if(!function(){try{if("u">typeof localStorage&&"1"===localStorage.getItem("vk-bridge-log"))return!0;if("u">typeof location){let e=new URLSearchParams(location.hash.replace(/^#/,""));if("1"===e.get("vk_log"))return!0;let t=new URLSearchParams(location.search);if("1"===t.get("vk_log"))return!0}}catch{}return!1}()||"u"<typeof window)return;let r=(t=[],n=(e,n)=>{t.push({id:0,dir:"out",method:String(e??""),data:n,ts:Date.now(),requestId:n?.request_id})},o=e=>{let n=e?.detail?.data;t.push({id:0,dir:"in",method:String(e?.detail?.type??""),data:n,ts:Date.now(),requestId:function(e){if(e&&"object"==typeof e&&"request_id"in e){let t=e.request_id;return null!=t?t:void 0}}(n)})},e.__setOnSend?.(n),e.subscribe(o),{pending:t,incomingListener:o,onSend:n});!function(e,t){e.__setOnSend?.(void 0),e.unsubscribe?.(t.incomingListener);let n=function(e={}){let t=e.maxSize??500,n=[],o=0,r=new Set;function i(){for(let e of r)try{e()}catch{}}return{maxSize:t,push(e){let r={id:((o+=1)>0x7fffffff&&(o=1),o),...e};n.push(r),n.length>t&&n.splice(0,n.length-t),i()},all:()=>n.slice(),filter(e){let t=e.trim().toLowerCase();return t?n.filter(e=>{if(e.method.toLowerCase().includes(t))return!0;try{return JSON.stringify(e.data).toLowerCase().includes(t)}catch{return!1}}):n.slice()},clear(){n.length=0,i()},getById:e=>n.find(t=>t.id===e)??null,serialize(e){try{return JSON.stringify(e,null,2)}catch{return JSON.stringify(e.map(e=>({...e,data:"[unserializable]"})),null,2)}},onChange:e=>(r.add(e),()=>r.delete(e))}}({maxSize:500});for(let e of t.pending)n.push({dir:e.dir,method:e.method,data:e.data,ts:e.ts,requestId:e.requestId});e.__setOnSend?.((e,t)=>{n.push({dir:"out",method:String(e??""),data:t,ts:Date.now(),requestId:t?.request_id})}),e.subscribe(e=>{let t=e?.detail?.data;n.push({dir:"in",method:String(e?.detail?.type??""),data:t,ts:Date.now(),requestId:function(e){if(e&&"object"==typeof e&&"request_id"in e){let t=e.request_id;return null!=t?t:void 0}}(t)})});let o=null;try{o=function(e,t){let n,o;if("u"<typeof document)return{show(){},hide(){}};!function(){if("u"<typeof document||document.getElementById(x))return;let e=document.createElement("style");e.id=x,e.textContent=`
 .${b}-root{all:initial;position:fixed;z-index:2147483647;right:12px;bottom:12px;
@@ -881,6 +884,317 @@ dialog>.close{position:sticky;float:right;top:0;right:auto;margin:0 0 -40px -40p
 #dailyGuide input[type=date],#dailyGuide select{width:auto;flex:1 0 156px}
 @media(max-width:545px){#dailyGuide :is(input[type=date],select,button){width:100%;flex-basis:100%}}
 
+
+/* Wiki Dorama — кинотеатр */
+html[data-theme=dark][data-season]{color-scheme:dark;--bg:#0b0c14;--panel:#161823;--muted:#a9acbf;--ink:#f7f6fc;--stroke:#2a2d3e;--lilac:#c2a8ff;--wash:#212434;--chip:#27283a}
+html[data-theme=light]{--bg:#f5f6fb;--panel:white;--muted:#5e637a;--ink:#161829;--stroke:#dddfea;--lilac:#6840b0;--wash:#e9e9f4;--chip:#e0d9fa}
+body{--inset:max(4%,(100% - 1440px)/2);background:var(--bg);color:var(--ink);font-weight:500;letter-spacing:-.012em}
+html[data-theme] body>header{height:82px;gap:14px;align-items:center;justify-content:flex-start;background:var(--bg);z-index:12}
+.brand{font-size:clamp(20px,1.9vw,29px);letter-spacing:-.06em;gap:.32em;white-space:nowrap;line-height:1.13}
+.brand em{font-style:normal;color:var(--lilac)}
+.brand img{width:1.65em;transform:rotate(-4deg)}
+header nav{margin-left:clamp(8px,2.4vw,48px);gap:clamp(13px,2.1vw,38px)}
+header nav button{min-height:42px;font-size:clamp(14px,1.16vw,17px);font-weight:600;letter-spacing:-.012em}
+html[data-theme] header nav button:not([aria-current]){color:var(--muted)}
+html[data-theme] header nav button:hover{color:var(--ink)}
+header nav button[aria-current]:after{inset:auto 0 0;height:2px;background:var(--lilac)}
+header .circle,.fox,#member{flex:none}
+html[data-theme] header .circle,html[data-theme] header #member{margin:0;width:40px;height:40px;border-radius:22px;border:0;background:transparent;color:var(--ink);font-size:16px}
+html[data-theme] header .search{margin-left:auto;aspect-ratio:auto;background:var(--panel);border:1px solid var(--stroke);width:clamp(110px,11vw,190px);justify-content:flex-start;color:var(--muted);padding:0 15px;font-size:14px}
+html[data-theme] header .search:hover,html[data-theme] header .themeBtn:hover{background:var(--wash);color:var(--ink)}
+html[data-theme] header #member{font-weight:750;width:auto;gap:8px;font-size:14px;padding:0 17px;background:var(--ink);color:var(--bg)}
+html[data-theme] header #member:hover{background:var(--lilac)}
+html[data-theme] header #member.hasMember{padding:3px 14px 3px 3px;border:1px solid var(--stroke);background:var(--panel);color:var(--ink)}
+#member img{height:32px;width:32px;border-radius:50%;object-fit:cover;background:var(--wash)}
+#member span{display:block;max-width:95px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#member:disabled{opacity:.68}
+body[data-fox=top] header .fox{padding:0;height:44px;width:44px;background:transparent;font-size:0}
+body[data-fox=top] header .fox .mascot{width:46px}
+@media(min-width:691px){
+ header nav button svg,header nav [data-nav=profile]{display:none}
+}
+@media(max-width:1090px){
+ html[data-theme] body>header{height:72px;gap:9px}
+ header nav{margin-left:10px;gap:15px}
+ html[data-theme] header .search{width:38px;border:0;padding:0;background:transparent;justify-content:center;font-size:16px}
+ header .search span,#member.hasMember span{display:none}
+ html[data-theme] header #member.hasMember{padding:3px}
+}
+@media(min-width:691px) and (max-width:870px){
+ html[data-theme] body>header{gap:4px}header nav{gap:12px;margin-left:10px}header nav button{font-size:13px}
+ html[data-theme] header #member{padding:0 12px}
+ #member>svg{display:none}
+ body[data-fox=top] header .fox{width:36px}
+ body[data-fox=top] header .fox .mascot{width:40px}
+ .brand{font-size:18px}
+}
+@media(max-width:690px){
+ html[data-theme] body>header{height:66px;gap:6px}
+ header nav{margin:0;gap:0}
+ header nav button{font-size:clamp(10px,2.6vw,13px);padding:4px 0;gap:4px}
+ header nav button svg{width:22px;height:22px}
+ html[data-theme] header #member{height:36px;font-size:13px;padding:0 13px}
+ #member>svg{display:none}
+ html[data-theme] header .circle{width:34px;height:38px}
+ body[data-fox=top] header .fox{width:35px}
+ body[data-fox=top] header .fox .mascot{width:39px}
+ .brand{font-size:clamp(17px,4.7vw,21px)}
+}
+@media(max-width:379px){
+ html[data-theme] body>header{gap:3px}
+ html[data-theme] header #member{padding:0 10px}
+ .brand{font-size:16px}.brand img{width:24px}
+}
+.hero{padding:0;display:grid;grid-template-columns:minmax(0,1fr);justify-content:stretch;align-items:stretch;text-align:left;background:#101322;min-height:0;border-radius:25px;outline:0;box-shadow:none}
+.hero .slide{position:relative;isolation:isolate;overflow:hidden;background:none;display:flex;align-items:flex-start;justify-content:center;padding:clamp(46px,4.35vw,73px) 5%;min-height:clamp(394px,33vw,512px);text-align:left}
+.keyArt,.hero .slide:before{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+.keyArt{object-fit:cover;object-position:77% 40%}
+.hero .slide:before{content:'';z-index:-1;background:linear-gradient(90deg,rgba(8,10,24,.94),rgba(10,12,26,.76) 28%,rgba(10,10,27,.27) 53%,transparent 72%),linear-gradient(0deg,#08091699,transparent 37%)}
+.slideCopy{width:54%;max-width:655px}
+html[data-theme] .hero .tag{display:inline-flex;align-items:center;gap:9px;padding:0;margin:0 0 17px;border:none;background:none;color:#dac6ff;letter-spacing:.15em;font-size:11px;text-transform:uppercase;line-height:1.2}
+.hero .tag svg{width:19px;height:19px}
+.hero .slide h1{max-width:100%;font-size:clamp(44px,5.1vw,80px);letter-spacing:-.052em;line-height:1.04;font-weight:800;text-shadow:none;text-wrap:balance;color:#fff}
+.hero .slide h1.longTitle{font-size:clamp(29px,3vw,48px)}
+.filmFacts{display:flex;align-items:center;flex-wrap:wrap;gap:4px 11px;color:#f5ecff;font-size:clamp(13px,1.1vw,16px);font-weight:650;margin-top:18px}
+.filmFacts span+span:before{content:'';display:inline-block;width:4px;height:4px;vertical-align:middle;border-radius:100%;margin-right:11px;background:#d1bbee}
+.hero .slide p{font-size:clamp(14px,1.19vw,18px);line-height:1.6;letter-spacing:0;color:#e3e1ee;max-width:min(95%,495px);margin:14px 0 27px;display:-webkit-box;overflow:hidden;-webkit-line-clamp:3;-webkit-box-orient:vertical;text-shadow:none}
+.hero .bar{margin:0;gap:11px}
+html[data-theme] .hero .bar button,.identityHero .actionLine button{padding:0 25px;gap:9px;font-size:16px;min-height:48px;border-radius:24px;font-weight:750}
+html[data-theme] .hero .primary,.identityHero .primary{background:#d3bcff;color:#1b112e}
+html[data-theme] .hero .primary:hover,.identityHero .primary:hover{background:#eadfff;transform:translateY(-2px)}
+html[data-theme] .hero .bar .glass{background:#ffffff1a;border:1px solid #ffffff47;backdrop-filter:blur(12px);color:#fff}
+html[data-theme] .hero .bar .favHero{width:48px;padding:0}
+html[data-theme] .hero .bar .favHero:hover{background:#ffffff38}
+.favHero[aria-pressed=true] svg{fill:#ff7f9f;color:#ff7f9f}
+.hero .controls{right:3.1%;bottom:7.8%;gap:8px;backdrop-filter:none;background:transparent;border:0;padding:0}
+.hero .controls [data-index]{width:clamp(56px,5.2vw,85px);height:clamp(36px,3.3vw,52px);border:2px solid transparent;border-radius:10px;overflow:hidden;padding:0;opacity:.73;box-shadow:0 3px 14px #08091855;transition:opacity .22s,transform .25s,border-color .25s}
+.hero .controls [data-index] img{width:100%;height:100%;object-fit:cover;object-position:91% center}
+.hero .controls [data-index]:before{display:none}
+.hero .controls [data-index]:hover,.hero .controls [data-index][aria-pressed=true]{border-color:white;opacity:1;transform:translateY(-3px)}
+.hero .controls :is([data-move],[data-pause]),html[data-theme] .hero .frost{backdrop-filter:blur(12px);background:#12142177;border:1px solid #fff4;color:white;width:38px;height:38px}
+.hero .controls :is([data-move],[data-pause]):hover,html[data-theme] .hero .frost:hover{background:#6e599c99}
+.hero .frost{top:6%;right:3.1%}
+.hero [data-pause] svg{padding:0;border:none;width:15px}
+.hero .flakes{opacity:.58}
+.hero+.festive{background:linear-gradient(100deg,#191932,#28223f 55%,#191b32);border:1px solid #ffffff12;margin:14px 0 0;padding:9px 0;border-radius:18px}
+html[data-theme=light] .hero+.festive{background:linear-gradient(100deg,#ede9fa,#e6def7 60%,#ebeafa);border-color:#e4def1;color:var(--ink)}
+html[data-theme=light] .festive small{color:#68479a}
+html[data-theme=light] .festive button:before{background:#685cab30}
+.hero+.festive img{height:56px;width:56px;object-fit:contain;transition:transform .28s}
+.hero+.festive b{font-size:clamp(14px,1.16vw,17px)}
+.hero+.festive small{font-size:13px}
+.hero+.festive button:hover img{transform:translateY(-3px) rotate(5deg)}
+.row{margin:32px 0 15px}
+.row h2{font-size:clamp(22px,2.1vw,32px);letter-spacing:-.04em}
+.row button{font-size:15px;gap:6px}
+.row button[data-nav=catalog] svg{transform:rotate(180deg);height:16px}
+.row h1{font-size:clamp(30px,3vw,48px)}
+.shelfRail .rail.ranked{--cols:6}
+.shelfRail .ranked button{padding-left:0}
+.shelfRail .rail.ranked strong,.shelfRail .rail.ranked button:last-child strong{position:absolute;bottom:auto;left:8px;top:8px;display:grid;place-items:center;z-index:1;min-width:32px;height:31px;border-radius:9px;padding:0 6px;font-size:16px;line-height:1;letter-spacing:-.03em;color:white;-webkit-text-stroke:0;background:#12101ec9;backdrop-filter:blur(16px);font-weight:800}
+.shelfRail .rail.ranked button:first-child strong{background:#ffdf9a;color:#402714}
+.rail img,.poster span,.shelf{border-radius:16px}
+.shelfRail .rail b{min-height:0;margin-top:11px;letter-spacing:-.02em}
+.rail small,.poster small,.note,.hint{color:var(--muted)}
+html[data-theme=dark] :is(.field,.sort,.sort select,.filters button:not([aria-pressed=true]),.secondary,.answer){background:var(--panel);color:var(--ink);border-color:var(--stroke)}
+html[data-theme=dark] :is(.field,.filters button:not([aria-pressed=true]),.secondary,.answer):hover{background:var(--wash)}
+html[data-theme=dark] :is(dialog,.write){background:var(--panel);border-color:var(--stroke)}
+@media(max-width:1160px){.shelfRail .rail.ranked{--cols:5}}
+@media(max-width:1000px){
+ .hero .slide{padding:42px 4.5% 90px;min-height:382px}
+ .hero .slide p{margin:10px 0 19px}
+ .slideCopy{width:60%}
+ .hero .controls{bottom:18px}
+ .shelfRail .rail.ranked{--cols:4}
+}
+@media(max-width:690px){
+ .hero{border-radius:20px}
+ .hero .slide{padding:clamp(178px,44vw,275px) 5% 60px;justify-content:flex-end;align-items:center;min-height:clamp(400px,105vw,540px)}
+ .hero .slide:before{background:linear-gradient(0deg,#111422 0%,#111422 39%,#11142296 56%,transparent 82%)}
+ .hero .slide .keyArt{height:68%;object-position:88% 30%}
+ .hero .slide:first-child .keyArt{object-position:93% 30%}
+ .hero .slide .slideCopy{width:100%}
+ .hero .slide h1{font-size:clamp(32px,8.5vw,47px)}
+ .hero .slide h1.longTitle{font-size:clamp(21px,5.6vw,30px)}
+ html[data-theme] .hero .tag{margin-bottom:8px;font-size:10px}
+ .hero .slide p{font-size:13px;-webkit-line-clamp:2;margin:9px 0 16px;line-height:1.48}
+ .hero .filmFacts{font-size:12px;gap:3px 7px;margin-top:9px}
+ .filmFacts span+span:before{margin-right:7px}
+ html[data-theme] .hero .bar button{font-size:14px;min-height:42px;padding:0 20px}
+ html[data-theme] .hero .bar .favHero{width:42px}
+ .hero .controls{inset:auto auto 9px 5%;gap:2px;transform:none}
+ .hero .controls [data-index]{height:40px;width:24px;border:0;box-shadow:none;background:transparent}
+ .hero .controls [data-index] img{display:none}
+ .hero .controls [data-index]:before{display:block}
+ .hero .controls [data-index][aria-pressed=true],.hero .controls [data-index]:hover{transform:none}
+ html[data-theme] .hero .controls [aria-pressed=true]:before{background:#d3bcff}
+ .hero .controls :is([data-move],[data-pause]){background:none;border:0;backdrop-filter:none}
+ .hero .frost{right:14px;top:14px}
+ .hero+.festive{gap:8px 0;padding:10px 0;margin-top:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .hero+.festive>*{padding-left:6%;gap:6px}
+ .hero+.festive img{width:clamp(31px,9vw,45px);height:42px}
+ .hero+.festive b{font-size:clamp(11px,3.1vw,15px)}
+ .hero+.festive small{font-size:clamp(10px,2.82vw,13px)}
+ .row{margin:21px 0 10px}.row h2{font-size:clamp(18px,5vw,24px)}
+ .row button{font-size:13px}.shelfRail .rail.ranked{--cols:3}
+ .shelfRail .rail b{font-size:14px;margin-top:8px}
+}
+@media(max-width:490px){.shelfRail .rail.ranked{--cols:2}}
+
+/* Личный кабинет */
+body[data-view=profile] #main>.inner{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
+html[data-theme] .box.account{padding:0;border:1px solid var(--stroke);border-radius:24px;overflow:hidden;background:var(--panel)}
+.identityHero{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:clamp(240px,22vw,330px);padding:44px 5%;color:white;background:#101222}
+.identityHero .myCover,.identityHero:after{position:absolute;inset:0;z-index:-2;height:100%;margin:0;border-radius:0;background-position:74% 40%}
+.identityHero:after{content:'';z-index:-1;background:linear-gradient(95deg,#0d0e1cea,#1511259c 45%,#21163530 67%,#10122699),linear-gradient(0deg,#100f20a8,transparent 71%)}
+.identityHero .myCover+.personLine,.identityHero .myCover+.personLine>div{align-items:center;padding:0}
+.identityHero .personLine{gap:24px;max-width:60%;min-width:0}
+.identityHero .myCover+.personLine :is(.avatar,.mascot){width:clamp(85px,9vw,140px);flex:none;background:#d3bcff22;backdrop-filter:blur(10px);border:3px solid #fff9}
+html[data-theme] .identityHero .profileType{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#dbc6ff;font-weight:800}
+.identityHero .personLine h2{color:white;font-weight:800;letter-spacing:-.05em;line-height:1.12;font-size:clamp(32px,3.2vw,52px);margin:6px 0}
+.identityHero .personLine p{color:#e0e1ee;line-height:1.55;font-size:15px;max-width:420px;margin-top:12px}
+.welcomeActions{flex:none;display:grid;gap:9px;justify-items:stretch;max-width:100%}
+.providers{display:grid;gap:10px}
+.provider,.deviceChoice{display:flex;width:100%;gap:11px;justify-content:center;align-items:center;border:1px solid transparent;letter-spacing:-.01em;font-size:15px;font-weight:750;border-radius:15px;min-height:50px;padding:12px 20px;transition:opacity .2s}
+.provider svg{height:22px;width:22px}
+.provider.vkLogin{background:#087df7;color:white}
+.provider.google{background:#fff;color:#202124;border:1px solid #dadce0}
+html[data-theme] .provider.google small{display:block;color:#65657b;font-size:11px;font-weight:600;letter-spacing:0;border-left:1px solid #dddde7;padding-left:9px}
+.provider:hover{opacity:.9}.deviceChoice,.returnBtn{margin-top:12px}
+#googleButton{display:grid;justify-items:center;gap:10px;margin:18px 0}
+.actionLine,.accountLinks,.profileLinks{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap}
+html[data-theme] .identityHero .link{color:#f5edff;padding:0 6px;font-size:14px;min-height:40px}
+.identityHero .actionLine button{padding-inline:19px;font-size:14px}
+.identityHero .actionLine button.glass{border:1px solid #ffffff50;background:#110d22a1;color:#fff}
+.memberDetails{padding:26px 4% 0}
+.viewerNumbers{display:grid;grid-template-columns:repeat(4,1fr) 1.4fr;align-items:center;gap:0}
+.viewerNumbers>div{padding-inline:clamp(10px,2.4vw,36px);border-left:1px solid var(--stroke)}
+.viewerNumbers>div:first-child{padding-left:0;border:0}
+.viewerNumbers>div:last-child{padding-right:0}
+.viewerNumbers b,.viewerNumbers span{display:flex;align-items:center;gap:6px;line-height:1.25}
+.viewerNumbers b{font-size:clamp(20px,1.9vw,30px);letter-spacing:-.044em}
+.viewerNumbers b svg{color:var(--lilac);width:20px}
+.viewerNumbers span{margin-top:6px;color:var(--muted);font-size:14px}
+.viewerNumbers .level{margin:11px 0 0}
+.viewerNumbers .friendship b{font-size:17px}
+.account .accessArea{margin:20px 0 0;padding:12px 0;border-top:1px solid var(--stroke);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:5px 15px}
+.account .accessArea small{color:var(--muted);font-size:13px;font-weight:500;line-height:1.55}
+.accessArea button,.accountLinks .link,.profileLinks .link{font-size:14px}
+.accountLinks{gap:0 18px}
+.passport .accountLinks{margin-top:12px}
+.profileLinks{padding:5px 4%;gap:0 25px;justify-content:flex-start}
+.profileLinks a{display:inline-flex;align-items:center}
+.account details{padding:0 4% 14px}
+dialog:has(.passport){width:min(94%,510px);border-radius:25px;padding:29px;scrollbar-width:thin}
+dialog:has(#memberForm){width:min(94%,565px);padding-bottom:10px;max-height:92dvh}
+.passport #modal-title{letter-spacing:-.04em;font-size:26px}
+.passport #accountError:not(:empty){border-radius:10px;padding:10px;margin:4px 0;background:#b52f511f;position:sticky;bottom:60px;color:var(--ink);font-weight:700}
+.sectionTabs{padding:4px;display:grid;grid-template-columns:repeat(3,1fr);background:var(--wash);gap:3px;border-radius:15px;margin:20px 0}
+.sectionTabs button{border-radius:12px;font-size:14px;padding:9px 5px;color:var(--muted);font-weight:700}
+.sectionTabs button[aria-pressed=true]{color:var(--ink);background:var(--panel);box-shadow:0 2px 6px #0001}
+.miniBanner{position:relative;margin:0 0 25px}
+.miniBanner .myCover{height:104px;margin:0;border-radius:15px}
+.miniBanner img{position:absolute;bottom:-16px;left:17px;width:73px;height:73px;border-radius:50%;object-fit:cover;background:var(--wash);border:3px solid var(--panel)}
+#memberForm .faces{grid-template-columns:repeat(7,minmax(0,1fr));gap:7px;margin:14px 0}
+#memberForm .faces img{display:block}
+#memberForm .faces legend,.editText,#memberForm h3{display:block;font-weight:700;color:var(--ink);font-size:14px;margin-bottom:8px}
+#memberForm .faces.backgrounds{grid-template-columns:repeat(4,1fr)}
+.faces.backgrounds img{aspect-ratio:1.8;object-position:88% 40%;border-radius:12px;padding:2px}
+html[data-theme] .editText :is(input,textarea){display:block;font:500 15px/1.45 Manrope,Arial,sans-serif;background:var(--wash);border-radius:12px;border:1px solid var(--stroke);color:var(--ink);margin:7px 0 13px;width:100%;resize:vertical;padding:10px 13px}
+#memberForm .genreGrid{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 22px}
+.genreGrid label{cursor:pointer;position:relative}
+.genreGrid input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.genreGrid span{display:block;padding:9px 13px;border:1px solid var(--stroke);border-radius:20px;font-size:14px;font-weight:600}
+.genreGrid input:checked+span{background:var(--chip);border-color:var(--lilac);color:var(--lilac)}
+.genreGrid input:focus-visible+span{outline:2px solid var(--lilac)}
+.prefToggle{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 0;border-bottom:1px solid var(--stroke);font-size:14px;cursor:pointer}
+.prefToggle input[type=checkbox]{appearance:none;flex:none;width:44px;height:26px;padding:3px;border-radius:18px;background:var(--muted);cursor:pointer}
+.prefToggle input:before{content:'';display:block;width:20px;height:20px;border-radius:50%;background:white;transition:transform .23s}
+.prefToggle input:checked{background:#8155cb}
+.prefToggle input:checked:before{transform:translateX(18px)}
+.saveBar{display:flex;gap:24px;align-items:center;justify-content:flex-end;position:sticky;bottom:-10px;background:var(--panel);border-top:1px solid var(--stroke);padding:12px 0 14px;z-index:2}
+.saveBar .primary{padding:11px 24px;font-size:16px}
+@media(max-width:980px){
+ .identityHero{padding:30px 4%;gap:18px}
+ .identityHero .personLine{gap:15px;max-width:52%}
+ .identityHero .myCover+.personLine :is(.avatar,.mascot){width:82px}
+ .identityHero .personLine p{font-size:14px}
+ .welcomeActions{max-width:46%}
+ .identityHero .providers .provider{padding-inline:12px;font-size:14px}
+ .viewerNumbers>div{padding-inline:13px}
+}
+@media(max-width:740px){
+ .box.account .identityHero{display:grid;grid-template-columns:100%;justify-content:start;padding:70px 5% 16px;gap:18px}
+ .identityHero .myCover{background-position:78% top;background-repeat:no-repeat;background-size:auto 78%}
+ .identityHero:after{background:linear-gradient(#15152411 0,#1112229c 34%,#141527 74%),linear-gradient(90deg,#14152790,transparent 80%)}
+ .identityHero .personLine,.welcomeActions{max-width:100%}
+ .identityHero .personLine h2{font-size:27px}
+ .identityHero .personLine p{font-size:13px;margin-top:8px}
+ .identityHero .myCover+.personLine :is(.avatar,.mascot){width:67px}
+ .identityHero .actionLine button{font-size:13px;min-height:41px;padding:0 14px}
+ .identityHero .providers .provider,.passport .provider,.deviceChoice{min-height:46px;font-size:14px;border-radius:13px;padding:10px;gap:7px}
+ .viewerNumbers{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:16px}
+ .viewerNumbers b{font-size:17px}
+ .viewerNumbers span{font-size:11px;margin-top:4px}
+ .viewerNumbers>div{padding-inline:7px}
+ .viewerNumbers>div.friendship{grid-column:1/-1;border:0;padding:0}
+ .viewerNumbers .friendship b{font-size:15px;float:right}
+ .viewerNumbers .friendship span{font-size:13px}
+ .viewerNumbers .level{clear:both}
+ .memberDetails{padding-top:17px}
+ .account .accessArea{margin-top:16px}
+ .profileLinks{gap:0 15px}.profileLinks button.link,.accountLinks button.link{font-size:13px}
+ dialog:has(.passport){padding:20px 17px}
+ .passport #modal-title{font-size:22px}
+ .sectionTabs{margin:14px 0}.sectionTabs button{font-size:13px}
+ .miniBanner .myCover{height:90px}
+ #memberForm .faces{gap:4px}
+ .saveBar{bottom:-10px}
+ html[data-theme] .editText :is(input,textarea){font-size:16px}
+}
+@media(max-width:410px){
+ .provider.google{flex-wrap:wrap}
+ html[data-theme] .provider.google small{border:0;padding:0;font-size:10px}
+ .viewerNumbers b{font-size:15px}
+ .viewerNumbers span{font-size:10px}
+ .viewerNumbers b svg{width:15px}
+ .viewerNumbers>div{padding-inline:5px}
+ .viewerNumbers>div:nth-child(3){padding-right:1px}
+}
+
+html[data-theme=light] .hero+.festive #ticks{color:#694192}
+html[data-theme=light] #list .filters button[aria-pressed=true]{color:white;background:#6645a7;border-color:#6645a7}
+html[data-theme] #list .filters button:not([aria-pressed=true]){color:var(--ink);border-color:var(--stroke)}
+html[data-theme] .guestContinue{display:flex;width:100%;margin-top:5px;border-top:1px solid var(--stroke);padding-top:10px}
+html[data-theme] .identityHero .actionLine button.primary{background:#d7c3ff;color:#271742}
+.hero .slideCopy .bar{justify-content:flex-start}
+@media(min-width:741px){
+ .identityHero{justify-content:center;flex-direction:column;align-items:flex-start;gap:21px;padding-block:36px}
+ .identityHero .personLine{max-width:min(63%,755px);gap:20px}
+ .identityHero .welcomeActions{max-width:none;gap:6px;justify-items:start}
+ .identityHero .providers{display:flex;flex-wrap:wrap}
+ .identityHero .provider{width:auto}
+ .identityHero.identified .welcomeActions{padding-left:calc(clamp(85px,9vw,140px) + 20px)}
+ .identityHero.identified .personLine{align-items:flex-end}
+ .identityHero .myCover{background-position:78% 38%}
+}
+@media(min-width:741px) and (max-width:980px){
+ .identityHero.identified .welcomeActions{padding-left:102px}
+ .identityHero .personLine{max-width:70%}
+ .identityHero .actionLine button{padding-inline:14px}
+}
+@media(min-width:871px) and (max-width:1090px){
+ header nav{gap:12px}
+}
+@media(min-width:871px){
+ header nav [data-nav=profile]{display:inline-flex}
+}
+@media(max-width:690px){
+ .identityHero .personLine{align-items:center}
+ .identityHero .myCover{background-position:87% top}
+ .hero .slide .bar button{height:42px}
+ .hero .slide h1.longTitle{font-size:clamp(20px,5.5vw,29px)}
+}
 </style></head>
 <body>
 <div id="opening" role="status"><div><svg viewBox="0 0 64 50" aria-hidden="true"><g transform="rotate(-10 32 25)"><rect x="3" y="6" width="58" height="38" rx="5" fill="#c6a9fb"/><path fill="#131634" d="M32 13l4 7.6 8.5 1.4-6.1 6 1.4 8.5-7.8-4-7.8 4 1.4-8.5-6.1-6 8.5-1.4z"/></g></svg><strong>Wiki Dorama</strong><p id="openingLine">Открываем каталог…</p>
@@ -888,7 +1202,7 @@ dialog>.close{position:sticky;float:right;top:0;right:auto;margin:0 0 -40px -40p
 <noscript>Для поиска и подбора дорам включи JavaScript в браузере.</noscript></div></div>
 <script>if(window.wikiInterrupted)window.wikiLoadIssue();</script>
 <header>
-<button class="brand" data-nav="home"><img src="icon.svg" width="50" height="40" alt="">Wiki Dorama</button>
+<button class="brand" data-nav="home"><img src="icon.svg" width="50" height="40" alt=""><span>Wiki <em>Dorama</em></span></button>
 <nav aria-label="Меню">
 <button data-nav="home" data-icon="home">Главная</button>
 <button data-nav="catalog" data-icon="layers">Каталог</button>
@@ -896,9 +1210,10 @@ dialog>.close{position:sticky;float:right;top:0;right:auto;margin:0 0 -40px -40p
 <button data-nav="favorites" data-icon="heart">Избранное<span id="favCount" aria-hidden="true"></span></button>
 <button data-nav="profile" data-icon="user">Профиль</button>
 </nav>
+<button class="circle search" data-nav="search" data-icon="search" aria-label="Поиск"><span>Поиск</span></button>
 <button class="circle themeBtn" data-theme aria-label="Сменить тему">◐</button>
-<button class="circle search" data-nav="search" data-icon="search" aria-label="Поиск"></button>
 <button class="fox" data-viki aria-label="Вики, помощница по дорамам"><img src="assets/viki-0.webp" alt="">Вики</button>
+<button id="member" data-member="open" data-icon="user">Войти</button>
 </header>
 <main id="main"></main>
 <footer><a href="https://vk.ru/wiki_dorama" target="_blank" rel="noopener noreferrer"><svg width="23" height="23" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M1 6h4c.5 4 2.2 6.7 4.8 7.4V6H14v4.3c2.4-.3 4.5-2.5 5.3-4.3H23c-.6 2.5-2.6 5-4.6 6.1 2.1 1 4.1 3.2 5 6.1h-4.2c-.9-2.4-2.8-4.2-5.2-4.5v4.5h-.8C5.7 18.2 1.4 13.6 1 6"/></svg>Wiki Dorama ВКонтакте</a><button id="install" hidden>Добавить в сообщество</button></footer>
@@ -7383,6 +7698,9 @@ function retryPosters(){
 }
 function imageFallback({target:el}){
  if(el.tagName!=='IMG'||el.src.startsWith('data:'))return;
+ if(el.matches?.('#member img,.identityHero .avatar,.miniBanner img,.faces img')&&el.src.startsWith('https://')&&new URL(el.src).origin!==location.origin){
+  el.src=portraits[0];return;
+ }
  if(el.dataset.actor){
   const [,file,slug]=actorIndex.get(el.dataset.actor)||[];
   const code=slug?.match(/^(\d+)-/)?.[1];
@@ -7464,8 +7782,9 @@ let vkTheme='';
 function paintTheme(){
  const theme=['light','dark'].includes(me.theme)?me.theme:vkTheme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
  document.documentElement.dataset.theme=theme;
- $('meta[name=theme-color]').content=theme==='dark'?'#0c1022':'#f6f7fc';
- $('.themeBtn').textContent=theme==='dark'?'☼':'☾';
+ $('meta[name=theme-color]').content=theme==='dark'?'#0b0c14':'#f5f6fb';
+ $('.themeBtn').innerHTML=icon(theme==='dark'?'sun':'moon');
+ $('.themeBtn').title=theme==='dark'?'Светлая тема':'Тёмная тема';
 }
 function watchAppearance(){
  const apply=data=>{
@@ -7551,18 +7870,18 @@ function reviews(d,kind='review'){
   const editing=mode==='edit',reply=mode==='reply';
   write.innerHTML=`<form class="form" id="feedback">
   ${mode?'<b>'+(editing?'Редактирование':'Ответ · '+esc(row.author||'Зритель'))+'</b>':''}
-  <label>Имя для публикации<input name="author" required maxlength="32" autocomplete="off" value="${esc((editing&&row.author)||account?.name||'Зритель')}"></label>
+  <label>Имя для публикации<input name="author" required maxlength="32" autocomplete="off" value="${esc((editing&&row.author)||account?.name||devicePerson?.name||'Зритель')}"></label>
   <textarea name="body" required maxlength="1000" aria-label="Текст" placeholder="${reply?'Твой ответ':kind==='review'?'Что запомнилось после просмотра?':'Начни обсуждение'}">${editing?esc(row.comment):''}</textarea>
   <div class="postControls"><label class="spoilerCheck"><input name="spoiler" type="checkbox" ${editing&&row.spoiler?'checked':''}><span>Есть спойлер</span></label>
   <button class="primary" type="submit">${editing?'Сохранить':reply?'Ответить':kind==='review'?'Отправить отзыв':'Отправить комментарий'}</button>${mode?'<button type="button" class="link" data-cancel-post>Отмена</button>':''}</div>
-  <small>После проверки появятся имя, текст и оценка.${account?'':' Гостевую запись можно изменить только на этом устройстве.'}</small></form>`;
+  <small>После проверки появятся имя, текст и оценка.${account?'':' Без облачного профиля запись можно изменить в этом браузере.'}</small></form>`;
   const form=write.querySelector('form');
   if(mode)form.elements.body.focus();
   form.onsubmit=async e=>{
    e.preventDefault();const button=form.querySelector('button'),data=new FormData(form);
    button.disabled=true;
    try{
-    await rpc(editing?'revise':'feedback',{id:d.id,entry:editing?row.id:undefined,parent:reply?row.id:undefined,kind,episode:topic.value,author:data.get('author').trim(),text:data.get('body').trim(),portrait:account?.portrait||0,spoiler:data.has('spoiler')});
+    await rpc(editing?'revise':'feedback',{id:d.id,entry:editing?row.id:undefined,parent:reply?row.id:undefined,kind,episode:topic.value,author:data.get('author').trim(),text:data.get('body').trim(),portrait:Math.max(0,(account||devicePerson)?.portrait||0),spoiler:data.has('spoiler')});
     if(form.isConnected){if(reply)kind='comment';composePost();load();message('Запись отправлена на проверку')}
    }catch(err){message(err.message)}finally{button.disabled=false}
   };
@@ -7820,7 +8139,7 @@ function applyData(data){
  const list=(prefs.heroes.length?prefs.heroes:defaultBanners.map(id=>({id}))).filter(h=>available(movie(h.id)));
  cards.splice(0,cards.length,...list.map(({id,image})=>{
    const d=movie(id);
-   return [image?mediaURL(image):coverHero(d),esc(d.title),'',esc([d.year,d.country,d.genre].join(' · ')),d.videos?.length?'Смотреть':'О дораме','data-open="'+id+'"'];
+   return [image?mediaURL(image):coverHero(d),esc(d.title),'',esc([d.year,d.country,d.genre].join(' · ')),d.videos?.length?'Смотреть':'О дораме','data-open="'+id+'"',id];
  }),[festival()?'assets/winter.webp':'assets/feature-1.webp','Дорамометр','','Четыре вопроса для идеального вечера','Пройти тест','data-quiz']);
  current%=cards.length;
  document.body.classList.toggle('no-event',!festival());
@@ -7859,21 +8178,24 @@ async function loadCatalog(quiet=false){
  if(initialLink&&!modal.open&&/^#(dorama-|viewer-|year-)/.test(location.hash))deepLink();
  initialLink=false;
 }
+function setIdentity(){
+ identity=local('_identity',null)||Array.from(crypto.getRandomValues(new Uint8Array(32)),x=>x.toString(16).padStart(2,'0')).join('');
+ persist('_identity',identity);
+ ticket=null;auth={};editor=false;
+}
 function boot(){
  document.addEventListener('error',imageFallback,true);monitorArt();
  window.addEventListener('online',()=>{retryPosters();loadCatalog(true);if(account?.pending&&!account.conflict)flushProfile().catch(()=>{})});
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)retryPosters()});
- watchAppearance();
- identity=local('_identity',null)||Array.from(crypto.getRandomValues(new Uint8Array(32)),x=>x.toString(16).padStart(2,'0')).join('');
- persist('_identity',identity);
+ watchAppearance();setIdentity();
  const initial={items:{},prefs:null,hits:[],votes:[]};
  catalogChecked=localEdition;
  try{applyData(localEdition?initial:local('_catalog',initial))}catch{applyData(initial)}
  saved=decode(JSON.stringify([...saved]));try{saved=decode(localStorage.getItem(localKey))}catch{}
  const winter=local('_winter_'+season(new Date()),{});for(const k of winter.earned||[])earned.add(k);
- loadDevicePerson();startProfile();if(devicePerson)updateViewer();navigate(location.hash.slice(1)||'home',true);
+ loadDevicePerson();startProfile();updateViewer();navigate(location.hash.slice(1)||'home',true);
  if(/^#dorama-[1-9]\d*$/.test(location.hash)&&available(movie(+location.hash.slice(8)))){deepLink();initialLink=false}
- loadSaved();loadCatalog();
+ loadCatalog();
  if(!localEdition||vk)connectProfile();
  if(!vk) $('footer').insertAdjacentHTML('beforeend','<a href="https://vk.ru/app54996619">Открыть в ВК</a>');
  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&(!modal.open||!online))loadCatalog(true)});
@@ -8009,6 +8331,7 @@ function navigate(where,historyMove=false){
  document.querySelectorAll('nav button').forEach(el=>{
   if(el.dataset.nav===page)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current');
  });
+ document.body.dataset.view=page;
  clearTimeout(autoTimer);clearInterval(clockTimer);
  if(page==='home'){
  main.innerHTML=holidayHome();mountHoliday();
@@ -8119,6 +8442,7 @@ function countdown(now){
  const pad=n=>String(Math.floor(n)).padStart(2,'0');
  return now.getMonth()===0&&now.getDate()<=8?'С Новым годом!':Math.floor(diff/86400000)+' д '+pad(diff/3600000%24)+':'+pad(diff/60000%60)+':'+pad(diff/1000%60);
 }
+function seriesNoun(n){return n%10===1&&n%100!==11?'серия':[2,3,4].includes(n%10)&&![12,13,14].includes(n%100)?'серии':'серий'}
 function holidayHome(){
  clearTimeout(autoTimer);clearInterval(clockTimer);
  try{
@@ -8127,13 +8451,22 @@ function holidayHome(){
  }catch{}
  
  return `<section class="hero" aria-roledescription="карусель" aria-label="Рекомендуем">
- ${cards.map(([img,line,accent,desc,action,attr],i)=>`<div class="slide" style="--image:url(${img})" aria-hidden="${i!==current}" ${i!==current?'inert':''}>
- <small class="tag">${i===cards.length-1?'ВЫБОР ВИКИ':'WIKI DORAMA　 /　 В ФОКУСЕ'}</small><h1>${line}</h1>
- <p>${desc}</p><div class="bar"><button class="primary" ${attr}>${icon('star')}${action}</button><button class="glass" data-lucky>Мне повезёт</button></div></div>`).join('')}
- <div class="flakes" aria-hidden="true" ${snow?'':'hidden'}>${Array.from({length:42},(_,i)=>`<i style="left:${i*37%100}%;width:${i%4+2}px;animation-duration:${6+i%7}s;animation-delay:-${(i*5.79)%13}s"></i>`).join('')}</div>
+ ${cards.map(([img,line,accent,desc,action,attr,id],i)=>{
+ const d=movie(id),blurb=d?.plot||(id?'':'Вики выберет историю под твоё настроение. Ответь на четыре коротких вопроса.');
+ return `<div class="slide" aria-hidden="${i!==current}" ${i!==current?'inert':''}>
+ <img class="keyArt" alt="" fetchpriority="${i?'low':'high'}" src="${esc(img)}">
+ <div class="slideCopy">
+ <small class="tag">${icon('glint')}${d?(festival()?'Зимний выбор':'В центре внимания'):'Выбор Вики'}</small>
+ <h1 class="${line.length>23?'longTitle':''}">${line}</h1>
+ <div class="filmFacts">${d?[d.year,d.country,d.count?d.count+' '+seriesNoun(d.count):'',d.genre].filter(Boolean).map(x=>'<span>'+esc(x)+'</span>').join(''):desc}</div>
+ <p>${esc(blurb)}</p>
+ <div class="bar"><button class="primary" ${attr}>${icon(!id?'glint':d?.videos?.length?'play':'info')}${id&&!d?.videos?.length?'Подробнее':action}</button>
+ ${d?`<button class="glass favHero" data-like="${d.id}">${icon('heart')}</button>`:'<button class="glass" data-lucky>Мне повезёт</button>'}</div>
+ </div></div>`}).join('')}
+ <div class="flakes" aria-hidden="true" ${snow?'':'hidden'}>${Array.from({length:25},(_,i)=>`<i style="left:${i*37%100}%;width:${i%4+2}px;animation-duration:${6+i%7}s;animation-delay:-${(i*5.79)%13}s"></i>`).join('')}</div>
  <button class="frost" data-snow aria-label="Снег" title="Включить или выключить снег" aria-pressed="${snow}">${icon('snow')}</button>
  <div class="controls"><button data-move="-1" aria-label="Предыдущая карточка">${icon('prev')}</button>
- ${cards.map((c,i)=>`<button data-index="${i}" aria-label="${c[1]} ${c[2]}" aria-pressed="${current===i}"></button>`).join('')}
+ ${cards.map((c,i)=>`<button data-index="${i}" aria-label="${c[1]} ${c[2]}" aria-pressed="${current===i}"><img alt="" src="${esc(c[0])}"></button>`).join('')}
  <button data-move="1" aria-label="Следующая карточка">${icon('prev')}</button><button data-pause></button></div>
  </section>
  <div class="festive">
@@ -8142,7 +8475,7 @@ function holidayHome(){
  <button data-globe><img src="assets/globe.webp" alt=""><span><b>Снежный шар</b><small>Предсказание</small></span></button>
  <button data-tree><img src="assets/tree.webp" alt=""><span><b>Моя ёлка</b><small id="treeCount"></small></span></button>
  </div>
- ${activities()}${clubStrip()}`;
+`;
 }
 function winterHeading(){
  return `<div class="row winterRow"><h2>${icon('snow')}Зимняя подборка</h2><button class="mix" data-mix aria-label="Сменить дорамы" title="Сменить дорамы"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h3c4 0 8 12 12 12h3m-3-3 3 3-3 3M3 18h3q2 0 4-3m4-6q2-3 4-3h3m-3-3 3 3-3 3"/></svg></button><button data-nav="winter">Все</button></div>`;
@@ -8389,9 +8722,9 @@ function homeRows(){
  const fresh=d=>[...d.videos].sort((a,b)=>b.added-a.added)[0];
  latest.sort((a,b)=>fresh(b).added-fresh(a).added);
  return (next.length?heading('Продолжить просмотр')+rail(next,d=>progress(d).url?episodeLabel(progress(d))+' · '+clock(progress(d).time):'Смотрю'):'')+
- heading('Топ-10 недели','<button class="link" data-nav="catalog">Каталог ›</button>')+
- '<p class="note">'+(hits.length?'По открытиям за 7 дней'+(hits.length<10?' · остальные места выбрала редакция':''):'Выбор редакции · собираем первые просмотры')+'</p>'+
+ heading(hits.length>=10?'Топ-10 недели':hits.length?'Популярно сейчас':'Выбор редакции','<button class="link" data-nav="catalog">Весь каталог '+icon('prev')+'</button>')+
  rail(top,d=>hits.includes(d)?'Открытий за неделю · '+popular.find(h=>h.title===d.id).n:d.country,true)+
+ activities()+clubStrip()+
  (latest.length?heading('Новые серии')+rail(latest.slice(0,12),d=>episodeLabel(fresh(d))+' · '+fresh(d).voice):'')+
  heading('Для тебя','<button class="link" data-quiz>Дорамометр ›</button>')+
  '<p class="note">'+(saved.size||me.stars?.length||me.genres?.length||Object.keys(me.history).length||ratings.some(r=>r.mine>=4)?'По твоим вкусам, оценкам и просмотрам':'Начни с новинок или отметь любимые дорамы')+'</p>'+rail(suggest())+
@@ -8692,13 +9025,14 @@ function saveMe(){
 window.addEventListener('storage',e=>{
  if(account||e.key!==localKey+'_cinema')return;
  mergeGuest();mergeGuestHistory();rememberGuest();
+ if(!modal.open)applyLook();
  if(page==='profile'&&!modal.open)drawList();
 });
 const tasks={open:'Открой дораму',like:'Добавь в избранное',chat:'Спроси Вики',quiz:'Пройди дорамометр',gift:'Забери подарок',guess:'Угадай дораму',rate:'Оцени дораму',episode:'Посмотри серию'};
 const looks=['По сезону','Зима','Весна','Лето','Осень'];
 const decor=['⭐','🔔','🎀','🍬','🧸','💎'];
 function startProfile(){
- me={history:{},finished:[],seconds:0,auto:true,xp:0,coins:0,daily:[],cards:[],toys:[],gifts:[],look:0,theme:'auto',...local('_cinema',{})};
+ me={history:{},finished:[],seconds:0,auto:true,xp:0,coins:0,daily:[],cards:[],toys:[],gifts:[],look:0,theme:vk?'auto':'dark',...local('_cinema',{})};
  rememberGuest();applyLook();resetDay();
 }
 function resetDay(){
@@ -8735,15 +9069,17 @@ function awards(){
 function profileView(){
  resetDay();
  const list=visible().filter(d=>progress(d).state===tabState).sort(byTime);
- return `<section class="box account">${coverView(me)}${profileHeader()}
- <progress class="level" max="50" value="${me.xp%50}" aria-label="Прогресс уровня"></progress><div class="metrics"><b>${me.finished.length}<small>Серий</small></b><b>${Math.floor(me.seconds/3600)} ч ${Math.floor(me.seconds/60%60)} м<small>В плеере</small></b><b>${me.coins} ❄<small>Снежинок</small></b></div>
- <div class="bar"><button class="secondary" data-theme>${document.documentElement.dataset.theme==='dark'?'☀ Светлая':'☾ Тёмная'} тема</button><button class="link" data-auto-theme>Как в ВК</button><button class="link" data-posts>${personalMode()?'Мои заметки':'Мои публикации'}</button><button class="link" data-look>Образ Вики</button><button class="link" data-tree>Задания</button>${editor?'<button class="primary" data-studio>Студия редактора</button>':''}</div>
- <small>${online?'Каталог подключён':catalogChecked?'Каталог на устройстве · '+labelCount(visible().length):'Подключаюсь к каталогу…'}</small>
- ${!localEdition&&!ownerSite?'<p><a class="link" href="https://regos24.github.io/wiki-dorama/ru/" rel="noreferrer">Версия без облачного сервиса</a></p>':''}
+ return `<section class="box account">${profileHeader()}
+ <div class="profileLinks">
+ <button class="link" data-posts>${personalMode()?'Мои заметки':'Мои публикации'}</button>
+ <button class="link" data-look>Образ Вики</button><button class="link" data-tree>Задания</button>
+ ${editor?'<button class="primary" data-studio>Студия редактора</button>':''}
+ ${!localEdition&&!ownerSite?'<a class="link" href="https://regos24.github.io/wiki-dorama/ru/" rel="noreferrer">Версия для России</a>':''}
+ </div>
  ${auth.person?'<details><summary>Код для назначения редактором</summary><code>'+auth.person+'</code> <button class="link" data-code>Копировать</button></details>':''}</section>
- ${clubProfile()}${heading('Мои дорамы')}<div class="filters">${statusNames.slice(1).map((n,i)=>`<button data-tab="${i+1}" aria-pressed="${i+1===tabState}">${n}</button>`).join('')}</div>
+ ${heading('Мои дорамы')}<div class="filters">${statusNames.slice(1).map((n,i)=>`<button data-tab="${i+1}" aria-pressed="${i+1===tabState}">${n}</button>`).join('')}</div>
  ${list.length?rail(list):'<p class="hint">Выбери статус в карточке дорамы. <button data-nav="catalog" class="link">В каталог ›</button></p>'}
- ${heading('Достижения')}<div class="bar">${awards()}</div>${heading('Карточки актёров · '+me.cards.length)}${album()}`;
+ ${clubProfile()}${heading('Достижения')}<div class="bar">${awards()}</div>${heading('Карточки актёров · '+me.cards.length)}${album()}`;
 }
 function costume(){
  show(titleBar('Гардероб Вики')+'<div class="outfits">'+looks.map((n,i)=>`<button class="box" data-costume="${i}" aria-pressed="${me.look===i}"><img src="assets/season-${i?i-1:Math.floor((new Date().getMonth()+1)%12/3)}.webp" alt="">${n}</button>`).join('')+'</div>'+foxSettings()+'<button class="link" data-viki>Спросить Вики ›</button>');
@@ -9054,11 +9390,14 @@ async function profileRequest(acc,op,data={}){
 }
 let account=null,vkViewer=null,loginBusy=false,sessionMessage='',profileTimer,profileFlight;
 let devicePerson=null;
-const profileName=()=>account?.name||devicePerson?.name||vkViewer?.first_name||'Гость';
-const photoUrl=()=>account?portraits[account.portrait]||vkViewer?.photo_100||portraits[0]:portraits[devicePerson?.portrait]||vkViewer?.photo_100;
+let googleViewer=null;
+const connection=()=>vkViewer||googleViewer;
+const profileName=()=>account?.name||devicePerson?.name||connection()?.first_name||'Гость';
+const photoUrl=()=>portraits[(account||devicePerson)?.portrait]||connection()?.photo_100||portraits[0];
 const rememberKey=()=>localKey+'_access';
 function updateViewer(){
- viewer={first_name:account||vkViewer||devicePerson?profileName():'',photo_100:photoUrl()};
+ viewer={first_name:account||connection()||devicePerson?profileName():'',photo_100:photoUrl()};
+ paintMember();
  if(page==='profile')drawList();
 }
 function snapshotProfile(name,portrait){
@@ -9128,23 +9467,24 @@ async function rememberAccount(acc,remember){
  try{
   if(vk&&vkViewer){
    await bridgeRequest('VKWebAppStorageSet',{key:profileSlot,value:acc.code});acc.linked=true;
-  }else if(!vk)localStorage.setItem(rememberKey(),acc.code);
+  }else if(!vk&&!googleViewer)localStorage.setItem(rememberKey(),acc.code);
   else throw Error();
  }catch{sessionMessage='Автовход недоступен. Сохрани личный код.'}
 }
 async function connectProfile(tryVK=false){
- if(account||loginBusy)return;
+ if(account||connection()||loginBusy)return;
+ if(vk&&!tryVK&&local('_signedOut',false))return;
  loginBusy=true;sessionMessage='';updateViewer();
  let code='';
  try{
   if(vk){
+   if(!trustedVKFrame())throw Error('Открой мини-приложение ВК.');
    if(tryVK)await bridgeRequest('VKWebAppInit');
    else if(!await init)throw Error();
-   try{const user=await bridgeRequest('VKWebAppGetUserInfo');
-   if(!user?.id||!user.first_name||params.get('vk_user_id')&&String(user.id)!==params.get('vk_user_id'))throw Error();
-   vkViewer={first_name:user.first_name,photo_100:/^https:\/\//.test(user.photo_100)?user.photo_100:''};
-   updateViewer()}catch{sessionMessage='ВК не передал имя. Можно войти по личному коду.'}
-   if(localEdition)return;
+   const user=readVKViewer(await bridgeRequest('VKWebAppGetUserInfo'));
+   activateViewer('vk',user);
+   loadSaved();
+   if(localEdition||!vkViewer)return;
    try{
     const r=await bridgeRequest('VKWebAppStorageGet',{keys:[profileSlot]});
     code=r.keys.find(x=>x.key===profileSlot)?.value||'';
@@ -9156,67 +9496,33 @@ async function connectProfile(tryVK=false){
    installProfile(acc,r.data,r.version);
   }
  }catch(e){
-  sessionMessage=code?'Автовход не удался. Проверь подключение или введи личный код.':'ВК не передал данные. Попробуй снова или создай профиль Wiki Dorama.';
+  sessionMessage=code?'Автовход не удался. Проверь подключение или введи личный код.':'ВК не передал данные. Открой мини-приложение внутри ВК или создай профиль на устройстве.';
   if(e.status===404){try{localStorage.removeItem(rememberKey())}catch{}}
  }finally{
   loginBusy=false;updateViewer();
-  if(tryVK&&vkViewer&&!sessionMessage)message('Вход выполнен');
+  if(tryVK){
+   if(vkViewer&&modal.querySelector('[data-signin]')&&modal.open)modal.close();
+   if(vkViewer&&page!=='profile')navigate('profile');
+   message(vkViewer?'Вход выполнен':sessionMessage||'Открой приложение внутри ВК.');
+  }
  }
 }
 function logoutProfile(deleted=false){
  clearTimeout(profileTimer);profileTimer=null;
  try{localStorage.removeItem(rememberKey())}catch{}
- ratings=ratings.map(r=>({...r,mine:0}));
- account=null;vkViewer=null;sessionMessage='';dirty=false;tabState=1;
- saved=decode(JSON.stringify(local('',[])));conversation=[];matches=[];pointer=0;earned.clear();
- const state=local('_winter_'+season(new Date()),{});
- snow=state.snow??!motion.matches;paused=state.paused??motion.matches;
- for(const k of state.earned||[])earned.add(k);
- startProfile();updateViewer();refreshHearts();loadCatalog(true);if(modal.open)modal.close();
+ if(googleViewer)window.google?.accounts?.id?.disableAutoSelect();
+ account=null;vkViewer=null;googleViewer=null;sessionMessage='';
+ switchStorage(guestKey);
+ if(vk)persist('_signedOut',true);
+ if(modal.open)modal.close();
  message(deleted?'Профиль удалён':'Выход выполнен');
 }
 
 
 function loadDevicePerson(){
+ devicePerson=null;
  const record=local('_person',null);
- if(record&&typeof record.name==='string'&&record.name.trim()&&record.name.length<=32&&Number.isInteger(record.portrait)&&portraits[record.portrait])devicePerson=record;
-}
-function editDevicePerson(){
- const photo=devicePerson?.portrait??0;
- accountDialog(devicePerson?'Профиль на устройстве':'Создать профиль на устройстве',`<form id="deviceForm" class="form">
- <label>Имя или ник<input required name="nick" autocomplete="nickname" maxlength="32" placeholder="Например, Сора" value="${esc(devicePerson?.name||vkViewer?.first_name||'')}"></label>
- <fieldset class="faces"><legend>Выбери аватар</legend>${portraits.map((url,i)=>`<label><input type="radio" name="face" value="${i}" ${photo===i?'checked':''} aria-label="Вики ${i+1}"><img alt="" src="${esc(url)}"></label>`).join('')}</fieldset>
- <p>Профиль, история и подборки останутся в этом браузере. Если очистить данные сайта, они исчезнут.</p>
- <button class="primary">Сохранить на устройстве</button></form>`);
- const form=$('#deviceForm');
- form.onsubmit=e=>{
-  e.preventDefault();
-  const data=new FormData(form),name=String(data.get('nick')||'').trim(),portrait=Number(data.get('face'));
-  if(!name||name.length>32||/[<>\x00-\x1f]/.test(name)||!portraits[portrait]){$('#accountError').textContent='Укажи имя и аватар.';return}
-  if(!persist('_person',{name,portrait})){$('#accountError').textContent='Браузер не разрешил сохранить профиль. Проверь доступ к памяти.';return}
-  devicePerson={name,portrait};updateViewer();modal.close();message('Профиль сохранён на устройстве');
- };
-}
-function profileHeader(){
- const photo=photoUrl(),loginMode=vkViewer?'ВКонтакте':account?'Wiki Dorama':devicePerson?'Профиль на устройстве':'Гостевой режим';
- if(!account&&personalMode()){
-  return `<div class="personLine">${photo?'<img class="avatar" alt="" src="'+esc(photo)+'">':fox()}<div>
-  <small>${devicePerson?'Профиль на устройстве':vkViewer?'ВКонтакте':'Личный раздел'}</small><h2>${esc(devicePerson||vkViewer?profileName():'Мои дорамы')}</h2><small>Дружба с Вики · уровень ${level()}</small></div></div>
-  <div class="accessArea"><div class="bar"><button class="primary" data-account="device">${devicePerson?'Изменить профиль':'Создать профиль'}</button>
-  ${!localEdition?'<button class="link" data-account="checkOnline">Проверить связь</button>':''}</div>
-  <small>История, оценки и подборки доступны в этом браузере. Облачный профиль и общие обсуждения подключаются отдельно.</small></div>`;
- }
- const busy=loginBusy&&!vkViewer;
- const vkButton=vk?'<button class="vkLogin" data-account="retry">Войти через ВК</button>':`<a class="vkLogin" href="${vkEntry}">Войти через ВК ↗</a>`;
- return `<div class="personLine">${photo?'<img class="avatar" alt="" src="'+esc(photo)+'">':fox()}<div>
- <small>${esc(loginMode)}</small><h2>${busy?'Входим…':esc(profileName())}</h2><small>Дружба с Вики · уровень ${level()} · ${me.xp%50}/50</small></div></div>
- <div class="accessArea">
- ${account?`<div class="bar"><button class="secondary" data-account="edit">Изменить профиль</button><button class="link" data-account="code">Личный код</button><button class="link" data-account="sync">Синхронизация</button><button class="link" data-account="logout">Выйти</button></div><small id="syncState">${esc(account.label)}</small>`:
- loginBusy?'<small>Проверяю сохранённый профиль…</small>':`<div class="bar">${vkViewer?'':vkButton}
- <button class="secondary" data-account="device">${devicePerson?'Изменить профиль на устройстве':'На этом устройстве'}</button><button class="primary" data-account="new">${vkViewer?'Продолжить с ВК':'Создать облачный профиль'}</button>
- <button class="link" data-account="login">Войти по коду</button>${vkViewer?'<button class="link" data-account="logout">Выйти</button>':''}</div>
- <small>${vkViewer?'Сохрани имя, аватар и прогресс, чтобы открыть профиль на другом устройстве.':vk?'Пока прогресс хранится на этом устройстве.':'Вход через ВК откроет мини-приложение. Для входа здесь создай профиль или введи личный код.'}</small>`}
- ${sessionMessage?'<p role="status">'+esc(sessionMessage)+'</p>':''}</div>`;
+ if(record&&typeof record.name==='string'&&record.name.trim()&&record.name.length<=32&&Number.isInteger(record.portrait)&&(portraits[record.portrait]||record.portrait===-1&&connection()))devicePerson=record;
 }
 function accountDialog(title,content){
  show(`<section class="passport">${titleBar(title)}${content}<p role="alert" id="accountError"></p></section>`);
@@ -9232,19 +9538,19 @@ function guarded(action){
  });
 }
 function editAccount(mode){
- const login=mode==='login',edit=mode==='edit';
+ const login=mode==='login';
  const idx=account?.portrait??(vkViewer?.photo_100?-1:0);
  const choices=portraits.map((url,i)=>[url,i]);
  if(vkViewer?.photo_100)choices.unshift([vkViewer.photo_100,-1]);
- accountDialog(login?'Войти по коду':edit?'Изменить профиль':'Создать профиль',`<form class="form" id="profileForm">
+ accountDialog(login?'Войти по коду':'Создать облачный профиль',`<form class="form" id="profileForm">
  ${login?`<p>Открой «Профиль» → «Личный код» на устройстве, где ты уже вошёл. Вставь код сюда.</p>
  <label>Личный код Wiki Dorama<input name="pass" type="password" maxlength="64" required spellcheck="false" autocomplete="off" placeholder="32 символа"></label><small>Гостевые данные останутся на этом устройстве отдельно.</small>`:
- `<label>Твоё имя или ник<input required name="nick" autocomplete="nickname" maxlength="32" placeholder="Например, Сора" value="${esc(account?.name||devicePerson?.name||vkViewer?.first_name||'')}"></label>
+ `<label>Твоё имя или ник<input required name="nick" autocomplete="nickname" maxlength="32" placeholder="Например, Сора" value="${esc(account?.name||devicePerson?.name||connection()?.first_name||'')}"></label>
  <fieldset class="faces"><legend>Выбери аватар</legend>${choices.map(([url,i])=>`<label><input type="radio" name="face" value="${i}" ${i===idx||idx===-1&&!vkViewer?.photo_100&&i===0?'checked':''} aria-label="${i<0?'Фото ВК':'Вики '+(i+1)}"><img alt="" src="${esc(url)}"></label>`).join('')}</fieldset>
- ${edit?'':'<p>Скопирую в профиль избранное, историю просмотра, награды и настройки. Для входа на другом устройстве ты получишь личный код.</p>'}`}
- ${edit?'':vk&&!vkViewer?'':`<label class="remember"><input type="checkbox" name="remember" checked>${vk?'Сохранить код в хранилище ВК для автовхода':'Запомнить на этом устройстве'}</label>`}
- <button class="primary">${login?'Войти':edit?'Сохранить':'Создать профиль'}</button>
- ${edit?'<button type="button" class="link danger" data-account="delete">Удалить профиль</button>':''}</form>`);
+ <p>Скопирую в профиль избранное, историю просмотра, награды и настройки. Для входа на другом устройстве ты получишь личный код.</p>`}
+ ${googleViewer||vk&&!vkViewer?'':`<label class="remember"><input type="checkbox" name="remember" checked>${vk?'Сохранить код в хранилище ВК для автовхода':'Запомнить на этом устройстве'}</label>`}
+ <button class="primary">${login?'Войти':'Создать профиль'}</button>
+ </form>`);
  const form=$('#profileForm');
  form.onsubmit=e=>{
   e.preventDefault();
@@ -9258,12 +9564,6 @@ function editAccount(mode){
    }
    const name=data.get('nick').trim(),portrait=Number(data.get('face'));
    if(!name||name.length>32||/[<>\x00-\x1f]/.test(name))throw Error('Введи имя без угловых скобок, до 32 символов.');
-   if(edit){
-    if(account.pending||profileFlight)await flushProfile();
-    const acc=account,payload=await sealProfile(acc,snapshotProfile(name,portrait));
-    const r=await profileRequest(acc,'write',{payload});
-    Object.assign(acc,{name,portrait,version:r.version});updateViewer();modal.close();message('Профиль обновлён');return;
-   }
    const acc=await accountKeys(newProfileCode());
    const record=snapshotProfile(name,portrait);
    const payload=await sealProfile(acc,record);
@@ -9296,12 +9596,14 @@ function leaveDialog(remove){
 document.addEventListener('click',e=>{
  const action=e.target.closest('[data-account]')?.dataset.account;
  if(!action)return;
- if(action==='device')return editDevicePerson();
+ if(action==='device')return viewerSettings();
  if(action==='checkOnline'){message('Проверяю связь…');return loadCatalog(true).then(()=>{message(online?'Сервис доступен':'Общий сервис пока недоступен');if(online&&!account)connectProfile()})}
- if(['new','edit','login'].includes(action))return editAccount(action);
+ if(action==='edit')return viewerSettings();
+ if(['new','login'].includes(action))return editAccount(action);
  if(action==='retry')return connectProfile(true);
  if(action==='code')return codeDialog();
  if(action==='sync')return syncDialog();
+ if(action==='logout'&&loginBusy)return;
  if(action==='logout'||action==='delete')return leaveDialog(action==='delete');
  guarded(async()=>{
   const acc=account;
@@ -9441,7 +9743,7 @@ async function privacy(){
   const {slug}=await rpc('myCard');if(!box.isConnected||owner!==account)return;
   const sets=myLists().filter(s=>s.shared).map(({title,ids})=>({title,ids}));
   box.innerHTML=`<h3>${slug?'Открыт по ссылке':'Закрыт'}</h3>
-  <p>Зрители увидят имя «${esc(owner.name)}», аватар Вики, обложку, рамку и выбранные подборки. Ссылка появится у твоих отзывов и комментариев, в том числе старых. История и фото ВК останутся личными.</p>
+  <p>Зрители увидят имя «${esc(owner.name)}», аватар Вики, обложку, рамку и выбранные подборки. Ссылка появится у твоих отзывов и комментариев, в том числе старых. История, описание и фото из ВК или Google останутся личными.</p>
   <p><b>В публикации</b> · ${sets.map(s=>esc(s.title)+' ('+s.ids.length+')').join(', ')||'без подборок'}</p>
   <small>После правок заново нажми «Обновить публикацию». Закрытие отключит старую ссылку.</small>
   <div class="bar"><button class="primary" id="publishCard">${slug?'Обновить публикацию':'Открыть профиль'}</button>
@@ -10005,10 +10307,293 @@ document.addEventListener('click',e=>{
 
 </script>
 <script>
+// Public web OAuth client for this deployment. Never paste a client secret here.
+const googleWebClientId='';
+
+</script>
+<script>
+'use strict';
+// A social sign-in selects a local viewing library. Only a separate, encrypted
+// Wiki Dorama account can authorise cloud synchronisation. No token is stored.
+const signedIn=()=>!!(account||connection()||devicePerson);
+const providerName=()=>googleViewer?'Google':vkViewer?'ВКонтакте':account?'Wiki Dorama':devicePerson?'На устройстве':'Без входа';
+const validClient=()=>/^[0-9]+-[A-Za-z0-9_-]+\.apps\.googleusercontent\.com$/.test(googleWebClientId);
+const googleSite='https://regos24.github.io/wiki-dorama/ru/#profile';
+function providerPhoto(value,google){
+ try{
+  const url=new URL(value);
+  if(url.protocol!=='https:'||url.username||url.password||url.port)return '';
+  const domain=google?/(^|\.)googleusercontent\.com$/:/(^|\.)(vk\.com|vk\.ru|vkuserphoto\.ru|userapi\.com|vk-cdn\.net|vkuser\.net|vkuseraudio\.net)$/;
+  return domain.test(url.hostname)?url.href:'';
+ }catch{return ''}
+}
+function viewerName(value){
+ return String(value||'').replace(/[<>\u0000-\u001f]/g,'').trim().slice(0,32);
+}
+function trustedVKFrame(){
+ if(!vk?.isEmbedded?.())return false;
+ if(vk.isWebView?.())return true;
+ try{
+  const referring=location.ancestorOrigins?.[0]||document.referrer;
+  const url=new URL(referring);
+  return url.protocol==='https:'&&/(^|\.)(vk\.com|vk\.ru|vk\.me|vk-apps\.com|vk-apps\.ru)$/.test(url.hostname);
+ }catch{return false}
+}
+function readVKViewer(user){
+ const id=String(user?.id||''),first_name=viewerName(user?.first_name);
+ if(!trustedVKFrame()||!first_name||!/^[1-9]\d{0,15}$/.test(id)||params.has('vk_user_id')&&id!==params.get('vk_user_id'))throw Error('Подтверди вход в приложении ВК.');
+ return {id,first_name,photo_100:providerPhoto(user.photo_200||user.photo_100,false)};
+}
+function switchStorage(scope){
+ stopVideo();stopMusic();
+ localKey=scope;dirty=false;tabState=1;
+ ratings=ratings.map(r=>({...r,mine:0}));
+ saved=decode(JSON.stringify(local('',[])));
+ conversation=[];matches=[];pointer=0;earned.clear();
+ const state=local('_winter_'+season(new Date()),{});
+ snow=state.snow??!motion.matches;paused=state.paused??motion.matches;
+ for(const k of state.earned||[])earned.add(k);
+ setIdentity();loadDevicePerson();startProfile();updateViewer();
+ if(page==='home')navigate('home',true);else if(page!=='profile')drawList();
+ refreshHearts();loadCatalog(true);
+}
+function activateViewer(provider,user){
+ if(account||connection())throw Error('Сначала выйди из текущего профиля.');
+ if(provider==='vk'){
+  persist('_signedOut',false);vkViewer=user;
+ }else if(provider==='google')googleViewer=user;
+ else throw Error('Неизвестный способ входа.');
+ switchStorage(key+'_'+(provider==='vk'?user.id:'google_'+user.id));
+}
+function paintMember(){
+ const btn=$('#member');if(!btn)return;
+ btn.disabled=loginBusy;
+ btn.classList.toggle('hasMember',signedIn());
+ btn.title=signedIn()?profileName()+' · Мой профиль':'Войти в Wiki Dorama';
+ btn.innerHTML=signedIn()?`<img referrerpolicy="no-referrer" alt="" src="${esc(photoUrl())}"><span>${esc(profileName())}</span>`:icon('user')+(loginBusy?'Входим…':'Войти');
+}
+function jwtBytes(chunk){
+ if(!/^[A-Za-z0-9_-]+$/.test(chunk))throw Error('Неверный формат ответа Google.');
+ return Uint8Array.from(atob(chunk.replaceAll('-','+').replaceAll('_','/')),x=>x.charCodeAt(0));
+}
+async function checkGoogleToken(token,nonce,client){
+ const invalid=()=>{throw Error('Не удалось подтвердить вход через Google. Попробуй ещё раз.')};
+ if(typeof token!=='string'||token.length>16384||!nonce||!client)return invalid();
+ const parts=token.split('.');if(parts.length!==3)return invalid();
+ const [header,data,sig]=parts,parse=part=>JSON.parse(new TextDecoder().decode(jwtBytes(part)));
+ const h=parse(header);
+ if(h.alg!=='RS256'||typeof h.kid!=='string'||!h.kid||h.crit)return invalid();
+ const ctrl=new AbortController(),timeout=setTimeout(()=>ctrl.abort(),8000);
+ let jwks;
+ try{
+  const r=await fetch('https://www.googleapis.com/oauth2/v3/certs',{credentials:'omit',referrerPolicy:'no-referrer',signal:ctrl.signal,redirect:'error'});
+  if(!r.ok)return invalid();
+  jwks=await r.json();
+ }finally{clearTimeout(timeout)}
+ const jwk=jwks.keys?.find(k=>k.kid===h.kid&&k.kty==='RSA'&&k.use==='sig'&&k.alg==='RS256');
+ if(!jwk)return invalid();
+ const algorithm={name:'RSASSA-PKCS1-v1_5',hash:'SHA-256'};
+ const pub=await crypto.subtle.importKey('jwk',jwk,algorithm,false,['verify']);
+ if(!await crypto.subtle.verify(algorithm,pub,jwtBytes(sig),profileEncoder.encode(header+'.'+data)))return invalid();
+ const claim=parse(data),now=Date.now()/1000;
+ if(!['https://accounts.google.com','accounts.google.com'].includes(claim.iss)||claim.aud!==client||
+   claim.azp!==undefined&&claim.azp!==client||claim.nonce!==nonce||typeof claim.sub!=='string'||!/^[\w.-]{1,255}$/.test(claim.sub)||
+   !Number.isSafeInteger(claim.exp)||claim.exp<=now||!Number.isSafeInteger(claim.iat)||claim.iat>now+90||claim.iat<now-600||
+   claim.nbf!==undefined&&(!Number.isSafeInteger(claim.nbf)||claim.nbf>now+90))return invalid();
+ const id=asHex(await crypto.subtle.digest('SHA-256',profileEncoder.encode('wiki-dorama:google:'+claim.sub)));
+ return {id,first_name:viewerName(claim.name||claim.given_name)||'Зритель',photo_100:providerPhoto(claim.picture,true)};
+}
+function googleLibrary(){
+ if(window.google?.accounts?.id)return Promise.resolve(window.google.accounts.id);
+ return new Promise((resolve,reject)=>{
+  const script=document.createElement('script'),timer=setTimeout(failed,8500);
+  function failed(){
+   clearTimeout(timer);script.remove();reject(Error('Google недоступен. Проверь подключение или выбери ВК.'));
+  }
+  script.async=true;script.src='https://accounts.google.com/gsi/client';script.referrerPolicy='strict-origin';
+  script.onerror=failed;script.onload=()=>{clearTimeout(timer);window.google?.accounts?.id?resolve(window.google.accounts.id):failed()};
+  document.head.append(script);
+ });
+}
+async function signGoogle(){
+ if(fileEdition||vk||window.self!==window.top||!['regos24.github.io','localhost','127.0.0.1'].includes(location.hostname)||!validClient()){
+  accountDialog('Вход через Google',`<p>${!validClient()?'Вход через Google ещё не подключён. Пока можно войти через ВК или создать профиль на этом устройстве.':'Для входа через Google открой Wiki Dorama в обычном браузере.'}</p>
+   ${validClient()?`<a class="provider" href="${googleSite}" target="_blank" rel="noopener noreferrer">Открыть сайт в браузере ↗</a>`:providerButtons(false)}
+   <button class="link returnBtn" data-account="device">${devicePerson?'Настроить профиль':'Создать профиль на устройстве'}</button>`);
+  return;
+ }
+ accountDialog('Вход через Google',`<p>Выбери аккаунт Google. Имя и фото появятся в профиле. Дорамы и настройки останутся в этом браузере. После перезагрузки нужно будет войти заново.</p><div id="googleButton" role="status">Загружаем Google…</div><button class="link returnBtn" data-member="signin">Другой способ входа</button>`);
+ const host=$('#googleButton'),active=()=>modal.open&&host.isConnected;
+ try{
+  const google=await googleLibrary();if(!active())return;
+  const nonce=newProfileCode()+newProfileCode();
+  let used=false;
+  google.initialize({client_id:googleWebClientId,nonce,auto_select:false,ux_mode:'popup',callback:async result=>{
+   if(used||!active())return;
+   used=true;host.textContent='Подтверждаем вход…';
+   try{
+    const user=await checkGoogleToken(result.credential,nonce,googleWebClientId);
+    if(!active())return;
+    activateViewer('google',user);modal.close();navigate('profile');
+    message('Вход через Google выполнен');
+   }catch{if(active())host.innerHTML='<span>Google не подтвердил вход.</span><button class="link" data-member="google">Повторить</button>'}
+  }});
+  host.replaceChildren();
+  google.renderButton(host,{type:'standard',size:'large',theme:'outline',shape:'pill',text:'signin_with',locale:'ru',width:Math.min(350,host.clientWidth)});
+ }catch(e){if(active())host.textContent=e.message}
+}
+
+const googleMark='<svg aria-hidden="true" viewBox="0 0 24 24"><path fill="#4285f4" d="M22.6 12.25c0-.76-.07-1.49-.19-2.19H12v4.15h5.94a5.1 5.1 0 0 1-2.21 3.34v2.76h3.58c2.1-1.93 3.29-4.77 3.29-8.06z"/><path fill="#34a853" d="M12 23c2.97 0 5.46-.98 7.31-2.69l-3.58-2.76c-.98.66-2.23 1.05-3.73 1.05-2.88 0-5.31-1.94-6.18-4.56H2.13v2.85A11 11 0 0 0 12 23z"/><path fill="#fbbc05" d="M5.82 14.04a6.72 6.72 0 0 1 0-4.08V7.11H2.13a11.07 11.07 0 0 0 0 9.78z"/><path fill="#ea4335" d="M12 5.4c1.62 0 3.06.56 4.2 1.65l3.14-3.14A10.54 10.54 0 0 0 12 1a11 11 0 0 0-9.87 6.11l3.69 2.85A6.55 6.55 0 0 1 12 5.4z"/></svg>';
+function providerButtons(google=true){
+ if(fileEdition)return '';
+ const brand=$('footer a svg').outerHTML+'Войти через ВК';
+ return `<div class="providers">
+ ${vk?`<button class="provider vkLogin" data-account="retry" ${loginBusy?'disabled':''}>${brand}</button>`:`<a class="provider vkLogin" href="${vkEntry}" rel="noreferrer">${brand}</a>`}
+ ${google?`<button class="provider google" data-member="google">${googleMark}Войти через Google${!validClient()?'<small>Пока недоступно</small>':''}</button>`:''}</div>`;
+}
+function cloudActions(){
+ if(localEdition)return '';
+ if(account)return `<div class="accountLinks"><button class="link" data-account="sync">Синхронизация</button><button class="link" data-account="code">Личный код</button><button class="link" data-account="delete">Удалить профиль</button></div><small id="syncState">${esc(account.label)}</small>`;
+ if(personalMode())return '<button class="link" data-account="checkOnline">Проверить связь с облаком</button>';
+ return '<div class="accountLinks"><button class="link" data-account="login">Войти по коду</button><button class="link" data-account="new">Создать облачный профиль</button></div>';
+}
+function signInChoices(){
+ if(loginBusy)return message('Проверяем профиль…');
+ accountDialog('Вход в Wiki Dorama',`<div data-signin><p>${vk?'Войди через ВК, чтобы использовать своё имя и фото.':'Вход через ВК откроет мини-приложение. На сайте можно создать отдельный профиль на этом устройстве.'}</p>
+ ${providerButtons()}<button class="secondary deviceChoice" data-account="device">${icon('user')}${devicePerson?'Настроить профиль':'Создать профиль на устройстве'}</button>
+ ${cloudActions()}${page!=='profile'?'<button class="link guestContinue" data-member="library">Открыть мой профиль</button>':''}</div>`);
+}
+function guestLibrary(){
+ if(localKey===guestKey||account||!connection()||me.guestCopied)return null;
+ try{
+  const likes=decode(localStorage.getItem(guestKey)),history=JSON.parse(localStorage.getItem(guestKey+'_cinema'))?.history||{};
+  if(likes.size||Object.keys(history).length)return {likes,history};
+ }catch{}
+ return null;
+}
+function offerImport(){
+ const other=guestLibrary();if(!other)return;
+ accountDialog('Перенос из гостевого режима',`<p>В избранном гостя — ${other.likes.size}, в истории — ${Object.keys(other.history).length}. Добавить их в профиль «${esc(profileName())}»? Уже сохранённый прогресс останется без изменений. Гостевая копия сохранится.</p>
+ <div class="bar"><button class="primary" data-member="copy">Добавить в профиль</button><button class="link" data-close>Отмена</button></div>`);
+}
+function copyGuestLibrary(){
+ const other=guestLibrary();if(!other)return;
+ for(const id of other.likes)saved.add(id);
+ for(const [id,p] of Object.entries(other.history))if(/^[1-9]\d*$/.test(id)&&movie(+id)&&!me.history[id])me.history[id]=p;
+ dirty=true;
+ if(!cache())return message('Не удалось записать избранное');
+ if(vkViewer)writeVKLiked(true);
+ me.guestCopied=true;saveMe();refreshHearts();modal.close();message('Гостевые дорамы добавлены');
+}
+function profileHeader(){
+ const active=signedIn(),title=loginBusy&&!active?'Открываем профиль…':active?profileName():'Твой киномир';
+ const badge=active?providerName()+(account&&connection()?' · Облако':''):'Wiki Dorama';
+ const bio=me.bio||(!active?'Собирай любимые дорамы, следи за сериями и выбирай, что посмотреть дальше.':'');
+ return `<div class="identityHero ${active?'identified':''}">
+ ${coverView(me)}<div class="personLine">
+ ${active?`<img class="avatar" referrerpolicy="no-referrer" alt="" src="${esc(photoUrl())}">`:fox()}
+ <div><small class="profileType">${esc(badge)}</small><h2>${esc(title)}</h2>${bio?'<p>'+esc(bio)+'</p>':''}</div></div>
+ <div class="welcomeActions">
+ ${loginBusy?'<span>Проверяем вход…</span>':!active?providerButtons():''}
+ <div class="actionLine"><button ${loginBusy?'disabled':''} class="${active||fileEdition?'primary':'link'}" data-account="device">${icon('edit')}${active?'Настроить профиль':'Создать профиль на устройстве'}</button>
+ ${devicePerson&&!connection()&&!account&&!fileEdition?'<button class="glass" data-member="signin">Войти</button>':''}
+ ${(account||connection())&&!loginBusy?'<button class="glass" data-account="logout">Выйти</button>':''}</div>
+ </div></div>
+ <div class="memberDetails">
+ <div class="viewerNumbers">
+ <div><b>${saved.size}</b><span>В избранном</span></div>
+ <div><b>${me.finished.length}</b><span>Серий</span></div>
+ <div><b>${Math.floor(me.seconds/3600)} ч ${Math.floor(me.seconds/60%60)} м</b><span>В плеере</span></div>
+ <div><b>${me.coins} ${icon('snow')}</b><span>Снежинок</span></div>
+ <div class="friendship"><b>Уровень ${level()}</b><span>Дружба с Вики · ${me.xp%50}/50</span><progress class="level" max="50" value="${me.xp%50}" aria-label="Прогресс уровня"></progress></div>
+ </div>
+ <div class="accessArea">
+ ${!account?`<small>${googleViewer?'Вход через Google действует до перезагрузки. ':''}Настройки и прогресс хранятся в этом браузере.${!vk&&!active&&!fileEdition?' Вход через ВК откроет мини-приложение.':''}</small>`:''}
+ ${guestLibrary()?'<button class="link" data-member="import">Перенести гостевые дорамы</button>':''}
+ ${cloudActions()}${sessionMessage?'<small role="status">'+esc(sessionMessage)+'</small>':''}</div></div>`;
+}
+function viewerSettings(){
+ if(loginBusy)return message('Подожди завершения входа.');
+ const person=account||devicePerson;
+ const images=portraits.map((url,i)=>[url,i]);
+ if(connection()?.photo_100)images.unshift([connection().photo_100,-1]);
+ const face=images.some(([,i])=>person?.portrait===i)?person.portrait:images[0][1];
+ const prefsToggle=(name,text,check)=>`<label class="prefToggle">${text}<input type="checkbox" name="${name}" ${check?'checked':''}></label>`;
+ accountDialog(signedIn()?'Настройки профиля':'Новый профиль',`<form id="memberForm" novalidate>
+ <div class="sectionTabs">${['Профиль','Интересы','Просмотр'].map((t,i)=>`<button type="button" aria-pressed="${i===0}" data-part="${i}">${t}</button>`).join('')}</div>
+ <div class="memberParts">
+ <section>
+ <div class="miniBanner">${coverView(me)}<img referrerpolicy="no-referrer" alt="" id="facePreview" src="${esc(images.find(([,i])=>i===face)[0])}"></div>
+ <fieldset class="faces"><legend>Аватар</legend>${images.map(([url,i])=>`<label><input type="radio" name="face" value="${i}" ${face===i?'checked':''} aria-label="${i<0?'Фото профиля':'Вики '+(i+1)}"><img alt="" referrerpolicy="no-referrer" src="${esc(url)}"></label>`).join('')}</fieldset>
+ <label class="editText">Имя или ник<input required autocomplete="nickname" name="nick" placeholder="Например, Сора" maxlength="32" value="${esc(signedIn()?profileName():'')}"></label>
+ <label class="editText">О себе<textarea rows="2" name="bio" maxlength="120" placeholder="Что тебе нравится смотреть?">${esc(me.bio||'')}</textarea></label>
+ <fieldset class="faces backgrounds"><legend>Обложка</legend>${covers.map((name,i)=>`<label><input type="radio" name="cover" value="${i}" ${i===(me.cover||0)?'checked':''} aria-label="Обложка ${i+1}"><img alt="" src="assets/${name}.webp"></label>`).join('')}</fieldset>
+ </section>
+ <section hidden><h3>Любимые жанры</h3><p>Отметь несколько жанров. Они помогут Вики подобрать дорамы для раздела «Для тебя».</p>
+ <div class="genreGrid">${genres.map(g=>`<label><input type="checkbox" name="genres" value="${esc(g)}" ${preferences().includes(g)?'checked':''}><span>${esc(g)}</span></label>`).join('')}</div></section>
+ <section hidden><h3>Тема сайта</h3><div class="genreGrid">${[['auto',vk?'Как в ВК':'Системная'],['light','Светлая'],['dark','Тёмная']].map(([value,label])=>`<label><input type="radio" name="theme" value="${value}" ${me.theme===value?'checked':''}><span>${label}</span></label>`).join('')}</div>
+ <h3>Воспроизведение</h3>
+ ${prefsToggle('auto','Следующая серия автоматически',me.auto)}
+ ${prefsToggle('rotate','Смена карточек на главной',!paused)}
+ ${festival()?prefsToggle('snow','Снег на главной',snow):''}
+ <p>${account?'Настройки сохранятся в облачном профиле Wiki Dorama.':'Изменения действуют в этом браузере. Очистка данных сайта удалит локальный профиль.'}</p></section>
+ </div>
+ <div class="saveBar"><button type="button" class="link" data-close>Отмена</button><button class="primary">Сохранить</button></div>
+ </form>`);
+ const form=$('#memberForm'),tabs=form.querySelectorAll('[data-part]');
+ const select=i=>{
+  tabs.forEach((b,k)=>b.setAttribute('aria-pressed',String(i===k)));
+  Array.from($('.memberParts').children).forEach((el,k)=>el.hidden=i!==k);
+  modal.scrollTop=0;
+ };
+ tabs.forEach((b,i)=>b.onclick=()=>select(i));
+ form.onchange=e=>{
+  const field=e.target;
+  if(field.name==='face')$('#facePreview').src=field.nextElementSibling.src;
+  if(field.name==='cover')$('.miniBanner .myCover').style.backgroundImage='url("'+field.nextElementSibling.src+'")';
+ };
+ form.onsubmit=e=>{
+  e.preventDefault();
+  const data=new FormData(form),name=String(data.get('nick')||'').trim(),portrait=Number(data.get('face')),bio=String(data.get('bio')||'').trim();
+  if(!name||name!==viewerName(name)||bio.length>120||/[<>]/.test(bio)||!images.some(([,i])=>i===portrait)){
+   select(0);form.elements.nick.focus();$('#accountError').textContent='Укажи имя до 32 символов. Убери угловые скобки из имени и описания.';return;
+  }
+  if(account){
+   Object.assign(account,{name,portrait});
+  }else{
+   if(!persist('_person',{name,portrait})){$('#accountError').textContent='Не удалось сохранить профиль в браузере.';return}
+   devicePerson={name,portrait};
+  }
+  Object.assign(me,{bio,genres:data.getAll('genres').filter(x=>genres.includes(x)),cover:+data.get('cover'),theme:data.get('theme'),auto:data.has('auto')});
+  if(festival())snow=data.has('snow');
+  paused=!data.has('rotate');
+  saveMe();storeHoliday();applyLook();updateViewer();
+  modal.close();if(page!=='profile')navigate('profile');
+  message(account?'Профиль обновлён. Проверяем синхронизацию…':'Профиль сохранён');
+ };
+}
+document.addEventListener('click',e=>{
+ const action=e.target.closest('[data-member]')?.dataset.member;
+ if(action==='open')return signedIn()?navigate('profile'):signInChoices();
+ if(action==='library'){modal.close();navigate('profile');return}
+ if(action==='google')return signGoogle();
+ if(action==='signin')return signInChoices();
+ if(action==='import')return offerImport();
+ if(action==='copy')return copyGuestLibrary();
+});
+
+
+</script>
+<script>
 'use strict';
 const $=s=>document.querySelector(s);
 const main=$('#main'), modal=$('#modal'), toast=$('#toast');
 const icons={
+ moon:'<path d="M20.7 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.7 14Z"/>',
+ sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>',
+ play:'<path fill="currentColor" stroke="none" d="M5 4a1.5 1.5 0 0 1 2.4-1.3l13 8a1.5 1.5 0 0 1 0 2.6l-13 8A1.5 1.5 0 0 1 5 20z"/>',
+ info:'<circle cx="12" cy="12" r="9.5"/><path d="M12 11v5m0-9v.4"/>',
+ edit:'<path d="m4 15-1 6 6-1L21 8l-5-5L4 15Zm9-9 5 5"/>',
  user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 7 0 0 1 16 0"/>',
  sets:'<rect x="3" y="6" width="18" height="15" rx="3"/><path d="M7 3h10"/><path d="m10 11 5 2.5-5 2.5z" fill="currentColor"/>',
  tune:'<path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/>',
@@ -10028,10 +10613,11 @@ function icon(key){return '<svg aria-hidden="true" viewBox="0 0 24 24" fill="non
 document.querySelectorAll('[data-icon]').forEach(el=>el.insertAdjacentHTML('afterbegin',icon(el.dataset.icon)));
 const params=new URLSearchParams(location.search);
 const appId=params.get('vk_app_id');
-const vk=window.vkBridge && appId==='54996619' ? window.vkBridge : null;
+const vk=appId==='54996619'&&window.vkBridge?.isEmbedded?.()?window.vkBridge:null;
 const init=vk?window.wikiVKReady||bridgeRequest('VKWebAppInit').then(()=>true).catch(()=>false):Promise.resolve(false);
 const key='wiki_dorama_likes_v1';
-const localKey=key+'_'+(vk?params.get('vk_user_id')||'vk':'browser');
+const guestKey=key+(vk?'_vk_guest':'_browser');
+let localKey=guestKey;
 let page='home', answers=[], picks=[], resultIndex=0, timer;
 function message(s){
  clearTimeout(timer);
@@ -10044,16 +10630,23 @@ function decode(s){
 }
 let saved=new Set(), dirty=false, writes=Promise.resolve();
 try{saved=decode(localStorage.getItem(localKey))}catch{}
+window.addEventListener('storage',e=>{
+ if(account||e.key!==localKey)return;
+ saved=decode(e.newValue||'[]');dirty=true;
+ if(page==='profile'||page==='favorites'||page==='home')drawList();
+ refreshHearts();
+});
 function cache(){
  if(account){queueProfile();return true}
  try{localStorage.setItem(localKey,JSON.stringify([...saved]));return true}catch{return false}
 }
 async function loadSaved(){
- if(!await init)return;
+ if(!vkViewer||!await init)return;
+ const scope=localKey;
  try{
  const r=await vk.send('VKWebAppStorageGet',{keys:[key]});
  const raw=r.keys.find(k=>k.key===key)?.value;
- if(!dirty && !account && raw){
+ if(vkViewer&&scope===localKey&&!dirty && !account && raw){
  saved=decode(raw);cache();drawList();refreshHearts();
  }
  }catch{}
@@ -10066,13 +10659,14 @@ function toggle(id){
  if(page==='profile'||page==='favorites'||(page==='catalog'||activeSet)&&searchState().liked)drawList();
  refreshHearts();
  message(!cached&&!vk?'Избранное доступно до закрытия страницы':saved.has(id)?'Добавлено в избранное':'Удалено из избранного');
- if(vk&&!account){
- const value=JSON.stringify([...saved]);
+ if(vk&&vkViewer&&!account)writeVKLiked(cached);
+}
+function writeVKLiked(cached){
+ const value=JSON.stringify([...saved]),scope=localKey;
  writes=writes.then(async()=>{
- if(!await init)throw Error();
- await vk.send('VKWebAppStorageSet',{key,value});
+  if(!await init||!vkViewer||scope!==localKey||account)return;
+  await vk.send('VKWebAppStorageSet',{key,value});
  }).catch(()=>message(cached?'Сохранено только на этом устройстве':'Избранное доступно до закрытия страницы'));
- }
 }
 function refreshHearts(){
  bindRails();

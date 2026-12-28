@@ -125,6 +125,7 @@ function navigate(where,historyMove=false){
  document.querySelectorAll('nav button').forEach(el=>{
   if(el.dataset.nav===page)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current');
  });
+ document.body.dataset.view=page;
  clearTimeout(autoTimer);clearInterval(clockTimer);
  if(page==='home'){
  main.innerHTML=holidayHome();mountHoliday();

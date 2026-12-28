@@ -1,1 +1,1 @@
-{"name":"wiki-dorama-vk","private":true,"type":"module","engines":{"node":">=22"},"scripts":{"start":"node server.mjs","build":"node sync.mjs && node portable.mjs","build:vk":"node vk-static.mjs","test":"node verify.mjs && node verify-recovery.mjs && node verify-local.mjs"}}
+{"name":"wiki-dorama-vk","private":true,"type":"module","engines":{"node":">=22"},"scripts":{"start":"node server.mjs","build":"node sync.mjs && node portable.mjs","build:vk":"node vk-static.mjs","test":"node verify.mjs && node verify-recovery.mjs && node verify-local.mjs && node verify-viewer.mjs"}}
