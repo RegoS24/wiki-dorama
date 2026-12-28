@@ -42,7 +42,9 @@ function applyData(data){
  if(!stock){stock=copyData(dramas);basicSets=copyData(collections)}
  dramas.splice(0,dramas.length,...copyData(stock));
  for(const [k,d] of Object.entries(data.items)){
-  dramas[k-1]={profile:'0121',alias:'',...movie(+k),...d,id:+k};
+  const previous=movie(+k);
+  dramas[k-1]={profile:'0121',alias:'',...previous,...d,id:+k};
+  if(d.plot&&d.plot!==previous?.plot){dramas[k-1].plotAvailable=true;dramas[k-1].plotSource=null;}
  }
  prefs=data.prefs||{heroes:[],sets:[],hiddenSets:[],event:true,name:'',greeting:''};
  popular=data.hits;ratings=data.votes;

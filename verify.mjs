@@ -99,8 +99,18 @@ console.log('OK: 100 new cards, distinct art, names, aliases, regional adaptatio
 // Проверяем именно те файлы, которые загружает мини-приложение.
 const scripts=Array.from(readFileSync('public/index.html','utf8').matchAll(/<script defer src="([\w-]+\.js)"/g),x=>x[1]);
 const librarySource=scripts.slice(0,scripts.indexOf('editor.js')).concat('discover.js').map(n=>readFileSync('public/'+n,'utf8')).join('\n');
-const full=runInNewContext(librarySource+'\n;({dramas,isHoliday,filterTitles,baseState,actorIndex,actorArticles,videoSource,cleanTitle})',{URL,document:{addEventListener(){}}});
+const full=runInNewContext(librarySource+'\n;({dramas,isHoliday,filterTitles,baseState,actorIndex,actorArticles,videoSource,cleanTitle,licensedPlots})',{URL,document:{addEventListener(){}}});
 assert.equal(full.dramas.length,1894);
+assert.equal(Object.keys(full.licensedPlots).length,1586);
+assert.equal(full.dramas.filter(d=>d.plotAvailable===true).length,1747);
+assert.equal(full.dramas.filter(d=>d.plotAvailable===false).length,147);
+for(const [id,p] of Object.entries(full.licensedPlots)){
+ const d=full.dramas[+id-1];assert.equal(d.plot,p.text);assert.ok(d.plotAvailable);assert.ok(p.text.length>=35&&p.text.length<=1400);assert.match(p.url,/^https:\/\//);assert.equal(d.plotSource.url,p.url);
+ if(!p.manual)assert.equal(p.license,'CC BY-SA 4.0');
+}
+assert.ok(full.dramas[163].plotAvailable&&full.dramas[163].plotSource.manual);
+console.log('OK: 1586 new source-matched plots, 1747 total, 147 clearly marked missing');
+
 for(const field of ['title','poster'])assert.equal(new Set(full.dramas.map(x=>x[field])).size,1894);
 for(const [i,d] of full.dramas.entries()){
  assert.equal(d.id,i+1);

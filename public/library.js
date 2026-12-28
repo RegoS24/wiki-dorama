@@ -15,12 +15,13 @@ for(const [id,mdl,imdb,kp,count,image,viki,slug,title,original,alias,year,kr,tag
    const key=actorIndex.get(n)?.[2]||n;if(known.has(key))return false;
    known.add(key);return true;
   }).join(', ');
-  Object.assign(d,data);continue
+  Object.assign(d,data,{plotAvailable:true});continue
  }
  const country=kr?'Южная Корея':'Китай',genre=tags.join(', ');
  const mood=/Фэнтези|Мистика|Фантастика/.test(genre)?2:/Комедия/.test(genre)?1:/Романтика/.test(genre)?0:3;
- const plot=id===191?'Ангел Дан должен помочь балерине Ёнсо, которая разуверилась в любви. Неожиданно для самого Дана эта миссия становится его собственной историей любви.':[alias&&'Оригинальное название — «'+alias+'»',dirs.length&&'Режиссура — '+dirs.join(', '),net.length&&'Премьера на '+net.join(', ')].filter(Boolean).join('. ')||country+' · '+year;
- dramas.push({...data,id,title,original,alias:alias||'',year,country,genre,cast:cast.join(', '),plot,why:'В твоём вкусе · '+genre,profile:''+mood+(/Истор/.test(genre)?2:1)+mood+mood});
+ const imported=typeof licensedPlots==='object'?licensedPlots[id]:null;
+ const plot=imported?.text|| (id===191?'Ангел Дан должен помочь балерине Ёнсо, которая разуверилась в любви. Неожиданно для самого Дана эта миссия становится его собственной историей любви.':[alias&&'Оригинальное название — «'+alias+'»',dirs.length&&'Режиссура — '+dirs.join(', '),net.length&&'Премьера на '+net.join(', ')].filter(Boolean).join('. ')||country+' · '+year);
+ dramas.push({...data,id,title,original,alias:alias||'',year,country,genre,cast:cast.join(', '),plot,plotAvailable:!!imported||id===191,plotSource:imported||null,why:'В твоём вкусе · '+genre,profile:''+mood+(/Истор/.test(genre)?2:1)+mood+mood});
 }
 function isHoliday(date=Date.now()){
  const msk=new Date(+date+10800000);

@@ -9,3 +9,5 @@ console.log('OK: preview stays inside its card, clipped rail cards skipped, meta
 
 const draw=readFileSync('public/discover.js','utf8');const drawPart=draw.slice(draw.indexOf('function drawList(){'),draw.indexOf('function toolsRow(){'));let cleared=0;runInNewContext(drawPart+'\n;drawList()',{$:()=>null,resetListLoader(){},clearPreview(){cleared++}});assert.equal(cleared,1,'redrawing the list dismisses any preview of a removed card');
 console.log('OK: no orphaned preview after catalogue search or redraw');
+
+assert.equal(f.previewText({plotAvailable:false,plot:'Оригинальное название — тест',cast:'Актёр'}).body,'Описание сюжета пока отсутствует.');

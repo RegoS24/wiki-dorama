@@ -193,11 +193,18 @@ function voteView(d){
   }catch{message('Не удалось сохранить оценку')}
  };
 }
+function plotView(d){
+ const available=d.plotAvailable!==false&&String(d.plot||'').trim();
+ const source=d.plotSource;
+ const safe=source&&available&&/^https:\/\/(?:www\.tvmaze\.com\/shows\/|(?:ru|en)\.wikipedia\.org\/w\/index\.php\?oldid=|(?:www\.netflix\.com|about\.netflix\.com|www\.viki\.com|www\.primevideo\.com)\/)/.test(source.url);
+ const credit=safe?`<small class="plotCredit">${source.manual?'По материалам':'Источник'}: <a class="link" href="${esc(source.url)}" target="_blank" rel="noopener noreferrer">${esc(source.name)}</a>${source.license?' · '+(source.translated?'автоматический перевод и сокращение':'сокращённое описание')+' · <a class="link" href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>':''}</small>`:'';
+ return `<section class="plotSection"><h3>Сюжет</h3>${available?'<p>'+esc(d.plot)+'</p>'+credit:'<p class="hint">Описание сюжета пока отсутствует.</p>'+(d.plot?'<p class="hint">Сведения о дораме: '+esc(d.plot)+'</p>':'')}</section>`;
+}
 function openMovie(d,result){
  show(`<div class="film" style="--tone:${tone(d)}"><div class="still" style="--still:url(${coverHero(d)})"><img data-poster-id="${d.id}" decoding="async" fetchpriority="high" referrerpolicy="no-referrer" src="${esc(art(d))}" alt=""><div><small>${result?'Твоя дорама на вечер':esc(d.original)}</small>${titleBar(d.title)}<p>${d.year} · ${esc(d.country)}<br>${esc(d.genre)}</p></div></div>
  <div class="bar movieTools">${statusPicker()}<button class="secondary" data-list-add="${d.id}">＋ В подборку</button><button class="secondary" data-like="${d.id}"></button><button class="circle" aria-label="Поделиться" data-share="${d.id}">${icon('share')}</button>${editor?'<button class="link" data-edit="'+d.id+'">Изменить</button>':''}</div>
  ${result?'<p>'+esc(d.why)+'</p><div class="links"><button class="link" data-quiz>Пройти заново</button><button class="link" data-next>Ещё вариант ›</button></div>':''}
- <div class="bar" id="stars"></div><p>${esc(d.plot)}</p>
+ <div class="bar" id="stars"></div>${plotView(d)}
  <div class="bar refs">${officialLinks(d)}<button class="link" data-dates="${d.id}">Календарь серий ›</button></div>
  <div class="playerBox"><h3>Серии и перевод</h3>${d.count?'<small>Серий по каталогу · '+d.count+'</small>':''}<section id="series"></section>
  ${d.viki?'<small>На Viki доступность и языки зависят от региона.</small>':''}</div>

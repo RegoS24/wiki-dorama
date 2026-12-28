@@ -294,6 +294,7 @@ function previewBounds(image,clip,w,h){
  return {x,width,bottom:bottom-8,top:top+8,maxHeight:Math.min(bottom-top-16,Math.max(130,image.height*.72),256)};
 }
 function previewText(d){
+ if(d.plotAvailable===false)return {kind:'О дораме',body:'Описание сюжета пока отсутствует.',cast:castOf(d).slice(0,2).join(' · ')};
  const plot=String(d.plot||'').trim(),metadata=/^(Оригинальное название|Оригинальное наименование)\s*[—–:-]/i.test(plot);
  const facts=metadata?plot.replace(/^Оригинальное название\s*[—–:-]\s*«[^»]+»\.?\s*/i,''):'';
  return {kind:metadata||!plot?'О дораме':'Сюжет',body:metadata?facts||d.original||'':plot||d.original||'',cast:castOf(d).slice(0,2).join(' · ')};

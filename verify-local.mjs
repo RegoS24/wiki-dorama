@@ -18,9 +18,9 @@ try{
   assert.doesNotMatch(html,/<script[^>]+src=|<link rel="stylesheet"/);
   const scripts=[...html.matchAll(/<script>([\s\S]+?)<\/script>/g)].map(m=>m[1]);
   scripts.forEach(js=>new Script(js));
-  const data=scripts.filter(js=>/^(?:\s*)(?:\/\/ Последняя колонка|const actorIndex=|actorIndex\.set|atlas\.push)|const posterMap=new Map\(\)/.test(js));
-  const totals=runInNewContext(data.join('\n')+'\n;[dramas.length,actorIndex.size,new Set(dramas.map(d=>d.id)).size]');
-  assert.deepEqual([...totals],[1894,4298,1894]);
+  const data=scripts.filter(js=>/^(?:\s*)(?:\/\/ Последняя колонка|const actorIndex=|const licensedPlots=|actorIndex\.set|atlas\.push)|const licensedPlots=\{|const posterMap=new Map\(\)/.test(js));
+  const totals=runInNewContext(data.join('\n')+'\n;[dramas.length,actorIndex.size,new Set(dramas.map(d=>d.id)).size,dramas.filter(d=>d.plotAvailable===true).length]');
+  assert.deepEqual([...totals],[1894,4298,1894,1747]);
  }
  assert.match(standalone,/default-src 'none'/);
  assert.doesNotMatch(standalone,/<img [^>]+src="assets\//);

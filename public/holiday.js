@@ -46,7 +46,7 @@ function holidayHome(){
  
  return `<section class="hero" aria-roledescription="карусель" aria-label="Рекомендуем">
  ${cards.map(([img,line,accent,desc,action,attr,id],i)=>{
- const d=movie(id),blurb=d?.plot||(id?'':'Вики выберет историю под твоё настроение. Ответь на четыре коротких вопроса.');
+ const d=movie(id),blurb=d?.plotAvailable===false?'Описание сюжета пока отсутствует.':d?.plot||(id?'':'Вики выберет историю под твоё настроение. Ответь на четыре коротких вопроса.');
  return `<div class="slide" aria-hidden="${i!==current}" ${i!==current?'inert':''}>
  <img class="keyArt" alt="" ${d?'data-poster-id="'+d.id+'" decoding="async" referrerpolicy="no-referrer"':''} fetchpriority="${i?'low':'high'}" src="${esc(img)}">
  <div class="slideCopy">
@@ -226,7 +226,7 @@ function reply(text){
  }
  if(!matches.length)return {line:'Такого совпадения я не нашла. Попробуй короткий запрос, например «Китай фэнтези», «Ли Мин Хо» или «зимнее».',action:['search','Открыть поиск']};
  const chunk=matches.slice(pointer,pointer+3);pointer+=chunk.length;
- return {line:matches.length===1?chunk[0].plot:'Мой выбор для тебя. Нажми на название, чтобы узнать сюжет.',ids:chunk.map(d=>d.id),tips:pointer<matches.length?['Ещё','На вечер','Помощь']:['Зимнее','На вечер','Помощь']};
+ return {line:matches.length===1?(chunk[0].plotAvailable===false?'Описание сюжета пока отсутствует.':chunk[0].plot):'Мой выбор для тебя. Нажми на название, чтобы узнать сюжет.',ids:chunk.map(d=>d.id),tips:pointer<matches.length?['Ещё','На вечер','Помощь']:['Зимнее','На вечер','Помощь']};
 }
 function bubbles(entry){
  const {line,ids=[],action,user}=entry;
