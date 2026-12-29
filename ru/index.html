@@ -133,6 +133,7 @@ html[data-theme=light] #opening a{background:#AB1232;color:white}
 
 
 
+
 <script>
 (()=>{"use strict";let e;var t={};let n="u">typeof window,o=!!(n&&window.AndroidBridge),r=!!(n&&window.webkit?.messageHandlers?.VKWebAppClose),i=!!(n&&window.ReactNativeWebView&&"function"==typeof window.ReactNativeWebView.postMessage),a=n&&!o&&!r,d=a&&/(^\?|&)vk_platform=mobile_web(&|$)/.test(location.search),l=a?"message":"VKWebAppEvent",p=["VKWebAppInit","VKWebAppGetCommunityAuthToken","VKWebAppAddToCommunity","VKWebAppAddToHomeScreenInfo","VKWebAppClose","VKWebAppCopyText","VKWebAppCreateHash","VKWebAppGetUserInfo","VKWebAppSetLocation","VKWebAppSendToClient","VKWebAppGetClientVersion","VKWebAppGetPhoneNumber","VKWebAppGetEmail","VKWebAppGetGroupInfo","VKWebAppGetGeodata","VKWebAppGetCommunityToken","VKWebAppGetConfig","VKWebAppGetLaunchParams","VKWebAppSetTitle","VKWebAppGetAuthToken","VKWebAppCallAPIMethod","VKWebAppJoinGroup","VKWebAppLeaveGroup","VKWebAppAllowMessagesFromGroup","VKWebAppDenyNotifications","VKWebAppAllowNotifications","VKWebAppOpenPayForm","VKWebAppOpenApp","VKWebAppShare","VKWebAppShowWallPostBox","VKWebAppScroll","VKWebAppShowOrderBox","VKWebAppShowLeaderBoardBox","VKWebAppShowInviteBox","VKWebAppShowRequestBox","VKWebAppAddToFavorites","VKWebAppShowStoryBox","VKWebAppStorageGet","VKWebAppStorageGetKeys","VKWebAppStorageSet","VKWebAppFlashGetInfo","VKWebAppSubscribeStoryApp","VKWebAppOpenWallPost","VKWebAppCheckAllowedScopes","VKWebAppCheckBannerAd","VKWebAppHideBannerAd","VKWebAppShowBannerAd","VKWebAppCheckNativeAds","VKWebAppShowNativeAds","VKWebAppRetargetingPixel","VKWebAppConversionHit","VKWebAppShowSubscriptionBox","VKWebAppCheckSurvey","VKWebAppShowSurvey","VKWebAppScrollTop","VKWebAppScrollTopStart","VKWebAppScrollTopStop","VKWebAppShowSlidesSheet","VKWebAppTranslate","VKWebAppRecommend","VKWebAppAddToProfile","VKWebAppGetFriends",...a&&!d?["VKWebAppResizeWindow","VKWebAppAddToMenu","VKWebAppShowInstallPushBox","VKWebAppShowCommunityWidgetPreviewBox","VKWebAppCallStart","VKWebAppCallJoin","VKWebAppCallGetStatus"]:["VKWebAppShowImages"]],s=n?window.AndroidBridge:void 0,c=r?window.webkit.messageHandlers:void 0,u=a?parent:void 0;function m(e){return"u">typeof navigator&&navigator.clipboard?.writeText?navigator.clipboard.writeText(e).catch(()=>f(e)):Promise.resolve(f(e))}function f(e){if("u"<typeof document)return;let t=document.createElement("textarea");t.value=e,t.style.position="fixed",t.style.top="0",t.style.left="0",t.style.opacity="0",document.body.appendChild(t),t.focus(),t.select();try{document.execCommand("copy")}catch{}t.remove()}let b="vk-bridge-log",x=`${b}-style`;function h(e){let t=new Date(e),n=e=>String(e).padStart(2,"0");return`${n(t.getHours())}:${n(t.getMinutes())}:${n(t.getSeconds())}.${String(t.getMilliseconds()).padStart(3,"0")}`}function g(e){return e.method.startsWith("VKWebApp")}function y(e,t){if(e.method.toLowerCase().includes(t))return!0;try{return JSON.stringify(e.data).toLowerCase().includes(t)}catch{return!1}}function w(e,t){let n=t.threshold??0,o=-1,r=0,i=0,a=!1;e.addEventListener("pointerdown",n=>{n.isPrimary&&t.onStart?.(n)!==!1&&(o=n.pointerId,r=n.clientX,i=n.clientY,a=!1,e.setPointerCapture(n.pointerId),n.preventDefault())}),e.addEventListener("pointermove",e=>{if(e.pointerId===o){if(!a){if(Math.abs(e.clientX-r)<n&&Math.abs(e.clientY-i)<n)return;a=!0}t.onMove(e,e.clientX-r,e.clientY-i)}});let d=e=>{if(e.pointerId!==o)return;o=-1;let n=a;a=!1,t.onEnd?.(n)};e.addEventListener("pointerup",d),e.addEventListener("pointercancel",d)}let v=`${b}-exec-methods`,S=function(t){var n,d;let m,f,b,x,h,g=[],y=Math.random().toString(36).substring(2,5);function w(e){g.push(e)}function v(e){return o?!!(s&&"function"==typeof s[e]):r?!!(c?.[e]&&"function"==typeof c[e].postMessage):!!a&&p.includes(e)}function S(){return r||o}function A(){return a&&window.parent!==window}function $(){return S()||A()}function W(e){if(r||o)return[...g].map(t=>t.call(null,e));let t=e?.data;if(!a||!t)return;if(i&&"string"==typeof t)try{t=JSON.parse(t)}catch{}let{type:n,data:d,frameId:l}=t;if(n){if("VKWebAppSettings"===n){m=l;return}[...g].map(e=>e({detail:{type:n,data:d}}))}}i&&/(android)/i.test(navigator.userAgent)?document.addEventListener(l,W):"u">typeof window&&"addEventListener"in window&&window.addEventListener(l,W);let V=(n=function(e,n){s?.[e]?s[e](JSON.stringify(n)):c?.[e]&&"function"==typeof c[e].postMessage?c[e].postMessage?.(n):i?window.ReactNativeWebView.postMessage(JSON.stringify({handler:e,params:n})):u&&"function"==typeof u.postMessage&&u.postMessage({handler:e,params:n,type:"vk-connect",webFrameId:m,connectVersion:t},"*")},d=(e,t)=>{f?.(e,t)},b={current:0,next(){return++this.current}},x={},h={add(e,t){let n=null!=t?t:`${b.next()}_${y}`;return x[n]=e,n},resolve(e,t,n){let o=x[e];o&&(n(t)?o.resolve(t):o.reject(t),x[e]=null)}},w(e=>{if(e.detail?.data&&"object"==typeof e.detail.data&&"request_id"in e.detail.data){let{request_id:t,...n}=e.detail.data;t&&h.resolve(t,n,e=>!("error_type"in e))}}),function(e,t={}){return new Promise((o,r)=>{let i=h.add({resolve:o,reject:r},t.request_id),a={...t,request_id:i};d?.(e,a),n(e,a)})});async function K(t){if(o||r)return v(t);if(e)return e.has(t);try{let t=await V("SetSupportedHandlers");e=new Set(t.supportedHandlers)}catch(t){e=new Set(["VKWebAppInit"])}return e.has(t)}return w(t=>{t.detail&&"SetSupportedHandlers"===t.detail.type&&(e=new Set(t.detail.data.supportedHandlers))}),{send:V,sendPromise:V,subscribe:w,unsubscribe:function(e){let t=g.indexOf(e);t>-1&&g.splice(t,1)},supports:function(e){return console.warn("bridge.supports method is deprecated. Use bridge.supportsAsync instead."),v(e)},supportsAsync:K,isWebView:S,isIframe:A,isEmbedded:$,isStandalone:function(){return!$()},__setOnSend(e){f=e}}}("3.1.0");!function(e){let t,n,o;if(!function(){try{if("u">typeof localStorage&&"1"===localStorage.getItem("vk-bridge-log"))return!0;if("u">typeof location){let e=new URLSearchParams(location.hash.replace(/^#/,""));if("1"===e.get("vk_log"))return!0;let t=new URLSearchParams(location.search);if("1"===t.get("vk_log"))return!0}}catch{}return!1}()||"u"<typeof window)return;let r=(t=[],n=(e,n)=>{t.push({id:0,dir:"out",method:String(e??""),data:n,ts:Date.now(),requestId:n?.request_id})},o=e=>{let n=e?.detail?.data;t.push({id:0,dir:"in",method:String(e?.detail?.type??""),data:n,ts:Date.now(),requestId:function(e){if(e&&"object"==typeof e&&"request_id"in e){let t=e.request_id;return null!=t?t:void 0}}(n)})},e.__setOnSend?.(n),e.subscribe(o),{pending:t,incomingListener:o,onSend:n});!function(e,t){e.__setOnSend?.(void 0),e.unsubscribe?.(t.incomingListener);let n=function(e={}){let t=e.maxSize??500,n=[],o=0,r=new Set;function i(){for(let e of r)try{e()}catch{}}return{maxSize:t,push(e){let r={id:((o+=1)>0x7fffffff&&(o=1),o),...e};n.push(r),n.length>t&&n.splice(0,n.length-t),i()},all:()=>n.slice(),filter(e){let t=e.trim().toLowerCase();return t?n.filter(e=>{if(e.method.toLowerCase().includes(t))return!0;try{return JSON.stringify(e.data).toLowerCase().includes(t)}catch{return!1}}):n.slice()},clear(){n.length=0,i()},getById:e=>n.find(t=>t.id===e)??null,serialize(e){try{return JSON.stringify(e,null,2)}catch{return JSON.stringify(e.map(e=>({...e,data:"[unserializable]"})),null,2)}},onChange:e=>(r.add(e),()=>r.delete(e))}}({maxSize:500});for(let e of t.pending)n.push({dir:e.dir,method:e.method,data:e.data,ts:e.ts,requestId:e.requestId});e.__setOnSend?.((e,t)=>{n.push({dir:"out",method:String(e??""),data:t,ts:Date.now(),requestId:t?.request_id})}),e.subscribe(e=>{let t=e?.detail?.data;n.push({dir:"in",method:String(e?.detail?.type??""),data:t,ts:Date.now(),requestId:function(e){if(e&&"object"==typeof e&&"request_id"in e){let t=e.request_id;return null!=t?t:void 0}}(t)})});let o=null;try{o=function(e,t){let n,o;if("u"<typeof document)return{show(){},hide(){}};!function(){if("u"<typeof document||document.getElementById(x))return;let e=document.createElement("style");e.id=x,e.textContent=`
 .${b}-root{all:initial;position:fixed;z-index:2147483647;right:12px;bottom:12px;
@@ -2323,6 +2324,70 @@ html[data-theme] #threadFilters select[hidden]{display:none}
 html[data-theme] #stars button[data-member]{width:auto;min-width:0;min-height:32px;padding:6px 10px;flex:0 0 auto;white-space:nowrap;overflow-wrap:normal;color:var(--lilac);font:800 .78rem/1.35 Manrope,sans-serif;border:1px solid var(--stroke);border-radius:8px}
 html[data-theme] #stars button[data-member]:hover{background:var(--wash);color:var(--ink)}
 html[data-theme] #stars{flex-wrap:wrap;align-items:center}
+
+/* One visual language across pointer, keyboard, mobile and desktop controls. */
+html[data-theme],html[data-theme] *{-webkit-tap-highlight-color:transparent}
+html[data-theme] :is(button,summary,.wikiSelectTrigger,label:has(input[type=checkbox])){-webkit-user-select:none;user-select:none}
+html[data-theme][data-input-mode=pointer] :is(button,a,summary,input,textarea,select,[tabindex]):focus{outline:none!important;outline-offset:0!important}
+html[data-theme][data-input-mode=pointer] :is(.faces input:focus-visible+img,.genreGrid input:focus-visible+span,.coverUpload:focus-within,.authGoogle #googleButton>div:has(>iframe):focus-within){outline:none!important}
+html[data-theme][data-input-mode=pointer] :is(.field,.discussionInput,.vikiComposer):focus-within{border-color:var(--stroke)}
+html[data-theme][data-input-mode=pointer] :is(input:not([type=checkbox],[type=radio]),select,textarea):focus{border-color:var(--stroke)}
+@media(hover:none){
+ html[data-theme] :is(button,a,summary):active{transform:none}
+}
+/* Real form controls stay in the document; only their native picker is hidden. */
+html[data-theme] select.wikiNativeSelect{display:none!important}
+.wikiSelect{display:inline-flex;vertical-align:middle;min-width:0;max-width:100%;position:relative}
+.wikiSelect[hidden]{display:none!important}
+html[data-theme] .wikiSelectTrigger{display:inline-flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-width:0;max-width:100%;min-height:42px;padding:8px 11px;border:1px solid var(--stroke);border-radius:11px;background:var(--panel);color:var(--ink);font:inherit;font-size:.84rem;font-weight:650;text-align:left;line-height:1.35;box-shadow:none;transform:none;cursor:pointer}
+.wikiSelectCaption{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+html[data-theme] .wikiSelectTrigger svg{width:15px;height:15px;flex:none;color:var(--muted);transition:transform .15s ease}
+.wikiSelectTrigger[aria-expanded=true] svg{transform:rotate(180deg)}
+html[data-theme] .wikiSelectTrigger[aria-expanded=true]{border-color:var(--control-border);background:var(--wash);color:var(--ink)}
+html[data-theme] .wikiSelectTrigger:disabled{opacity:.55;cursor:default}
+html[data-theme] .bar>.wikiSelect,html[data-theme] .years .wikiSelect{flex:1 1 100px}
+html[data-theme] #threadFilters .wikiSelect{flex:0 1 auto;min-width:0}
+html[data-theme] #threadFilters .wikiSelectTrigger{min-height:38px;font-size:.77rem;color:var(--muted)}
+html[data-theme] .sort .wikiSelectTrigger{background:transparent;border-color:transparent;min-height:40px;padding:5px 5px}
+html[data-theme] .sort .wikiSelect{flex:1 1 auto}
+html[data-theme] :is(.studio,#massForm) .wikiSelect{display:flex;width:100%;margin-top:6px}
+html[data-theme] .calCountry .wikiSelect{width:100%}
+html[data-theme] .calCountry .wikiSelectTrigger{min-height:44px}
+html[data-theme] #dailyGuide>.wikiSelect{flex:1 1 156px}
+html[data-theme] .wikiSelectMenu{position:fixed;inset:auto;z-index:10000;box-sizing:border-box;display:flex;flex-direction:column;gap:6px;margin:0;padding:6px;border:1px solid var(--control-border);border-radius:14px;background:var(--panel);color:var(--ink);box-shadow:0 12px 35px var(--shadow);overflow:hidden;overscroll-behavior:contain}
+html[data-theme] .wikiSelectMenu::backdrop{background:transparent}
+.wikiSelectList{display:grid;align-content:start;gap:3px;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-color:var(--scroll) transparent;scrollbar-width:thin;min-height:0}
+html[data-theme] .wikiSelectOption{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:40px;width:100%;min-width:0;padding:8px 10px;border:0;border-radius:9px;color:var(--ink);background:transparent;text-align:left;font:600 .85rem/1.35 Manrope,sans-serif;overflow-wrap:anywhere;white-space:normal;box-shadow:none;transform:none}
+html[data-theme] .wikiSelectOption[aria-selected=true]{background:var(--wash);color:var(--lilac);font-weight:800}
+.wikiSelectOption[aria-selected=true]::after{content:'';flex:none;width:7px;height:12px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 3px 4px 5px}
+html[data-theme] .wikiSelectOption:disabled{opacity:.45;cursor:default}
+@media(hover:hover){html[data-theme] .wikiSelectOption:hover:not(:disabled),html[data-theme] .wikiSelectTrigger:hover:not(:disabled){background:var(--wash)}}
+html[data-theme][data-input-mode=keyboard] .wikiSelectOption:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
+html[data-theme] input.wikiSelectSearch{width:100%;min-height:39px;min-width:0;margin:0;padding:8px 10px;border:1px solid var(--stroke);border-radius:9px;background:var(--bg);color:var(--ink);font:inherit;font-size:.83rem}
+.wikiSelectGroup,.wikiSelectEmpty{padding:7px 10px;color:var(--muted);font-size:.76rem}
+/* Replace system checkboxes, leaving the site's existing toggles/chip controls alone. */
+html[data-theme] :is(#feedback .spoilerCheck input,#series #auto,input[type=checkbox]:not(.prefToggle input,.genreGrid input)){appearance:none;-webkit-appearance:none;display:inline-grid;place-items:center;vertical-align:middle;box-sizing:border-box;flex:0 0 19px;width:19px;height:19px;min-width:19px;max-width:19px;margin:0;padding:0;border:1.5px solid var(--control-border);border-radius:6px;background:var(--bg);color:var(--accent-ink);box-shadow:none;cursor:pointer}
+html[data-theme] :is(#feedback .spoilerCheck input,#series #auto,input[type=checkbox]:not(.prefToggle input,.genreGrid input)):checked{background:var(--accent-bg);border-color:var(--accent-bg)}
+html[data-theme] :is(#feedback .spoilerCheck input,#series #auto,input[type=checkbox]:not(.prefToggle input,.genreGrid input))::before{content:'';width:5px;height:9px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg) scale(0)}
+html[data-theme] :is(#feedback .spoilerCheck input,#series #auto,input[type=checkbox]:not(.prefToggle input,.genreGrid input)):checked::before{transform:translateY(-1px) rotate(45deg) scale(1)}
+html[data-theme] :is(#feedback .spoilerCheck input,#series #auto,input[type=checkbox]:not(.prefToggle input,.genreGrid input)):disabled{opacity:.5;cursor:default}
+/* Composer: a clean, separate text field; actions never occupy writing space. */
+html[data-theme] #feedback.discussionComposer{gap:12px}
+html[data-theme] #feedback .discussionInput{padding:11px 12px 7px;background:var(--bg)}
+html[data-theme] #feedback .discussionInput textarea{min-height:94px;max-height:230px;padding:3px 1px 5px;margin:0;display:block;font-size:.96rem;line-height:1.55;border:0!important}
+.discussionInputMeta{display:flex;justify-content:flex-end;align-items:center;padding:3px 0 0}
+html[data-theme] #feedback .discussionComposeFoot{gap:12px;margin:0;justify-content:space-between;align-items:center}
+html[data-theme] #feedback .discussionComposeFoot .spoilerCheck{margin:0;gap:8px;min-height:42px;padding:5px 0;font-size:.81rem;color:var(--muted);background:transparent}
+html[data-theme] #feedback .discussionComposeFoot .spoilerCheck:has(input:checked){color:var(--ink);background:transparent}
+html[data-theme] #feedback .discussionSend{min-height:42px;padding:9px 15px}
+@media(max-width:540px){
+ html[data-theme] #threadFilters .wikiSelect{flex:1 1 0}
+ html[data-theme] #threadFilters .wikiSelectTrigger{min-height:42px;padding:8px 9px;font-size:.78rem}
+ html[data-theme] .wikiSelectOption{min-height:43px;font-size:.88rem}
+ html[data-theme] #feedback .discussionInput textarea{font-size:16px}
+}
+@media(max-width:340px){html[data-theme] #feedback .discussionComposeFoot{gap:6px;flex-wrap:wrap}html[data-theme] #feedback .discussionSend{flex:1 1 100%;justify-content:center}}
+@media(prefers-reduced-motion:reduce){.wikiSelectTrigger svg{transition:none}}
 </style></head>
 <body>
 <div id="opening" role="status"><div><svg viewBox="0 0 64 50" aria-hidden="true"><g transform="rotate(-10 32 25)"><rect x="3" y="6" width="58" height="38" rx="5" fill="#C6193B"/><path fill="#FFDB8B" d="M32 13l4 7.6 8.5 1.4-6.1 6 1.4 8.5-7.8-4-7.8 4 1.4-8.5-6.1-6 8.5-1.4z"/></g></svg><strong>Wiki Dorama</strong><p id="openingLine">Открываем каталог…</p>
@@ -9212,7 +9277,8 @@ function discussionComposerMarkup({kind,editing,reply,row,author,portrait,frame=
  ${editing||reply?`<div class="discussionComposeMode"><span>${editing?icon('edit'):discussionIcons.reply()}${editing?'Редактирование':'Ответ · '+esc(row.author||'Зритель')}</span><button type="button" class="discussionIconBtn" data-cancel-post aria-label="Отменить действие" title="Отмена">${icon('close')}</button></div>`:''}
  <div class="discussionComposeHead">${framedAvatar('<img class="discussionOwnAvatar" src="'+esc(portraits[portrait]||portraits[0])+'" alt="">',frame)}<div><b>${esc(name||'Зритель')}</b><small>${purpose} · из профиля</small></div></div>
  <div class="discussionInput"><textarea name="body" required maxlength="1000" rows="2" aria-label="Текст" placeholder="${reply?'Напиши ответ…':'Напиши комментарий…'}">${esc(current||'')}</textarea>
- <div class="discussionComposeFoot"><label class="spoilerCheck"><input name="spoiler" type="checkbox" ${spoiler?'checked':''}><span>Спойлер</span></label><span class="discussionCount" aria-label="Количество символов">${String(current||'').length}/1000</span><button class="discussionSend" type="submit">${discussionIcons.send()}<span>${action}</span></button></div></div>
+ <div class="discussionInputMeta"><span class="discussionCount" aria-label="Количество символов">${String(current||'').length}/1000</span></div></div>
+ <div class="discussionComposeFoot"><label class="spoilerCheck"><input name="spoiler" type="checkbox" ${spoiler?'checked':''}><span>Спойлер</span></label><button class="discussionSend" type="submit">${discussionIcons.send()}<span>${action}</span></button></div>
  <div class="discussionComposeNote">${discussionIcons.shield()}<small>Комментарии видны всем после проверки.</small></div></form>`;
 }
 function discussionState(kind,state,own=false){
@@ -9275,7 +9341,7 @@ function reviews(d,kind='comment',actorName=null){
   const currentKey=activeKey;
   write.innerHTML=discussionComposerMarkup({kind,editing,reply,row,author:account.name||'Зритель',portrait:Math.max(0,account.portrait||0),frame:wornFrame(),draft:drafts.get(currentKey),accountName:account?.name});
   const form=write.querySelector('form'),area=form.elements.body,sendButton=form.querySelector('button[type="submit"]'),count=form.querySelector('.discussionCount');
-  function resize(){area.style.height='auto';area.style.height=Math.min(170,Math.max(64,area.scrollHeight))+'px';count.textContent=area.value.length+'/1000';sendButton.disabled=saving||!area.value.trim()||!account}
+  function resize(){area.style.height='auto';area.style.height=Math.min(230,Math.max(94,area.scrollHeight))+'px';count.textContent=area.value.length+'/1000';sendButton.disabled=saving||!area.value.trim()||!account}
   area.addEventListener('input',resize);resize();
   if(mode)area.focus({preventScroll:false});
   area.onkeydown=e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter'&&!e.isComposing&&!sendButton.disabled){e.preventDefault();form.requestSubmit()}};
@@ -9405,7 +9471,7 @@ function communityHub(initial='feed'){
    if(personalMode())return;
    if(a.communityKind==='comment'){
     
-    if(a.communityEpisode){updateTopics(d);const topic=modal.querySelector('#threadFilters select');if(topic){topic.value=a.communityEpisode;topic.onchange?.()}}
+    if(a.communityEpisode){updateTopics(d);const topic=modal.querySelector('#threadFilters select');if(topic){topic.value=a.communityEpisode;topic.dispatchEvent(new Event('change',{bubbles:true}))}}
    }
    modal.querySelector('#reviews')?.scrollIntoView({block:'start'});
   }
@@ -13167,6 +13233,136 @@ if(staticCatalog&&!localEdition&&'serviceWorker'in navigator&&(location.hostname
   offlineRegistrationError=error.name;
   console.warn('Wiki Dorama: offline registration failed',error.name);
  });
+}
+'use strict';
+// Keep the native select as the form's source of truth. Render an accessible,
+// theme-aware menu instead of delegating the picker to Android/other OS UI.
+const wikiSelects=new WeakMap();
+let wikiOpenSelect=null,wikiSelectSerial=0;
+const wikiControlIcon='<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m3.5 6 4.5 4 4.5-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function wikiSelectOptions(select){
+ return Array.from(select.options).map((o,index)=>({index,text:o.label||o.textContent.trim(),disabled:o.disabled||!!o.closest('optgroup')?.disabled,hidden:o.hidden||!!o.closest('optgroup')?.hidden,group:o.closest('optgroup')?.label||''})).filter(o=>!o.hidden);
+}
+function wikiSelectLabel(select){
+ const explicit=select.getAttribute('aria-label');if(explicit)return explicit;
+ const labelled=select.getAttribute('aria-labelledby');if(labelled){const t=labelled.split(/\s+/).map(id=>document.getElementById(id)?.textContent.trim()).filter(Boolean).join(' ');if(t)return t}
+ const label=select.labels?.[0];return label?Array.from(label.childNodes).filter(n=>n.nodeType===3).map(n=>n.textContent.trim()).filter(Boolean).join(' ')||'Выбор':select.title||'Выбор';
+}
+function syncThemedSelect(select){
+ const state=wikiSelects.get(select);if(!state)return;
+ const {wrap,trigger,caption}=state,hidden=select.hidden||select.style.display==='none',disabled=select.disabled||select.options.length===0;
+ if(wrap.hidden!==hidden)wrap.hidden=hidden;if(trigger.disabled!==disabled)trigger.disabled=disabled;
+ const option=select.options[select.selectedIndex],text=option?.label||'Выбрать';if(caption.textContent!==text)caption.textContent=text;
+ const label=wikiSelectLabel(select)+': '+text;if(trigger.getAttribute('aria-label')!==label)trigger.setAttribute('aria-label',label);
+ if(wikiOpenSelect?.select===select&&(wrap.hidden||trigger.disabled))closeWikiSelect(false);
+}
+function enhanceWikiSelect(select){
+ if(wikiSelects.has(select))return syncThemedSelect(select);
+ if(select.multiple||select.size>1||select.hasAttribute('data-native-select'))return;
+ const wrap=document.createElement('span');wrap.className='wikiSelect';
+ const trigger=document.createElement('button');trigger.type='button';trigger.className='wikiSelectTrigger';trigger.setAttribute('aria-haspopup','listbox');trigger.setAttribute('aria-expanded','false');
+ const caption=document.createElement('span');caption.className='wikiSelectCaption';trigger.append(caption);trigger.insertAdjacentHTML('beforeend',wikiControlIcon);
+ select.before(wrap);wrap.append(select,trigger);
+ select.classList.add('wikiNativeSelect');select.setAttribute('aria-hidden','true');select.tabIndex=-1;
+ const state={select,wrap,trigger,caption};wikiSelects.set(select,state);
+ syncThemedSelect(select);
+ trigger.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();if(wikiOpenSelect?.select===select)closeWikiSelect(true);else openWikiSelect(state)});
+ trigger.addEventListener('keydown',e=>{if(['ArrowDown','ArrowUp','Home','End'].includes(e.key)){e.preventDefault();openWikiSelect(state,e.key==='End'?'last':e.key==='Home'?'first':'selected')}});
+ select.addEventListener('change',()=>syncThemedSelect(select));
+ select.addEventListener('input',()=>syncThemedSelect(select));
+}
+function closeWikiSelect(restore=false){
+ const state=wikiOpenSelect;if(!state)return;wikiOpenSelect=null;
+ state.trigger.setAttribute('aria-expanded','false');state.trigger.removeAttribute('aria-controls');
+ if(state.popover)try{state.menu.hidePopover()}catch{};
+ state.menu.remove();
+ if(restore&&state.trigger.isConnected&&!state.trigger.disabled)state.trigger.focus({preventScroll:true});
+}
+function placeWikiSelect(state){
+ if(!state.trigger.isConnected||!state.trigger.getClientRects().length){closeWikiSelect(false);return}
+ const r=state.trigger.getBoundingClientRect(),v=window.visualViewport;
+ const vx=v?.offsetLeft||0,vy=v?.offsetTop||0,vw=v?.width||window.innerWidth,vh=v?.height||window.innerHeight;
+ const gap=7,edge=10,maxW=Math.max(100,vw-edge*2),width=Math.min(maxW,Math.max(r.width,Math.min(260,maxW)));
+ const left=Math.max(vx+edge,Math.min(r.left,vx+vw-edge-width));
+ const below=vy+vh-edge-r.bottom-gap,above=r.top-vy-edge-gap,maxH=Math.min(340,Math.max(below,above));
+ const useAbove=below<Math.min(180,maxH)&&above>below;
+ state.menu.style.width=width+'px';state.menu.style.left=left+'px';
+ state.menu.style.maxHeight=Math.max(70,maxH)+'px';
+ state.list.style.maxHeight=Math.max(40,Math.max(70,maxH)-(state.search?54:12))+'px';
+ state.menu.style.top=(useAbove?Math.max(vy+edge,r.top-gap-Math.min(state.menu.scrollHeight,maxH)):r.bottom+gap)+'px';
+}
+function openWikiSelect(state,start='selected'){
+ syncThemedSelect(state.select);if(state.trigger.disabled||state.wrap.hidden)return;
+ closeWikiSelect(false);
+ const {select,trigger}=state,items=wikiSelectOptions(select);
+ if(!items.length)return;
+ const menu=document.createElement('div');menu.className='wikiSelectMenu';menu.id='wiki-select-menu-'+(++wikiSelectSerial);
+ const list=document.createElement('div');list.className='wikiSelectList';list.id=menu.id+'-list';list.setAttribute('role','listbox');list.setAttribute('aria-label',wikiSelectLabel(select));list.tabIndex=-1;
+ let search=null;
+ if(items.length>24){search=document.createElement('input');search.type='search';search.className='wikiSelectSearch';search.placeholder='Найти вариант…';search.setAttribute('aria-label','Найти вариант');menu.append(search)}
+ menu.append(list);
+ const host=trigger.closest('dialog[open]')||document.body;host.append(menu);
+ let popover=false;if(typeof menu.showPopover==='function'){menu.setAttribute('popover','manual');try{menu.showPopover();popover=true}catch{menu.removeAttribute('popover')}}
+ const current={...state,menu,list,search,items,popover};wikiOpenSelect=current;
+ trigger.setAttribute('aria-expanded','true');trigger.setAttribute('aria-controls',list.id);
+ function render(){
+  const q=(search?.value||'').trim().toLocaleLowerCase('ru');list.replaceChildren();let group=null;
+  for(const item of items){if(q&&!item.text.toLocaleLowerCase('ru').includes(q))continue;
+   if(item.group&&item.group!==group){group=item.group;const section=document.createElement('div');section.className='wikiSelectGroup';section.textContent=group;list.append(section)}
+   const b=document.createElement('button');b.type='button';b.className='wikiSelectOption';b.setAttribute('role','option');b.tabIndex=-1;
+   b.dataset.optionIndex=String(item.index);b.disabled=item.disabled;b.setAttribute('aria-selected',String(item.index===select.selectedIndex));b.textContent=item.text;list.append(b);
+  }
+  if(!list.querySelector('[role=option]')){const empty=document.createElement('div');empty.className='wikiSelectEmpty';empty.textContent='Ничего не найдено';list.append(empty)}
+  placeWikiSelect(current);
+ }
+ const choices=()=>Array.from(list.querySelectorAll('button:not(:disabled)'));
+ function scrollChoice(b){const rr=b.getBoundingClientRect(),lr=list.getBoundingClientRect();if(rr.top<lr.top)list.scrollTop-=lr.top-rr.top;else if(rr.bottom>lr.bottom)list.scrollTop+=rr.bottom-lr.bottom}
+ function focusChoice(which){const all=choices();if(!all.length)return;const b=which==='last'?all.at(-1):which==='first'?all[0]:all.find(x=>x.getAttribute('aria-selected')==='true')||all[0];b.focus({preventScroll:true});scrollChoice(b)}
+ function pick(b){if(!b||b.disabled)return;const index=Number(b.dataset.optionIndex);if(!Number.isInteger(index)||!select.options[index])return;const changed=select.selectedIndex!==index;select.selectedIndex=index;syncThemedSelect(select);closeWikiSelect(true);if(changed){select.dispatchEvent(new Event('input',{bubbles:true}));select.dispatchEvent(new Event('change',{bubbles:true}))}}
+ list.addEventListener('click',e=>{const b=e.target.closest('.wikiSelectOption');if(b){e.preventDefault();e.stopPropagation();pick(b)}});
+ search?.addEventListener('input',render);
+ menu.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){e.preventDefault();e.stopPropagation();closeWikiSelect(true);return}
+  if(e.key==='Tab'){closeWikiSelect(true);return}
+  const all=choices(),i=all.indexOf(document.activeElement);
+  if(['ArrowDown','ArrowUp','Home','End'].includes(e.key)){
+   if(!all.length)return;e.preventDefault();const next=e.key==='Home'?0:e.key==='End'?all.length-1:e.key==='ArrowDown'?Math.min(all.length-1,i+1):i<0?all.length-1:Math.max(0,i-1);all[next].focus({preventScroll:true});scrollChoice(all[next]);
+  }else if(e.key==='Enter'&&i>=0){e.preventDefault();pick(all[i])}
+  else if(!search&&e.key.length===1&&!e.ctrlKey&&!e.metaKey&&!e.altKey){const ch=e.key.toLocaleLowerCase('ru');const ordered=all.slice(i+1).concat(all.slice(0,i+1));const match=ordered.find(b=>b.textContent.trim().toLocaleLowerCase('ru').startsWith(ch));if(match){e.preventDefault();match.focus({preventScroll:true});scrollChoice(match)}}
+ });
+ render();
+ // Do not open the virtual keyboard automatically on touch; scroll is enough.
+ focusChoice(start);
+}
+function initWikiControls(){
+ const doc=document.documentElement;
+ const pointer=()=>{doc.dataset.inputMode='pointer'};
+ document.addEventListener('pointerdown',pointer,true);
+ document.addEventListener('keydown',e=>{if(e.key==='Tab'||(!e.target.matches?.('input,textarea,[contenteditable=true]')&&['ArrowDown','ArrowUp','ArrowLeft','ArrowRight','Home','End','Enter',' '].includes(e.key)))doc.dataset.inputMode='keyboard'},true);
+ document.addEventListener('pointerdown',e=>{const s=wikiOpenSelect;if(s&&!s.menu.contains(e.target)&&!s.trigger.contains(e.target))closeWikiSelect(false)},true);
+ document.addEventListener('focusin',e=>{const s=wikiOpenSelect;if(s&&!s.menu.contains(e.target)&&!s.trigger.contains(e.target))closeWikiSelect(false)},true);
+ document.addEventListener('close',()=>closeWikiSelect(false),true);
+ document.addEventListener('reset',e=>setTimeout(()=>e.target.querySelectorAll('select').forEach(syncThemedSelect),0),true);
+ window.addEventListener('resize',()=>{if(wikiOpenSelect)placeWikiSelect(wikiOpenSelect)});
+ window.visualViewport?.addEventListener('resize',()=>{if(wikiOpenSelect)placeWikiSelect(wikiOpenSelect)});
+ document.addEventListener('scroll',e=>{if(wikiOpenSelect&&!wikiOpenSelect.menu.contains(e.target))placeWikiSelect(wikiOpenSelect)},true);
+ document.querySelectorAll('select').forEach(enhanceWikiSelect);
+ new MutationObserver(records=>{
+  const touched=new Set();
+  for(const record of records){
+   if(record.type==='attributes'){const s=record.target.closest('select');if(s)touched.add(s);continue}
+   const owner=record.target.nodeType===1?record.target.closest('select'):record.target.parentElement?.closest('select');if(owner)touched.add(owner);
+   for(const node of record.addedNodes){if(node.nodeType!==1)continue;if(node.matches('select'))touched.add(node);node.querySelectorAll('select').forEach(s=>touched.add(s))}
+  }
+  for(const s of touched)if(s.isConnected)enhanceWikiSelect(s);
+  // Some existing player and deep-link actions set .value directly, then redraw their content.
+  // Refresh only actual selects; identical values do not produce any further mutations.
+  if(records.some(r=>r.type==='childList'&&!r.target.closest?.('.wikiSelect,.wikiSelectMenu')))document.querySelectorAll('select.wikiNativeSelect').forEach(syncThemedSelect);
+  if(wikiOpenSelect&&!wikiOpenSelect.trigger.isConnected)closeWikiSelect(false);
+ }).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['disabled','hidden','selected','style','label','aria-label','aria-labelledby']});
+}
+if(typeof MutationObserver!=='undefined'&&typeof window!=='undefined'){
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initWikiControls,{once:true});else initWikiControls();
 }
 
 </script>

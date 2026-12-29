@@ -76,7 +76,8 @@ function discussionComposerMarkup({kind,editing,reply,row,author,portrait,frame=
  ${editing||reply?`<div class="discussionComposeMode"><span>${editing?icon('edit'):discussionIcons.reply()}${editing?'Редактирование':'Ответ · '+esc(row.author||'Зритель')}</span><button type="button" class="discussionIconBtn" data-cancel-post aria-label="Отменить действие" title="Отмена">${icon('close')}</button></div>`:''}
  <div class="discussionComposeHead">${framedAvatar('<img class="discussionOwnAvatar" src="'+esc(portraits[portrait]||portraits[0])+'" alt="">',frame)}<div><b>${esc(name||'Зритель')}</b><small>${purpose} · из профиля</small></div></div>
  <div class="discussionInput"><textarea name="body" required maxlength="1000" rows="2" aria-label="Текст" placeholder="${reply?'Напиши ответ…':'Напиши комментарий…'}">${esc(current||'')}</textarea>
- <div class="discussionComposeFoot"><label class="spoilerCheck"><input name="spoiler" type="checkbox" ${spoiler?'checked':''}><span>Спойлер</span></label><span class="discussionCount" aria-label="Количество символов">${String(current||'').length}/1000</span><button class="discussionSend" type="submit">${discussionIcons.send()}<span>${action}</span></button></div></div>
+ <div class="discussionInputMeta"><span class="discussionCount" aria-label="Количество символов">${String(current||'').length}/1000</span></div></div>
+ <div class="discussionComposeFoot"><label class="spoilerCheck"><input name="spoiler" type="checkbox" ${spoiler?'checked':''}><span>Спойлер</span></label><button class="discussionSend" type="submit">${discussionIcons.send()}<span>${action}</span></button></div>
  <div class="discussionComposeNote">${discussionIcons.shield()}<small>Комментарии видны всем после проверки.</small></div></form>`;
 }
 function discussionState(kind,state,own=false){
@@ -139,7 +140,7 @@ function reviews(d,kind='comment',actorName=null){
   const currentKey=activeKey;
   write.innerHTML=discussionComposerMarkup({kind,editing,reply,row,author:account.name||'Зритель',portrait:Math.max(0,account.portrait||0),frame:wornFrame(),draft:drafts.get(currentKey),accountName:account?.name});
   const form=write.querySelector('form'),area=form.elements.body,sendButton=form.querySelector('button[type="submit"]'),count=form.querySelector('.discussionCount');
-  function resize(){area.style.height='auto';area.style.height=Math.min(170,Math.max(64,area.scrollHeight))+'px';count.textContent=area.value.length+'/1000';sendButton.disabled=saving||!area.value.trim()||!account}
+  function resize(){area.style.height='auto';area.style.height=Math.min(230,Math.max(94,area.scrollHeight))+'px';count.textContent=area.value.length+'/1000';sendButton.disabled=saving||!area.value.trim()||!account}
   area.addEventListener('input',resize);resize();
   if(mode)area.focus({preventScroll:false});
   area.onkeydown=e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter'&&!e.isComposing&&!sendButton.disabled){e.preventDefault();form.requestSubmit()}};
@@ -269,7 +270,7 @@ function communityHub(initial='feed'){
    if(personalMode())return;
    if(a.communityKind==='comment'){
     
-    if(a.communityEpisode){updateTopics(d);const topic=modal.querySelector('#threadFilters select');if(topic){topic.value=a.communityEpisode;topic.onchange?.()}}
+    if(a.communityEpisode){updateTopics(d);const topic=modal.querySelector('#threadFilters select');if(topic){topic.value=a.communityEpisode;topic.dispatchEvent(new Event('change',{bubbles:true}))}}
    }
    modal.querySelector('#reviews')?.scrollIntoView({block:'start'});
   }

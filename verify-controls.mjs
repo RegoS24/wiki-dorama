@@ -1,0 +1,18 @@
+import fs from 'node:fs';
+import vm from 'node:vm';
+import assert from 'node:assert/strict';
+const app=fs.readFileSync('public/app.js','utf8'),source=app.slice(app.indexOf('// Keep the native select as the form')),css=fs.readFileSync('public/controls.css','utf8'),html=fs.readFileSync('public/index.html','utf8');
+const {wikiSelectOptions}=vm.runInNewContext(source+'\n;({wikiSelectOptions})', {});
+const opt=(label,disabled=false,hidden=false,group=null)=>({label,disabled,hidden,closest:()=>group,textContent:label});
+const options=wikiSelectOptions({options:[opt('Первый'),opt('Недоступный',true),opt('Скрытый',false,true),opt('Группа',false,false,{label:'Сезон',disabled:true,hidden:false}),opt('Скрытая группа',false,false,{label:'Сезон',disabled:false,hidden:true})]});
+assert.deepEqual(JSON.parse(JSON.stringify(options)),[{index:0,text:'Первый',disabled:false,hidden:false,group:''},{index:1,text:'Недоступный',disabled:true,hidden:false,group:''},{index:3,text:'Группа',disabled:true,hidden:false,group:'Сезон'}]);
+assert.match(source,/select\.selectedIndex=index;syncThemedSelect\(select\);closeWikiSelect\(true\)/);
+assert.match(source,/dispatchEvent\(new Event\('input',\{bubbles:true\}\)\);select\.dispatchEvent\(new Event\('change'/);
+assert.match(source,/aria-haspopup','listbox'/);assert.match(source,/role','option'/);
+assert.match(source,/MutationObserver/);assert.match(source,/e\.key==='Escape'/);assert.match(source,/doc\.dataset\.inputMode='pointer'/);
+assert.match(css,/data-input-mode=pointer[^\n]*outline:none!important/);
+assert.match(css,/select\.wikiNativeSelect\{display:none!important\}/);
+assert.match(css,/input\[type=checkbox\]:not\(\.prefToggle input,\.genreGrid input\)/);
+assert.match(css,/\.wikiSelectMenu[^\n]*background:var\(--panel\)/);
+assert.match(html,/src="app.js"/);assert.ok(app.indexOf('boot();')<app.indexOf('// Keep the native select as the form'));assert.match(html,/href="controls.css"/);
+console.log('OK: theme-aware select options, hidden/disabled and grouped entries, native input/change dispatch, keyboard and pointer separation, form checkbox style');

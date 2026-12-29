@@ -1,0 +1,63 @@
+/* One visual language across pointer, keyboard, mobile and desktop controls. */
+html[data-theme],html[data-theme] *{-webkit-tap-highlight-color:transparent}
+html[data-theme] :is(button,summary,.wikiSelectTrigger,label:has(input[type=checkbox])){-webkit-user-select:none;user-select:none}
+html[data-theme][data-input-mode=pointer] :is(button,a,summary,input,textarea,select,[tabindex]):focus{outline:none!important;outline-offset:0!important}
+html[data-theme][data-input-mode=pointer] :is(.faces input:focus-visible+img,.genreGrid input:focus-visible+span,.coverUpload:focus-within,.authGoogle #googleButton>div:has(>iframe):focus-within){outline:none!important}
+html[data-theme][data-input-mode=pointer] :is(.field,.discussionInput,.vikiComposer):focus-within{border-color:var(--stroke)}
+html[data-theme][data-input-mode=pointer] :is(input:not([type=checkbox],[type=radio]),select,textarea):focus{border-color:var(--stroke)}
+@media(hover:none){
+ html[data-theme] :is(button,a,summary):active{transform:none}
+}
+/* Real form controls stay in the document; only their native picker is hidden. */
+html[data-theme] select.wikiNativeSelect{display:none!important}
+.wikiSelect{display:inline-flex;vertical-align:middle;min-width:0;max-width:100%;position:relative}
+.wikiSelect[hidden]{display:none!important}
+html[data-theme] .wikiSelectTrigger{display:inline-flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-width:0;max-width:100%;min-height:42px;padding:8px 11px;border:1px solid var(--stroke);border-radius:11px;background:var(--panel);color:var(--ink);font:inherit;font-size:.84rem;font-weight:650;text-align:left;line-height:1.35;box-shadow:none;transform:none;cursor:pointer}
+.wikiSelectCaption{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+html[data-theme] .wikiSelectTrigger svg{width:15px;height:15px;flex:none;color:var(--muted);transition:transform .15s ease}
+.wikiSelectTrigger[aria-expanded=true] svg{transform:rotate(180deg)}
+html[data-theme] .wikiSelectTrigger[aria-expanded=true]{border-color:var(--control-border);background:var(--wash);color:var(--ink)}
+html[data-theme] .wikiSelectTrigger:disabled{opacity:.55;cursor:default}
+html[data-theme] .bar>.wikiSelect,html[data-theme] .years .wikiSelect{flex:1 1 100px}
+html[data-theme] #threadFilters .wikiSelect{flex:0 1 auto;min-width:0}
+html[data-theme] #threadFilters .wikiSelectTrigger{min-height:38px;font-size:.77rem;color:var(--muted)}
+html[data-theme] .sort .wikiSelectTrigger{background:transparent;border-color:transparent;min-height:40px;padding:5px 5px}
+html[data-theme] .sort .wikiSelect{flex:1 1 auto}
+html[data-theme] :is(.studio,#massForm) .wikiSelect{display:flex;width:100%;margin-top:6px}
+html[data-theme] .calCountry .wikiSelect{width:100%}
+html[data-theme] .calCountry .wikiSelectTrigger{min-height:44px}
+html[data-theme] #dailyGuide>.wikiSelect{flex:1 1 156px}
+html[data-theme] .wikiSelectMenu{position:fixed;inset:auto;z-index:10000;box-sizing:border-box;display:flex;flex-direction:column;gap:6px;margin:0;padding:6px;border:1px solid var(--control-border);border-radius:14px;background:var(--panel);color:var(--ink);box-shadow:0 12px 35px var(--shadow);overflow:hidden;overscroll-behavior:contain}
+html[data-theme] .wikiSelectMenu::backdrop{background:transparent}
+.wikiSelectList{display:grid;align-content:start;gap:3px;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-color:var(--scroll) transparent;scrollbar-width:thin;min-height:0}
+html[data-theme] .wikiSelectOption{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:40px;width:100%;min-width:0;padding:8px 10px;border:0;border-radius:9px;color:var(--ink);background:transparent;text-align:left;font:600 .85rem/1.35 Manrope,sans-serif;overflow-wrap:anywhere;white-space:normal;box-shadow:none;transform:none}
+html[data-theme] .wikiSelectOption[aria-selected=true]{background:var(--wash);color:var(--lilac);font-weight:800}
+.wikiSelectOption[aria-selected=true]::after{content:'';flex:none;width:7px;height:12px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 3px 4px 5px}
+html[data-theme] .wikiSelectOption:disabled{opacity:.45;cursor:default}
+@media(hover:hover){html[data-theme] .wikiSelectOption:hover:not(:disabled),html[data-theme] .wikiSelectTrigger:hover:not(:disabled){background:var(--wash)}}
+html[data-theme][data-input-mode=keyboard] .wikiSelectOption:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
+html[data-theme] input.wikiSelectSearch{width:100%;min-height:39px;min-width:0;margin:0;padding:8px 10px;border:1px solid var(--stroke);border-radius:9px;background:var(--bg);color:var(--ink);font:inherit;font-size:.83rem}
+.wikiSelectGroup,.wikiSelectEmpty{padding:7px 10px;color:var(--muted);font-size:.76rem}
+/* Replace system checkboxes, leaving the site's existing toggles/chip controls alone. */
+html[data-theme] :is(#feedback .spoilerCheck input,#series #auto,input[type=checkbox]:not(.prefToggle input,.genreGrid input)){appearance:none;-webkit-appearance:none;display:inline-grid;place-items:center;vertical-align:middle;box-sizing:border-box;flex:0 0 19px;width:19px;height:19px;min-width:19px;max-width:19px;margin:0;padding:0;border:1.5px solid var(--control-border);border-radius:6px;background:var(--bg);color:var(--accent-ink);box-shadow:none;cursor:pointer}
+html[data-theme] :is(#feedback .spoilerCheck input,#series #auto,input[type=checkbox]:not(.prefToggle input,.genreGrid input)):checked{background:var(--accent-bg);border-color:var(--accent-bg)}
+html[data-theme] :is(#feedback .spoilerCheck input,#series #auto,input[type=checkbox]:not(.prefToggle input,.genreGrid input))::before{content:'';width:5px;height:9px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg) scale(0)}
+html[data-theme] :is(#feedback .spoilerCheck input,#series #auto,input[type=checkbox]:not(.prefToggle input,.genreGrid input)):checked::before{transform:translateY(-1px) rotate(45deg) scale(1)}
+html[data-theme] :is(#feedback .spoilerCheck input,#series #auto,input[type=checkbox]:not(.prefToggle input,.genreGrid input)):disabled{opacity:.5;cursor:default}
+/* Composer: a clean, separate text field; actions never occupy writing space. */
+html[data-theme] #feedback.discussionComposer{gap:12px}
+html[data-theme] #feedback .discussionInput{padding:11px 12px 7px;background:var(--bg)}
+html[data-theme] #feedback .discussionInput textarea{min-height:94px;max-height:230px;padding:3px 1px 5px;margin:0;display:block;font-size:.96rem;line-height:1.55;border:0!important}
+.discussionInputMeta{display:flex;justify-content:flex-end;align-items:center;padding:3px 0 0}
+html[data-theme] #feedback .discussionComposeFoot{gap:12px;margin:0;justify-content:space-between;align-items:center}
+html[data-theme] #feedback .discussionComposeFoot .spoilerCheck{margin:0;gap:8px;min-height:42px;padding:5px 0;font-size:.81rem;color:var(--muted);background:transparent}
+html[data-theme] #feedback .discussionComposeFoot .spoilerCheck:has(input:checked){color:var(--ink);background:transparent}
+html[data-theme] #feedback .discussionSend{min-height:42px;padding:9px 15px}
+@media(max-width:540px){
+ html[data-theme] #threadFilters .wikiSelect{flex:1 1 0}
+ html[data-theme] #threadFilters .wikiSelectTrigger{min-height:42px;padding:8px 9px;font-size:.78rem}
+ html[data-theme] .wikiSelectOption{min-height:43px;font-size:.88rem}
+ html[data-theme] #feedback .discussionInput textarea{font-size:16px}
+}
+@media(max-width:340px){html[data-theme] #feedback .discussionComposeFoot{gap:6px;flex-wrap:wrap}html[data-theme] #feedback .discussionSend{flex:1 1 100%;justify-content:center}}
+@media(prefers-reduced-motion:reduce){.wikiSelectTrigger svg{transition:none}}

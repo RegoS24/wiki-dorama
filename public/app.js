@@ -186,3 +186,133 @@ if(staticCatalog&&!localEdition&&'serviceWorker'in navigator&&(location.hostname
   console.warn('Wiki Dorama: offline registration failed',error.name);
  });
 }
+'use strict';
+// Keep the native select as the form's source of truth. Render an accessible,
+// theme-aware menu instead of delegating the picker to Android/other OS UI.
+const wikiSelects=new WeakMap();
+let wikiOpenSelect=null,wikiSelectSerial=0;
+const wikiControlIcon='<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m3.5 6 4.5 4 4.5-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function wikiSelectOptions(select){
+ return Array.from(select.options).map((o,index)=>({index,text:o.label||o.textContent.trim(),disabled:o.disabled||!!o.closest('optgroup')?.disabled,hidden:o.hidden||!!o.closest('optgroup')?.hidden,group:o.closest('optgroup')?.label||''})).filter(o=>!o.hidden);
+}
+function wikiSelectLabel(select){
+ const explicit=select.getAttribute('aria-label');if(explicit)return explicit;
+ const labelled=select.getAttribute('aria-labelledby');if(labelled){const t=labelled.split(/\s+/).map(id=>document.getElementById(id)?.textContent.trim()).filter(Boolean).join(' ');if(t)return t}
+ const label=select.labels?.[0];return label?Array.from(label.childNodes).filter(n=>n.nodeType===3).map(n=>n.textContent.trim()).filter(Boolean).join(' ')||'Выбор':select.title||'Выбор';
+}
+function syncThemedSelect(select){
+ const state=wikiSelects.get(select);if(!state)return;
+ const {wrap,trigger,caption}=state,hidden=select.hidden||select.style.display==='none',disabled=select.disabled||select.options.length===0;
+ if(wrap.hidden!==hidden)wrap.hidden=hidden;if(trigger.disabled!==disabled)trigger.disabled=disabled;
+ const option=select.options[select.selectedIndex],text=option?.label||'Выбрать';if(caption.textContent!==text)caption.textContent=text;
+ const label=wikiSelectLabel(select)+': '+text;if(trigger.getAttribute('aria-label')!==label)trigger.setAttribute('aria-label',label);
+ if(wikiOpenSelect?.select===select&&(wrap.hidden||trigger.disabled))closeWikiSelect(false);
+}
+function enhanceWikiSelect(select){
+ if(wikiSelects.has(select))return syncThemedSelect(select);
+ if(select.multiple||select.size>1||select.hasAttribute('data-native-select'))return;
+ const wrap=document.createElement('span');wrap.className='wikiSelect';
+ const trigger=document.createElement('button');trigger.type='button';trigger.className='wikiSelectTrigger';trigger.setAttribute('aria-haspopup','listbox');trigger.setAttribute('aria-expanded','false');
+ const caption=document.createElement('span');caption.className='wikiSelectCaption';trigger.append(caption);trigger.insertAdjacentHTML('beforeend',wikiControlIcon);
+ select.before(wrap);wrap.append(select,trigger);
+ select.classList.add('wikiNativeSelect');select.setAttribute('aria-hidden','true');select.tabIndex=-1;
+ const state={select,wrap,trigger,caption};wikiSelects.set(select,state);
+ syncThemedSelect(select);
+ trigger.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();if(wikiOpenSelect?.select===select)closeWikiSelect(true);else openWikiSelect(state)});
+ trigger.addEventListener('keydown',e=>{if(['ArrowDown','ArrowUp','Home','End'].includes(e.key)){e.preventDefault();openWikiSelect(state,e.key==='End'?'last':e.key==='Home'?'first':'selected')}});
+ select.addEventListener('change',()=>syncThemedSelect(select));
+ select.addEventListener('input',()=>syncThemedSelect(select));
+}
+function closeWikiSelect(restore=false){
+ const state=wikiOpenSelect;if(!state)return;wikiOpenSelect=null;
+ state.trigger.setAttribute('aria-expanded','false');state.trigger.removeAttribute('aria-controls');
+ if(state.popover)try{state.menu.hidePopover()}catch{};
+ state.menu.remove();
+ if(restore&&state.trigger.isConnected&&!state.trigger.disabled)state.trigger.focus({preventScroll:true});
+}
+function placeWikiSelect(state){
+ if(!state.trigger.isConnected||!state.trigger.getClientRects().length){closeWikiSelect(false);return}
+ const r=state.trigger.getBoundingClientRect(),v=window.visualViewport;
+ const vx=v?.offsetLeft||0,vy=v?.offsetTop||0,vw=v?.width||window.innerWidth,vh=v?.height||window.innerHeight;
+ const gap=7,edge=10,maxW=Math.max(100,vw-edge*2),width=Math.min(maxW,Math.max(r.width,Math.min(260,maxW)));
+ const left=Math.max(vx+edge,Math.min(r.left,vx+vw-edge-width));
+ const below=vy+vh-edge-r.bottom-gap,above=r.top-vy-edge-gap,maxH=Math.min(340,Math.max(below,above));
+ const useAbove=below<Math.min(180,maxH)&&above>below;
+ state.menu.style.width=width+'px';state.menu.style.left=left+'px';
+ state.menu.style.maxHeight=Math.max(70,maxH)+'px';
+ state.list.style.maxHeight=Math.max(40,Math.max(70,maxH)-(state.search?54:12))+'px';
+ state.menu.style.top=(useAbove?Math.max(vy+edge,r.top-gap-Math.min(state.menu.scrollHeight,maxH)):r.bottom+gap)+'px';
+}
+function openWikiSelect(state,start='selected'){
+ syncThemedSelect(state.select);if(state.trigger.disabled||state.wrap.hidden)return;
+ closeWikiSelect(false);
+ const {select,trigger}=state,items=wikiSelectOptions(select);
+ if(!items.length)return;
+ const menu=document.createElement('div');menu.className='wikiSelectMenu';menu.id='wiki-select-menu-'+(++wikiSelectSerial);
+ const list=document.createElement('div');list.className='wikiSelectList';list.id=menu.id+'-list';list.setAttribute('role','listbox');list.setAttribute('aria-label',wikiSelectLabel(select));list.tabIndex=-1;
+ let search=null;
+ if(items.length>24){search=document.createElement('input');search.type='search';search.className='wikiSelectSearch';search.placeholder='Найти вариант…';search.setAttribute('aria-label','Найти вариант');menu.append(search)}
+ menu.append(list);
+ const host=trigger.closest('dialog[open]')||document.body;host.append(menu);
+ let popover=false;if(typeof menu.showPopover==='function'){menu.setAttribute('popover','manual');try{menu.showPopover();popover=true}catch{menu.removeAttribute('popover')}}
+ const current={...state,menu,list,search,items,popover};wikiOpenSelect=current;
+ trigger.setAttribute('aria-expanded','true');trigger.setAttribute('aria-controls',list.id);
+ function render(){
+  const q=(search?.value||'').trim().toLocaleLowerCase('ru');list.replaceChildren();let group=null;
+  for(const item of items){if(q&&!item.text.toLocaleLowerCase('ru').includes(q))continue;
+   if(item.group&&item.group!==group){group=item.group;const section=document.createElement('div');section.className='wikiSelectGroup';section.textContent=group;list.append(section)}
+   const b=document.createElement('button');b.type='button';b.className='wikiSelectOption';b.setAttribute('role','option');b.tabIndex=-1;
+   b.dataset.optionIndex=String(item.index);b.disabled=item.disabled;b.setAttribute('aria-selected',String(item.index===select.selectedIndex));b.textContent=item.text;list.append(b);
+  }
+  if(!list.querySelector('[role=option]')){const empty=document.createElement('div');empty.className='wikiSelectEmpty';empty.textContent='Ничего не найдено';list.append(empty)}
+  placeWikiSelect(current);
+ }
+ const choices=()=>Array.from(list.querySelectorAll('button:not(:disabled)'));
+ function scrollChoice(b){const rr=b.getBoundingClientRect(),lr=list.getBoundingClientRect();if(rr.top<lr.top)list.scrollTop-=lr.top-rr.top;else if(rr.bottom>lr.bottom)list.scrollTop+=rr.bottom-lr.bottom}
+ function focusChoice(which){const all=choices();if(!all.length)return;const b=which==='last'?all.at(-1):which==='first'?all[0]:all.find(x=>x.getAttribute('aria-selected')==='true')||all[0];b.focus({preventScroll:true});scrollChoice(b)}
+ function pick(b){if(!b||b.disabled)return;const index=Number(b.dataset.optionIndex);if(!Number.isInteger(index)||!select.options[index])return;const changed=select.selectedIndex!==index;select.selectedIndex=index;syncThemedSelect(select);closeWikiSelect(true);if(changed){select.dispatchEvent(new Event('input',{bubbles:true}));select.dispatchEvent(new Event('change',{bubbles:true}))}}
+ list.addEventListener('click',e=>{const b=e.target.closest('.wikiSelectOption');if(b){e.preventDefault();e.stopPropagation();pick(b)}});
+ search?.addEventListener('input',render);
+ menu.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){e.preventDefault();e.stopPropagation();closeWikiSelect(true);return}
+  if(e.key==='Tab'){closeWikiSelect(true);return}
+  const all=choices(),i=all.indexOf(document.activeElement);
+  if(['ArrowDown','ArrowUp','Home','End'].includes(e.key)){
+   if(!all.length)return;e.preventDefault();const next=e.key==='Home'?0:e.key==='End'?all.length-1:e.key==='ArrowDown'?Math.min(all.length-1,i+1):i<0?all.length-1:Math.max(0,i-1);all[next].focus({preventScroll:true});scrollChoice(all[next]);
+  }else if(e.key==='Enter'&&i>=0){e.preventDefault();pick(all[i])}
+  else if(!search&&e.key.length===1&&!e.ctrlKey&&!e.metaKey&&!e.altKey){const ch=e.key.toLocaleLowerCase('ru');const ordered=all.slice(i+1).concat(all.slice(0,i+1));const match=ordered.find(b=>b.textContent.trim().toLocaleLowerCase('ru').startsWith(ch));if(match){e.preventDefault();match.focus({preventScroll:true});scrollChoice(match)}}
+ });
+ render();
+ // Do not open the virtual keyboard automatically on touch; scroll is enough.
+ focusChoice(start);
+}
+function initWikiControls(){
+ const doc=document.documentElement;
+ const pointer=()=>{doc.dataset.inputMode='pointer'};
+ document.addEventListener('pointerdown',pointer,true);
+ document.addEventListener('keydown',e=>{if(e.key==='Tab'||(!e.target.matches?.('input,textarea,[contenteditable=true]')&&['ArrowDown','ArrowUp','ArrowLeft','ArrowRight','Home','End','Enter',' '].includes(e.key)))doc.dataset.inputMode='keyboard'},true);
+ document.addEventListener('pointerdown',e=>{const s=wikiOpenSelect;if(s&&!s.menu.contains(e.target)&&!s.trigger.contains(e.target))closeWikiSelect(false)},true);
+ document.addEventListener('focusin',e=>{const s=wikiOpenSelect;if(s&&!s.menu.contains(e.target)&&!s.trigger.contains(e.target))closeWikiSelect(false)},true);
+ document.addEventListener('close',()=>closeWikiSelect(false),true);
+ document.addEventListener('reset',e=>setTimeout(()=>e.target.querySelectorAll('select').forEach(syncThemedSelect),0),true);
+ window.addEventListener('resize',()=>{if(wikiOpenSelect)placeWikiSelect(wikiOpenSelect)});
+ window.visualViewport?.addEventListener('resize',()=>{if(wikiOpenSelect)placeWikiSelect(wikiOpenSelect)});
+ document.addEventListener('scroll',e=>{if(wikiOpenSelect&&!wikiOpenSelect.menu.contains(e.target))placeWikiSelect(wikiOpenSelect)},true);
+ document.querySelectorAll('select').forEach(enhanceWikiSelect);
+ new MutationObserver(records=>{
+  const touched=new Set();
+  for(const record of records){
+   if(record.type==='attributes'){const s=record.target.closest('select');if(s)touched.add(s);continue}
+   const owner=record.target.nodeType===1?record.target.closest('select'):record.target.parentElement?.closest('select');if(owner)touched.add(owner);
+   for(const node of record.addedNodes){if(node.nodeType!==1)continue;if(node.matches('select'))touched.add(node);node.querySelectorAll('select').forEach(s=>touched.add(s))}
+  }
+  for(const s of touched)if(s.isConnected)enhanceWikiSelect(s);
+  // Some existing player and deep-link actions set .value directly, then redraw their content.
+  // Refresh only actual selects; identical values do not produce any further mutations.
+  if(records.some(r=>r.type==='childList'&&!r.target.closest?.('.wikiSelect,.wikiSelectMenu')))document.querySelectorAll('select.wikiNativeSelect').forEach(syncThemedSelect);
+  if(wikiOpenSelect&&!wikiOpenSelect.trigger.isConnected)closeWikiSelect(false);
+ }).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['disabled','hidden','selected','style','label','aria-label','aria-labelledby']});
+}
+if(typeof MutationObserver!=='undefined'&&typeof window!=='undefined'){
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initWikiControls,{once:true});else initWikiControls();
+}
