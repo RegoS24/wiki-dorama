@@ -1,0 +1,23 @@
+import fs from 'node:fs';
+import vm from 'node:vm';
+import assert from 'node:assert/strict';
+const src=fs.readFileSync('public/social.js','utf8'),play=fs.readFileSync('public/play.js','utf8');
+const fixture=`
+const portraits=['assets/viewer.webp'];const editor=false,cardSlug=s=>/^[a-f0-9]{32}$/.test(s||'');
+const esc=s=>String(s).replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
+const epText=k=>'Сезон '+Number(k.split(':')[0])+' · Серия '+Number(k.split(':')[1]);
+const icon=n=>'<svg data-test-icon="'+n+'"></svg>',movie=id=>({id,title:'Дорама <Тест>'});
+`;
+const api=vm.runInNewContext([fixture,src.slice(src.indexOf('const discussionSVG='),src.indexOf('function showPrivateNotes(')),play.slice(play.indexOf('function reactionBar('),play.indexOf('function updateTopics(')),'({publication,discussionComposerMarkup,discussionState,reactionBar})'].join('\n'));
+const row={id:1,title:2,author:'<img onerror=alert(1)>',comment:'<script>bad</script>\nДве строки',portrait:0,stamp:Date.now(),kind:'comment',spoiler:true,parent:3,replied:'<b>Автор</b>',episode:'1:2',stars:5,visible:true,mine:false,reaction:'heart',hearts:2,helpful:4,wow:1,slug:'a'.repeat(32)};
+const card=api.publication(row);
+assert.match(card,/discussionReply/);assert.match(card,/discussionQuote/);assert.match(card,/&lt;b&gt;Автор&lt;\/b&gt;/);
+assert.match(card,/discussionSpoiler/);assert.match(card,/<details class="discussionSpoiler">.*&lt;script&gt;bad&lt;\/script&gt;/s);
+assert.doesNotMatch(card,/<script>|<img onerror=/);assert.match(card,/data-react="heart"/);assert.match(card,/aria-pressed="true" data-react="heart"/);assert.match(card,/data-post-action="reply"/);assert.match(card,/5\/5/);
+assert.match(api.publication({...row,mine:true,visible:false}),/На проверке/);assert.doesNotMatch(api.publication({...row,mine:true,visible:false}),/data-react=/);assert.match(api.publication({...row,mine:true}),/data-post-action="edit"/);
+const form=api.discussionComposerMarkup({kind:'comment',editing:false,reply:false,author:'<guest>',portrait:0,draft:{body:'<script>draft</script>',author:'<guest>',spoiler:true}});
+assert.match(form,/Имя для публикации/);assert.match(form,/maxlength="1000"/);assert.match(form,/&lt;script&gt;draft&lt;\/script&gt;/);assert.match(form,/name="spoiler" type="checkbox" checked/);assert.match(form,/type="submit"/);assert.match(form,/Опубликовать/);assert.doesNotMatch(form,/<script>/);
+assert.match(api.discussionComposerMarkup({kind:'comment',reply:true,editing:false,row,author:'A',portrait:0}),/data-cancel-post/);
+assert.match(api.discussionState('comment','empty'),/Начни обсуждение первым/);assert.match(api.discussionState('review','error'),/data-post-retry/);
+assert.match(src,/saveDraft\(\)/);assert.match(src,/loadedCount\+=result.length/);
+console.log('OK: compact discussion markup, reply/edit/delete, protected spoilers, safe escaped user text, reaction state, draft and load states');

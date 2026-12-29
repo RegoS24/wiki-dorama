@@ -40,19 +40,48 @@ function watchAppearance(){
  };
  setInterval(refresh,15000);document.addEventListener('visibilitychange',refresh);
 }
+const discussionSVG=path=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+path+'</svg>';
+const discussionIcons={
+ chat:()=>discussionSVG('<path d="M20 11.5a8 8 0 0 1-8 8H5l1.5-3.5A8 8 0 1 1 20 11.5Z"/><path d="M9 10h6M9 14h4"/>'),
+ reply:()=>discussionSVG('<path d="m9 8-5 5 5 5M4 13h10a5 5 0 0 0 5-5"/>'),
+ send:()=>discussionSVG('<path d="M12 19V5m-6 6 6-6 6 6"/>'),
+ shield:()=>discussionSVG('<path d="M12 3 4 6v5c0 5 3.5 8.5 8 10 4.5-1.5 8-5 8-10V6l-8-3Z"/><path d="m9 12 2 2 4-4"/>'),
+ more:()=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>'
+};
+function discussionPostDate(stamp){
+ const value=new Date(stamp);
+ return Number.isNaN(value.getTime())?'':value.toLocaleDateString('ru-RU',{day:'numeric',month:'short',year:'numeric'});
+}
+function discussionPostText(row){
+ const text='<p class="discussionText">'+esc(row.comment||'')+'</p>';
+ return row.spoiler?'<details class="discussionSpoiler"><summary>'+discussionIcons.shield()+'<span>Спойлер · показать текст</span></summary>'+text+'</details>':text;
+}
 function publication(row,mine=false){
- const author=esc(row.author||'Зритель'),day=new Date(row.stamp).toLocaleDateString('ru-RU',{day:'numeric',month:'short',year:'numeric'});
- const text=`<p>${esc(row.comment)}</p>`;
- return `<article class="post" data-post="${row.id}">
- ${mine?`<button class="link" data-open="${row.title}">${esc(movie(row.title)?.title||'К дораме')} ›</button>`:''}
- <div class="byline"><img src="${portraits[row.portrait]||portraits[0]}" alt=""><div>${row.slug?`<button class="link" data-viewer="${row.slug}">${author} ›</button>`:`<b>${author}</b>`} ${row.stars?'<span class="stars">'+row.stars+' ★</span>':''}<br><small>${day} · ${row.kind==='review'?'Отзыв':'Комментарий'}${row.edited?' · изменено':''}${row.visible?'':' · На проверке'}</small></div></div>
- ${row.episode?'<small>'+epText(row.episode)+'</small>':''}
- ${row.visible&&!mine?reactionBar(row):''}
- ${row.parent?'<small>В ответ · '+esc(row.replied||'Запись недоступна')+'</small>':''}
- ${row.spoiler?'<details><summary>Показать спойлер</summary>'+text+'</details>':text}
- <div class="bar">${!mine&&row.visible?'<button class="link" data-post-action="reply">Ответить</button>':''}
- ${row.mine&&!mine?'<button class="link" data-post-action="edit">Изменить</button>':''}
- ${row.mine||editor?'<button class="link" data-post-action="remove">Удалить</button>':''}</div></article>`;
+ const author=esc(row.author||'Зритель'),day=discussionPostDate(row.stamp);
+ const actions=(!mine&&row.mine?'<button type="button" data-post-action="edit">'+icon('edit')+' Изменить</button>':'')+(row.mine||editor?'<button type="button" class="discussionDanger" data-post-action="remove">Удалить</button>':'');
+ const canReply=!mine&&row.visible;
+ return `<article class="post discussionPost${row.parent?' discussionReply':''}" data-post="${Number(row.id)}">
+ ${mine?`<button class="discussionMovie" data-open="${Number(row.title)}">${esc(movie(row.title)?.title||'К дораме')} ${icon('prev')}</button>`:''}
+ <div class="discussionPostHead"><div class="byline discussionByline"><img src="${esc(portraits[row.portrait]||portraits[0])}" alt="" loading="lazy"><div class="discussionAuthor"><div class="discussionAuthorLine">${cardSlug(row.slug)?`<button class="discussionAuthorLink" data-viewer="${esc(row.slug)}">${author}</button>`:`<b>${author}</b>`}${row.mine?'<span class="discussionOwn">Вы</span>':''}</div><div class="discussionMeta"><span>${esc(day)}</span>${row.edited?'<span>Изменено</span>':''}${row.episode?'<span class="discussionEpisode">'+esc(epText(row.episode))+'</span>':''}</div></div></div>
+ <div class="discussionHeadActions">${row.stars?'<span class="discussionRating" aria-label="Оценка '+Number(row.stars)+' из 5">★ '+Number(row.stars)+'/5</span>':''}${row.visible?'':'<span class="discussionPending">На проверке</span>'}${actions?'<details class="discussionMenu"><summary aria-label="Действия с публикацией" title="Действия с публикацией">'+discussionIcons.more()+'</summary><div class="discussionMenuPanel">'+actions+'</div></details>':''}</div></div>
+ ${row.parent?'<div class="discussionQuote">'+discussionIcons.reply()+'<span>В ответ на <b>'+esc(row.replied||'запись недоступна')+'</b></span></div>':''}
+ <div class="discussionContent">${discussionPostText(row)}</div>
+ ${row.visible&&!mine?`<div class="discussionPostFoot">${reactionBar(row)}${canReply?'<button type="button" class="discussionReplyButton" data-post-action="reply">'+discussionIcons.reply()+' Ответить</button>':''}</div>`:''}</article>`;
+}
+function discussionComposerMarkup({kind,editing,reply,row,author,portrait,draft,accountName}){
+ const action=editing?'Сохранить':reply?'Ответить':'Опубликовать',purpose=editing?'Редактирование':reply?'Ответ зрителю':kind==='review'?'Твой отзыв':'Твой комментарий';
+ const current=draft?.body??(editing?row.comment:''),name=draft?.author??(editing?row.author:author),spoiler=draft?.spoiler??(editing&&row.spoiler);
+ return `<form class="form discussionComposer" id="feedback">
+ ${editing||reply?`<div class="discussionComposeMode"><span>${editing?icon('edit'):discussionIcons.reply()}${editing?'Редактирование':'Ответ · '+esc(row.author||'Зритель')}</span><button type="button" class="discussionIconBtn" data-cancel-post aria-label="Отменить действие" title="Отмена">${icon('close')}</button></div>`:''}
+ <div class="discussionComposeHead"><img class="discussionOwnAvatar" src="${esc(portraits[portrait]||portraits[0])}" alt=""><div><b>${purpose}</b><small>${accountName?'Публикуется под твоим именем':'Гость · имя можно изменить'}</small></div><label class="discussionName"><span>Имя</span><input name="author" aria-label="Имя для публикации" required maxlength="32" autocomplete="off" value="${esc(name||'Зритель')}"></label></div>
+ <div class="discussionInput"><textarea name="body" required maxlength="1000" rows="2" aria-label="Текст" placeholder="${reply?'Напиши ответ…':kind==='review'?'Поделись впечатлениями о дораме…':'Что думаешь о дораме?'}">${esc(current||'')}</textarea>
+ <div class="discussionComposeFoot"><label class="spoilerCheck"><input name="spoiler" type="checkbox" ${spoiler?'checked':''}><span>Спойлер</span></label><span class="discussionCount" aria-label="Количество символов">${String(current||'').length}/1000</span><button class="discussionSend" type="submit">${discussionIcons.send()}<span>${action}</span></button></div></div>
+ <div class="discussionComposeNote">${discussionIcons.shield()}<small>Публикации видны всем после проверки.${accountName?'':' Гостевой отзыв можно изменить в этом браузере.'}</small></div></form>`;
+}
+function discussionState(kind,state,own=false){
+ const title=state==='loading'?'Загружаю обсуждение…':state==='error'?'Не удалось загрузить обсуждение':own?'Пока нет публикаций':kind==='review'?'Будь первым, кто оставит отзыв':'Начни обсуждение первым';
+ const detail=state==='loading'?'':state==='error'?'Проверь подключение и повтори загрузку.':own?'Здесь будут твои отзывы и комментарии.':kind==='review'?'Расскажи о своих впечатлениях.':'Поделись мыслями или обсуди отдельную серию.';
+ return `<div class="discussionState${state==='loading'?' is-loading':''}" role="status"><div class="discussionStateIcon">${discussionIcons.chat()}</div><b>${title}</b>${detail?'<p>'+detail+'</p>':''}${state==='error'?'<button data-post-retry class="discussionRetry" type="button">Повторить</button>':''}</div>`;
 }
 function showPrivateNotes(box,d){
  if(account){box.innerHTML='<p>Обсуждения временно недоступны. Попробуй позже.</p>';return}
@@ -62,7 +91,7 @@ function showPrivateNotes(box,d){
   box.innerHTML=entries.length?entries.map(([film,line])=>`<article class="box"><button class="link" data-open="${film.id}">${esc(film.title)}</button><p>${esc(line)}</p></article>`).join(''):'<p>Открой дораму, чтобы оставить первую заметку.</p>';
   return;
  }
- box.innerHTML=`<form class="form"><label>Моя заметка<textarea name="note" maxlength="1500" placeholder="Что запомнилось после просмотра?">${esc(notes[d.id]||'')}</textarea></label>
+ box.innerHTML=`<form class="form discussionPrivateNote"><label>Моя заметка<textarea name="note" maxlength="1500" placeholder="Что запомнилось после просмотра?">${esc(notes[d.id]||'')}</textarea></label>
  <small>Заметка хранится в этом браузере. Никто из зрителей её не увидит.</small>
  <div class="bar"><button class="primary">Сохранить заметку</button><button type="button" class="link" data-clear-note>Удалить</button></div><small role="status"></small></form>`;
  const form=box.querySelector('form'),area=form.elements.note,status=form.querySelector('[role="status"]');
@@ -77,79 +106,94 @@ function showPrivateNotes(box,d){
 }
 function reviews(d,kind='review'){
  const box=d?$('#reviews'):$('#myPosts');
+ if(!box)return;
+ box.classList.add('discussion');
  if(personalMode()){
   if(d)box.previousElementSibling.textContent='Личные заметки';
   showPrivateNotes(box,d);return;
  }
- let seq=0,rows=[],mode='',target;
- if(d)box.innerHTML=`<div class="filters tracks feedTabs"><button data-feed="review">Отзывы</button><button data-feed="comment">Комментарии</button></div><div id="threadFilters" class="bar"><select aria-label="Обсуждение серии" hidden></select><select aria-label="Порядок обсуждения"><option value="">Сначала новые</option><option value="best">Сначала полезные</option></select></div><div class="write"></div>`;
- box.insertAdjacentHTML('beforeend','<section class="feed" aria-live="polite"></section>');
+ if(d&&box.previousElementSibling)box.previousElementSibling.textContent='Обсуждение';
+ let seq=0,rows=[],loadedCount=0,mode='',target,activeKey='',saving=false;
+ const drafts=new Map();
+ if(d)box.innerHTML=`<div class="discussionToolbar"><div class="filters tracks feedTabs" role="group" aria-label="Тип публикаций"><button data-feed="review">${icon('star')}<span>Отзывы</span></button><button data-feed="comment">${discussionIcons.chat()}<span>Комментарии</span></button></div><div id="threadFilters" class="discussionFilters"><select aria-label="Обсуждение серии" hidden></select><select aria-label="Порядок обсуждения"><option value="">Сначала новые</option><option value="best">Сначала полезные</option></select></div></div><div class="write"></div>`;
+ box.insertAdjacentHTML('beforeend','<section class="feed discussionFeed" aria-live="polite"></section>');
  const feed=box.querySelector('.feed'),write=box.querySelector('.write');
  const [topic,order]=box.querySelectorAll('#threadFilters select');
+ function saveDraft(){
+  const f=write?.querySelector('#feedback');if(!f||!activeKey)return;
+  drafts.set(activeKey,{author:f.elements.author.value,body:f.elements.body.value,spoiler:f.elements.spoiler.checked});
+ }
  if(d){topic.onchange=()=>{composePost();load()};order.onchange=()=>load()}
- function composePost(action='',row){
+ function composePost(action='',row,skipSave=false){
   if(!write)return;
+  if(!skipSave)saveDraft();
   mode=action;target=row;
   topic.hidden=kind!=='comment';
   for(const button of box.querySelectorAll('[data-feed]'))button.setAttribute('aria-pressed',String(button.dataset.feed===kind));
   const editing=mode==='edit',reply=mode==='reply';
-  write.innerHTML=`<form class="form" id="feedback">
-  ${mode?'<b>'+(editing?'Редактирование':'Ответ · '+esc(row.author||'Зритель'))+'</b>':''}
-  <label>Имя для публикации<input name="author" required maxlength="32" autocomplete="off" value="${esc((editing&&row.author)||account?.name||devicePerson?.name||'Зритель')}"></label>
-  <textarea name="body" required maxlength="1000" aria-label="Текст" placeholder="${reply?'Твой ответ':kind==='review'?'Что запомнилось после просмотра?':'Начни обсуждение'}">${editing?esc(row.comment):''}</textarea>
-  <div class="postControls"><label class="spoilerCheck"><input name="spoiler" type="checkbox" ${editing&&row.spoiler?'checked':''}><span>Есть спойлер</span></label>
-  <button class="primary" type="submit">${editing?'Сохранить':reply?'Ответить':kind==='review'?'Отправить отзыв':'Отправить комментарий'}</button>${mode?'<button type="button" class="link" data-cancel-post>Отмена</button>':''}</div>
-  <small>После проверки появятся имя, текст и оценка.${account?'':' Без облачного профиля запись можно изменить в этом браузере.'}</small></form>`;
-  const form=write.querySelector('form');
-  if(mode)form.elements.body.focus();
+  activeKey=[kind,kind==='comment'?topic.value:'',mode,row?.id||''].join('|');
+  const currentKey=activeKey;
+  const person=account||devicePerson;
+  write.innerHTML=discussionComposerMarkup({kind,editing,reply,row,author:person?.name||'Зритель',portrait:Math.max(0,person?.portrait||0),draft:drafts.get(currentKey),accountName:account?.name});
+  const form=write.querySelector('form'),area=form.elements.body,sendButton=form.querySelector('button[type="submit"]'),count=form.querySelector('.discussionCount');
+  function resize(){area.style.height='auto';area.style.height=Math.min(170,Math.max(64,area.scrollHeight))+'px';count.textContent=area.value.length+'/1000';sendButton.disabled=saving||!area.value.trim()||!form.elements.author.value.trim()}
+  area.addEventListener('input',resize);form.elements.author.addEventListener('input',resize);resize();
+  if(mode)area.focus({preventScroll:false});
+  area.onkeydown=e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter'&&!e.isComposing&&!sendButton.disabled){e.preventDefault();form.requestSubmit()}};
   form.onsubmit=async e=>{
-   e.preventDefault();const button=form.querySelector('button'),data=new FormData(form);
-   button.disabled=true;
+   e.preventDefault();if(saving||sendButton.disabled)return;const data=new FormData(form);
+   saving=true;sendButton.disabled=true;topic.disabled=true;order.disabled=true;const label=sendButton.querySelector('span'),previous=label.textContent;label.textContent='Отправляю…';form.setAttribute('aria-busy','true');
+   // Use the values of this composer, not a tab or episode selected while the request is in flight.
+   const submitKind=kind,episode=submitKind==='comment'?topic.value:'';
    try{
-    await rpc(editing?'revise':'feedback',{id:d.id,entry:editing?row.id:undefined,parent:reply?row.id:undefined,kind,episode:topic.value,author:data.get('author').trim(),text:data.get('body').trim(),portrait:Math.max(0,(account||devicePerson)?.portrait||0),spoiler:data.has('spoiler')});
-    if(form.isConnected){if(reply)kind='comment';composePost();load();message('Запись отправлена на проверку')}
-   }catch(err){message(err.message)}finally{button.disabled=false}
+    await rpc(editing?'revise':'feedback',{id:d.id,entry:editing?row.id:undefined,parent:reply?row.id:undefined,kind:submitKind,episode,author:data.get('author').trim(),text:data.get('body').trim(),portrait:Math.max(0,(account||devicePerson)?.portrait||0),spoiler:data.has('spoiler')});
+    drafts.delete(currentKey);
+    if(form.isConnected){if(reply)kind='comment';composePost('',undefined,true);load();message('Запись отправлена на проверку')}
+   }catch(err){message(err.message)}finally{saving=false;topic.disabled=false;order.disabled=false;if(form.isConnected){form.setAttribute('aria-busy','false');label.textContent=previous;resize()}else write.querySelector('textarea')?.dispatchEvent(new Event('input'))}
   };
  }
  async function load(append=false){
   const n=++seq;
-  if(!append){rows=[];feed.textContent='Загрузка…'}
+  if(!append){rows=[];loadedCount=0;feed.innerHTML=discussionState(kind,'loading',!d)}
   const more=feed.querySelector('button[data-post-more]');if(more)more.disabled=true;
   try{
-   const result=await rpc(d?'reviews':'myPosts',{id:d?.id,kind,episode:kind==="comment"?topic?.value:"",best:order?.value==="best",offset:rows.length});
+   const result=await rpc(d?'reviews':'myPosts',{id:d?.id,kind,episode:kind==="comment"?topic?.value:"",best:order?.value==="best",offset:loadedCount});
    if(n!==seq||!feed.isConnected)return;
-   rows=rows.concat(result);
-   feed.innerHTML=rows.length?rows.map(r=>publication(r,!d)).join(''):'<p class="hint">'+(d?'Здесь пока нет публикаций.':'Твои отзывы и комментарии появятся здесь.')+'</p>';
-   if(result.length===50)feed.insertAdjacentHTML('beforeend','<button data-post-more class="secondary">Показать ещё</button>');
-  }catch{if(n===seq)feed.innerHTML='<button data-post-retry class="link">Обсуждения недоступны. Повторить</button>'}
+   if(!Array.isArray(result))throw Error('Не удалось прочитать публикации');
+   loadedCount+=result.length;const seen=new Set(rows.map(r=>r.id));rows.push(...result.filter(r=>!seen.has(r.id)));
+   feed.innerHTML=rows.length?rows.map(r=>publication(r,!d)).join(''):discussionState(kind,'empty',!d);
+   if(result.length===50)feed.insertAdjacentHTML('beforeend','<button data-post-more class="discussionRetry">Показать ещё</button>');
+  }catch{if(n===seq&&feed.isConnected){if(append&&more){more.disabled=false;more.textContent='Не удалось загрузить. Повторить'}else feed.innerHTML=discussionState(kind,'error',!d)}}
  }
  box.onclick=async e=>{
   const b=e.target.closest('button');if(!b)return;
   const a=b.dataset;
-  if(a.feed){if(kind!==a.feed){kind=a.feed;composePost();load()}return}
+  if(a.feed){if(kind!==a.feed&&!saving){kind=a.feed;composePost();load()}return}
   if('postMore'in a)return load(true);
   if('postRetry'in a)return load();
-  if('cancelPost'in a)return composePost();
+  if('cancelPost'in a){if(!saving){drafts.delete(activeKey);composePost('',undefined,true)}return}
   if('react'in a){
    const el=b.closest('[data-post]'),id=+el.dataset.post,record=rows.find(x=>x.id===id);
    if(!record||record.busy)return;
-   record.busy=true;
-   const prev=record.reaction,next=prev===a.react?'':a.react;
+   record.busy=true;const prev=record.reaction,next=prev===a.react?'':a.react;
+   el.querySelectorAll('[data-react]').forEach(x=>x.disabled=true);
    try{await rpc('react',{id,reaction:next});
     const cols={useful:'helpful',heart:'hearts',wow:'wow'};
-    if(prev)record[cols[prev]]--;if(next)record[cols[next]]++;
-    record.reaction=next;el.querySelector('.reactions').outerHTML=reactionBar(record);
-   }catch(err){message(err.message)}finally{record.busy=false}
+    if(cols[prev])record[cols[prev]]=Math.max(0,(Number(record[cols[prev]])||0)-1);if(cols[next])record[cols[next]]=(Number(record[cols[next]])||0)+1;
+    record.reaction=next;if(el.isConnected)el.querySelector('.reactions').outerHTML=reactionBar(record);
+   }catch(err){message(err.message)}finally{record.busy=false;if(el.isConnected)el.querySelectorAll('[data-react]').forEach(x=>x.disabled=!!record.mine)}
    return
   }
-  if(!a.postAction)return;
-  const row=rows.find(x=>x.id===+b.closest('[data-post]').dataset.post);if(!row)return;
+  if(!a.postAction||saving)return;
+  const record=b.closest('[data-post]'),row=rows.find(x=>x.id===+record?.dataset.post);if(!row)return;
+  record.querySelector('.discussionMenu')?.removeAttribute('open');
   if(a.postAction!=='remove')return composePost(a.postAction,row);
   if(!await askFirst('Удалить эту запись?'))return;
   try{await rpc('remove',{id:row.id});if(target===row)composePost();load()}catch{message('Не удалось удалить запись')}
  };
  composePost();load();
 }
+
 document.addEventListener('click',e=>{
  if(e.target.closest('[data-posts]')){show(titleBar(personalMode()?'Мои заметки':'Мои публикации')+'<section id="myPosts"></section>');reviews(null)}
  if(e.target.closest('[data-auto-theme]')){me.theme='auto';paintTheme();saveMe();drawList();message('Тема следует за ВК или устройством')}
@@ -167,7 +211,7 @@ function communityThread(row){
  const d=movie(row.title);if(!available(d))return '';
  const isComment=row.kind==='comment',episode=String(row.episode||'');
  const text=`<p class="communityComment">${esc(row.comment||'')}</p>`;
- return `<article class="communityPost"><div class="communityPostTitle"><button class="communityDrama" data-open="${d.id}"><img src="${esc(art(d))}" alt="" data-poster-id="${d.id}" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span><b>${esc(d.title)}</b><small>${isComment?'Комментарий':'Отзыв'} · ${d.year}</small></span></button><span class="communityTime">${esc(new Date(row.stamp).toLocaleDateString('ru-RU',{day:'numeric',month:'short'}))}</span></div><div class="communityAuthor"><img src="${portraits[row.portrait]||portraits[0]}" alt="" loading="lazy">${cardSlug(row.slug)?`<button class="link" data-viewer="${row.slug}">${esc(row.author||'Зритель')}</button>`:`<b>${esc(row.author||'Зритель')}</b>`}${/^[1-9]\d{0,3}:[1-9]\d{0,3}$/.test(episode)?`<small>${esc(epText(episode))}</small>`:''}</div>${row.spoiler?`<details class="communitySpoiler"><summary>Показать спойлер</summary>${text}</details>`:text}<button class="link communityDiscussion" data-community-thread="${d.id}" data-community-kind="${isComment?'comment':'review'}" data-community-episode="${esc(episode)}">Перейти к обсуждению ›</button></article>`;
+ return `<article class="communityPost discussionPost clubDiscussionPost"><div class="communityPostTitle"><button class="communityDrama" data-open="${d.id}"><img src="${esc(art(d))}" alt="" data-poster-id="${d.id}" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span><b>${esc(d.title)}</b><small>${isComment?'Комментарий':'Отзыв'} · ${d.year}</small></span></button><span class="communityTime">${esc(new Date(row.stamp).toLocaleDateString('ru-RU',{day:'numeric',month:'short'}))}</span></div><div class="communityAuthor"><img src="${portraits[row.portrait]||portraits[0]}" alt="" loading="lazy">${cardSlug(row.slug)?`<button class="link" data-viewer="${row.slug}">${esc(row.author||'Зритель')}</button>`:`<b>${esc(row.author||'Зритель')}</b>`}${/^[1-9]\d{0,3}:[1-9]\d{0,3}$/.test(episode)?`<small>${esc(epText(episode))}</small>`:''}</div>${row.spoiler?`<details class="communitySpoiler"><summary>Показать спойлер</summary>${text}</details>`:text}<button class="discussionReplyButton communityDiscussion" data-community-thread="${d.id}" data-community-kind="${isComment?'comment':'review'}" data-community-episode="${esc(episode)}">Перейти к обсуждению ›</button></article>`;
 }
 function communityHub(initial='feed'){
  const owner=account,scope=localKey;
