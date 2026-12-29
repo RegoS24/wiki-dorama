@@ -357,3 +357,10 @@ html[data-theme] .identityHero .profileSync{color:var(--media-muted);text-shadow
  html[data-theme] body>header nav button{font-size:.77rem}
  html[data-theme] body>header nav{gap:8px}
 }
+
+/* Keep the mobile header identical on every route, including rewards. */
+@media(max-width:420px){
+ html[data-theme] body>header{gap:4px;padding-inline:3%}
+ html[data-theme] body>header .brand{flex-shrink:0}
+ html[data-theme] body>header #member:not(.hasMember){padding-inline:7px;min-width:0;font-size:12px;flex-shrink:0}
+}

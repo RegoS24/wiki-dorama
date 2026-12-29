@@ -38,3 +38,6 @@ assert.match(api.render('rewards'),/Рамки аватара/);assert.match(api
 assert.match(api.render('settings'),/data-profile-theme="dark" aria-pressed="true"/);api.login();assert.match(api.render('settings'),/data-account="logout"/);
 for(const p of ['index.html','ru/index.html'])assert.ok(read(p,'utf8').includes('profileDashboard')||read(p,'utf8').includes('profile-dashboard.css'));
 console.log('OK: five profile routes, empty and populated overview, library states and favorites, rewards, appearance and settings');
+
+assert.doesNotMatch(read("public/profile-dashboard.css","utf8"),/body:has\(\.rewardHub\)>header/);
+assert.match(read("public/winter-theme.css","utf8"),/body>header \.brand\{flex-shrink:0\}/);

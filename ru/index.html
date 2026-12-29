@@ -1644,6 +1644,13 @@ html[data-theme] .identityHero .profileSync{color:var(--media-muted);text-shadow
  html[data-theme] body>header nav{gap:8px}
 }
 
+/* Keep the mobile header identical on every route, including rewards. */
+@media(max-width:420px){
+ html[data-theme] body>header{gap:4px;padding-inline:3%}
+ html[data-theme] body>header .brand{flex-shrink:0}
+ html[data-theme] body>header #member:not(.hasMember){padding-inline:7px;min-width:0;font-size:12px;flex-shrink:0}
+}
+
 /* Cohesive controls and responsive rhythm across the entire app. */
 html[data-theme]{
  --ui-radius:14px;--ui-gap:clamp(12px,1.4vw,22px);
@@ -2297,13 +2304,6 @@ html[data-theme] .rewardFilters button[aria-pressed=true]{background:var(--accen
  .rewardHeroArt img:nth-child(1){transform:translate(-17%,8%) rotate(-12deg)}
  .rewardHeroArt img:nth-child(2){width:78px;transform:translate(17%,-23%) rotate(9deg)}
  .rewardHeroArt img:nth-child(3){width:67px;transform:translate(15%,27%) rotate(10deg)}
-}
-@media(max-width:420px){
- html[data-theme] body:has(.rewardHub)>header{gap:4px;padding-inline:3%!important}
- html[data-theme] body:has(.rewardHub)>header #member{padding-inline:7px!important;font-size:11px!important;min-width:0!important;flex-shrink:0}
- html[data-theme] body:has(.rewardHub)>header .brand{gap:4px}
- html[data-theme] body:has(.rewardHub)>header .brand img{width:28px}
- html[data-theme] body:has(.rewardHub)>header .brand span{font-size:15px}
 }
 
 /* Discovery & film details; theme tokens remain owned by winter-theme.css. */
