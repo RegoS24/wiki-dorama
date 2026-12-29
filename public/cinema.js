@@ -257,9 +257,10 @@ function openMovie(d,result){
  <div class="detailPrimary"><button class="primary" data-film-jump="filmEpisodes">${icon('play')}${progress(d).state===1?'Продолжить просмотр':'Серии и перевод'}</button>${statusPicker()}</div>
  <div class="bar movieTools"><button class="secondary" data-list-add="${d.id}">＋ В подборку</button><button class="secondary" data-like="${d.id}"></button><button class="circle" aria-label="Поделиться" data-share="${d.id}">${icon('share')}</button>${editor?'<button class="link" data-edit="'+d.id+'">Изменить</button>':''}</div>
  ${result?'<p>'+esc(d.why)+'</p><div class="links"><button class="link" data-quiz>Пройти заново</button><button class="link" data-next>Ещё вариант ›</button></div>':''}
+ ${typeof trackingCard==='function'?trackingCard(d):''}
  <div class="detailJump" aria-label="Разделы дорамы">${[['filmStory','Сюжет'],['filmEpisodes','Серии'],['filmCast','Актёры'],['filmRelated','Похожие'],['filmTalk','Комментарии']].map(([id,label])=>`<button data-film-jump="${id}">${label}</button>`).join('')}</div>
  <section class="detailSection" id="filmStory" tabindex="-1">${plotView(d)}<div class="detailVote"><h3>Твоя оценка</h3><div class="bar" id="stars"></div></div>
- <div class="bar refs">${officialLinks(d)}<button class="link" data-dates="${d.id}">Календарь серий ›</button></div></section>
+ <div class="bar refs">${officialLinks(d)}</div></section>
  <div class="playerBox detailSection" id="filmEpisodes" tabindex="-1"><h3>Серии и перевод</h3>${d.count?'<small>Серий по каталогу · '+d.count+'</small>':''}<section id="series"></section>
  ${d.viki?'<small>На Viki доступность и языки зависят от региона.</small>':''}</div>
  <section class="detailSection" id="filmCast" tabindex="-1"><h3>В ролях <span>${actors.length||''}</span></h3>${actors.length?'<div class="detailCast">'+actors.map(actorChip).join('')+'</div>':'<p class="hint">Актёрский состав пока не добавлен.</p>'}</section>
@@ -267,6 +268,7 @@ function openMovie(d,result){
  <section class="detailSection" id="filmTalk" tabindex="-1"><h3>Комментарии</h3><section id="reviews">Загрузка…</section></section></div>`);
  modal.dataset.titleId=d.id;refreshHearts();voteView(d);reviews(d);loadEpisodes(d);quest('open');
  bindStatusPicker(d);
+ if(typeof refreshTracking==='function'&&state==='live')refreshTracking().catch(()=>{});
  rpc('visit',{id:d.id,kind:'open'}).catch(()=>{});
 }
 document.addEventListener('click',e=>{

@@ -1567,6 +1567,47 @@ html[data-theme] .box.account{background:var(--panel)}
 /* Profile synchronization text is on the photograph, not the normal page surface. */
 html[data-theme] .identityHero .profileSync{color:var(--media-muted);text-shadow:0 1px 5px #041F1B}
 
+/* New episode subscriptions and notification inbox share the site palette. */
+.trackBell{position:relative;flex:none;display:grid;place-items:center}
+.trackBell svg,.trackEmblem svg,.trackToggle svg{width:21px;height:21px;flex:none}
+.trackBell [data-track-badge]{position:absolute;inset:-4px -6px auto auto;min-width:18px;height:18px;padding:1px 4px;display:grid;place-items:center;border-radius:20px;background:var(--ribbon);color:var(--ribbon-ink);font-size:10px;font-weight:800;border:1px solid var(--bg)}
+.trackBell [hidden]{display:none}
+.trackCard,.trackIntro{display:flex;align-items:center;gap:14px;padding:16px;border:1px solid var(--stroke);border-radius:18px;background:linear-gradient(120deg,var(--wash),var(--panel));margin:14px 0}
+.trackEmblem{display:grid;place-items:center;flex:none;width:42px;height:42px;border-radius:14px;background:var(--chip);color:var(--lilac);font-weight:800}
+.trackCopy{min-width:0;flex:1}
+.trackCard h3,.trackIntro h3{margin:3px 0 6px;font-size:1.04rem;color:var(--ink)}
+.trackCopy small,.trackCopy p,.trackIntro p{display:block;color:var(--muted);font-size:.84rem;margin:3px 0;line-height:1.45}
+.trackCopy>small:first-child{color:var(--gold);font-size:.7rem;letter-spacing:.06em;font-weight:800}
+.trackToggle{display:flex;align-items:center;gap:7px;justify-content:center;white-space:nowrap;min-height:44px}
+.trackToggle[aria-pressed=true]{color:var(--success);background:var(--chip);border:1px solid var(--control-border)}
+.trackInbox{max-width:760px;margin:auto}
+.trackInboxSection{padding:16px;margin:12px 0;border-radius:19px;border:1px solid var(--stroke);background:var(--panel)}
+.trackInboxSection h3{margin:0;color:var(--ink);font-size:1.07rem}
+.trackSectionHead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.trackSectionHead h3 span{color:var(--muted);font-size:.85rem;margin-left:4px}
+.trackList{display:grid;gap:8px}
+.trackEvent{width:100%;display:flex;align-items:center;text-align:left;gap:12px;padding:10px;border:1px solid var(--stroke);border-radius:13px;background:var(--bg);color:var(--ink)}
+.trackEvent img{width:43px;height:60px;border-radius:6px;object-fit:cover;flex:none}
+.trackEvent span{min-width:0;flex:1;display:grid;gap:4px}
+.trackEvent b{line-height:1.25;overflow-wrap:anywhere}
+.trackEvent small{color:var(--muted);font-size:.78rem}
+.trackUnread{background:var(--wash);border-color:var(--control-border)}
+.trackUnread i{flex:none;width:8px;height:8px;border-radius:50%;background:var(--gold)}
+.trackFollow{display:flex;gap:8px;align-items:center;border-radius:13px;border:1px solid var(--stroke);padding:4px}
+.trackFollow .trackEvent{border:0;background:transparent;flex:1;min-width:0}
+.trackFollow>.secondary{font-size:.8rem;margin-right:5px}
+.trackEmpty{display:grid;justify-items:center;text-align:center;gap:8px;padding:22px;color:var(--muted)}
+.trackEmpty b{color:var(--ink)}.trackEmpty p{margin:0}
+.trackChannels{display:grid;gap:8px;margin:12px 0}
+.trackChannels>div{display:flex;align-items:center;gap:10px;background:var(--bg);padding:10px;border:1px solid var(--stroke);border-radius:12px}
+.trackChannels>div>span:nth-child(2){min-width:0;flex:1;display:grid;gap:4px;color:var(--ink)}
+.trackChannels small{color:var(--muted);font-size:.77rem;line-height:1.35}
+.trackState{font-style:normal;font-size:.73rem;line-height:1.3;text-align:right;color:var(--muted);max-width:135px}
+.trackState.active{color:var(--success)}
+@media(max-width:550px){.trackCard{display:grid;grid-template-columns:42px 1fr}.trackToggle{grid-column:1/-1;width:100%}.trackChannels .trackEmblem{width:34px;height:34px}.trackState{max-width:105px}.trackInboxSection{padding:12px}.trackFollow>.secondary{padding:8px;font-size:.74rem}}
+@media(max-width:450px){html[data-theme] body>header{gap:5px}.trackBell{width:36px!important;flex-basis:36px}.trackBell svg{width:19px;height:19px}}
+@media(max-width:370px){html[data-theme] body>header .brand span{display:none}.trackBell{width:34px!important;flex-basis:34px}}
+
 /* Cohesive controls and responsive rhythm across the entire app. */
 html[data-theme]{
  --ui-radius:14px;--ui-gap:clamp(12px,1.4vw,22px);
@@ -2412,6 +2453,7 @@ html[data-theme] #feedback .discussionSend{min-height:42px;padding:9px 15px}
 <button data-nav="profile" data-icon="user">Профиль</button>
 </nav>
 <button class="circle search" data-nav="search" data-icon="search" aria-label="Поиск"><span>Поиск</span></button>
+<button class="circle trackBell" data-track-inbox data-icon="bell" aria-label="Уведомления о сериях"><span data-track-badge hidden></span></button>
 <button class="circle themeBtn" data-theme aria-label="Сменить тему">◐</button>
 <button class="fox" data-viki aria-label="Вики, помощница по дорамам"><img src="assets/viki-0.webp" alt="">Вики</button>
 <button id="member" data-member="open" data-icon="user">Войти</button>
@@ -10557,9 +10599,10 @@ function openMovie(d,result){
  <div class="detailPrimary"><button class="primary" data-film-jump="filmEpisodes">${icon('play')}${progress(d).state===1?'Продолжить просмотр':'Серии и перевод'}</button>${statusPicker()}</div>
  <div class="bar movieTools"><button class="secondary" data-list-add="${d.id}">＋ В подборку</button><button class="secondary" data-like="${d.id}"></button><button class="circle" aria-label="Поделиться" data-share="${d.id}">${icon('share')}</button>${editor?'<button class="link" data-edit="'+d.id+'">Изменить</button>':''}</div>
  ${result?'<p>'+esc(d.why)+'</p><div class="links"><button class="link" data-quiz>Пройти заново</button><button class="link" data-next>Ещё вариант ›</button></div>':''}
+ ${typeof trackingCard==='function'?trackingCard(d):''}
  <div class="detailJump" aria-label="Разделы дорамы">${[['filmStory','Сюжет'],['filmEpisodes','Серии'],['filmCast','Актёры'],['filmRelated','Похожие'],['filmTalk','Комментарии']].map(([id,label])=>`<button data-film-jump="${id}">${label}</button>`).join('')}</div>
  <section class="detailSection" id="filmStory" tabindex="-1">${plotView(d)}<div class="detailVote"><h3>Твоя оценка</h3><div class="bar" id="stars"></div></div>
- <div class="bar refs">${officialLinks(d)}<button class="link" data-dates="${d.id}">Календарь серий ›</button></div></section>
+ <div class="bar refs">${officialLinks(d)}</div></section>
  <div class="playerBox detailSection" id="filmEpisodes" tabindex="-1"><h3>Серии и перевод</h3>${d.count?'<small>Серий по каталогу · '+d.count+'</small>':''}<section id="series"></section>
  ${d.viki?'<small>На Viki доступность и языки зависят от региона.</small>':''}</div>
  <section class="detailSection" id="filmCast" tabindex="-1"><h3>В ролях <span>${actors.length||''}</span></h3>${actors.length?'<div class="detailCast">'+actors.map(actorChip).join('')+'</div>':'<p class="hint">Актёрский состав пока не добавлен.</p>'}</section>
@@ -10567,6 +10610,7 @@ function openMovie(d,result){
  <section class="detailSection" id="filmTalk" tabindex="-1"><h3>Комментарии</h3><section id="reviews">Загрузка…</section></section></div>`);
  modal.dataset.titleId=d.id;refreshHearts();voteView(d);reviews(d);loadEpisodes(d);quest('open');
  bindStatusPicker(d);
+ if(typeof refreshTracking==='function'&&state==='live')refreshTracking().catch(()=>{});
  rpc('visit',{id:d.id,kind:'open'}).catch(()=>{});
 }
 document.addEventListener('click',e=>{
@@ -10891,7 +10935,7 @@ function profileOverview(){
  <section class="dashPanel dashNextReward">${sectionHead('Ближайшая награда','')}
  ${next?`<div class="dashRewardPreview">${framePreview(nextReward)}<div><b>${next.name}</b><small>${next.task}</small>${frameStatus(nextReward,true)}</div></div><button class="link" data-try-frame="${nextReward}">Посмотреть задание ›</button>`:'<p>Все четыре коллекционные рамки получены!</p>'}
  <button class="link" data-nav="profile-rewards">Все награды ›</button></section></aside>
- </div><section class="dashPanel">${sectionHead('Твой киномир','Персональные инструменты и активности')}<div class="dashShortcuts">${profileCard('Дорамный паспорт','Карта просмотренных стран','data-map','layers')}${profileCard('Мой год в дорамах','Персональная статистика','data-year','star')}${profileCard('Дорамометр','Найди историю на вечер','data-quiz','glint')}${profileCard('Календарь','Премьеры и новые серии','data-calendar','sets')}${profileCard('Для двоих','Совпадение вкусов','data-match','heart')}${profileCard('Колесо судьбы','Случайная дорама','data-fate','glint')}${profileCard('Кто ты в дораме?','Тест на персонажа','data-character','user')}${personalMode()?'':profileCard('Сообщество','Обсуждения и подборки зрителей','data-community','user')}${festival()?'<div class="dashMusic">'+musicButton()+'</div>':''}</div></section>`;
+ </div><section class="dashPanel">${sectionHead('Твой киномир','Персональные инструменты и активности')}<div class="dashShortcuts">${profileCard('Дорамный паспорт','Карта просмотренных стран','data-map','layers')}${profileCard('Мой год в дорамах','Персональная статистика','data-year','star')}${profileCard('Дорамометр','Найди историю на вечер','data-quiz','glint')}${profileCard('Календарь','Премьеры и новые серии','data-calendar','sets')}${profileCard('Уведомления','Отслеживаемые дорамы и новые серии','data-track-inbox','bell')}${profileCard('Для двоих','Совпадение вкусов','data-match','heart')}${profileCard('Колесо судьбы','Случайная дорама','data-fate','glint')}${profileCard('Кто ты в дораме?','Тест на персонажа','data-character','user')}${personalMode()?'':profileCard('Сообщество','Обсуждения и подборки зрителей','data-community','user')}${festival()?'<div class="dashMusic">'+musicButton()+'</div>':''}</div></section>`;
 }
 function profileLibrary(){
  const counts=[1,2,3,4].map(state=>visible().filter(d=>progress(d).state===state).length);
@@ -10927,6 +10971,7 @@ function profileSettings(){
  ${!active&&!loginBusy?providerButtons():''}${profileAccess()}
  ${(account||connection())&&!loginBusy?'<button class="secondary" data-account="logout">Выйти из аккаунта</button>':''}
  </section><section class="dashPanel">${sectionHead('Личные данные','Имя, описание и приватность')}<div class="dashShortcuts dashSingle">${profileCard(active?'Редактировать профиль':'Создать профиль','Имя, аватар и описание','data-account="device"','edit')}${personalMode()?'':profileCard('Публичный профиль','Управление публикацией подборок','data-privacy','share')}</div></section></div>
+ <section class="dashPanel">${sectionHead('Уведомления о сериях','Настрой отслеживание и способы доставки')}<div class="dashShortcuts">${profileCard('Мои подписки','Уведомления и выход новых серий','data-track-inbox','bell')}</div><div data-tracking-settings>${typeof trackingChannels==='function'?trackingChannels():''}</div></section>
  <section class="dashPanel">${sectionHead('Любимые жанры','Выбор сразу влияет на персональные рекомендации.')}<div class="dashGenreList">${genres.map(g=>`<button data-profile-genre="${esc(g)}" aria-pressed="${preferences().includes(g)}">${esc(g)}</button>`).join('')}</div></section>
  <section class="dashPanel">${sectionHead('Приложение','Тема и воспроизведение')}<div class="dashPreferences">
  <div><h3>Тема сайта</h3><div class="dashChoice">${[['auto','Системная'],['light','Светлая'],['dark','Тёмная']].map(([value,label])=>`<button data-profile-theme="${value}" aria-pressed="${me.theme===value}">${label}</button>`).join('')}</div></div>
@@ -11380,6 +11425,7 @@ function installProfile(acc,data,version){
  }
  tabState=1;restoreFrames();applyLook();resetDay();updateViewer();refreshHearts();loadCatalog(true);
  if(page!=='profile')drawList();
+ if(typeof refreshTracking==='function')refreshTracking().catch(()=>{});
 }
 async function reloadProfile(acc){
  const r=await profileRequest(acc,'read');
@@ -11447,6 +11493,7 @@ function logoutProfile(deleted=false){
  try{localStorage.removeItem(rememberKey())}catch{}
  if(googleViewer){window.google?.accounts?.id?.disableAutoSelect();if(typeof clearSocialSession==='function')clearSocialSession()}
  account=null;vkViewer=null;googleViewer=null;sessionMessage='';
+ if(typeof resetTracking==='function')resetTracking();
  switchStorage(guestKey);
  if(vk)persist('_signedOut',true);
  if(modal.open)modal.close();
@@ -13068,6 +13115,7 @@ function vikiChat(){
 const $=s=>document.querySelector(s);
 const main=$('#main'), modal=$('#modal'), toast=$('#toast');
 const icons={
+ bell:'<path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12a2 2 0 0 0 4 0"/>',
  lock:'<rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 15v2"/>',
  check:'<path d="m5 12 4 4L19 6"/>',
  moon:'<path d="M20.7 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.7 14Z"/>',
@@ -13382,6 +13430,113 @@ function initWikiControls(){
 if(typeof MutationObserver!=='undefined'&&typeof window!=='undefined'){
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initWikiControls,{once:true});else initWikiControls();
 }
+
+// Episode reminders: shared cloud profile, no dependency on local storage.
+var trackingCache=null,trackingOwner=null,trackingFlight=null,trackingLast=0,trackingSerial=0;
+function trackingCard(d){
+ if(airState(d)!=='live')return '';
+ const next=datesOf(d).filter(r=>r.date>=today()).sort((a,b)=>a.date.localeCompare(b.date))[0];
+ return `<section class="trackCard" aria-label="Отслеживание серий"><span class="trackEmblem">${icon('bell')}</span><div class="trackCopy"><small>ОНГОИНГ · НОВЫЕ СЕРИИ</small><h3>Не пропусти продолжение</h3><p>${next?'По расписанию: '+esc(epText(next.key||'1:'+next.number))+' · '+esc(displayDate(next.date)):'Следующая дата уточняется.'}</p><small>Напомним об эфире и о появлении серии в каталоге.</small></div><button class="secondary trackToggle" data-track-toggle="${d.id}" aria-pressed="false">${icon('bell')}<span>Отслеживать</span></button></section>`;
+}
+function trackingChannels(state){
+ const channels=state?.channels||(trackingOwner===account?.key?trackingCache?.channels:null)||{};
+ const row=(id,mark,name,detail,missing)=>{
+  const c=channels[id],ready=c?.ready,enabled=c?.enabled;
+  return `<div><span class="trackEmblem">${mark}</span><span><b>${name}</b><small>${detail}</small></span>${enabled?'<button class="secondary" data-track-channel-off="'+id+'">Отключить</button>':ready&&account?'<button class="secondary" data-track-channel-on="'+id+'">Подключить</button>':'<i class="trackState">'+(ready?'Войди в профиль':missing)+'</i>'}</div>`;
+ };
+ return `<div class="trackChannels" aria-label="Каналы уведомлений"><div><span class="trackEmblem">${icon('bell')}</span><span><b>На сайте</b><small>В разделе уведомлений, синхронизация с профилем</small></span><i class="trackState active">Включено</i></div>${row('gmail','G','Gmail','Письма на подтверждённую почту Google','Не подключён сервис отправки')}${row('vk','ВК','ВКонтакте','Личные сообщения от сообщества Wiki Dorama','Не подключена отправка сообщений')}</div><p class="hint">Письма и личные сообщения приходят только с разрешения пользователя. Вход сам по себе рассылку не включает. Отключить можно здесь в любой момент.</p>`;
+}
+async function connectTrackingGmail(){
+ if(!googleOrigin()){message('Для подключения Gmail открой Wiki Dorama через обычный браузер.');return}
+ if(!await askFirst('Получать письма о сериях отслеживаемых дорам на Gmail привязанного аккаунта?'))return;
+ show(titleBar('Подключение Gmail')+'<div class="trackInboxSection"><p>Выбери привязанный Google-аккаунт. Мы используем только подтверждённый адрес для уведомлений о сериях.</p><div id="trackGoogleButton" class="authProviderFrame">Загружаем Google…</div><button class="link" data-track-inbox>Назад</button></div>');
+ const box=$('#trackGoogleButton'),acc=account,active=()=>box.isConnected&&account===acc;
+ try{
+  const google=await googleLibrary(),{nonce}=await trackCall('track.channel.gmail.begin');if(!active())return;
+  let used=false;google.initialize({client_id:googleWebClientId,nonce,auto_select:false,ux_mode:'popup',callback:async result=>{
+   if(used||!active())return;used=true;box.textContent='Подтверждаю адрес…';
+   try{await trackCall('track.channel.gmail.confirm',{nonce,credential:result.credential,consent:true});await openTrackingInbox();message('Уведомления Gmail подключены')}catch(e){if(active())box.textContent=e.message}
+  }});box.replaceChildren();google.renderButton(box,{type:'standard',size:'large',theme:document.documentElement.dataset.theme==='dark'?'filled_black':'outline',shape:'pill',text:'continue_with',locale:'ru'});
+ }catch(e){if(active())box.textContent=e.message}
+}
+async function connectTrackingVK(){
+ if(!vk||!vkViewer||!trustedVKFrame()){message('Открой привязанный профиль в мини-приложении ВК.');return}
+ const groupId=trackingCache?.channels?.vk?.groupId;if(!groupId)throw Error('Сообщество не подключено.');
+ if(!await askFirst('Разрешить личные сообщения от Wiki Dorama о новых сериях выбранных дорам?'))return;
+ const result=await vk.send('VKWebAppAllowMessagesFromGroup',{group_id:groupId});if(!result?.result)throw Error('ВКонтакте не подтвердил разрешение.');
+ await trackCall('track.channel.vk.confirm',{launch:location.search,consent:true});await refreshTracking(true);message('Уведомления ВКонтакте подключены');
+}
+async function trackCall(op,fields={}){
+ const acc=account;if(!acc||fileEdition)throw Error('Для подписки войди в облачный профиль.');
+ const r=await serviceRequest(op,JSON.stringify({op,key:acc.key,...fields}));
+ const result=await r.json();if(!r.ok||result.error)throw Error(result.error||'Не удалось получить уведомления.');
+ if(acc!==account)throw Error('Профиль изменился.');
+ return result;
+}
+function resetTracking(){
+ trackingSerial++;trackingCache=null;trackingOwner=null;trackingFlight=null;trackingLast=0;updateTrackingUI();
+}
+function updateTrackingUI(){
+ const active=trackingOwner===account?.key&&trackingCache;
+ const enabled=new Set(active?.following?.map(x=>x.id)||[]);
+ for(const b of document.querySelectorAll('[data-track-toggle]')){
+  const on=enabled.has(+b.dataset.trackToggle);
+  b.setAttribute('aria-pressed',String(on));b.innerHTML=icon(on?'check':'bell')+'<span>'+(on?'Отслеживаю':'Отслеживать')+'</span>';
+ }
+ const badge=document.querySelector('[data-track-badge]'),bell=document.querySelector('[data-track-inbox].trackBell');
+ if(badge){const n=active?.unread||0;badge.hidden=!n;badge.textContent=n>99?'99+':n||'';if(bell)bell.setAttribute('aria-label',n?'Уведомления о сериях · '+n+' новых':'Уведомления о сериях')}
+ const settings=document.querySelector('[data-tracking-settings]');if(settings&&active)settings.innerHTML=trackingChannels(active);
+ const box=modal.querySelector('#trackInboxBody');
+ if(box&&active)renderTrackingInbox(box,active);
+}
+async function refreshTracking(force=false){
+ if(!account||fileEdition){resetTracking();return null}
+ const acc=account;
+ if(trackingOwner!==acc.key){resetTracking();trackingOwner=acc.key}
+ if(!force&&trackingCache&&Date.now()-trackingLast<60000){updateTrackingUI();return trackingCache}
+ if(trackingFlight)return trackingFlight;
+ const serial=++trackingSerial;
+ trackingFlight=(async()=>{const result=await trackCall('track.status');if(serial===trackingSerial&&account===acc){trackingCache=result;trackingLast=Date.now();updateTrackingUI()}return result})().finally(()=>{if(serial===trackingSerial)trackingFlight=null});
+ return trackingFlight;
+}
+function renderTrackingInbox(box,state){
+ if(!box.isConnected)return;
+ const rows=state.following,events=state.notifications;
+ box.innerHTML=`<section class="trackInboxSection"><div class="trackSectionHead"><h3>Новые серии <span>${state.unread||0}</span></h3>${state.unread?'<button class="link" data-track-read>Прочитать все</button>':''}</div>
+ ${events.length?'<div class="trackList">'+events.map(e=>{const d=movie(e.id);return `<button class="trackEvent ${e.seen?'':'trackUnread'}" data-open="${e.id}">${d?'<img alt="" src="'+esc(art(d))+'">':'<span class="trackEmblem">'+icon('bell')+'</span>'}<span><b>${esc(d?.title||'Дорама')}</b><small>${e.kind==='available'?'Серия добавлена в каталог':'Эфир по расписанию'} · ${esc(epText(e.episode))}</small><small>${esc(displayDate(e.date))}</small></span>${e.seen?'':'<i aria-label="Новое"></i>'}</button>`}).join('')+'</div>':'<div class="trackEmpty"><span class="trackEmblem">'+icon('bell')+'</span><b>Пока нет новых уведомлений</b><p>Здесь появятся напоминания о сериях выбранных дорам.</p></div>'}</section>
+ <section class="trackInboxSection"><div class="trackSectionHead"><h3>Отслеживаемые <span>${rows.length}</span></h3><button class="link" data-nav="catalog" data-track-catalog>Найти онгоинги ›</button></div>
+ ${rows.length?'<div class="trackList">'+rows.map(s=>{const d=movie(s.id);return `<div class="trackFollow"><button class="trackEvent" data-open="${s.id}">${d?'<img alt="" src="'+esc(art(d))+'">':''}<span><b>${esc(s.title)}</b><small>${s.ended?'Показ завершён':s.next?esc(epText(s.next.key))+' · '+esc(displayDate(s.next.date)):'Дата следующей серии уточняется'}</small></span></button><button class="secondary" data-track-remove="${s.id}" aria-label="Отключить уведомления: ${esc(s.title)}">Отключить</button></div>`}).join('')+'</div>':'<p class="hint">Открой онгоинг в каталоге и нажми «Отслеживать».</p>'}</section><section class="trackInboxSection"><h3>Способы доставки</h3>${trackingChannels(state)}</section>`;
+}
+async function openTrackingInbox(){
+ show(titleBar('Уведомления')+'<div class="trackInbox"><section class="trackIntro"><span class="trackEmblem">'+icon('bell')+'</span><div><h3>Твоя очередь новых серий</h3><p>Эфиры любимых онгоингов и появление новых серий в каталоге.</p></div></section><div id="trackInboxBody" aria-live="polite"></div></div>');
+ const box=$('#trackInboxBody');if(!account){box.innerHTML='<div class="trackEmpty"><b>Войди, чтобы отслеживать дорамы</b><p>Подписки и история уведомлений сохраняются в облачном профиле.</p><button class="primary" data-member="open">Войти в аккаунт</button></div>'+trackingChannels();return}
+ box.textContent='Загружаю уведомления…';
+ try{if(trackingCache&&trackingOwner===account.key)renderTrackingInbox(box,trackingCache);await refreshTracking(true)}catch(e){if(box.isConnected)box.innerHTML='<p class="hint">'+esc(e.message)+'</p><button class="secondary" data-track-inbox>Повторить</button>'}
+}
+function initTracking(){
+ document.addEventListener('click',async e=>{
+  const b=e.target.closest('[data-track-inbox],[data-track-toggle],[data-track-remove],[data-track-read],[data-track-channel-on],[data-track-channel-off]');
+  if(!b)return;
+  if('trackInbox'in b.dataset){openTrackingInbox();return}
+  if(!account){message('Войди в облачный профиль, чтобы получать уведомления.');document.querySelector('[data-member="open"]')?.click();return}
+  if(b.disabled)return;b.disabled=true;
+  try{
+   if(b.dataset.trackChannelOn){if(b.dataset.trackChannelOn==='gmail')await connectTrackingGmail();else await connectTrackingVK();return}
+   if(b.dataset.trackChannelOff){await trackCall('track.channel.disable',{channel:b.dataset.trackChannelOff});await refreshTracking(true);message('Канал отключён');return}
+   if('trackRead'in b.dataset){await trackCall('track.read',{through:trackingCache?.through});await refreshTracking(true);return}
+   const id=+(b.dataset.trackToggle||b.dataset.trackRemove),enabled='trackToggle'in b.dataset&&b.getAttribute('aria-pressed')!=='true';
+   await trackCall('track.set',{id,enabled});trackingLast=0;
+   // Fetch the definitive state rather than relying on an optimistic local toggle.
+   if(trackingFlight)await trackingFlight.catch(()=>{});
+   await refreshTracking(true);message(enabled?'Будем напоминать о новых сериях':'Отслеживание отключено');
+  }catch(err){message(err.message)}finally{b.disabled=false}
+ });
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&account)refreshTracking(true).catch(()=>{})});
+ window.addEventListener('online',()=>{if(account)refreshTracking(true).catch(()=>{})});
+ setInterval(()=>{if(!document.hidden&&account)refreshTracking(true).catch(()=>{})},300000);
+ if(account)refreshTracking().catch(()=>{});
+}
+if(typeof window!=='undefined'&&typeof document!=='undefined'&&typeof setInterval==='function'){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initTracking,{once:true});else initTracking()}
 
 </script>
 </body></html>

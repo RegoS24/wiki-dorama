@@ -2,6 +2,7 @@
 const $=s=>document.querySelector(s);
 const main=$('#main'), modal=$('#modal'), toast=$('#toast');
 const icons={
+ bell:'<path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12a2 2 0 0 0 4 0"/>',
  lock:'<rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 15v2"/>',
  check:'<path d="m5 12 4 4L19 6"/>',
  moon:'<path d="M20.7 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.7 14Z"/>',
@@ -316,3 +317,110 @@ function initWikiControls(){
 if(typeof MutationObserver!=='undefined'&&typeof window!=='undefined'){
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initWikiControls,{once:true});else initWikiControls();
 }
+
+// Episode reminders: shared cloud profile, no dependency on local storage.
+var trackingCache=null,trackingOwner=null,trackingFlight=null,trackingLast=0,trackingSerial=0;
+function trackingCard(d){
+ if(airState(d)!=='live')return '';
+ const next=datesOf(d).filter(r=>r.date>=today()).sort((a,b)=>a.date.localeCompare(b.date))[0];
+ return `<section class="trackCard" aria-label="Отслеживание серий"><span class="trackEmblem">${icon('bell')}</span><div class="trackCopy"><small>ОНГОИНГ · НОВЫЕ СЕРИИ</small><h3>Не пропусти продолжение</h3><p>${next?'По расписанию: '+esc(epText(next.key||'1:'+next.number))+' · '+esc(displayDate(next.date)):'Следующая дата уточняется.'}</p><small>Напомним об эфире и о появлении серии в каталоге.</small></div><button class="secondary trackToggle" data-track-toggle="${d.id}" aria-pressed="false">${icon('bell')}<span>Отслеживать</span></button></section>`;
+}
+function trackingChannels(state){
+ const channels=state?.channels||(trackingOwner===account?.key?trackingCache?.channels:null)||{};
+ const row=(id,mark,name,detail,missing)=>{
+  const c=channels[id],ready=c?.ready,enabled=c?.enabled;
+  return `<div><span class="trackEmblem">${mark}</span><span><b>${name}</b><small>${detail}</small></span>${enabled?'<button class="secondary" data-track-channel-off="'+id+'">Отключить</button>':ready&&account?'<button class="secondary" data-track-channel-on="'+id+'">Подключить</button>':'<i class="trackState">'+(ready?'Войди в профиль':missing)+'</i>'}</div>`;
+ };
+ return `<div class="trackChannels" aria-label="Каналы уведомлений"><div><span class="trackEmblem">${icon('bell')}</span><span><b>На сайте</b><small>В разделе уведомлений, синхронизация с профилем</small></span><i class="trackState active">Включено</i></div>${row('gmail','G','Gmail','Письма на подтверждённую почту Google','Не подключён сервис отправки')}${row('vk','ВК','ВКонтакте','Личные сообщения от сообщества Wiki Dorama','Не подключена отправка сообщений')}</div><p class="hint">Письма и личные сообщения приходят только с разрешения пользователя. Вход сам по себе рассылку не включает. Отключить можно здесь в любой момент.</p>`;
+}
+async function connectTrackingGmail(){
+ if(!googleOrigin()){message('Для подключения Gmail открой Wiki Dorama через обычный браузер.');return}
+ if(!await askFirst('Получать письма о сериях отслеживаемых дорам на Gmail привязанного аккаунта?'))return;
+ show(titleBar('Подключение Gmail')+'<div class="trackInboxSection"><p>Выбери привязанный Google-аккаунт. Мы используем только подтверждённый адрес для уведомлений о сериях.</p><div id="trackGoogleButton" class="authProviderFrame">Загружаем Google…</div><button class="link" data-track-inbox>Назад</button></div>');
+ const box=$('#trackGoogleButton'),acc=account,active=()=>box.isConnected&&account===acc;
+ try{
+  const google=await googleLibrary(),{nonce}=await trackCall('track.channel.gmail.begin');if(!active())return;
+  let used=false;google.initialize({client_id:googleWebClientId,nonce,auto_select:false,ux_mode:'popup',callback:async result=>{
+   if(used||!active())return;used=true;box.textContent='Подтверждаю адрес…';
+   try{await trackCall('track.channel.gmail.confirm',{nonce,credential:result.credential,consent:true});await openTrackingInbox();message('Уведомления Gmail подключены')}catch(e){if(active())box.textContent=e.message}
+  }});box.replaceChildren();google.renderButton(box,{type:'standard',size:'large',theme:document.documentElement.dataset.theme==='dark'?'filled_black':'outline',shape:'pill',text:'continue_with',locale:'ru'});
+ }catch(e){if(active())box.textContent=e.message}
+}
+async function connectTrackingVK(){
+ if(!vk||!vkViewer||!trustedVKFrame()){message('Открой привязанный профиль в мини-приложении ВК.');return}
+ const groupId=trackingCache?.channels?.vk?.groupId;if(!groupId)throw Error('Сообщество не подключено.');
+ if(!await askFirst('Разрешить личные сообщения от Wiki Dorama о новых сериях выбранных дорам?'))return;
+ const result=await vk.send('VKWebAppAllowMessagesFromGroup',{group_id:groupId});if(!result?.result)throw Error('ВКонтакте не подтвердил разрешение.');
+ await trackCall('track.channel.vk.confirm',{launch:location.search,consent:true});await refreshTracking(true);message('Уведомления ВКонтакте подключены');
+}
+async function trackCall(op,fields={}){
+ const acc=account;if(!acc||fileEdition)throw Error('Для подписки войди в облачный профиль.');
+ const r=await serviceRequest(op,JSON.stringify({op,key:acc.key,...fields}));
+ const result=await r.json();if(!r.ok||result.error)throw Error(result.error||'Не удалось получить уведомления.');
+ if(acc!==account)throw Error('Профиль изменился.');
+ return result;
+}
+function resetTracking(){
+ trackingSerial++;trackingCache=null;trackingOwner=null;trackingFlight=null;trackingLast=0;updateTrackingUI();
+}
+function updateTrackingUI(){
+ const active=trackingOwner===account?.key&&trackingCache;
+ const enabled=new Set(active?.following?.map(x=>x.id)||[]);
+ for(const b of document.querySelectorAll('[data-track-toggle]')){
+  const on=enabled.has(+b.dataset.trackToggle);
+  b.setAttribute('aria-pressed',String(on));b.innerHTML=icon(on?'check':'bell')+'<span>'+(on?'Отслеживаю':'Отслеживать')+'</span>';
+ }
+ const badge=document.querySelector('[data-track-badge]'),bell=document.querySelector('[data-track-inbox].trackBell');
+ if(badge){const n=active?.unread||0;badge.hidden=!n;badge.textContent=n>99?'99+':n||'';if(bell)bell.setAttribute('aria-label',n?'Уведомления о сериях · '+n+' новых':'Уведомления о сериях')}
+ const settings=document.querySelector('[data-tracking-settings]');if(settings&&active)settings.innerHTML=trackingChannels(active);
+ const box=modal.querySelector('#trackInboxBody');
+ if(box&&active)renderTrackingInbox(box,active);
+}
+async function refreshTracking(force=false){
+ if(!account||fileEdition){resetTracking();return null}
+ const acc=account;
+ if(trackingOwner!==acc.key){resetTracking();trackingOwner=acc.key}
+ if(!force&&trackingCache&&Date.now()-trackingLast<60000){updateTrackingUI();return trackingCache}
+ if(trackingFlight)return trackingFlight;
+ const serial=++trackingSerial;
+ trackingFlight=(async()=>{const result=await trackCall('track.status');if(serial===trackingSerial&&account===acc){trackingCache=result;trackingLast=Date.now();updateTrackingUI()}return result})().finally(()=>{if(serial===trackingSerial)trackingFlight=null});
+ return trackingFlight;
+}
+function renderTrackingInbox(box,state){
+ if(!box.isConnected)return;
+ const rows=state.following,events=state.notifications;
+ box.innerHTML=`<section class="trackInboxSection"><div class="trackSectionHead"><h3>Новые серии <span>${state.unread||0}</span></h3>${state.unread?'<button class="link" data-track-read>Прочитать все</button>':''}</div>
+ ${events.length?'<div class="trackList">'+events.map(e=>{const d=movie(e.id);return `<button class="trackEvent ${e.seen?'':'trackUnread'}" data-open="${e.id}">${d?'<img alt="" src="'+esc(art(d))+'">':'<span class="trackEmblem">'+icon('bell')+'</span>'}<span><b>${esc(d?.title||'Дорама')}</b><small>${e.kind==='available'?'Серия добавлена в каталог':'Эфир по расписанию'} · ${esc(epText(e.episode))}</small><small>${esc(displayDate(e.date))}</small></span>${e.seen?'':'<i aria-label="Новое"></i>'}</button>`}).join('')+'</div>':'<div class="trackEmpty"><span class="trackEmblem">'+icon('bell')+'</span><b>Пока нет новых уведомлений</b><p>Здесь появятся напоминания о сериях выбранных дорам.</p></div>'}</section>
+ <section class="trackInboxSection"><div class="trackSectionHead"><h3>Отслеживаемые <span>${rows.length}</span></h3><button class="link" data-nav="catalog" data-track-catalog>Найти онгоинги ›</button></div>
+ ${rows.length?'<div class="trackList">'+rows.map(s=>{const d=movie(s.id);return `<div class="trackFollow"><button class="trackEvent" data-open="${s.id}">${d?'<img alt="" src="'+esc(art(d))+'">':''}<span><b>${esc(s.title)}</b><small>${s.ended?'Показ завершён':s.next?esc(epText(s.next.key))+' · '+esc(displayDate(s.next.date)):'Дата следующей серии уточняется'}</small></span></button><button class="secondary" data-track-remove="${s.id}" aria-label="Отключить уведомления: ${esc(s.title)}">Отключить</button></div>`}).join('')+'</div>':'<p class="hint">Открой онгоинг в каталоге и нажми «Отслеживать».</p>'}</section><section class="trackInboxSection"><h3>Способы доставки</h3>${trackingChannels(state)}</section>`;
+}
+async function openTrackingInbox(){
+ show(titleBar('Уведомления')+'<div class="trackInbox"><section class="trackIntro"><span class="trackEmblem">'+icon('bell')+'</span><div><h3>Твоя очередь новых серий</h3><p>Эфиры любимых онгоингов и появление новых серий в каталоге.</p></div></section><div id="trackInboxBody" aria-live="polite"></div></div>');
+ const box=$('#trackInboxBody');if(!account){box.innerHTML='<div class="trackEmpty"><b>Войди, чтобы отслеживать дорамы</b><p>Подписки и история уведомлений сохраняются в облачном профиле.</p><button class="primary" data-member="open">Войти в аккаунт</button></div>'+trackingChannels();return}
+ box.textContent='Загружаю уведомления…';
+ try{if(trackingCache&&trackingOwner===account.key)renderTrackingInbox(box,trackingCache);await refreshTracking(true)}catch(e){if(box.isConnected)box.innerHTML='<p class="hint">'+esc(e.message)+'</p><button class="secondary" data-track-inbox>Повторить</button>'}
+}
+function initTracking(){
+ document.addEventListener('click',async e=>{
+  const b=e.target.closest('[data-track-inbox],[data-track-toggle],[data-track-remove],[data-track-read],[data-track-channel-on],[data-track-channel-off]');
+  if(!b)return;
+  if('trackInbox'in b.dataset){openTrackingInbox();return}
+  if(!account){message('Войди в облачный профиль, чтобы получать уведомления.');document.querySelector('[data-member="open"]')?.click();return}
+  if(b.disabled)return;b.disabled=true;
+  try{
+   if(b.dataset.trackChannelOn){if(b.dataset.trackChannelOn==='gmail')await connectTrackingGmail();else await connectTrackingVK();return}
+   if(b.dataset.trackChannelOff){await trackCall('track.channel.disable',{channel:b.dataset.trackChannelOff});await refreshTracking(true);message('Канал отключён');return}
+   if('trackRead'in b.dataset){await trackCall('track.read',{through:trackingCache?.through});await refreshTracking(true);return}
+   const id=+(b.dataset.trackToggle||b.dataset.trackRemove),enabled='trackToggle'in b.dataset&&b.getAttribute('aria-pressed')!=='true';
+   await trackCall('track.set',{id,enabled});trackingLast=0;
+   // Fetch the definitive state rather than relying on an optimistic local toggle.
+   if(trackingFlight)await trackingFlight.catch(()=>{});
+   await refreshTracking(true);message(enabled?'Будем напоминать о новых сериях':'Отслеживание отключено');
+  }catch(err){message(err.message)}finally{b.disabled=false}
+ });
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&account)refreshTracking(true).catch(()=>{})});
+ window.addEventListener('online',()=>{if(account)refreshTracking(true).catch(()=>{})});
+ setInterval(()=>{if(!document.hidden&&account)refreshTracking(true).catch(()=>{})},300000);
+ if(account)refreshTracking().catch(()=>{});
+}
+if(typeof window!=='undefined'&&typeof document!=='undefined'&&typeof setInterval==='function'){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initTracking,{once:true});else initTracking()}

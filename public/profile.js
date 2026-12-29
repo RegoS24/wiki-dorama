@@ -97,6 +97,7 @@ function installProfile(acc,data,version){
  }
  tabState=1;restoreFrames();applyLook();resetDay();updateViewer();refreshHearts();loadCatalog(true);
  if(page!=='profile')drawList();
+ if(typeof refreshTracking==='function')refreshTracking().catch(()=>{});
 }
 async function reloadProfile(acc){
  const r=await profileRequest(acc,'read');
@@ -164,6 +165,7 @@ function logoutProfile(deleted=false){
  try{localStorage.removeItem(rememberKey())}catch{}
  if(googleViewer){window.google?.accounts?.id?.disableAutoSelect();if(typeof clearSocialSession==='function')clearSocialSession()}
  account=null;vkViewer=null;googleViewer=null;sessionMessage='';
+ if(typeof resetTracking==='function')resetTracking();
  switchStorage(guestKey);
  if(vk)persist('_signedOut',true);
  if(modal.open)modal.close();
