@@ -3091,6 +3091,226 @@
       "status": "Завершён",
       "id": 1963,
       "poster": "assets/posters/1963.webp"
+    },
+    {
+      "sourceKey": "mbc:2604942",
+      "title": "Ирландия",
+      "original": "Ireland",
+      "alias": "아일랜드",
+      "native": "아일랜드",
+      "altTitles": [],
+      "year": 2004,
+      "count": 16,
+      "country": "Южная Корея",
+      "net": "MBC",
+      "networks": [
+        "MBC"
+      ],
+      "genres": [
+        "Мелодрама",
+        "Драма"
+      ],
+      "plot": "И Джун А, которую в детстве усыновила ирландская семья, после семейной трагедии возвращается в Корею. Знакомство с телохранителем и новые встречи вынуждают её искать своё место между прошлым и настоящим.",
+      "cast": [
+        "Lee Na Young",
+        "Kim Min Joon",
+        "Kim Min Jung",
+        "Хён Бин"
+      ],
+      "source": "https://content.mbc.co.kr/program/drama/2604942_64285.html",
+      "posterSource": "https://content.mbc.co.kr/program/drama/2604942_64285.html",
+      "posterCredit": "MBC Global Media · официальный промопостер",
+      "posterOriginal": "https://content.mbc.co.kr/program/drama/__icsFiles/afieldfile/2015/05/22/300x400_14.jpg",
+      "status": "Завершён",
+      "id": 1964,
+      "poster": "assets/posters/1964.webp"
+    },
+    {
+      "sourceKey": "mbc:2604768",
+      "title": "90 дней, время любви",
+      "original": "90 Days, Time to Love",
+      "alias": "90일, 사랑 할 시간",
+      "native": "90일, 사랑 할 시간",
+      "altTitles": [
+        "90 Days of Love",
+        "90 Days, Falling in Love Days",
+        "90 дней любви"
+      ],
+      "year": 2006,
+      "count": 16,
+      "country": "Южная Корея",
+      "net": "MBC",
+      "networks": [
+        "MBC"
+      ],
+      "genres": [
+        "Мелодрама",
+        "Романтика",
+        "Драма"
+      ],
+      "plot": "Узнав, что ему осталось жить всего три месяца, преподаватель Хён Джи Сок решает разыскать любовь своей юности. Их встреча ставит обоих перед непростым выбором, поскольку за прошедшие годы у каждого появилась семья.",
+      "cast": [
+        "Kang Ji Hwan",
+        "Kim Ha Neul",
+        "Jung Hye Young",
+        "Yoon Hee Seok"
+      ],
+      "source": "https://content.mbc.co.kr/program/drama/2604768_64285.html",
+      "posterSource": "https://content.mbc.co.kr/program/drama/2604768_64285.html",
+      "posterCredit": "MBC Global Media · официальный промопостер",
+      "posterOriginal": "https://content.mbc.co.kr/program/drama/__icsFiles/afieldfile/2015/05/22/5hj2o9siwme.jpg",
+      "status": "Завершён",
+      "id": 1965,
+      "poster": "assets/posters/1965.webp"
+    },
+    {
+      "sourceKey": "mbc:2604820",
+      "title": "Правила расставания",
+      "original": "Rules of Love",
+      "alias": "이별에 대처하는 우리의 자세",
+      "native": "이별에 대처하는 우리의 자세",
+      "altTitles": [
+        "Our Attitude to Prepare Parting",
+        "Our Stance on How to Treat a Break-up",
+        "Our Own Way Against Breaking Up"
+      ],
+      "year": 2005,
+      "count": 16,
+      "country": "Южная Корея",
+      "net": "MBC",
+      "networks": [
+        "MBC"
+      ],
+      "genres": [
+        "Романтика",
+        "Комедия",
+        "Драма"
+      ],
+      "plot": "Начинающий фотограф Хан Джэ Мин использует отношения с Ким Гын Ён, чтобы приблизиться к другой девушке. Когда он решает расстаться, Гын Ён требует соблюсти придуманные ею условия, а знакомство с опытным фотографом меняет их планы.",
+      "cast": [
+        "Choi Kang Hee",
+        "Shim Ji Ho",
+        "Kim Min Jong · 1249",
+        "Kim Ah Joong"
+      ],
+      "source": "https://content.mbc.co.kr/program/drama/2604820_64284.html",
+      "posterSource": "https://content.mbc.co.kr/program/drama/2604820_64284.html",
+      "posterCredit": "MBC Global Media · официальный промопостер",
+      "posterOriginal": "https://content.mbc.co.kr/program/drama/__icsFiles/afieldfile/2015/05/22/Ouratt001.jpg",
+      "status": "Завершён",
+      "imdb": "tt27252657",
+      "id": 1966,
+      "poster": "assets/posters/1966.webp"
+    },
+    {
+      "sourceKey": "mbc:2604821",
+      "title": "Адвокаты (2005)",
+      "original": "The Lawyers",
+      "alias": "변호사들",
+      "native": "변호사들",
+      "altTitles": [
+        "Lawyers"
+      ],
+      "year": 2005,
+      "count": 16,
+      "country": "Южная Корея",
+      "net": "MBC",
+      "networks": [
+        "MBC"
+      ],
+      "genres": [
+        "Драма",
+        "Детектив",
+        "Мелодрама"
+      ],
+      "plot": "Секретарь юридической фирмы Ким Джу Хи и честный адвокат Со Джон Хо оказываются связаны расследованием финансовых махинаций. Возвращение её бывшего возлюбленного превращает профессиональное дело в испытание для всех участников.",
+      "cast": [
+        "Jung Hye Young",
+        "Kim Sang Kyung",
+        "Kim Sung Soo",
+        "Han Go Eun"
+      ],
+      "source": "https://content.mbc.co.kr/program/drama/2604821_64284.html",
+      "posterSource": "https://content.mbc.co.kr/program/drama/2604821_64284.html",
+      "posterCredit": "MBC Global Media · официальный промопостер",
+      "posterOriginal": "https://content.mbc.co.kr/program/drama/__icsFiles/afieldfile/2015/05/22/t1.daumcdn.jpg",
+      "status": "Завершён",
+      "id": 1967,
+      "poster": "assets/posters/1967.webp"
+    },
+    {
+      "sourceKey": "mbc:2604824",
+      "title": "Осенний ливень",
+      "original": "Autumn Shower",
+      "alias": "가을 소나기",
+      "native": "가을 소나기",
+      "altTitles": [
+        "Autumn Rain",
+        "Осенний дождь"
+      ],
+      "year": 2005,
+      "count": 16,
+      "country": "Южная Корея",
+      "net": "MBC",
+      "networks": [
+        "MBC"
+      ],
+      "genres": [
+        "Мелодрама",
+        "Драма",
+        "Романтика"
+      ],
+      "plot": "После несчастного случая во время свадебного путешествия Гю Ын остаётся в коме. Муж ухаживает за ней, а её близкая подруга помогает ему; постепенно между ними возникают чувства, испытывающие на прочность их дружбу и верность.",
+      "cast": [
+        "Oh Ji Ho",
+        "Ким Со Ён",
+        "Jung Ryeo Won",
+        "Lee Chun Hee"
+      ],
+      "source": "https://content.mbc.co.kr/program/drama/2604824_64284.html",
+      "posterSource": "https://content.mbc.co.kr/program/drama/2604824_64284.html",
+      "posterCredit": "MBC Global Media · официальный промопостер",
+      "posterOriginal": "https://content.mbc.co.kr/program/drama/__icsFiles/afieldfile/2015/05/22/300x400_3.jpg",
+      "status": "Завершён",
+      "id": 1968,
+      "poster": "assets/posters/1968.webp"
+    },
+    {
+      "sourceKey": "mbc:2604688",
+      "title": "Над радугой",
+      "original": "Over the Rainbow",
+      "alias": "오버 더 레인보우",
+      "native": "오버 더 레인보우",
+      "altTitles": [
+        "За радугой",
+        "Выше радуги"
+      ],
+      "year": 2006,
+      "count": 16,
+      "country": "Южная Корея",
+      "net": "MBC",
+      "networks": [
+        "MBC"
+      ],
+      "genres": [
+        "Романтика",
+        "Музыка",
+        "Драма"
+      ],
+      "plot": "Талантливый танцор Хёк Джу бросает прежнюю жизнь и стремится попасть на сцену. Вместе с амбициозной Сан Ми, знаменитым певцом Рексом и мечтающей о карьере Хи Су он узнаёт цену славы, дружбы и любви.",
+      "cast": [
+        "Ji Hyun Woo",
+        "Seo Ji Hye",
+        "Hwanhee",
+        "Kim Ok Bin"
+      ],
+      "source": "https://content.mbc.co.kr/program/drama/2604688_64285.html",
+      "posterSource": "https://content.mbc.co.kr/program/drama/2604688_64285.html",
+      "posterCredit": "MBC Global Media · официальный промопостер",
+      "posterOriginal": "https://content.mbc.co.kr/program/drama/__icsFiles/afieldfile/2015/05/21/355670_1_f.jpg",
+      "status": "Завершён",
+      "id": 1969,
+      "poster": "assets/posters/1969.webp"
     }
   ],
   "actors": [
@@ -3229,6 +3449,24 @@
         "https://content.mbc.co.kr/program/drama/3776827_64285.html"
       ],
       "image": "assets/actor-ohseungah-expansion.webp"
+    },
+    {
+      "name": "Hwanhee",
+      "english": "Hwanhee",
+      "native": "환희 (황윤석)",
+      "birth": "1982-01-17",
+      "birthplace": "Южная Корея",
+      "biography": "Южнокорейский певец и актёр Хван Юн Сок, выступающий под именем Хванхи. Дебютировал в 1999 году в дуэте Fly to the Sky. Сыграл Рекса в сериале MBC «Над радугой» (2006), в дальнейшем участвовал в кино, телевизионных проектах и музыкальном театре.",
+      "photoSource": "https://commons.wikimedia.org/wiki/File:%EC%94%AC%ED%94%8C%EB%A0%88%EC%9D%B4%EB%B9%8C_2%EC%9B%94%ED%98%B8_%ED%99%98%ED%9D%AC.jpg",
+      "author": "scene PLAYBILL",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "sources": [
+        "https://btenter.co.kr/artist/%ED%99%98%ED%9D%AC/",
+        "https://www.wikidata.org/wiki/Q368308",
+        "https://content.mbc.co.kr/program/drama/2604688_64285.html"
+      ],
+      "image": "assets/actor-hwanhee-expansion.webp"
     }
   ],
   "runs": [
@@ -4008,6 +4246,209 @@
         "archive": "MBC Global Media",
         "years": "2023–2025 + дополнительные 2013, 2017",
         "next": "Проверить оставшиеся отложенные 33 карточки; перейти к другому лицензированному источнику, например TVmaze/официальным страницам Viki или MBC архиву 2000–2006."
+      }
+    },
+    {
+      "date": "2026-12-29T15:58:38.740Z",
+      "newTitleIds": [
+        1964,
+        1965,
+        1966,
+        1967,
+        1968,
+        1969
+      ],
+      "newActors": [
+        "Hwanhee"
+      ],
+      "skipped": [],
+      "pending": [
+        {
+          "title": "Заманчивый роман",
+          "reason": "Из предыдущей очереди: нет подтверждённого официального постера",
+          "source": "https://enews.imbc.com/News/RetrieveNewsInfo/529068"
+        },
+        {
+          "title": "Я согласна, я согласен (I Do, I Do)",
+          "reason": "Не найден достоверный портрет с открытой лицензией для Park Gun-hyung (박건형), не путать с Park Geun-hyung.",
+          "source": "https://content.mbc.co.kr/program/drama/2599365_64285.html"
+        },
+        {
+          "title": "Скучаю по тебе (Missing You)",
+          "reason": "Не найден лицензированный портрет Jang Mi-in-ae",
+          "source": "https://content.mbc.co.kr/english/drama/12/2127351_56102.html"
+        },
+        {
+          "title": "Возможно, любовь (Maybe Love)",
+          "reason": "Не все ведущие актёры имеют подтверждённые лицензированные портреты",
+          "source": "https://content.mbc.co.kr/english/drama/12/2115844_56102.html"
+        },
+        {
+          "title": "Моя прекрасная Ким Сам Сун",
+          "source": "https://content.mbc.co.kr/program/drama/2604818_64285.html",
+          "reason": "У найденного промофото нет названия сериала; требуется подтверждённый официальный постер."
+        },
+        {
+          "title": "Все говорят кимчи",
+          "source": "https://content.mbc.co.kr/program/drama/2591225_64284.html",
+          "reason": "Нужно проверить личность Ким Джи Ён и портреты Kim Ho Jin, Cha Hyun Jung и Won Ki Joon."
+        },
+        {
+          "title": "Полуночное солнце Апкучжона",
+          "source": "https://content.mbc.co.kr/program/drama/2591237_64284.html",
+          "reason": "Не подтверждены портреты Baek Ok Dam и Song Won Geun."
+        },
+        {
+          "title": "Исполни желание",
+          "source": "https://content.mbc.co.kr/program/drama/2591099_64284.html",
+          "reason": "Не подтверждён портрет Yoo Ho Rin."
+        },
+        {
+          "title": "Мамин сад",
+          "source": "https://content.mbc.co.kr/program/drama/2591050_64284.html",
+          "reason": "Нет подтверждённого портрета Go Se Won."
+        },
+        {
+          "title": "Сияющий роман",
+          "source": "https://content.mbc.co.kr/program/drama/2591046_64284.html",
+          "reason": "Нет подтверждённых портретов Lee Jin и Kwak Ji Min."
+        },
+        {
+          "title": "Не заставляй её плакать",
+          "source": "https://content.mbc.co.kr/program/drama/2590758_64284.html",
+          "reason": "Портрет Song Chang Eui подтверждён и опубликован; нужен лицензированный портрет Oh Dae Gyu."
+        },
+        {
+          "title": "Дочь, похожая на тебя",
+          "source": "https://content.mbc.co.kr/program/drama/2603484_64284.html",
+          "reason": "Не подтверждён портрет Kang Gyeong Jun и соответствие одноимённых актёров."
+        },
+        {
+          "title": "Моя мама",
+          "source": "https://content.mbc.co.kr/program/drama/2666693_64284.html",
+          "reason": "Нет подтверждённых фото Kim Seok Hun и Choi Ye Seul."
+        },
+        {
+          "title": "Великие жёны",
+          "source": "https://content.mbc.co.kr/program/drama/2623274_64284.html",
+          "reason": "Не подтверждены фото Hwang Dong Joo и точные личности одноимённых актёров."
+        },
+        {
+          "title": "Обратный поток",
+          "source": "https://content.mbc.co.kr/program/drama/3136866_64285.html",
+          "reason": "Не подтверждены лицензированные портреты Lee Jae-hwang и Kim Hae-in."
+        },
+        {
+          "title": "Враги из прошлого",
+          "source": "https://content.mbc.co.kr/program/drama/3137584_64285.html",
+          "reason": "Нужны портреты Gu Won и Koh Na-yeon, уточнить финальное число серий."
+        },
+        {
+          "title": "Золотой мешочек",
+          "source": "https://content.mbc.co.kr/program/drama/2925230_64285.html",
+          "reason": "Не подтверждены точные личности Kim Ji-han, Lee Sun-ho и Sohn Seung-woo."
+        },
+        {
+          "title": "Дарящий счастье",
+          "source": "https://content.mbc.co.kr/program/drama/2919304_64285.html",
+          "reason": "Нужны портреты Ha Yeon-joo и Lee Ha-yul."
+        },
+        {
+          "title": "Тайны и ложь",
+          "source": "https://content.mbc.co.kr/program/drama/3240635_64285.html",
+          "reason": "Портрет Oh Seung Ah подтверждён; остаются Seo Hae-won и Lee Joong-moon."
+        },
+        {
+          "title": "Все виды невесток",
+          "source": "https://content.mbc.co.kr/program/drama/3024887_64284.html",
+          "reason": "Не подтверждены портреты Kang Gyeong Jun и Cha Do Jin."
+        },
+        {
+          "title": "Самая дорогая",
+          "source": "https://content.mbc.co.kr/program/drama/2701663_64285.html",
+          "reason": "Нужны портреты Kang Min Kyung, Jung Chan и Kwak Hee Sung."
+        },
+        {
+          "title": "Плохой вор, хороший вор",
+          "source": "https://content.mbc.co.kr/program/drama/3014732_64285.html",
+          "reason": "Официальный файл постера недоступен через источник. Актёры есть в каталоге; проверить официальный буклет."
+        },
+        {
+          "title": "Плохая любовь",
+          "source": "https://content.mbc.co.kr/program/drama/3468376_64285.html",
+          "reason": "Портрет Oh Seung Ah подтверждён; нужны Lee Sun-ho и Jeon Seung-bin."
+        },
+        {
+          "title": "Хороший ужин",
+          "source": "https://content.mbc.co.kr/program/drama/3541279_64285.html",
+          "reason": "Не найдены лицензионные портреты Kwon Hyuk, Kang Da-hyeon и Cho Han-jun."
+        },
+        {
+          "title": "Второй муж",
+          "source": "https://content.mbc.co.kr/program/drama/3592474_64285.html",
+          "reason": "Подтверждена Oh Seung Ah; нужен Han Ki-woong и точное число финальных серий."
+        },
+        {
+          "title": "Все говорят Кунтари",
+          "source": "https://content.mbc.co.kr/program/drama/3418697_64285.html",
+          "reason": "Нужна точная идентификация Park Si-eun и портреты Kim Ho-jin, Seo Hye-jin, Kang Seok-jung."
+        },
+        {
+          "title": "Моя прекрасная жизнь",
+          "source": "https://content.mbc.co.kr/program/drama/3506851_64284.html",
+          "reason": "Не найден лицензионный портрет Won Ki-joon."
+        },
+        {
+          "title": "Игра ведьм",
+          "source": "https://content.mbc.co.kr/program/drama/3687624_64285.html",
+          "reason": "Нужны подтверждённые портреты Kim Kyu-sun и Lee Hyun-seok."
+        },
+        {
+          "title": "Письмо фаната, пожалуйста",
+          "source": "https://content.mbc.co.kr/program/drama/3700358_64284.html",
+          "reason": "Официальный постер подтверждён; нужен достоверный портрет Shin Yeon-woo, третьей участницы основного состава."
+        },
+        {
+          "title": "Отчаянная госпожа Сон Джу",
+          "source": "https://content.mbc.co.kr/program/drama/3867850_64285.html",
+          "reason": "Не подтверждён портрет Joung Young-sub, остальные три ведущих актёра есть в каталоге."
+        },
+        {
+          "title": "Свиные котлеты",
+          "source": "https://content.mbc.co.kr/program/drama/3832121_64285.html",
+          "reason": "Нет подтверждённого портрета Lee Jun-ok."
+        },
+        {
+          "title": "Женщина, проглотившая солнце",
+          "source": "https://content.mbc.co.kr/english/search.html?q=Revenge&type=genre",
+          "reason": "Не подтверждены портреты Jang Shin-young, Seo Ha-jun и Yoon Ah-jung."
+        },
+        {
+          "title": "Первый мужчина",
+          "source": "https://content.mbc.co.kr/english/search.html?q=Family&type=genre",
+          "reason": "Нужен подтверждённый портрет Kim Min-seol."
+        },
+        {
+          "title": "Любовь вокруг нас (Love is All Around)",
+          "reason": "На странице MBC фото пары без названия; нужен официальный постер и портрет Kang Seok Woo.",
+          "source": "https://content.mbc.co.kr/program/drama/2604948_64285.html"
+        },
+        {
+          "title": "Скажи, что любишь меня (Say You Love Me)",
+          "reason": "Промофото MBC без названия; нужен официальный постер. Все четыре ведущих актёра уже есть.",
+          "source": "https://content.mbc.co.kr/program/drama/2604946_64284.html"
+        },
+        {
+          "title": "Доктор Ккэн (Dr. Gang)",
+          "reason": "Подтверждён официальный постер; нужны достоверные портреты Kim Hak Cheol и Kim Jung Tae для полного состава.",
+          "source": "https://content.mbc.co.kr/program/drama/2604670_64284.html"
+        }
+      ],
+      "source": "MBC Global Media: архив 2004–2006, официальные постеры; BT Entertainment и Wikimedia Commons CC BY 3.0 для Хванхи",
+      "cursor": {
+        "archive": "MBC Global Media",
+        "years": "2004–2006",
+        "next": "Проверить отложенные 36 карточек и остальные выпуски архива 2003–2006; уточнить лицензированные фото для новых актёров."
       }
     }
   ]
