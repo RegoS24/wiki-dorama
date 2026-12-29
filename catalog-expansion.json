@@ -1959,6 +1959,367 @@
       "status": "Завершён",
       "id": 1934,
       "poster": "assets/posters/1934.webp"
+    },
+    {
+      "sourceKey": "mbc:2591203",
+      "title": "Дневник ночного дозорного",
+      "original": "Diary of a Night Watchman",
+      "alias": "야경꾼일지",
+      "native": "야경꾼일지",
+      "altTitles": [
+        "The Night Watchman",
+        "Ночной дозор"
+      ],
+      "year": 2014,
+      "count": 24,
+      "country": "Южная Корея",
+      "net": "MBC",
+      "networks": [
+        "MBC"
+      ],
+      "genres": [
+        "Исторический",
+        "Фэнтези",
+        "Романтика"
+      ],
+      "plot": "Принц эпохи Чосон с детства видит духов. Вместе с девушкой, обладающей необычным даром, и отрядом ночных стражей он защищает столицу от сверхъестественных угроз.",
+      "cast": [
+        "Jung Il Woo",
+        "U-Know",
+        "Go Sung Hee",
+        "Со Е Джи"
+      ],
+      "source": "https://content.mbc.co.kr/program/drama/2591203_64285.html",
+      "sources": [
+        "https://content.mbc.co.kr/english/drama/14/index,1,list1,2.html"
+      ],
+      "posterSource": "https://content.mbc.co.kr/program/drama/2591203_64285.html",
+      "posterCredit": "MBC Global Media · официальный промопостер",
+      "posterOriginal": "https://content.mbc.co.kr/program/drama/__icsFiles/afieldfile/2015/08/07/02_1.jpg",
+      "status": "Завершён",
+      "id": 1935,
+      "poster": "assets/posters/1935.webp"
+    },
+    {
+      "sourceKey": "mbc:2591082",
+      "title": "Чан Бо Ри пришла!",
+      "original": "Jang Bo-Ri Is Here",
+      "alias": "왔다! 장보리",
+      "native": "왔다! 장보리",
+      "altTitles": [
+        "Come! Jang Bo-ri",
+        "Jang Bori is Here"
+      ],
+      "year": 2014,
+      "count": 52,
+      "country": "Южная Корея",
+      "net": "MBC",
+      "networks": [
+        "MBC"
+      ],
+      "genres": [
+        "Семейный",
+        "Романтика",
+        "Драма"
+      ],
+      "plot": "Девочка из семьи мастеров ханбока теряет память после аварии и вырастает в чужом доме. Спустя годы её стремление освоить семейное ремесло помогает раскрыть давнюю тайну происхождения.",
+      "cast": [
+        "О Ён Со",
+        "Lee Yoo Ri",
+        "Kim Ji Hoon",
+        "Oh Chang Seok"
+      ],
+      "source": "https://content.mbc.co.kr/program/drama/2591082_64285.html",
+      "sources": [
+        "https://content.mbc.co.kr/program/drama/2591082_64284.html"
+      ],
+      "posterSource": "https://content.mbc.co.kr/program/drama/2591082_64285.html",
+      "posterCredit": "MBC Global Media · официальный промопостер",
+      "posterOriginal": "https://content.mbc.co.kr/program/drama/__icsFiles/afieldfile/2015/04/30/3x4_5.jpg",
+      "status": "Завершён",
+      "id": 1936,
+      "poster": "assets/posters/1936.webp"
+    },
+    {
+      "sourceKey": "mbc:2591178",
+      "title": "Мама (2014)",
+      "original": "Mama",
+      "alias": "마마",
+      "native": "마마",
+      "altTitles": [
+        "Mama: Nothing to Fear",
+        "Мама: нечего бояться"
+      ],
+      "year": 2014,
+      "count": 24,
+      "country": "Южная Корея",
+      "net": "MBC",
+      "networks": [
+        "MBC"
+      ],
+      "genres": [
+        "Семейный",
+        "Мелодрама"
+      ],
+      "plot": "Одинокая мать узнаёт о неизлечимой болезни и возвращается в Корею. Она хочет найти родного отца своего сына и обеспечить ему будущее, но неожиданно сближается с его нынешней семьёй.",
+      "cast": [
+        "Song Yoon Ah",
+        "Jung Joon Ho",
+        "Moon Jeong Hee",
+        "Hong Jong Hyun"
+      ],
+      "source": "https://content.mbc.co.kr/program/drama/2591178_64285.html",
+      "sources": [
+        "https://content.mbc.co.kr/english/drama/14/index,1,list1,2.html"
+      ],
+      "posterSource": "https://content.mbc.co.kr/program/drama/2591178_64285.html",
+      "posterCredit": "MBC Global Media · официальный промопостер",
+      "posterOriginal": "https://content.mbc.co.kr/program/drama/__icsFiles/afieldfile/2015/08/07/03.jpg",
+      "status": "Завершён",
+      "id": 1937,
+      "poster": "assets/posters/1937.webp"
+    },
+    {
+      "sourceKey": "mbc:2591218",
+      "title": "Весенние дни моей жизни",
+      "original": "My Blooming Days",
+      "alias": "내 생애 봄날",
+      "native": "내 생애 봄날",
+      "altTitles": [
+        "The Spring Day of My Life",
+        "Весна моей жизни"
+      ],
+      "year": 2014,
+      "count": 16,
+      "country": "Южная Корея",
+      "net": "MBC",
+      "networks": [
+        "MBC"
+      ],
+      "genres": [
+        "Романтика",
+        "Мелодрама"
+      ],
+      "plot": "После пересадки сердца молодая женщина начинает новую жизнь. Случайное знакомство с вдовцом и его детьми пробуждает чувства, а затем открывает необычную связь с её донором.",
+      "cast": [
+        "Kam Woo Sung",
+        "Choi Soo Young",
+        "Lee Joon Hyuk"
+      ],
+      "source": "https://content.mbc.co.kr/program/drama/2591218_64285.html",
+      "sources": [
+        "https://content.mbc.co.kr/english/drama/14/2470939_57403.html"
+      ],
+      "posterSource": "https://content.mbc.co.kr/program/drama/2591218_64285.html",
+      "posterCredit": "MBC Global Media · официальный промопостер",
+      "posterOriginal": "https://content.mbc.co.kr/program/drama/__icsFiles/afieldfile/2015/04/30/3x4_14.jpg",
+      "status": "Завершён",
+      "id": 1938,
+      "poster": "assets/posters/1938.webp"
+    },
+    {
+      "sourceKey": "mbc:2498079",
+      "title": "Мистер Бэк",
+      "original": "Mr. Back",
+      "alias": "미스터 백",
+      "native": "미스터 백",
+      "altTitles": [
+        "Mr. Baek",
+        "Мистер Пэк"
+      ],
+      "year": 2014,
+      "count": 16,
+      "country": "Южная Корея",
+      "net": "MBC",
+      "networks": [
+        "MBC"
+      ],
+      "genres": [
+        "Фэнтези",
+        "Комедия",
+        "Романтика"
+      ],
+      "plot": "Пожилой и суровый владелец крупной компании внезапно обретает внешность молодого мужчины. Второй шанс заставляет его пересмотреть отношения с близкими и понять, что действительно важно.",
+      "cast": [
+        "Син Ха Гюн",
+        "Jang Na Ra",
+        "Lee Joon",
+        "Park Ye Jin"
+      ],
+      "source": "https://content.mbc.co.kr/english/drama/14/2498079_57403.html",
+      "sources": [
+        "https://content.mbc.co.kr/english/search.html?q=&type=genre"
+      ],
+      "posterSource": "https://content.mbc.co.kr/english/drama/14/2498079_57403.html",
+      "posterCredit": "MBC Global Media · официальный промопостер",
+      "posterOriginal": "https://content.mbc.co.kr/english/drama/14/__icsFiles/afieldfile/2014/12/02/224_5.jpg",
+      "status": "Завершён",
+      "id": 1939,
+      "poster": "assets/posters/1939.webp"
+    },
+    {
+      "sourceKey": "mbc:2590615",
+      "title": "Несокрушимая госпожа Ча",
+      "original": "The Invincible Lady Cha",
+      "alias": "불굴의 차여사",
+      "native": "불굴의 차여사",
+      "altTitles": [
+        "Неукротимая госпожа Ча"
+      ],
+      "year": 2015,
+      "count": 111,
+      "country": "Южная Корея",
+      "net": "MBC",
+      "networks": [
+        "MBC"
+      ],
+      "genres": [
+        "Семейный",
+        "Драма"
+      ],
+      "plot": "Госпожа Ча заботится о трёх поколениях своей семьи. Когда супруг теряет работу, а дочь влюбляется в его бывшего начальника, привычный уклад дома меняется и всем приходится пересматривать свои ожидания.",
+      "cast": [
+        "Kim Bo Yeon",
+        "Oh Gwang Rok",
+        "Lee Ga Ryeong",
+        "Park Yoon Jae"
+      ],
+      "source": "https://content.mbc.co.kr/program/drama/2590615_64285.html",
+      "sources": [
+        "https://content.mbc.co.kr/english/search.html?q=Family&type=genre"
+      ],
+      "posterSource": "https://content.mbc.co.kr/program/drama/2590615_64285.html",
+      "posterCredit": "MBC Global Media · официальный промопостер",
+      "posterOriginal": "https://content.mbc.co.kr/program/drama/__icsFiles/afieldfile/2015/04/29/3x4.jpg",
+      "status": "Завершён",
+      "id": 1940,
+      "poster": "assets/posters/1940.webp"
+    },
+    {
+      "sourceKey": "mbc:2713067",
+      "title": "Прекрасная ты",
+      "original": "Beautiful You",
+      "alias": "아름다운 당신",
+      "native": "아름다운 당신",
+      "altTitles": [
+        "Beautiful Woman",
+        "Красавица"
+      ],
+      "year": 2015,
+      "count": 122,
+      "country": "Южная Корея",
+      "net": "MBC",
+      "networks": [
+        "MBC"
+      ],
+      "genres": [
+        "Романтика",
+        "Семейный",
+        "Драма"
+      ],
+      "plot": "Молодая женщина возвращается домой в ожидании ребёнка и пытается восстановить отношения с семьёй. Её судьба переплетается с двумя мужчинами, а привычная жизнь меняется благодаря поддержке близких.",
+      "cast": [
+        "Lee So Yeon",
+        "Kang Eun Tak",
+        "Seo Do Young",
+        "Jung Ae Ri",
+        "Park Geun Hyung"
+      ],
+      "source": "https://content.mbc.co.kr/program/drama/2713067_64285.html",
+      "sources": [
+        "https://content.mbc.co.kr/program/drama/2713067_64284.html"
+      ],
+      "posterSource": "https://content.mbc.co.kr/program/drama/2713067_64285.html",
+      "posterCredit": "MBC Global Media · официальный промопостер",
+      "posterOriginal": "https://content.mbc.co.kr/program/drama/__icsFiles/afieldfile/2016/02/26/050505.jpg",
+      "status": "Завершён",
+      "id": 1941,
+      "poster": "assets/posters/1941.webp"
+    },
+    {
+      "sourceKey": "mbc:2666689",
+      "title": "Моя дочь Кым Са Воль",
+      "original": "My Daughter, Geum Sa-weol",
+      "alias": "내 딸, 금사월",
+      "native": "내 딸, 금사월",
+      "altTitles": [
+        "My Daughter Geum Sa Wol",
+        "Моя дочь Гым Са Воль"
+      ],
+      "year": 2015,
+      "count": 51,
+      "country": "Южная Корея",
+      "net": "MBC",
+      "networks": [
+        "MBC"
+      ],
+      "genres": [
+        "Мелодрама",
+        "Драма",
+        "Месть"
+      ],
+      "plot": "Воспитанница приюта становится талантливым архитектором, не зная правды о родителях. Её жизнь пересекается с семьёй, где прошлые предательства и планы мести угрожают разрушить любовь и доверие.",
+      "cast": [
+        "Baek Jin Hee",
+        "Do Sang Woo",
+        "Yoon Hyun Min",
+        "Park Se Young",
+        "Jeon In Hwa",
+        "Son Chang Min"
+      ],
+      "source": "https://content.mbc.co.kr/program/drama/2666689_64285.html",
+      "sources": [
+        "https://content.mbc.co.kr/program/drama/2666689_64284.html"
+      ],
+      "posterSource": "https://content.mbc.co.kr/program/drama/2666689_64285.html",
+      "posterCredit": "MBC Global Media · официальный промопостер",
+      "posterOriginal": "https://content.mbc.co.kr/program/drama/__icsFiles/afieldfile/2015/10/07/300.jpg",
+      "status": "Завершён",
+      "id": 1942,
+      "poster": "assets/posters/1942.webp"
+    },
+    {
+      "sourceKey": "mbc:2701647",
+      "title": "Моя сладкая семья",
+      "original": "My Sweet Family",
+      "alias": "달콤살벌 패밀리",
+      "native": "달콤살벌 패밀리",
+      "altTitles": [
+        "Sweet, Savage Family",
+        "Сладкая, жестокая семья"
+      ],
+      "year": 2015,
+      "count": 16,
+      "country": "Южная Корея",
+      "net": "MBC",
+      "networks": [
+        "MBC"
+      ],
+      "genres": [
+        "Семейный",
+        "Комедия",
+        "Драма"
+      ],
+      "plot": "Дома он заботливый отец и муж, а за дверями квартиры живёт по законам преступного мира. Когда две стороны его жизни сталкиваются, он пытается защитить семью и выбраться из опасных обстоятельств.",
+      "cast": [
+        "Jung Joon Ho",
+        "Jung Woong In",
+        "Kim Eung Soo",
+        "Moon Jeong Hee",
+        "Lee Min Hyuk",
+        "Bang Min Ah"
+      ],
+      "source": "https://content.mbc.co.kr/program/drama/2701647_64285.html",
+      "sources": [
+        "https://content.mbc.co.kr/program/drama/2701647_64284.html",
+        "https://content.mbc.co.kr/english/search.html?q=Family&type=genre"
+      ],
+      "posterSource": "https://content.mbc.co.kr/program/drama/2701647_64285.html",
+      "posterCredit": "MBC Global Media · официальный промопостер",
+      "posterOriginal": "https://content.mbc.co.kr/program/drama/__icsFiles/afieldfile/2016/02/26/0101.jpg",
+      "status": "Завершён",
+      "id": 1943,
+      "poster": "assets/posters/1943.webp"
     }
   ],
   "actors": [
@@ -2044,6 +2405,23 @@
       "photoOriginal": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/160217_%EC%95%8C%EB%A0%89%EC%8A%A4.jpg/500px-160217_%EC%95%8C%EB%A0%89%EC%8A%A4.jpg",
       "modification": "Оригинальное лицензированное фото уменьшено и преобразовано в WebP, без генерации; авторство и ссылка на лицензию указаны.",
       "image": "assets/actor-alexchu-expansion.webp"
+    },
+    {
+      "name": "Park Geun Hyung",
+      "english": "Park Geun Hyung",
+      "native": "박근형",
+      "birth": "1940-06-07",
+      "birthplace": "Чонып, Южная Корея",
+      "biography": "Южнокорейский актёр театра, кино и телевидения. Начал актёрскую карьеру в 1963 году, снимается в семейных сериалах и полнометражных фильмах. В 2015 году вошёл в актёрский состав дорамы «Прекрасная ты».",
+      "photoSource": "https://commons.wikimedia.org/wiki/File:160817_%EC%98%81%ED%99%94_%27%EA%B7%B8%EB%9E%9C%EB%93%9C_%ED%8C%8C%EB%8D%94%27_%EC%96%B8%EB%A1%A0%EC%8B%9C%EC%82%AC%ED%9A%8C_%EB%B0%95%EA%B7%BC%ED%98%95_%282%29.jpg",
+      "author": "K-POPIT 케이팝잇 · TV10",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "sources": [
+        "https://commons.wikimedia.org/wiki/Category:Park_Geun-hyung",
+        "https://content.mbc.co.kr/program/drama/2713067_64285.html"
+      ],
+      "image": "assets/actor-parkgeunhyung-expansion.webp"
     }
   ],
   "runs": [
@@ -2185,6 +2563,104 @@
         "archive": "MBC Global Media",
         "years": "2007, 2010, 2014",
         "next": "Продолжить каталоги 2004–2017, в частности 2014 и 2015, проверяя sourceKey и недостающие лицензированные портреты."
+      }
+    },
+    {
+      "date": "2026-12-29T11:51:14.155Z",
+      "newTitleIds": [
+        1935,
+        1936,
+        1937,
+        1938,
+        1939,
+        1940,
+        1941,
+        1942,
+        1943
+      ],
+      "newActors": [
+        "Park Geun Hyung"
+      ],
+      "skipped": [
+        "Мисс Корея — уже опубликована, ID 1923"
+      ],
+      "pending": [
+        {
+          "title": "Заманчивый роман",
+          "reason": "Из предыдущей очереди: нет подтверждённого официального постера",
+          "source": "https://enews.imbc.com/News/RetrieveNewsInfo/529068"
+        },
+        {
+          "title": "Я согласна, я согласен (I Do, I Do)",
+          "reason": "Не найден достоверный портрет с открытой лицензией для Park Gun-hyung (박건형), не путать с Park Geun-hyung.",
+          "source": "https://content.mbc.co.kr/program/drama/2599365_64285.html"
+        },
+        {
+          "title": "Скучаю по тебе (Missing You)",
+          "reason": "Не найден лицензированный портрет Jang Mi-in-ae",
+          "source": "https://content.mbc.co.kr/english/drama/12/2127351_56102.html"
+        },
+        {
+          "title": "Возможно, любовь (Maybe Love)",
+          "reason": "Не все ведущие актёры имеют подтверждённые лицензированные портреты",
+          "source": "https://content.mbc.co.kr/english/drama/12/2115844_56102.html"
+        },
+        {
+          "title": "Моя прекрасная Ким Сам Сун",
+          "source": "https://content.mbc.co.kr/program/drama/2604818_64285.html",
+          "reason": "У найденного промофото нет названия сериала; требуется подтверждённый официальный постер."
+        },
+        {
+          "title": "Все говорят кимчи",
+          "source": "https://content.mbc.co.kr/program/drama/2591225_64284.html",
+          "reason": "Нужно проверить личность Ким Джи Ён и портреты Kim Ho Jin, Cha Hyun Jung и Won Ki Joon."
+        },
+        {
+          "title": "Полуночное солнце Апкучжона",
+          "source": "https://content.mbc.co.kr/program/drama/2591237_64284.html",
+          "reason": "Не подтверждены портреты Baek Ok Dam и Song Won Geun."
+        },
+        {
+          "title": "Исполни желание",
+          "source": "https://content.mbc.co.kr/program/drama/2591099_64284.html",
+          "reason": "Не подтверждён портрет Yoo Ho Rin."
+        },
+        {
+          "title": "Мамин сад",
+          "source": "https://content.mbc.co.kr/program/drama/2591050_64284.html",
+          "reason": "Нет подтверждённого портрета Go Se Won."
+        },
+        {
+          "title": "Сияющий роман",
+          "source": "https://content.mbc.co.kr/program/drama/2591046_64284.html",
+          "reason": "Нет подтверждённых портретов Lee Jin и Kwak Ji Min."
+        },
+        {
+          "title": "Не заставляй её плакать",
+          "source": "https://content.mbc.co.kr/program/drama/2590758_64284.html",
+          "reason": "Не подтверждены фото Song Chang Ui и Oh Dae Gyu."
+        },
+        {
+          "title": "Дочь, похожая на тебя",
+          "source": "https://content.mbc.co.kr/program/drama/2603484_64284.html",
+          "reason": "Не подтверждён портрет Kang Gyeong Jun и соответствие одноимённых актёров."
+        },
+        {
+          "title": "Моя мама",
+          "source": "https://content.mbc.co.kr/program/drama/2666693_64284.html",
+          "reason": "Нет подтверждённых фото Kim Seok Hun и Choi Ye Seul."
+        },
+        {
+          "title": "Великие жёны",
+          "source": "https://content.mbc.co.kr/program/drama/2623274_64284.html",
+          "reason": "Не подтверждены фото Hwang Dong Joo и точные личности одноимённых актёров."
+        }
+      ],
+      "source": "MBC Global Media: официальные страницы 2014–2015, 8 портретных и 1 оригинальный горизонтальный промопостер, 1 лицензированный портрет актёра",
+      "cursor": {
+        "archive": "MBC Global Media",
+        "years": "2014–2015",
+        "next": "Продолжить архив 2015–2018 и проверить отложенные карточки; сверять актуальное количество серий и портреты актёров."
       }
     }
   ]
