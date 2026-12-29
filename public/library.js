@@ -54,6 +54,9 @@ actorLocalPhotos.set('Yoo In Na',{url:'assets/'+'actor-633.webp',link:'https://c
 actorLocalPhotos.set('Yook Sung Jae',{url:'assets/'+'actor-5451.webp',link:'https://commons.wikimedia.org/wiki/File:Yook_Sung-jae_in_September_2025.png',label:'Фото: 티비텐 · CC BY 3.0',license:'https://creativecommons.org/licenses/by/3.0/'});
 if(typeof expansionActors!=='undefined')for(const a of expansionActors)actorLocalPhotos.set(a.name,{url:a.image,link:a.photoSource,label:'Фото: '+a.author+' · '+a.license+' · уменьшено, WebP',license:a.licenseUrl});
 const actorAgencyPhoto=new Map([['Одзи Судзука',{url:"https://www.web-foster.com/wp-content/uploads/2022/06/d6d5e58d32344cc7704074342e8a7af6.jpg",link:"https://www.web-foster.com/artists/suzuka-ouji/"}]]);
+// Verified official streams / agency photo for Yang Xi Zi (杨肸子), same artist as card ID 24518.
+actorOtherPhotos.set('Yang Xi Zi',{url:'https://1.vikiplatform.com/pr/24518pr/f25820e266.jpg?e=t&q=g&s=320x480&x=b',link:'https://www.viki.com/celebrities/24518pr-yang-xi-zi'});
+actorAgencyPhoto.set('Yang Xi Zi',{url:'https://www.huanruisj.com/uploads/20210809/a67f135530f0ca8a0a7292a519135e89.png',link:'https://www.huanruisj.com/home/account/info/id/39.html'});
 const portraitCredit=(n,src)=>[actorLocalPhotos.get(n),actorWikiPhotos.get(n),actorOtherPhotos.get(n),actorAgencyPhoto.get(n)].find(p=>p?.url&&new URL(p.url,document.baseURI).href===new URL(src,document.baseURI).href);
 function wikiPhoto(value){
  try{const u=new URL(value);if(!['https://upload.wikimedia.org','https://thumb.wikimedia.org'].includes(u.origin)||!u.pathname.startsWith('/wikipedia/commons/'))return null;
@@ -151,6 +154,7 @@ function retryPoster(img){
 }
 function retryPosters(){for(const img of document.querySelectorAll('img[data-poster-failed]'))retryPoster(img)}
 function imageFallback({target:el}){
+ if(el.classList?.contains('albumPhoto')&&typeof albumImageFailure==='function'){albumImageFailure(el);return}
  if(el.tagName!=='IMG'||el.src.startsWith('data:'))return;
  if(el.matches?.('#member img,.identityHero .avatar,.miniBanner img,.faces img')&&el.src.startsWith('https://')&&new URL(el.src).origin!==location.origin){el.src=portraits[0];return;}
  const actor=el.dataset.actor;

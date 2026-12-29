@@ -128,13 +128,12 @@ function smallPick(d,fromChat=false){
  return `<div class="suggestion"><button data-open="${d.id}" ${fromChat?"data-from-chat":""}><img data-poster-id="${d.id}" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="${esc(art(d))}" alt=""><span><b>${escapeText(d.title)}</b><small>${d.year} · ${escapeText(d.genre)}</small></span></button><button class="circle" data-like="${d.id}">${icon('heart')}</button></div>`;
 }
 function present(){
- resetDay();let card=null;if(!me.gifts.includes(today())){me.gifts.push(today());card=albumDailyGift();saveMe()}else if(me.albumGift?.date===today())card=me.albumGift.key;
- earn('gift');
+ resetDay();const profile=me,dayKey=today();if(!me.gifts.includes(dayKey)){me.gifts.push(dayKey);saveMe()}earn('gift');
  const giftDate=new Date(today()+'T12:00Z'),day=dayNumber();emotion('✦');
  const wishes=['Пусть случайная встреча окажется началом хорошей истории.','Пусть сегодня кто-нибудь скажет именно те слова, которых тебе так хотелось услышать.','Желаю тебе вечера без спешки, с горячим чаем и любимыми героями.','Пусть в новом году будет больше поводов смеяться до слёз.','Пусть твоя мечта сбудется ещё до финальных титров.','Желаю тебе найти своё место силы и людей, с которыми там тепло.','Пусть одна хорошая новость потянет за собой целую гирлянду!'];
  const pick=dayMovie();
- show(`<div class="surprise"><img src="assets/viki-1.webp" alt="Вики с подарком"><h2 id="modal-title" tabindex="-1">Подарок на ${giftDate.toLocaleDateString('ru',{day:'numeric',month:'long'})}</h2><p>${wishes[day%wishes.length]}</p>${smallPick(pick)}${card?'<div class="giftAlbum">'+albumTile(card,true,true)+'<b>Карточка из подарка дня!</b></div>':''}<small>Новый подарок откроется в полночь по Москве</small><button class="link" data-tree>К моей ёлке</button></div>`);
- refreshHearts();
+ show(`<div class="surprise"><img src="assets/viki-1.webp" alt="Вики с подарком"><h2 id="modal-title" tabindex="-1">Подарок на ${giftDate.toLocaleDateString('ru',{day:'numeric',month:'long'})}</h2><p>${wishes[day%wishes.length]}</p>${smallPick(pick)}<div data-gift-album aria-live="polite"></div><small>Новый подарок откроется в полночь по Москве</small><button class="link" data-tree>К моей ёлке</button></div>`);
+ refreshHearts();const place=modal.querySelector('[data-gift-album]');albumDailyGift().then(card=>{if(me!==profile||today()!==dayKey||!place?.isConnected)return;if(card)place.innerHTML='<div class="giftAlbum">'+albumTile(card,true,true)+'<b>Карточка из подарка дня!</b></div>';else if(profile.albumGift?.pending)place.innerHTML='<small>Фото подарочной карточки временно недоступно. Открой подарок ещё раз позже.</small>'}).catch(()=>{});
 }
 const forecasts=[
  ['На этой неделе старый друг напомнит о себе. А может, написать первым?','family'],

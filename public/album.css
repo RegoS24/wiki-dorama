@@ -6,3 +6,31 @@
 .albumDetail .albumTile{width:min(250px,100%);grid-template-columns:minmax(0,1fr)}
 
 .albumSources .link{margin:0;padding:5px 0;text-align:left;justify-self:start;min-height:28px;font-size:.75rem}
+
+/* Full-bleed collectible card: photograph reaches the slim metallic perimeter;
+   text sits on the photo so that the frame and caption never fight for space. */
+.albumTile{position:relative;display:block;padding:0!important;aspect-ratio:3/4;min-height:0;border:1px solid var(--rank);border-radius:clamp(7px,1vw,12px);background:#18231e;overflow:hidden;isolation:isolate;color:#fff;text-align:left;box-shadow:0 3px 12px #0002}
+.albumTile .albumImage{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;display:block;isolation:auto}
+.albumTile .albumPhoto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%;border-radius:0;display:block;background:transparent}
+.albumTile .albumFrame{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;z-index:4;filter:none;opacity:1!important;pointer-events:none}
+.albumTile .albumCaption{position:absolute;z-index:3;inset:auto 0 0;padding:24% 8% 7%;min-height:0;align-items:flex-start;justify-content:end;gap:3px;display:flex;background:linear-gradient(transparent,#101510bd 42%,#0b100de8 80%);color:white;pointer-events:none;text-shadow:0 1px 3px #0009}
+.albumTile .albumCaption small{font-size:clamp(.65rem,1vw,.77rem);color:var(--rank);font-weight:800;line-height:1.15;letter-spacing:.015em}
+.albumTile .albumCaption b{font-size:clamp(.78rem,1.3vw,1.06rem);line-height:1.12;color:#fff;max-width:100%;font-weight:800}
+.albumTile .albumCaption>span{font-size:clamp(.63rem,.83vw,.74rem);color:#e0e5df;line-height:1.15}
+.albumTile .albumRankMark{z-index:5;top:5%;left:5%;font-size:.72rem;min-width:22px;border-radius:4px;padding:3px 5px;text-align:center;background:#101510bc;color:var(--rank);border:1px solid var(--rank)}
+.albumTile.is-locked .albumPhoto{filter:saturate(.55) brightness(.76)}
+.albumTile.is-locked .albumLock{z-index:5;top:6%;right:5%;left:auto;transform:none;padding:5px;border:1px solid #fff9;border-radius:6px;opacity:.94}
+.albumTile.is-locked .albumLock svg{width:13px;height:13px}
+.albumTile.rarity-4.is-owned .albumFrame{animation:albumRimShine 5s ease-in-out infinite}
+.albumTile.rarity-4.is-owned .albumImage:after{width:4px;height:4px;top:2%;left:50%;z-index:5;box-shadow:0 0 6px 2px #ffe2a2}
+@keyframes albumRimShine{0%,100%{filter:none}50%{filter:brightness(1.35) drop-shadow(0 0 3px #ffe2a270)}}
+.albumTile.albumCompact .albumCaption{padding-bottom:7%;min-height:0}.albumTile.albumCompact .albumCaption>span{display:none}
+.albumDetail .albumTile{width:min(270px,100%);max-width:270px;aspect-ratio:3/4}
+.albumDetail .albumTile .albumCaption b{font-size:1.13rem}.albumDetail .albumTile .albumCaption small{font-size:.85rem}
+.albumTile:not(.albumPhotoReady) .albumImage,.albumTile:not(.albumPhotoReady) .albumCaption{visibility:hidden}
+.albumTile:not(.albumPhotoReady){border-color:var(--stroke);background:var(--panel);box-shadow:none}
+.albumTile:not(.albumPhotoReady)::before{content:'Загрузка фото…';position:absolute;inset:0;display:grid;place-items:center;font-size:.7rem;color:var(--muted);text-align:center;pointer-events:none}
+.albumTile.albumPhotoFailed{display:none!important}.albumMediaNotice{padding:10px 12px;border:1px solid var(--stroke);border-radius:12px;color:var(--muted);font-size:.82rem;text-align:center;background:var(--panel)}
+.albumHeaderArt img{background:none!important;filter:drop-shadow(0 10px 12px #1117)}
+@media(max-width:620px){.albumTile{border-radius:8px}.albumTile .albumCaption b{font-size:.78rem}.albumTile .albumCaption small{font-size:.65rem}.albumTile .albumCaption>span{font-size:.63rem}.albumDetail .albumTile{width:min(240px,78vw)}}
+@media(prefers-reduced-motion:reduce){.albumTile.rarity-4.is-owned .albumFrame{animation:none}}

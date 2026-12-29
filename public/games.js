@@ -79,7 +79,7 @@ function grant(n){me.xp+=n;me.coins+=n;saveMe()}
 function quest(k){
  if(!me||!tasks[k])return;
  resetDay();if(me.daily.includes(k))return;
- me.daily.push(k);const card=albumQuestReward();grant(k==='gift'?15:5);if(card)message('Карточка за задания: '+albumName(card));
+ me.daily.push(k);grant(k==='gift'?15:5);albumQuestReward().then(card=>{if(card)message('Карточка за задания: '+albumName(card))}).catch(()=>{});
  document.querySelectorAll('[data-balance]').forEach(x=>x.textContent=me.coins);
 }
 function foxIndex(){
