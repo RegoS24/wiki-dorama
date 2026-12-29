@@ -62,24 +62,31 @@ function framePreview(id){
 }
 function frameStatus(id,compact=false){
  const f=avatarFrames[id];
- if(frameAvailable(id))return `<span class="frameWon">${icon('check')}${wornFrame()===id?'Надета':'Получена'}</span>`;
- const n=Math.min(f.count(),f.goal);
- return `<span class="frameProgress">${icon('lock')}<progress ${compact?'aria-hidden="true"':'aria-label="'+f.name+'"'} max="${f.goal}" value="${n}"></progress>${n} / ${f.goal}</span>`;
-}
-function frameGallery(){
- return heading('Рамки аватара','<button data-frame-menu>Все рамки ›</button>')+
- '<div class="frameGrid">'+rewardIds.map(id=>{
-  const f=avatarFrames[id];
-  return `<button class="frameCard" data-try-frame="${id}" aria-haspopup="dialog" aria-pressed="${wornFrame()===id}">
-   ${framePreview(id)}<b>${f.name}</b><span class="frameTask">${f.task}</span>${frameStatus(id,true)}</button>`;
- }).join('')+'</div><h3 class="baseFrameTitle">Базовые рамки и уровни дружбы</h3><div class="baseFrameGrid">'+avatarFrames.slice(0,4).map((f,id)=>`<button class="baseFrameChoice" data-try-frame="${id}" aria-pressed="${wornFrame()===id}">${framePreview(id)}<span><b>${f.name}</b><small>${wornFrame()===id?'Надета · ✓':frameAvailable(id)?'Доступна': 'Уровень '+level()+' / '+f.level}</small></span></button>`).join('')+'</div>'+premiumFrameGallery();
+ if(!f)return '';
+ if(frameAvailable(id))return `<span class="frameWon">${icon('check')}${wornFrame()===id?(id?'Надета':'Выбрано'):f.goal?'Получена':'Доступна'}</span>`;
+ const goal=f.goal||f.level||1,n=Math.max(0,Math.min(goal,f.goal?Number(f.count())||0:level()));
+ return `<span class="frameProgress">${icon('lock')}<progress ${compact?'aria-hidden="true"':'aria-label="'+esc(f.name)+'"'} max="${goal}" value="${n}"></progress>${n} / ${goal}</span>`;
 }
 const premiumTier=()=>'<span class="premiumTier" aria-label="Премиальная рамка уровня GOLD">✦ GOLD</span>';
-function premiumFrameGallery(){
- return '<section class="premiumFrameSection"><div class="premiumFrameHead"><div><h3>Премиум-коллекция</h3><p>Редкие анимированные рамки за выдающиеся достижения.</p></div><span class="premiumTier">✦ PREMIUM</span></div><div class="frameGrid premiumFrameGrid">'+premiumFrameIds.map(id=>{
-  const f=avatarFrames[id];
-  return `<button class="frameCard premiumFrameCard" data-try-frame="${id}" aria-haspopup="dialog" aria-pressed="${wornFrame()===id}">${premiumTier()}${framePreview(id)}<b>${f.name}</b><span class="frameTask">${f.task}</span>${frameStatus(id,true)}</button>`;
- }).join('')+'</div></section>';
+function frameTier(id){
+ const f=avatarFrames[id];
+ return f.premium?'gold':f.goal?'quest':f.level?'level':'base';
+}
+function frameTierLabel(id){
+ const tier=frameTier(id);
+ return {gold:'✦ GOLD',quest:'ЗА ЗАДАНИЕ',level:'ЗА УРОВЕНЬ',base:'БАЗОВАЯ'}[tier];
+}
+function frameCondition(id){
+ const f=avatarFrames[id];
+ return f.task||(f.level?'Уровень дружбы '+f.level:id?'Доступна всем':'Аватар без украшения');
+}
+function frameGallery(){
+ const summary='<p class="frameUnifiedNote">Все 12 вариантов в одной коллекции. Базовые доступны сразу, остальные открываются за уровни дружбы и задания. GOLD — премиум-коллекция с анимацией.</p>';
+ return '<div class="frameUnifiedIntro">'+summary+'<button class="link" data-frame-menu>Примерить рамки ›</button></div>'+
+ '<div class="frameGrid frameUnifiedGrid" aria-label="Все рамки">'+avatarFrames.map((f,id)=>{
+  const tier=frameTier(id);
+  return `<button class="frameCard frameUnifiedCard${f.premium?' premiumFrameCard':''}" data-frame-tier="${tier}" data-try-frame="${id}" aria-haspopup="dialog" aria-pressed="${wornFrame()===id}"><span class="frameUnifiedTier">${frameTierLabel(id)}</span><span class="frameUnifiedArt">${framePreview(id)}</span><b>${esc(f.name)}</b><span class="frameTask">${esc(frameCondition(id))}</span>${frameStatus(id,true)}</button>`;
+ }).join('')+'</div>';
 }
 function frameDialog(id){
  const f=avatarFrames[id];if(!f)return;
@@ -92,11 +99,9 @@ function frameDialog(id){
  :open?(id?'Базовая рамка':'Аватар без украшений'):'Достигни уровня дружбы '+f.level+'. Сейчас у тебя уровень '+level()+'.';
  show(titleBar('Рамки аватара')+`<div class="frameRoom">
   <div class="frameFitting" data-try-frame="${id}"${f.premium?' data-premium-fit':''}>${f.premium?premiumTier():''}${framePreview(id)}
-   <h3>${f.name}</h3>${f.goal?frameStatus(id):''}<p>${desc}</p>${action}
+   <h3>${f.name}</h3>${frameStatus(id)}<p>${desc}</p>${action}
   </div>
-  <div class="frameChoices">${rewardIds.map(i=>`<button aria-label="${avatarFrames[i].name}" data-try-frame="${i}" aria-pressed="${id===i}">${framePreview(i)}</button>`).join('')}</div>
-  <h3 class="baseFrameTitle">Премиум-коллекция</h3><div class="frameChoices premiumFrameChoices">${premiumFrameIds.map(i=>`<button aria-label="${avatarFrames[i].name}" data-try-frame="${i}" aria-pressed="${id===i}">${framePreview(i)}</button>`).join('')}</div>
-  <div class="filters">${avatarFrames.slice(0,4).map((v,i)=>`<button data-try-frame="${i}" aria-pressed="${i===id}">${v.name}${frameAvailable(i)?'':' · ур. '+v.level}</button>`).join('')}</div>
+  <h3 class="baseFrameTitle">Все рамки</h3><div class="frameChoices frameUnifiedChoices">${avatarFrames.map((v,i)=>`<button data-frame-tier="${frameTier(i)}" aria-label="${esc(v.name)}${frameAvailable(i)?'':', закрыта'}" data-try-frame="${i}" aria-pressed="${id===i}"><span class="frameChoiceArt">${framePreview(i)}</span><b>${esc(v.name)}</b><small>${frameTierLabel(i)}</small>${frameAvailable(i)?'':'<span class="frameChoiceLock">'+icon('lock')+'</span>'}</button>`).join('')}</div>
  </div>`);
 }
 document.addEventListener('click',e=>{

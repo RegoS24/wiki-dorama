@@ -158,3 +158,53 @@ html[data-theme] .baseFrameChoice[aria-pressed=true]{border-color:var(--lilac);b
 .framedAvatar[data-ring="0"]:has(>.avatarMotion[data-motion-visible]){box-shadow:0 0 0 1px var(--avatar-aura),0 0 9px var(--avatar-aura),0 0 22px color-mix(in srgb,var(--avatar-aura) 63%,transparent)}
 .avatarFittingArt:has(.framedAvatar[data-ring="0"]){min-height:230px}
 .avatarFittingArt .framedAvatar[data-ring="0"]{width:clamp(145px,19vw,210px)}
+
+/* Unified gallery: all 12 frames get the same visual footprint and card geometry.
+ * Existing ring art, alpha WebP motion, unlock conditions and modal fitting stay intact. */
+.frameUnifiedNote{color:var(--muted);font-size:13px;line-height:1.55;margin:0 0 2px}
+html[data-theme] .frameUnifiedGrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.4vw,16px);align-items:stretch}
+html[data-theme] .frameUnifiedGrid .frameUnifiedCard{display:grid;grid-template-rows:23px minmax(0,158px) minmax(30px,auto) minmax(32px,1fr) 25px;align-items:center;justify-items:center;gap:7px;isolation:isolate;min-width:0;min-height:278px;padding:14px 12px 15px;border:1px solid var(--stroke);border-radius:17px;background:radial-gradient(ellipse at 50% 36%,color-mix(in srgb,var(--wash) 85%,transparent),transparent 75%),var(--bg);color:var(--ink);text-align:center;overflow:visible}
+html[data-theme] .frameUnifiedGrid .frameUnifiedCard[data-frame-tier="gold"]{background:radial-gradient(ellipse at 50% 33%,var(--glow),transparent 72%),var(--bg)}
+html[data-theme] .frameUnifiedGrid .frameUnifiedCard:hover{border-color:var(--gold);background-color:var(--wash)}
+html[data-theme] .frameUnifiedGrid .frameUnifiedCard[aria-pressed=true]{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+.frameUnifiedTier{height:22px;display:inline-flex;align-items:center;justify-content:center;max-width:100%;padding:3px 8px;border:1px solid var(--stroke);border-radius:99px;background:var(--wash);color:var(--muted);font-size:10px;font-weight:780;line-height:1.2;letter-spacing:.045em;white-space:nowrap}
+.frameUnifiedCard[data-frame-tier="quest"] .frameUnifiedTier,.frameUnifiedCard[data-frame-tier="level"] .frameUnifiedTier{color:var(--ink);border-color:var(--control-border)}
+.frameUnifiedCard[data-frame-tier="gold"] .frameUnifiedTier{color:var(--gold);border-color:color-mix(in srgb,var(--gold) 70%,var(--stroke))}
+.frameUnifiedArt{display:grid;place-items:center;min-width:0;width:100%;height:158px;overflow:visible}
+.frameUnifiedGrid .frameUnifiedCard .frameUnifiedArt .framedAvatar{width:clamp(76px,8vw,98px);height:auto;aspect-ratio:1;display:grid;grid-template-columns:1fr;margin:0!important;align-self:center;justify-self:center;flex:none}
+.frameUnifiedGrid .frameUnifiedCard .framedAvatar>img{width:100%;height:100%;object-fit:cover}
+.frameUnifiedGrid .frameUnifiedCard b{display:grid;place-items:center;max-width:100%;min-height:30px;font-weight:800;font-size:clamp(13px,1.25vw,17px);line-height:1.22;letter-spacing:-.02em;overflow-wrap:anywhere}
+.frameUnifiedGrid .frameUnifiedCard .frameTask{display:flex;align-items:center;justify-content:center;min-height:32px;margin:0!important;max-width:25ch;font-size:12px;line-height:1.35;color:var(--muted);text-wrap:balance}
+.frameUnifiedGrid .frameUnifiedCard .frameWon,.frameUnifiedGrid .frameUnifiedCard .frameProgress{font-size:12px;margin:0 auto;width:min(100%,180px);align-self:center}
+.frameUnifiedGrid .frameUnifiedCard .frameProgress progress{min-width:15px}
+html[data-theme] .frameUnifiedChoices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0 0}
+html[data-theme] .frameUnifiedChoices button{position:relative;display:grid;grid-template-rows:76px minmax(26px,auto) 18px;align-items:center;justify-items:center;gap:4px;padding:7px 5px 8px;background:var(--wash);color:var(--ink);border:1px solid var(--stroke);border-radius:12px;min-width:0}
+.frameUnifiedChoices button .frameChoiceArt{display:grid;place-items:center;width:100%;height:76px}
+.frameUnifiedChoices button .framedAvatar{width:46px;height:auto;aspect-ratio:1;display:grid;grid-template-columns:1fr;margin:0!important}
+.frameUnifiedChoices button .framedAvatar>img{width:100%;height:100%;object-fit:cover}
+.frameUnifiedChoices button b{font-size:11px;font-weight:720;line-height:1.18;overflow-wrap:anywhere}
+.frameUnifiedChoices button small{font-size:9px;color:var(--muted);line-height:1.2;letter-spacing:.025em;white-space:nowrap}
+.frameUnifiedChoices button[data-frame-tier="gold"] small{color:var(--gold);font-weight:780}
+html[data-theme] .frameUnifiedChoices button[aria-pressed=true]{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+.frameChoiceLock{position:absolute;top:6px;right:6px;width:19px;height:19px;display:grid;place-items:center;border:1px solid var(--stroke);border-radius:50%;background:var(--panel);color:var(--muted)}
+.frameChoiceLock svg{width:11px;height:11px}
+@media(max-width:780px){
+ html[data-theme] .frameUnifiedGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ html[data-theme] .frameUnifiedGrid .frameUnifiedCard{grid-template-rows:22px 125px minmax(30px,auto) minmax(30px,1fr) 24px;min-height:245px;padding:11px 8px 12px;gap:6px;border-radius:14px}
+ .frameUnifiedArt{height:125px}
+ .frameUnifiedGrid .frameUnifiedCard .frameUnifiedArt .framedAvatar{width:clamp(65px,18vw,82px)}
+ .frameUnifiedGrid .frameUnifiedCard b{font-size:13px}.frameUnifiedGrid .frameUnifiedCard .frameTask{font-size:11px}
+ .frameUnifiedGrid .frameUnifiedCard .frameWon,.frameUnifiedGrid .frameUnifiedCard .frameProgress{font-size:11px;gap:5px}
+}
+@media(max-width:440px){
+ html[data-theme] .frameUnifiedChoices{grid-template-columns:repeat(3,minmax(0,1fr))}
+ html[data-theme] .frameUnifiedChoices button{grid-template-rows:65px minmax(26px,auto) 15px}
+ .frameUnifiedChoices button .frameChoiceArt{height:65px}
+ .frameUnifiedChoices button .framedAvatar{width:40px}
+}
+/* Explicit column tracks prevent the old flex-start alignment from shrinking
+ * the implicit grid column to the width of the preview label. */
+html[data-theme] .frameUnifiedGrid .frameUnifiedCard,html[data-theme] .frameUnifiedChoices button{grid-template-columns:minmax(0,1fr);justify-content:stretch;align-content:stretch}
+.frameUnifiedIntro{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.frameUnifiedIntro .link{flex:none;font-size:13px;font-weight:700;min-height:36px;text-align:right}
+@media(max-width:600px){.frameUnifiedIntro{align-items:flex-start;flex-direction:column;gap:4px}.frameUnifiedIntro .link{min-height:32px;text-align:left}}

@@ -1862,6 +1862,56 @@ html[data-theme] .baseFrameChoice[aria-pressed=true]{border-color:var(--lilac);b
 .avatarFittingArt:has(.framedAvatar[data-ring="0"]){min-height:230px}
 .avatarFittingArt .framedAvatar[data-ring="0"]{width:clamp(145px,19vw,210px)}
 
+/* Unified gallery: all 12 frames get the same visual footprint and card geometry.
+ * Existing ring art, alpha WebP motion, unlock conditions and modal fitting stay intact. */
+.frameUnifiedNote{color:var(--muted);font-size:13px;line-height:1.55;margin:0 0 2px}
+html[data-theme] .frameUnifiedGrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.4vw,16px);align-items:stretch}
+html[data-theme] .frameUnifiedGrid .frameUnifiedCard{display:grid;grid-template-rows:23px minmax(0,158px) minmax(30px,auto) minmax(32px,1fr) 25px;align-items:center;justify-items:center;gap:7px;isolation:isolate;min-width:0;min-height:278px;padding:14px 12px 15px;border:1px solid var(--stroke);border-radius:17px;background:radial-gradient(ellipse at 50% 36%,color-mix(in srgb,var(--wash) 85%,transparent),transparent 75%),var(--bg);color:var(--ink);text-align:center;overflow:visible}
+html[data-theme] .frameUnifiedGrid .frameUnifiedCard[data-frame-tier="gold"]{background:radial-gradient(ellipse at 50% 33%,var(--glow),transparent 72%),var(--bg)}
+html[data-theme] .frameUnifiedGrid .frameUnifiedCard:hover{border-color:var(--gold);background-color:var(--wash)}
+html[data-theme] .frameUnifiedGrid .frameUnifiedCard[aria-pressed=true]{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+.frameUnifiedTier{height:22px;display:inline-flex;align-items:center;justify-content:center;max-width:100%;padding:3px 8px;border:1px solid var(--stroke);border-radius:99px;background:var(--wash);color:var(--muted);font-size:10px;font-weight:780;line-height:1.2;letter-spacing:.045em;white-space:nowrap}
+.frameUnifiedCard[data-frame-tier="quest"] .frameUnifiedTier,.frameUnifiedCard[data-frame-tier="level"] .frameUnifiedTier{color:var(--ink);border-color:var(--control-border)}
+.frameUnifiedCard[data-frame-tier="gold"] .frameUnifiedTier{color:var(--gold);border-color:color-mix(in srgb,var(--gold) 70%,var(--stroke))}
+.frameUnifiedArt{display:grid;place-items:center;min-width:0;width:100%;height:158px;overflow:visible}
+.frameUnifiedGrid .frameUnifiedCard .frameUnifiedArt .framedAvatar{width:clamp(76px,8vw,98px);height:auto;aspect-ratio:1;display:grid;grid-template-columns:1fr;margin:0!important;align-self:center;justify-self:center;flex:none}
+.frameUnifiedGrid .frameUnifiedCard .framedAvatar>img{width:100%;height:100%;object-fit:cover}
+.frameUnifiedGrid .frameUnifiedCard b{display:grid;place-items:center;max-width:100%;min-height:30px;font-weight:800;font-size:clamp(13px,1.25vw,17px);line-height:1.22;letter-spacing:-.02em;overflow-wrap:anywhere}
+.frameUnifiedGrid .frameUnifiedCard .frameTask{display:flex;align-items:center;justify-content:center;min-height:32px;margin:0!important;max-width:25ch;font-size:12px;line-height:1.35;color:var(--muted);text-wrap:balance}
+.frameUnifiedGrid .frameUnifiedCard .frameWon,.frameUnifiedGrid .frameUnifiedCard .frameProgress{font-size:12px;margin:0 auto;width:min(100%,180px);align-self:center}
+.frameUnifiedGrid .frameUnifiedCard .frameProgress progress{min-width:15px}
+html[data-theme] .frameUnifiedChoices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0 0}
+html[data-theme] .frameUnifiedChoices button{position:relative;display:grid;grid-template-rows:76px minmax(26px,auto) 18px;align-items:center;justify-items:center;gap:4px;padding:7px 5px 8px;background:var(--wash);color:var(--ink);border:1px solid var(--stroke);border-radius:12px;min-width:0}
+.frameUnifiedChoices button .frameChoiceArt{display:grid;place-items:center;width:100%;height:76px}
+.frameUnifiedChoices button .framedAvatar{width:46px;height:auto;aspect-ratio:1;display:grid;grid-template-columns:1fr;margin:0!important}
+.frameUnifiedChoices button .framedAvatar>img{width:100%;height:100%;object-fit:cover}
+.frameUnifiedChoices button b{font-size:11px;font-weight:720;line-height:1.18;overflow-wrap:anywhere}
+.frameUnifiedChoices button small{font-size:9px;color:var(--muted);line-height:1.2;letter-spacing:.025em;white-space:nowrap}
+.frameUnifiedChoices button[data-frame-tier="gold"] small{color:var(--gold);font-weight:780}
+html[data-theme] .frameUnifiedChoices button[aria-pressed=true]{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+.frameChoiceLock{position:absolute;top:6px;right:6px;width:19px;height:19px;display:grid;place-items:center;border:1px solid var(--stroke);border-radius:50%;background:var(--panel);color:var(--muted)}
+.frameChoiceLock svg{width:11px;height:11px}
+@media(max-width:780px){
+ html[data-theme] .frameUnifiedGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ html[data-theme] .frameUnifiedGrid .frameUnifiedCard{grid-template-rows:22px 125px minmax(30px,auto) minmax(30px,1fr) 24px;min-height:245px;padding:11px 8px 12px;gap:6px;border-radius:14px}
+ .frameUnifiedArt{height:125px}
+ .frameUnifiedGrid .frameUnifiedCard .frameUnifiedArt .framedAvatar{width:clamp(65px,18vw,82px)}
+ .frameUnifiedGrid .frameUnifiedCard b{font-size:13px}.frameUnifiedGrid .frameUnifiedCard .frameTask{font-size:11px}
+ .frameUnifiedGrid .frameUnifiedCard .frameWon,.frameUnifiedGrid .frameUnifiedCard .frameProgress{font-size:11px;gap:5px}
+}
+@media(max-width:440px){
+ html[data-theme] .frameUnifiedChoices{grid-template-columns:repeat(3,minmax(0,1fr))}
+ html[data-theme] .frameUnifiedChoices button{grid-template-rows:65px minmax(26px,auto) 15px}
+ .frameUnifiedChoices button .frameChoiceArt{height:65px}
+ .frameUnifiedChoices button .framedAvatar{width:40px}
+}
+/* Explicit column tracks prevent the old flex-start alignment from shrinking
+ * the implicit grid column to the width of the preview label. */
+html[data-theme] .frameUnifiedGrid .frameUnifiedCard,html[data-theme] .frameUnifiedChoices button{grid-template-columns:minmax(0,1fr);justify-content:stretch;align-content:stretch}
+.frameUnifiedIntro{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.frameUnifiedIntro .link{flex:none;font-size:13px;font-weight:700;min-height:36px;text-align:right}
+@media(max-width:600px){.frameUnifiedIntro{align-items:flex-start;flex-direction:column;gap:4px}.frameUnifiedIntro .link{min-height:32px;text-align:left}}
+
 /* Wiki Dorama: personal dashboard, scoped away from the global/VK navigation. */
 html[data-theme] .profileDashboard{display:grid;gap:18px;margin:12px 0 32px;min-width:0}
 .profileDashboard *{min-width:0}
@@ -11643,24 +11693,31 @@ function framePreview(id){
 }
 function frameStatus(id,compact=false){
  const f=avatarFrames[id];
- if(frameAvailable(id))return `<span class="frameWon">${icon('check')}${wornFrame()===id?'Надета':'Получена'}</span>`;
- const n=Math.min(f.count(),f.goal);
- return `<span class="frameProgress">${icon('lock')}<progress ${compact?'aria-hidden="true"':'aria-label="'+f.name+'"'} max="${f.goal}" value="${n}"></progress>${n} / ${f.goal}</span>`;
-}
-function frameGallery(){
- return heading('Рамки аватара','<button data-frame-menu>Все рамки ›</button>')+
- '<div class="frameGrid">'+rewardIds.map(id=>{
-  const f=avatarFrames[id];
-  return `<button class="frameCard" data-try-frame="${id}" aria-haspopup="dialog" aria-pressed="${wornFrame()===id}">
-   ${framePreview(id)}<b>${f.name}</b><span class="frameTask">${f.task}</span>${frameStatus(id,true)}</button>`;
- }).join('')+'</div><h3 class="baseFrameTitle">Базовые рамки и уровни дружбы</h3><div class="baseFrameGrid">'+avatarFrames.slice(0,4).map((f,id)=>`<button class="baseFrameChoice" data-try-frame="${id}" aria-pressed="${wornFrame()===id}">${framePreview(id)}<span><b>${f.name}</b><small>${wornFrame()===id?'Надета · ✓':frameAvailable(id)?'Доступна': 'Уровень '+level()+' / '+f.level}</small></span></button>`).join('')+'</div>'+premiumFrameGallery();
+ if(!f)return '';
+ if(frameAvailable(id))return `<span class="frameWon">${icon('check')}${wornFrame()===id?(id?'Надета':'Выбрано'):f.goal?'Получена':'Доступна'}</span>`;
+ const goal=f.goal||f.level||1,n=Math.max(0,Math.min(goal,f.goal?Number(f.count())||0:level()));
+ return `<span class="frameProgress">${icon('lock')}<progress ${compact?'aria-hidden="true"':'aria-label="'+esc(f.name)+'"'} max="${goal}" value="${n}"></progress>${n} / ${goal}</span>`;
 }
 const premiumTier=()=>'<span class="premiumTier" aria-label="Премиальная рамка уровня GOLD">✦ GOLD</span>';
-function premiumFrameGallery(){
- return '<section class="premiumFrameSection"><div class="premiumFrameHead"><div><h3>Премиум-коллекция</h3><p>Редкие анимированные рамки за выдающиеся достижения.</p></div><span class="premiumTier">✦ PREMIUM</span></div><div class="frameGrid premiumFrameGrid">'+premiumFrameIds.map(id=>{
-  const f=avatarFrames[id];
-  return `<button class="frameCard premiumFrameCard" data-try-frame="${id}" aria-haspopup="dialog" aria-pressed="${wornFrame()===id}">${premiumTier()}${framePreview(id)}<b>${f.name}</b><span class="frameTask">${f.task}</span>${frameStatus(id,true)}</button>`;
- }).join('')+'</div></section>';
+function frameTier(id){
+ const f=avatarFrames[id];
+ return f.premium?'gold':f.goal?'quest':f.level?'level':'base';
+}
+function frameTierLabel(id){
+ const tier=frameTier(id);
+ return {gold:'✦ GOLD',quest:'ЗА ЗАДАНИЕ',level:'ЗА УРОВЕНЬ',base:'БАЗОВАЯ'}[tier];
+}
+function frameCondition(id){
+ const f=avatarFrames[id];
+ return f.task||(f.level?'Уровень дружбы '+f.level:id?'Доступна всем':'Аватар без украшения');
+}
+function frameGallery(){
+ const summary='<p class="frameUnifiedNote">Все 12 вариантов в одной коллекции. Базовые доступны сразу, остальные открываются за уровни дружбы и задания. GOLD — премиум-коллекция с анимацией.</p>';
+ return '<div class="frameUnifiedIntro">'+summary+'<button class="link" data-frame-menu>Примерить рамки ›</button></div>'+
+ '<div class="frameGrid frameUnifiedGrid" aria-label="Все рамки">'+avatarFrames.map((f,id)=>{
+  const tier=frameTier(id);
+  return `<button class="frameCard frameUnifiedCard${f.premium?' premiumFrameCard':''}" data-frame-tier="${tier}" data-try-frame="${id}" aria-haspopup="dialog" aria-pressed="${wornFrame()===id}"><span class="frameUnifiedTier">${frameTierLabel(id)}</span><span class="frameUnifiedArt">${framePreview(id)}</span><b>${esc(f.name)}</b><span class="frameTask">${esc(frameCondition(id))}</span>${frameStatus(id,true)}</button>`;
+ }).join('')+'</div>';
 }
 function frameDialog(id){
  const f=avatarFrames[id];if(!f)return;
@@ -11673,11 +11730,9 @@ function frameDialog(id){
  :open?(id?'Базовая рамка':'Аватар без украшений'):'Достигни уровня дружбы '+f.level+'. Сейчас у тебя уровень '+level()+'.';
  show(titleBar('Рамки аватара')+`<div class="frameRoom">
   <div class="frameFitting" data-try-frame="${id}"${f.premium?' data-premium-fit':''}>${f.premium?premiumTier():''}${framePreview(id)}
-   <h3>${f.name}</h3>${f.goal?frameStatus(id):''}<p>${desc}</p>${action}
+   <h3>${f.name}</h3>${frameStatus(id)}<p>${desc}</p>${action}
   </div>
-  <div class="frameChoices">${rewardIds.map(i=>`<button aria-label="${avatarFrames[i].name}" data-try-frame="${i}" aria-pressed="${id===i}">${framePreview(i)}</button>`).join('')}</div>
-  <h3 class="baseFrameTitle">Премиум-коллекция</h3><div class="frameChoices premiumFrameChoices">${premiumFrameIds.map(i=>`<button aria-label="${avatarFrames[i].name}" data-try-frame="${i}" aria-pressed="${id===i}">${framePreview(i)}</button>`).join('')}</div>
-  <div class="filters">${avatarFrames.slice(0,4).map((v,i)=>`<button data-try-frame="${i}" aria-pressed="${i===id}">${v.name}${frameAvailable(i)?'':' · ур. '+v.level}</button>`).join('')}</div>
+  <h3 class="baseFrameTitle">Все рамки</h3><div class="frameChoices frameUnifiedChoices">${avatarFrames.map((v,i)=>`<button data-frame-tier="${frameTier(i)}" aria-label="${esc(v.name)}${frameAvailable(i)?'':', закрыта'}" data-try-frame="${i}" aria-pressed="${id===i}"><span class="frameChoiceArt">${framePreview(i)}</span><b>${esc(v.name)}</b><small>${frameTierLabel(i)}</small>${frameAvailable(i)?'':'<span class="frameChoiceLock">'+icon('lock')+'</span>'}</button>`).join('')}</div>
  </div>`);
 }
 document.addEventListener('click',e=>{
