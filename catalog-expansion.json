@@ -2902,6 +2902,195 @@
       "status": "Завершён",
       "id": 1958,
       "poster": "assets/posters/1958.webp"
+    },
+    {
+      "sourceKey": "mbc:3821132",
+      "title": "Храбрая Ён Су Джон",
+      "original": "The Brave Yong Su Jeong",
+      "alias": "용감무쌍 용수정",
+      "native": "용감무쌍 용수정",
+      "altTitles": [
+        "The Brave Yong Sujeong",
+        "Смелая Ён Су Джон"
+      ],
+      "year": 2024,
+      "count": 124,
+      "country": "Южная Корея",
+      "net": "MBC",
+      "networks": [
+        "MBC"
+      ],
+      "genres": [
+        "Романтика",
+        "Мелодрама",
+        "Драма"
+      ],
+      "plot": "Сирота Ён Су Джон мечтает добиться успеха в бизнесе собственными силами. Её судьба переплетается с судьбой Ё Ый Джу, которому предстоит узнать тайну своего происхождения и столкнуться с тяжёлой болезнью. Семейные интриги превращают их историю в испытание любви и справедливости.",
+      "cast": [
+        "Uhm Hyun Kyung",
+        "Seo Joon Young",
+        "Kwon Hwa Woon",
+        "Im Ju Eun"
+      ],
+      "source": "https://content.mbc.co.kr/program/drama/3821132_64285.html",
+      "posterSource": "https://content.mbc.co.kr/program/drama/3821132_64285.html",
+      "posterCredit": "MBC Global Media · официальный промопостер",
+      "posterOriginal": "https://content.mbc.co.kr/program/drama/__icsFiles/afieldfile/2024/05/21/300400J.jpg",
+      "status": "Завершён",
+      "id": 1959,
+      "poster": "assets/posters/1959.webp"
+    },
+    {
+      "sourceKey": "mbc:3899281",
+      "title": "До Луны",
+      "original": "To the Moon",
+      "alias": "달까지 가자",
+      "native": "달까지 가자",
+      "altTitles": [
+        "На Луну",
+        "Let’s Go to the Moon"
+      ],
+      "year": 2025,
+      "count": 12,
+      "country": "Южная Корея",
+      "net": "MBC",
+      "networks": [
+        "MBC"
+      ],
+      "genres": [
+        "Романтика",
+        "Комедия",
+        "Драма"
+      ],
+      "plot": "Три сотрудницы кондитерской компании едва сводят концы с концами и решают рискнуть с криптовалютными инвестициями. Колебания рынка, рабочие неприятности и отношения с коллегами заставляют их пересмотреть, чего они действительно хотят от жизни.",
+      "cast": [
+        "Lee Sun Bin",
+        "Ra Mi Ran",
+        "Jo A Ram",
+        "Kim Young Dae"
+      ],
+      "source": "https://content.mbc.co.kr/program/drama/3899281_64285.html",
+      "posterSource": "https://content.mbc.co.kr/program/drama/3899281_64285.html",
+      "posterCredit": "MBC Global Media · официальный промопостер",
+      "posterOriginal": "https://content.mbc.co.kr/program/drama/__icsFiles/afieldfile/2025/09/23/300400.jpg",
+      "status": "Завершён",
+      "id": 1960,
+      "poster": "assets/posters/1960.webp"
+    },
+    {
+      "sourceKey": "mbc:3821399",
+      "title": "Детектив 1958",
+      "original": "Chief Detective 1958",
+      "alias": "수사반장 1958",
+      "native": "수사반장 1958",
+      "altTitles": [
+        "Chief Inspector 1958",
+        "Начальник следственного отдела 1958"
+      ],
+      "year": 2024,
+      "count": 10,
+      "country": "Южная Корея",
+      "net": "MBC",
+      "networks": [
+        "MBC"
+      ],
+      "genres": [
+        "Детектив",
+        "Криминал",
+        "Триллер"
+      ],
+      "plot": "В Сеуле 1958 года принципиальный сыщик Пак Ён Хан собирает команду из непохожих друг на друга коллег. Они расследуют преступления, противостоят коррупции и пытаются вернуть доверие людей к полиции.",
+      "cast": [
+        "Ли Джэ Хун",
+        "Lee Dong Hwi",
+        "Choi Woo Sung",
+        "Yoon Hyun Soo",
+        "Seo Eun Soo"
+      ],
+      "source": "https://content.mbc.co.kr/program/drama/3821399_64285.html",
+      "posterSource": "https://content.mbc.co.kr/program/drama/3821399_64285.html",
+      "posterCredit": "MBC Global Media · официальный промопостер",
+      "posterOriginal": "https://content.mbc.co.kr/program/drama/__icsFiles/afieldfile/2024/05/23/300400b.jpg",
+      "status": "Завершён",
+      "id": 1961,
+      "poster": "assets/posters/1961.webp"
+    },
+    {
+      "sourceKey": "mbc:2598958",
+      "title": "Две недели",
+      "original": "Two Weeks",
+      "alias": "투윅스",
+      "native": "투윅스",
+      "altTitles": [
+        "2 Weeks"
+      ],
+      "year": 2013,
+      "count": 16,
+      "country": "Южная Корея",
+      "net": "MBC",
+      "networks": [
+        "MBC"
+      ],
+      "genres": [
+        "Криминал",
+        "Триллер",
+        "Боевик",
+        "Драма"
+      ],
+      "plot": "Чан Тэ Сан становится подозреваемым в убийстве и узнаёт, что у него есть дочь, которой срочно нужна трансплантация костного мозга. Оказавшись в бегах, он пытается доказать свою невиновность и успеть спасти ребёнка.",
+      "cast": [
+        "Ли Джун Ги",
+        "Ryu Soo Young",
+        "Park Ha Sun",
+        "Ким Со Ён"
+      ],
+      "source": "https://content.mbc.co.kr/program/drama/2598958_64285.html",
+      "posterSource": "https://content.mbc.co.kr/program/drama/2598958_64285.html",
+      "posterCredit": "MBC Global Media · официальный промопостер",
+      "posterOriginal": "https://content.mbc.co.kr/program/drama/__icsFiles/afieldfile/2015/05/12/300x400_17.jpg",
+      "status": "Завершён",
+      "id": 1962,
+      "poster": "assets/posters/1962.webp"
+    },
+    {
+      "sourceKey": "mbc:3019524",
+      "title": "Дозорные",
+      "original": "The Guardians",
+      "alias": "파수꾼",
+      "native": "파수꾼",
+      "altTitles": [
+        "Lookout",
+        "The Lookout",
+        "Стражи",
+        "Хранители"
+      ],
+      "year": 2017,
+      "count": 16,
+      "country": "Южная Корея",
+      "net": "MBC",
+      "networks": [
+        "MBC"
+      ],
+      "genres": [
+        "Криминал",
+        "Боевик",
+        "Триллер"
+      ],
+      "plot": "После трагедии бывшая следовательница Чо Су Джи объединяется с людьми, которых также подвела судебная система. Команда раскрывает преступления и разоблачает коррупцию, одновременно пытаясь справиться с потерями и найти виновных.",
+      "cast": [
+        "Lee Si Young",
+        "Kim Young Kwang",
+        "Kim Tae Hoon",
+        "Kim Seul Ki",
+        "Key"
+      ],
+      "source": "https://content.mbc.co.kr/program/drama/3019524_64285.html",
+      "posterSource": "https://content.mbc.co.kr/program/drama/3019524_64285.html",
+      "posterCredit": "MBC Global Media · официальный промопостер",
+      "posterOriginal": "https://content.mbc.co.kr/program/drama/__icsFiles/afieldfile/2017/06/01/unnited.jpg",
+      "status": "Завершён",
+      "id": 1963,
+      "poster": "assets/posters/1963.webp"
     }
   ],
   "actors": [
@@ -3621,6 +3810,204 @@
         "archive": "MBC Global Media",
         "years": "2019–2022 + проверка 2018, 2023",
         "next": "Продолжить архив 2023–2025; проверить оставшиеся отложенные карточки, включая The Good Thieves."
+      }
+    },
+    {
+      "date": "2026-12-29T14:54:20.251Z",
+      "newTitleIds": [
+        1959,
+        1960,
+        1961,
+        1962,
+        1963
+      ],
+      "newActors": [],
+      "skipped": [
+        "Числа — ID 944",
+        "Мотель «Калифорния» — ID 799",
+        "Старшая школа под прикрытием — ID 249",
+        "Мои клиенты-призраки — ID 643",
+        "Горько-сладкий ад — ID 1441",
+        "Ночной цветок — ID 726",
+        "Сомнение — ID 954",
+        "Лунная река — ID 738",
+        "Когда звонит телефон — ID 171",
+        "Возвращение судьи — ID 865",
+        "В твой сияющий сезон — ID 418",
+        "Она знает всё — ID 1595"
+      ],
+      "pending": [
+        {
+          "title": "Заманчивый роман",
+          "reason": "Из предыдущей очереди: нет подтверждённого официального постера",
+          "source": "https://enews.imbc.com/News/RetrieveNewsInfo/529068"
+        },
+        {
+          "title": "Я согласна, я согласен (I Do, I Do)",
+          "reason": "Не найден достоверный портрет с открытой лицензией для Park Gun-hyung (박건형), не путать с Park Geun-hyung.",
+          "source": "https://content.mbc.co.kr/program/drama/2599365_64285.html"
+        },
+        {
+          "title": "Скучаю по тебе (Missing You)",
+          "reason": "Не найден лицензированный портрет Jang Mi-in-ae",
+          "source": "https://content.mbc.co.kr/english/drama/12/2127351_56102.html"
+        },
+        {
+          "title": "Возможно, любовь (Maybe Love)",
+          "reason": "Не все ведущие актёры имеют подтверждённые лицензированные портреты",
+          "source": "https://content.mbc.co.kr/english/drama/12/2115844_56102.html"
+        },
+        {
+          "title": "Моя прекрасная Ким Сам Сун",
+          "source": "https://content.mbc.co.kr/program/drama/2604818_64285.html",
+          "reason": "У найденного промофото нет названия сериала; требуется подтверждённый официальный постер."
+        },
+        {
+          "title": "Все говорят кимчи",
+          "source": "https://content.mbc.co.kr/program/drama/2591225_64284.html",
+          "reason": "Нужно проверить личность Ким Джи Ён и портреты Kim Ho Jin, Cha Hyun Jung и Won Ki Joon."
+        },
+        {
+          "title": "Полуночное солнце Апкучжона",
+          "source": "https://content.mbc.co.kr/program/drama/2591237_64284.html",
+          "reason": "Не подтверждены портреты Baek Ok Dam и Song Won Geun."
+        },
+        {
+          "title": "Исполни желание",
+          "source": "https://content.mbc.co.kr/program/drama/2591099_64284.html",
+          "reason": "Не подтверждён портрет Yoo Ho Rin."
+        },
+        {
+          "title": "Мамин сад",
+          "source": "https://content.mbc.co.kr/program/drama/2591050_64284.html",
+          "reason": "Нет подтверждённого портрета Go Se Won."
+        },
+        {
+          "title": "Сияющий роман",
+          "source": "https://content.mbc.co.kr/program/drama/2591046_64284.html",
+          "reason": "Нет подтверждённых портретов Lee Jin и Kwak Ji Min."
+        },
+        {
+          "title": "Не заставляй её плакать",
+          "source": "https://content.mbc.co.kr/program/drama/2590758_64284.html",
+          "reason": "Портрет Song Chang Eui подтверждён и опубликован; нужен лицензированный портрет Oh Dae Gyu."
+        },
+        {
+          "title": "Дочь, похожая на тебя",
+          "source": "https://content.mbc.co.kr/program/drama/2603484_64284.html",
+          "reason": "Не подтверждён портрет Kang Gyeong Jun и соответствие одноимённых актёров."
+        },
+        {
+          "title": "Моя мама",
+          "source": "https://content.mbc.co.kr/program/drama/2666693_64284.html",
+          "reason": "Нет подтверждённых фото Kim Seok Hun и Choi Ye Seul."
+        },
+        {
+          "title": "Великие жёны",
+          "source": "https://content.mbc.co.kr/program/drama/2623274_64284.html",
+          "reason": "Не подтверждены фото Hwang Dong Joo и точные личности одноимённых актёров."
+        },
+        {
+          "title": "Обратный поток",
+          "source": "https://content.mbc.co.kr/program/drama/3136866_64285.html",
+          "reason": "Не подтверждены лицензированные портреты Lee Jae-hwang и Kim Hae-in."
+        },
+        {
+          "title": "Враги из прошлого",
+          "source": "https://content.mbc.co.kr/program/drama/3137584_64285.html",
+          "reason": "Нужны портреты Gu Won и Koh Na-yeon, уточнить финальное число серий."
+        },
+        {
+          "title": "Золотой мешочек",
+          "source": "https://content.mbc.co.kr/program/drama/2925230_64285.html",
+          "reason": "Не подтверждены точные личности Kim Ji-han, Lee Sun-ho и Sohn Seung-woo."
+        },
+        {
+          "title": "Дарящий счастье",
+          "source": "https://content.mbc.co.kr/program/drama/2919304_64285.html",
+          "reason": "Нужны портреты Ha Yeon-joo и Lee Ha-yul."
+        },
+        {
+          "title": "Тайны и ложь",
+          "source": "https://content.mbc.co.kr/program/drama/3240635_64285.html",
+          "reason": "Портрет Oh Seung Ah подтверждён; остаются Seo Hae-won и Lee Joong-moon."
+        },
+        {
+          "title": "Все виды невесток",
+          "source": "https://content.mbc.co.kr/program/drama/3024887_64284.html",
+          "reason": "Не подтверждены портреты Kang Gyeong Jun и Cha Do Jin."
+        },
+        {
+          "title": "Самая дорогая",
+          "source": "https://content.mbc.co.kr/program/drama/2701663_64285.html",
+          "reason": "Нужны портреты Kang Min Kyung, Jung Chan и Kwak Hee Sung."
+        },
+        {
+          "title": "Плохой вор, хороший вор",
+          "source": "https://content.mbc.co.kr/program/drama/3014732_64285.html",
+          "reason": "Официальный файл постера недоступен через источник. Актёры есть в каталоге; проверить официальный буклет."
+        },
+        {
+          "title": "Плохая любовь",
+          "source": "https://content.mbc.co.kr/program/drama/3468376_64285.html",
+          "reason": "Портрет Oh Seung Ah подтверждён; нужны Lee Sun-ho и Jeon Seung-bin."
+        },
+        {
+          "title": "Хороший ужин",
+          "source": "https://content.mbc.co.kr/program/drama/3541279_64285.html",
+          "reason": "Не найдены лицензионные портреты Kwon Hyuk, Kang Da-hyeon и Cho Han-jun."
+        },
+        {
+          "title": "Второй муж",
+          "source": "https://content.mbc.co.kr/program/drama/3592474_64285.html",
+          "reason": "Подтверждена Oh Seung Ah; нужен Han Ki-woong и точное число финальных серий."
+        },
+        {
+          "title": "Все говорят Кунтари",
+          "source": "https://content.mbc.co.kr/program/drama/3418697_64285.html",
+          "reason": "Нужна точная идентификация Park Si-eun и портреты Kim Ho-jin, Seo Hye-jin, Kang Seok-jung."
+        },
+        {
+          "title": "Моя прекрасная жизнь",
+          "source": "https://content.mbc.co.kr/program/drama/3506851_64284.html",
+          "reason": "Не найден лицензионный портрет Won Ki-joon."
+        },
+        {
+          "title": "Игра ведьм",
+          "source": "https://content.mbc.co.kr/program/drama/3687624_64285.html",
+          "reason": "Нужны подтверждённые портреты Kim Kyu-sun и Lee Hyun-seok."
+        },
+        {
+          "title": "Письмо фаната, пожалуйста",
+          "source": "https://content.mbc.co.kr/program/drama/3700358_64284.html",
+          "reason": "Официальный постер подтверждён; нужен достоверный портрет Shin Yeon-woo, третьей участницы основного состава."
+        },
+        {
+          "title": "Отчаянная госпожа Сон Джу",
+          "source": "https://content.mbc.co.kr/program/drama/3867850_64285.html",
+          "reason": "Не подтверждён портрет Joung Young-sub, остальные три ведущих актёра есть в каталоге."
+        },
+        {
+          "title": "Свиные котлеты",
+          "source": "https://content.mbc.co.kr/program/drama/3832121_64285.html",
+          "reason": "Нет подтверждённого портрета Lee Jun-ok."
+        },
+        {
+          "title": "Женщина, проглотившая солнце",
+          "source": "https://content.mbc.co.kr/english/search.html?q=Revenge&type=genre",
+          "reason": "Не подтверждены портреты Jang Shin-young, Seo Ha-jun и Yoon Ah-jung."
+        },
+        {
+          "title": "Первый мужчина",
+          "source": "https://content.mbc.co.kr/english/search.html?q=Family&type=genre",
+          "reason": "Нужен подтверждённый портрет Kim Min-seol."
+        }
+      ],
+      "source": "MBC Global Media: официальные страницы 2023–2025 и дополнительные архивные 2013, 2017, проверка по актуальной базе",
+      "cursor": {
+        "archive": "MBC Global Media",
+        "years": "2023–2025 + дополнительные 2013, 2017",
+        "next": "Проверить оставшиеся отложенные 33 карточки; перейти к другому лицензированному источнику, например TVmaze/официальным страницам Viki или MBC архиву 2000–2006."
       }
     }
   ]

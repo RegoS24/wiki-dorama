@@ -14,12 +14,12 @@ const palette={
 const clamp=x=>Math.max(0,Math.min(1,x)),phase=x=>((x%1)+1)%1;
 const rgba=(c,a)=>'rgba('+c.join(',')+','+clamp(a)+')';
 function spot(ctx,x,y,r,c,a){if(a<=.005)return;let g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,rgba(c,a));g.addColorStop(.22,rgba(c,a*.72));g.addColorStop(.58,rgba(c,a*.23));g.addColorStop(1,rgba(c,0));ctx.fillStyle=g;ctx.fillRect(x-r,y-r,2*r,2*r)}
-function gleam(ctx,x,y,r,p,k,a=-.65){if(k<.005)return;ctx.save();ctx.translate(x,y);ctx.rotate(a);ctx.scale(1,.43);spot(ctx,0,0,r*1.35,p.c,.88*k);spot(ctx,0,0,r*.70,p.w,1.0*k);spot(ctx,0,0,r*.22,p.w,.88*k);ctx.restore()}
-function flare(ctx,x,y,r,p,k){spot(ctx,x,y,r*1.65,p.c,.51*k);spot(ctx,x,y,r*.49,p.w,.43*k);spot(ctx,x,y,r*.19,p.w,.98*k);if(k<.06)return;
+function gleam(ctx,x,y,r,p,k,a=-.65){if(k<.005)return;ctx.save();ctx.translate(x,y);ctx.rotate(a);ctx.scale(1,.23);spot(ctx,0,0,r,p.c,.48*k);spot(ctx,0,0,r*.58,p.w,.65*k);ctx.restore()}
+function flare(ctx,x,y,r,p,k){spot(ctx,x,y,r*1.30,p.c,.31*k);spot(ctx,x,y,r*.24,p.w,.58*k);spot(ctx,x,y,Math.max(1.2,r*.07),p.w,.82*k);if(k<.06)return;
  for(const [a,scale] of [[-.12,1],[Math.PI/2-.12,.68],[Math.PI/4,.22],[-Math.PI/4,.18]]){
   const dx=Math.cos(a)*r*scale,dy=Math.sin(a)*r*scale,g=ctx.createLinearGradient(x-dx,y-dy,x+dx,y+dy);
   g.addColorStop(0,rgba(p.w,0));g.addColorStop(.5,rgba(p.w,.9*k));g.addColorStop(1,rgba(p.w,0));
-  ctx.strokeStyle=g;ctx.lineWidth=1.8;ctx.beginPath();ctx.moveTo(x-dx,y-dy);ctx.lineTo(x+dx,y+dy);ctx.stroke()
+  ctx.strokeStyle=g;ctx.lineWidth=.85;ctx.beginPath();ctx.moveTo(x-dx,y-dy);ctx.lineTo(x+dx,y+dy);ctx.stroke()
  }
 }
 function sample(points,u){const z=clamp(u)*(points.length-1),i=Math.min(points.length-2,Math.floor(z)),k=z-i;return points[i].map((x,j)=>x+(points[i+1][j]-x)*k)}
@@ -28,19 +28,23 @@ function draw(ctx,p,t,n){
  // Each piece of jewelry has a bright glint that advances across its own facet.
  for(const [i,[x,y,r]] of p.gems.entries()){
   const u=phase(t/(i===0?2.5:5)+i*.173),k=(.5+.5*Math.cos(TAU*u))**2.5;
-  spot(ctx,x,y,r*1.95,p.c,.22+.44*k);
-  gleam(ctx,x+(u-.5)*r*.7,y+(u-.5)*r*.28,r*1.55,p,.42+.58*k,-.8+i*.21);
-  flare(ctx,x-r*.13,y-r*.12,r*(1.7+.5*k),p,k*.98);
+  spot(ctx,x,y,r*1.48,p.c,.15+.30*k);
+  gleam(ctx,x+(u-.5)*r*.7,y+(u-.5)*r*.28,r*1.10,p,.38+.49*k,-.8+i*.21);
+  flare(ctx,x-r*.13,y-r*.12,r*(1.28+.28*k),p,k*.86);
  }
  // Moving sheen follows embroidered collars, actual feather tips, hair ornaments,
  // stars, and the paths of the background dragon / cinema ribbon.
  for(const [i,points] of p.paths.entries()){
-  const head=phase(t/(i%2?5:10)+i*.18)*1.24;
-  for(let j=0;j<7;j++){
-   const u=head-.24*j/6;if(u<0||u>1)continue;
-   const [x,y]=sample(points,u),a=sample(points,u-.014),b=sample(points,u+.014);
-   const ang=Math.atan2(b[1]-a[1],b[0]-a[0]),k=(1-j/7)**1.4*Math.sin(Math.PI*clamp(head/1.24))**1.25;
-   gleam(ctx,x,y,n==='dragon'?42:35,p,k*.98,ang);
+  const wave=TAU*t/5+i*.88;
+  for(let j=0;j<points.length;j++){
+   const [x,y]=points[j],a=points[Math.max(0,j-1)],b=points[Math.min(points.length-1,j+1)];
+   const angle=Math.atan2(b[1]-a[1],b[0]-a[0]);
+   // Each tiny metal detail lights up in sequence, with a quiet, broad
+   // illumination field and a slender specular edge. Never a moving blob.
+   const k=(.5+.5*Math.sin(wave-j*.9))**2.5;
+   spot(ctx,x,y,23,p.c,.12+.17*k);
+   if(n==='dragon'||n==='phoenix'||n==='cinema')gleam(ctx,x,y,10+2*(j%3),p,k*.77,angle);
+   else flare(ctx,x,y,6,p,k*.56);
   }
  }
  // Soft volumetric light in the background, at the edges INSIDE the
@@ -58,10 +62,9 @@ function draw(ctx,p,t,n){
    const [x,y]=sample(points,u),a=sample(points,u-.015),b=sample(points,u+.015),angle=Math.atan2(b[1]-a[1],b[0]-a[0]);
    const k=(1-j/10)**1.5*Math.sin(Math.PI*clamp(phaseHead/1.24))**1.25;
    ctx.save();ctx.translate(x,y);ctx.rotate(angle);ctx.scale(1,.65);
-   spot(ctx,0,0,66,p.c,k*.29);
-   spot(ctx,0,0,30,p.c,k*.30);
+   spot(ctx,0,0,74,p.c,k*.14);
    ctx.restore();
-   if(j===0)gleam(ctx,x,y,27,p,k*.72,angle);
+
   }
  }
  const env=n==='dragon'?[[82,158],[105,104],[424,129],[446,234],[91,326]]:n==='phoenix'?[[111,93],[84,200],[426,131],[439,280],[363,396]]:n==='dynasty'?[[105,103],[87,164],[433,164],[76,267],[430,316],[122,412]]:[[89,155],[426,135],[437,222],[80,296]];
@@ -69,9 +72,9 @@ function draw(ctx,p,t,n){
   const k=.5+.5*Math.sin(TAU*t/5+i*1.7),ang=TAU*t/10+i;
   if(n==='dragon'||n==='phoenix'){
    ctx.save();ctx.translate(x+Math.cos(ang)*12,y+Math.sin(ang)*13);ctx.rotate(ang*.2);ctx.scale(1,.61);
-   spot(ctx,0,0,75,p.c,.22+.19*k);ctx.restore();
+   spot(ctx,0,0,75,p.c,.13+.12*k);ctx.restore();
   }else{
-   spot(ctx,x,y,49,p.c,.12+.17*k);flare(ctx,x,y,16,p,k**2*.88);
+   spot(ctx,x,y,48,p.c,.10+.12*k);flare(ctx,x,y,9,p,k**3*.62);
   }
  }
  // Preserve eyes, nose, and mouth entirely; a feathered cutout avoids abrupt

@@ -12,7 +12,7 @@ for i in range(fps*10):
  file=files[i*20//fps]
  im=Image.open(file).convert('RGBA').resize((resolution,resolution),Image.Resampling.LANCZOS)
  im.putalpha(im.getchannel('A').point(lut));frames.append(im)
-target=Path('public/assets')/f'avatar-motion-{n}-bloom.webp'
+target=Path('public/assets')/f'avatar-motion-{n}-refined.webp'
 frames[0].save(target,save_all=True,append_images=frames[1:],duration=[round((i+1)*1000/fps)-round(i*1000/fps) for i in range(len(frames))],loop=0,quality=67,method=4,lossless=False,kmin=12,kmax=24)
 with Image.open(target) as im:
  assert im.n_frames==fps*10 and im.size==(resolution,resolution)

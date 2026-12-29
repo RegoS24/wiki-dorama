@@ -117,10 +117,10 @@ html[data-theme] .baseFrameChoice[aria-pressed=true]{border-color:var(--lilac);b
 /* Avatar portraits are intentionally independent of the chosen frame.
  * Transparent animated WebP layers are the same verified playback path as Gold frames. */
 .framedAvatar .avatarMotion{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;border-radius:50%;overflow:hidden;background:transparent}
-.avatarMotion[data-avatar-motion="14"]{--avatar-motion:url(assets/avatar-motion-dragon-bloom.webp)}
-.avatarMotion[data-avatar-motion="15"]{--avatar-motion:url(assets/avatar-motion-phoenix-bloom.webp)}
-.avatarMotion[data-avatar-motion="16"]{--avatar-motion:url(assets/avatar-motion-dynasty-bloom.webp)}
-.avatarMotion[data-avatar-motion="17"]{--avatar-motion:url(assets/avatar-motion-cinema-bloom.webp)}
+.avatarMotion[data-avatar-motion="14"]{--avatar-motion:url(assets/avatar-motion-dragon-refined.webp)}
+.avatarMotion[data-avatar-motion="15"]{--avatar-motion:url(assets/avatar-motion-phoenix-refined.webp)}
+.avatarMotion[data-avatar-motion="16"]{--avatar-motion:url(assets/avatar-motion-dynasty-refined.webp)}
+.avatarMotion[data-avatar-motion="17"]{--avatar-motion:url(assets/avatar-motion-cinema-refined.webp)}
 .framedAvatar .avatarMotion[data-motion-visible]{background-image:var(--avatar-motion,none);background-position:center;background-size:100% 100%;background-repeat:no-repeat}
 @media(prefers-reduced-motion:reduce){.avatarMotion{display:none!important;background-image:none!important}}
 .avatarCollectionHead,.avatarTierHead{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
@@ -151,10 +151,10 @@ html[data-theme] .baseFrameChoice[aria-pressed=true]{border-color:var(--lilac);b
 @media(max-width:780px){.avatarCollectionGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.avatarCollectCard .framedAvatar{width:clamp(79px,25vw,113px)}.avatarCollectCard{border-radius:15px;padding:13px 8px}.avatarFittingArt{min-height:235px}}
 
 /* GOLD aura is visible at avatar size, softly separated from the static portrait. */
-.framedAvatar[data-ring="0"]:has(>.avatarMotion[data-avatar-motion="14"]){--avatar-aura:rgb(40 234 154 / .63)}
-.framedAvatar[data-ring="0"]:has(>.avatarMotion[data-avatar-motion="15"]){--avatar-aura:rgb(255 104 48 / .64)}
-.framedAvatar[data-ring="0"]:has(>.avatarMotion[data-avatar-motion="16"]){--avatar-aura:rgb(113 171 255 / .70)}
-.framedAvatar[data-ring="0"]:has(>.avatarMotion[data-avatar-motion="17"]){--avatar-aura:rgb(192 138 250 / .67)}
-.framedAvatar[data-ring="0"]:has(>.avatarMotion[data-motion-visible]){box-shadow:0 0 0 1px var(--avatar-aura),0 0 10px var(--avatar-aura),0 0 24px color-mix(in srgb,var(--avatar-aura) 63%,transparent)}
+.framedAvatar[data-ring="0"]:has(>.avatarMotion[data-avatar-motion="14"]){--avatar-aura:rgb(40 234 154 / .47)}
+.framedAvatar[data-ring="0"]:has(>.avatarMotion[data-avatar-motion="15"]){--avatar-aura:rgb(255 104 48 / .48)}
+.framedAvatar[data-ring="0"]:has(>.avatarMotion[data-avatar-motion="16"]){--avatar-aura:rgb(113 171 255 / .53)}
+.framedAvatar[data-ring="0"]:has(>.avatarMotion[data-avatar-motion="17"]){--avatar-aura:rgb(192 138 250 / .51)}
+.framedAvatar[data-ring="0"]:has(>.avatarMotion[data-motion-visible]){box-shadow:0 0 0 1px var(--avatar-aura),0 0 9px var(--avatar-aura),0 0 22px color-mix(in srgb,var(--avatar-aura) 63%,transparent)}
 .avatarFittingArt:has(.framedAvatar[data-ring="0"]){min-height:230px}
 .avatarFittingArt .framedAvatar[data-ring="0"]{width:clamp(145px,19vw,210px)}

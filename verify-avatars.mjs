@@ -52,6 +52,6 @@ for(const a of app.avatarCollection){
  const buf=read('public/'+app.portraits[a.id]);assert.equal(buf.toString('ascii',8,12),'WEBP');assert.ok(buf.length<130000);
 }
 for(const name of ['dragon','phoenix','dynasty','cinema']){
- const buf=read('public/assets/avatar-motion-'+name+'-bloom.webp');assert.ok(buf.includes(Buffer.from('ANIM'))&&buf.includes(Buffer.from('ANMF'))&&buf.includes(Buffer.from('ALPH')));assert.ok(buf.length<2200000);
+ const buf=read('public/assets/avatar-motion-'+name+'-refined.webp');assert.ok(buf.includes(Buffer.from('ANIM'))&&buf.includes(Buffer.from('ANMF'))&&buf.includes(Buffer.from('ALPH')));assert.ok(buf.length<2200000);
 }
 console.log('OK: 12 new portraits, exact unlock boundaries, duplicate-safe progress, earned permanence, local selection, cloud isolation and combined animation layers');
