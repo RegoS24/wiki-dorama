@@ -126,3 +126,7 @@ html[data-theme] #threadFilters select[hidden]{display:none}
 .actorScoreStars button.selected,.actorScoreStars button:hover:not(:disabled){color:#d9aa48;border-color:#d9aa48;background:var(--wash)}
 .actorScoreStars button:disabled{opacity:.55;cursor:default}
 @media(max-width:540px){.discussionLogin{grid-template-columns:30px minmax(0,1fr) auto;gap:7px}.discussionLogin>svg{width:30px;height:30px;padding:6px}.discussionLogin b{font-size:.8rem}.discussionLogin p{font-size:.7rem}.discussionByline .framedAvatar,.discussionComposeHead .framedAvatar{width:32px;height:32px}.actorScoreStars button{width:33px;height:33px}.actorRatingCard{padding:10px}.actorScoreActions{align-items:flex-start}}
+/* The login CTA must not inherit the fixed width and font of the star buttons. */
+html[data-theme] #stars button[data-member]{width:auto;min-width:0;min-height:32px;padding:6px 10px;flex:0 0 auto;white-space:nowrap;overflow-wrap:normal;color:var(--lilac);font:800 .78rem/1.35 Manrope,sans-serif;border:1px solid var(--stroke);border-radius:8px}
+html[data-theme] #stars button[data-member]:hover{background:var(--wash);color:var(--ink)}
+html[data-theme] #stars{flex-wrap:wrap;align-items:center}
