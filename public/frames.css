@@ -81,14 +81,15 @@ html[data-theme] .baseFrameChoice[aria-pressed=true]{border-color:var(--lilac);b
 
 /* Premium rarity collection in four distinct gem colors. Existing 0–7 artwork is untouched. */
 
-.framedAvatar[data-ring="8"]{--ring-art:url(assets/frame-royal-hd-dragon.webp);--ring-glow:#2FDCAD4A}
-.framedAvatar[data-ring="9"]{--ring-art:url(assets/frame-royal-hd-phoenix.webp);--ring-glow:#FF573B42}
-.framedAvatar[data-ring="10"]{--ring-art:url(assets/frame-royal-hd-celestial.webp);--ring-glow:#8089F54D}
-.framedAvatar[data-ring="11"]{--ring-art:url(assets/frame-royal-hd-cinema.webp);--ring-glow:#D8C6F247}
+.framedAvatar[data-ring="8"]{--ring-art:url(assets/frame-royal-hd-dragon.webp);--ring-glow:#2FDCAD4A;--premium-motion:url(assets/frame-motion-dragon.webp)}
+.framedAvatar[data-ring="9"]{--ring-art:url(assets/frame-royal-hd-phoenix.webp);--ring-glow:#FF573B42;--premium-motion:url(assets/frame-motion-phoenix.webp)}
+.framedAvatar[data-ring="10"]{--ring-art:url(assets/frame-royal-hd-celestial.webp);--ring-glow:#8089F54D;--premium-motion:url(assets/frame-motion-celestial.webp)}
+.framedAvatar[data-ring="11"]{--ring-art:url(assets/frame-royal-hd-cinema.webp);--ring-glow:#D8C6F247;--premium-motion:url(assets/frame-motion-cinema.webp)}
 .framedAvatar[data-premium]{--ring-size:158%}
 .framedAvatar[data-premium]:after{filter:drop-shadow(0 1px 3px var(--ring-glow));animation:none}
-.framedAvatar[data-premium] .premiumMotion{position:absolute;display:block;z-index:4;pointer-events:none;left:50%;top:50%;width:var(--ring-size);height:var(--ring-size);aspect-ratio:1;transform:translate(-50%,-50%);background:transparent;overflow:visible}
-@media(prefers-reduced-motion:reduce){.premiumMotion{display:none!important}}
+.framedAvatar[data-premium] .premiumMotion{position:absolute;display:block;z-index:4;pointer-events:none;left:50%;top:50%;width:var(--ring-size);height:var(--ring-size);aspect-ratio:1;transform:translate(-50%,-50%);background:transparent;overflow:visible;border-radius:0!important;box-shadow:none!important}
+.framedAvatar[data-premium] .premiumMotion[data-motion-visible]{background-image:var(--premium-motion,none);background-position:center;background-size:100% 100%;background-repeat:no-repeat}
+@media(prefers-reduced-motion:reduce){.premiumMotion{display:none!important;background-image:none!important}}
 #member .framedAvatar[data-premium],.discussionByline .framedAvatar[data-premium],.discussionComposeHead .framedAvatar[data-premium]{--ring-size:155%}
 .premiumFrameSection{margin-top:24px;padding-top:22px;border-top:1px solid var(--stroke)}
 .premiumFrameHead{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin:0 0 14px}

@@ -109,46 +109,32 @@ for(const [offset,name] of ['dragon','phoenix','celestial','cinema'].entries()){
  assert.ok(img.length<180000);
 }
 assert.match(frameCss,/\.premiumMotion\{position:absolute/);
-for(const effect of ['jade','flames','constellation','lens'])assert.ok(js('frames').includes('function '+effect+'('));
 assert.match(frameCss,/prefers-reduced-motion:reduce\)\{\.premiumMotion\{display:none!important/);
-console.log('OK: four generated transparent Gold assets with independent masked motion and reduced-motion support');
-
-assert.match(js('frames'),/globalCompositeOperation='destination-in'/);
-assert.match(js('frames'),/IntersectionObserver/);
-assert.match(js('frames'),/document.hidden/);
-assert.match(frameCss,/prefers-reduced-motion:reduce\)\{\.premiumMotion\{display:none!important/);
-console.log('OK: motion canvas only on premium frames and motion preferences respected');
-
-// Exercise the actual compositor with a deterministic 2D canvas recorder.
-const animationSource=js('frames').slice(js('frames').indexOf('// Premium motion compositor.'));
-let nextFrame=null,intersection,mutation,reduced=false,hidden=false;
-const listeners={},motionToggles=[],canvases=[];
-const makeCtx=()=>{const ops={lines:0,colors:0,masked:0,clears:0,clips:0,rotations:0,arcs:0};return {ops,setTransform(){},save(){},restore(){},translate(){},rotate(){ops.rotations++},scale(){},clip(){ops.clips++},closePath(){},arc(){ops.arcs++},clearRect(){ops.clears++},createRadialGradient(){return {addColorStop(){ops.colors++}}},createLinearGradient(){return {addColorStop(){ops.colors++}}},fillRect(){},beginPath(){},moveTo(){},lineTo(){},stroke(){ops.lines++},drawImage(){ops.masked++}}};
-for(let i=8;i<=11;i++){
- const ctx=makeCtx();canvases.push({nodeType:1,isConnected:true,clientWidth:190,width:0,height:0,parentElement:{dataset:{ring:String(i)}},getContext:()=>ctx,ctx});
+assert.doesNotMatch(app.framedAvatar('xyz',8),/<canvas/);
+for(const [i,name] of ['dragon','phoenix','celestial','cinema'].entries()){
+ const file='frame-motion-'+name+'.webp',buf=readFileSync('public/assets/'+file);
+ assert.match(frameCss,new RegExp('--premium-motion:url\\(assets/'+file.replace('.','\\.')+'\\)'));
+ assert.equal(buf.toString('ascii',8,12),'WEBP');
+ assert.ok(buf.includes(Buffer.from('ANIM'))&&buf.includes(Buffer.from('ANMF')),'Missing animation '+name);
+ assert.ok(buf.includes(Buffer.from('ALPH'))||buf.includes(Buffer.from('VP8L')),'Missing alpha '+name);
+ assert.ok(buf.length<1600000,'Animation too large '+name);
 }
+assert.match(js('frames'),/IntersectionObserver/);
+assert.doesNotMatch(js('frames'),/getContext|desynchronized|requestAnimationFrame/);
+console.log('OK: animated WebP alpha overlays, static art always visible, no hardware canvas surface');
+// Verify actual visibility logic and reduced-motion behavior without graphics hardware.
+const animationSource=js('frames').slice(js('frames').indexOf('// The ornament overlays'));
+let intersection,mutation,hidden=false,reduced=false;
+const handlers={},motionToggles=[],elements=[];
+for(let i=8;i<=11;i++)elements.push({nodeType:1,isConnected:true,active:false,toggleAttribute(k,v){assert.equal(k,'data-motion-visible');this.active=v}});
 class Observer{constructor(cb){intersection=cb}observe(){}unobserve(){}}
 class Mutation{constructor(cb){mutation=cb}observe(){}}
-class LoadedImage{set src(s){this.onload?.()}get src(){return ''}}
-const doc={body:{nodeType:1,matches:()=>false,querySelectorAll:()=>canvases},readyState:'complete',get hidden(){return hidden},addEventListener:(k,fn)=>listeners[k]=fn};
-const win={IntersectionObserver:Observer,requestAnimationFrame:cb=>{nextFrame=cb;return 1},cancelAnimationFrame:()=>{nextFrame=null},devicePixelRatio:2,matchMedia:()=>({get matches(){return reduced},addEventListener:(_,fn)=>motionToggles.push(fn)})};
-runInNewContext(animationSource,{window:win,document:doc,IntersectionObserver:Observer,MutationObserver:Mutation,Image:LoadedImage,getComputedStyle:()=>({backgroundImage:'url("assets/test.webp")'}),Math});
-assert.equal(nextFrame,null);
-intersection(canvases.map(target=>({target,isIntersecting:true})));
-assert.ok(nextFrame);
-for(const ms of [33,67,103,143,183,300,1200,2300,6400,9000]){const now=nextFrame;now(ms)}
-for(const c of canvases){
- assert.equal(c.width,380);assert.equal(c.height,380);
- assert.ok(c.ctx.ops.masked>0,'Artwork alpha mask not applied');
- assert.ok(c.ctx.ops.lines>0,'Technique did not draw crystal glints');assert.ok(c.ctx.ops.clips>0,'Crystal facet clipping missing');
- assert.ok(c.ctx.ops.colors>0);
-}
-assert.ok(canvases[3].ctx.ops.arcs>0,'Film reel must rotate inside a circular clip');
-assert.ok(canvases[3].ctx.ops.masked>canvases[0].ctx.ops.masked,'Film reel should redraw actual source pixels');
-reduced=true;motionToggles[0]();assert.equal(nextFrame,null);
-reduced=false;motionToggles[0]();assert.ok(nextFrame);
-hidden=true;listeners.visibilitychange();assert.equal(nextFrame,null);
-hidden=false;listeners.visibilitychange();assert.ok(nextFrame);
-intersection(canvases.map(target=>({target,isIntersecting:false})));const offFrame=nextFrame;nextFrame=null;offFrame(10000);assert.equal(nextFrame,null);
-canvases[0].isConnected=false;mutation([{addedNodes:[]}]);
-console.log('OK: composited per-theme art masks, moving trails, DPR scaling, visible-only loop, reduced motion and hidden tabs');
+const doc={body:{nodeType:1,matches:()=>false,querySelectorAll:()=>elements},readyState:'complete',get hidden(){return hidden},addEventListener:(k,fn)=>handlers[k]=fn};
+const win={IntersectionObserver:Observer,MutationObserver:Mutation,matchMedia:()=>({get matches(){return reduced},addEventListener:(_,fn)=>motionToggles.push(fn)})};
+runInNewContext(animationSource,{window:win,document:doc,IntersectionObserver:Observer,MutationObserver:Mutation});
+assert.ok(elements.every(e=>!e.active));intersection(elements.map(target=>({target,isIntersecting:true})));assert.ok(elements.every(e=>e.active));
+reduced=true;motionToggles[0]();assert.ok(elements.every(e=>!e.active));reduced=false;motionToggles[0]();assert.ok(elements.every(e=>e.active));
+hidden=true;handlers.visibilitychange();assert.ok(elements.every(e=>!e.active));hidden=false;handlers.visibilitychange();assert.ok(elements.every(e=>e.active));
+intersection(elements.map(target=>({target,isIntersecting:false})));assert.ok(elements.every(e=>!e.active));
+elements[0].isConnected=false;mutation([{addedNodes:[]}]);
+console.log('OK: visibility-gated image playback, hidden tab and reduced motion');
