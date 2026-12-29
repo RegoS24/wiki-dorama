@@ -143,3 +143,9 @@ html[data-theme] .dashToggle{display:flex;align-items:center;justify-content:spa
  .dashAwardLead button{min-height:42px}
 }
 @media(max-width:365px){.dashNavButton b{font-size:9px}.dashNavButton svg{width:18px;height:18px}.dashStat strong{font-size:18px}.dashStat small{font-size:10px}.dashStat .dashIcon{width:28px;height:28px}.dashStat .dashIcon svg{width:17px;height:17px}}
+
+.dashGenreList{display:flex;flex-wrap:wrap;gap:8px}
+html[data-theme] .dashGenreList button{padding:9px 13px;min-height:40px;border-radius:20px;background:var(--wash);color:var(--ink);border:1px solid var(--stroke);font-size:13px;font-weight:650}
+html[data-theme] .dashGenreList button[aria-pressed=true]{background:var(--accent-bg);color:var(--accent-ink);border-color:var(--accent-bg)}
+.dashMusic{display:grid;align-items:center;padding:0 12px;border:1px solid var(--stroke);border-radius:14px;background:var(--wash)}
+.dashMusic button{min-height:56px;color:var(--ink)}

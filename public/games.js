@@ -83,7 +83,7 @@ const profileNav=[
  ['appearance','Оформление','glint','Твой стиль'],
  ['settings','Настройки','tune','Аккаунт и просмотр']
 ];
-const profileTitles={overview:'Твой киномир',library:'Мои дорамы',rewards:'Награды и достижения',appearance:'Оформление профиля',settings:'Настройки'};
+const profileTitles={overview:'Обзор профиля',library:'Мои дорамы',rewards:'Награды и достижения',appearance:'Оформление профиля',settings:'Настройки'};
 const sectionHead=(title,desc='',action='')=>`<div class="dashHead"><div><h2>${title}</h2>${desc?'<p>'+desc+'</p>':''}</div>${action}</div>`;
 const profileCard=(title,desc,action,ico)=>`<button class="dashShortcut" ${action}><span class="dashIcon">${icon(ico)}</span><span><b>${title}</b><small>${desc}</small></span><i aria-hidden="true">›</i></button>`;
 function profileStats(){
@@ -107,7 +107,7 @@ function profileOverview(){
  <section class="dashPanel dashNextReward">${sectionHead('Ближайшая награда','')}
  ${next?`<div class="dashRewardPreview">${framePreview(nextReward)}<div><b>${next.name}</b><small>${next.task}</small>${frameStatus(nextReward,true)}</div></div><button class="link" data-try-frame="${nextReward}">Посмотреть задание ›</button>`:'<p>Все четыре коллекционные рамки получены!</p>'}
  <button class="link" data-nav="profile-rewards">Все награды ›</button></section></aside>
- </div><section class="dashPanel">${sectionHead('Твой киномир','Персональные инструменты и активности')}<div class="dashShortcuts">${profileCard('Дорамный паспорт','Карта просмотренных стран','data-map','layers')}${profileCard('Мой год в дорамах','Персональная статистика','data-year','star')}${profileCard('Дорамометр','Найди историю на вечер','data-quiz','glint')}${profileCard('Календарь','Премьеры и новые серии','data-calendar','sets')}</div></section>`;
+ </div><section class="dashPanel">${sectionHead('Твой киномир','Персональные инструменты и активности')}<div class="dashShortcuts">${profileCard('Дорамный паспорт','Карта просмотренных стран','data-map','layers')}${profileCard('Мой год в дорамах','Персональная статистика','data-year','star')}${profileCard('Дорамометр','Найди историю на вечер','data-quiz','glint')}${profileCard('Календарь','Премьеры и новые серии','data-calendar','sets')}${profileCard('Для двоих','Совпадение вкусов','data-match','heart')}${profileCard('Колесо судьбы','Случайная дорама','data-fate','glint')}${profileCard('Кто ты в дораме?','Тест на персонажа','data-character','user')}${festival()?'<div class="dashMusic">'+musicButton()+'</div>':''}</div></section>`;
 }
 function profileLibrary(){
  const counts=[1,2,3,4].map(state=>visible().filter(d=>progress(d).state===state).length);
@@ -140,7 +140,8 @@ function profileSettings(){
  return `<div class="dashTwo"><section class="dashPanel">${sectionHead('Аккаунт и безопасность','Вход, облачная синхронизация и связанные аккаунты')}
  ${!active&&!loginBusy?providerButtons():''}${profileAccess()}
  ${(account||connection())&&!loginBusy?'<button class="secondary" data-account="logout">Выйти из аккаунта</button>':''}
- </section><section class="dashPanel">${sectionHead('Личные данные','Имя, описание и приватность')}<div class="dashShortcuts dashSingle">${profileCard(active?'Редактировать профиль':'Создать профиль','Имя, аватар и описание','data-account="device"','edit')}${profileCard('Интересы','Любимые жанры для рекомендаций','data-account="device" data-initial-part="1"','heart')}${personalMode()?'':profileCard('Публичный профиль','Управление публикацией подборок','data-privacy','share')}</div></section></div>
+ </section><section class="dashPanel">${sectionHead('Личные данные','Имя, описание и приватность')}<div class="dashShortcuts dashSingle">${profileCard(active?'Редактировать профиль':'Создать профиль','Имя, аватар и описание','data-account="device"','edit')}${personalMode()?'':profileCard('Публичный профиль','Управление публикацией подборок','data-privacy','share')}</div></section></div>
+ <section class="dashPanel">${sectionHead('Любимые жанры','Выбор сразу влияет на персональные рекомендации.')}<div class="dashGenreList">${genres.map(g=>`<button data-profile-genre="${esc(g)}" aria-pressed="${preferences().includes(g)}">${esc(g)}</button>`).join('')}</div></section>
  <section class="dashPanel">${sectionHead('Приложение','Тема и воспроизведение')}<div class="dashPreferences">
  <div><h3>Тема сайта</h3><div class="dashChoice">${[['auto','Системная'],['light','Светлая'],['dark','Тёмная']].map(([value,label])=>`<button data-profile-theme="${value}" aria-pressed="${me.theme===value}">${label}</button>`).join('')}</div></div>
  <div><h3>Воспроизведение и эффекты</h3>${[['auto','Следующая серия автоматически',me.auto],['rotate','Автосмена баннеров',!paused],...(festival()?[['snow','Снег на главной',snow]]:[])].map(([key,label,on])=>`<button class="dashToggle" data-profile-pref="${key}" aria-pressed="${!!on}"><span>${label}</span><i aria-hidden="true"></i></button>`).join('')}</div></div><div class="dashShortcuts">${profileCard('Помощница Вики','Внешность и расположение','data-look','user')}${!fileEdition?profileCard('Проверить подключение','Диагностика сервиса','data-health','info'):''}</div></section>
@@ -210,6 +211,7 @@ document.addEventListener('click',async e=>{
  const a=b.dataset;
  if('theme'in a){me.theme=document.documentElement.dataset.theme==='dark'?'light':'dark';paintTheme();saveMe();if(page==='profile')drawList()}
  if(a.tab&&[1,2,3,4,5].includes(+a.tab)){tabState=+a.tab;drawList()}
+ if(a.profileGenre&&genres.includes(a.profileGenre)){me.genres=preferences().includes(a.profileGenre)?preferences().filter(g=>g!==a.profileGenre):[...preferences(),a.profileGenre];saveMe();drawList()}
  if(['auto','light','dark'].includes(a.profileTheme)){me.theme=a.profileTheme;paintTheme();saveMe();drawList()}
  if(['auto','rotate','snow'].includes(a.profilePref)){
   if(a.profilePref==='auto')me.auto=!me.auto;

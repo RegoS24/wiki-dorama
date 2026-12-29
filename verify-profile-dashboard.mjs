@@ -10,6 +10,7 @@ let page='profile',activeSet=null,me={history:{},finished:[],seconds:0,coins:12,
 let tabState=1,paused=false,snow=true,account=null,loginBusy=false,editor=false,vk=false,localEdition=false,ownerSite=false,fileEdition=false;
 let auth={person:''},saved=new Set(),films=[{id:1,title:'Гоблин',year:2016,genre:'Фэнтези'},{id:2,title:'Первый мороз',year:2025,genre:'Драма'}];
 let rewardIds=[4,5,6,7],avatarFrames=[{name:'Без рамки'},null,null,null,...[1,3,2,5].map((goal,i)=>({name:'Награда '+i,goal,task:'Задание',count:()=>0}))],covers=['a','b','c','winter'],looks=['По сезону'];
+const genres=['Романтика','Драма'];const preferences=()=>[];const musicButton=()=>'<button>Зимняя музыка</button>';
 const statusNames=['Без статуса','Смотрю','В планах','Просмотрено','Брошено'];
 const visible=()=>films,progress=d=>me.history[d.id]||{},byTime=(a,b)=>progress(b).stamp-progress(a).stamp,level=()=>1;
 const icon=k=>'['+k+']',esc=s=>s,fox=()=>'<img alt="Вики">',resetDay=()=>{},signedIn=()=>!!account,connection=()=>null;
