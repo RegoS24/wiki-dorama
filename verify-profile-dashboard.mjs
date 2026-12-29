@@ -41,3 +41,8 @@ console.log('OK: five profile routes, empty and populated overview, library stat
 
 assert.doesNotMatch(read("public/profile-dashboard.css","utf8"),/body:has\(\.rewardHub\)>header/);
 assert.match(read("public/winter-theme.css","utf8"),/body>header \.brand\{flex-shrink:0\}/);
+
+assert.doesNotMatch(read("public/profile-dashboard.css","utf8"),/:has\(\.rewardHub\)\s+\.identityHero/);
+
+const actualHeader=clip(js("viewer"),"function profileHeader(){","function profileAccess(){");
+assert.doesNotMatch(actualHeader,/profileSection/);

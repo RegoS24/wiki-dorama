@@ -179,10 +179,10 @@ function profileHeader(){
  ${framedAvatar(active?`<img class="avatar" referrerpolicy="no-referrer" alt="" src="${esc(photoUrl())}">`:fox())}
  <div><small class="profileType">${esc(badge)}</small><h2>${esc(title)}</h2>${bio?'<p>'+esc(bio)+'</p>':''}</div></div>
  <div class="welcomeActions">
- ${loginBusy?'<span>Проверяем вход…</span>':!active&&profileSection==='overview'?providerButtons():''}
- <div class="actionLine">${profileSection==='settings'?'':active||profileSection==='overview'?'<button '+(loginBusy?'disabled':'')+' class="'+(active||fileEdition?'primary':'link')+'" data-account="device">'+icon('edit')+(active?'Редактировать профиль':'Создать профиль на устройстве')+'</button>':'<button class="primary" data-nav="profile-settings">'+icon('user')+'Войти или настроить</button>'}
+ ${loginBusy?'<span>Проверяем вход…</span>':!active?providerButtons():''}
+ <div class="actionLine">${'<button '+(loginBusy?'disabled':'')+' class="'+(active||fileEdition?'primary':'link')+'" data-account="device">'+icon('edit')+(active?'Редактировать профиль':'Создать профиль на устройстве')+'</button>'}
  ${devicePerson&&!connection()&&!account&&!fileEdition?'<button class="glass" data-member="signin">Войти</button>':''}
- ${active&&profileSection!=='settings'?'<button class="glass" data-nav="profile-settings">'+icon('tune')+'Настройки</button>':''}</div>
+ ${active?'<button class="glass" data-nav="profile-settings">'+icon('tune')+'Настройки</button>':''}</div>
  ${account?'<small class="profileSync" data-sync-label>'+esc(account.label)+'</small>':active?'<small class="profileSync">Данные на этом устройстве</small>':''}
  </div></div>`;
 }

@@ -3311,6 +3311,163 @@
       "status": "Завершён",
       "id": 1969,
       "poster": "assets/posters/1969.webp"
+    },
+    {
+      "sourceKey": "mbc:2604960",
+      "title": "Дамо: легендарная женщина-детектив",
+      "original": "The Legendary Police Woman",
+      "alias": "다모",
+      "native": "다모",
+      "altTitles": [
+        "Дамо",
+        "Легендарная женщина-полицейский",
+        "Damo"
+      ],
+      "year": 2003,
+      "count": 14,
+      "country": "Южная Корея",
+      "net": "MBC",
+      "networks": [
+        "MBC"
+      ],
+      "genres": [
+        "Исторический",
+        "Романтика",
+        "Боевик",
+        "Драма"
+      ],
+      "plot": "В эпоху Чосон служительница полиции Чхэ Ок расследует дела, недоступные мужчинам. Её смелость привлекает внимание начальника Хванбо Юна и предводителя повстанцев Чан Сон Бэка, а долг вступает в противоречие с чувствами.",
+      "cast": [
+        "Ha Ji Won",
+        "Lee Seo Jin",
+        "Kim Min Joon",
+        "Kwon Oh Joong"
+      ],
+      "source": "https://content.mbc.co.kr/program/drama/2604960_64285.html",
+      "posterSource": "https://content.mbc.co.kr/program/drama/2604960_64284.html",
+      "posterCredit": "MBC Global Media · официальный промопостер",
+      "posterOriginal": "https://content.mbc.co.kr/program/drama/__icsFiles/afieldfile/2015/05/22/300x400_18.jpg",
+      "status": "Завершён",
+      "sources": [],
+      "id": 1970,
+      "poster": "assets/posters/1970.webp"
+    },
+    {
+      "sourceKey": "mbc:2604662",
+      "title": "Особенная жизнь",
+      "original": "Special of My Life",
+      "alias": "내 인생의 스페셜",
+      "native": "내 인생의 스페셜",
+      "altTitles": [
+        "Особенный момент моей жизни",
+        "The Special of My Life"
+      ],
+      "year": 2006,
+      "count": 8,
+      "country": "Южная Корея",
+      "net": "MBC",
+      "networks": [
+        "MBC"
+      ],
+      "genres": [
+        "Комедия",
+        "Драма",
+        "Криминал"
+      ],
+      "plot": "Три бывших школьных друга, полицейский, гангстер и адвокат, каждый переживают личный кризис. Они объединяются ради своих целей, но неожиданно сталкиваются с несправедливостью окружающего мира и пересматривают прежние представления о жизни.",
+      "cast": [
+        "Kim Seung Woo",
+        "Myung Se Bin",
+        "Sung Ji Ru",
+        "Shin Sung Woo"
+      ],
+      "source": "https://content.mbc.co.kr/program/drama/2604662_64285.html",
+      "posterSource": "https://content.mbc.co.kr/program/drama/2604662_64284.html",
+      "posterCredit": "MBC Global Media · официальный промопостер",
+      "posterOriginal": "https://content.mbc.co.kr/program/drama/__icsFiles/afieldfile/2015/05/21/GOODS1_1364317425.jpg",
+      "status": "Завершён",
+      "sources": [
+        "https://content.mbc.co.kr/english/drama/06/1670468_56065.html"
+      ],
+      "id": 1971,
+      "poster": "assets/posters/1971.webp"
+    },
+    {
+      "sourceKey": "mbc:2604673",
+      "title": "Один прекрасный день",
+      "original": "One Fine Day",
+      "alias": "어느 멋진 날",
+      "native": "어느 멋진 날",
+      "altTitles": [
+        "Однажды прекрасным днём"
+      ],
+      "year": 2006,
+      "count": 16,
+      "country": "Южная Корея",
+      "net": "MBC",
+      "networks": [
+        "MBC"
+      ],
+      "genres": [
+        "Романтика",
+        "Драма"
+      ],
+      "plot": "Сотрудница океанариума Ханыль спустя пятнадцать лет вновь встречает Гона, с которым выросла в детстве. Вновь обретённая близость, тайны прошлого и чувства других людей заставляют их искать собственный путь.",
+      "cast": [
+        "Кон Ю",
+        "Sung Yu Ri",
+        "Namkoong Min",
+        "Lee Yun Hee"
+      ],
+      "source": "https://content.mbc.co.kr/program/drama/2604673_64285.html",
+      "posterSource": "https://content.mbc.co.kr/program/drama/2604673_64284.html",
+      "posterCredit": "MBC Global Media · официальный промопостер",
+      "posterOriginal": "https://content.mbc.co.kr/program/drama/__icsFiles/afieldfile/2015/05/21/2337778.jpg",
+      "status": "Завершён",
+      "sources": [
+        "https://content.mbc.co.kr/english/drama/06/1670489_56065.html"
+      ],
+      "id": 1972,
+      "poster": "assets/posters/1972.webp"
+    },
+    {
+      "sourceKey": "mbc:2604672",
+      "title": "Фейерверк",
+      "original": "Fireworks",
+      "alias": "불꽃놀이",
+      "native": "불꽃놀이",
+      "altTitles": [
+        "Фейерверки"
+      ],
+      "year": 2006,
+      "count": 17,
+      "country": "Южная Корея",
+      "net": "MBC",
+      "networks": [
+        "MBC"
+      ],
+      "genres": [
+        "Романтика",
+        "Комедия",
+        "Драма"
+      ],
+      "plot": "Нара после расставания с давним возлюбленным устраивается в косметическую компанию, где работает её соперница. Там она знакомится с Инджэ, сыном руководительницы компании. Поначалу они постоянно спорят, но совместная работа постепенно меняет их отношения.",
+      "cast": [
+        "Han Chae Young",
+        "Kang Ji Hwan",
+        "Park Eun Hye",
+        "Yoon Sang Hyun"
+      ],
+      "source": "https://content.mbc.co.kr/program/drama/2604672_64285.html",
+      "posterSource": "https://content.mbc.co.kr/program/drama/2604672_64284.html",
+      "posterCredit": "MBC Global Media · официальный промопостер",
+      "posterOriginal": "https://content.mbc.co.kr/program/drama/__icsFiles/afieldfile/2015/05/21/photo19224.jpg",
+      "status": "Завершён",
+      "sources": [
+        "https://content.mbc.co.kr/english/drama/06/1670481_56065.html"
+      ],
+      "id": 1973,
+      "poster": "assets/posters/1973.webp"
     }
   ],
   "actors": [
@@ -3467,6 +3624,66 @@
         "https://content.mbc.co.kr/program/drama/2604688_64285.html"
       ],
       "image": "assets/actor-hwanhee-expansion.webp"
+    },
+    {
+      "name": "Kwon Oh Joong",
+      "english": "Kwon Oh Joong",
+      "native": "권오중",
+      "birth": "1971-11-24",
+      "birthplace": "Сеул, Южная Корея",
+      "biography": "Южнокорейский актёр Квон О Джун. Работает в кино и на телевидении с 1990-х годов. Сыграл полицейского Ли Вон Хэ в исторической дораме MBC «Дамо» (2003), а также Пон Джу в сериале Gourmet.",
+      "photoSource": "https://commons.wikimedia.org/wiki/File:Kwon_Oh-joong_in_December_2018.png",
+      "author": "NewsInStar (뉴스인스타)",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "sources": [
+        "https://www.viki.com/celebrities/14658pr-kwon-oh-joong",
+        "https://www.wikidata.org/wiki/Q6771096",
+        "https://content.mbc.co.kr/program/drama/2604960_64284.html"
+      ],
+      "photoOriginal": "https://upload.wikimedia.org/wikipedia/commons/c/c0/Kwon_Oh-joong_in_December_2018.png",
+      "photoChanges": "Уменьшение размера и перекодирование в WebP.",
+      "image": "assets/actor-kwonohjoong-expansion.webp"
+    },
+    {
+      "name": "Sung Yu Ri",
+      "english": "Sung Yu Ri",
+      "native": "성유리",
+      "birth": "1981-03-03",
+      "birthplace": "Тюбинген, Германия",
+      "biography": "Южнокорейская певица и актриса Сон Ю Ри. В 1998 году дебютировала в группе Fin.K.L, а затем начала актёрскую карьеру. Сыграла Ха Ныль в «Один прекрасный день» (2006); среди других работ — «Снежная королева» и «Хон Гиль Дон».",
+      "photoSource": "https://commons.wikimedia.org/wiki/File:191130_%EC%84%B1%EC%9C%A0%EB%A6%AC.png",
+      "author": "뉴스인스타 (NewsInStar)",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "sources": [
+        "https://www.viki.com/celebrities/13890pr-sung-yu-ri",
+        "https://www.wikidata.org/wiki/Q487560",
+        "https://content.mbc.co.kr/program/drama/2604673_64284.html"
+      ],
+      "photoOriginal": "https://upload.wikimedia.org/wikipedia/commons/5/5f/191130_%EC%84%B1%EC%9C%A0%EB%A6%AC.png",
+      "photoChanges": "Уменьшение размера и перекодирование в WebP.",
+      "image": "assets/actor-sungyuri-expansion.webp"
+    },
+    {
+      "name": "Park Eun Hye",
+      "english": "Park Eun Hye",
+      "native": "박은혜",
+      "birth": "1978-02-21",
+      "birthplace": "Южная Корея",
+      "biography": "Южнокорейская актриса Пак Ын Хе. Стала известна благодаря исторической дораме «Жемчужина дворца» (2003). В «Фейерверке» (2006) исполнила роль Чха Ми Рэ; также снималась в «Ли Сан» и «Алхимии душ».",
+      "photoSource": "https://commons.wikimedia.org/wiki/File:Park_Eun-hye_(actress,_born_1978)_from_acrofan.jpg",
+      "author": "ACROFAN",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "sources": [
+        "https://www.viki.com/celebrities/14002pr-park-eun-hye",
+        "https://cine21.com/db/person/info/?person_id=7948",
+        "https://content.mbc.co.kr/program/drama/2604672_64284.html"
+      ],
+      "photoOriginal": "https://upload.wikimedia.org/wikipedia/commons/a/a2/Park_Eun-hye_(actress,_born_1978)_from_acrofan.jpg",
+      "photoChanges": "Уменьшение размера и перекодирование в WebP; производная сохраняет CC BY-SA 3.0.",
+      "image": "assets/actor-parkeunhye-expansion.webp"
     }
   ],
   "runs": [
@@ -4450,6 +4667,269 @@
         "years": "2004–2006",
         "next": "Проверить отложенные 36 карточек и остальные выпуски архива 2003–2006; уточнить лицензированные фото для новых актёров."
       }
+    },
+    {
+      "date": "2026-12-29T16:50:43.141Z",
+      "newTitleIds": [
+        1970,
+        1971,
+        1972,
+        1973
+      ],
+      "newActors": [
+        "Kwon Oh Joong",
+        "Sung Yu Ri",
+        "Park Eun Hye"
+      ],
+      "skipped": [
+        "90 Days, Time to Love",
+        "Over the Rainbow",
+        "Ireland"
+      ],
+      "pending": [
+        {
+          "title": "Заманчивый роман",
+          "reason": "Из предыдущей очереди: нет подтверждённого официального постера",
+          "source": "https://enews.imbc.com/News/RetrieveNewsInfo/529068"
+        },
+        {
+          "title": "Я согласна, я согласен (I Do, I Do)",
+          "reason": "Не найден достоверный портрет с открытой лицензией для Park Gun-hyung (박건형), не путать с Park Geun-hyung.",
+          "source": "https://content.mbc.co.kr/program/drama/2599365_64285.html"
+        },
+        {
+          "title": "Скучаю по тебе (Missing You)",
+          "reason": "Не найден лицензированный портрет Jang Mi-in-ae",
+          "source": "https://content.mbc.co.kr/english/drama/12/2127351_56102.html"
+        },
+        {
+          "title": "Возможно, любовь (Maybe Love)",
+          "reason": "Не все ведущие актёры имеют подтверждённые лицензированные портреты",
+          "source": "https://content.mbc.co.kr/english/drama/12/2115844_56102.html"
+        },
+        {
+          "title": "Моя прекрасная Ким Сам Сун",
+          "source": "https://content.mbc.co.kr/program/drama/2604818_64285.html",
+          "reason": "У найденного промофото нет названия сериала; требуется подтверждённый официальный постер."
+        },
+        {
+          "title": "Все говорят кимчи",
+          "source": "https://content.mbc.co.kr/program/drama/2591225_64284.html",
+          "reason": "Нужно проверить личность Ким Джи Ён и портреты Kim Ho Jin, Cha Hyun Jung и Won Ki Joon."
+        },
+        {
+          "title": "Полуночное солнце Апкучжона",
+          "source": "https://content.mbc.co.kr/program/drama/2591237_64284.html",
+          "reason": "Не подтверждены портреты Baek Ok Dam и Song Won Geun."
+        },
+        {
+          "title": "Исполни желание",
+          "source": "https://content.mbc.co.kr/program/drama/2591099_64284.html",
+          "reason": "Не подтверждён портрет Yoo Ho Rin."
+        },
+        {
+          "title": "Мамин сад",
+          "source": "https://content.mbc.co.kr/program/drama/2591050_64284.html",
+          "reason": "Нет подтверждённого портрета Go Se Won."
+        },
+        {
+          "title": "Сияющий роман",
+          "source": "https://content.mbc.co.kr/program/drama/2591046_64284.html",
+          "reason": "Нет подтверждённых портретов Lee Jin и Kwak Ji Min."
+        },
+        {
+          "title": "Не заставляй её плакать",
+          "source": "https://content.mbc.co.kr/program/drama/2590758_64284.html",
+          "reason": "Портрет Song Chang Eui подтверждён и опубликован; нужен лицензированный портрет Oh Dae Gyu."
+        },
+        {
+          "title": "Дочь, похожая на тебя",
+          "source": "https://content.mbc.co.kr/program/drama/2603484_64284.html",
+          "reason": "Не подтверждён портрет Kang Gyeong Jun и соответствие одноимённых актёров."
+        },
+        {
+          "title": "Моя мама",
+          "source": "https://content.mbc.co.kr/program/drama/2666693_64284.html",
+          "reason": "Нет подтверждённых фото Kim Seok Hun и Choi Ye Seul."
+        },
+        {
+          "title": "Великие жёны",
+          "source": "https://content.mbc.co.kr/program/drama/2623274_64284.html",
+          "reason": "Не подтверждены фото Hwang Dong Joo и точные личности одноимённых актёров."
+        },
+        {
+          "title": "Обратный поток",
+          "source": "https://content.mbc.co.kr/program/drama/3136866_64285.html",
+          "reason": "Не подтверждены лицензированные портреты Lee Jae-hwang и Kim Hae-in."
+        },
+        {
+          "title": "Враги из прошлого",
+          "source": "https://content.mbc.co.kr/program/drama/3137584_64285.html",
+          "reason": "Нужны портреты Gu Won и Koh Na-yeon, уточнить финальное число серий."
+        },
+        {
+          "title": "Золотой мешочек",
+          "source": "https://content.mbc.co.kr/program/drama/2925230_64285.html",
+          "reason": "Не подтверждены точные личности Kim Ji-han, Lee Sun-ho и Sohn Seung-woo."
+        },
+        {
+          "title": "Дарящий счастье",
+          "source": "https://content.mbc.co.kr/program/drama/2919304_64285.html",
+          "reason": "Нужны портреты Ha Yeon-joo и Lee Ha-yul."
+        },
+        {
+          "title": "Тайны и ложь",
+          "source": "https://content.mbc.co.kr/program/drama/3240635_64285.html",
+          "reason": "Портрет Oh Seung Ah подтверждён; остаются Seo Hae-won и Lee Joong-moon."
+        },
+        {
+          "title": "Все виды невесток",
+          "source": "https://content.mbc.co.kr/program/drama/3024887_64284.html",
+          "reason": "Не подтверждены портреты Kang Gyeong Jun и Cha Do Jin."
+        },
+        {
+          "title": "Самая дорогая",
+          "source": "https://content.mbc.co.kr/program/drama/2701663_64285.html",
+          "reason": "Нужны портреты Kang Min Kyung, Jung Chan и Kwak Hee Sung."
+        },
+        {
+          "title": "Плохой вор, хороший вор",
+          "source": "https://content.mbc.co.kr/program/drama/3014732_64285.html",
+          "reason": "Официальный файл постера недоступен через источник. Актёры есть в каталоге; проверить официальный буклет."
+        },
+        {
+          "title": "Плохая любовь",
+          "source": "https://content.mbc.co.kr/program/drama/3468376_64285.html",
+          "reason": "Портрет Oh Seung Ah подтверждён; нужны Lee Sun-ho и Jeon Seung-bin."
+        },
+        {
+          "title": "Хороший ужин",
+          "source": "https://content.mbc.co.kr/program/drama/3541279_64285.html",
+          "reason": "Не найдены лицензионные портреты Kwon Hyuk, Kang Da-hyeon и Cho Han-jun."
+        },
+        {
+          "title": "Второй муж",
+          "source": "https://content.mbc.co.kr/program/drama/3592474_64285.html",
+          "reason": "Подтверждена Oh Seung Ah; нужен Han Ki-woong и точное число финальных серий."
+        },
+        {
+          "title": "Все говорят Кунтари",
+          "source": "https://content.mbc.co.kr/program/drama/3418697_64285.html",
+          "reason": "Нужна точная идентификация Park Si-eun и портреты Kim Ho-jin, Seo Hye-jin, Kang Seok-jung."
+        },
+        {
+          "title": "Моя прекрасная жизнь",
+          "source": "https://content.mbc.co.kr/program/drama/3506851_64284.html",
+          "reason": "Не найден лицензионный портрет Won Ki-joon."
+        },
+        {
+          "title": "Игра ведьм",
+          "source": "https://content.mbc.co.kr/program/drama/3687624_64285.html",
+          "reason": "Нужны подтверждённые портреты Kim Kyu-sun и Lee Hyun-seok."
+        },
+        {
+          "title": "Письмо фаната, пожалуйста",
+          "source": "https://content.mbc.co.kr/program/drama/3700358_64284.html",
+          "reason": "Официальный постер подтверждён; нужен достоверный портрет Shin Yeon-woo, третьей участницы основного состава."
+        },
+        {
+          "title": "Отчаянная госпожа Сон Джу",
+          "source": "https://content.mbc.co.kr/program/drama/3867850_64285.html",
+          "reason": "Не подтверждён портрет Joung Young-sub, остальные три ведущих актёра есть в каталоге."
+        },
+        {
+          "title": "Свиные котлеты",
+          "source": "https://content.mbc.co.kr/program/drama/3832121_64285.html",
+          "reason": "Нет подтверждённого портрета Lee Jun-ok."
+        },
+        {
+          "title": "Женщина, проглотившая солнце",
+          "source": "https://content.mbc.co.kr/english/search.html?q=Revenge&type=genre",
+          "reason": "Не подтверждены портреты Jang Shin-young, Seo Ha-jun и Yoon Ah-jung."
+        },
+        {
+          "title": "Первый мужчина",
+          "source": "https://content.mbc.co.kr/english/search.html?q=Family&type=genre",
+          "reason": "Нужен подтверждённый портрет Kim Min-seol."
+        },
+        {
+          "title": "Любовь вокруг нас (Love is All Around)",
+          "reason": "На странице MBC фото пары без названия; нужен официальный постер и портрет Kang Seok Woo.",
+          "source": "https://content.mbc.co.kr/program/drama/2604948_64285.html"
+        },
+        {
+          "title": "Скажи, что любишь меня (Say You Love Me)",
+          "reason": "Промофото MBC без названия; нужен официальный постер. Все четыре ведущих актёра уже есть.",
+          "source": "https://content.mbc.co.kr/program/drama/2604946_64284.html"
+        },
+        {
+          "title": "Доктор Ккэн (Dr. Gang)",
+          "reason": "Подтверждён официальный постер; нужны достоверные портреты Kim Hak Cheol и Kim Jung Tae для полного состава.",
+          "source": "https://content.mbc.co.kr/program/drama/2604670_64284.html"
+        },
+        {
+          "title": "Снег (Snow Flakes)",
+          "reason": "Промофото MBC без названия; нужен официальный постер.",
+          "source": "https://content.mbc.co.kr/program/drama/2604981_64284.html"
+        },
+        {
+          "title": "Что-то около 1% (2003)",
+          "reason": "Официальный постер подтверждён; нужны лицензированные портреты Kim Jung Hwa и Lee Byung Wook. Ремейк 2016 уже есть.",
+          "source": "https://content.mbc.co.kr/program/drama/2604979_64284.html"
+        },
+        {
+          "title": "Чудесная жизнь (Wonderful Life)",
+          "reason": "Промофото без названия; разные версии количества серий 16/18.",
+          "source": "https://content.mbc.co.kr/program/drama/2604797_64284.html"
+        },
+        {
+          "title": "Женщина, которая хочет замуж (Marry Me)",
+          "reason": "Основное промофото без названия; полный состав требует сверки.",
+          "source": "https://content.mbc.co.kr/program/drama/2604932_64284.html"
+        },
+        {
+          "title": "Сладкий шпион (Sweet Spy)",
+          "reason": "Постер недоступен, нужны Dennis Oh и Lee Joo Hyun.",
+          "source": "https://content.mbc.co.kr/program/drama/2604828_64284.html"
+        },
+        {
+          "title": "Давай поженимся (Let’s Get Married)",
+          "reason": "Постер подтверждён, требуется полный актёрский состав, включая Kang Sung Yeon.",
+          "source": "https://content.mbc.co.kr/program/drama/2604827_64284.html"
+        },
+        {
+          "title": "Суперновичок (Super Rookie)",
+          "reason": "Промофото без названия; архив 20 серий, предварительная брошюра 16.",
+          "source": "https://content.mbc.co.kr/program/drama/2604793_64284.html"
+        },
+        {
+          "title": "Рецепт любви (Recipe of Love)",
+          "reason": "Нужна сверка полного состава и портретов, включая Kim Min.",
+          "source": "https://content.mbc.co.kr/program/drama/2604800_64284.html"
+        },
+        {
+          "title": "Дерзкие женщины (The Daring Sisters)",
+          "reason": "Подтверждён постер, требуются портреты Im Ji Eun, Sa Kang и сверка полного состава.",
+          "source": "https://content.mbc.co.kr/program/drama/2604690_64284.html"
+        },
+        {
+          "title": "Моя любимая сестра (My Beloved Sister)",
+          "reason": "Подтверждён постер, нужны портреты Heo Young Ran и Kang Kyung Joon.",
+          "source": "https://content.mbc.co.kr/program/drama/2604762_64284.html"
+        },
+        {
+          "title": "В поисках Дороти (Finding Dorothy)",
+          "reason": "Подтверждён постер, нужны портреты Kim Young Ho, Park Si Eun, Lee Se Chang и сверка актрисы Seo Ji Su.",
+          "source": "https://content.mbc.co.kr/program/drama/2604675_64284.html"
+        },
+        {
+          "title": "Люблю по-настоящему (Love Truly)",
+          "reason": "Лицензированное фото Ryu Jin найдено, но MBC промофото без названия; нужен постер и сверка 34/36 серий.",
+          "source": "https://content.mbc.co.kr/program/drama/2604669_64284.html"
+        }
+      ],
+      "source": "MBC Global Media archives 2003–2006; licensed Wikimedia Commons actor portraits; Viki cast/identity and Cine21",
+      "cursor": "MBC 2003–2006: Damo, Special of My Life, One Fine Day, Fireworks verified; follow pending cast and posters. Continue 2007 onwards or alternate lawful distributor archive."
     }
   ]
 }

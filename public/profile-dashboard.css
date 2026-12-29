@@ -193,9 +193,6 @@ html[data-theme] .earnedAchievement{background:var(--wash)}
 
 /* Reward hub. The approved frames, portraits and their animation layers remain unchanged. */
 .rewardHub{display:grid;gap:15px;min-width:0}
-html[data-theme] .profileDashboard:has(.rewardHub) .identityHero{min-height:154px;padding:20px 4%;gap:16px}
-.profileDashboard:has(.rewardHub) .identityHero .personLine h2{font-size:clamp(23px,3vw,38px)}
-.profileDashboard:has(.rewardHub) .identityHero .myCover+.personLine :is(.avatar,.mascot){width:clamp(62px,7vw,90px)}
 html[data-theme] .rewardHero{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(270px,1fr);gap:1px;overflow:hidden;border:1px solid var(--stroke);border-radius:24px;background:var(--stroke)}
 html[data-theme] .rewardHeroMain{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(112px,34%);isolation:isolate;min-height:230px;padding:25px 27px;background:radial-gradient(ellipse at 87% 45%,color-mix(in srgb,var(--gold) 13%,var(--panel)),transparent 65%),var(--panel);overflow:hidden}
 .rewardHeroCopy{z-index:1;align-self:center;display:grid;justify-items:start;gap:7px;min-width:0}
@@ -330,10 +327,6 @@ html[data-theme] .rewardFilters button[aria-pressed=true]{background:var(--accen
  .rewardGoalArt{width:62px;height:62px}.rewardGoalArt .framedAvatar{width:40px;height:40px}.rewardGoalArt .framedAvatar[data-ring="0"]{width:54px;height:54px}
 }
 @media(max-width:740px){
- html[data-theme] .profileDashboard:has(.rewardHub) .identityHero{min-height:134px;padding:14px 12px;gap:8px}
- .profileDashboard:has(.rewardHub) .identityHero .personLine p{display:none}
- .profileDashboard:has(.rewardHub) .identityHero .personLine h2{font-size:23px}
- .profileDashboard:has(.rewardHub) .identityHero .myCover+.personLine :is(.avatar,.mascot){width:61px}
  html[data-theme] .rewardHero{grid-template-columns:1fr;border-radius:18px}
  html[data-theme] .rewardHeroMain{min-height:205px;padding:18px 15px!important;grid-template-columns:minmax(0,1fr) minmax(96px,32%)}
  .rewardHeroMain h2{font-size:27px}.rewardHeroMain p{font-size:12px}.rewardHeroCopy>small{font-size:10px}
