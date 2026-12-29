@@ -3665,6 +3665,129 @@
       ],
       "id": 1978,
       "poster": "assets/posters/1978.webp"
+    },
+    {
+      "sourceKey": "mbc:2603135",
+      "title": "Создавая судьбу",
+      "original": "Seeking Love",
+      "alias": "인연 만들기",
+      "native": "인연 만들기",
+      "altTitles": [
+        "Creating Destiny",
+        "В поисках любви"
+      ],
+      "year": 2009,
+      "count": 31,
+      "country": "Южная Корея",
+      "net": "MBC",
+      "networks": [
+        "MBC"
+      ],
+      "genres": [
+        "Романтика",
+        "Комедия",
+        "Семейный"
+      ],
+      "plot": "Юрист Хан Сан Ын выросла в Канаде и собирается выйти замуж за своего американского коллегу Алекса. Отец ставит условие: сначала она должна съездить в Корею и познакомиться с молодым врачом Ким Ё Джуном. Новые знакомые ссорятся с первой встречи, но постепенно учатся понимать друг друга.",
+      "cast": [
+        "Eugene",
+        "Ki Tae Young",
+        "Kang Byul",
+        "Kim Jung Nan",
+        "Клара Ли",
+        "Чон Сок Вон"
+      ],
+      "source": "https://content.mbc.co.kr/program/drama/2603135_64284.html",
+      "posterSource": "https://content.mbc.co.kr/program/drama/2603135_64284.html",
+      "posterCredit": "MBC Global Media · официальный промопостер",
+      "posterOriginal": "https://content.mbc.co.kr/program/drama/__icsFiles/afieldfile/2015/05/19/300x400_18.jpg",
+      "status": "Завершён",
+      "sources": [
+        "https://content.mbc.co.kr/program/drama/2603135_64285.html",
+        "https://content.mbc.co.kr/english/drama/09/1751498_56083.html"
+      ],
+      "id": 1979,
+      "poster": "assets/posters/1979.webp"
+    },
+    {
+      "sourceKey": "mbc:2604518",
+      "title": "Весёлая Мэри",
+      "original": "Merry Mary",
+      "alias": "메리대구 공방전",
+      "native": "메리대구 공방전",
+      "altTitles": [
+        "Merry Daegu Attack and Defense Battle"
+      ],
+      "year": 2007,
+      "count": 16,
+      "country": "Южная Корея",
+      "net": "MBC",
+      "networks": [
+        "MBC"
+      ],
+      "genres": [
+        "Романтика",
+        "Комедия",
+        "Драма"
+      ],
+      "plot": "Хван Мэри мечтает выступать в мюзиклах, а её сосед Кан Дэ Гу пишет приключенческие романы о мастерах боевых искусств. Оба перебиваются случайными заработками, нередко ссорятся, но не отказываются от своих целей. Их отношения заставляют по-новому взглянуть на успех и счастье.",
+      "cast": [
+        "Ji Hyun Woo",
+        "Lee Ha Na",
+        "Wang Bit Na",
+        "Ли Мин У (1976)"
+      ],
+      "source": "https://content.mbc.co.kr/program/drama/2604518_64284.html",
+      "posterSource": "https://content.mbc.co.kr/program/drama/2604518_64284.html",
+      "posterCredit": "MBC Global Media · официальный промопостер",
+      "posterOriginal": "https://content.mbc.co.kr/program/drama/__icsFiles/afieldfile/2015/05/21/2352813.jpg",
+      "status": "Завершён",
+      "sources": [
+        "https://content.mbc.co.kr/english/drama/07/1670535_56071.html",
+        "https://cine21.com/db/person/info/?person_id=5310"
+      ],
+      "id": 1980,
+      "poster": "assets/posters/1980.webp"
+    },
+    {
+      "sourceKey": "mbc:2603105",
+      "title": "Мужчина-Золушка",
+      "original": "Cinderella Man",
+      "alias": "신데렐라 맨",
+      "native": "신데렐라 맨",
+      "altTitles": [
+        "Парень-Золушка"
+      ],
+      "year": 2009,
+      "count": 16,
+      "country": "Южная Корея",
+      "net": "MBC",
+      "networks": [
+        "MBC"
+      ],
+      "genres": [
+        "Романтика",
+        "Драма",
+        "Комедия"
+      ],
+      "plot": "Продавец одежды О Дэ Сан с рынка Тондэмун встречает своего двойника, наследника модной империи Ли Джун Хи. Тот просит Дэ Сана месяц притворяться им, пока сам проходит лечение. Новый статус приводит героя в водоворот семейных интриг и меняет его отношения с начинающим дизайнером Со Ю Джин.",
+      "cast": [
+        "Kwon Sang Woo",
+        "Им Юн А",
+        "Song Chang Eui",
+        "Han Da Gam"
+      ],
+      "source": "https://content.mbc.co.kr/program/drama/2603105_64284.html",
+      "posterSource": "https://content.mbc.co.kr/program/drama/2603105_64284.html",
+      "posterCredit": "MBC Global Media · официальный промопостер",
+      "posterOriginal": "https://content.mbc.co.kr/program/drama/__icsFiles/afieldfile/2015/05/19/300x400_9.jpg",
+      "status": "Завершён",
+      "sources": [
+        "https://content.mbc.co.kr/english/drama/09/1736903_56083.html",
+        "https://content.mbc.co.kr/english/news/1736150_56318.html"
+      ],
+      "id": 1981,
+      "poster": "assets/posters/1981.webp"
     }
   ],
   "actors": [
@@ -3881,6 +4004,66 @@
       "photoOriginal": "https://upload.wikimedia.org/wikipedia/commons/a/a2/Park_Eun-hye_(actress,_born_1978)_from_acrofan.jpg",
       "photoChanges": "Уменьшение размера и перекодирование в WebP; производная сохраняет CC BY-SA 3.0.",
       "image": "assets/actor-parkeunhye-expansion.webp"
+    },
+    {
+      "name": "Ли Мин У (1976)",
+      "english": "Lee Min Woo (1976)",
+      "native": "이민우",
+      "birth": "1976-03-15",
+      "birthplace": "Южная Корея",
+      "biography": "Южнокорейский актёр, начавший карьеру ещё ребёнком. В 1994 году сыграл Ли Мон Рёна в экранизации истории Чхун Хян; также снимался в телесериалах «Кайст» и «Весёлая Мэри», где исполнил роль учителя Сон До Джина. Не следует путать с одноимённым певцом группы Shinhwa.",
+      "photoSource": "https://commons.wikimedia.org/wiki/File:Lee_Min-woo_(actor,_born_1976)_from_acrofan.jpg",
+      "photoOriginal": "https://upload.wikimedia.org/wikipedia/commons/c/c4/Lee_Min-woo_%28actor%2C_born_1976%29_from_acrofan.jpg",
+      "author": "ACROFAN",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "photoChanges": "Конвертация в WebP без изменения изображения",
+      "sources": [
+        "https://cine21.com/db/person/info/?person_id=5310",
+        "https://content.mbc.co.kr/program/drama/2604518_64284.html"
+      ],
+      "image": "assets/actor-leeminwoo1976-expansion.webp"
+    },
+    {
+      "name": "Клара Ли",
+      "english": "Clara Lee",
+      "native": "클라라",
+      "birth": "1986-01-15",
+      "birthplace": "Швейцария",
+      "biography": "Актриса корейского происхождения, родившаяся в Швейцарии. Начала карьеру под именем Ли Сон Мин в сериале 2006 года «Невидимый человек Чхве Чан Су», позднее взяла сценическое имя Клара. Играла в японском историческом фильме «Спроси Рикю» и корейском фильме «Casa Amor: Exclusive for Ladies». Дата рождения приведена по данным Korean Film Council и Cine21.",
+      "photoSource": "https://commons.wikimedia.org/wiki/File:Clara_Lee_in_December_2024.png",
+      "photoOriginal": "https://upload.wikimedia.org/wikipedia/commons/c/c6/Clara_Lee_in_December_2024.png",
+      "author": "K-POPIT 케이팝잇",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "photoChanges": "Масштабирование и конвертация в WebP",
+      "sources": [
+        "https://www.koreanfilm.or.kr/eng/films/index/peopleView.jsp?peopleCd=20133947",
+        "https://host.cine21.com/db/person/info/?href=introduction&person_id=84334",
+        "https://content.mbc.co.kr/program/drama/2603135_64285.html"
+      ],
+      "image": "assets/actor-claralee-expansion.webp"
+    },
+    {
+      "name": "Чон Сок Вон",
+      "english": "Jung Suk Won",
+      "native": "정석원",
+      "birth": "1985-05-16",
+      "birthplace": "Инчхон, Южная Корея",
+      "biography": "Южнокорейский актёр, начавший профессиональную карьеру в качестве каскадёра. Получил внимание кинофестивалей благодаря роли в фильме «Тайны вещей» и участвовал в авиационной картине «R2B: Возвращение на базу». В сериале «Создавая судьбу» сыграл фотографа Чон Гю Хвана.",
+      "photoSource": "https://commons.wikimedia.org/wiki/File:(%ED%95%B4%EB%AC%B4)_VIP%EC%8B%9C%EC%82%AC_%ED%9B%84%EA%B8%B0_%EC%98%81%EC%83%81_(%EC%A0%95%EC%84%9D%EC%9B%90).jpg",
+      "photoOriginal": "https://upload.wikimedia.org/wikipedia/commons/4/4a/%28%ED%95%B4%EB%AC%B4%29_VIP%EC%8B%9C%EC%82%AC_%ED%9B%84%EA%B8%B0_%EC%98%81%EC%83%81_%28%EC%A0%95%EC%84%9D%EC%9B%90%29.jpg",
+      "author": "ItsNEWKorea",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "photoChanges": "Масштабирование и конвертация в WebP",
+      "sources": [
+        "https://www.koreanfilm.or.kr/eng/films/index/peopleView.jsp?peopleCd=20113881",
+        "https://wiki.d-addicts.com/Jung_Suk_Won",
+        "https://cine21.com/db/person/info/?person_id=71195",
+        "https://content.mbc.co.kr/program/drama/2603135_64285.html"
+      ],
+      "image": "assets/actor-jungsukwon-expansion.webp"
     }
   ],
   "runs": [
@@ -5200,6 +5383,54 @@
       ],
       "source": "MBC Global Media 2007–2009; официальный каталог и Korean Film Council (идентификация актрисы Lee Soo Kyung)",
       "cursor": "MBC 2007–2009 страницы 1–3 2007, 1–2 2008, 1–2 2009 — проверено 5 новых титулов; продолжить оставшиеся страницы и очередь."
+    },
+    {
+      "date": "2026-12-29T18:45:52.935Z",
+      "newTitleIds": [
+        1979,
+        1980
+      ],
+      "newActors": [
+        "Ли Мин У (1976)",
+        "Клара Ли",
+        "Чон Сок Вон"
+      ],
+      "skipped": [],
+      "pending": [],
+      "source": "MBC Global Media, Korean Film Council, Cine21; Wikimedia Commons, CC BY-SA / CC BY",
+      "cursor": "Закрыты 2 отложенных позиции 2007 и 2009 из предыдущего прогона; продолжить очередь MBC."
+    },
+    {
+      "date": "2026-12-29T18:48:50.549Z",
+      "newTitleIds": [
+        1981
+      ],
+      "newActors": [],
+      "skipped": [],
+      "pending": [
+        {
+          "title": "Кто ты? (Who Are You?, 2008)",
+          "source": "https://content.mbc.co.kr/program/drama/2604378_64284.html",
+          "reason": "Официальное промофото без названия; нужен титульный постер."
+        },
+        {
+          "title": "Cheer Up on Love",
+          "source": "https://content.mbc.co.kr/program/drama/2603093_64284.html",
+          "reason": "Официальное промофото без названия; нужен титульный постер."
+        },
+        {
+          "title": "My Wife is a Superwoman",
+          "source": "https://content.mbc.co.kr/program/drama/2603091_64284.html",
+          "reason": "Официальное промофото без названия; нужен титульный постер и точная проверка состава."
+        },
+        {
+          "title": "Возвращение Иль Чжи Мэ",
+          "source": "https://content.mbc.co.kr/program/drama/2603083_64284.html",
+          "reason": "Титульный постер подтвержден, уточнить соответствие Kim Min Jong (два совпадения каталога)."
+        }
+      ],
+      "source": "MBC Global Media, официальный каталог и анонс выпуска",
+      "cursor": "MBC 2008–2009, страницы 3–5; продолжить очередь."
     }
   ]
 }

@@ -119,19 +119,14 @@ async function albumDailyGift(){
  }finally{release()}
 }
 function albumArt(file){return typeof fileEdition!=='undefined'&&fileEdition?offlineAssets[file]:'assets/'+file}
-// Five jewel-cut silhouettes: recognizable at mobile sizes, no rectangular rank tags.
+// The five rarity stones use individually rendered transparent jewelry assets.
+const albumRankGems=['common','epic','legendary','mythic','gold'];
 function albumRankEmblem(rank){
- const shapes=[
-  '<path d="M12 4 20 12 12 20 4 12Z" fill="currentColor"/><path d="m12 4 3 8-3 8-3-8Z" fill="#fff" opacity=".56"/><path d="m4 12 5 0 3 8Z" fill="#182431" opacity=".52"/>',
-  '<path d="m12 3 8 5-2 10-6 4-6-4L4 8Z" fill="currentColor"/><path d="m12 3 3.5 6-3.5 13L8.5 9Z" fill="#fff" opacity=".5"/><path d="m4 8 4.5 1L12 3ZM20 8l-4.5 1 2.5 9Z" fill="#fff" opacity=".34"/><path d="m8.5 9 3.5 13-6-4Z" fill="#231c37" opacity=".4"/>',
-  '<path d="M12 1.8 15 6l5.5-.2-1.6 5.3L22 15l-5.3 1.1L12 22l-4.7-5.9L2 15l3.1-3.9-1.6-5.3L9 6Z" fill="currentColor"/><path d="m12 4.5 5 7.5-5 7.5L7 12Z" fill="#fff" opacity=".58"/><path d="M12 4.5 9.5 12 12 19.5 14.5 12Z" fill="#fff4dd" opacity=".86"/><path d="m2 15 5-3 5 10-4.7-5.9Z" fill="#542521" opacity=".45"/>',
-  '<path d="m12 1 3.4 7.6L23 12l-7.6 3.4L12 23l-3.4-7.6L1 12l7.6-3.4Z" fill="currentColor"/><path d="m12 1 2.1 11-2.1 11-2.1-11Z" fill="#fff" opacity=".86"/><path d="m1 12 11 2.1L23 12l-11-2.1Z" fill="#fff" opacity=".48"/><path d="m5 5 3.4 2.8-1 1-2.8-3.4ZM19 19l-3.4-2.8 1-1 2.8 3.4Z" fill="#fff" opacity=".78"/>',
-  '<path d="M3 8 8 11 12 3 16 11 21 8 19 18 5 18Z" fill="currentColor"/><path d="m3 8 2 10 5-.8L8 11Z" fill="#fff" opacity=".3"/><path d="m12 3 2 12-2 3-2-3Z" fill="#fff" opacity=".85"/><path d="M5 19h14v1.5H5Z" fill="currentColor"/><path d="m12 10 2.2 3-2.2 3-2.2-3Z" fill="#f3fff0" stroke="#fff" stroke-width=".6"/><circle cx="3" cy="7" r="1.3" fill="#fff5dd"/><circle cx="21" cy="7" r="1.3" fill="#fff5dd"/>'
- ];
- return `<span class="albumRankEmblem rankGem-${rank}" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false">${shapes[rank]||shapes[0]}</svg></span>`;
+ const file='card-gem-'+(albumRankGems[rank]||albumRankGems[0])+'.webp';
+ return `<span class="albumRankEmblem rankGem-${rank}" aria-hidden="true"><img src="${esc(albumArt(file))}" alt="" decoding="async" draggable="false"></span>`;
 }
 function albumLockedSeal(){
- return '<span class="albumLock" aria-label="Не получена"><svg viewBox="0 0 32 38" aria-hidden="true" focusable="false"><path class="lockOrnament" d="M16 1.5 27 7v15c0 6-4.8 11-11 14.5C9.8 33 5 28 5 22V7Z"/><path class="lockInner" d="m16 4.5 8.5 4.3v13.1c0 4.5-3.9 8.9-8.5 11.6-4.6-2.7-8.5-7.1-8.5-11.6V8.8Z"/><path d="M11.5 17v-3.3a4.5 4.5 0 0 1 9 0V17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><rect x="10" y="16" width="12" height="10" rx="2.5" fill="currentColor"/><path d="M16 19a1.5 1.5 0 0 0-.8 2.8V24h1.6v-2.2A1.5 1.5 0 0 0 16 19Z" fill="#151d22"/><path d="M16 1.5 18 5.5 16 8 14 5.5Z" fill="currentColor"/></svg></span>';
+ return `<span class="albumLock" aria-label="Не получена"><img src="${esc(albumArt('card-gem-lock.webp'))}" alt="" decoding="async" draggable="false"></span>`;
 }
 function albumTile(key,owned=true,compact=false){
  const c=albumCard(key),r=albumRanks[c.rank];
