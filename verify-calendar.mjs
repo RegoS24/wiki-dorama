@@ -17,6 +17,8 @@ assert.equal(app.findCalendarDrama(['Drama A']).id,2);
 assert.equal(app.findCalendarDrama([], 'tt100003').id,3);
 assert.ok(app.weekly.some(x=>x.guide==='signal'&&x.date==='2026-12-28'&&x.number===8));
 assert.ok(!app.weekly.some(x=>x.guide==='signal'&&x.date==='2026-12-29'));
+assert.ok(app.weekly.some(x=>x.guide==='mom'&&x.date==='2026-12-29'&&x.number===67&&x.confirmed));
+assert.ok(app.weekly.some(x=>x.guide==='mom'&&x.date==='2026-12-30'&&x.number===68&&!x.confirmed));
 assert.ok(!app.weekly.some(x=>x.guide==='nine'&&x.date==='2026-12-30'));
 assert.ok(app.weekly.some(x=>x.guide==='nine'&&x.date==='2027-01-06'));
 assert.ok(app.weekly.some(x=>x.guide==='tempt'&&x.date==='2027-01-25'));

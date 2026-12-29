@@ -153,6 +153,7 @@ modal.onclick=e=>{
 modal.onclose=()=>{stopVideo();if(account?.pending&&!account.conflict)flushProfile().catch(()=>{});if(modal.querySelector(".passport"))modal.replaceChildren();if(page==="profile"||page==="home"||page==='collections'||page==='catalog'&&searchState().air)drawList();modal.querySelector("iframe")?.remove();toast.textContent='';document.body.append(toast)};
 if('scrollRestoration' in history)history.scrollRestoration='manual';
 function deepLink(){
+ if(location.hash==='#album-preview'){rewardTab='cards';navigate('profile-rewards',true);albumPreview();return}
  if(clubLink(location.hash))return;
  const match=location.hash.match(/^#dorama-(\d+)$/);
  if(match&&dramas[+match[1]-1])details(dramas[+match[1]-1]);

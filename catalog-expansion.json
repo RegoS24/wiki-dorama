@@ -662,7 +662,8 @@
         "https://www.chosun.com/english/kpop-culture-en/2026/09/27/3SIDCYB4FBHMDD46NWFVM3NAJU/",
         "https://www.soompi.com/article/1871596wpp/jung-min-ah-and-dong-ha-go-from-bickering-to-falling-in-love-in-new-drama-mission-mompossible",
         "https://vod.kbs.co.kr/index.html?broadcast_complete_yn=N&local_station_code=00&program_code=T2026-0197&program_id=PS-2026223167-01-000&section_code=03&section_id=28461&sname=vod&source=episode&stype=vod",
-        "https://www.tvmaze.com/shows/94392/mission-mompossible/episodes"
+        "https://www.tvmaze.com/shows/94392/mission-mompossible/episodes",
+        "https://vod.kbs.co.kr/index.html?broadcast_complete_yn=N&local_station_code=00&program_code=T2026-0197&program_id=PS-2026223163-01-000&section_code=03&sname=vod&source=episode&stype=vod"
       ],
       "poster": "assets/posters/1902.webp",
       "posterSource": "https://www.soompi.com/article/1871326wpp/jung-min-ah-dong-ha-and-more-come-together-around-kim-hee-jungs-restaurant-in-new-drama-mission-mompossible-poster",
@@ -680,7 +681,7 @@
           "date": "2026-12-29",
           "number": 67,
           "key": "1:67",
-          "confirmed": false
+          "confirmed": true
         },
         {
           "date": "2026-12-30",
