@@ -110,10 +110,25 @@ function vikiRichText(value){
  if(list)out+='</'+list+'>';
  return out;
 }
+function vikiAnswerText(entry){
+ // Recommendations already have clickable cards; keep the chat brief, with full AI detail one tap away.
+ if(entry.cloud && entry.catalogLine && (entry.ids||[]).length>=2 && entry.line.length>360){
+  return vikiRichText(entry.catalogLine)+'<details class="vikiMore"><summary>Подробный ответ ИИ</summary><div class="vikiMoreText">'+vikiRichText(entry.line)+'</div></details>';
+ }
+ return vikiRichText(entry.line);
+}
+function vikiRevealLatest(log){
+ if(!log)return;
+ const latest=log.querySelector('.vikiAnswer:last-child'),question=latest?.previousElementSibling;
+ if(!latest||!question){log.scrollTop=log.scrollHeight;return}
+ // Read the start of the newest exchange if it exceeds the viewport, rather than jumping past it.
+ const position=log.scrollTop+question.getBoundingClientRect().top-log.getBoundingClientRect().top-10;
+ log.scrollTop=Math.max(0,Math.min(log.scrollHeight-log.clientHeight,position));
+}
 function vikiBubble(entry,index){
  if(entry.user)return '<div class="vikiMessage vikiMine"><p>'+esc(entry.user)+'</p></div>';
  const ids=(entry.ids||[]).filter(id=>available(movie(id)));
- return '<article class="vikiMessage vikiAnswer" data-viki-message="'+index+'"><img class="vikiFace" src="assets/viki-2.webp" alt=""><div class="vikiAnswerBody"><div class="vikiMessageMeta"><b>Вики</b><span data-viki-source data-pending="'+!!entry.pending+'">'+ (entry.cloud?'Облачный ИИ':entry.pending?'Уточняю ответ…':'По каталогу')+'</span></div><div class="vikiText" data-viki-text>'+vikiRichText(entry.line)+'</div>'+vikiAction(entry.action)+(entry.actors?.length?'<div class="people vikiActors">'+entry.actors.map(actorChip).join('')+'</div>':'')+(ids.length?'<div class="vikiPicks">'+ids.map(id=>smallPick(movie(id),true)).join('')+'</div>':'')+'</div></article>';
+ return '<article class="vikiMessage vikiAnswer" data-viki-message="'+index+'"><img class="vikiFace" src="assets/viki-2.webp" alt=""><div class="vikiAnswerBody"><div class="vikiMessageMeta"><b>Вики</b><span data-viki-source data-pending="'+!!entry.pending+'">'+ (entry.cloud?'Облачный ИИ':entry.pending?'Уточняю ответ…':'По каталогу')+'</span></div><div class="vikiText" data-viki-text>'+vikiAnswerText(entry)+'</div>'+vikiAction(entry.action)+(entry.actors?.length?'<div class="people vikiActors">'+entry.actors.map(actorChip).join('')+'</div>':'')+(ids.length?'<div class="vikiPicks">'+ids.map(id=>smallPick(movie(id),true)).join('')+'</div>':'')+'</div></article>';
 }
 const vikiCanCloud=()=>!localEdition&&!fileEdition&&vikiCloud.enabled;
 function vikiMode(){try{return sessionStorage.getItem('wiki_dorama_viki_cloud')!=='off'}catch{return true}}
@@ -140,8 +155,8 @@ async function vikiEnhance(question,entry,root,index){
   const result=await fetch(service+'/api',{method:'POST',credentials:'omit',referrerPolicy:'strict-origin',body:JSON.stringify({op:'viki.ask',key:identity,question:question.slice(0,400),facts:vikiFacts(entry),draft:entry.line.slice(0,500)}),redirect:'error',signal:typeof AbortSignal.any==='function'?AbortSignal.any([controller.signal,requestTimeout(20000)]):requestTimeout(20000)});
   const data=await result.json();if(!result.ok||typeof data.text!=='string'||!data.text.trim())throw Error();
   if(controller.signal.aborted||generation!==vikiGeneration||owner!==vikiScope)return;
-  entry.line=data.text.slice(0,900);entry.cloud=true;
-  const node=locate()?.querySelector('[data-viki-text]');if(node){const log=node.closest('.vikiLog'),atEnd=log.scrollHeight-log.scrollTop-log.clientHeight<48;node.innerHTML=vikiRichText(entry.line);if(atEnd)log.scrollTop=log.scrollHeight}
+  entry.catalogLine=entry.line;entry.line=data.text.slice(0,900);entry.cloud=true;
+  const node=locate()?.querySelector('[data-viki-text]');if(node){const log=node.closest('.vikiLog'),atEnd=log.scrollHeight-log.scrollTop-log.clientHeight<48;node.innerHTML=vikiAnswerText(entry);if(atEnd)vikiRevealLatest(log)}
  }catch{}finally{entry.pending=false;if(generation===vikiGeneration&&owner===vikiScope){const current=locate()?.querySelector('[data-viki-source]');if(current){current.textContent=entry.cloud?'Облачный ИИ':'По каталогу';current.dataset.pending='false'}}if(vikiController===controller)vikiController=null;}
 }
 function vikiChat(){
@@ -151,7 +166,7 @@ function vikiChat(){
  <div class="vikiBottom"><div class="vikiSuggestions" aria-label="Подсказки" hidden></div><form id="vikiAsk" class="vikiComposer"><label class="sr-only" for="vikiQuestion">Вопрос для Вики</label><textarea rows="1" id="vikiQuestion" maxlength="400" placeholder="Напиши Вики…" autocomplete="off"></textarea><button class="vikiSend" type="submit" aria-label="Отправить" title="Отправить"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button></form><p class="vikiFooterNote">Без скачивания модели <span>•</span> Ответы основаны на каталоге</p></div></div>`);
  const root=modal.querySelector('.vikiChatV2'),log=root.querySelector('#vikiLog'),field=root.querySelector('#vikiQuestion');
  function resizeField(){field.style.height='auto';field.style.height=Math.min(106,Math.max(28,field.scrollHeight))+'px';root.querySelector('.vikiSend').disabled=!field.value.trim()}
- function update(){if(!root.isConnected)return;const tips=root.querySelector('.vikiSuggestions'),choices=vikiConversation.length?(vikiConversation.at(-1)?.tips||[]).slice(0,3):[];tips.hidden=!choices.length;tips.innerHTML=choices.map(v=>'<button data-viki-ask="'+esc(v)+'">'+esc(v)+'</button>').join('');refreshHearts();resizeField();log.scrollTop=log.scrollHeight;}
+ function update(){if(!root.isConnected)return;const tips=root.querySelector('.vikiSuggestions'),choices=vikiConversation.length?(vikiConversation.at(-1)?.tips||[]).slice(0,3):[];tips.hidden=!choices.length;tips.innerHTML=choices.map(v=>'<button data-viki-ask="'+esc(v)+'">'+esc(v)+'</button>').join('');refreshHearts();resizeField();vikiRevealLatest(log);}
  function ask(text){
   text=String(text||'').trim().slice(0,400);if(!text||vikiScope!==localKey)return;root.querySelector('.vikiMenu').open=false;
   if(vikiController){vikiController.abort();vikiController=null;for(const e of vikiConversation)e.pending=false;}
