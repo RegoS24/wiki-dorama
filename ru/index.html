@@ -2913,9 +2913,7 @@ html[data-theme] #feedback .discussionSend{min-height:42px;padding:9px 15px}
 
 /* The catalogue search is one surface. Its input must never paint a second
    rectangular panel inside the rounded label, even during hover/focus. */
-html[data-theme] .searchbar>.field,
-html[data-theme] .searchbar>.field:hover,
-html[data-theme] .searchbar>.field:focus-within{
+html[data-theme] .searchbar>label.field:has(>input#lookup){
  background:var(--panel);border-color:var(--control-border);color:var(--ink);
  box-shadow:none;outline:none;
 }
