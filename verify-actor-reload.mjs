@@ -9,7 +9,7 @@ const example='https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Example-
 const service='https://regos24.github.io/wiki-dorama/public/';
 let requests=0;
 function load(){
- return vm.runInNewContext(all+'\n;({actorSources,photoFor,actorCandidates,actorWikiPhotos,rememberWikiActor,actorPhotoLoaded,imageFallback,recoverActorPortrait,actorPage,actorIndex,actorChip,wikiPhoto,preferredPoster,posterPhotoLoaded,posterSources,flushPosterHistory,posterHistory,storedArt,movie,dramas,privatePosterCredits,rebuildManualActorPhotos})',{
+ return vm.runInNewContext(all+'\n;({actorSources,photoFor,actorCandidates,actorWikiPhotos,rememberWikiActor,actorPhotoLoaded,imageFallback,recoverActorPortrait,actorPage,actorIndex,actorChip,wikiPhoto,preferredPoster,posterPhotoLoaded,posterSources,flushPosterHistory,posterHistory,storedArt,movie,dramas,privatePosterCredits,rebuildManualActorPhotos,setActorRecords,actorEditFor,actorDisplayName,personKey,actorAliases})',{
  URL,URLSearchParams,AbortSignal,Response,location:{hostname:'regos24.github.io',origin:'https://regos24.github.io'},window:{addEventListener(){}},navigator:{},setTimeout,clearTimeout,matchMedia:()=>({matches:false}),document:{addEventListener(){},querySelector(){},querySelectorAll:()=>elements,baseURI:service},localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v)},fetch:async()=>{requests++;return new Response(JSON.stringify({query:{pages:{1:{pageid:1,title:'Kim Won-hae',terms:{description:['South Korean actor']},thumbnail:{source:example+'?utm_source=en.wikipedia.org'},extract:'Kim Won-hae is a South Korean actor. He appeared in Signal and Strong Woman Do Bong Soon.'}}}}))}});
 }
 let current=load();
@@ -65,3 +65,10 @@ fixture.photos={[actor]:'b'.repeat(64)+'.webp'};current.rebuildManualActorPhotos
 assert.match(current.photoFor(actor),/\/media\/b{64}\.webp$/);
 delete fixture.photos;current.rebuildManualActorPhotos();assert.equal(current.photoFor(actor),example);
 console.log('OK: editor-selected actor portrait takes precedence, index refreshes after change or rollback');
+
+const actorId=current.personKey(actor),newPhoto='c'.repeat(64)+'.webp';
+current.setActorRecords({[actorId]:{name:'Исправленное имя',bio:'Биография',photo:newPhoto,rev:1}});
+assert.match(current.photoFor(actor),/\/media\/c{64}\.webp$/);assert.match(current.actorChip(actor),/Исправленное имя/);assert.match(current.actorAliases(actor),/Исправленное имя/);assert.equal(current.personKey(actor),actorId);
+const alias=[...current.actorIndex.keys()].find(n=>n!==actor&&current.personKey(n)===actorId);if(alias)assert.equal(current.photoFor(alias),current.photoFor(actor));
+current.setActorRecords({});assert.equal(current.photoFor(actor),example);
+console.log('OK: independent actor profile override takes precedence for all aliases; canonical identity remains stable');

@@ -433,7 +433,7 @@ function nearWord(a,b){
 }
 const namesForSearch=new WeakMap();
 function closeTitle(d,q){
- if(!namesForSearch.has(d))namesForSearch.set(d,[...indexedFields(d).slice(0,3),...castOf(d).flatMap(n=>[norm(n),norm(actorIndex.get(n)?.[0]||'')]),...d.title.split(' ').map(norm)]);
+ if(!namesForSearch.has(d))namesForSearch.set(d,[...indexedFields(d).slice(0,3),...castOf(d).flatMap(n=>[norm(n),norm(actorIndex.get(n)?.[0]||''),norm(typeof actorDisplayName==='function'?actorDisplayName(n):n)]),...d.title.split(' ').map(norm)]);
  return namesForSearch.get(d).some(x=>nearWord(q,x));
 }
 let trackMusic;

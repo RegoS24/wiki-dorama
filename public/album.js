@@ -82,13 +82,13 @@ function albumImageLoaded(el){const tile=el.closest?.('.albumTile'),key=tile?.da
 async function albumRetry(tile){const key=tile?.dataset.albumKey;if(!key)return;const el=tile.querySelector('.albumPhoto');if(!el)return;tile.classList.remove('albumPhotoFailed','albumPhotoReady');delete el.dataset.albumTries;delete el.dataset.albumResolving;albumFailed.delete(albumImageId(key));const src=await albumResolveImage(key,true);if(!tile.isConnected)return;if(src){el.src=src;el.loading='eager';if(el.complete&&el.naturalWidth)albumImageLoaded(el)}else albumSetFailure(tile)}
 document.addEventListener('load',e=>{if(e.target.classList?.contains('albumPhoto'))albumImageLoaded(e.target)},true);
 function albumCard(key){
- const actor=key.startsWith('a:'),id=key.slice(2),d=actor?null:movie(+id),name=actor?id:d?.title||'Дорама #'+id;
+ const actor=key.startsWith('a:'),id=key.slice(2),d=actor?null:movie(+id),name=actor?(typeof actorDisplayName==='function'?actorDisplayName(id):id):d?.title||'Дорама #'+id;
  return {key,actor,id,name,rank:albumRank(key),image:albumImageCandidates(key)[0]||'',detail:actor?'Актёр':d?d.year+' · '+d.country:'Дорама',available:actor||available(d)};
 }
 function albumPool(){
  const titles=visible(),names=uniq(titles.flatMap(castOf));
  // Only real catalogue assets: no fictional likeness or substitute poster.
- const hasPhoto=n=>{const row=actorIndex.get(n)||[];return !!(row[1]||actorLocalPhotos.has(n)||actorWikiPhotos.has(n)||actorOtherPhotos.has(n)||actorAgencyPhoto.has(n))};
+ const hasPhoto=n=>{const row=actorIndex.get(n)||[];return !!((typeof editedActorPhoto==='function'&&editedActorPhoto(n))||row[1]||actorLocalPhotos.has(n)||actorWikiPhotos.has(n)||actorOtherPhotos.has(n)||actorAgencyPhoto.has(n))};
  return albumDistinct([...titles.filter(d=>d.poster||storedArt(d.id)||publisherPosters[d.id]||d.cover).map(d=>'d:'+d.id),...names.filter(hasPhoto).map(n=>'a:'+n)]);
 }
 function rankWeights(pool){const have=new Set(albumKeys().map(albumIdentity)),counts=albumRanks.map(()=>0);for(const k of pool)if(!have.has(albumIdentity(k)))counts[albumRank(k)]++;return counts}

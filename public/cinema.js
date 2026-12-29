@@ -305,7 +305,8 @@ document.addEventListener('click',e=>{
 function photoFor(n){return actorSources(n)[0]||'';}
 function actorChip(n){
  const pic=photoFor(n);
- return `<button data-cast="${esc(n)}">${pic?'<img data-actor="'+esc(n)+'" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" src="'+esc(pic)+'">':'<i>'+esc(n[0])+'</i>'}${esc(n)}</button>`;
+ const label=actorDisplayName(n);
+ return `<button data-cast="${esc(n)}">${pic?'<img data-actor="'+esc(n)+'" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" src="'+esc(pic)+'">':'<i>'+esc(label[0])+'</i>'}${esc(label)}</button>`;
 }
 async function actorRating(n,root){
  if(!root)return;
@@ -320,14 +321,16 @@ async function actorRating(n,root){
  root.onclick=async e=>{const b=e.target.closest('[data-actor-stars]');if(!b||!account||busy)return;busy=true;try{draw(await rpc('actor.rate',{actorKey:key,stars:+b.dataset.actorStars}));message('Оценка сохранена')}catch(err){message(err.message)}finally{busy=false}};
 }
 function actorDetailMarkup(n,list,pic,birth,localName,place,name,slug){
- const intro=[name!==n?name||actorArticles.get(n):'',localName].filter(Boolean).join(' · ');
+ const edit=actorEditFor(n),label=actorDisplayName(n);
+ if(edit){birth=edit.birth;localName=edit.original;place=edit.place}
+ const intro=[name!==label?name||actorArticles.get(n):'',localName].filter(Boolean).join(' · ');
  const geography=uniq(list.map(d=>d.country)).join(', ');
  const first=list[0],last=list.at(-1);
  const appearances=new Map();
  for(const role of list)for(const peer of castOf(role))if(personKey(n)!==personKey(peer))appearances.set(peer,(appearances.get(peer)||0)+1);
  const [peer,times]=[...appearances].sort((a,b)=>b[1]-a[1])[0]||[];
  const expansionBio=typeof expansionActors==='undefined'?null:expansionActors.find(a=>a.name===n);
- const bio=expansionBio?esc(expansionBio.biography):first?`${esc(n)} — в актёрском составе ${list.length>1?'сериалов':'сериала'} «${esc(first.title)}» (${first.year})${list.length>1?' и «'+esc(last.title)+'» ('+last.year+')':''}. ${times>1?'Совместных работ с '+esc(peer)+' в каталоге — '+times+'. ':''}Производство · ${esc(geography)}.`:'';
+ const bio=edit?.bio?esc(edit.bio).replace(/\n/g,'<br>'):expansionBio?esc(expansionBio.biography):first?`${esc(label)} — в актёрском составе ${list.length>1?'сериалов':'сериала'} «${esc(first.title)}» (${first.year})${list.length>1?' и «'+esc(last.title)+'» ('+last.year+')':''}. ${times>1?'Совместных работ с '+esc(actorDisplayName(peer))+' в каталоге — '+times+'. ':''}Производство · ${esc(geography)}.`:'';
  const date=birth&&Number.isFinite(Date.parse(birth))?new Date(birth).toLocaleDateString('ru-RU',{timeZone:'UTC',dateStyle:'long'}):'';
  const credit=pic?portraitCredit(n,pic):null;
  const facts=[['Работы в каталоге',list.length],['Годы работ',first?(first.year===last.year?first.year:first.year+'–'+last.year):''],['Страны',geography],['Дата рождения',date],['Место рождения',place]].filter(([,v])=>v!==''&&v!==undefined&&v!==null);
@@ -336,9 +339,9 @@ function actorDetailMarkup(n,list,pic,birth,localName,place,name,slug){
  return `<article class="actorDetail premiumDetail">
  <section class="actorCard"><div class="actorHero"><div class="portrait">${pic?'<img data-actor="'+esc(n)+'" alt="'+esc(n)+'" decoding="async" fetchpriority="high" referrerpolicy="no-referrer" src="'+esc(pic)+'">':'<div class="actorPortraitEmpty" aria-label="Фото пока недоступно">'+esc(n.slice(0,1))+'</div>'}
  ${credit?'<div class="actorPortraitCredits"><a class="link" data-wiki-photo-credit href="'+esc(credit.link)+'" target="_blank" rel="noopener noreferrer">'+esc(credit.label||'Источник фото ↗')+'</a>'+(credit.license?'<a class="link" href="'+esc(credit.license)+'" target="_blank" rel="noopener noreferrer">Лицензия фото</a>':'')+'</div>':''}</div>
- <div class="actorCopy"><small class="actorKicker">WIKI DORAMA · АКТЁР</small>${titleBar(n)}${intro?'<p class="actorOriginal">'+esc(intro)+'</p>':''}</div>
+ <div class="actorCopy"><small class="actorKicker">WIKI DORAMA · АКТЁР</small>${titleBar(label)}${intro?'<p class="actorOriginal">'+esc(intro)+'</p>':''}</div>
  <dl class="actorFacts">${facts.map(([label,value])=>'<div><dt>'+esc(label)+'</dt><dd>'+esc(value)+'</dd></div>').join('')}</dl>
- <button class="secondary actorFavorite" data-fav-actor="${esc(n)}">${actorLike(n)}</button></div>
+ <div class="actorActions"><button class="secondary actorFavorite" data-fav-actor="${esc(n)}">${actorLike(n)}</button>${typeof editor!=='undefined'&&editor?'<button type="button" class="secondary actorFavorite" data-edit-actor="'+esc(n)+'">Редактировать актёра</button>':''}</div></div>
  <div class="actorBio"><h3>Биография</h3><p class="bio">${bio||'Подтверждённая биография пока не добавлена.'}</p>${slug?'<a class="link" target="_blank" rel="noopener noreferrer" href="https://mydramalist.com/people/'+esc(slug)+'">Профиль на MyDramaList ↗</a>':''}</div></section>
  <section class="actorRatingArea"><div id="actorRating" class="actorRatingCard" aria-live="polite">Загрузка оценок…</div></section>
  <section class="actorWorks"><div class="actorSectionHead"><h3>Фильмография <span>${list.length}</span></h3><small>Сначала новые работы</small></div>
@@ -352,7 +355,7 @@ async function actorPage(n){
  list.sort((a,b)=>a.year-b.year||a.id-b.id);
  show(actorDetailMarkup(n,list,pic,birth,localName,place,name,slug));
  refreshHearts();actorRating(n,$('#actorRating'));reviews(null,'comment',n);
- moreAbout(n,list,$('.actorCard'),pic,birth);
+ moreAbout(n,list,$('.actorCard'),pic,actorEditFor(n)?.birth||birth);
 }
 
 function statusPicker(){

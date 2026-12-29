@@ -46,7 +46,7 @@ function applyData(data){
   dramas[k-1]={profile:'0121',alias:'',...previous,...d,id:+k};
   if(d.plot&&d.plot!==previous?.plot){dramas[k-1].plotAvailable=true;dramas[k-1].plotSource=null;}
  }
- rebuildManualActorPhotos();
+ setActorRecords(data.actors||{});rebuildManualActorPhotos();
  basicSets=buildCollectionIndex(dramas);refreshRecentCollection(dramas);
  prefs=data.prefs||{heroes:[],sets:[],hiddenSets:[],event:true,name:'',greeting:''};
  popular=data.hits;ratings=data.votes;
@@ -66,9 +66,9 @@ function applyData(data){
  // Background refreshes are reconciled only when their visible data changes.
 let loadGeneration=0,initialLink=true,catalogChecked=false;
 let startupHydrating=false,startupPainted=false,startupDirty=false,startupHomeDirty=false,lastCatalogSnapshot=null;
-const emptyCatalogue=()=>({items:{},prefs:null,hits:[],votes:[]});
+const emptyCatalogue=()=>({items:{},actors:{},prefs:null,hits:[],votes:[]});
 function catalogueFingerprint(data){
- return JSON.stringify([data.items||{},data.prefs||null,data.hits||[],data.votes||[]]);
+ return JSON.stringify([data.items||{},data.actors||{},data.prefs||null,data.hits||[],data.votes||[]]);
 }
 function applyCatalogSnapshot(data){
  const next=catalogueFingerprint(data);
@@ -110,8 +110,8 @@ async function loadCatalog(quiet=false,bootRequest=false){
   if(!currentRequest())return;
   if(!data.person)throw Error();
   auth=data;editor=data.editor;online=true;catalogChecked=true;
-  const {items,prefs,hits,votes}=data;
-  persist('_catalog',{items,prefs,hits,votes:votes.map(v=>({...v,mine:0}))});
+  const {items,actors,prefs,hits,votes}=data;
+  persist('_catalog',{items,actors,prefs,hits,votes:votes.map(v=>({...v,mine:0}))});
   const oldHero=typeof cards==='undefined'?'':JSON.stringify(cards);
   changed=applyCatalogSnapshot(data);
   heroChanged=changed&&oldHero!==(typeof cards==='undefined'?'':JSON.stringify(cards));

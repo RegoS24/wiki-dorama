@@ -58,10 +58,10 @@ function selectTitle(id){
 function tools(){
  const {roles,comments,stats}=report;
  return `<div class="studio">${titleBar(auth.owner?'Студия создателя':'Студия редактора')}
- <div class="bar"><button class="primary" data-edit="0">+ Тайтл</button><button class="secondary" data-settings>Главная и события</button></div>
+ <div class="bar"><button class="primary" data-edit="0">+ Тайтл</button><button class="secondary" data-edit-actors>Актёры</button><button class="secondary" data-settings>Главная и события</button></div>
  ${deskTools()}
  ${auth.owner?'<details><summary>Резервная копия каталога</summary><p class="hint">Сохраняются опубликованные правки и оформление главной страницы. Основной каталог хранится в истории версий сайта. Личные профили, комментарии и ключи в архив не включаются.</p><p id="backupState" role="status">Проверяю ежедневную копию…</p><button class="secondary" type="button" id="downloadBackup">Скачать актуальную копию</button></details>':''}
- <details><summary>Комментарии · ${comments.length} на проверке</summary>${comments.map(c=>`<div class="box"><b>${esc(c.actorKey?actorNameForKey(c.actorKey):movie(c.title)?.title||'Дорама')} · Комментарий</b><small>${esc(c.author)} ${c.spoiler?"· Спойлер":""}</small><p>${esc(c.comment)}</p><div class="bar"><button class="link" data-edited="${c.edited}" data-approve="${c.id}">Одобрить</button><button class="link" data-reject="${c.id}">Удалить</button></div></div>`).join('')}</details>
+ <details><summary>Комментарии · ${comments.length} на проверке</summary>${comments.map(c=>`<div class="box"><b>${esc(c.actorKey?actorDisplayName(actorNameForKey(c.actorKey)):movie(c.title)?.title||'Дорама')} · Комментарий</b><small>${esc(c.author)} ${c.spoiler?"· Спойлер":""}</small><p>${esc(c.comment)}</p><div class="bar"><button class="link" data-edited="${c.edited}" data-approve="${c.id}">Одобрить</button><button class="link" data-reject="${c.id}">Удалить</button></div></div>`).join('')}</details>
  <details><summary>Статистика за 7 дней</summary><p>Один зритель с одного устройства учитывается один раз за сутки для каждого тайтла и типа действия.</p><table><tr><th>Тайтл</th><th>Открытия</th><th>Запуски</th></tr>${stats.map(x=>`<tr><td>${esc(movie(x.title)?.title)}</td><td>${x.opens}</td><td>${x.plays}</td></tr>`).join('')}</table></details>
  ${auth.owner?`<details><summary>Kodik · ${auth.kodik?'подключён':'подключить'}</summary><p>Поиск серий при открытии дорамы по ID. Используй ключ поставщика, выданный для твоего сайта. Без ключа доступны отдельные ссылки на плеер.</p><form class="form" id="provider"><label>Ключ API Kodik<input autocomplete="off" type="password" required name="token" maxlength="256"></label><button class="primary">Проверить и подключить</button></form>${auth.kodik?'<button class="link" id="unlink">Отключить Kodik</button>':''}</details><details><summary>Редакторы · ${roles.length}</summary><p>Укажи код из профиля редактора на его устройстве. Редактор сможет менять каталог, главную страницу и проверять отзывы.</p><form class="form" id="role">${field('person','Код из профиля','','text',true)}${field('label','Имя для владельца','','text',true)}<button class="primary">Назначить</button></form>${roles.map(x=>`<div class="bar">${esc(x.label)} <button class="link" data-revoke="${x.person}">Отозвать права</button></div>`).join('')}</details>`:''}
  <label class="form">Поиск по названию или номеру · до 80 совпадений<input id="findTitle" type="search"></label><div id="titles"></div></div>`;
@@ -94,6 +94,31 @@ async function studio(){
  }catch(e){message(e.message)}
 }
 const removeRow='<button type="button" class="link" data-cut>Удалить строку</button>';
+function studioActors(){
+ if(!editor)return;
+ const uniqueActors=new Map();for(const n of actorIndex.keys())if(!uniqueActors.has(personKey(n)))uniqueActors.set(personKey(n),n);
+ const names=[...uniqueActors.values()].sort((a,b)=>actorDisplayName(a).localeCompare(actorDisplayName(b),'ru'));
+ show(`<div class="studio">${titleBar('Актёры · '+names.length)}<p class="hint">Изменения применяются к актёру во всех дорамах и коллекционных карточках.</p><label class="form">Поиск по имени или ID<input id="findActor" type="search" placeholder="Имя актёра"></label><p id="actorFound" role="status" class="hint"></p><div id="actorEditorList"></div><div class="bar">${cancelBtn}</div></div>`);
+ const search=$('#findActor'),out=$('#actorEditorList');
+ const draw=()=>{const q=norm(search.value),found=names.filter(n=>!q||norm(n+' '+actorAliases(n)+' '+personKey(n)).includes(q));
+  $('#actorFound').textContent='Найдено: '+found.length+(found.length>60?' · показано 60':'');
+  out.innerHTML=found.slice(0,60).map(n=>`<div class="bar entry">${actorChip(n)}<button type="button" class="secondary" data-edit-actor="${esc(n)}">Редактировать</button></div>`).join('')||'<p class="hint">Ничего не найдено</p>'};
+ search.oninput=draw;draw();
+}
+function editActor(n){
+ if(!editor||!actorIndex.has(n))return message('Актёр не найден в каталоге.');
+ const key=personKey(n),edit=actorEditFor(n),rev=edit?.rev||0,base=actorIndex.get(n)||[],pic=photoFor(n);
+ const verified=typeof expansionActors==='undefined'?null:expansionActors.find(a=>personKey(a.name)===key);
+ const valuesNow=edit||{name:n,original:base[4]||'',birth:base[3]||'',place:base[5]||'',bio:verified?.biography||'',photo:''};
+ show(`<div class="studio">${titleBar('Редактировать актёра')}<p class="hint">ID: ${esc(key)} · фильмография, оценки, комментарии и полученные карточки сохранятся.</p><form class="form" id="editActorForm"><div class="meta form">${pic?'<img class="mini" data-actor="'+esc(n)+'" src="'+esc(pic)+'" alt="Текущее фото">':''}${fileField('Новое фото актёра')}${edit?.photo?'<label><input type="checkbox" name="resetPhoto"> Вернуть исходное фото</label>':''}${field('name','Имя на сайте',valuesNow.name,'text',true)}${field('original','Имя на родном языке',valuesNow.original)}${field('birth','Дата рождения',valuesNow.birth,'date')}${field('place','Место рождения',valuesNow.place)}${field('bio','Биография',valuesNow.bio,'area')}</div><p class="hint">После публикации эти данные увидят все зрители.</p><div class="bar"><button type="submit" class="primary">Опубликовать</button><button type="button" class="link" data-edit-actors>‹ Актёры</button><button type="button" class="link" data-cast="${esc(n)}">Профиль актёра</button></div></form></div>`);
+ const form=$('#editActorForm');
+ form.onsubmit=async e=>{e.preventDefault();const button=form.querySelector('button[type=submit]');button.disabled=true;button.textContent='Публикую…';
+  try{const fields=values(form.querySelector('.meta'));const photo=await uploadPic(form,form.elements.resetPhoto?.checked?'':valuesNow.photo||'');
+   await rpc('actor.save',{actorKey:key,rev,record:{name:fields.name,original:fields.original,birth:fields.birth,place:fields.place,bio:fields.bio,photo}});
+   await loadCatalog(true);if(form.isConnected){await actorPage(n);message('Данные актёра опубликованы.')}
+  }catch(err){message(err.message)}finally{button.disabled=false;button.textContent='Опубликовать'}
+ };
+}
 function episodeForm(v){
  return `<fieldset class="ep">${field('name','Подпись',v.name,'text',true)}${field('url','Ссылка или iframe VK Видео / Kodik',v.url,'text',true)}<div class="bar">${field('season','Сезон',v.season||1,'number',true)}${field('episode','Серия',v.episode,'number',true)}</div>${trackSelect(v)}${field('voice','Студия или язык',v.voice||'Оригинал','text',true)}${field('intro','Конец заставки в секундах · 0 без пропуска',v.intro||0,'number')}${removeRow}</fieldset>`;
 }
@@ -201,6 +226,8 @@ document.addEventListener('click',async e=>{
  const b=e.target.closest('button');if(!editor||!b)return;
  const a=b.dataset,row=b.closest('fieldset');
  if('studio'in a)studio();
+ if('editActors'in a)studioActors();
+ if('editActor'in a)editActor(a.editActor);
  if('settings'in a)settingsForm();
  if('cut'in a)row.remove();
  if('higher'in a&&row.previousElementSibling)row.previousElementSibling.before(row);

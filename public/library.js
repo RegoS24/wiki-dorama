@@ -133,6 +133,11 @@ try{Object.assign(actorHistory,JSON.parse(localStorage.getItem(actorHistoryKey)|
 // Build an index once per catalogue snapshot, rather than scan every drama
 // on every actor tile. Alias names sharing a canonical actor ID share edits.
 let manualActorPhotos=null;
+// Published actor overrides are keyed by identity, not display name or drama.
+let actorRecords=Object.create(null);
+function setActorRecords(records){actorRecords=records&&typeof records==='object'?records:Object.create(null)}
+const actorEditFor=n=>Object.hasOwn(actorRecords,personKey(n))?actorRecords[personKey(n)]:null;
+const actorDisplayName=n=>actorEditFor(n)?.name||n;
 function rebuildManualActorPhotos(){
  const result=new Map();
  for(const d of dramas)if(available(d))for(const [n,p] of Object.entries(d.photos||{})){
@@ -142,7 +147,7 @@ function rebuildManualActorPhotos(){
 }
 function editedActorPhoto(n){
  if(!manualActorPhotos)rebuildManualActorPhotos();
- const image=manualActorPhotos.get(personKey(n));return image?mediaURL(image):'';
+ const image=actorEditFor(n)?.photo||manualActorPhotos.get(personKey(n));return image?mediaURL(image):'';
 }
 const actorCandidates=n=>{if(fileEdition)return [];const [,file,slug]=actorIndex.get(n)||[];const code=slug?.match(/^(\d+)-/)?.[1];
  return imageURLs([editedActorPhoto(n),actorLocalPhotos.get(n)?.url,privateMediaImage('actor',personKey(n)),actorWikiPhotos.get(n)?.url,actorOtherPhotos.get(n)?.url,actorAgencyPhoto.get(n)?.url,file&&mdlImage(file),code&&service+'/cast/'+code])};
@@ -220,7 +225,7 @@ if(typeof expansionActors!=='undefined')for(const a of expansionActors)actorArti
 const personKey=n=>actorIndex.get(n)?.[2]||n;
 function actorAliases(n){
  const [english,,,,native]=actorIndex.get(n)||[];
- return [english,actorArticles.get(n),native].filter(Boolean).join(' ');
+ return [actorDisplayName(n),english,actorArticles.get(n),actorEditFor(n)?.original,native].filter(Boolean).join(' ');
 }
 // The same identity-checked Wikipedia lookup is used by cast chips and actor
 // cards. It never requires the visitor to open an actor to discover a photo.

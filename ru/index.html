@@ -2641,6 +2641,10 @@ html[data-theme] .actorDetail .actorFacts>div{border:1px solid var(--stroke);bac
 html[data-theme] .actorDetail .actorFacts dt{font-size:.72rem;line-height:1.3;color:var(--muted);font-weight:650;margin-bottom:4px}
 html[data-theme] .actorDetail .actorFacts dd{margin:0;font-size:.95rem;color:var(--ink);font-weight:750;line-height:1.35;overflow-wrap:anywhere}
 html[data-theme] .actorDetail .actorFavorite{grid-area:favorite;justify-self:start;min-height:44px;font-size:.88rem;color:var(--ink)}
+html[data-theme] .actorDetail .actorActions{grid-area:favorite;display:flex;flex-wrap:wrap;gap:8px;align-items:center;min-width:0}
+#actorEditorList .entry{justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+#actorEditorList [data-cast]{display:flex;align-items:center;gap:10px;text-align:left;min-width:0;max-width:100%;overflow-wrap:anywhere}
+#actorEditorList [data-cast] img,#actorEditorList [data-cast] i{width:42px;height:52px;object-fit:cover;border-radius:8px;flex:none}
 html[data-theme] .actorDetail .actorBio{margin:16px 0}
 html[data-theme] .actorDetail .actorBio p{font-size:.96rem;line-height:1.7;margin:8px 0 12px}
 html[data-theme] .actorDetail .actorBio .link{font-size:.8rem}
@@ -10081,6 +10085,11 @@ try{Object.assign(actorHistory,JSON.parse(localStorage.getItem(actorHistoryKey)|
 // Build an index once per catalogue snapshot, rather than scan every drama
 // on every actor tile. Alias names sharing a canonical actor ID share edits.
 let manualActorPhotos=null;
+// Published actor overrides are keyed by identity, not display name or drama.
+let actorRecords=Object.create(null);
+function setActorRecords(records){actorRecords=records&&typeof records==='object'?records:Object.create(null)}
+const actorEditFor=n=>Object.hasOwn(actorRecords,personKey(n))?actorRecords[personKey(n)]:null;
+const actorDisplayName=n=>actorEditFor(n)?.name||n;
 function rebuildManualActorPhotos(){
  const result=new Map();
  for(const d of dramas)if(available(d))for(const [n,p] of Object.entries(d.photos||{})){
@@ -10090,7 +10099,7 @@ function rebuildManualActorPhotos(){
 }
 function editedActorPhoto(n){
  if(!manualActorPhotos)rebuildManualActorPhotos();
- const image=manualActorPhotos.get(personKey(n));return image?mediaURL(image):'';
+ const image=actorEditFor(n)?.photo||manualActorPhotos.get(personKey(n));return image?mediaURL(image):'';
 }
 const actorCandidates=n=>{if(fileEdition)return [];const [,file,slug]=actorIndex.get(n)||[];const code=slug?.match(/^(\d+)-/)?.[1];
  return imageURLs([editedActorPhoto(n),actorLocalPhotos.get(n)?.url,privateMediaImage('actor',personKey(n)),actorWikiPhotos.get(n)?.url,actorOtherPhotos.get(n)?.url,actorAgencyPhoto.get(n)?.url,file&&mdlImage(file),code&&service+'/cast/'+code])};
@@ -10168,7 +10177,7 @@ if(typeof expansionActors!=='undefined')for(const a of expansionActors)actorArti
 const personKey=n=>actorIndex.get(n)?.[2]||n;
 function actorAliases(n){
  const [english,,,,native]=actorIndex.get(n)||[];
- return [english,actorArticles.get(n),native].filter(Boolean).join(' ');
+ return [actorDisplayName(n),english,actorArticles.get(n),actorEditFor(n)?.original,native].filter(Boolean).join(' ');
 }
 // The same identity-checked Wikipedia lookup is used by cast chips and actor
 // cards. It never requires the visitor to open an actor to discover a photo.
@@ -10337,7 +10346,7 @@ function publication(row,mine=false){
  const actions=(!mine&&row.mine&&account?'<button type="button" data-post-action="edit">'+icon('edit')+' Изменить</button>':'')+(row.mine||editor?'<button type="button" class="discussionDanger" data-post-action="remove">Удалить</button>':'');
  const canReply=!mine&&row.visible&&!!account;
  return `<article class="post discussionPost${row.parent?' discussionReply':''}" data-post="${Number(row.id)}">
- ${mine?(row.actorKey?`<button class="discussionMovie" data-cast="${esc(actorNameForKey(row.actorKey))}">${esc(actorNameForKey(row.actorKey))} ${icon('prev')}</button>`:`<button class="discussionMovie" data-open="${Number(row.title)}">${esc(movie(row.title)?.title||'К дораме')} ${icon('prev')}</button>`):''}
+ ${mine?(row.actorKey?`<button class="discussionMovie" data-cast="${esc(actorNameForKey(row.actorKey))}">${esc(typeof actorDisplayName==='function'?actorDisplayName(actorNameForKey(row.actorKey)):actorNameForKey(row.actorKey))} ${icon('prev')}</button>`:`<button class="discussionMovie" data-open="${Number(row.title)}">${esc(movie(row.title)?.title||'К дораме')} ${icon('prev')}</button>`):''}
  <div class="discussionPostHead"><div class="byline discussionByline">${discussionAvatar('<img src="'+esc(portraits[row.portrait]||portraits[0])+'" alt="" loading="lazy">',Number(row.frame)||0)}<div class="discussionAuthor"><div class="discussionAuthorLine">${cardSlug(row.slug)?`<button class="discussionAuthorLink" data-viewer="${esc(row.slug)}">${author}</button>`:`<b>${author}</b>`}${row.mine?'<span class="discussionOwn">Вы</span>':''}</div><div class="discussionMeta"><span>${esc(day)}</span>${row.edited?'<span>Изменено</span>':''}${row.episode?'<span class="discussionEpisode">'+esc(epText(row.episode))+'</span>':''}</div></div></div>
  <div class="discussionHeadActions">${row.stars?'<span class="discussionRating" aria-label="Оценка '+Number(row.stars)+' из 5">★ '+Number(row.stars)+'/5</span>':''}${row.visible?'':'<span class="discussionPending">На проверке</span>'}${actions?'<details class="discussionMenu"><summary aria-label="Действия с публикацией" title="Действия с публикацией">'+discussionIcons.more()+'</summary><div class="discussionMenuPanel">'+actions+'</div></details>':''}</div></div>
  ${row.parent?'<div class="discussionQuote">'+discussionIcons.reply()+'<span>В ответ на <b>'+esc(row.replied||'запись недоступна')+'</b></span></div>':''}
@@ -10761,7 +10770,7 @@ function applyData(data){
   dramas[k-1]={profile:'0121',alias:'',...previous,...d,id:+k};
   if(d.plot&&d.plot!==previous?.plot){dramas[k-1].plotAvailable=true;dramas[k-1].plotSource=null;}
  }
- rebuildManualActorPhotos();
+ setActorRecords(data.actors||{});rebuildManualActorPhotos();
  basicSets=buildCollectionIndex(dramas);refreshRecentCollection(dramas);
  prefs=data.prefs||{heroes:[],sets:[],hiddenSets:[],event:true,name:'',greeting:''};
  popular=data.hits;ratings=data.votes;
@@ -10781,9 +10790,9 @@ function applyData(data){
  // Background refreshes are reconciled only when their visible data changes.
 let loadGeneration=0,initialLink=true,catalogChecked=false;
 let startupHydrating=false,startupPainted=false,startupDirty=false,startupHomeDirty=false,lastCatalogSnapshot=null;
-const emptyCatalogue=()=>({items:{},prefs:null,hits:[],votes:[]});
+const emptyCatalogue=()=>({items:{},actors:{},prefs:null,hits:[],votes:[]});
 function catalogueFingerprint(data){
- return JSON.stringify([data.items||{},data.prefs||null,data.hits||[],data.votes||[]]);
+ return JSON.stringify([data.items||{},data.actors||{},data.prefs||null,data.hits||[],data.votes||[]]);
 }
 function applyCatalogSnapshot(data){
  const next=catalogueFingerprint(data);
@@ -10825,8 +10834,8 @@ async function loadCatalog(quiet=false,bootRequest=false){
   if(!currentRequest())return;
   if(!data.person)throw Error();
   auth=data;editor=data.editor;online=true;catalogChecked=true;
-  const {items,prefs,hits,votes}=data;
-  persist('_catalog',{items,prefs,hits,votes:votes.map(v=>({...v,mine:0}))});
+  const {items,actors,prefs,hits,votes}=data;
+  persist('_catalog',{items,actors,prefs,hits,votes:votes.map(v=>({...v,mine:0}))});
   const oldHero=typeof cards==='undefined'?'':JSON.stringify(cards);
   changed=applyCatalogSnapshot(data);
   heroChanged=changed&&oldHero!==(typeof cards==='undefined'?'':JSON.stringify(cards));
@@ -11888,7 +11897,8 @@ document.addEventListener('click',e=>{
 function photoFor(n){return actorSources(n)[0]||'';}
 function actorChip(n){
  const pic=photoFor(n);
- return `<button data-cast="${esc(n)}">${pic?'<img data-actor="'+esc(n)+'" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" src="'+esc(pic)+'">':'<i>'+esc(n[0])+'</i>'}${esc(n)}</button>`;
+ const label=actorDisplayName(n);
+ return `<button data-cast="${esc(n)}">${pic?'<img data-actor="'+esc(n)+'" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" src="'+esc(pic)+'">':'<i>'+esc(label[0])+'</i>'}${esc(label)}</button>`;
 }
 async function actorRating(n,root){
  if(!root)return;
@@ -11903,14 +11913,16 @@ async function actorRating(n,root){
  root.onclick=async e=>{const b=e.target.closest('[data-actor-stars]');if(!b||!account||busy)return;busy=true;try{draw(await rpc('actor.rate',{actorKey:key,stars:+b.dataset.actorStars}));message('Оценка сохранена')}catch(err){message(err.message)}finally{busy=false}};
 }
 function actorDetailMarkup(n,list,pic,birth,localName,place,name,slug){
- const intro=[name!==n?name||actorArticles.get(n):'',localName].filter(Boolean).join(' · ');
+ const edit=actorEditFor(n),label=actorDisplayName(n);
+ if(edit){birth=edit.birth;localName=edit.original;place=edit.place}
+ const intro=[name!==label?name||actorArticles.get(n):'',localName].filter(Boolean).join(' · ');
  const geography=uniq(list.map(d=>d.country)).join(', ');
  const first=list[0],last=list.at(-1);
  const appearances=new Map();
  for(const role of list)for(const peer of castOf(role))if(personKey(n)!==personKey(peer))appearances.set(peer,(appearances.get(peer)||0)+1);
  const [peer,times]=[...appearances].sort((a,b)=>b[1]-a[1])[0]||[];
  const expansionBio=typeof expansionActors==='undefined'?null:expansionActors.find(a=>a.name===n);
- const bio=expansionBio?esc(expansionBio.biography):first?`${esc(n)} — в актёрском составе ${list.length>1?'сериалов':'сериала'} «${esc(first.title)}» (${first.year})${list.length>1?' и «'+esc(last.title)+'» ('+last.year+')':''}. ${times>1?'Совместных работ с '+esc(peer)+' в каталоге — '+times+'. ':''}Производство · ${esc(geography)}.`:'';
+ const bio=edit?.bio?esc(edit.bio).replace(/\n/g,'<br>'):expansionBio?esc(expansionBio.biography):first?`${esc(label)} — в актёрском составе ${list.length>1?'сериалов':'сериала'} «${esc(first.title)}» (${first.year})${list.length>1?' и «'+esc(last.title)+'» ('+last.year+')':''}. ${times>1?'Совместных работ с '+esc(actorDisplayName(peer))+' в каталоге — '+times+'. ':''}Производство · ${esc(geography)}.`:'';
  const date=birth&&Number.isFinite(Date.parse(birth))?new Date(birth).toLocaleDateString('ru-RU',{timeZone:'UTC',dateStyle:'long'}):'';
  const credit=pic?portraitCredit(n,pic):null;
  const facts=[['Работы в каталоге',list.length],['Годы работ',first?(first.year===last.year?first.year:first.year+'–'+last.year):''],['Страны',geography],['Дата рождения',date],['Место рождения',place]].filter(([,v])=>v!==''&&v!==undefined&&v!==null);
@@ -11919,9 +11931,9 @@ function actorDetailMarkup(n,list,pic,birth,localName,place,name,slug){
  return `<article class="actorDetail premiumDetail">
  <section class="actorCard"><div class="actorHero"><div class="portrait">${pic?'<img data-actor="'+esc(n)+'" alt="'+esc(n)+'" decoding="async" fetchpriority="high" referrerpolicy="no-referrer" src="'+esc(pic)+'">':'<div class="actorPortraitEmpty" aria-label="Фото пока недоступно">'+esc(n.slice(0,1))+'</div>'}
  ${credit?'<div class="actorPortraitCredits"><a class="link" data-wiki-photo-credit href="'+esc(credit.link)+'" target="_blank" rel="noopener noreferrer">'+esc(credit.label||'Источник фото ↗')+'</a>'+(credit.license?'<a class="link" href="'+esc(credit.license)+'" target="_blank" rel="noopener noreferrer">Лицензия фото</a>':'')+'</div>':''}</div>
- <div class="actorCopy"><small class="actorKicker">WIKI DORAMA · АКТЁР</small>${titleBar(n)}${intro?'<p class="actorOriginal">'+esc(intro)+'</p>':''}</div>
+ <div class="actorCopy"><small class="actorKicker">WIKI DORAMA · АКТЁР</small>${titleBar(label)}${intro?'<p class="actorOriginal">'+esc(intro)+'</p>':''}</div>
  <dl class="actorFacts">${facts.map(([label,value])=>'<div><dt>'+esc(label)+'</dt><dd>'+esc(value)+'</dd></div>').join('')}</dl>
- <button class="secondary actorFavorite" data-fav-actor="${esc(n)}">${actorLike(n)}</button></div>
+ <div class="actorActions"><button class="secondary actorFavorite" data-fav-actor="${esc(n)}">${actorLike(n)}</button>${typeof editor!=='undefined'&&editor?'<button type="button" class="secondary actorFavorite" data-edit-actor="'+esc(n)+'">Редактировать актёра</button>':''}</div></div>
  <div class="actorBio"><h3>Биография</h3><p class="bio">${bio||'Подтверждённая биография пока не добавлена.'}</p>${slug?'<a class="link" target="_blank" rel="noopener noreferrer" href="https://mydramalist.com/people/'+esc(slug)+'">Профиль на MyDramaList ↗</a>':''}</div></section>
  <section class="actorRatingArea"><div id="actorRating" class="actorRatingCard" aria-live="polite">Загрузка оценок…</div></section>
  <section class="actorWorks"><div class="actorSectionHead"><h3>Фильмография <span>${list.length}</span></h3><small>Сначала новые работы</small></div>
@@ -11935,7 +11947,7 @@ async function actorPage(n){
  list.sort((a,b)=>a.year-b.year||a.id-b.id);
  show(actorDetailMarkup(n,list,pic,birth,localName,place,name,slug));
  refreshHearts();actorRating(n,$('#actorRating'));reviews(null,'comment',n);
- moreAbout(n,list,$('.actorCard'),pic,birth);
+ moreAbout(n,list,$('.actorCard'),pic,actorEditFor(n)?.birth||birth);
 }
 
 function statusPicker(){
@@ -12096,13 +12108,13 @@ function albumImageLoaded(el){const tile=el.closest?.('.albumTile'),key=tile?.da
 async function albumRetry(tile){const key=tile?.dataset.albumKey;if(!key)return;const el=tile.querySelector('.albumPhoto');if(!el)return;tile.classList.remove('albumPhotoFailed','albumPhotoReady');delete el.dataset.albumTries;delete el.dataset.albumResolving;albumFailed.delete(albumImageId(key));const src=await albumResolveImage(key,true);if(!tile.isConnected)return;if(src){el.src=src;el.loading='eager';if(el.complete&&el.naturalWidth)albumImageLoaded(el)}else albumSetFailure(tile)}
 document.addEventListener('load',e=>{if(e.target.classList?.contains('albumPhoto'))albumImageLoaded(e.target)},true);
 function albumCard(key){
- const actor=key.startsWith('a:'),id=key.slice(2),d=actor?null:movie(+id),name=actor?id:d?.title||'Дорама #'+id;
+ const actor=key.startsWith('a:'),id=key.slice(2),d=actor?null:movie(+id),name=actor?(typeof actorDisplayName==='function'?actorDisplayName(id):id):d?.title||'Дорама #'+id;
  return {key,actor,id,name,rank:albumRank(key),image:albumImageCandidates(key)[0]||'',detail:actor?'Актёр':d?d.year+' · '+d.country:'Дорама',available:actor||available(d)};
 }
 function albumPool(){
  const titles=visible(),names=uniq(titles.flatMap(castOf));
  // Only real catalogue assets: no fictional likeness or substitute poster.
- const hasPhoto=n=>{const row=actorIndex.get(n)||[];return !!(row[1]||actorLocalPhotos.has(n)||actorWikiPhotos.has(n)||actorOtherPhotos.has(n)||actorAgencyPhoto.has(n))};
+ const hasPhoto=n=>{const row=actorIndex.get(n)||[];return !!((typeof editedActorPhoto==='function'&&editedActorPhoto(n))||row[1]||actorLocalPhotos.has(n)||actorWikiPhotos.has(n)||actorOtherPhotos.has(n)||actorAgencyPhoto.has(n))};
  return albumDistinct([...titles.filter(d=>d.poster||storedArt(d.id)||publisherPosters[d.id]||d.cover).map(d=>'d:'+d.id),...names.filter(hasPhoto).map(n=>'a:'+n)]);
 }
 function rankWeights(pool){const have=new Set(albumKeys().map(albumIdentity)),counts=albumRanks.map(()=>0);for(const k of pool)if(!have.has(albumIdentity(k)))counts[albumRank(k)]++;return counts}
@@ -12953,10 +12965,10 @@ function selectTitle(id){
 function tools(){
  const {roles,comments,stats}=report;
  return `<div class="studio">${titleBar(auth.owner?'Студия создателя':'Студия редактора')}
- <div class="bar"><button class="primary" data-edit="0">+ Тайтл</button><button class="secondary" data-settings>Главная и события</button></div>
+ <div class="bar"><button class="primary" data-edit="0">+ Тайтл</button><button class="secondary" data-edit-actors>Актёры</button><button class="secondary" data-settings>Главная и события</button></div>
  ${deskTools()}
  ${auth.owner?'<details><summary>Резервная копия каталога</summary><p class="hint">Сохраняются опубликованные правки и оформление главной страницы. Основной каталог хранится в истории версий сайта. Личные профили, комментарии и ключи в архив не включаются.</p><p id="backupState" role="status">Проверяю ежедневную копию…</p><button class="secondary" type="button" id="downloadBackup">Скачать актуальную копию</button></details>':''}
- <details><summary>Комментарии · ${comments.length} на проверке</summary>${comments.map(c=>`<div class="box"><b>${esc(c.actorKey?actorNameForKey(c.actorKey):movie(c.title)?.title||'Дорама')} · Комментарий</b><small>${esc(c.author)} ${c.spoiler?"· Спойлер":""}</small><p>${esc(c.comment)}</p><div class="bar"><button class="link" data-edited="${c.edited}" data-approve="${c.id}">Одобрить</button><button class="link" data-reject="${c.id}">Удалить</button></div></div>`).join('')}</details>
+ <details><summary>Комментарии · ${comments.length} на проверке</summary>${comments.map(c=>`<div class="box"><b>${esc(c.actorKey?actorDisplayName(actorNameForKey(c.actorKey)):movie(c.title)?.title||'Дорама')} · Комментарий</b><small>${esc(c.author)} ${c.spoiler?"· Спойлер":""}</small><p>${esc(c.comment)}</p><div class="bar"><button class="link" data-edited="${c.edited}" data-approve="${c.id}">Одобрить</button><button class="link" data-reject="${c.id}">Удалить</button></div></div>`).join('')}</details>
  <details><summary>Статистика за 7 дней</summary><p>Один зритель с одного устройства учитывается один раз за сутки для каждого тайтла и типа действия.</p><table><tr><th>Тайтл</th><th>Открытия</th><th>Запуски</th></tr>${stats.map(x=>`<tr><td>${esc(movie(x.title)?.title)}</td><td>${x.opens}</td><td>${x.plays}</td></tr>`).join('')}</table></details>
  ${auth.owner?`<details><summary>Kodik · ${auth.kodik?'подключён':'подключить'}</summary><p>Поиск серий при открытии дорамы по ID. Используй ключ поставщика, выданный для твоего сайта. Без ключа доступны отдельные ссылки на плеер.</p><form class="form" id="provider"><label>Ключ API Kodik<input autocomplete="off" type="password" required name="token" maxlength="256"></label><button class="primary">Проверить и подключить</button></form>${auth.kodik?'<button class="link" id="unlink">Отключить Kodik</button>':''}</details><details><summary>Редакторы · ${roles.length}</summary><p>Укажи код из профиля редактора на его устройстве. Редактор сможет менять каталог, главную страницу и проверять отзывы.</p><form class="form" id="role">${field('person','Код из профиля','','text',true)}${field('label','Имя для владельца','','text',true)}<button class="primary">Назначить</button></form>${roles.map(x=>`<div class="bar">${esc(x.label)} <button class="link" data-revoke="${x.person}">Отозвать права</button></div>`).join('')}</details>`:''}
  <label class="form">Поиск по названию или номеру · до 80 совпадений<input id="findTitle" type="search"></label><div id="titles"></div></div>`;
@@ -12989,6 +13001,31 @@ async function studio(){
  }catch(e){message(e.message)}
 }
 const removeRow='<button type="button" class="link" data-cut>Удалить строку</button>';
+function studioActors(){
+ if(!editor)return;
+ const uniqueActors=new Map();for(const n of actorIndex.keys())if(!uniqueActors.has(personKey(n)))uniqueActors.set(personKey(n),n);
+ const names=[...uniqueActors.values()].sort((a,b)=>actorDisplayName(a).localeCompare(actorDisplayName(b),'ru'));
+ show(`<div class="studio">${titleBar('Актёры · '+names.length)}<p class="hint">Изменения применяются к актёру во всех дорамах и коллекционных карточках.</p><label class="form">Поиск по имени или ID<input id="findActor" type="search" placeholder="Имя актёра"></label><p id="actorFound" role="status" class="hint"></p><div id="actorEditorList"></div><div class="bar">${cancelBtn}</div></div>`);
+ const search=$('#findActor'),out=$('#actorEditorList');
+ const draw=()=>{const q=norm(search.value),found=names.filter(n=>!q||norm(n+' '+actorAliases(n)+' '+personKey(n)).includes(q));
+  $('#actorFound').textContent='Найдено: '+found.length+(found.length>60?' · показано 60':'');
+  out.innerHTML=found.slice(0,60).map(n=>`<div class="bar entry">${actorChip(n)}<button type="button" class="secondary" data-edit-actor="${esc(n)}">Редактировать</button></div>`).join('')||'<p class="hint">Ничего не найдено</p>'};
+ search.oninput=draw;draw();
+}
+function editActor(n){
+ if(!editor||!actorIndex.has(n))return message('Актёр не найден в каталоге.');
+ const key=personKey(n),edit=actorEditFor(n),rev=edit?.rev||0,base=actorIndex.get(n)||[],pic=photoFor(n);
+ const verified=typeof expansionActors==='undefined'?null:expansionActors.find(a=>personKey(a.name)===key);
+ const valuesNow=edit||{name:n,original:base[4]||'',birth:base[3]||'',place:base[5]||'',bio:verified?.biography||'',photo:''};
+ show(`<div class="studio">${titleBar('Редактировать актёра')}<p class="hint">ID: ${esc(key)} · фильмография, оценки, комментарии и полученные карточки сохранятся.</p><form class="form" id="editActorForm"><div class="meta form">${pic?'<img class="mini" data-actor="'+esc(n)+'" src="'+esc(pic)+'" alt="Текущее фото">':''}${fileField('Новое фото актёра')}${edit?.photo?'<label><input type="checkbox" name="resetPhoto"> Вернуть исходное фото</label>':''}${field('name','Имя на сайте',valuesNow.name,'text',true)}${field('original','Имя на родном языке',valuesNow.original)}${field('birth','Дата рождения',valuesNow.birth,'date')}${field('place','Место рождения',valuesNow.place)}${field('bio','Биография',valuesNow.bio,'area')}</div><p class="hint">После публикации эти данные увидят все зрители.</p><div class="bar"><button type="submit" class="primary">Опубликовать</button><button type="button" class="link" data-edit-actors>‹ Актёры</button><button type="button" class="link" data-cast="${esc(n)}">Профиль актёра</button></div></form></div>`);
+ const form=$('#editActorForm');
+ form.onsubmit=async e=>{e.preventDefault();const button=form.querySelector('button[type=submit]');button.disabled=true;button.textContent='Публикую…';
+  try{const fields=values(form.querySelector('.meta'));const photo=await uploadPic(form,form.elements.resetPhoto?.checked?'':valuesNow.photo||'');
+   await rpc('actor.save',{actorKey:key,rev,record:{name:fields.name,original:fields.original,birth:fields.birth,place:fields.place,bio:fields.bio,photo}});
+   await loadCatalog(true);if(form.isConnected){await actorPage(n);message('Данные актёра опубликованы.')}
+  }catch(err){message(err.message)}finally{button.disabled=false;button.textContent='Опубликовать'}
+ };
+}
 function episodeForm(v){
  return `<fieldset class="ep">${field('name','Подпись',v.name,'text',true)}${field('url','Ссылка или iframe VK Видео / Kodik',v.url,'text',true)}<div class="bar">${field('season','Сезон',v.season||1,'number',true)}${field('episode','Серия',v.episode,'number',true)}</div>${trackSelect(v)}${field('voice','Студия или язык',v.voice||'Оригинал','text',true)}${field('intro','Конец заставки в секундах · 0 без пропуска',v.intro||0,'number')}${removeRow}</fieldset>`;
 }
@@ -13096,6 +13133,8 @@ document.addEventListener('click',async e=>{
  const b=e.target.closest('button');if(!editor||!b)return;
  const a=b.dataset,row=b.closest('fieldset');
  if('studio'in a)studio();
+ if('editActors'in a)studioActors();
+ if('editActor'in a)editActor(a.editActor);
  if('settings'in a)settingsForm();
  if('cut'in a)row.remove();
  if('higher'in a&&row.previousElementSibling)row.previousElementSibling.before(row);
@@ -13848,7 +13887,7 @@ function nearWord(a,b){
 }
 const namesForSearch=new WeakMap();
 function closeTitle(d,q){
- if(!namesForSearch.has(d))namesForSearch.set(d,[...indexedFields(d).slice(0,3),...castOf(d).flatMap(n=>[norm(n),norm(actorIndex.get(n)?.[0]||'')]),...d.title.split(' ').map(norm)]);
+ if(!namesForSearch.has(d))namesForSearch.set(d,[...indexedFields(d).slice(0,3),...castOf(d).flatMap(n=>[norm(n),norm(actorIndex.get(n)?.[0]||''),norm(typeof actorDisplayName==='function'?actorDisplayName(n):n)]),...d.title.split(' ').map(norm)]);
  return namesForSearch.get(d).some(x=>nearWord(q,x));
 }
 let trackMusic;
@@ -14215,7 +14254,7 @@ function auditCatalogContext(list){
  return {duplicates,editedActors};
 }
 function knownActorPhoto(n,context){
- return !!(context?.editedActors.has(personKey(n))||actorLocalPhotos.has(n)||privateMediaCredits[personKey(n)]||actorWikiPhotos.has(n)||actorOtherPhotos.has(n)||actorAgencyPhoto.has(n)||actorIndex.get(n)?.[1]);
+ return !!((typeof actorEditFor==='function'&&actorEditFor(n)?.photo)||context?.editedActors.has(personKey(n))||actorLocalPhotos.has(n)||privateMediaCredits[personKey(n)]||actorWikiPhotos.has(n)||actorOtherPhotos.has(n)||actorAgencyPhoto.has(n)||actorIndex.get(n)?.[1]);
 }
 function inspectTitle(d,context){
  const issues=[];

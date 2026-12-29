@@ -78,7 +78,7 @@ function auditCatalogContext(list){
  return {duplicates,editedActors};
 }
 function knownActorPhoto(n,context){
- return !!(context?.editedActors.has(personKey(n))||actorLocalPhotos.has(n)||privateMediaCredits[personKey(n)]||actorWikiPhotos.has(n)||actorOtherPhotos.has(n)||actorAgencyPhoto.has(n)||actorIndex.get(n)?.[1]);
+ return !!((typeof actorEditFor==='function'&&actorEditFor(n)?.photo)||context?.editedActors.has(personKey(n))||actorLocalPhotos.has(n)||privateMediaCredits[personKey(n)]||actorWikiPhotos.has(n)||actorOtherPhotos.has(n)||actorAgencyPhoto.has(n)||actorIndex.get(n)?.[1]);
 }
 function inspectTitle(d,context){
  const issues=[];

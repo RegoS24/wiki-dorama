@@ -10,7 +10,7 @@ const context={
  art:d=>'assets/posters/'+d.id+'.webp',coverHero:d=>'assets/posters/'+d.id+'.webp',ratingIndex:()=>new Map([[7,{count:3,average:4.7}]]),
  ratingText:r=>r.average+'/5',airState:()=> 'done',airLabels:{done:'Завершённые'},seriesNoun:()=> 'серий',tone:()=> '#34564b',me:{history:{}},
  editor:true,saved:new Set(),esc,icon:n=>stub(n),officialLinks:()=>'<a>Источник</a>',trackingCard:()=>'<div data-track>Подписка</div>',
- actorSources:n=>['https://media.example.test/actor/'+encodeURIComponent(n)],personKey:n=>n,actorArticles:new Map(),actorLike:()=> 'В любимые актёры',
+ actorEditFor:()=>null,actorDisplayName:n=>n,actorSources:n=>['https://media.example.test/actor/'+encodeURIComponent(n)],personKey:n=>n,actorArticles:new Map(),actorLike:()=> 'В любимые актёры',
  portraitCredit:()=>({link:'https://commons.wikimedia.org/wiki/File:Actor.jpg',label:'Фото автора',license:'https://creativecommons.org/licenses/by/4.0/'}),
  dramaCard:(d)=>'<article class="dramaCard"><button data-open="'+d.id+'">'+esc(d.title)+'</button><button data-like="'+d.id+'"></button></article>'
 };
@@ -48,3 +48,7 @@ assert.match(css,/grid-template-areas:'portrait copy' 'facts facts' 'favorite fa
 assert.match(discover,/old!==routeKey\(\)&&!startupHydrating&&!motion\.matches/);
 assert.match(fs.readFileSync('public/experience-polish.css','utf8'),/#main>section\{animation:none\}/);
 console.log('OK: real poster and optional verified banner, protected film controls, true cast metadata and newest-first shared filmography, single route fade, reduced motion');
+
+assert.match(actor,/data-edit-actor="Хикари"/);context.actorEditFor=()=>({name:'Новая подпись',birth:'1990-01-02',original:'原名',place:'Токио',bio:'Новая биография'});context.actorDisplayName=()=> 'Новая подпись';
+const changed=api.actorDetailMarkup('Хикари',[d,other],'https://media.example.test/actor/7','1985-11-30','満島','Япония','Hikari','hikari');assert.match(changed,/Новая подпись/);assert.match(changed,/Новая биография/);assert.match(changed,/1990/);assert.match(changed,/Токио/);assert.match(changed,/data-fav-actor="Хикари"/);
+context.editor=false;assert.doesNotMatch(api.actorDetailMarkup('Хикари',[d,other],'','1985-11-30','満島','Япония','Hikari','hikari'),/data-edit-actor/);
