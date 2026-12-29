@@ -34,3 +34,5 @@
 .albumHeaderArt img{background:none!important;filter:drop-shadow(0 10px 12px #1117)}
 @media(max-width:620px){.albumTile{border-radius:8px}.albumTile .albumCaption b{font-size:.78rem}.albumTile .albumCaption small{font-size:.65rem}.albumTile .albumCaption>span{font-size:.63rem}.albumDetail .albumTile{width:min(240px,78vw)}}
 @media(prefers-reduced-motion:reduce){.albumTile.rarity-4.is-owned .albumFrame{animation:none}}
+/* Keep the engravings clear of the card title and rank marker. */
+.albumTile .albumCaption{padding:27% 12% 12%}.albumTile.albumCompact .albumCaption{padding-bottom:12%}.albumTile .albumRankMark{left:10%;top:9%}.albumTile.is-locked .albumLock{right:10%;top:9%}

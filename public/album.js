@@ -1,11 +1,11 @@
 'use strict';
 // Album identities are fixed; catalogue expansion never changes the rank of an existing card.
 const albumRanks=[
- {name:'Обычная',plural:'Обычные',color:'#a9bac5',weight:55,art:'card-rim-common.webp',mark:'I'},
- {name:'Эпическая',plural:'Эпические',color:'#b88fee',weight:25,art:'card-rim-epic.webp',mark:'II'},
- {name:'Легендарная',plural:'Легендарные',color:'#feb85e',weight:12,art:'card-rim-legendary.webp',mark:'III'},
- {name:'Мифическая',plural:'Мифические',color:'#62d9e8',weight:6,art:'card-rim-mythic.webp',mark:'IV'},
- {name:'Золотая · GOLD',plural:'Золотые · GOLD',color:'#ffe2a2',weight:2,art:'card-rim-gold.webp',mark:'V'}
+ {name:'Обычная',plural:'Обычные',color:'#a9bac5',weight:55,art:'card-jewel-common.webp',mark:'I'},
+ {name:'Эпическая',plural:'Эпические',color:'#b88fee',weight:25,art:'card-jewel-epic.webp',mark:'II'},
+ {name:'Легендарная',plural:'Легендарные',color:'#feb85e',weight:12,art:'card-jewel-legendary.webp',mark:'III'},
+ {name:'Мифическая',plural:'Мифические',color:'#62d9e8',weight:6,art:'card-jewel-mythic.webp',mark:'IV'},
+ {name:'Золотая · GOLD',plural:'Золотые · GOLD',color:'#ffe2a2',weight:2,art:'card-jewel-gold.webp',mark:'V'}
 ];
 const albumHash=s=>{let h=2166136261;for(const ch of s){h^=ch.codePointAt(0);h=Math.imul(h,16777619)}return h>>>0};
 const albumIdentity=key=>key.startsWith('a:')?'a:'+personKey(key.slice(2)):key;

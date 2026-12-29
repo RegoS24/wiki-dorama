@@ -3468,6 +3468,203 @@
       ],
       "id": 1973,
       "poster": "assets/posters/1973.webp"
+    },
+    {
+      "sourceKey": "mbc:2604524",
+      "title": "Город в небе",
+      "original": "Air City",
+      "alias": "에어시티",
+      "native": "에어시티",
+      "altTitles": [
+        "Воздушный город",
+        "Аэропорт"
+      ],
+      "year": 2007,
+      "count": 16,
+      "country": "Южная Корея",
+      "net": "MBC",
+      "networks": [
+        "MBC"
+      ],
+      "genres": [
+        "Романтика",
+        "Драма",
+        "Экшен"
+      ],
+      "plot": "Руководительница операционной службы аэропорта Инчхон Хан До Гён знакомится с сотрудником национальной разведки Ким Джи Соном. Каждый день им приходится вместе решать неожиданные проблемы аэропорта, а возвращение его бывшей возлюбленной усложняет и без того непростые отношения.",
+      "cast": [
+        "Choi Ji Woo",
+        "Ли Джон Джэ",
+        "Ли Джин Ук",
+        "Moon Jeong Hee"
+      ],
+      "source": "https://content.mbc.co.kr/program/drama/2604524_64284.html",
+      "posterSource": "https://content.mbc.co.kr/program/drama/2604524_64284.html",
+      "posterCredit": "MBC Global Media · официальный промопостер",
+      "posterOriginal": "https://content.mbc.co.kr/program/drama/__icsFiles/afieldfile/2015/05/21/33.jpg",
+      "status": "Завершён",
+      "sources": [
+        "https://content.mbc.co.kr/program/drama/2604524_64285.html"
+      ],
+      "id": 1974,
+      "poster": "assets/posters/1974.webp"
+    },
+    {
+      "sourceKey": "mbc:2604464",
+      "title": "Вирус Бетховена",
+      "original": "Beethoven Virus",
+      "alias": "베토벤 바이러스",
+      "native": "베토벤 바이러스",
+      "altTitles": [],
+      "year": 2008,
+      "count": 18,
+      "country": "Южная Корея",
+      "net": "MBC",
+      "networks": [
+        "MBC"
+      ],
+      "genres": [
+        "Музыка",
+        "Романтика",
+        "Драма"
+      ],
+      "plot": "Скрипачка Ду Ру Ми, одарённый молодой музыкант Кан Гон У и требовательный маэстро объединяются ради создания оркестра. Участники коллектива не похожи друг на друга, поэтому им предстоит справляться с конфликтами и учиться взаимному уважению, чтобы вновь обрести своё место в мире музыки.",
+      "cast": [
+        "Kim Myung Min",
+        "Ли Джи А",
+        "Jang Keun Suk"
+      ],
+      "source": "https://content.mbc.co.kr/program/drama/2604464_64284.html",
+      "posterSource": "https://content.mbc.co.kr/program/drama/2604464_64284.html",
+      "posterCredit": "MBC Global Media · официальный промопостер",
+      "posterOriginal": "https://content.mbc.co.kr/program/drama/__icsFiles/afieldfile/2015/05/21/200809031317122_P.jpg",
+      "status": "Завершён",
+      "sources": [
+        "https://content.mbc.co.kr/english/drama/08/1711017_56077.html"
+      ],
+      "id": 1975,
+      "poster": "assets/posters/1975.webp"
+    },
+    {
+      "sourceKey": "mbc:2604433",
+      "title": "Любовь и закон",
+      "original": "Love & Law",
+      "alias": "대한민국 변호사",
+      "native": "대한민국 변호사",
+      "altTitles": [
+        "Love and Law",
+        "The Lawyers of The Great Republic of Korea"
+      ],
+      "year": 2008,
+      "count": 16,
+      "country": "Южная Корея",
+      "net": "MBC",
+      "networks": [
+        "MBC"
+      ],
+      "genres": [
+        "Романтика",
+        "Комедия",
+        "Драма"
+      ],
+      "plot": "Начинающая адвокат У И Гён берётся за сложное дело о разделе имущества состоятельного бизнесмена после развода. Его бывшая жена — давняя подруга И Гён, а защищает её адвокат, который когда-то разбил сердце героини. Судебное противостояние постепенно переплетается с личными чувствами.",
+      "cast": [
+        "Lee Sung Jae",
+        "Lee Soo Kyung · 952",
+        "Han Da Gam",
+        "Ryu Soo Young"
+      ],
+      "source": "https://content.mbc.co.kr/program/drama/2604433_64284.html",
+      "posterSource": "https://content.mbc.co.kr/program/drama/2604433_64284.html",
+      "posterCredit": "MBC Global Media · официальный промопостер",
+      "posterOriginal": "https://content.mbc.co.kr/program/drama/__icsFiles/afieldfile/2015/05/21/200807010833280200398A_1.jpg",
+      "status": "Завершён",
+      "sources": [
+        "https://content.mbc.co.kr/program/drama/2604433_64285.html",
+        "https://www.koreanfilm.or.kr/eng/films/index/peopleView.jsp?peopleCd=10056133"
+      ],
+      "id": 1976,
+      "poster": "assets/posters/1976.webp"
+    },
+    {
+      "sourceKey": "mbc:2604423",
+      "title": "Горько-сладкая жизнь",
+      "original": "Bitter Sweet Life",
+      "alias": "달콤한 인생",
+      "native": "달콤한 인생",
+      "altTitles": [
+        "La Dolce Vita",
+        "Сладкая жизнь"
+      ],
+      "year": 2008,
+      "count": 24,
+      "country": "Южная Корея",
+      "net": "MBC",
+      "networks": [
+        "MBC"
+      ],
+      "genres": [
+        "Романтика",
+        "Драма",
+        "Детектив"
+      ],
+      "plot": "В сеульском жилом комплексе при загадочных обстоятельствах погибает молодой мужчина. Бывший следователь пытается установить, что произошло, и возвращается к событиям полугодовой давности. История связывает судьбу погибшего с семейным кризисом супругов и тайнами их окружения.",
+      "cast": [
+        "Oh Yeon Soo",
+        "Jeong Bo Seok",
+        "Ли Дон Ук",
+        "Park Shi Yeon"
+      ],
+      "source": "https://content.mbc.co.kr/program/drama/2604423_64284.html",
+      "posterSource": "https://content.mbc.co.kr/program/drama/2604423_64284.html",
+      "posterCredit": "MBC Global Media · официальный промопостер",
+      "posterOriginal": "https://content.mbc.co.kr/program/drama/__icsFiles/afieldfile/2015/05/21/t1.daumcdn_2.jpg",
+      "status": "Завершён",
+      "sources": [
+        "https://content.mbc.co.kr/english/drama/08/1681990_56077.html"
+      ],
+      "id": 1977,
+      "poster": "assets/posters/1977.webp"
+    },
+    {
+      "sourceKey": "mbc:2603128",
+      "title": "Без ограничений",
+      "original": "No Limit",
+      "alias": "맨땅에 헤딩",
+      "native": "맨땅에 헤딩",
+      "altTitles": [
+        "Heading to the Ground",
+        "Удар головой"
+      ],
+      "year": 2009,
+      "count": 16,
+      "country": "Южная Корея",
+      "net": "MBC",
+      "networks": [
+        "MBC"
+      ],
+      "genres": [
+        "Романтика",
+        "Комедия",
+        "Спорт"
+      ],
+      "plot": "Талантливый, но малоизвестный футболист Чха Бон Гун остаётся без команды. Молодой спортивный агент Кан Хэ Бин помогает ему продолжить карьеру и стремиться к национальной сборной. Их профессиональное сотрудничество сопровождают соперничество, споры и постепенно возникающие чувства.",
+      "cast": [
+        "U-Know",
+        "Go A Ra",
+        "Lee Sang Yoon",
+        "Lee Yoon Ji"
+      ],
+      "source": "https://content.mbc.co.kr/program/drama/2603128_64284.html",
+      "posterSource": "https://content.mbc.co.kr/program/drama/2603128_64284.html",
+      "posterCredit": "MBC Global Media · официальный промопостер",
+      "posterOriginal": "https://content.mbc.co.kr/program/drama/__icsFiles/afieldfile/2015/05/19/300x400_16.jpg",
+      "status": "Завершён",
+      "sources": [
+        "https://content.mbc.co.kr/english/drama/09/1748583_56083.html"
+      ],
+      "id": 1978,
+      "poster": "assets/posters/1978.webp"
     }
   ],
   "actors": [
@@ -4930,6 +5127,79 @@
       ],
       "source": "MBC Global Media archives 2003–2006; licensed Wikimedia Commons actor portraits; Viki cast/identity and Cine21",
       "cursor": "MBC 2003–2006: Damo, Special of My Life, One Fine Day, Fireworks verified; follow pending cast and posters. Continue 2007 onwards or alternate lawful distributor archive."
+    },
+    {
+      "date": "2026-12-29T17:50:16.265Z",
+      "newTitleIds": [
+        1974,
+        1975,
+        1976,
+        1977,
+        1978
+      ],
+      "newActors": [],
+      "skipped": [
+        "Time Between Dog and Wolf (2007) — уже есть, ID 1931"
+      ],
+      "pending": [
+        {
+          "title": "Хян Дан (Hyangdan)",
+          "source": "https://content.mbc.co.kr/program/drama/2604535_64284.html",
+          "reason": "MBC промофото не содержит названия; нужен официальный постер и сверка полного состава."
+        },
+        {
+          "title": "Два аута в девятом иннинге",
+          "source": "https://content.mbc.co.kr/program/drama/2604526_64284.html",
+          "reason": "MBC промофото не содержит названия; нужен официальный постер, полный состав."
+        },
+        {
+          "title": "Просто любовь (Just Love)",
+          "source": "https://content.mbc.co.kr/program/drama/2604531_64284.html",
+          "reason": "MBC промофото без названия; нужен достоверный постер и сверка эпизодов 44/50."
+        },
+        {
+          "title": "Аукционный дом",
+          "source": "https://content.mbc.co.kr/program/drama/2604534_64284.html",
+          "reason": "MBC промофото без названия; нужны полный состав и портреты."
+        },
+        {
+          "title": "В поисках любви (Seeking Love)",
+          "source": "https://content.mbc.co.kr/program/drama/2603135_64284.html",
+          "reason": "Официальный постер подтверждён; проверены Eugene, Ki Tae Young, Kang Byul, Kim Jung Nan, требуются Clara и Jung Suk Won."
+        },
+        {
+          "title": "Весёлая Мэри",
+          "source": "https://content.mbc.co.kr/program/drama/2604518_64284.html",
+          "reason": "Официальный постер подтверждён; нужен портрет Lee Min Woo, остальные три ведущих актёра есть."
+        },
+        {
+          "title": "Que Sera Sera",
+          "source": "https://content.mbc.co.kr/program/drama/2604510_64284.html",
+          "reason": "MBC изображение является обложкой саундтрека, нужен именно постер и портрет Lee Gyu Han."
+        },
+        {
+          "title": "Спасибо",
+          "source": "https://content.mbc.co.kr/program/drama/2604514_64284.html",
+          "reason": "Промофото не содержит названия; нужен официальный постер и Shin Goo."
+        },
+        {
+          "title": "Тройной прыжок (Triple)",
+          "source": "https://content.mbc.co.kr/program/drama/2603122_64284.html",
+          "reason": "Групповая фотография без названия, нужно официальное изображение с титулом."
+        },
+        {
+          "title": "В центре внимания (Spotlight)",
+          "source": "https://content.mbc.co.kr/program/drama/2604425_64284.html",
+          "reason": "Официальный постер подтверждён, нужен портрет Kim Bo Kyung."
+        },
+        {
+          "title": "Белая башня",
+          "source": "https://content.mbc.co.kr/program/drama/2604478_64284.html",
+          "reason": "Официальный постер подтверждён, нужен портрет Kim Bo Kyung."
+        }
+      ],
+      "source": "MBC Global Media 2007–2009; официальный каталог и Korean Film Council (идентификация актрисы Lee Soo Kyung)",
+      "cursor": "MBC 2007–2009 страницы 1–3 2007, 1–2 2008, 1–2 2009 — проверено 5 новых титулов; продолжить оставшиеся страницы и очередь."
     }
   ]
 }
