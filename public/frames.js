@@ -80,13 +80,20 @@ function frameCondition(id){
  const f=avatarFrames[id];
  return f.task||(f.level?'Уровень дружбы '+f.level:id?'Доступна всем':'Аватар без украшения');
 }
+const frameCollections=[
+ {tier:'base',title:'Базовая коллекция',desc:'Обычные варианты. Часть открывается по мере роста уровня дружбы.',ids:[0,1,2,3]},
+ {tier:'quest',title:'Коллекция за задания',desc:'Получай редкие рамки за активность на сайте.',ids:[4,5,6,7]},
+ {tier:'gold',title:'Премиум-коллекция GOLD',desc:'Четыре анимированные рамки с уникальными эффектами.',ids:[8,9,10,11]}
+];
+function frameCollectionHeading(group){
+ return '<div class="avatarTierHead"><div><h3>'+group.title+'</h3><p>'+group.desc+'</p></div>'+(group.tier==='gold'?premiumTier():'')+'</div>';
+}
 function frameGallery(){
- const summary='<p class="frameUnifiedNote">Все 12 вариантов в одной коллекции. Базовые доступны сразу, остальные открываются за уровни дружбы и задания. GOLD — премиум-коллекция с анимацией.</p>';
- return '<div class="frameUnifiedIntro">'+summary+'<button class="link" data-frame-menu>Примерить рамки ›</button></div>'+
- '<div class="frameGrid frameUnifiedGrid" aria-label="Все рамки">'+avatarFrames.map((f,id)=>{
-  const tier=frameTier(id);
+ return '<div class="avatarCollectionHead"><div><h2>Коллекция рамок</h2><p>12 вариантов · '+avatarFrames.filter((_,id)=>frameAvailable(id)).length+' / 12 открыто</p></div><button class="link" data-frame-menu>Примерить ›</button></div>'+
+ frameCollections.map(group=>'<section class="avatarTier frameCollectionTier" data-avatar-tier="'+group.tier+'">'+frameCollectionHeading(group)+'<div class="frameGrid frameUnifiedGrid" aria-label="'+group.title+'">'+group.ids.map(id=>{
+  const f=avatarFrames[id],tier=frameTier(id);
   return `<button class="frameCard frameUnifiedCard${f.premium?' premiumFrameCard':''}" data-frame-tier="${tier}" data-try-frame="${id}" aria-haspopup="dialog" aria-pressed="${wornFrame()===id}"><span class="frameUnifiedTier">${frameTierLabel(id)}</span><span class="frameUnifiedArt">${framePreview(id)}</span><b>${esc(f.name)}</b><span class="frameTask">${esc(frameCondition(id))}</span>${frameStatus(id,true)}</button>`;
- }).join('')+'</div>';
+ }).join('')+'</div></section>').join('');
 }
 function frameDialog(id){
  const f=avatarFrames[id];if(!f)return;
@@ -101,7 +108,7 @@ function frameDialog(id){
   <div class="frameFitting" data-try-frame="${id}"${f.premium?' data-premium-fit':''}>${f.premium?premiumTier():''}${framePreview(id)}
    <h3>${f.name}</h3>${frameStatus(id)}<p>${desc}</p>${action}
   </div>
-  <h3 class="baseFrameTitle">Все рамки</h3><div class="frameChoices frameUnifiedChoices">${avatarFrames.map((v,i)=>`<button data-frame-tier="${frameTier(i)}" aria-label="${esc(v.name)}${frameAvailable(i)?'':', закрыта'}" data-try-frame="${i}" aria-pressed="${id===i}"><span class="frameChoiceArt">${framePreview(i)}</span><b>${esc(v.name)}</b><small>${frameTierLabel(i)}</small>${frameAvailable(i)?'':'<span class="frameChoiceLock">'+icon('lock')+'</span>'}</button>`).join('')}</div>
+  ${frameCollections.map(group=>`<section class="frameChoiceSection" data-frame-group="${group.tier}"><h3 class="baseFrameTitle">${group.title}</h3><div class="frameChoices frameUnifiedChoices">${group.ids.map(i=>{const v=avatarFrames[i];return `<button data-frame-tier="${frameTier(i)}" aria-label="${esc(v.name)}${frameAvailable(i)?'':', закрыта'}" data-try-frame="${i}" aria-pressed="${id===i}"><span class="frameChoiceArt">${framePreview(i)}</span><b>${esc(v.name)}</b><small>${frameTierLabel(i)}</small>${frameAvailable(i)?'':'<span class="frameChoiceLock">'+icon('lock')+'</span>'}</button>`;}).join('')}</div></section>`).join('')}
  </div>`);
 }
 document.addEventListener('click',e=>{

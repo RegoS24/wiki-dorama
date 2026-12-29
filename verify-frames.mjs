@@ -29,7 +29,7 @@ const click=dataset=>Promise.all(clicks.map(fn=>fn({target:{closest:()=>({datase
 app.guest({});
 assert.equal(app.wornFrame(),0);
 const allFrames=app.frameGallery();
-assert.equal((allFrames.match(/class="frameGrid frameUnifiedGrid"/g)||[]).length,1);
+assert.equal((allFrames.match(/class="frameGrid frameUnifiedGrid"/g)||[]).length,3);
 assert.deepEqual([...allFrames.matchAll(/data-try-frame="(\d+)"/g)].map(m=>Number(m[1])),Array.from({length:12},(_,i)=>i));
 assert.equal((allFrames.match(/class="frameUnifiedArt"/g)||[]).length,12);
 assert.equal((allFrames.match(/data-frame-tier="base"/g)||[]).length,2);
@@ -37,10 +37,15 @@ assert.equal((allFrames.match(/data-frame-tier="level"/g)||[]).length,2);
 assert.equal((allFrames.match(/data-frame-tier="quest"/g)||[]).length,4);
 assert.equal((allFrames.match(/data-frame-tier="gold"/g)||[]).length,4);
 assert.doesNotMatch(allFrames,/baseFrameGrid|premiumFrameSection/);
+const groups=[...allFrames.matchAll(/<section class="avatarTier frameCollectionTier" data-avatar-tier="(base|quest|gold)">([\s\S]*?)<\/section>/g)];
+assert.deepEqual(groups.map(g=>g[1]),['base','quest','gold']);
+assert.deepEqual(groups.map(g=>[...g[2].matchAll(/data-try-frame="(\d+)"/g)].map(m=>Number(m[1]))),[[0,1,2,3],[4,5,6,7],[8,9,10,11]]);
+
 assert.match(allFrames,/max="2" value="1"/);
 assert.match(allFrames,/max="4" value="1"/);
 app.frameDialog(2);assert.match(app.output(),/max="2" value="1"/);assert.doesNotMatch(app.output(),/data-wear-frame/);
 assert.equal((app.output().match(/class="frameChoiceArt"/g)||[]).length,12);
+assert.equal((app.output().match(/class="frameChoiceSection"/g)||[]).length,3);
 
 for(const id of [-1,1.2,2,3,4,5,6,7,8,NaN])assert.equal(app.wearFrame(id),false);
 assert.ok(app.wearFrame(1));

@@ -208,3 +208,8 @@ html[data-theme] .frameUnifiedGrid .frameUnifiedCard,html[data-theme] .frameUnif
 .frameUnifiedIntro{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .frameUnifiedIntro .link{flex:none;font-size:13px;font-weight:700;min-height:36px;text-align:right}
 @media(max-width:600px){.frameUnifiedIntro{align-items:flex-start;flex-direction:column;gap:4px}.frameUnifiedIntro .link{min-height:32px;text-align:left}}
+
+/* Keep the same collection sections and spacing as the portrait collection. */
+.frameCollectionTier .frameUnifiedGrid{margin-top:12px}
+.frameChoiceSection[data-frame-group="gold"] .baseFrameTitle{color:var(--gold)}
+@media(max-width:480px){html[data-theme] .frameChoiceSection .frameUnifiedChoices{grid-template-columns:repeat(2,minmax(0,1fr))}}
