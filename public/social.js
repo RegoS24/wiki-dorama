@@ -7,7 +7,7 @@ function paintTheme(){
  document.documentElement.style.colorScheme=theme;
  window.wikiInitialAppearance={mode,theme};
  try{localStorage.setItem('wiki_dorama_appearance_v1',mode)}catch{}
- $('meta[name=theme-color]').content=theme==='dark'?'#10191E':'#F2F5F1';
+ $('meta[name=theme-color]').content=theme==='dark'?'#051F1C':'#FFFAF1';
  $('.themeBtn').innerHTML=icon(theme==='dark'?'sun':'moon');
  $('.themeBtn').title=theme==='dark'?'Светлая тема':'Тёмная тема';
 }
