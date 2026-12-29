@@ -1,0 +1,750 @@
+{
+  "schema": 1,
+  "titles": [
+    {
+      "guide": "signal",
+      "title": "Второй сигнал",
+      "original": "The Second Signal",
+      "alias": "두번째 시그널",
+      "native": "두번째 시그널",
+      "count": 8,
+      "year": 2026,
+      "country": "Южная Корея",
+      "net": "tvN",
+      "networks": [
+        "tvN"
+      ],
+      "genres": [
+        "Детектив",
+        "Триллер",
+        "Фантастика"
+      ],
+      "plot": "Через десять лет полицейские Чха Су Хён и Пак Хэ Ён вновь сталкиваются с загадкой рации, связывающей настоящее и прошлое. Им предстоит понять, что изменилось после прежних расследований, и распутать новые преступления.",
+      "cast": [
+        "Ким Хе Су",
+        "Ли Джэ Хун",
+        "Ahn Jae Hong",
+        "Jo Jin Woong",
+        "Jo Woo Jin"
+      ],
+      "credits": [
+        {
+          "name": "Ким Хе Су",
+          "role": "Чха Су Хён",
+          "existing": true,
+          "actorSlug": "1176-kim-hye-soo"
+        },
+        {
+          "name": "Ли Джэ Хун",
+          "role": "Пак Хэ Ён",
+          "existing": true,
+          "actorSlug": "1810-lee-je-hoon"
+        },
+        {
+          "name": "Ahn Jae Hong",
+          "role": "Пэ Гым Джу",
+          "existing": true,
+          "actorSlug": "6005-ahn-jae-hong"
+        },
+        {
+          "name": "Jo Jin Woong",
+          "role": "Ли Джэ Хан",
+          "existing": true,
+          "actorSlug": "1493-jo-jin-woong"
+        },
+        {
+          "name": "Jo Woo Jin",
+          "role": "Ли Гё Син",
+          "existing": true,
+          "actorSlug": "6557-jo-woo-jin"
+        }
+      ],
+      "source": "https://tvn.cjenm.com/ko/Signal-Part2/",
+      "sources": [
+        "https://tvn.cjenm.com/ko/Signal-Part2/",
+        "https://www.starnewskorea.com/en/broadcast-drama/2026/11/30/2026113015052134638",
+        "https://biz.chosun.com/en/en-entertainment/2026/12/05/J5O6SX6YN5DYXNPFRGSO2P26LQ/",
+        "https://www.yna.co.kr/view/AKR20261229036800005",
+        "https://www.kmib.co.kr/en/article/20261217501676"
+      ],
+      "poster": "assets/posters/1895.webp",
+      "posterSource": "https://cplicense-front.cjenm.com/ko/featured-contents/%EB%91%90%EB%B2%88%EC%A7%B8-%EC%8B%9C%EA%B7%B8%EB%84%90/",
+      "posterOriginal": "https://web2-cf-image.cjenm.com/public/share/metamng/programs/contentsdetailpostersignalpart201.jpg?v=1797403011",
+      "posterCredit": "CJ ENM / tvN",
+      "posterRights": "Promotional publisher artwork; credit retained. Redistribution license not independently established.",
+      "schedule": [
+        {
+          "date": "2026-12-28",
+          "number": 8,
+          "key": "1:8",
+          "confirmed": true
+        }
+      ],
+      "status": "Завершён",
+      "missingCredits": [],
+      "id": 1895,
+      "sourceKey": "guide:signal"
+    },
+    {
+      "guide": "partner",
+      "title": "Хороший партнёр 2",
+      "original": "Good Partner Season 2",
+      "alias": "굿파트너2",
+      "native": "굿파트너2",
+      "count": 16,
+      "year": 2026,
+      "country": "Южная Корея",
+      "net": "SBS",
+      "networks": [
+        "SBS"
+      ],
+      "genres": [
+        "Драма",
+        "Юридический"
+      ],
+      "plot": "Опытная адвокат Чха Ын Гён открывает собственную фирму по бракоразводным делам. В суде она встречает решительную коллегу Кан Хе Сон; в соперничестве и сотрудничестве они ищут справедливые решения для клиентов, переживающих распад семьи.",
+      "cast": [
+        "Jang Na Ra",
+        "Ким Хе Юн",
+        "Park Hae Jin",
+        "P.O"
+      ],
+      "credits": [
+        {
+          "name": "Jang Na Ra",
+          "role": "Чха Ын Гён",
+          "existing": true,
+          "actorSlug": "668-jang-na-ra"
+        },
+        {
+          "name": "Ким Хе Юн",
+          "role": "Кан Хе Сон",
+          "existing": true,
+          "actorSlug": "21677-kim-hye-yoon"
+        },
+        {
+          "name": "Park Hae Jin",
+          "role": "Пак Тхэ Су",
+          "existing": true,
+          "actorSlug": "645-park-hae-jin"
+        },
+        {
+          "name": "P.O",
+          "role": "Чон Ын Хо",
+          "existing": true,
+          "actorSlug": "14475-pyo-ji-hoon"
+        }
+      ],
+      "source": "https://www.its-new.co.kr/studio/works/dramaDetail.aspx?Id=40&lang=kr&pageNum=1&type=drama",
+      "sources": [
+        "https://www.its-new.co.kr/studio/works/dramaDetail.aspx?Id=40&lang=kr&pageNum=1&type=drama",
+        "https://www.soompi.com/article/1884052wpp/jang-nara-kim-hye-yoon-park-hae-jin-and-p-o-look-invincible-as-a-team-in-good-partner-2-poster",
+        "https://koreandramacalendar.com/dramas/good-partner-season-2/"
+      ],
+      "poster": "assets/posters/1896.webp",
+      "posterSource": "https://www.its-new.co.kr/studio/works/dramaDetail.aspx?Id=40&lang=kr&pageNum=1&type=drama",
+      "posterOriginal": "https://img.its-new.co.kr/studio/works/drama/poster/20261210/1796885011443.96.jpg",
+      "posterCredit": "Studio&NEW / SBS",
+      "posterRights": "Promotional publisher artwork; credit retained. Redistribution license not independently established.",
+      "schedule": [
+        {
+          "date": "2027-01-01",
+          "number": 13,
+          "key": "1:13",
+          "confirmed": false
+        },
+        {
+          "date": "2027-01-02",
+          "number": 14,
+          "key": "1:14",
+          "confirmed": false
+        }
+      ],
+      "status": "Выходит",
+      "id": 1896,
+      "sourceKey": "guide:partner"
+    },
+    {
+      "guide": "nine",
+      "title": "С девяти до шести",
+      "original": "Nine to Six",
+      "alias": "나인 투 식스",
+      "native": "나인 투 식스",
+      "count": 12,
+      "year": 2026,
+      "country": "Южная Корея",
+      "net": "SBS",
+      "networks": [
+        "SBS"
+      ],
+      "genres": [
+        "Романтика",
+        "Драма"
+      ],
+      "plot": "Кан И Джи привыкла оценивать себя по карьерным успехам. Знакомство с отзывчивым стажёром Хан Сон У и новым начальником Пак Хён Тхэ заставляет её задуматься, какое место в её жизни занимают чувства и личное счастье.",
+      "cast": [
+        "Пак Мин Ён",
+        "Yook Sung Jae",
+        "Go Soo",
+        "Joo Hyun Young"
+      ],
+      "credits": [
+        {
+          "name": "Пак Мин Ён",
+          "role": "Кан И Джи",
+          "existing": true,
+          "actorSlug": "430-park-min-young"
+        },
+        {
+          "name": "Yook Sung Jae",
+          "role": "Хан Сон У",
+          "existing": true,
+          "actorSlug": "5451-yook-sung-jae"
+        },
+        {
+          "name": "Go Soo",
+          "role": "Пак Хён Тхэ",
+          "existing": true,
+          "actorSlug": "299-go-soo"
+        },
+        {
+          "name": "Joo Hyun Young",
+          "role": "Син Джи Вон",
+          "existing": true,
+          "actorSlug": "29929-joo-hyun-young"
+        }
+      ],
+      "source": "https://news.sbs.co.kr/amp/news.amp?news_id=N1008807831",
+      "sources": [
+        "https://news.sbs.co.kr/amp/news.amp?news_id=N1008807831",
+        "https://news.sbs.co.kr/amp/news.amp?news_id=N1008489348",
+        "https://koreandramacalendar.com/dramas/nine-to-six/",
+        "https://www.topstarnews.net/news/articleView.html?idxno=16312919"
+      ],
+      "poster": "assets/posters/1897.webp",
+      "posterSource": "https://cf.ent.sbs.co.kr/news/article.do?article_id=E10010324176",
+      "posterOriginal": "https://img.sbs.co.kr/newsnet/etv/upload/2026/11/03/30001097316_1280.jpg",
+      "posterCredit": "SBS",
+      "posterRights": "Promotional publisher artwork; credit retained. Redistribution license not independently established.",
+      "schedule": [
+        {
+          "date": "2027-01-06",
+          "number": 11,
+          "key": "1:11",
+          "confirmed": true
+        },
+        {
+          "date": "2027-01-07",
+          "number": 12,
+          "key": "1:12",
+          "confirmed": false
+        }
+      ],
+      "status": "Выходит",
+      "id": 1897,
+      "sourceKey": "guide:nine"
+    },
+    {
+      "guide": "ground",
+      "title": "Твоё поле",
+      "original": "On Your Ground",
+      "alias": "너의 그라운드",
+      "native": "너의 그라운드",
+      "count": 10,
+      "year": 2026,
+      "country": "Южная Корея",
+      "net": "MBC",
+      "networks": [
+        "MBC"
+      ],
+      "genres": [
+        "Романтика",
+        "Спорт",
+        "Драма"
+      ],
+      "plot": "Бейсболист Кан Хэ Хван переживает серьёзный спад и отдаляется от любимого спорта. Случайная встреча с первой любовью, бывшим юристом и нынешним спортивным агентом Со Хи Сын, даёт им обоим шанс изменить будущее.",
+      "cast": [
+        "Хан Хё Джу",
+        "Gong Myoung",
+        "Sung Jun",
+        "Kim Shin Rok"
+      ],
+      "credits": [
+        {
+          "name": "Хан Хё Джу",
+          "role": "Со Хи Сын",
+          "existing": true,
+          "actorSlug": "300-han-hyo-joo"
+        },
+        {
+          "name": "Gong Myoung",
+          "role": "Кан Хэ Хван",
+          "existing": true,
+          "actorSlug": "6777-gong-myung"
+        },
+        {
+          "name": "Sung Jun",
+          "role": "Юн И Сок",
+          "existing": true,
+          "actorSlug": "1137-sung-joon"
+        },
+        {
+          "name": "Kim Shin Rok",
+          "role": "Тон Чи Ён",
+          "existing": false,
+          "actorSlug": null
+        }
+      ],
+      "source": "https://www.soompi.com/article/1892461wpp/gong-myoung-and-han-hyo-joos-on-your-ground-announces-premiere-date-with-new-poster",
+      "sources": [
+        "https://www.soompi.com/article/1892461wpp/gong-myoung-and-han-hyo-joos-on-your-ground-announces-premiere-date-with-new-poster",
+        "https://sports.khan.co.kr/en/article/202612120924007",
+        "https://wiki.d-addicts.com/On_Your_Ground"
+      ],
+      "poster": "assets/posters/1898.webp",
+      "posterSource": "https://www.soompi.com/article/1892461wpp/gong-myoung-and-han-hyo-joos-on-your-ground-announces-premiere-date-with-new-poster",
+      "posterOriginal": "https://0.soompi.io/wp-content/uploads/2026/12/01105833/on-your-ground-1.jpg",
+      "posterCredit": "MBC",
+      "posterRights": "Promotional publisher artwork; credit retained. Redistribution license not independently established.",
+      "schedule": [
+        {
+          "date": "2027-01-01",
+          "number": 3,
+          "key": "1:3",
+          "confirmed": false
+        },
+        {
+          "date": "2027-01-02",
+          "number": 4,
+          "key": "1:4",
+          "confirmed": false
+        }
+      ],
+      "status": "Выходит",
+      "id": 1898,
+      "sourceKey": "guide:ground"
+    },
+    {
+      "guide": "sword",
+      "title": "Меч и тишина",
+      "original": "Sword & Silence",
+      "alias": "문무",
+      "native": "문무",
+      "count": 28,
+      "year": 2026,
+      "country": "Южная Корея",
+      "net": "KBS2",
+      "networks": [
+        "KBS2"
+      ],
+      "genres": [
+        "Исторический",
+        "Драма"
+      ],
+      "plot": "На Корейском полуострове VII века государства Силла, Когурё и Пэкче борются за будущее региона. Ким Пом Мин, будущий король Мунму, вместе с союзниками принимает трудные политические решения на пути к объединению трёх государств.",
+      "cast": [
+        "Lee Hyun Wook",
+        "Kim Kang Woo",
+        "Park Sung Woong",
+        "Jang Hyuk"
+      ],
+      "credits": [
+        {
+          "name": "Lee Hyun Wook",
+          "role": "Ким Пом Мин / король Мунму",
+          "existing": true,
+          "actorSlug": "9597-lee-hyun-wook"
+        },
+        {
+          "name": "Kim Kang Woo",
+          "role": "Ким Чхун Чху / король Тхэджон Муёль",
+          "existing": true,
+          "actorSlug": "1267-kim-kang-woo"
+        },
+        {
+          "name": "Park Sung Woong",
+          "role": "Ким Ю Син",
+          "existing": true,
+          "actorSlug": "1742-park-sung-woong"
+        },
+        {
+          "name": "Jang Hyuk",
+          "role": "Ён Кэсомун",
+          "existing": true,
+          "actorSlug": "181-jang-hyuk"
+        }
+      ],
+      "source": "https://www.soompi.com/article/1881696wpp/lee-hyun-wook-jang-hyuk-kim-kang-woo-and-park-sung-woong-raise-their-swords-in-sword-silence-posters",
+      "sources": [
+        "https://www.soompi.com/article/1881696wpp/lee-hyun-wook-jang-hyuk-kim-kang-woo-and-park-sung-woong-raise-their-swords-in-sword-silence-posters",
+        "https://wiki.d-addicts.com/Sword_%26_Silence",
+        "https://tv.apple.com/us/show/sword--silence/umc.cmc.6t9cpc8av63p6umx2ryoe69m0",
+        "https://www.soompi.com/article/1900410wpp/sword-silence-will-not-air-this-weekend-due-to-2026-kbs-entertainment-awards"
+      ],
+      "poster": "assets/posters/1899.webp",
+      "posterSource": "https://www.soompi.com/article/1877584wpp/lee-hyun-wook-kim-kang-woo-park-sung-woong-and-jang-hyuk-take-their-stands-in-sword-silence-poster",
+      "posterOriginal": "https://0.soompi.io/wp-content/uploads/2026/10/12211236/sword-silence-1.jpg",
+      "posterCredit": "KBS",
+      "posterRights": "Promotional publisher artwork; credit retained. Redistribution license not independently established.",
+      "schedule": [
+        {
+          "date": "2027-01-02",
+          "number": 13,
+          "key": "1:13",
+          "confirmed": true
+        },
+        {
+          "date": "2027-01-03",
+          "number": 14,
+          "key": "1:14",
+          "confirmed": false
+        }
+      ],
+      "status": "Выходит",
+      "id": 1899,
+      "sourceKey": "guide:sword"
+    },
+    {
+      "guide": "jewel",
+      "title": "Священная жемчужина",
+      "original": "Sacred Jewel",
+      "alias": "신의 구슬",
+      "native": "신의 구슬",
+      "count": 14,
+      "year": 2026,
+      "country": "Южная Корея",
+      "net": "JTBC",
+      "networks": [
+        "JTBC"
+      ],
+      "genres": [
+        "Исторический",
+        "Фэнтези",
+        "Романтика"
+      ],
+      "plot": "В 1258 году, после долгих лет монгольских нашествий, государство Корё оказывается в опасности. Отряд воинов отправляется искать священную реликвию, способную, по поверью, спасти страну, а принцесса Ван Хи старается помочь участникам экспедиции.",
+      "cast": [
+        "Ан Бо Хён",
+        "Ли Сон Мин",
+        "Ha Yoon Kyoung",
+        "Claudia Kim",
+        "Yoon Kyun Sang"
+      ],
+      "credits": [
+        {
+          "name": "Ан Бо Хён",
+          "role": "Пэк Гёль",
+          "existing": true,
+          "actorSlug": "9854-ahn-bo-hyun"
+        },
+        {
+          "name": "Ли Сон Мин",
+          "role": "Чхве Гу",
+          "existing": true,
+          "actorSlug": "1658-lee-sung-min"
+        },
+        {
+          "name": "Ha Yoon Kyoung",
+          "role": "Коль Сын",
+          "existing": true,
+          "actorSlug": "9536-ha-yoon-kyung"
+        },
+        {
+          "name": "Claudia Kim",
+          "role": "Ван Хи / принцесса Кёнхва",
+          "existing": true,
+          "actorSlug": "2718-kim-soo-hyun"
+        },
+        {
+          "name": "Yoon Kyun Sang",
+          "role": "Ван Му",
+          "existing": true,
+          "actorSlug": "3973-yoon-gyun-sang"
+        }
+      ],
+      "source": "https://www.jtbcmediacomm.co.kr/18/download#page=22",
+      "sources": [
+        "https://www.jtbcmediacomm.co.kr/18/download#page=22",
+        "https://www.soompi.com/article/1832887wpp",
+        "https://wiki.d-addicts.com/Sacred_Jewel",
+        "https://www.soompi.com/article/1891383wpp/ahn-bo-hyun-and-team-stand-their-ground-despite-being-surrounded-by-enemies-in-sacred-jewel-poster",
+        "https://www.soompi.com/article/1884742wpp/yoon-kyun-sang-is-a-fierce-commander-and-claudia-kims-first-love-in-sacred-jewel"
+      ],
+      "poster": "assets/posters/1900.webp",
+      "posterSource": "https://www.soompi.com/article/1891383wpp/ahn-bo-hyun-and-team-stand-their-ground-despite-being-surrounded-by-enemies-in-sacred-jewel-poster",
+      "posterOriginal": "https://0.soompi.io/wp-content/uploads/2026/11/27162553/Sacred-Jewel-poster.jpeg",
+      "posterCredit": "JTBC",
+      "posterRights": "Promotional publisher artwork; credit retained. Redistribution license not independently established.",
+      "schedule": [
+        {
+          "date": "2027-01-02",
+          "number": 9,
+          "key": "1:9",
+          "confirmed": false
+        },
+        {
+          "date": "2027-01-03",
+          "number": 10,
+          "key": "1:10",
+          "confirmed": false
+        }
+      ],
+      "status": "Выходит",
+      "missingCredits": [],
+      "id": 1900,
+      "sourceKey": "guide:jewel"
+    },
+    {
+      "guide": "love",
+      "title": "Любовь в меню",
+      "original": "Love on the Menu",
+      "alias": "사랑이 온다",
+      "native": "사랑이 온다",
+      "count": 50,
+      "year": 2026,
+      "country": "Южная Корея",
+      "net": "KBS2",
+      "networks": [
+        "KBS2"
+      ],
+      "genres": [
+        "Семейный",
+        "Романтика",
+        "Драма"
+      ],
+      "plot": "Восемь лет назад Ким Му Джин и Хан Гю Рим расстались. Вернувшись из Италии, где он стал шеф-поваром, Му Джин вновь встречает свою первую любовь. Старые чувства вспыхивают на фоне непростых семейных обстоятельств.",
+      "cast": [
+        "Ha Seok Jin",
+        "Ahn Hee Yeon",
+        "Kang Ae Sim",
+        "Min Jin Woong"
+      ],
+      "credits": [
+        {
+          "name": "Ha Seok Jin",
+          "role": "Ким Му Джин",
+          "existing": true,
+          "actorSlug": "618-ha-suk-jin"
+        },
+        {
+          "name": "Ahn Hee Yeon",
+          "role": "Хан Гю Рим",
+          "existing": true,
+          "actorSlug": "16710-hani"
+        },
+        {
+          "name": "Kang Ae Sim",
+          "role": "Пак Сун Ам",
+          "existing": true,
+          "actorSlug": "35343-kang-ae-shim"
+        },
+        {
+          "name": "Min Jin Woong",
+          "role": "Пак Чон У",
+          "existing": true,
+          "actorSlug": "10758-min-jin-woong"
+        }
+      ],
+      "source": "https://www.soompi.com/article/1852093wpp/ha-seok-jin-dishes-on-working-with-hani-the-appeal-of-love-on-the-menu-and-more",
+      "sources": [
+        "https://www.soompi.com/article/1852093wpp/ha-seok-jin-dishes-on-working-with-hani-the-appeal-of-love-on-the-menu-and-more",
+        "https://tv.apple.com/us/show/love-on-the-menu/umc.cmc.4bhwqntt5x8eslw7q9zty3ebq",
+        "https://wiki.d-addicts.com/Love_on_the_Menu"
+      ],
+      "poster": "assets/posters/1901.webp",
+      "posterSource": "https://www.soompi.com/article/1854445wpp/ha-seok-jin-hani-and-more-capture-warm-memories-in-new-drama-love-on-the-menu-poster",
+      "posterOriginal": "https://0.soompi.io/wp-content/uploads/2026/07/13183802/love-on-the-menu-1-4.jpeg",
+      "posterCredit": "KBS",
+      "posterRights": "Promotional publisher artwork; credit retained. Redistribution license not independently established.",
+      "schedule": [
+        {
+          "date": "2027-01-02",
+          "number": 47,
+          "key": "1:47",
+          "confirmed": false
+        },
+        {
+          "date": "2027-01-03",
+          "number": 48,
+          "key": "1:48",
+          "confirmed": false
+        }
+      ],
+      "status": "Выходит",
+      "missingCredits": [
+        "Lee Joo Yeon: role Чан Со Хён; two conflicting legacy actor records; identity unresolved"
+      ],
+      "id": 1901,
+      "sourceKey": "guide:love"
+    },
+    {
+      "guide": "mom",
+      "title": "Миссия: мама",
+      "original": "Mission: Mompossible",
+      "alias": "엄마가 미쳤어요",
+      "native": "엄마가 미쳤어요",
+      "count": 120,
+      "year": 2026,
+      "country": "Южная Корея",
+      "net": "KBS1",
+      "networks": [
+        "KBS1"
+      ],
+      "genres": [
+        "Семейный",
+        "Драма",
+        "Романтика"
+      ],
+      "plot": "Две матери с противоположными взглядами на жизнь сталкиваются с трудностями, когда судьбы их детей переплетаются. Взаимоотношения в нескольких семьях заставляют героинь переосмыслить родительские обязанности, собственные желания и силу семейной поддержки.",
+      "cast": [
+        "Jung Min Ah",
+        "Dong Ha",
+        "Kim Hee Jung",
+        "Kim Young Ok",
+        "Yang Hee Kyung",
+        "Lee Han Wi"
+      ],
+      "credits": [
+        {
+          "name": "Jung Min Ah",
+          "role": "Кан Да Ми",
+          "existing": true,
+          "actorSlug": "2910-jung-min-ah"
+        },
+        {
+          "name": "Dong Ha",
+          "role": "Чха Сын Юн",
+          "existing": true,
+          "actorSlug": "3045-dong-ha"
+        },
+        {
+          "name": "Kim Hee Jung",
+          "role": "Чо Ми Ми",
+          "existing": true,
+          "actorSlug": "5635-kim-hee-jung"
+        },
+        {
+          "name": "Kim Young Ok",
+          "role": "Хван Гым Сун",
+          "existing": true,
+          "actorSlug": "1150-kim-young-ok"
+        },
+        {
+          "name": "Yang Hee Kyung",
+          "role": "Чхве Сун Док",
+          "existing": true,
+          "actorSlug": "1739-yang-hee-kyung"
+        },
+        {
+          "name": "Lee Han Wi",
+          "role": "Кан Хак Сон",
+          "existing": true,
+          "actorSlug": "1853-lee-han-wi"
+        }
+      ],
+      "source": "https://www.soompi.com/article/1871326wpp/jung-min-ah-dong-ha-and-more-come-together-around-kim-hee-jungs-restaurant-in-new-drama-mission-mompossible-poster",
+      "sources": [
+        "https://www.soompi.com/article/1871326wpp/jung-min-ah-dong-ha-and-more-come-together-around-kim-hee-jungs-restaurant-in-new-drama-mission-mompossible-poster",
+        "https://biz.chosun.com/en/en-entertainment/2026/09/15/WAWXDN5GKBFJVHF6JTUGUHJEGU/?outputType=amp",
+        "https://www.chosun.com/english/kpop-culture-en/2026/09/27/3SIDCYB4FBHMDD46NWFVM3NAJU/",
+        "https://www.soompi.com/article/1871596wpp/jung-min-ah-and-dong-ha-go-from-bickering-to-falling-in-love-in-new-drama-mission-mompossible"
+      ],
+      "poster": "assets/posters/1902.webp",
+      "posterSource": "https://www.soompi.com/article/1871326wpp/jung-min-ah-dong-ha-and-more-come-together-around-kim-hee-jungs-restaurant-in-new-drama-mission-mompossible-poster",
+      "posterOriginal": "https://0.soompi.io/wp-content/uploads/2026/09/16194554/mission-mompossible-1-1.jpg",
+      "posterCredit": "KBS",
+      "posterRights": "Promotional publisher artwork; credit retained. Redistribution license not independently established.",
+      "schedule": [
+        {
+          "date": "2026-12-28",
+          "number": 66,
+          "key": "1:66",
+          "confirmed": false
+        },
+        {
+          "date": "2026-12-29",
+          "number": 67,
+          "key": "1:67",
+          "confirmed": false
+        },
+        {
+          "date": "2026-12-30",
+          "number": 68,
+          "key": "1:68",
+          "confirmed": false
+        },
+        {
+          "date": "2026-12-31",
+          "number": 69,
+          "key": "1:69",
+          "confirmed": false
+        },
+        {
+          "date": "2027-01-01",
+          "number": 70,
+          "key": "1:70",
+          "confirmed": false
+        }
+      ],
+      "status": "Выходит",
+      "aka": "Mommy to Mi Mi",
+      "missingCredits": [
+        "Kang Kyung Hun, Jo Mi Ryung: no open-licensed photos verified; pending"
+      ],
+      "id": 1902,
+      "sourceKey": "guide:mom"
+    }
+  ],
+  "actors": [
+    {
+      "name": "Kim Shin Rok",
+      "english": "Kim Shin-rok",
+      "native": "김신록",
+      "birth": "1981-03-24",
+      "country": "Южная Корея",
+      "birthplace": "Gokseong County, South Jeolla Province",
+      "biography": "Южнокорейская актриса театра и кино. Изучала театральное искусство в Университете Ханян и актёрское мастерство в Корейском национальном университете искусств.",
+      "sources": [
+        "https://host.cine21.com/db/person/info/?href=photo&person_id=112773",
+        "https://en.wikipedia.org/wiki/Kim_Shin-rok",
+        "https://www.soompi.com/article/1888776wpp/kim-shin-rock-transforms-into-a-sports-agency-ceo-in-new-drama-on-yo"
+      ],
+      "photoSource": "https://commons.wikimedia.org/wiki/File:Kim_Shin-rok.jpg",
+      "photoOriginal": "https://upload.wikimedia.org/wikipedia/commons/b/b3/Kim_Shin-rok.jpg",
+      "author": "Republic of Korea / Korea.net / Korean Culture and Information Service",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modification": "Commons portrait reduced to 400×398 and converted to WebP; distribute under CC BY-SA 4.0 and provide attribution/link in actor credit.",
+      "image": "assets/actor-kimshinrok-expansion.webp"
+    }
+  ],
+  "runs": [
+    {
+      "date": "2026-12-29T08:54:03.402Z",
+      "newTitleIds": [
+        1895,
+        1896,
+        1897,
+        1898,
+        1899,
+        1900,
+        1901,
+        1902
+      ],
+      "newActors": [
+        "Kim Shin Rok"
+      ],
+      "skipped": [],
+      "pending": [
+        {
+          "guide": "tempt",
+          "title": "Заманчивый роман",
+          "original": "Tempting Romance",
+          "reason": "Only a press photograph available, no verified official poster",
+          "source": "https://enews.imbc.com/News/RetrieveNewsInfo/529068"
+        }
+      ],
+      "source": "Verified publisher / broadcaster title metadata and licensed portraits"
+    }
+  ]
+}

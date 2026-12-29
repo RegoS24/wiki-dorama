@@ -326,37 +326,4 @@ document.addEventListener('click',async e=>{
  if('secret'in a&&++taps%3===0){if(!me.secret){me.secret=true;grant(30)}bonus()}
  if('guess'in a)guess();
  if('wheel'in a)wheel();
- if('ai'in a)toggleAI();
 });
-let brain,brainReady=false,percent=0,asked=new Map(),seq=0;
-const aiLabel=()=>brainReady?'ИИ включён · выключить':brain?'Загрузка '+percent+'% · отменить':'Включить ИИ';
-function resetAI(){
- brain?.terminate();brain=null;brainReady=false;asked.clear();percent=0;
- if($('[data-ai]'))$('[data-ai]').textContent=aiLabel();
-}
-async function toggleAI(){
- if(brain)return resetAI();
- if(!navigator.gpu)return message('WebGPU недоступен. Вики работает по каталогу.');
- if(!await askFirst('Скачать модель Qwen на устройство? Понадобится около 500 МБ трафика и совместимый графический процессор. Ответы ИИ могут содержать ошибки.'))return;
- brain=new Worker(new URL('brain.js',document.baseURI),{type:'module'});
- const fail=()=>{resetAI();message('ИИ недоступен. Продолжаю подбор из каталога.')};
- brain.onerror=fail;
- brain.onmessage=({data})=>{
-  if(data.error)return fail();
-  if(data.ready)brainReady=true;
-  if(data.percent)percent=data.percent;
-  if($('[data-ai]'))$('[data-ai]').textContent=aiLabel();
-  if(data.id&&asked.has(data.id)){
-   const {node,reply}=asked.get(data.id);asked.delete(data.id);
-   if(data.text){reply.line=data.text;node.querySelector('div').firstChild.textContent=data.text}
-  }
- };
- $('[data-ai]').textContent=aiLabel();
-}
-function compose(text,reply,node){
- if(asked.size||reply.action)return;
- const id=++seq;asked.set(id,{reply,node});
- const context=(reply.ids||[]).map(movie).map(d=>d.title+' — '+d.plot).join('\n');
- brain.postMessage({id,text,context:context||reply.line});
-}
-

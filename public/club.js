@@ -277,7 +277,7 @@ function calendarCard(r,{home=false,search=false}={}){
  const n=r.number||Number((r.key||'').split(':')[1])||0,total=d?.count||r.total||g?.total||0;
  const badge=search?'Расписание':n===1?'Премьера':n&&total===n?'Финал':r.date<today()?'Прошла':r.date===today()?'Сегодня':'Скоро';
  const sub=search?[d?.year||'2026',d?.country||r.country].filter(Boolean).join(' · '):(n?'Серия '+n+(total?' из '+total:''):'Дата уточняется');
- return `<button class="calCard ${home?'calHomeCard':''}" ${attr} ${search?'data-calendar-search="1"':''} aria-label="${esc(title+' — '+sub)}"><span class="calArt">${calendarPoster(r)}</span><span class="calCardCopy"><span class="calBadge ${badge==='Премьера'||badge==='Финал'?'calHighlight':''}">${badge}</span>${home?'<small class="calDateLabel">'+displayDate(r.date)+'</small>':''}<b>${esc(title)}</b><small>${esc(sub)}</small><small>${esc(r.net||d?.country||r.country||'')}</small>${!d&&g?.promo?'<small class="calCredit">Фото команды</small>':''}${!search&&r.source==='guide'&&!r.confirmed?'<small class="calPlan">План эфира</small>':''}</span><span class="calArrow" aria-hidden="true">›</span></button>`;
+ return `<button class="calCard ${home?'calHomeCard':''}" ${attr} ${search?'data-calendar-search="1"':''} aria-label="${esc(title+' — '+sub)}"><span class="calArt">${calendarPoster(r)}</span><span class="calCardCopy"><span class="calBadge ${badge==='Премьера'||badge==='Финал'?'calHighlight':''}">${badge}</span>${home?'<small class="calDateLabel">'+displayDate(r.date)+'</small>':''}<b>${esc(title)}</b><small>${esc(sub)}</small><small>${esc(r.net||d?.country||r.country||'')}</small>${!d&&g?.promo?'<small class="calCredit">Фото команды</small>':''}${!search&&(r.source==='guide'&&!r.confirmed||r.confirmed===false)?'<small class="calPlan">План эфира</small>':''}</span><span class="calArrow" aria-hidden="true">›</span></button>`;
 }
 function agenda(rows){
  const chunks=new Map();
@@ -387,7 +387,7 @@ async function calendarFetch(date,country){
 }
 function calendarTimeline(rows){
  return '<div class="calTimeline">'+rows.map(r=>{const n=r.number||Number((r.key||'').split(':')[1])||0;const badge=r.date<today()?'Прошла':r.date===today()?'Сегодня':'Скоро';
- return '<div class="calTimelineRow"><span class="calTimelineDate">'+displayDate(r.date)+'</span><b>'+esc(r.key?epText(r.key):'Серия '+n)+'</b><span class="calBadge">'+(r.source==='guide'&&!r.confirmed?'План эфира':badge)+'</span></div>'}).join('')+'</div>';
+ return '<div class="calTimelineRow"><span class="calTimelineDate">'+displayDate(r.date)+'</span><b>'+esc(r.key?epText(r.key):'Серия '+n)+'</b><span class="calBadge">'+((r.source==='guide'&&!r.confirmed||r.confirmed===false)?'План эфира':badge)+'</span></div>'}).join('')+'</div>';
 }
 function titleCalendar(d){
  const rows=datesOf(d).map(r=>({...r,id:d.id,country:d.country,source:'catalog'})).sort((a,b)=>a.date.localeCompare(b.date)),future=rows.filter(r=>r.date>=today()),past=rows.filter(r=>r.date<today());

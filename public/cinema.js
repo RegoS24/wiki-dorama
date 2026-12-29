@@ -159,7 +159,7 @@ async function playVideo(d,v){
 function loadEpisodes(d){
  const host=$('#series');
  renderEpisodes(d);
- if(!auth.kodik||d.id>1894)return;
+ if(!auth.kodik||(!d.imdb&&!d.slug&&!d.kp))return;
  const info=document.createElement('small');info.textContent='Ищу серии на Kodik…';host.append(info);
  rpc('kodik',{id:d.id}).then(({videos})=>{
   if(!host.isConnected||!modal.open)return;if(playing){info.remove();return}
@@ -235,7 +235,7 @@ function voteView(d){
   }catch{message('Не удалось сохранить оценку')}
  };
 }
-const plotPublisherHosts=new Set(["about.netflix.com","bkso.baidu.com","content.mbc.co.kr","dl.hunantv.com","ent.people.com.cn","gdj.beijing.gov.cn","kbsworld.kbs.co.kr","lulb.fncent.com","news.66wz.com","news.sina.com.cn","open.tving.com","piaofang.maoyan.com","tv.apple.com","tv.sohu.com","w.mgtv.com","welcon.kocca.kr","wetv.vip","www.chinawriter.com.cn","www.disneyplus.com","www.gagaoolala.com","www.huacemedia.com","www.imdb.com","www.iq.com","www.iqiyi.com","www.mgtv.com","www.netflix.com","www.primevideo.com","www.studiodragon.net","www.tving.com","www.tvmaze.com","www.viki.com","www.youtube.com","yule.360.com"]);
+const plotPublisherHosts=new Set(["about.netflix.com","bkso.baidu.com","content.mbc.co.kr","dl.hunantv.com","ent.people.com.cn","gdj.beijing.gov.cn","kbsworld.kbs.co.kr","lulb.fncent.com","news.66wz.com","news.sina.com.cn","open.tving.com","piaofang.maoyan.com","tv.apple.com","tv.sohu.com","w.mgtv.com","welcon.kocca.kr","wetv.vip","www.chinawriter.com.cn","www.disneyplus.com","www.gagaoolala.com","www.huacemedia.com","www.imdb.com","www.iq.com","www.iqiyi.com","www.mgtv.com","www.netflix.com","www.primevideo.com","www.studiodragon.net","www.tving.com","www.tvmaze.com","www.viki.com","www.youtube.com","yule.360.com","tvn.cjenm.com","www.its-new.co.kr","cf.ent.sbs.co.kr","ent.sbs.co.kr","www.soompi.com","koreandramacalendar.com","news.sbs.co.kr","www.jtbcmediacomm.co.kr"]);
 function safePlotSource(value){
  try{const u=new URL(value);if(u.protocol!=='https:'||u.username||u.password||u.port)return false;
   if(u.hostname==='www.tvmaze.com')return /^\/shows\/\d+\//.test(u.pathname);
@@ -298,8 +298,9 @@ async function actorPage(n){
  const appearances=new Map();
  for(const role of list)for(const peer of castOf(role))if(personKey(n)!==personKey(peer))appearances.set(peer,(appearances.get(peer)||0)+1);
  const [peer,times]=[...appearances].sort((a,b)=>b[1]-a[1])[0]||[];
- const bio=first?`${esc(n)} — в актёрском составе ${list.length>1?'сериалов':'сериала'} «${esc(first.title)}» (${first.year})${list.length>1?' и «'+esc(last.title)+'» ('+last.year+')':''}. ${times>1?'Совместных работ с '+esc(peer)+' в каталоге — '+times+'. ':''}Производство · ${esc(geography)}.`:'';
- show(`<section class="actorCard"><div class="portrait">${pic?'<img data-actor="'+esc(n)+'" alt="" decoding="async" referrerpolicy="no-referrer" src="'+esc(pic)+'">':''}${pic&&portraitCredit(n,pic)?'<a class="link" data-wiki-photo-credit href="'+esc(portraitCredit(n,pic).link)+'" target="_blank" rel="noopener noreferrer">'+esc(portraitCredit(n,pic).label||'Источник фото ↗')+'</a>':''}</div><div>${titleBar(n)}<button class="link" data-fav-actor="${esc(n)}">${actorLike(n)}</button><br><small>${esc(intro)}</small>
+ const expansionBio=typeof expansionActors==='undefined'?null:expansionActors.find(a=>a.name===n);
+ const bio=expansionBio?esc(expansionBio.biography):first?`${esc(n)} — в актёрском составе ${list.length>1?'сериалов':'сериала'} «${esc(first.title)}» (${first.year})${list.length>1?' и «'+esc(last.title)+'» ('+last.year+')':''}. ${times>1?'Совместных работ с '+esc(peer)+' в каталоге — '+times+'. ':''}Производство · ${esc(geography)}.`:'';
+ show(`<section class="actorCard"><div class="portrait">${pic?'<img data-actor="'+esc(n)+'" alt="" decoding="async" referrerpolicy="no-referrer" src="'+esc(pic)+'">':''}${pic&&portraitCredit(n,pic)?'<a class="link" data-wiki-photo-credit href="'+esc(portraitCredit(n,pic).link)+'" target="_blank" rel="noopener noreferrer">'+esc(portraitCredit(n,pic).label||'Источник фото ↗')+'</a>'+(portraitCredit(n,pic).license?'<a class="link" href="'+esc(portraitCredit(n,pic).license)+'" target="_blank" rel="noopener noreferrer">Лицензия фото</a>':''):''}</div><div>${titleBar(n)}<button class="link" data-fav-actor="${esc(n)}">${actorLike(n)}</button><br><small>${esc(intro)}</small>
  ${birth?'<p>Дата рождения · '+esc(new Date(birth).toLocaleDateString('ru-RU',{timeZone:'UTC',dateStyle:'long'}))+'</p>':''}
  ${place?'<small>Место рождения · '+esc(place)+'</small>':''}
  <p class="bio">${bio}</p>${slug?'<a class="link" target="_blank" rel="noopener noreferrer" href="https://mydramalist.com/people/'+esc(slug)+'">Профиль на MyDramaList ↗</a>':''}</div></section>

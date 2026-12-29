@@ -5,11 +5,11 @@ function requestTimeout(ms){
  const controller=new AbortController();
  setTimeout(()=>controller.abort(),ms);return controller.signal;
 }
-const retryReads=new Set(['load','reviews','myPosts','myCard','showcase','community.list','community.feed','community.state','panel','profile.read','auth.resume','auth.status','kodik']);
+const retryReads=new Set(['load','reviews','myPosts','myCard','showcase','community.list','community.feed','community.state','panel','profile.read','auth.resume','auth.status','kodik','viki.status']);
 async function serviceRequest(op,body){
  const read=retryReads.has(op);
  const send=ms=>fetch(service+'/api',{method:'POST',credentials:'omit',referrerPolicy:'strict-origin',body,redirect:'error',signal:requestTimeout(ms)});
- if(!read)return send(op==='upload'?45000:14000);
+ if(!read)return send(op==='upload'?45000:op==='viki.ask'?20000:14000);
  try{
   const result=await send(op==='kodik'?14000:op==='load'?3400:6500);
   if(![502,503,504].includes(result.status)||navigator.onLine===false)return result;

@@ -166,7 +166,7 @@ if(typeof modal.showModal!=='function'){
  modal.showModal=()=>{modal.open=true;modal.setAttribute('open','');modal.style.position='fixed';modal.style.zIndex='200';modal.style.inset='0';modal.style.margin='auto'};
  modal.close=()=>{if(!modal.open)return;modal.open=false;modal.removeAttribute('open');modal.onclose?.()};
 }
-if(dramas.length<1894||typeof actorIndex==='undefined'||actorIndex.size<4298){
+if(typeof expansionTitleCount==='undefined'||dramas.length<1894+expansionTitleCount||typeof actorIndex==='undefined'||actorIndex.size<4298+expansionActorCount){
  window.wikiLoadIssue?.();
 }else{
  document.querySelectorAll('link[rel="stylesheet"]').forEach(link=>link.media='all');

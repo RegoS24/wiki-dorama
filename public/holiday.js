@@ -232,36 +232,7 @@ function reply(text){
  const chunk=matches.slice(pointer,pointer+3);pointer+=chunk.length;
  return {line:matches.length===1?(chunk[0].plotAvailable===false?'Описание сюжета пока отсутствует.':chunk[0].plot):'Мой выбор для тебя. Нажми на название, чтобы узнать сюжет.',ids:chunk.map(d=>d.id),tips:pointer<matches.length?['Ещё','На вечер','Помощь']:['Зимнее','На вечер','Помощь']};
 }
-function bubbles(entry){
- const {line,ids=[],action,user}=entry;
- if(user)return '<div class="mine">'+escapeText(user)+'</div>';
- const attr=action&&(['tree','quiz','present'].includes(action[0])?'data-'+action[0]:'data-nav="'+action[0]+'"');
- return `<div class="bubble"><img alt="" src="assets/viki-${ids.length?3:action?1:2}.webp"><div>${escapeText(line)}
- ${action?'<button class="link" '+attr+'>'+action[1]+' ›</button>':''}
- ${ids.map(id=>smallPick(dramas[id-1],true)).join('')}</div></div>`;
-}
-function chat(){
- show(`<div class="vikiChat"><div class="intro">${fox()}<div><h2 tabindex="-1" id="modal-title">Вики</h2><small>Дружба · уровень ${level()}</small></div></div>
- <div class="bar ai">${localEdition?'':'<button class="link" data-ai>'+aiLabel()+'</button>'}<button class="link" data-look>Образ Вики</button></div><div id="chatLog" role="log" aria-label="Переписка с Вики"><div class="hello"><img src="assets/viki-2.webp" alt="">Привет${viewer.first_name?", "+esc(viewer.first_name):""}! Я Вики. Что посмотрим сегодня? Напиши жанр, страну, имя актёра или название дорамы.<div class="examples"><button data-ask>По моему вкусу</button><button data-ask>Хочу посмеяться</button><button data-ask>Хочется уюта</button><button data-ask>Хочу поплакать</button><button data-ask>Что посмотреть с Ли Мин Хо?</button><button data-ask>Где найти видео?</button></div></div>${conversation.map(bubbles).join('')}</div>
- <div class="tips"></div>
- <form id="ask"><input autocomplete="off" maxlength="100" aria-label="Вопрос для Вики" placeholder="Например, комедия из Кореи"><button aria-label="Отправить" class="circle">${icon('prev')}</button></form></div>`);
- const log=$('#chatLog');
- function update(){
-  $('.tips').innerHTML=(conversation.at(-1)?.tips||['На вечер','Новинки','Помощь']).map(v=>'<button data-ask>'+v+'</button>').join('');
-  refreshHearts();log.scrollTop=log.scrollHeight;
- }
- function ask(text){
-  if(!text)return;
-  earn('chat');emotion('✦');
-  const pair=[{user:text},reply(text)];conversation.push(...pair);
-  if(conversation.length>40){conversation.splice(0,2);log.children[1].remove();log.children[1].remove()}
-  log.insertAdjacentHTML('beforeend',pair.map(bubbles).join(''));update();
-  if(brainReady)compose(text,pair[1],log.lastElementChild);
- }
- $('.vikiChat').onclick=e=>{if(e.target.closest('[data-ask]'))ask(e.target.textContent)};
- $('#ask').onsubmit=e=>{e.preventDefault();const field=$('#ask input');ask(field.value.trim());field.value=''};
- update();
-}
+function chat(){vikiChat()}
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
  const a=b.dataset;

@@ -100,23 +100,24 @@ console.log('OK: 100 new cards, distinct art, names, aliases, regional adaptatio
 const scripts=Array.from(readFileSync('public/index.html','utf8').matchAll(/<script defer src="([\w-]+\.js)"/g),x=>x[1]);
 const librarySource=scripts.slice(0,scripts.indexOf('editor.js')).concat('discover.js').map(n=>readFileSync('public/'+n,'utf8')).join('\n');
 const full=runInNewContext(librarySource+'\n;({dramas,isHoliday,filterTitles,baseState,actorIndex,actorArticles,videoSource,cleanTitle,licensedPlots})',{URL,document:{addEventListener(){}}});
-assert.equal(full.dramas.length,1894);
+const expansion=JSON.parse(readFileSync('catalog-expansion.json','utf8'));
+const expectedTitles=1894+expansion.titles.length;
+assert.equal(full.dramas.length,expectedTitles);
 assert.equal(Object.keys(full.licensedPlots).length,1733);
-assert.equal(full.dramas.filter(d=>d.plotAvailable===true).length,1894);
+assert.equal(full.dramas.filter(d=>d.plotAvailable===true).length,expectedTitles);
 assert.equal(full.dramas.filter(d=>d.plotAvailable===false).length,0);
 for(const [id,p] of Object.entries(full.licensedPlots)){
  const d=full.dramas[+id-1];assert.equal(d.plot,p.text);assert.ok(d.plotAvailable);assert.ok(p.text.length>=35&&p.text.length<=1400);assert.match(p.url,/^https:\/\//);assert.equal(d.plotSource.url,p.url);
  if(!p.manual)assert.equal(p.license,'CC BY-SA 4.0');
 }
 assert.ok(full.dramas[163].plotAvailable&&full.dramas[163].plotSource.manual);
-console.log('OK: 1733 source-matched additions, 1894 of 1894 titles have plots');
+console.log('OK: legacy 1733 descriptions and all expanded titles have plots');
 
-for(const field of ['title','poster'])assert.equal(new Set(full.dramas.map(x=>x[field])).size,1894);
+for(const field of ['title','poster'])assert.equal(new Set(full.dramas.map(x=>x[field])).size,expectedTitles);
 for(const [i,d] of full.dramas.entries()){
  assert.equal(d.id,i+1);
  assert.ok(d.original&&d.genre&&d.cast&&d.country&&d.year);
- assert.match(d.poster,/^https:\/\/(i\.mydramalist\.com|images\.metahub\.space)\//);
- assert.ok(d.slug||d.imdb);
+ if(d.sourceKey){assert.equal(d.poster,'assets/posters/'+d.id+'.webp');assert.ok(d.sourceUrl&&d.posterSource)}else{assert.match(d.poster,/^https:\/\/(i\.mydramalist\.com|images\.metahub\.space)\//);assert.ok(d.slug||d.imdb)}
  full.cleanTitle({...d,videos:[]});
  for(const name of d.cast.split(', '))assert.ok(full.actorIndex.get(name)?.[1]||full.actorArticles.has(name),name);
 }
@@ -131,7 +132,7 @@ assert.throws(()=>full.videoSource('https://kodikplayer.com.example.org/seria/1/
 assert.throws(()=>full.videoSource('javascript:alert(1)'));
 const translations=full.cleanTitle({...full.dramas.at(-1),videos:['dub','sub'].map((track,i)=>({name:'Серия 1',voice:'Русский',episode:1,track,url:'https://kodikplayer.com/seria/'+(i+1)+'/example/720p'}))});
 assert.equal(translations.videos[1].track,'sub');
-console.log('OK: 1894 entries, actors, original-language search, holiday cutoff, player URLs and tracks');
+console.log('OK: catalogue entries, actors, original-language search, holiday cutoff, player URLs and tracks');
 assert.equal(full.videoSource('//kodik.info/serial/123/example/720p').kodik,true);
 
 const images=runInNewContext(librarySource+'\n'+readFileSync('public/editor.js','utf8')+'\n'+readFileSync('public/cinema.js','utf8')+'\n;({art,coverHero,movie,dramas,imageFallback,photoFor,posterSources,actorSources,actorWikiPhotos,actorOtherPhotos,wikiPhoto,publisherPosters,actorPhotoLoaded,actorHistory,safePlotSource})',{

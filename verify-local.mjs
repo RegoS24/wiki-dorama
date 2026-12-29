@@ -18,9 +18,9 @@ try{
   assert.doesNotMatch(html,/<script[^>]+src=|<link rel="stylesheet"/);
   const scripts=[...html.matchAll(/<script>([\s\S]+?)<\/script>/g)].map(m=>m[1]);
   scripts.forEach(js=>new Script(js));
-  const data=scripts.filter(js=>/^(?:\s*)(?:\/\/ Последняя колонка|const actorIndex=|const licensedPlots=|actorIndex\.set|atlas\.push)|const licensedPlots=\{|const posterMap=new Map\(\)/.test(js));
+  const data=scripts.filter(js=>/^(?:\s*)(?:\/\/ Последняя колонка|const actorIndex=|const licensedPlots=|actorIndex\.set|atlas\.push)|const expansionTitleCount=|const expansionActors=|const licensedPlots=\{|const posterMap=new Map\(\)/.test(js));
   const totals=runInNewContext(data.join('\n')+'\n;[dramas.length,actorIndex.size,new Set(dramas.map(d=>d.id)).size,dramas.filter(d=>d.plotAvailable===true).length]');
-  assert.deepEqual([...totals],[1894,4298,1894,1894]);
+  const expansion=JSON.parse(fs.readFileSync('catalog-expansion.json','utf8'));const n=1894+expansion.titles.length;assert.deepEqual([...totals],[n,4298+expansion.actors.length,n,n]);
  }
  assert.match(standalone,/default-src 'none'/);
  assert.doesNotMatch(standalone,/<img [^>]+src="assets\//);
