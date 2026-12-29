@@ -1,0 +1,15 @@
+{
+  "verified": "2026-12-29",
+  "policy": "Unaltered publisher promotional artwork, downscaled to WebP; where no official poster is confirmed, a press photograph is explicitly labeled as such. No generated substitutes.",
+  "images": {
+    "calendar-signal.webp": {"credit":"CJ ENM / tvN","source":"https://cplicense-front.cjenm.com/ko/featured-contents/%EB%91%90%EB%B2%88%EC%A7%B8-%EC%8B%9C%EA%B7%B8%EB%84%90/","image":"https://web2-cf-image.cjenm.com/public/share/metamng/programs/contentsdetailpostersignalpart201.jpg?v=1797403011"},
+    "calendar-partner.webp": {"credit":"Studio&NEW / SBS","source":"https://www.its-new.co.kr/studio/works/dramaDetail.aspx?Id=40&lang=kr&pageNum=1&type=drama","image":"https://img.its-new.co.kr/studio/works/drama/poster/20261210/1796885011443.96.jpg"},
+    "calendar-nine.webp": {"credit":"SBS","source":"https://cf.ent.sbs.co.kr/news/article.do?article_id=E10010324176","image":"https://img.sbs.co.kr/newsnet/etv/upload/2026/11/03/30001097316_1280.jpg"},
+    "calendar-ground.webp": {"credit":"MBC","source":"https://www.soompi.com/article/1892461wpp/gong-myoung-and-han-hyo-joos-on-your-ground-announces-premiere-date-with-new-poster","image":"https://0.soompi.io/wp-content/uploads/2026/12/01105833/on-your-ground-1.jpg"},
+    "calendar-sword.webp": {"credit":"KBS","source":"https://www.soompi.com/article/1877584wpp/lee-hyun-wook-kim-kang-woo-park-sung-woong-and-jang-hyuk-take-their-stands-in-sword-silence-poster","image":"https://0.soompi.io/wp-content/uploads/2026/10/12211236/sword-silence-1.jpg"},
+    "calendar-jewel.webp": {"credit":"JTBC","source":"https://www.soompi.com/article/1891383wpp/ahn-bo-hyun-and-team-stand-their-ground-despite-being-surrounded-by-enemies-in-sacred-jewel-poster","image":"https://0.soompi.io/wp-content/uploads/2026/11/27162553/Sacred-Jewel-poster.jpeg"},
+    "calendar-love.webp": {"credit":"KBS","source":"https://www.soompi.com/article/1854445wpp/ha-seok-jin-hani-and-more-capture-warm-memories-in-new-drama-love-on-the-menu-poster","image":"https://0.soompi.io/wp-content/uploads/2026/07/13183802/love-on-the-menu-1-4.jpeg"},
+    "calendar-mom.webp": {"credit":"KBS","source":"https://www.soompi.com/article/1871326wpp/jung-min-ah-dong-ha-and-more-come-together-around-kim-hee-jungs-restaurant-in-new-drama-mission-mompossible-poster","image":"https://0.soompi.io/wp-content/uploads/2026/09/16194554/mission-mompossible-1-1.jpg"},
+    "calendar-tempt.webp": {"credit":"ENA / KT Studio Genie","kind":"press photo, not official poster","source":"https://enews.imbc.com/News/RetrieveNewsInfo/529068","image":"https://talkimg.imbc.com/TVianUpload/tvian/TViews/image/2026/12/23/f1276450-8488-4e75-b18a-7262294a0944.jpg"}
+  }
+}

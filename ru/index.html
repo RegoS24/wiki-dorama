@@ -128,6 +128,7 @@ html[data-theme=light] #opening a{background:#AB1232;color:white}
 
 
 
+
 <script>
 (()=>{"use strict";let e;var t={};let n="u">typeof window,o=!!(n&&window.AndroidBridge),r=!!(n&&window.webkit?.messageHandlers?.VKWebAppClose),i=!!(n&&window.ReactNativeWebView&&"function"==typeof window.ReactNativeWebView.postMessage),a=n&&!o&&!r,d=a&&/(^\?|&)vk_platform=mobile_web(&|$)/.test(location.search),l=a?"message":"VKWebAppEvent",p=["VKWebAppInit","VKWebAppGetCommunityAuthToken","VKWebAppAddToCommunity","VKWebAppAddToHomeScreenInfo","VKWebAppClose","VKWebAppCopyText","VKWebAppCreateHash","VKWebAppGetUserInfo","VKWebAppSetLocation","VKWebAppSendToClient","VKWebAppGetClientVersion","VKWebAppGetPhoneNumber","VKWebAppGetEmail","VKWebAppGetGroupInfo","VKWebAppGetGeodata","VKWebAppGetCommunityToken","VKWebAppGetConfig","VKWebAppGetLaunchParams","VKWebAppSetTitle","VKWebAppGetAuthToken","VKWebAppCallAPIMethod","VKWebAppJoinGroup","VKWebAppLeaveGroup","VKWebAppAllowMessagesFromGroup","VKWebAppDenyNotifications","VKWebAppAllowNotifications","VKWebAppOpenPayForm","VKWebAppOpenApp","VKWebAppShare","VKWebAppShowWallPostBox","VKWebAppScroll","VKWebAppShowOrderBox","VKWebAppShowLeaderBoardBox","VKWebAppShowInviteBox","VKWebAppShowRequestBox","VKWebAppAddToFavorites","VKWebAppShowStoryBox","VKWebAppStorageGet","VKWebAppStorageGetKeys","VKWebAppStorageSet","VKWebAppFlashGetInfo","VKWebAppSubscribeStoryApp","VKWebAppOpenWallPost","VKWebAppCheckAllowedScopes","VKWebAppCheckBannerAd","VKWebAppHideBannerAd","VKWebAppShowBannerAd","VKWebAppCheckNativeAds","VKWebAppShowNativeAds","VKWebAppRetargetingPixel","VKWebAppConversionHit","VKWebAppShowSubscriptionBox","VKWebAppCheckSurvey","VKWebAppShowSurvey","VKWebAppScrollTop","VKWebAppScrollTopStart","VKWebAppScrollTopStop","VKWebAppShowSlidesSheet","VKWebAppTranslate","VKWebAppRecommend","VKWebAppAddToProfile","VKWebAppGetFriends",...a&&!d?["VKWebAppResizeWindow","VKWebAppAddToMenu","VKWebAppShowInstallPushBox","VKWebAppShowCommunityWidgetPreviewBox","VKWebAppCallStart","VKWebAppCallJoin","VKWebAppCallGetStatus"]:["VKWebAppShowImages"]],s=n?window.AndroidBridge:void 0,c=r?window.webkit.messageHandlers:void 0,u=a?parent:void 0;function m(e){return"u">typeof navigator&&navigator.clipboard?.writeText?navigator.clipboard.writeText(e).catch(()=>f(e)):Promise.resolve(f(e))}function f(e){if("u"<typeof document)return;let t=document.createElement("textarea");t.value=e,t.style.position="fixed",t.style.top="0",t.style.left="0",t.style.opacity="0",document.body.appendChild(t),t.focus(),t.select();try{document.execCommand("copy")}catch{}t.remove()}let b="vk-bridge-log",x=`${b}-style`;function h(e){let t=new Date(e),n=e=>String(e).padStart(2,"0");return`${n(t.getHours())}:${n(t.getMinutes())}:${n(t.getSeconds())}.${String(t.getMilliseconds()).padStart(3,"0")}`}function g(e){return e.method.startsWith("VKWebApp")}function y(e,t){if(e.method.toLowerCase().includes(t))return!0;try{return JSON.stringify(e.data).toLowerCase().includes(t)}catch{return!1}}function w(e,t){let n=t.threshold??0,o=-1,r=0,i=0,a=!1;e.addEventListener("pointerdown",n=>{n.isPrimary&&t.onStart?.(n)!==!1&&(o=n.pointerId,r=n.clientX,i=n.clientY,a=!1,e.setPointerCapture(n.pointerId),n.preventDefault())}),e.addEventListener("pointermove",e=>{if(e.pointerId===o){if(!a){if(Math.abs(e.clientX-r)<n&&Math.abs(e.clientY-i)<n)return;a=!0}t.onMove(e,e.clientX-r,e.clientY-i)}});let d=e=>{if(e.pointerId!==o)return;o=-1;let n=a;a=!1,t.onEnd?.(n)};e.addEventListener("pointerup",d),e.addEventListener("pointercancel",d)}let v=`${b}-exec-methods`,S=function(t){var n,d;let m,f,b,x,h,g=[],y=Math.random().toString(36).substring(2,5);function w(e){g.push(e)}function v(e){return o?!!(s&&"function"==typeof s[e]):r?!!(c?.[e]&&"function"==typeof c[e].postMessage):!!a&&p.includes(e)}function S(){return r||o}function A(){return a&&window.parent!==window}function $(){return S()||A()}function W(e){if(r||o)return[...g].map(t=>t.call(null,e));let t=e?.data;if(!a||!t)return;if(i&&"string"==typeof t)try{t=JSON.parse(t)}catch{}let{type:n,data:d,frameId:l}=t;if(n){if("VKWebAppSettings"===n){m=l;return}[...g].map(e=>e({detail:{type:n,data:d}}))}}i&&/(android)/i.test(navigator.userAgent)?document.addEventListener(l,W):"u">typeof window&&"addEventListener"in window&&window.addEventListener(l,W);let V=(n=function(e,n){s?.[e]?s[e](JSON.stringify(n)):c?.[e]&&"function"==typeof c[e].postMessage?c[e].postMessage?.(n):i?window.ReactNativeWebView.postMessage(JSON.stringify({handler:e,params:n})):u&&"function"==typeof u.postMessage&&u.postMessage({handler:e,params:n,type:"vk-connect",webFrameId:m,connectVersion:t},"*")},d=(e,t)=>{f?.(e,t)},b={current:0,next(){return++this.current}},x={},h={add(e,t){let n=null!=t?t:`${b.next()}_${y}`;return x[n]=e,n},resolve(e,t,n){let o=x[e];o&&(n(t)?o.resolve(t):o.reject(t),x[e]=null)}},w(e=>{if(e.detail?.data&&"object"==typeof e.detail.data&&"request_id"in e.detail.data){let{request_id:t,...n}=e.detail.data;t&&h.resolve(t,n,e=>!("error_type"in e))}}),function(e,t={}){return new Promise((o,r)=>{let i=h.add({resolve:o,reject:r},t.request_id),a={...t,request_id:i};d?.(e,a),n(e,a)})});async function K(t){if(o||r)return v(t);if(e)return e.has(t);try{let t=await V("SetSupportedHandlers");e=new Set(t.supportedHandlers)}catch(t){e=new Set(["VKWebAppInit"])}return e.has(t)}return w(t=>{t.detail&&"SetSupportedHandlers"===t.detail.type&&(e=new Set(t.detail.data.supportedHandlers))}),{send:V,sendPromise:V,subscribe:w,unsubscribe:function(e){let t=g.indexOf(e);t>-1&&g.splice(t,1)},supports:function(e){return console.warn("bridge.supports method is deprecated. Use bridge.supportsAsync instead."),v(e)},supportsAsync:K,isWebView:S,isIframe:A,isEmbedded:$,isStandalone:function(){return!$()},__setOnSend(e){f=e}}}("3.1.0");!function(e){let t,n,o;if(!function(){try{if("u">typeof localStorage&&"1"===localStorage.getItem("vk-bridge-log"))return!0;if("u">typeof location){let e=new URLSearchParams(location.hash.replace(/^#/,""));if("1"===e.get("vk_log"))return!0;let t=new URLSearchParams(location.search);if("1"===t.get("vk_log"))return!0}}catch{}return!1}()||"u"<typeof window)return;let r=(t=[],n=(e,n)=>{t.push({id:0,dir:"out",method:String(e??""),data:n,ts:Date.now(),requestId:n?.request_id})},o=e=>{let n=e?.detail?.data;t.push({id:0,dir:"in",method:String(e?.detail?.type??""),data:n,ts:Date.now(),requestId:function(e){if(e&&"object"==typeof e&&"request_id"in e){let t=e.request_id;return null!=t?t:void 0}}(n)})},e.__setOnSend?.(n),e.subscribe(o),{pending:t,incomingListener:o,onSend:n});!function(e,t){e.__setOnSend?.(void 0),e.unsubscribe?.(t.incomingListener);let n=function(e={}){let t=e.maxSize??500,n=[],o=0,r=new Set;function i(){for(let e of r)try{e()}catch{}}return{maxSize:t,push(e){let r={id:((o+=1)>0x7fffffff&&(o=1),o),...e};n.push(r),n.length>t&&n.splice(0,n.length-t),i()},all:()=>n.slice(),filter(e){let t=e.trim().toLowerCase();return t?n.filter(e=>{if(e.method.toLowerCase().includes(t))return!0;try{return JSON.stringify(e.data).toLowerCase().includes(t)}catch{return!1}}):n.slice()},clear(){n.length=0,i()},getById:e=>n.find(t=>t.id===e)??null,serialize(e){try{return JSON.stringify(e,null,2)}catch{return JSON.stringify(e.map(e=>({...e,data:"[unserializable]"})),null,2)}},onChange:e=>(r.add(e),()=>r.delete(e))}}({maxSize:500});for(let e of t.pending)n.push({dir:e.dir,method:e.method,data:e.data,ts:e.ts,requestId:e.requestId});e.__setOnSend?.((e,t)=>{n.push({dir:"out",method:String(e??""),data:t,ts:Date.now(),requestId:t?.request_id})}),e.subscribe(e=>{let t=e?.detail?.data;n.push({dir:"in",method:String(e?.detail?.type??""),data:t,ts:Date.now(),requestId:function(e){if(e&&"object"==typeof e&&"request_id"in e){let t=e.request_id;return null!=t?t:void 0}}(t)})});let o=null;try{o=function(e,t){let n,o;if("u"<typeof document)return{show(){},hide(){}};!function(){if("u"<typeof document||document.getElementById(x))return;let e=document.createElement("style");e.id=x,e.textContent=`
 .${b}-root{all:initial;position:fixed;z-index:2147483647;right:12px;bottom:12px;
@@ -1997,6 +1998,80 @@ html[data-theme] .communityDrama{display:flex;align-items:center;gap:10px;text-a
 @media(max-width:500px){.communityCardGrid{grid-template-columns:1fr}.communityHero{padding:16px}.communityTabs button{font-size:.78rem!important;min-height:46px}.communityPost,.communityPerson,.communityCollection{padding:12px}.communityPerson .myCover{margin:-12px -12px -22px}.communityProfileActions button{font-size:.83rem;padding-inline:12px;flex:auto}.collectionActions .link{font-size:.78rem}.collectionActions{gap:4px}}
 html[data-theme] .clubStrip [data-community]{border-color:var(--lilac);color:var(--lilac);background:var(--wash)}
 @media(max-width:690px){.clubStrip [data-community]{grid-column:span 2}}
+
+/* Wiki Dorama — programme guide. Uses the active theme, not a separate palette. */
+html[data-theme] dialog:has(.calendarShell){width:min(94%,1060px);padding:clamp(18px,3vw,34px);border-radius:24px}
+.calendarShell{min-width:0;display:grid;gap:18px}
+.calHero{display:flex;align-items:center;justify-content:space-between;gap:26px;min-height:180px;padding:clamp(20px,4vw,36px);border-radius:20px;background:linear-gradient(112deg,#082d26,#15493b 70%,#102d27);border:1px solid #718c69;color:#fff9e9;position:relative;overflow:hidden}
+.calHero:after{content:'';position:absolute;inset:auto -12% -70% auto;width:45%;height:160%;background:radial-gradient(ellipse,#ffcf7028,transparent 65%);pointer-events:none}
+.calEyebrow{display:block;color:var(--lilac);letter-spacing:.13em;font-size:10px;font-weight:800;line-height:1.4;margin-bottom:8px}
+.calHero .calEyebrow{color:#ffdc91}
+.calHero h3{font-size:clamp(30px,5vw,51px);line-height:1.02;letter-spacing:-.05em;color:#fffbef;margin:0}
+.calHero p{max-width:45ch;margin-top:12px;color:#e3f0e5;font-size:.88rem;line-height:1.55}
+.calHeroDate{flex:0 0 124px;display:grid;justify-items:center;align-content:center;min-height:132px;padding:12px;border:1px solid #e6c68280;border-radius:20px;background:#ffffff0e;color:#ffe1a0;text-align:center;z-index:1}
+.calHeroDate span{font-size:.76rem;text-transform:capitalize}.calHeroDate strong{font-size:55px;line-height:1.04;font-weight:800;letter-spacing:-.07em}.calHeroDate small{color:#fff4db;font-size:.68rem}
+.calTools{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(160px,1fr);gap:10px;align-items:end}
+.calSearch{min-height:47px;margin:0;gap:9px}
+html[data-theme] .calSearch input{width:100%;margin:0;border:0!important;outline:none!important;min-height:44px;background:transparent!important;padding:8px 0}
+.calCountry{display:grid;gap:5px;font-size:.74rem;font-weight:700;color:var(--muted)}
+html[data-theme] .calCountry select,.calJumpDate input{min-height:44px;border:1px solid var(--stroke);border-radius:12px;background:var(--panel);color:var(--ink);padding:7px 10px;min-width:0;font:inherit}
+.calFilters{display:flex;gap:7px;flex-wrap:wrap}
+html[data-theme] .calFilters button{padding:9px 13px;border:1px solid var(--stroke);min-height:42px;border-radius:11px}
+html[data-theme] .calFilters button[aria-pressed=true]{background:var(--accent-bg);color:var(--accent-ink);border-color:var(--accent-bg)}
+.calWeekHeader{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid var(--stroke);padding-top:17px}
+.calWeekHeader small{color:var(--muted);font-size:.68rem;letter-spacing:.12em;font-weight:750}.calWeekHeader h3{font-size:clamp(18px,3vw,26px);letter-spacing:-.03em;line-height:1.24}
+.calWeekActions{display:flex;align-items:center;gap:6px;flex:none}.calWeekActions .circle{width:38px;height:38px;min-width:38px;border:1px solid var(--stroke)}.calWeekActions .secondary{min-height:38px;padding:5px 12px;font-size:.82rem}.calNext svg{transform:rotate(180deg)}
+.calWeek{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}
+html[data-theme] .calDay{display:grid;justify-items:center;gap:3px;min-width:0;padding:12px 3px;border:1px solid var(--stroke);border-radius:15px;background:var(--panel);color:var(--ink);text-transform:capitalize;transition:background .18s,border-color .18s}
+.calDay span{font-size:.76rem;color:var(--muted)}.calDay strong{font-size:clamp(20px,3vw,30px);line-height:1.2;font-weight:800}.calDay small{font-size:.68rem;font-weight:700;color:var(--lilac)}
+html[data-theme] .calDay.calToday{border-color:var(--lilac);background:var(--wash)}
+html[data-theme] .calDay[aria-pressed=true]{background:var(--accent-bg);color:var(--accent-ink);border-color:var(--accent-bg)}
+html[data-theme] .calDay[aria-pressed=true] :is(span,small){color:var(--accent-ink)}
+.calWeekSecond{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:-10px}
+.calWeekSecond .link[aria-pressed=true]{font-weight:850;text-decoration:underline;text-underline-offset:5px}
+.calJumpDate{display:flex;align-items:center;gap:8px;font-size:.77rem;color:var(--muted)}.calJumpDate input{min-height:34px}
+.calListTitle{display:flex;gap:9px;align-items:center;margin-bottom:13px}.calListTitle h3{font-size:clamp(19px,3vw,26px);line-height:1.25;text-transform:capitalize}.calListTitle>span{display:grid;place-items:center;min-width:28px;height:25px;padding:0 6px;border-radius:10px;background:var(--wash);color:var(--lilac);font-weight:800;font-size:.75rem}
+.calDayGroup{display:grid;gap:11px;margin:0 0 20px;min-width:0}
+.calDayHead{display:flex;align-items:center;gap:11px}.calDayHead h3{font-size:1.03rem;font-weight:800;text-transform:capitalize}.calDayHead small{font-size:.73rem;color:var(--muted)}
+.calDayNumber{width:44px;height:46px;flex:none;display:grid;place-items:center;border-radius:12px;background:var(--wash);border:1px solid var(--stroke);color:var(--lilac);font-size:1.3rem;font-weight:800}
+.calCards,.calHomeGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;min-width:0}
+html[data-theme] .calCard{display:grid;grid-template-columns:76px minmax(0,1fr) 12px;align-items:center;gap:12px;padding:10px;text-align:left;background:var(--panel);border:1px solid var(--stroke);color:var(--ink);border-radius:16px;min-width:0;min-height:136px;transition:border-color .18s,background .18s,transform .18s}
+.calArt{display:grid;place-items:center;width:76px;aspect-ratio:2/3;border-radius:10px;overflow:hidden;background:var(--wash)}
+.calArt>img{width:100%;height:100%;object-fit:contain;display:block;background:var(--wash)}
+.calArtMissing{width:100%;height:100%;display:grid;align-content:center;justify-items:center;gap:6px;padding:5px;color:var(--muted);text-align:center}.calArtMissing svg{width:24px;height:24px;color:var(--lilac)}.calArtMissing small{font-size:9px}
+.calCardCopy{display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:0}.calCardCopy b{font-size:.94rem;line-height:1.25;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+html[data-theme] .calCardCopy small{font-size:.73rem;line-height:1.25;color:var(--muted);overflow-wrap:anywhere}
+.calBadge{display:inline-flex;font-size:.62rem;font-weight:800;padding:4px 7px;border-radius:7px;color:var(--lilac);background:var(--chip);max-width:100%;line-height:1.1}
+.calBadge.calHighlight{background:var(--gold-bg);color:var(--gold-ink)}.calArrow{font-size:21px;color:var(--lilac)}
+html[data-theme] .calCard:is(:hover,:focus-visible){background:var(--wash);border-color:var(--lilac)}
+html[data-theme] .calCard .calPlan{font-size:.65rem;color:var(--muted)}
+.calHomeGrid .calCard{min-height:148px}.calHomeGrid .calArt{width:82px}.calHomeGrid .calCard{grid-template-columns:82px minmax(0,1fr) 12px}
+.calHomeGrid .calDateLabel{font-weight:700}
+.calEmpty{display:grid;justify-items:center;gap:8px;min-height:135px;padding:22px;border:1px dashed var(--stroke);border-radius:15px;color:var(--muted);text-align:center;background:var(--panel)}
+.calEmpty svg{width:28px;height:28px;color:var(--lilac)}.calEmpty b{color:var(--ink);font-size:1rem}.calEmpty p{font-size:.85rem;max-width:46ch}
+.calFetch{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--stroke);gap:16px;padding-top:16px}.calFetch p{font-size:.8rem;color:var(--muted);margin:4px 0}.calFetch .secondary{flex:none;padding-inline:12px;font-size:.83rem}
+.calSources{font-size:.74rem;line-height:1.65;color:var(--muted)}.calSources .link{min-height:0;font-size:inherit}.calSources small{font-size:inherit}
+.calTitleHero{display:grid;grid-template-columns:minmax(85px,150px) minmax(0,1fr);align-items:center;gap:20px;border-radius:18px;padding:20px;border:1px solid var(--stroke);background:var(--wash)}
+.calTitleHero>img,.calTitleHero>.calArtMissing{width:100%;aspect-ratio:2/3;object-fit:contain;border-radius:12px;background:var(--panel)}
+.calTitleHero h3{font-size:clamp(22px,4vw,38px);letter-spacing:-.04em;line-height:1.12}.calTitleHero p{margin:8px 0;color:var(--muted);font-size:.86rem}.calTitleHero .bar{margin-top:12px}
+.calTitleHero :is(a,button){min-height:43px;display:inline-flex;align-items:center;justify-content:center;text-align:center;font-size:.82rem}
+.calPast{border:1px solid var(--stroke);padding:12px;border-radius:14px}.calPast summary{cursor:pointer;font-weight:750;margin:4px 0 12px}.calBack{margin:0 0 8px;gap:5px}
+@media(max-width:850px){.calCards,.calHomeGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){
+ html[data-theme] dialog:has(.calendarShell){padding:15px;width:96%;max-height:92dvh;border-radius:18px}
+ .calendarShell{gap:13px}.calHero{min-height:142px;padding:18px;gap:12px;border-radius:16px}.calHero h3{font-size:30px}.calHero p{font-size:.75rem;line-height:1.4}.calHeroDate{flex-basis:76px;min-height:100px;border-radius:13px;padding:7px}.calHeroDate strong{font-size:39px}.calHeroDate span,.calHeroDate small{font-size:.62rem}
+ .calTools{grid-template-columns:1fr;gap:7px}.calCountry{grid-template-columns:auto minmax(0,1fr);align-items:center}.calSearch{min-height:43px}
+ .calFilters{gap:5px}.calFilters button{font-size:.76rem;gap:4px}.calFilters svg{width:15px;height:15px}
+ .calWeekHeader{gap:7px}.calWeekHeader h3{font-size:15px}.calWeekActions{gap:3px}.calWeekActions .circle{width:31px;height:31px;min-width:31px}.calWeekActions .secondary{min-height:31px;padding:4px 7px;font-size:.72rem}
+ .calWeek{gap:3px}.calDay{border-radius:10px!important;padding:9px 2px!important}.calDay span{font-size:.66rem}.calDay strong{font-size:21px}.calDay small{font-size:.61rem}
+ .calWeekSecond{margin-top:-4px;gap:4px}.calJumpDate{font-size:.65rem;gap:4px}.calJumpDate input{font-size:12px;width:116px;padding:5px}
+ .calCards{grid-template-columns:1fr;gap:8px}.calHomeGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ html[data-theme] .calCard{min-height:104px;grid-template-columns:62px minmax(0,1fr) 10px;gap:9px;padding:8px;border-radius:12px}.calArt{width:62px}
+ html[data-theme] .calHomeGrid .calCard{grid-template-columns:52px minmax(0,1fr);gap:7px;min-height:104px;padding:7px}.calHomeGrid .calArt{width:52px}.calHomeGrid .calArrow{display:none}.calHomeGrid .calCardCopy b{font-size:.76rem}.calHomeGrid .calCardCopy small{font-size:.63rem}
+ .calHomeGrid .calBadge{font-size:.56rem}.calTitleHero{grid-template-columns:85px minmax(0,1fr);padding:12px;gap:12px}.calTitleHero .bar{gap:6px}.calTitleHero :is(button,a){padding:7px 11px;font-size:.73rem;min-height:36px}.calFetch{gap:8px;flex-wrap:wrap}.calFetch .secondary{min-height:42px}.calSources{font-size:.69rem}
+}
+@media(max-width:340px){.calHomeGrid{grid-template-columns:1fr}.calHeroDate{flex-basis:66px}.calHero{padding:13px}.calWeekHeader h3{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.calCard,.calDay{transition:none!important}}
 </style></head>
 <body>
 <div id="opening" role="status"><div><svg viewBox="0 0 64 50" aria-hidden="true"><g transform="rotate(-10 32 25)"><rect x="3" y="6" width="58" height="38" rx="5" fill="#C6193B"/><path fill="#FFDB8B" d="M32 13l4 7.6 8.5 1.4-6.1 6 1.4 8.5-7.8-4-7.8 4 1.4-8.5-6.1-6 8.5-1.4z"/></g></svg><strong>Wiki Dorama</strong><p id="openingLine">Открываем каталог…</p>
@@ -9255,7 +9330,7 @@ function boot(){
  saved=decode(JSON.stringify([...saved]));try{saved=decode(localStorage.getItem(localKey))}catch{}
  const winter=local('_winter_'+season(new Date()),{});for(const k of winter.earned||[])earned.add(k);
  loadDevicePerson();startProfile();updateViewer();navigate(typeof pairingCode!=='undefined'&&pairingCode?'profile':location.hash.slice(1)||'home',true);
- if(/^#dorama-[1-9]\d*$/.test(location.hash)&&available(movie(+location.hash.slice(8)))){deepLink();initialLink=false}
+ if(location.hash==='#calendar'||/^#dorama-[1-9]\d*$/.test(location.hash)&&available(movie(+location.hash.slice(8)))){deepLink();initialLink=false}
  loadCatalog();
  if(!fileEdition&&(!localEdition||vk||location.hostname==='regos24.github.io'))connectProfile().then(()=>{if(typeof handlePairAfterBoot==='function')handlePairAfterBoot()});
  if(!vk) $('footer').insertAdjacentHTML('beforeend','<a href="https://vk.ru/app54996619">Открыть в ВК</a>');
@@ -9862,19 +9937,9 @@ function continueWatching(list){
  }).join('')+'</div>';
 }
 function weeklyCalendar(pool){
- const rows=upcomingRows(pool);
- let fromGuide=false;
- if(!rows.length&&typeof weekly!=='undefined'){
-  const end=new Date(Date.parse(today()+'T12:00Z')+6*86400000).toISOString().slice(0,10);
-  fromGuide=true;rows.push(...weekly.filter(r=>r.date>=today()&&r.date<=end).sort((a,b)=>a.date.localeCompare(b.date)));
- }
- const count=rows.length;
+ const rows=calendarRows(pool).filter(r=>r.date>=today()&&r.date<=calendarAddDays(today(),6)).slice(0,6);
  return '<section class="homeCalendar">'+heading('На этой неделе','<button class="link" data-calendar>Весь календарь ›</button>')+
-  (count?'<p class="homeSub">'+(fromGuide?'Афиша Кореи · вне каталога. Даты по Сеулу.':'Ближайшие эфиры из каталога.')+' Русский перевод может выйти позже.</p><div class="homeAgenda">'+rows.slice(0,6).map(r=>{
-   const title=r.id?movie(r.id):null;
-   const content=`<span class="calendarDay">${esc(displayDate(r.date))}</span><b>${esc(title?.title||r.title)}</b><small>${esc(r.id?epText(r.key):r.net+' · Серия '+r.number+' из '+r.total)}</small>`;
-   return r.id?`<button data-open="${r.id}" class="calendarTile">${content}</button>`:`<div class="calendarTile">${content}</div>`;
-  }).join('')+'</div>'+(fromGuide?'<small class="agendaCredit">Источник: <a class="link" href="'+esc(airGuide)+'" target="_blank" rel="noopener noreferrer">Korean Drama Calendar</a></small>':''):'<div class="emptyCalendar">'+icon('sets')+'<span><b>Расписание уточняется</b><small>Проверяй даты выхода любимых дорам в календаре.</small></span><button class="secondary" data-calendar>Открыть</button></div>')+'</section>';
+  (rows.length?'<p class="homeSub">Премьеры, новые серии и финалы · даты в стране показа.</p><div class="calHomeGrid">'+rows.map(r=>calendarCard(r,{home:true})).join('')+'</div><small class="agendaCredit">Русский перевод может выйти позже. Расписание может меняться.</small>':'<div class="emptyCalendar">'+icon('sets')+'<span><b>Расписание уточняется</b><small>Проверяй даты выхода любимых дорам в календаре.</small></span><button class="secondary" data-calendar>Открыть</button></div>')+'</section>';
 }
 function homeRows(){
  const pool=visible(),hits=popular.map(h=>movie(h.title)).filter(available).slice(0,10);
@@ -11339,28 +11404,77 @@ function airState(d){
  return '';
 }
 const airGuide='https://koreandramacalendar.com/airing/';
-const weekly=[
- ['Второй сигнал','tvN',8,[[28,7],[29,8]]],
- ['С девяти до шести','SBS',12,[[30,11],[31,12]]],
- ['Меч и тишина','KBS2',28,[[27,14],[2,15]]],
- ['Хороший партнёр 2','SBS',16,[[1,13],[2,14]]],
- ['Твоё поле','MBC',10,[[1,3],[2,4]]],
- ['Заманчивый роман','ENA',12,[[28,1],[29,2]]],
- ['Священная жемчужина','JTBC',14,[[27,8],[2,9]]]
-].flatMap(([title,net,total,eps])=>eps.map(([n,number])=>({title,net,total,number,date:n<10?'2027-01-0'+n:'2026-12-'+n})));
-function displayDate(date){return new Date(date+'T12:00Z').toLocaleDateString('ru-RU',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'})}
-function broadcasts(mode=''){
- const now=today();
- const guide=weekly.filter(x=>x.date>=now&&(!mode||(mode==='soon'?weekly.some(r=>r.title===x.title&&r.number===1&&r.date>=now):!weekly.some(r=>r.title===x.title&&r.number===1&&r.date>=now))));
- return guide.length?'<h3>Афиша Кореи · вне каталога</h3><p class="hint">Даты эфира по Сеулу. Русский перевод может выйти позже.</p>'+agenda(guide)+'<a class="link" target="_blank" rel="noopener" href="'+airGuide+'">Korean Drama Calendar ↗</a>':'';
+const calendarGuide={
+ signal:{title:'Второй сигнал',original:'The Second Signal',native:'두번째 시그널',net:'tvN',total:8,source:'https://tvn.cjenm.com/ko/Signal-Part2/',posterSource:'https://cplicense-front.cjenm.com/ko/featured-contents/%EB%91%90%EB%B2%88%EC%A7%B8-%EC%8B%9C%EA%B7%B8%EB%84%90/',credit:'tvN / CJ ENM',scheduleSource:'https://www.yna.co.kr/view/AKR20261229036800005',note:'Финальная серия вышла 28 декабря.',dates:[['2026-12-28',8,true]]},
+ partner:{title:'Хороший партнёр 2',original:'Good Partner Season 2',native:'굿파트너2',net:'SBS',total:16,source:'https://koreandramacalendar.com/dramas/good-partner-season-2/',posterSource:'https://www.its-new.co.kr/studio/works/dramaDetail.aspx?Id=40&lang=kr&pageNum=1&type=drama',credit:'Studio&NEW / SBS',dates:[['2027-01-01',13],['2027-01-02',14]]},
+ nine:{title:'С девяти до шести',original:'Nine to Six',native:'나인 투 식스',net:'SBS',total:12,source:'https://koreandramacalendar.com/dramas/nine-to-six/',posterSource:'https://cf.ent.sbs.co.kr/news/article.do?article_id=E10010324176',credit:'SBS',scheduleSource:'https://www.topstarnews.net/news/articleView.html?idxno=16312919',note:'30 и 31 декабря эфиры отменены. Серия 11 перенесена на 6 января.',dates:[['2027-01-06',11,true],['2027-01-07',12]]},
+ ground:{title:'Твоё поле',original:'On Your Ground',native:'너의 그라운드',net:'MBC',total:10,source:'https://www.soompi.com/article/1892461wpp/gong-myoung-and-han-hyo-joos-on-your-ground-announces-premiere-date-with-new-poster',posterSource:'https://www.soompi.com/article/1892461wpp/gong-myoung-and-han-hyo-joos-on-your-ground-announces-premiere-date-with-new-poster',credit:'MBC',dates:[['2027-01-01',3],['2027-01-02',4]]},
+ sword:{title:'Меч и тишина',original:'Sword & Silence',native:'문무',net:'KBS2',total:28,source:'https://www.soompi.com/article/1877584wpp/lee-hyun-wook-kim-kang-woo-park-sung-woong-and-jang-hyuk-take-their-stands-in-sword-silence-poster',posterSource:'https://www.soompi.com/article/1877584wpp/lee-hyun-wook-kim-kang-woo-park-sung-woong-and-jang-hyuk-take-their-stands-in-sword-silence-poster',credit:'KBS',scheduleSource:'https://www.soompi.com/article/1900410wpp/sword-silence-will-not-air-this-weekend-due-to-2026-kbs-entertainment-awards',note:'После перерыва 26–27 декабря показ возобновляется со 13-й серии.',dates:[['2027-01-02',13,true],['2027-01-03',14]]},
+ jewel:{title:'Священная жемчужина',original:'Sacred Jewel',native:'',net:'JTBC',total:14,source:'https://www.soompi.com/article/1889160wpp/ahn-bo-hyun-lee-sung-min-and-more-set-out-to-find-the-sacred-jewel-in-new-drama-poster',posterSource:'https://www.soompi.com/article/1891383wpp/ahn-bo-hyun-and-team-stand-their-ground-despite-being-surrounded-by-enemies-in-sacred-jewel-poster',credit:'JTBC',dates:[['2027-01-02',9],['2027-01-03',10]]},
+ love:{title:'Любовь в меню',original:'Love on the Menu',native:'',net:'KBS2',total:50,source:'https://www.soompi.com/article/1854445wpp/ha-seok-jin-hani-and-more-capture-warm-memories-in-new-drama-love-on-the-menu-poster',posterSource:'https://www.soompi.com/article/1854445wpp/ha-seok-jin-hani-and-more-capture-warm-memories-in-new-drama-love-on-the-menu-poster',credit:'KBS',dates:[['2027-01-02',47],['2027-01-03',48]]},
+ mom:{title:'Миссия: мама',original:'Mission: Mompossible',aka:'Mommy to Mi Mi',native:'엄마가 미쳤어요',net:'KBS1',total:120,source:'https://www.soompi.com/article/1871326wpp/jung-min-ah-dong-ha-and-more-come-together-around-kim-hee-jungs-restaurant-in-new-drama-mission-mompossible-poster',posterSource:'https://www.soompi.com/article/1871326wpp/jung-min-ah-dong-ha-and-more-come-together-around-kim-hee-jungs-restaurant-in-new-drama-mission-mompossible-poster',credit:'KBS',dates:[['2026-12-28',66],['2026-12-29',67],['2026-12-30',68],['2026-12-31',69],['2027-01-01',70]]},
+ tempt:{title:'Заманчивый роман',original:'Tempting Romance',native:'혹하는 로맨스',net:'ENA',total:12,source:'https://enews.imbc.com/News/RetrieveNewsInfo/529068',posterSource:'https://enews.imbc.com/News/RetrieveNewsInfo/529068',credit:'ENA / KT Studio Genie',promo:true,note:'Премьера назначена на 25 января 2027 года. Вместо ещё не найденного постера — опубликованные фото команды.',dates:[['2027-01-25',1,true]]}
+};
+const weekly=Object.entries(calendarGuide).flatMap(([guide,g])=>g.dates.map(([date,number,confirmed])=>({guide,title:g.title,net:g.net,total:g.total,number,date,confirmed:!!confirmed})));
+const calendarAddDays=(date,n)=>new Date(Date.parse(date+'T12:00Z')+n*86400000).toISOString().slice(0,10);
+function calendarWeek(date){return calendarAddDays(date,-((new Date(date+'T12:00Z').getUTCDay()+6)%7))}
+const calendarDate=(date,opts)=>new Date(date+'T12:00Z').toLocaleDateString('ru-RU',{...opts,timeZone:'UTC'});
+function displayDate(date){return calendarDate(date,{day:'numeric',month:'short',year:'numeric'})}
+const calendarTitleKey=s=>norm(String(s||''));
+function calendarLookup(pool=visible()){
+ const titles=new Map(),imdbs=new Map();
+ for(const d of pool){if(d.imdb)imdbs.set(d.imdb,d);for(const n of [d.title,d.original,d.alias]){const k=calendarTitleKey(n);if(!k)continue;const hits=titles.get(k)||new Set();hits.add(d);titles.set(k,hits)}}
+ return {titles,imdbs};
+}
+function findCalendarDrama(names,imdb,index=calendarLookup()){
+ const byImdb=imdb&&index.imdbs.get(imdb);
+ if(byImdb)return byImdb;
+ const matches=new Set(names.map(calendarTitleKey).filter(Boolean).flatMap(k=>[...index.titles.get(k)||[]]));
+ return matches.size===1?[...matches][0]:null;
+}
+function guideRow(r,index){
+ const g=calendarGuide[r.guide],d=findCalendarDrama([g.title,g.original,g.native,g.aka],null,index);
+ return {...r,id:d?.id,key:'1:'+r.number,country:'Южная Корея',source:'guide'};
+}
+const liveCalendarRecords=new Map();
+function mergeCalendarRows(rows){
+ const map=new Map();
+ for(const r of rows){
+  const k=[r.date,r.guide?'g:'+r.guide:r.id?'d:'+r.id:'x:'+calendarTitleKey(r.title),r.key||'1:'+r.number].join('/');
+  const old=map.get(k);
+  if(!old||r.source==='catalog'&&old.source!=='catalog')map.set(k,r);
+ }
+ // If an editorial guide title now has a catalogue entry, show only one card.
+ const catalogKeys=new Set([...map.values()].filter(r=>r.id&&r.source==='catalog').map(r=>[r.date,r.id,r.key].join('/')));
+ return [...map.values()].filter(r=>!(r.source!=='catalog'&&r.id&&catalogKeys.has([r.date,r.id,r.key].join('/')))).sort((a,b)=>a.date.localeCompare(b.date)||(a.time||'').localeCompare(b.time||'')||calendarName(a).localeCompare(calendarName(b),'ru'));
+}
+function calendarName(r){return (r.id&&movie(r.id)?.title)||r.title||calendarGuide[r.guide]?.title||'Дорама'}
+function calendarRows(pool=visible()){
+ const index=calendarLookup(pool);
+ return mergeCalendarRows([...pool.flatMap(d=>datesOf(d).map(row=>({...row,id:d.id,country:d.country,source:'catalog'}))),...weekly.map(r=>guideRow(r,index)),...[...liveCalendarRecords.values()].flat()]);
+}
+function calendarPoster(r){
+ const d=r.id&&movie(r.id),g=calendarGuide[r.guide];
+ if(d&&available(d))return '<img src="'+esc(art(d))+'" data-poster-id="'+d.id+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="">';
+ if(g)return '<img src="'+esc(typeof offlineAssets!=='undefined'&&fileEdition?offlineAssets['calendar-'+r.guide+'.webp']:'assets/calendar-'+r.guide+'.webp')+'" loading="lazy" decoding="async" alt="">';
+ return '<span class="calArtMissing">'+icon('sets')+'<small>Нет официальной обложки</small></span>';
+}
+function calendarCard(r,{home=false,search=false}={}){
+ const d=r.id&&movie(r.id),g=calendarGuide[r.guide],title=calendarName(r);
+ const attr=d?'data-calendar-open="'+d.id+'"':g?'data-guide-title="'+esc(r.guide)+'"':'data-live-calendar="'+esc(r.extraKey||'')+'"';
+ const n=r.number||Number((r.key||'').split(':')[1])||0,total=d?.count||r.total||g?.total||0;
+ const badge=search?'Расписание':n===1?'Премьера':n&&total===n?'Финал':r.date<today()?'Прошла':r.date===today()?'Сегодня':'Скоро';
+ const sub=search?[d?.year||'2026',d?.country||r.country].filter(Boolean).join(' · '):(n?'Серия '+n+(total?' из '+total:''):'Дата уточняется');
+ return `<button class="calCard ${home?'calHomeCard':''}" ${attr} ${search?'data-calendar-search="1"':''} aria-label="${esc(title+' — '+sub)}"><span class="calArt">${calendarPoster(r)}</span><span class="calCardCopy"><span class="calBadge ${badge==='Премьера'||badge==='Финал'?'calHighlight':''}">${badge}</span>${home?'<small class="calDateLabel">'+displayDate(r.date)+'</small>':''}<b>${esc(title)}</b><small>${esc(sub)}</small><small>${esc(r.net||d?.country||r.country||'')}</small>${!d&&g?.promo?'<small class="calCredit">Фото команды</small>':''}${!search&&r.source==='guide'&&!r.confirmed?'<small class="calPlan">План эфира</small>':''}</span><span class="calArrow" aria-hidden="true">›</span></button>`;
 }
 function agenda(rows){
  const chunks=new Map();
- for(const r of rows.sort((a,b)=>a.date.localeCompare(b.date))){
-  if(!chunks.has(r.date))chunks.set(r.date,[]);
-  chunks.get(r.date).push(r);
- }
- return [...chunks].map(([day,entries])=>`<section class="agenda"><b>${displayDate(day)}</b>${entries.map(r=>r.id?`<button class="link" data-open="${r.id}">${esc(movie(r.id).title)} · ${epText(r.key)} ›</button>`:`<span>${esc(r.title)} · ${r.net} · ${r.number}/${r.total}</span>`).join('')}</section>`).join('');
+ for(const r of [...rows].sort((a,b)=>a.date.localeCompare(b.date))){if(!chunks.has(r.date))chunks.set(r.date,[]);chunks.get(r.date).push(r)}
+ return [...chunks].map(([day,entries])=>`<section class="calDayGroup"><div class="calDayHead"><span class="calDayNumber">${Number(day.slice(8))}</span><div><h3>${calendarDate(day,{weekday:'long',day:'numeric',month:'long'})}</h3><small>${day===today()?'Сегодня · ':''}${entries.length} ${entries.length===1?'эфир':'эфиров'}</small></div></div><div class="calCards">${entries.map(r=>calendarCard(r)).join('')}</div></section>`).join('');
+}
+function broadcasts(mode=''){
+ const now=today(),index=calendarLookup(),guide=weekly.map(r=>guideRow(r,index)).filter(x=>!x.id&&x.date>=now&&(!mode||(mode==='soon'?x.number===1:x.number!==1)));
+ return guide.length?'<section class="calBroadcasts"><h3>Афиша Кореи · отдельные карточки</h3><p class="hint">Даты эфира по Сеулу. Русский перевод может выйти позже.</p>'+agenda(guide)+'<a class="link" target="_blank" rel="noopener" href="'+airGuide+'">Источник расписания ↗</a></section>':'';
 }
 async function fetchDates(d){
  if(!d.imdb||!/^tt\d+$/.test(d.imdb))throw Error('Для этой дорамы нет связи с TVmaze.');
@@ -11379,51 +11493,100 @@ async function fetchDates(d){
 }
 function attribution(){return '<small>Даты из <a class="link" href="https://www.tvmaze.com/" target="_blank" rel="noopener">TVmaze</a> · <a class="link" href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA</a></small>'}
 const airNetworks={KR:'Южная Корея',CN:'Китай',JP:'Япония',TW:'Тайвань',TH:'Таиланд'};
-const dailyAir=new Map();
-async function requestGuide(box){
- const date=$('#guideDay').value,country=$('#guideCountry').value;
- if(!date||!airNetworks[country])return;
- const query=country+'&date='+encodeURIComponent(date);
- const out=box.querySelector('section');
- const b=box.querySelector('button');b.disabled=true;out.textContent='Загружаю эфиры…';
- try{
-  if(!dailyAir.has(query)){
-   const rows=await guideBackup('day/'+country+'/'+date,async()=>{
-   const r=await fetch('https://api.tvmaze.com/schedule?country='+query,{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(8500)});
-   if(!r.ok)throw Error();
-   return r.json();
-   });
-   if(!Array.isArray(rows))throw Error();
-   dailyAir.set(query,rows.filter(x=>x.show?.name&&x.number&&x.season&&x.show.type==='Scripted'));
-  }
-  if(!box.isConnected)return;
-  const rows=dailyAir.get(query);
-  out.innerHTML=rows.length?'<h3>'+displayDate(date)+' · '+airNetworks[country]+'</h3>'+rows.map(r=>{
-   const d=r.show.externals?.imdb&&visible().find(d=>d.imdb===r.show.externals.imdb);
-   const name=esc(d?d.title:r.show.name)+' · '+epText(epKey({season:r.season,episode:r.number}));
-   return d?'<button class="link" data-open="'+d.id+'">'+name+' ›</button>':'<p>'+name+'</p>';
-  }).join(''):'На этот день в TVmaze нет данных о телесериалах.';
- }catch{out.textContent='Источник не ответил. Выбери другую дату или повтори позже.'}
- finally{b.disabled=false}
+const dailyAir=new Map(),calendarExtras=new Map();
+let calendarState=null;
+function calendarEmpty(title,detail){return '<div class="calEmpty">'+icon('sets')+'<b>'+esc(title)+'</b><p>'+esc(detail)+'</p></div>'}
+function calendarSourceLinks(){return '<div class="calSources">Даты выхода в стране показа, а не даты русской озвучки. <a class="link" href="'+airGuide+'" target="_blank" rel="noopener">Афиша Кореи ↗</a> · '+attribution()+'</div>'}
+function calendarSearchMatches(q){const search=calendarTitleKey(q);if(!search)return [];const index=calendarLookup();
+ const guide=Object.entries(calendarGuide).filter(([,g])=>[g.title,g.original,g.native,g.aka].some(x=>calendarTitleKey(x).includes(search))).filter(([,g])=>!findCalendarDrama([g.title,g.original,g.native,g.aka],null,index)).map(([slug,g])=>({guide:slug,title:g.title,country:'Южная Корея',source:'guide'}));
+ const list=filterTitles({...baseState(),q},visible(),saved).slice(0,12).map(d=>({id:d.id,title:d.title,country:d.country,source:'catalog'}));
+ return [...list,...guide].slice(0,16);
+}
+function calendarFilterRows(rows,state){
+ const dates=rows.filter(r=>r.date>=state.start&&r.date<=calendarAddDays(state.start,6)&&(!state.day||r.date===state.day));
+ return dates.filter(r=>(!state.country||r.country===state.country)&&(!state.mine||r.id&&(saved.has(r.id)||progress(movie(r.id)).state===1))&&(!state.premiere||(r.key||'1:'+r.number)==='1:1'));
 }
 function calendar(d){
- const rows=(d?[d]:visible()).flatMap(item=>datesOf(item).map(r=>({...r,id:item.id})));
- const future=rows.filter(x=>x.date>=today()),past=rows.filter(x=>x.date<today());
- show(titleBar(d?d.title:'Календарь серий')+`<p class="hint">Даты выхода в стране показа. Наличие видео смотри в карточке дорамы.</p>
- ${d?'':`<input type="search" class="calendarQuery" aria-label="Найти расписание" placeholder="Найти расписание дорамы"><div id="dateResults"></div><details id="dailyGuide"><summary>Эфиры по дате и стране</summary><div class="bar"><input id="guideDay" type="date" aria-label="Дата эфира" value="${today()}"><select aria-label="Страна эфира" id="guideCountry">${Object.entries(airNetworks).map(([v,n])=>opt(v,'KR',n)).join('')}</select><button class="secondary">Показать эфиры</button></div><section aria-live="polite"></section></details>`}
- ${agenda(future)}${past.length?'<details><summary>Прошедшие даты · '+past.length+'</summary>'+agenda(past)+'</details>':''}
- ${d?`<div class="bar"><button class="secondary" data-open="${d.id}">К дораме</button>${!d.schedule?.length&&d.imdb?'<button class="link" id="findDates">Запросить даты TVmaze</button>':''}</div><p id="dateInfo">${rows.length?'':'В каталоге пока нет расписания.'}</p>`:broadcasts()+`<p><a class="link" href="${airGuide}" target="_blank" rel="noopener">Расписание на текущую неделю ↗</a></p>`}
- ${attribution()}`);
- if($('#findDates'))$('#findDates').onclick=async e=>{
-  const b=e.target;b.disabled=true;b.textContent='Ищу…';
-  try{await fetchDates(d);if(b.isConnected&&modal.open)calendar(d)}
-  catch{b.disabled=false;b.textContent='Повторить';if(b.isConnected)$('#dateInfo').textContent='Не удалось получить подтверждённые даты.'}
+ if(d)return titleCalendar(d);
+ const now=today();
+ if(!calendarState||calendarState.today!==now)calendarState={today:now,start:calendarWeek(now),day:'',country:'',mine:false,premiere:false,query:''};
+ const state=calendarState;
+ show(titleBar('Календарь серий')+`<div class="calendarShell"><section class="calHero"><div><span class="calEyebrow">WIKI DORAMA · АФИША</span><h3>Твоя неделя<br>в дорамах</h3><p>Премьеры, новые серии и финалы. Нажми на обложку, чтобы открыть дораму.</p></div><div class="calHeroDate"><span>${calendarDate(now,{weekday:'long'})}</span><strong>${Number(now.slice(8))}</strong><small>${calendarDate(now,{month:'long',year:'numeric'})}</small></div></section>
+ <div class="calTools"><label class="field calSearch">${icon('search')}<input type="search" class="calendarQuery" aria-label="Найти расписание" placeholder="Название дорамы или актёр" value="${esc(state.query)}" maxlength="100"></label><label class="calCountry">Страна<select id="calCountry" aria-label="Страна эфира"><option value="">Все страны</option>${Object.values(airNetworks).map(n=>opt(n,state.country,n)).join('')}</select></label></div>
+ <div class="calFilters" role="group" aria-label="Фильтры расписания"><button class="chip" data-cal-filter="all">Все эфиры</button><button class="chip" data-cal-filter="mine" aria-pressed="${state.mine}">${icon('heart')} Мои дорамы</button><button class="chip" data-cal-filter="premiere" aria-pressed="${state.premiere}">${icon('star')} Премьеры</button></div>
+ <div class="calWeekHeader"><div><small>РАСПИСАНИЕ</small><h3 id="calRange"></h3></div><div class="calWeekActions"><button class="circle" data-cal-shift="-7" aria-label="Предыдущая неделя">${icon('prev')}</button><button class="secondary" data-cal-today>Сегодня</button><button class="circle calNext" data-cal-shift="7" aria-label="Следующая неделя">${icon('prev')}</button></div></div>
+ <div id="calWeek" class="calWeek" role="group" aria-label="Выбери день недели"></div>
+ <div class="calWeekSecond"><button class="link" data-cal-all>Вся неделя</button><label class="calJumpDate">Перейти к дате <input id="calJump" type="date" aria-label="Перейти к дате" value="${state.day||state.start}"></label></div>
+ <section id="calResults" aria-live="polite"></section><div class="calFetch"><div><b>Нужны дополнительные эфиры?</b><p>Выбери день и страну, чтобы проверить TVmaze.</p></div><button class="secondary" data-cal-fetch>Обновить эфиры</button></div><p id="calFetchStatus" class="hint" role="status"></p>${calendarSourceLinks()}</div>`);
+ const box=modal.querySelector('.calendarShell');
+ function render(keepFocus=false){
+  if(!box.isConnected)return;
+  const rows=calendarRows(),filtered=calendarFilterRows(rows,state),dateEnd=calendarAddDays(state.start,6);
+  box.querySelector('#calRange').textContent=calendarDate(state.start,{day:'numeric',month:'short'})+' – '+calendarDate(dateEnd,{day:'numeric',month:'short',year:'numeric'});
+  box.querySelector('#calWeek').innerHTML=Array.from({length:7},(_,i)=>{const date=calendarAddDays(state.start,i),n=calendarFilterRows(rows,{...state,day:date}).length;return `<button class="calDay ${date===now?'calToday':''}" data-cal-day="${date}" aria-pressed="${state.day===date}" aria-label="${displayDate(date)}, ${n} эфиров"><span>${calendarDate(date,{weekday:'short'})}</span><strong>${Number(date.slice(8))}</strong><small>${n?'● '+n:'—'}</small></button>`}).join('');
+  box.querySelector('[data-cal-all]').setAttribute('aria-pressed',String(!state.day));
+  box.querySelector('[data-cal-filter=all]').setAttribute('aria-pressed',String(!state.mine&&!state.premiere));
+  box.querySelector('[data-cal-filter=mine]').setAttribute('aria-pressed',String(state.mine));
+  box.querySelector('[data-cal-filter=premiere]').setAttribute('aria-pressed',String(state.premiere));
+  box.querySelector('#calJump').value=state.day||state.start;
+  const q=state.query.trim(),results=box.querySelector('#calResults');
+  if(q){const matches=calendarSearchMatches(q);results.innerHTML='<div class="calListTitle"><h3>Найденные дорамы</h3><span>'+matches.length+'</span></div>'+(matches.length?'<div class="calCards">'+matches.map(r=>calendarCard(r,{search:true})).join('')+'</div>':calendarEmpty('Ничего не нашлось','Попробуй оригинальное название или имя актёра.'));return}
+  results.innerHTML='<div class="calListTitle"><h3>'+(state.day?calendarDate(state.day,{weekday:'long',day:'numeric',month:'long'}):'Эфиры недели')+'</h3><span>'+filtered.length+'</span></div>'+(filtered.length?agenda(filtered):calendarEmpty('Нет подтверждённых эфиров','Попробуй другую дату, отключи фильтры или обнови расписание из TVmaze.'));
+ }
+ box.querySelector('.calendarQuery').oninput=e=>{state.query=e.target.value;render()};
+ box.querySelector('#calCountry').onchange=e=>{state.country=e.target.value;render()};
+ box.querySelector('#calJump').onchange=e=>{if(/^\d{4}-\d\d-\d\d$/.test(e.target.value)){state.start=calendarWeek(e.target.value);state.day=e.target.value;state.query='';box.querySelector('.calendarQuery').value='';render()}};
+ box.onclick=async e=>{
+  const b=e.target.closest('button');if(!b)return;const a=b.dataset;
+  if(a.calDay){state.day=state.day===a.calDay?'':a.calDay;state.query='';box.querySelector('.calendarQuery').value='';render()}
+  else if(a.calShift){state.start=calendarAddDays(state.start,+a.calShift);state.day='';state.query='';box.querySelector('.calendarQuery').value='';render()}
+  else if('calToday'in a){state.start=calendarWeek(today());state.day=today();state.query='';box.querySelector('.calendarQuery').value='';render()}
+  else if('calAll'in a){state.day='';state.query='';box.querySelector('.calendarQuery').value='';render()}
+  else if(a.calFilter){if(a.calFilter==='all'){state.mine=false;state.premiere=false}else if(a.calFilter==='mine')state.mine=!state.mine;else state.premiere=!state.premiere;render()}
+  else if('calFetch'in a){
+   const date=state.day|| (state.start===calendarWeek(today())?today():state.start),country=Object.keys(airNetworks).find(k=>airNetworks[k]===state.country)||'KR',status=box.querySelector('#calFetchStatus');
+   b.disabled=true;status.textContent='Проверяю эфиры '+displayDate(date)+' · '+airNetworks[country]+'…';
+   try{const rows=await calendarFetch(date,country);if(box.isConnected){state.day=date;state.query='';box.querySelector('.calendarQuery').value='';status.textContent=rows.length?'Данные TVmaze добавлены · '+rows.length:'TVmaze не вернул эфиры на эту дату. Известные данные сохранены.';render()}}
+   catch{if(box.isConnected)status.textContent='Источник не ответил. Известное расписание сохранено.'}
+   finally{b.disabled=false}
+  }
  };
- if(!d)$('#dailyGuide button').onclick=()=>requestGuide($('#dailyGuide'));
- if(!d)$('.calendarQuery').oninput=e=>{
-  const q=e.target.value.trim();$('#dateResults').innerHTML=q?filterTitles({...baseState(),q},visible(),saved).slice(0,10).map(item=>`<button class="answer" data-dates="${item.id}">${esc(item.title)} · ${item.year}</button>`).join(''):'';
- };
+ render();
 }
+async function calendarFetch(date,country){
+ if(!/^\d{4}-\d\d-\d\d$/.test(date)||!airNetworks[country])throw Error();
+ const key=country+'|'+date;
+ let rows=dailyAir.get(key);
+ if(!rows){const query=country+'&date='+encodeURIComponent(date);rows=await guideBackup('day/'+country+'/'+date,async()=>{
+  const r=await fetch('https://api.tvmaze.com/schedule?country='+query,{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(8500)});if(!r.ok)throw Error();return r.json()
+ });if(!Array.isArray(rows))throw Error();dailyAir.set(key,rows.slice(0,500));}
+ const output=[],index=calendarLookup();
+ for(const raw of rows.slice(0,500)){
+  const s=raw.show;if(!s||s.type!=='Scripted'||typeof s.name!=='string'||!Number.isInteger(raw.number)||raw.number<1||!Number.isInteger(raw.season)||raw.season<1)continue;
+  const title=s.name.slice(0,180),d=findCalendarDrama([title],s.externals?.imdb,index),number=raw.number,keyEp=raw.season+':'+number;
+  const g=Object.entries(calendarGuide).find(([,x])=>[x.title,x.original,x.native,x.aka].some(n=>calendarTitleKey(n)===calendarTitleKey(title)));
+  // Never overwrite an exact editorial correction with an older source.
+  if(g&&g[1].dates.some(([dt,n])=>n===number&&dt!==date))continue;
+  const extraKey=key+'|'+output.length,link=Number.isInteger(s.id)&&s.id>0?'https://www.tvmaze.com/shows/'+s.id:'https://www.tvmaze.com/';
+  const record={id:d?.id,guide:g?.[0],title,number,key:keyEp,date,country:airNetworks[country],source:'tvmaze',extraKey,link,net:typeof s.network==='string'?s.network.slice(0,40):s.network?.name?.slice(0,40),time:/^\d{2}:\d{2}$/.test(raw.airtime||'')?raw.airtime:undefined};
+  if(!d&&!g)calendarExtras.set(extraKey,record);output.push(record);
+ }
+ liveCalendarRecords.set(key,output);return output;
+}
+function titleCalendar(d){
+ const rows=datesOf(d).map(r=>({...r,id:d.id,country:d.country,source:'catalog'})).sort((a,b)=>a.date.localeCompare(b.date)),future=rows.filter(r=>r.date>=today()),past=rows.filter(r=>r.date<today());
+ show(titleBar('Расписание дорамы')+`<div class="calendarShell"><div class="calTitleHero">${calendarPoster({id:d.id})}<div><small class="calEyebrow">РАСПИСАНИЕ СЕРИЙ</small><h3>${esc(d.title)}</h3><p>${esc(d.year+' · '+d.country)}${d.count?' · '+d.count+' серий':''}</p><div class="bar"><button class="primary" data-open="${d.id}">Открыть дораму ›</button><button class="secondary" data-calendar>Весь календарь</button></div></div></div>${future.length?agenda(future):calendarEmpty('Нет будущих дат','В каталоге пока нет подтверждённого расписания новых серий.')}${past.length?'<details class="calPast"><summary>Прошедшие даты · '+past.length+'</summary>'+agenda(past)+'</details>':''}<div class="calFetch"><span>Уточнение дат из TVmaze</span>${!d.schedule?.length&&d.imdb?'<button class="secondary" id="findDates">Запросить даты</button>':''}</div><p id="dateInfo" class="hint"></p>${calendarSourceLinks()}</div>`);
+ const b=$('#findDates');if(b)b.onclick=async()=>{b.disabled=true;b.textContent='Ищу…';try{await fetchDates(d);if(b.isConnected&&modal.open)titleCalendar(d)}catch{if(b.isConnected){b.disabled=false;b.textContent='Повторить';$('#dateInfo').textContent='Не удалось получить подтверждённые даты.'}}};
+}
+function calendarGuideDetail(slug,extra){
+ const g=calendarGuide[slug];if(!g&&!extra)return;
+ const title=g?.title||extra.title,d=g&&findCalendarDrama([g.title,g.original,g.native,g.aka]);
+ if(d){details(d);addCalendarBack();return}
+ const rows=g?weekly.filter(r=>r.guide===slug).map(r=>guideRow(r)):[extra],poster=calendarPoster(g?{guide:slug}:extra);
+ show(titleBar(title)+`<div class="calendarShell"><div class="calTitleHero">${poster}<div><small class="calEyebrow">ДОРАМА ИЗ АФИШИ</small><h3>${esc(title)}</h3><p>${esc(g?.original||extra.title)}${g?.native?' · '+esc(g.native):''}</p><p>${esc(g?.net||extra.country)}${g?.total?' · '+g.total+' серий':''}</p>${g?.note?'<p>'+esc(g.note)+'</p>':''}<div class="bar"><button class="primary" data-calendar>К календарю</button><a class="secondary" href="${esc(g?.source||extra.link)}" target="_blank" rel="noopener noreferrer">О дораме ↗</a></div></div></div>
+ <p class="hint">Дорама пока не добавлена в основной каталог. Показываем отдельную карточку афиши и доступные даты, без неподтверждённых ссылок на просмотр.</p>${agenda(rows)}${g?'<p class="calSources">'+(g.promo?'Промофото':'Промопостер')+': <a class="link" href="'+esc(g.posterSource)+'" target="_blank" rel="noopener">'+esc(g.credit)+'</a>'+(g.scheduleSource?' · <a class="link" href="'+esc(g.scheduleSource)+'" target="_blank" rel="noopener">Уточнение расписания ↗</a>':'')+'</p>':''}${calendarSourceLinks()}</div>`);
+}
+function addCalendarBack(){modal.querySelector('.film')?.insertAdjacentHTML('afterbegin','<button class="link calBack" data-calendar>'+icon('prev')+' Вернуться к календарю</button>')}
 function nearWord(a,b){
  if(Math.abs(a.length-b.length)>1)return false;
  if(a===b)return true;
@@ -11536,7 +11699,7 @@ function recap(year=today().slice(0,4),shared){
 }
 function clubLink(hash){
  const v=hash.match(/^#viewer-([0-9a-f]{32})(?:-set-([0-9a-f]{24}))?$/),y=hash.match(/^#year-(20\d\d)-(\d{1,6})-(\d{1,6})-(\d{1,6})$/);
- if(v)publicView(v[1],v[2]||'');else if(y)recap(y[1],y.slice(2).map(Number));else return false;
+ if(hash==='#calendar')calendar();else if(v)publicView(v[1],v[2]||'');else if(y)recap(y[1],y.slice(2).map(Number));else return false;
  return true;
 }
 function matchGame(one){
@@ -11605,6 +11768,9 @@ document.addEventListener('click',e=>{
  if('year'in a)recap(a.year||undefined);
  if('map'in a)passport();
  if('fate'in a)fate();
+ if(a.calendarOpen){const d=movie(+a.calendarOpen);if(available(d)){if(a.calendarSearch)titleCalendar(d);else{details(d);addCalendarBack()}}}
+ if(a.guideTitle)calendarGuideDetail(a.guideTitle);
+ if(a.liveCalendar)calendarGuideDetail('',calendarExtras.get(a.liveCalendar));
  if('calendar'in a||a.dates)calendar(movie(+a.dates));
  if('air'in a){searchState().air=a.air;drawList()}
  if('health'in a)healthCheck();

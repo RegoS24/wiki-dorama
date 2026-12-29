@@ -46,19 +46,9 @@ function continueWatching(list){
  }).join('')+'</div>';
 }
 function weeklyCalendar(pool){
- const rows=upcomingRows(pool);
- let fromGuide=false;
- if(!rows.length&&typeof weekly!=='undefined'){
-  const end=new Date(Date.parse(today()+'T12:00Z')+6*86400000).toISOString().slice(0,10);
-  fromGuide=true;rows.push(...weekly.filter(r=>r.date>=today()&&r.date<=end).sort((a,b)=>a.date.localeCompare(b.date)));
- }
- const count=rows.length;
+ const rows=calendarRows(pool).filter(r=>r.date>=today()&&r.date<=calendarAddDays(today(),6)).slice(0,6);
  return '<section class="homeCalendar">'+heading('На этой неделе','<button class="link" data-calendar>Весь календарь ›</button>')+
-  (count?'<p class="homeSub">'+(fromGuide?'Афиша Кореи · вне каталога. Даты по Сеулу.':'Ближайшие эфиры из каталога.')+' Русский перевод может выйти позже.</p><div class="homeAgenda">'+rows.slice(0,6).map(r=>{
-   const title=r.id?movie(r.id):null;
-   const content=`<span class="calendarDay">${esc(displayDate(r.date))}</span><b>${esc(title?.title||r.title)}</b><small>${esc(r.id?epText(r.key):r.net+' · Серия '+r.number+' из '+r.total)}</small>`;
-   return r.id?`<button data-open="${r.id}" class="calendarTile">${content}</button>`:`<div class="calendarTile">${content}</div>`;
-  }).join('')+'</div>'+(fromGuide?'<small class="agendaCredit">Источник: <a class="link" href="'+esc(airGuide)+'" target="_blank" rel="noopener noreferrer">Korean Drama Calendar</a></small>':''):'<div class="emptyCalendar">'+icon('sets')+'<span><b>Расписание уточняется</b><small>Проверяй даты выхода любимых дорам в календаре.</small></span><button class="secondary" data-calendar>Открыть</button></div>')+'</section>';
+  (rows.length?'<p class="homeSub">Премьеры, новые серии и финалы · даты в стране показа.</p><div class="calHomeGrid">'+rows.map(r=>calendarCard(r,{home:true})).join('')+'</div><small class="agendaCredit">Русский перевод может выйти позже. Расписание может меняться.</small>':'<div class="emptyCalendar">'+icon('sets')+'<span><b>Расписание уточняется</b><small>Проверяй даты выхода любимых дорам в календаре.</small></span><button class="secondary" data-calendar>Открыть</button></div>')+'</section>';
 }
 function homeRows(){
  const pool=visible(),hits=popular.map(h=>movie(h.title)).filter(available).slice(0,10);
