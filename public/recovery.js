@@ -5,7 +5,7 @@ function requestTimeout(ms){
  const controller=new AbortController();
  setTimeout(()=>controller.abort(),ms);return controller.signal;
 }
-const retryReads=new Set(['load','reviews','myPosts','myCard','showcase','community.list','community.feed','community.state','panel','profile.read','auth.resume','auth.status','kodik','viki.status']);
+const retryReads=new Set(['load','reviews','actor.rating','myPosts','myCard','showcase','community.list','community.feed','community.state','panel','profile.read','auth.resume','auth.status','kodik','viki.status']);
 async function serviceRequest(op,body){
  const read=retryReads.has(op);
  const send=ms=>fetch(service+'/api',{method:'POST',credentials:'omit',referrerPolicy:'strict-origin',body,redirect:'error',signal:requestTimeout(ms)});

@@ -1,5 +1,5 @@
 /* Wiki Dorama discussion — same quiet, compact visual language as Viki. */
-html[data-theme] :is(#reviews,#myPosts).discussion{display:grid;gap:12px;margin:12px 0 0;min-width:0;color:var(--ink)}
+html[data-theme] :is(#reviews,#myPosts,#actorComments).discussion{display:grid;gap:12px;margin:12px 0 0;min-width:0;color:var(--ink)}
 .discussionToolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;min-width:0}
 html[data-theme] #reviews .feedTabs{display:inline-flex;align-items:center;flex:none;padding:4px;gap:4px;border-radius:12px;margin:0;background:var(--bg);border:1px solid var(--stroke)}
 html[data-theme] #reviews .feedTabs button{flex:1;min-height:36px;border:0;border-radius:9px;padding:7px 12px;font-size:.81rem;font-weight:800;line-height:1.2;color:var(--muted);background:transparent;gap:7px}
@@ -9,9 +9,9 @@ html[data-theme] #reviews .feedTabs button[aria-pressed=true] svg{stroke:current
 html[data-theme] #reviews .feedTabs button[aria-pressed=false]:hover{color:var(--ink);background:var(--wash)}
 html[data-theme] #threadFilters.discussionFilters{display:flex;align-items:center;justify-content:flex-end;flex:1 1 230px;gap:6px;margin:0;min-width:0}
 html[data-theme] #threadFilters.discussionFilters select{width:auto;min-width:0;max-width:100%;flex:0 1 auto;padding:9px 28px 9px 11px;font-size:.77rem;line-height:1.3;min-height:38px;border:1px solid var(--stroke);border-radius:10px;color:var(--muted);background-color:var(--panel)}
-html[data-theme] #reviews .write{padding:14px;margin:0;border-radius:17px;border:1px solid var(--stroke);background:var(--panel)}
+html[data-theme] :is(#reviews,#actorComments) .write{padding:14px;margin:0;border-radius:17px;border:1px solid var(--stroke);background:var(--panel)}
 html[data-theme] #feedback.discussionComposer{display:grid;gap:10px;margin:0;min-width:0}
-.discussionComposeHead{display:grid;grid-template-columns:37px minmax(0,1fr) minmax(105px,190px);align-items:center;gap:9px;min-width:0}
+.discussionComposeHead{display:grid;grid-template-columns:37px minmax(0,1fr);align-items:center;gap:9px;min-width:0}
 .discussionOwnAvatar{width:37px;height:37px;object-fit:contain;background:var(--wash);border:1px solid var(--stroke);border-radius:50%}
 .discussionComposeHead>div{min-width:0;display:grid;gap:2px}.discussionComposeHead b{font-size:.87rem;font-weight:800;line-height:1.2}
 html[data-theme] #feedback .discussionComposeHead small{font-size:.69rem;color:var(--muted);line-height:1.3}
@@ -82,13 +82,13 @@ html[data-theme] .discussionPost .reactions button:disabled{opacity:.6;cursor:de
 .discussionPrivateNote{margin:0;padding:13px;border:1px solid var(--stroke);border-radius:16px;background:var(--panel)}
 .clubDiscussionPost .communityPostTitle{padding-bottom:8px}.clubDiscussionPost .communityAuthor{font-size:.81rem}.clubDiscussionPost .communityComment{font-size:.92rem}.clubDiscussionPost .communityDiscussion{justify-self:start}
 @media(max-width:540px){
- html[data-theme] #reviews .write{padding:10px;border-radius:14px}
+ html[data-theme] :is(#reviews,#actorComments) .write{padding:10px;border-radius:14px}
  .discussionToolbar{gap:7px;align-items:stretch}
  html[data-theme] #reviews .feedTabs{display:flex;width:100%;max-width:none;flex-basis:100%}
  html[data-theme] #reviews .feedTabs button{font-size:.82rem;min-height:38px}
  html[data-theme] #threadFilters.discussionFilters{flex:1 1 100%;justify-content:stretch;gap:6px}
  html[data-theme] #threadFilters.discussionFilters select{flex:1;padding-inline:8px 18px;font-size:.74rem}
- .discussionComposeHead{grid-template-columns:32px minmax(0,1fr) minmax(80px,116px);gap:7px}.discussionOwnAvatar{width:32px;height:32px}
+ .discussionComposeHead{grid-template-columns:32px minmax(0,1fr);gap:7px}.discussionOwnAvatar{width:32px;height:32px}
  .discussionComposeHead b{font-size:.81rem}.discussionComposeHead small{font-size:.65rem!important}
  html[data-theme] #feedback .discussionName input[name=author]{font-size:.8rem;padding:6px}
  html[data-theme] #feedback .discussionInput textarea{font-size:16px}
@@ -105,3 +105,24 @@ html[data-theme] .discussionPost .reactions button:disabled{opacity:.6;cursor:de
 }
 @media(max-width:350px){.discussionComposeHead{grid-template-columns:32px minmax(0,1fr)}.discussionName{grid-column:1/-1}.discussionComposeFoot{flex-wrap:wrap}.discussionSend{margin-left:auto}}
 @media(prefers-reduced-motion:reduce){.discussionState.is-loading .discussionStateIcon{animation:none}}
+
+/* Shared profile identity, public read-only view and five-point actor ratings. */
+.discussionFilterTitle{display:flex;align-items:center;gap:7px;color:var(--ink);font-size:.84rem;white-space:nowrap}
+.discussionFilterTitle svg{width:18px;height:18px;color:var(--lilac)}
+html[data-theme] #threadFilters select[hidden]{display:none}
+.discussionLogin{display:grid;grid-template-columns:36px minmax(0,1fr) auto;align-items:center;gap:11px}
+.discussionLogin>svg{width:36px;height:36px;border:1px solid var(--stroke);border-radius:11px;padding:8px;color:var(--lilac);background:var(--wash);box-sizing:border-box}
+.discussionLogin b{font-size:.86rem;color:var(--ink)}.discussionLogin p{font-size:.75rem;line-height:1.45;color:var(--muted);margin:3px 0 0}
+.discussionByline .framedAvatar,.discussionComposeHead .framedAvatar{width:37px;height:37px;flex:none;margin:0}
+.discussionByline .framedAvatar img,.discussionComposeHead .framedAvatar img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.actorDiscussionPanel{display:grid;gap:12px;margin:18px 0;min-width:0}.actorDiscussionPanel h3{margin:4px 0 0}
+.actorDiscussionPanel #actorComments{margin:0}
+.actorRatingCard{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border:1px solid var(--stroke);background:var(--panel);border-radius:16px;padding:14px;color:var(--muted)}
+.actorScoreSummary{display:flex;align-items:center;gap:10px;min-width:0}.actorScoreSummary>div{display:grid;gap:4px}.actorScoreSummary b{font-size:1.03rem;color:var(--ink)}
+.actorScoreSummary small,.actorScoreActions small{color:var(--muted);font-size:.73rem}
+.actorScoreMark{display:grid;place-items:center;width:43px;height:43px;background:var(--wash);border:1px solid var(--stroke);border-radius:12px;color:#d9aa48;font-size:1.4rem}
+.actorScoreActions{display:flex;flex-direction:column;align-items:flex-end;gap:4px;min-width:0}.actorScoreStars{display:flex;align-items:center;gap:4px}
+.actorScoreStars button{width:34px;height:34px;border:1px solid var(--stroke);border-radius:9px;color:var(--muted);background:var(--bg);font-size:1.15rem;line-height:1}
+.actorScoreStars button.selected,.actorScoreStars button:hover:not(:disabled){color:#d9aa48;border-color:#d9aa48;background:var(--wash)}
+.actorScoreStars button:disabled{opacity:.55;cursor:default}
+@media(max-width:540px){.discussionLogin{grid-template-columns:30px minmax(0,1fr) auto;gap:7px}.discussionLogin>svg{width:30px;height:30px;padding:6px}.discussionLogin b{font-size:.8rem}.discussionLogin p{font-size:.7rem}.discussionByline .framedAvatar,.discussionComposeHead .framedAvatar{width:32px;height:32px}.actorScoreStars button{width:33px;height:33px}.actorRatingCard{padding:10px}.actorScoreActions{align-items:flex-start}}

@@ -217,18 +217,14 @@ function renderEpisodes(d,selected){
  $('#watch').onclick=()=>{preferVoice(d,v);playVideo(d,v)};
 }
 function voteView(d){
- const deviceVote=personalMode()&&!account;
+ 
  const summary=modal.querySelector('.bannerRating'),publicRating=ratingIndex().get(d.id);
  if(summary){summary.hidden=!publicRating;summary.textContent=publicRating?'★ '+ratingText(publicRating)+' · '+publicRating.count+' оценок':''}
- const vote=deviceVote?{mine:local('_privateRatings',{})?.[d.id]}:ratings.find(x=>x.title===d.id);
- $('#stars').innerHTML=[1,2,3,4,5].map(n=>`<button aria-label="${n} из 5" data-stars="${n}" class="${vote?.mine>=n?'gold':''}">★</button>`).join('')+'<small>'+(deviceVote?(vote.mine?'Твоя оценка · '+vote.mine+' из 5':'Оценка на этом устройстве'):vote?vote.average+' из 5 · оценок '+vote.n:'Оцени первым')+'</small>';
+ const vote=ratings.find(x=>x.title===d.id);
+ $('#stars').innerHTML=[1,2,3,4,5].map(n=>`<button aria-label="${n} из 5" data-stars="${n}" class="${vote?.mine>=n?'gold':''}" ${account?'':'disabled'}>★</button>`).join('')+'<small>'+(vote?vote.average+' из 5 · оценок '+vote.n:'Оцени первым')+'</small>'+(account?'':'<button type="button" class="link" data-member="open">Войти, чтобы оценить</button>');
  $('#stars').onclick=async e=>{
   const stars=+e.target.dataset.stars;if(!stars)return;
-  if((deviceVote||personalMode())&&!account){
-   const marks=local('_privateRatings',{})||{};marks[d.id]=stars;
-   if(persist('_privateRatings',marks)){quest('rate');voteView(d);message('Оценка сохранена на устройстве')}
-   return;
-  }
+  if(!account){message('Войди, чтобы поставить оценку.');document.querySelector('[data-member="open"]')?.click();return}
   try{
    const r=await rpc('rate',{stars,id:d.id});ratings=ratings.filter(x=>x.title!==d.id).concat({...r,mine:stars});
    if(+modal.dataset.titleId===d.id)voteView(d);quest('rate');
@@ -261,14 +257,14 @@ function openMovie(d,result){
  <div class="detailPrimary"><button class="primary" data-film-jump="filmEpisodes">${icon('play')}${progress(d).state===1?'Продолжить просмотр':'Серии и перевод'}</button>${statusPicker()}</div>
  <div class="bar movieTools"><button class="secondary" data-list-add="${d.id}">＋ В подборку</button><button class="secondary" data-like="${d.id}"></button><button class="circle" aria-label="Поделиться" data-share="${d.id}">${icon('share')}</button>${editor?'<button class="link" data-edit="'+d.id+'">Изменить</button>':''}</div>
  ${result?'<p>'+esc(d.why)+'</p><div class="links"><button class="link" data-quiz>Пройти заново</button><button class="link" data-next>Ещё вариант ›</button></div>':''}
- <div class="detailJump" aria-label="Разделы дорамы">${[['filmStory','Сюжет'],['filmEpisodes','Серии'],['filmCast','Актёры'],['filmRelated','Похожие'],['filmTalk','Обсуждение']].map(([id,label])=>`<button data-film-jump="${id}">${label}</button>`).join('')}</div>
+ <div class="detailJump" aria-label="Разделы дорамы">${[['filmStory','Сюжет'],['filmEpisodes','Серии'],['filmCast','Актёры'],['filmRelated','Похожие'],['filmTalk','Комментарии']].map(([id,label])=>`<button data-film-jump="${id}">${label}</button>`).join('')}</div>
  <section class="detailSection" id="filmStory" tabindex="-1">${plotView(d)}<div class="detailVote"><h3>Твоя оценка</h3><div class="bar" id="stars"></div></div>
  <div class="bar refs">${officialLinks(d)}<button class="link" data-dates="${d.id}">Календарь серий ›</button></div></section>
  <div class="playerBox detailSection" id="filmEpisodes" tabindex="-1"><h3>Серии и перевод</h3>${d.count?'<small>Серий по каталогу · '+d.count+'</small>':''}<section id="series"></section>
  ${d.viki?'<small>На Viki доступность и языки зависят от региона.</small>':''}</div>
  <section class="detailSection" id="filmCast" tabindex="-1"><h3>В ролях <span>${actors.length||''}</span></h3>${actors.length?'<div class="detailCast">'+actors.map(actorChip).join('')+'</div>':'<p class="hint">Актёрский состав пока не добавлен.</p>'}</section>
  <section class="detailSection" id="filmRelated" tabindex="-1"><h3>Похожие дорамы</h3><p class="hint">По жанрам, стране и актёрскому составу.</p>${related.length?rail(related):'<p class="hint">Похожих дорам пока нет.</p>'}</section>
- <section class="detailSection" id="filmTalk" tabindex="-1"><h3>Обсуждение</h3><section id="reviews">Загрузка…</section></section></div>`);
+ <section class="detailSection" id="filmTalk" tabindex="-1"><h3>Комментарии</h3><section id="reviews">Загрузка…</section></section></div>`);
  modal.dataset.titleId=d.id;refreshHearts();voteView(d);reviews(d);loadEpisodes(d);quest('open');
  bindStatusPicker(d);
  rpc('visit',{id:d.id,kind:'open'}).catch(()=>{});
@@ -288,6 +284,18 @@ function actorChip(n){
  const pic=photoFor(n);
  return `<button data-cast="${esc(n)}">${pic?'<img data-actor="'+esc(n)+'" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" src="'+esc(pic)+'">':'<i>'+esc(n[0])+'</i>'}${esc(n)}</button>`;
 }
+async function actorRating(n,root){
+ if(!root)return;
+ const key=personKey(n);
+ let busy=false;
+ function draw(r){
+  if(!root.isConnected)return;
+  root.innerHTML=`<div class="actorScoreSummary"><span class="actorScoreMark">★</span><div><b>${r.n?Number(r.average).toLocaleString('ru-RU',{maximumFractionDigits:1})+'/5':'Нет оценок'}</b><small>${r.n?'Оценок: '+r.n:'Оцени первым'}</small></div></div><div class="actorScoreActions"><div class="actorScoreStars" role="group" aria-label="Оценка актёра">${[1,2,3,4,5].map(x=>'<button aria-label="'+x+' из 5" data-actor-stars="'+x+'" aria-pressed="'+(x===r.mine)+'" class="'+(x<=r.mine?'selected':'')+'" '+(account?'':'disabled')+'>★</button>').join('')}</div><small>${account?(r.mine?'Твоя оценка: '+r.mine+'/5':'Поставь свою оценку'):'Войти, чтобы оценить'}</small>${account?'':'<button type="button" class="discussionReplyButton" data-member="open">Войти</button>'}</div>`;
+ }
+ if(personalMode()){root.textContent='Оценки доступны при подключении к сервису.';return}
+ try{draw(await rpc('actor.rating',{actorKey:key}))}catch{if(root.isConnected)root.textContent='Не удалось загрузить оценку.'}
+ root.onclick=async e=>{const b=e.target.closest('[data-actor-stars]');if(!b||!account||busy)return;busy=true;try{draw(await rpc('actor.rate',{actorKey:key,stars:+b.dataset.actorStars}));message('Оценка сохранена')}catch(err){message(err.message)}finally{busy=false}};
+}
 async function actorPage(n){
  const list=visible().filter(d=>castOf(d).some(x=>personKey(x)===personKey(n))),pic=photoFor(n);
  const [name,,slug,birth,localName,place]=actorIndex.get(n)||[];
@@ -304,8 +312,9 @@ async function actorPage(n){
  ${birth?'<p>Дата рождения · '+esc(new Date(birth).toLocaleDateString('ru-RU',{timeZone:'UTC',dateStyle:'long'}))+'</p>':''}
  ${place?'<small>Место рождения · '+esc(place)+'</small>':''}
  <p class="bio">${bio}</p>${slug?'<a class="link" target="_blank" rel="noopener noreferrer" href="https://mydramalist.com/people/'+esc(slug)+'">Профиль на MyDramaList ↗</a>':''}</div></section>
+ <section class="actorDiscussionPanel"><div id="actorRating" class="actorRatingCard" aria-live="polite">Загрузка оценок…</div><h3>Комментарии</h3><section id="actorComments"></section></section>
  <h3>Фильмография · ${list.length}</h3>${list.reverse().map(d=>smallPick(d)).join('')}`);
- refreshHearts();
+ refreshHearts();actorRating(n,$('#actorRating'));reviews(null,'comment',n);
  moreAbout(n,list,$('.actorCard'),pic,birth);
 }
 

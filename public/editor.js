@@ -31,7 +31,7 @@ async function rpc(op,fields={}){
   if(!r.ok)throw Error('Открой панель под аккаунтом владельца');
   ticket=await r.json();
  }
- const r=await serviceRequest(op,JSON.stringify({op,key:identity,ticket,...fields,profileKey:['load','rate','reviews','feedback','revise','remove','myPosts','myCard','react','publishCard','problem','community.list','community.feed','community.state','community.follow'].includes(op)?account?.key:undefined}));
+ const r=await serviceRequest(op,JSON.stringify({op,key:identity,ticket,...fields,profileKey:['load','rate','actor.rating','actor.rate','reviews','feedback','revise','remove','myPosts','myCard','react','publishCard','problem','community.list','community.feed','community.state','community.follow'].includes(op)?account?.key:undefined}));
  const result=await r.json();
  if(!r.ok||result.error)throw Error(result.error||'Нет подключения к каталогу');
  return result;

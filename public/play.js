@@ -4,7 +4,7 @@ const epText=k=>'Сезон '+Number(k.split(':')[0])+' · Серия '+Number(k
 const problems={video:'Не запускается',audio:'Проблема со звуком',sub:'Нет субтитров',wrong:'Другая серия'};
 function reactionBar(r){
  const heart=icon('heart'),useful=discussionSVG('<path d="M7 10v10H4V10Zm0 10h10a2 2 0 0 0 2-1.6l1-6A2 2 0 0 0 18 10h-5V6a3 3 0 0 0-3-3L7 10"/>'),wow=discussionSVG('<circle cx="12" cy="12" r="9"/><path d="M8.5 9h.01M15.5 9h.01" stroke-width="3"/><ellipse cx="12" cy="14.5" rx="2" ry="2.5"/>');
- return '<div class="bar reactions" role="group" aria-label="Реакции">'+[['heart',heart,r.hearts,'Нравится'],['useful',useful,r.helpful,'Полезно'],['wow',wow,r.wow,'Удивило']].map(([key,image,n,label])=>`<button type="button" title="${label}" aria-label="${label} · ${Math.max(0,Number(n)||0)}" aria-pressed="${key===r.reaction}" data-react="${key}" ${r.mine?'disabled':''}>${image}<span>${Math.max(0,Number(n)||0)}</span></button>`).join('')+'</div>';
+ return '<div class="bar reactions" role="group" aria-label="Реакции">'+[['heart',heart,r.hearts,'Нравится'],['useful',useful,r.helpful,'Полезно'],['wow',wow,r.wow,'Удивило']].map(([key,image,n,label])=>`<button type="button" title="${label}" aria-label="${label} · ${Math.max(0,Number(n)||0)}" aria-pressed="${key===r.reaction}" data-react="${key}" ${r.mine||!account?'disabled':''}>${image}<span>${Math.max(0,Number(n)||0)}</span></button>`).join('')+'</div>';
 }
 function updateTopics(d){
  const el=$('#threadFilters select');
@@ -61,8 +61,7 @@ function setupPlayerTools(d,v,src,session,start){
  };
  const talk=$('#talkEpisode');
  talk.onclick=()=>{
-  $('[data-feed="comment"]').click();
-  const t=$('#threadFilters select');t.value=episode;t.onchange();
+  const t=$('#threadFilters select');if(!t)return;t.value=episode;t.onchange?.();
   $('#reviews').scrollIntoView({block:'start'});
  };
  box.querySelector('form').onsubmit=e=>{
