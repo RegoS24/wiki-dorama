@@ -175,7 +175,7 @@ actorIndex.set("Sun Hao",["Sun Hao","73Em6D_5s.jpg","35347-sun-hao"]);
 actorIndex.set("Ueno Juri",["Ueno Juri","b36336_5s.jpg","205-ueno-juri"]);
 actorIndex.set("T.O.P",["T.O.P","YY4yEd_5s.jpg","391-t.o.p"]);
 actorIndex.set("Lee Da Hae",["Lee Da Hae","4z3Q6_5s.jpg","275-lee-da-hae"]);
-actorIndex.set("Bae Soo Bin",["Bae Soo Bin","l0DlvJ_5s.jpg","398-bae-soo-bin","1994-07-10","배수빈","Anyang"]);
+actorIndex.set("Bae Soo Bin",["Bae Soo Bin","l0DlvJ_5s.jpg","398-bae-soo-bin","1976-12-09","배수빈",""]);
 actorIndex.set("Huang Tian Qi",["Huang Tian Qi","Ndwrly_5s.jpg","13602-huang-tian-qi"]);
 actorIndex.set("Zhang You Hao",["Zhang You Hao","erNJK_5s.jpg","14339-zhang-you-hao"]);
 actorIndex.set("Wang Shu Yun",["Wang Shu Yun","0wmnlK_5s.jpg","99495-wang-shu-yun"]);

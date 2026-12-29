@@ -68,5 +68,34 @@
   "sources": {
     "tvmazeTerms": "https://www.tvmaze.com/api",
     "tvmazeLicense": "https://creativecommons.org/licenses/by-sa/4.0/"
-  }
+  },
+  "actorCorrections": [
+    {
+      "actor": "Bae Soo Bin",
+      "canonicalKey": "398-bae-soo-bin",
+      "birthBefore": "1994-07-10",
+      "birth": "1976-12-09",
+      "birthplaceBefore": "Anyang",
+      "birthplace": "",
+      "officialSource": "https://www.origin-ent.com/baesoobin.jsp",
+      "cine21": "https://cine21.com/db/person/info/?person_id=14064",
+      "tvmaze": "https://www.tvmaze.com/people/82140/bae-su-bin",
+      "note": "Official Origin Entertainment lists 1976 and the same credits 49 Days/Graceful Friends; Cine21 and TVmaze confirm exact date and character. Removed unsupported birthplace, preserved actor identity."
+    },
+    {
+      "actor": "Gu Hye Seon",
+      "canonicalKey": "231-gu-hye-seon",
+      "alias": "Koo Hye Sun",
+      "birth": "1984-11-09",
+      "birthplace": "Incheon, South Korea",
+      "sources": [
+        "https://cine21.com/db/person/info/?person_id=49934",
+        "https://store.kyobobook.co.kr/person/detail/1101799601",
+        "https://www.viki.com/celebrities/14161pr-ku-hye-sun?locale=ko"
+      ],
+      "photoSource": "https://commons.wikimedia.org/wiki/File:Koo_Hye-sun_April_2020.jpg",
+      "license": "https://creativecommons.org/licenses/by/3.0/",
+      "note": "Existing Gu Hye Seon preserved: same person known as Koo Hye-sun/Ku Hye-sun, no duplicate record created."
+    }
+  ]
 }

@@ -266,23 +266,41 @@ function calendarRows(pool=visible()){
  return mergeCalendarRows([...pool.flatMap(d=>datesOf(d).map(row=>({...row,id:d.id,country:d.country,source:'catalog'}))),...weekly.map(r=>guideRow(r,index)),...[...liveCalendarRecords.values()].flat()]);
 }
 function calendarPoster(r){
- const d=r.id&&movie(r.id),g=calendarGuide[r.guide];
- if(d&&available(d))return '<img src="'+esc(art(d))+'" data-poster-id="'+d.id+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="">';
+ const d=r.id&&movie(r.id),g=calendarGuide[r.guide],src=d&&available(d)?art(d):'';
+ // Keep authentic catalogue artwork and source-checked programme posters only.
+ if(src&&!/(?:^|\/)icon\.svg(?:$|[?#])/i.test(src)&&!/^data:image\/svg\+xml/i.test(src))return '<img src="'+esc(src)+'" data-poster-id="'+d.id+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="">';
  if(g)return '<img src="'+esc(typeof offlineAssets!=='undefined'&&fileEdition?offlineAssets['calendar-'+r.guide+'.webp']:'assets/calendar-'+r.guide+'.webp')+'" loading="lazy" decoding="async" alt="">';
  return '<span class="calArtMissing">'+icon('sets')+'<small>Нет официальной обложки</small></span>';
 }
-function calendarCard(r,{home=false,search=false}={}){
- const d=r.id&&movie(r.id),g=calendarGuide[r.guide],title=calendarName(r);
+const calendarEpisode=r=>r.number||Number((r.key||'').split(':')[1])||0;
+const calendarIsPremiere=r=>(r.key||'1:'+r.number)==='1:1';
+const calendarIsPlan=r=>r.confirmed===false||r.source==='guide'&&!r.confirmed;
+function calendarCard(r,{home=false,search=false,premiereSpot=false}={}){
+ const d=r.id&&movie(r.id),g=calendarGuide[r.guide],title=calendarName(r),now=today();
  const attr=d?'data-calendar-open="'+d.id+'"':g?'data-guide-title="'+esc(r.guide)+'"':'data-live-calendar="'+esc(r.extraKey||'')+'"';
- const n=r.number||Number((r.key||'').split(':')[1])||0,total=d?.count||r.total||g?.total||0;
- const badge=search?'Расписание':n===1?'Премьера':n&&total===n?'Финал':r.date<today()?'Прошла':r.date===today()?'Сегодня':'Скоро';
- const sub=search?[d?.year||'2026',d?.country||r.country].filter(Boolean).join(' · '):(n?'Серия '+n+(total?' из '+total:''):'Дата уточняется');
- return `<button class="calCard ${home?'calHomeCard':''}" ${attr} ${search?'data-calendar-search="1"':''} aria-label="${esc(title+' — '+sub)}"><span class="calArt">${calendarPoster(r)}</span><span class="calCardCopy"><span class="calBadge ${badge==='Премьера'||badge==='Финал'?'calHighlight':''}">${badge}</span>${home?'<small class="calDateLabel">'+displayDate(r.date)+'</small>':''}<b>${esc(title)}</b><small>${esc(sub)}</small><small>${esc(r.net||d?.country||r.country||'')}</small>${!d&&g?.promo?'<small class="calCredit">Фото команды</small>':''}${!search&&(r.source==='guide'&&!r.confirmed||r.confirmed===false)?'<small class="calPlan">План эфира</small>':''}</span><span class="calArrow" aria-hidden="true">›</span></button>`;
+ const n=calendarEpisode(r),total=d?.count||r.total||g?.total||0,plan=calendarIsPlan(r),premiere=calendarIsPremiere(r),finale=n>0&&total===n;
+ const phase=search?'search':r.date===now?'today':r.date<now?'past':'future';
+ const badge=search?'Расписание':premiere?'Премьера':finale?'Финал':phase==='today'?'Сегодня':phase==='past'?'Дата прошла':'Скоро';
+ const sub=search?[d?.year||g?.dates?.[0]?.[0]?.slice(0,4),d?.country||r.country].filter(Boolean).join(' · '):(n?'Серия '+n+(total?' из '+total:''):'Дата уточняется');
+ const meta=r.net||d?.country||r.country||'';
+ const state=search?'':plan?'План эфира':r.confirmed===true?'Дата подтверждена':'По расписанию';
+ const date=home||premiereSpot?displayDate(r.date):'';
+ return `<button class="calCard ${home?'calHomeCard ':''}${premiereSpot?'calPremiereCard ':''}calPhase-${phase}${premiere&&!search?' calPremiere':''}" ${attr} ${search?'data-calendar-search="1"':''} aria-label="${esc([title,sub,date,state].filter(Boolean).join(' · '))}"><span class="calArt">${calendarPoster(r)}</span><span class="calCardCopy"><span class="calCardTop"><span class="calBadge ${(premiere||finale)&&!search?'calHighlight':''}">${badge}</span>${date?'<small class="calDateLabel">'+esc(date)+'</small>':''}</span><b>${esc(title)}</b><span class="calCardMeta"><strong>${esc(sub)}</strong>${!search&&meta?'<small>'+esc(meta)+'</small>':''}</span>${state?'<span class="calCardState '+(plan?'calPlan':r.confirmed===true?'calConfirmed':'')+'"><i aria-hidden="true"></i>'+esc(state)+'</span>':''}${!d&&g?.promo?'<small class="calCredit">Фото команды</small>':''}</span><span class="calArrow" aria-hidden="true">›</span></button>`;
 }
 function agenda(rows){
- const chunks=new Map();
+ const chunks=new Map(),now=today();
  for(const r of [...rows].sort((a,b)=>a.date.localeCompare(b.date))){if(!chunks.has(r.date))chunks.set(r.date,[]);chunks.get(r.date).push(r)}
- return [...chunks].map(([day,entries])=>`<section class="calDayGroup"><div class="calDayHead"><span class="calDayNumber">${Number(day.slice(8))}</span><div><h3>${calendarDate(day,{weekday:'long',day:'numeric',month:'long'})}</h3><small>${day===today()?'Сегодня · ':''}${calCount(entries.length)}</small></div></div><div class="calCards">${entries.map(r=>calendarCard(r)).join('')}</div></section>`).join('');
+ return [...chunks].map(([day,entries])=>`<section class="calDayGroup${day===now?' is-today':''}"><div class="calDayHead"><span class="calDayNumber">${Number(day.slice(8))}</span><div><h3>${calendarDate(day,{weekday:'long',day:'numeric',month:'long'})}</h3><small>${calCount(entries.length)}</small></div>${day===now?'<span class="calTodayTag">Сегодня</span>':''}</div><div class="calCards">${entries.map(r=>calendarCard(r)).join('')}</div></section>`).join('');
+}
+function calendarPremieres(rows,state,now=today()){
+ const limit=calendarAddDays(now,30),seen=new Set();
+ return rows.filter(r=>r.date>=now&&r.date<=limit&&calendarIsPremiere(r)&&(!state.country||r.country===state.country)&&(!state.mine||r.id&&(saved.has(r.id)||progress(movie(r.id)).state===1))).sort((a,b)=>a.date.localeCompare(b.date)||calendarName(a).localeCompare(calendarName(b),'ru')).filter(r=>{const key=r.id?'d:'+r.id:r.guide?'g:'+r.guide:calendarTitleKey(r.title);if(seen.has(key))return false;seen.add(key);return true}).slice(0,3);
+}
+function calendarPremieresSection(rows,state){
+ // The spotlight is a quick jump from the whole-week view; dates always come from the actual schedule.
+ if(state.day||state.query.trim())return '';
+ const list=calendarPremieres(rows,state);if(!list.length)return '';
+ return '<section class="calPremiereSpotlight" data-cal-spot-count="'+list.length+'"><div class="calSpotHead"><span class="calSpotIcon">'+icon('star')+'</span><div><small>В БЛИЖАЙШИЕ 30 ДНЕЙ</small><h3>Ближайшие премьеры</h3></div><span class="calSpotCount">'+list.length+'</span></div><div class="calCards">'+list.map(r=>calendarCard(r,{premiereSpot:true})).join('')+'</div></section>';
 }
 function broadcasts(mode=''){
  const now=today(),index=calendarLookup(),guide=weekly.map(r=>guideRow(r,index)).filter(x=>!x.id&&x.date>=now&&(!mode||(mode==='soon'?x.number===1:x.number!==1)));
@@ -316,34 +334,36 @@ function calendarSearchMatches(q){const search=calendarTitleKey(q);if(!search)re
 }
 function calendarFilterRows(rows,state){
  const dates=rows.filter(r=>r.date>=state.start&&r.date<=calendarAddDays(state.start,6)&&(!state.day||r.date===state.day));
- return dates.filter(r=>(!state.country||r.country===state.country)&&(!state.mine||r.id&&(saved.has(r.id)||progress(movie(r.id)).state===1))&&(!state.premiere||(r.key||'1:'+r.number)==='1:1'));
+ return dates.filter(r=>(!state.country||r.country===state.country)&&(!state.mine||r.id&&(saved.has(r.id)||progress(movie(r.id)).state===1))&&(!state.premiere||calendarIsPremiere(r)));
 }
 function calendar(d){
  if(d)return titleCalendar(d);
  const now=today();
  if(!calendarState||calendarState.today!==now)calendarState={today:now,start:calendarWeek(now),day:'',country:'',mine:false,premiere:false,query:''};
  const state=calendarState;
- show(titleBar('Календарь серий')+`<div class="calendarShell"><section class="calHero"><div><span class="calEyebrow">WIKI DORAMA · АФИША</span><h3>Твоя неделя в дорамах</h3><p>Премьеры, новые серии и финалы. Нажми на обложку, чтобы открыть дораму.</p></div><div class="calHeroDate"><span>${calendarDate(now,{weekday:'long'})}</span><strong>${Number(now.slice(8))}</strong><small>${calendarDate(now,{month:'long',year:'numeric'})}</small></div></section>
+ show(titleBar('Календарь серий')+`<div class="calendarShell"><section class="calHero"><div><span class="calEyebrow">WIKI DORAMA · АФИША</span><h3>Твоя неделя в дорамах</h3><p>Премьеры, новые серии и финалы. Выбирай день, чтобы не пропустить эфир.</p></div><div class="calHeroDate"><span>${calendarDate(now,{weekday:'long'})}</span><strong>${Number(now.slice(8))}</strong><small>${calendarDate(now,{month:'long',year:'numeric'})}</small><small id="calTodayCount" class="calHeroCount"></small></div></section>
  <div class="calTools"><label class="field calSearch">${icon('search')}<input type="search" class="calendarQuery" aria-label="Найти расписание" placeholder="Название дорамы или актёр" value="${esc(state.query)}" maxlength="100"></label><label class="calCountry">Страна<select id="calCountry" aria-label="Страна эфира"><option value="">Все страны</option>${Object.values(airNetworks).map(n=>opt(n,state.country,n)).join('')}</select></label></div>
  <div class="calFilters" role="group" aria-label="Фильтры расписания"><button class="chip" data-cal-filter="all">Все эфиры</button><button class="chip" data-cal-filter="mine" aria-pressed="${state.mine}">${icon('heart')} Мои дорамы</button><button class="chip" data-cal-filter="premiere" aria-pressed="${state.premiere}">${icon('star')} Премьеры</button></div>
  <div class="calWeekHeader"><div><small>РАСПИСАНИЕ</small><h3 id="calRange"></h3></div><div class="calWeekActions"><button class="circle" data-cal-shift="-7" aria-label="Предыдущая неделя">${icon('prev')}</button><button class="secondary" data-cal-today>Сегодня</button><button class="circle calNext" data-cal-shift="7" aria-label="Следующая неделя">${icon('prev')}</button></div></div>
  <div id="calWeek" class="calWeek" role="group" aria-label="Выбери день недели"></div>
  <div class="calWeekSecond"><button class="link" data-cal-all>Вся неделя</button><label class="calJumpDate">Перейти к дате <input id="calJump" type="date" aria-label="Перейти к дате" value="${state.day||state.start}"></label></div>
- <section id="calResults" aria-live="polite"></section><div class="calFetch"><div><b>Нужны дополнительные эфиры?</b><p>Выбери день и страну, чтобы проверить TVmaze.</p></div><button class="secondary" data-cal-fetch>Обновить эфиры</button></div><p id="calFetchStatus" class="hint" role="status"></p>${calendarSourceLinks()}</div>`);
+ <div class="calProgramme"><div id="calPremiereSpot"></div><section id="calResults" aria-live="polite"></section></div><div class="calFetch"><div><b>Нужны дополнительные эфиры?</b><p>Выбери день и страну, чтобы проверить TVmaze.</p></div><button class="secondary" data-cal-fetch>Обновить эфиры</button></div><p id="calFetchStatus" class="hint" role="status"></p>${calendarSourceLinks()}</div>`);
  const box=modal.querySelector('.calendarShell');
  function render(keepFocus=false){
   if(!box.isConnected)return;
   const rows=calendarRows(),filtered=calendarFilterRows(rows,state),dateEnd=calendarAddDays(state.start,6);
+  box.querySelector('#calTodayCount').textContent=calCount(rows.filter(r=>r.date===now).length);
   box.querySelector('#calRange').textContent=calendarDate(state.start,{day:'numeric',month:'short',...(state.start.slice(0,4)!==dateEnd.slice(0,4)?{year:'numeric'}:{})})+' – '+calendarDate(dateEnd,{day:'numeric',month:'short',year:'numeric'});
-  box.querySelector('#calWeek').innerHTML=Array.from({length:7},(_,i)=>{const date=calendarAddDays(state.start,i),n=calendarFilterRows(rows,{...state,day:date}).length;return `<button class="calDay ${date===now?'calToday':''}" data-cal-day="${date}" aria-pressed="${state.day===date}" aria-label="${displayDate(date)}, ${calCount(n)}"><span>${calendarDate(date,{weekday:'short'})}</span><strong>${Number(date.slice(8))}</strong><small>${n?'● '+n:'—'}</small></button>`}).join('');
+  box.querySelector('#calWeek').innerHTML=Array.from({length:7},(_,i)=>{const date=calendarAddDays(state.start,i),n=calendarFilterRows(rows,{...state,day:date}).length;return `<button class="calDay ${date===now?'calToday':''}" data-cal-day="${date}" aria-pressed="${state.day===date}" ${date===now?'aria-current="date"':''} aria-label="${date===now?'Сегодня, ':''}${displayDate(date)}, ${calCount(n)}"><span>${calendarDate(date,{weekday:'short'})}</span><strong>${Number(date.slice(8))}</strong><small class="calDayCount">${n?'<i aria-hidden="true"></i>'+n:'—'}</small><span class="calDayNow" aria-hidden="true">${date===now?'Сегодня':''}</span></button>`}).join('');
   box.querySelector('[data-cal-all]').setAttribute('aria-pressed',String(!state.day));
   box.querySelector('[data-cal-filter=all]').setAttribute('aria-pressed',String(!state.mine&&!state.premiere));
   box.querySelector('[data-cal-filter=mine]').setAttribute('aria-pressed',String(state.mine));
   box.querySelector('[data-cal-filter=premiere]').setAttribute('aria-pressed',String(state.premiere));
   box.querySelector('#calJump').value=state.day||state.start;
   const q=state.query.trim(),results=box.querySelector('#calResults');
+  box.querySelector('#calPremiereSpot').innerHTML=calendarPremieresSection(rows,state);
   if(q){const matches=calendarSearchMatches(q);results.innerHTML='<div class="calListTitle"><h3>Найденные дорамы</h3><span>'+matches.length+'</span></div>'+(matches.length?'<div class="calCards">'+matches.map(r=>calendarCard(r,{search:true})).join('')+'</div>':calendarEmpty('Ничего не нашлось','Попробуй оригинальное название или имя актёра.'));return}
-  results.innerHTML='<div class="calListTitle"><h3>'+(state.day?'Эфиры дня':'Эфиры недели')+'</h3><span>'+filtered.length+'</span></div>'+(filtered.length?agenda(filtered):calendarEmpty('Нет подтверждённых эфиров','Попробуй другую дату, отключи фильтры или обнови расписание из TVmaze.'));
+  results.innerHTML='<div class="calListTitle"><h3>'+(state.day?'Эфиры дня':'Эфиры недели')+'</h3><span>'+filtered.length+'</span></div>'+(filtered.length?agenda(filtered):calendarEmpty('Нет эфиров в расписании','Попробуй другую дату, отключи фильтры или обнови расписание из TVmaze.'));
  }
  box.querySelector('.calendarQuery').oninput=e=>{state.query=e.target.value;render()};
  box.querySelector('#calCountry').onchange=e=>{state.country=e.target.value;render()};

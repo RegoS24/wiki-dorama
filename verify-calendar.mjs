@@ -9,7 +9,7 @@ const rows=[
 let fetched=[{season:1,number:1,show:{name:'Drama A',type:'Scripted',externals:{imdb:'tt100002'},id:123}},{season:1,number:2,show:{name:'Unknown title',type:'Scripted',id:321}},{season:1,number:8,show:{name:'The Second Signal',type:'Scripted',id:1234}}];
 const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;');
 const base={document:{addEventListener(){}},window:{addEventListener(){}},dramas:rows,available:d=>!!d&&!d.hidden,visible:()=>rows,movie:id=>rows[id-1],saved:new Set([2]),me:{history:{}},progress:d=>({state:0}),today:()=> '2026-12-29',norm:s=>s.toLowerCase().replace(/[^\p{L}\p{N}]/gu,''),art:d=>'assets/posters/'+d.id+'.webp',esc,icon:n=>'<svg></svg>',datesOf:d=>d.schedule,guideBackup:async()=>fetched,URL,AbortSignal};
-const app=vm.runInNewContext(fs.readFileSync('public/club.js','utf8')+'\n;({calendarGuide,weekly,calendarRows,calendarWeek,calendarAddDays,findCalendarDrama,guideRow,calendarCard,calendarFilterRows,calendarFetch,calendarExtras,agenda})',base);
+const app=vm.runInNewContext(fs.readFileSync('public/club.js','utf8')+'\n;({calendarGuide,weekly,calendarRows,calendarWeek,calendarAddDays,findCalendarDrama,guideRow,calendarCard,calendarFilterRows,calendarFetch,calendarExtras,agenda,calendarPremieres,calendarPremieresSection})',base);
 assert.equal(app.calendarWeek('2027-01-01'),'2026-12-28');
 assert.equal(app.calendarAddDays('2026-12-31',1),'2027-01-01');
 assert.equal(app.findCalendarDrama(['Good Partner Season 2']),null,'do not link season 2 to season 1');
@@ -54,4 +54,29 @@ fetched=[{season:1,number:47,show:{name:'Love on the Menu',type:'Scripted',id:93
 const corrected=await app.calendarFetch('2027-01-02','KR');
 assert.equal(corrected.length,1,'known domestic schedule wins over conflicting episode number on same date');
 assert.equal(corrected[0].number,44);
+const current=app.calendarRows().find(r=>r.id===2);
+assert.match(app.calendarCard({...current,confirmed:false}),/calPhase-today calPremiere/);
+assert.match(app.calendarCard({...current,confirmed:false}),/План эфира/);
+assert.match(app.calendarCard({...current,confirmed:true}),/Дата подтверждена/);
+assert.match(app.calendarCard({...current,confirmed:false},{home:true}),/calDateLabel/);
+assert.match(app.agenda([current]),/calDayGroup is-today/);
+assert.match(app.agenda([current]),/calTodayTag/);
+const spotlightState={country:'',mine:false,day:'',query:''};
+const premieres=app.calendarPremieres([...app.calendarRows(),current],spotlightState);
+assert.ok(premieres.length<=3);
+assert.equal(premieres.filter(r=>r.id===2).length,1,'deduplicate premiere spotlight');
+assert.ok(premieres.every(r=>r.date>='2026-12-29'&&(r.key||'1:'+r.number)==='1:1'));
+assert.ok(premieres.every((r,i)=>i===0||premieres[i-1].date<=r.date));
+assert.match(app.calendarPremieresSection(app.calendarRows(),spotlightState),/Ближайшие премьеры/);
+assert.equal(app.calendarPremieresSection(app.calendarRows(),{...spotlightState,day:'2026-12-29'}),'');
+assert.equal(app.calendarPremieresSection(app.calendarRows(),{...spotlightState,query:'test'}),'');
+assert.ok(app.calendarPremieres(app.calendarRows(),{...spotlightState,country:'Китай'}).every(r=>r.country==='Китай'));
+assert.ok(app.calendarPremieres(app.calendarRows(),{...spotlightState,mine:true}).every(r=>r.id===2));
+assert.match(app.calendarCard({guide:'tempt',title:'Tempting Romance',country:'Южная Корея',source:'guide'},{search:true}),/2027/);
+const css=fs.readFileSync('public/calendar-refresh.css','utf8');
+assert.match(css,/\.calDayGroup\.is-today/);assert.match(css,/\.calPremiereSpotlight/);
+assert.match(css,/\.calArt>img\{[^}]*object-fit:contain/);
+assert.match(css,/\.calCards\{grid-template-columns:1fr/);
+assert.match(css,/prefers-reduced-motion:reduce/);
+
 console.log('OK: real release date corrections, exact title matching, clickable calendar and home covers, no duplicate rows, weekly/daily filters, guide fallback and source URLs');

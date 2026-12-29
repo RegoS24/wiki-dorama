@@ -3883,6 +3883,248 @@
       "tvmazeId": 94959,
       "id": 1983,
       "poster": "assets/posters/1983.webp"
+    },
+    {
+      "sourceKey": "tvmaze:77093",
+      "tvmazeId": 77093,
+      "imdb": "",
+      "title": "Расследователь пожаров",
+      "original": "Fire Investigator",
+      "alias": "火场追凶",
+      "native": "火场追凶",
+      "altTitles": [
+        "Huo Chang Zhui Xiong"
+      ],
+      "year": 2026,
+      "count": 20,
+      "country": "Китай",
+      "net": "Youku",
+      "networks": [
+        "Youku"
+      ],
+      "genres": [
+        "Детектив",
+        "Криминал",
+        "Драма"
+      ],
+      "plot": "Юй Тун начинает работать в службе расследования пожаров и на первом же задании сталкивается с необычной гибелью человека на озере. Вместе с молодым детективом Линь Яояо он расследует серию поджогов и загадочных возгораний. Постепенно расследование помогает ему приблизиться к тайне пожара из собственного прошлого.",
+      "cast": [
+        "Сюй Кай",
+        "Liu Yi Tie",
+        "Du Chun",
+        "Wang Zi Xuan",
+        "Wang Yi Ting"
+      ],
+      "source": "https://www.youtube.com/watch?v=NC5aEUzmb1s",
+      "posterSource": "https://www.tvmaze.com/shows/77093/fire-investigator",
+      "posterCredit": "Youku / TVmaze · официальный титульный постер",
+      "posterOriginal": "https://static.tvmaze.com/uploads/images/original_untouched/656/1641052.jpg",
+      "status": "Завершён",
+      "sources": [
+        "https://www.youtube.com/watch?v=NC5aEUzmb1s",
+        "https://www.mytvsuper.com/en/programme/cdee7adcba14476289a1_701002742/Fire-Investigator/",
+        "https://www.cpophome.com/fire-investigator-xu-kai-liu-yitie/",
+        "https://www.tvmaze.com/shows/77093/fire-investigator",
+        "https://api.tvmaze.com/shows/77093",
+        "https://api.tvmaze.com/shows/77093/episodes",
+        "https://api.tvmaze.com/shows/77093/cast",
+        "https://www.tvmaze.com/api"
+      ],
+      "id": 1984,
+      "poster": "assets/posters/1984.webp"
+    },
+    {
+      "sourceKey": "tvmaze:6939",
+      "tvmazeId": 6939,
+      "imdb": "tt3159860",
+      "title": "Кто ты? (2008)",
+      "original": "Who Are You?",
+      "alias": "누구세요?",
+      "native": "누구세요?",
+      "altTitles": [
+        "Who Is It?",
+        "Who Are You? (MBC)"
+      ],
+      "year": 2008,
+      "count": 17,
+      "country": "Южная Корея",
+      "net": "MBC",
+      "networks": [
+        "MBC"
+      ],
+      "genres": [
+        "Романтика",
+        "Комедия",
+        "Фэнтези"
+      ],
+      "plot": "Холодный и замкнутый бизнесмен Чха Сын Хё выживает после аварии. Дух недавно погибшего курьера Сон Иль Гона получает возможность на несколько часов в день вселяться в его тело, чтобы помочь оставшейся без отца дочери. Девушка мечтает рисовать комиксы и старается понять странные перемены в характере нового знакомого.",
+      "cast": [
+        "Yoon Kye Sang",
+        "Go A Ra",
+        "Kang Nam Gil",
+        "Jin Yi Han"
+      ],
+      "source": "https://content.mbc.co.kr/english/drama/08/1674731_56077.html",
+      "posterSource": "https://www.tvmaze.com/shows/6939/who-are-you",
+      "posterCredit": "MBC / TVmaze · официальный титульный постер",
+      "posterOriginal": "https://static.tvmaze.com/uploads/images/original_untouched/26/65358.jpg",
+      "status": "Завершён",
+      "sources": [
+        "https://content.mbc.co.kr/english/drama/08/1674731_56077.html",
+        "https://content.mbc.co.kr/program/drama/2604378_64284.html",
+        "https://www.koreatimes.co.kr/entertainment/shows-dramas/20080304/different-bodies-for-different-souls-in-who-are-you",
+        "https://www.tvmaze.com/shows/6939/who-are-you",
+        "https://api.tvmaze.com/shows/6939",
+        "https://api.tvmaze.com/shows/6939/episodes",
+        "https://api.tvmaze.com/shows/6939/cast",
+        "https://www.tvmaze.com/api"
+      ],
+      "id": 1985,
+      "poster": "assets/posters/1985.webp"
+    },
+    {
+      "sourceKey": "tvmaze:3733",
+      "tvmazeId": 3733,
+      "imdb": "tt1841321",
+      "title": "Таинственный сад",
+      "original": "Secret Garden",
+      "alias": "시크릿 가든",
+      "native": "시크릿 가든",
+      "altTitles": [
+        "Секретный сад"
+      ],
+      "year": 2010,
+      "count": 20,
+      "country": "Южная Корея",
+      "net": "SBS",
+      "networks": [
+        "SBS"
+      ],
+      "genres": [
+        "Романтика",
+        "Фэнтези",
+        "Комедия"
+      ],
+      "plot": "Самоуверенный руководитель универмага Ким Джу Вон знакомится со скромной каскадёршей Киль Ра Им. Их отношения осложняют различия в характерах, социальном положении и семьях. Необъяснимая перемена заставляет героев на время поменяться телами и взглянуть на жизнь друг друга по-новому.",
+      "cast": [
+        "Хён Бин",
+        "Ha Ji Won",
+        "Yoon Sang Hyun",
+        "Kim Sa Rang"
+      ],
+      "source": "https://programs.sbs.co.kr/special/sbscontentshub/about/63732",
+      "posterSource": "https://www.tvmaze.com/shows/3733/secret-garden",
+      "posterCredit": "SBS / TVmaze · официальный титульный постер",
+      "posterOriginal": "https://static.tvmaze.com/uploads/images/original_untouched/19/47635.jpg",
+      "status": "Завершён",
+      "sources": [
+        "https://programs.sbs.co.kr/special/sbscontentshub/about/63732",
+        "https://www.iq.com/album/secret-garden-2010-19rrhypzz1?lang=en_us",
+        "https://www.tvmaze.com/shows/3733/secret-garden",
+        "https://api.tvmaze.com/shows/3733",
+        "https://api.tvmaze.com/shows/3733/episodes",
+        "https://api.tvmaze.com/shows/3733/cast",
+        "https://www.tvmaze.com/api"
+      ],
+      "id": 1986,
+      "poster": "assets/posters/1986.webp"
+    },
+    {
+      "sourceKey": "tvmaze:4649",
+      "tvmazeId": 4649,
+      "imdb": "tt1935066",
+      "title": "49 дней",
+      "original": "49 Days",
+      "alias": "49일",
+      "native": "49일",
+      "altTitles": [],
+      "year": 2011,
+      "count": 20,
+      "country": "Южная Корея",
+      "net": "SBS",
+      "networks": [
+        "SBS"
+      ],
+      "genres": [
+        "Романтика",
+        "Фэнтези",
+        "Драма"
+      ],
+      "plot": "Накануне свадьбы Син Джи Хён попадает в аварию и оказывается между жизнью и смертью. Ей даётся сорок девять дней, чтобы найти людей, искренне готовых оплакать её. Временно живя в теле другой женщины, Джи Хён узнаёт правду о тех, кому раньше доверяла.",
+      "cast": [
+        "Lee Yo Won",
+        "Nam Gyu Ri",
+        "Jo Hyun Jae",
+        "Bae Soo Bin",
+        "Seo Ji Hye",
+        "Jung Il Woo"
+      ],
+      "source": "https://www.netflix.com/title/70251161?fromWatch=true",
+      "posterSource": "https://www.tvmaze.com/shows/4649/49-days",
+      "posterCredit": "SBS / TVmaze · официальный титульный постер",
+      "posterOriginal": "https://static.tvmaze.com/uploads/images/original_untouched/21/52625.jpg",
+      "status": "Завершён",
+      "sources": [
+        "https://www.netflix.com/title/70251161?fromWatch=true",
+        "https://www.tvmaze.com/shows/4649/49-days",
+        "https://www.tvmaze.com/shows/4649/49-days",
+        "https://api.tvmaze.com/shows/4649",
+        "https://api.tvmaze.com/shows/4649/episodes",
+        "https://api.tvmaze.com/shows/4649/cast",
+        "https://www.tvmaze.com/api"
+      ],
+      "actorMetadataNote": "Bae Soo Bin slug 398-bae-soo-bin correct actor via Dong Yi, The Good Witch, Graceful Friends; existing birth date 1994-07-10/Anyang is incorrect (actor born 1976; requires separate actor-data correction).",
+      "id": 1987,
+      "poster": "assets/posters/1987.webp"
+    },
+    {
+      "sourceKey": "tvmaze:3637",
+      "tvmazeId": 3637,
+      "imdb": "tt1370334",
+      "title": "Цветочки после ягодок. Корея",
+      "original": "Boys Over Flowers",
+      "alias": "꽃보다 남자",
+      "native": "꽃보다 남자",
+      "altTitles": [
+        "Мальчики краше цветов"
+      ],
+      "year": 2009,
+      "count": 25,
+      "country": "Южная Корея",
+      "net": "KBS2",
+      "networks": [
+        "KBS2"
+      ],
+      "genres": [
+        "Романтика",
+        "Молодёжный",
+        "Драма",
+        "Комедия"
+      ],
+      "plot": "Кым Чан Ди, девушка из небогатой семьи, получает возможность учиться в элитной школе Синхва. Там она сталкивается с четверкой влиятельных учеников F4 и не желает подчиняться их правилам. Особенно непростыми оказываются её отношения с лидером группы Ку Джун Пё, в которых соперничество постепенно уступает место чувствам.",
+      "cast": [
+        "Gu Hye Seon",
+        "Ли Мин Хо",
+        "Kim Hyun Joong",
+        "Kim Bum",
+        "Kim Joon"
+      ],
+      "source": "https://www.netflix.com/kr-en/title/70213130",
+      "posterSource": "https://www.tvmaze.com/shows/3637/boys-over-flowers",
+      "posterOriginal": "https://static.tvmaze.com/uploads/images/original_untouched/581/1454035.jpg",
+      "posterCredit": "KBS2 / TVmaze · официальный титульный постер",
+      "status": "Завершён",
+      "sources": [
+        "https://www.netflix.com/title/70213130?preventIntent=true",
+        "https://www.koreajoongangdaily.com/lifestyle/talk-of-the-townboys-over-flowers-star-to-debut-film-at-pifan/11674597",
+        "https://www.tvmaze.com/shows/3637/boys-over-flowers",
+        "https://api.tvmaze.com/shows/3637/episodes",
+        "https://api.tvmaze.com/shows/3637/cast",
+        "https://www.tvmaze.com/api"
+      ],
+      "networkNote": "TVmaze lists KBS1, but Korean broadcaster programme KBS2 confirmed by Korea JoongAng Daily & Korean drama source.",
+      "id": 1988,
+      "poster": "assets/posters/1988.webp"
     }
   ],
   "actors": [
@@ -4159,6 +4401,28 @@
         "https://content.mbc.co.kr/program/drama/2603135_64285.html"
       ],
       "image": "assets/actor-jungsukwon-expansion.webp"
+    },
+    {
+      "name": "Kim Joon",
+      "english": "Kim Joon",
+      "native": "김준",
+      "birth": "1984-02-03",
+      "birthplace": "Gwacheon, Gyeonggi, South Korea",
+      "country": "Южная Корея",
+      "biography": "Южнокорейский актёр и рэпер, бывший участник группы T-MAX. Получил широкую известность после роли Сон У Бина в «Цветочках после ягодок», затем снимался в телевизионных сериалах и кино.",
+      "photoSource": "https://commons.wikimedia.org/wiki/File:Kim_Joon_1984.jpg",
+      "photoOriginal": "https://upload.wikimedia.org/wikipedia/commons/c/c9/Kim_Joon_1984.jpg",
+      "author": "LGEPR / LG Electronics official Flickr",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "photoChanges": "Cropped to portrait, resized, converted to WebP; Commons Flickr license reviewed 2010-01-02.",
+      "sources": [
+        "https://cine21.com/db/person/info/?person_id=69925",
+        "https://www.viki.com/celebrities/15363pr-kim-joon?locale=ko",
+        "https://commons.wikimedia.org/wiki/Category:Kim_Joon"
+      ],
+      "birthNote": "Cine21, Viki and LG licensed Commons file concur 1984; TVmaze person metadata gives 1985 and was not used for DOB.",
+      "image": "assets/actor-kimjoon-expansion.webp"
     }
   ],
   "runs": [
@@ -5554,6 +5818,79 @@
       ],
       "source": "Netflix newsroom, CJ ENM official catalog, Nippon TV press release, publisher promotional posters via Soompi",
       "cursor": "November–December 2026 titles; verified title posters resized to WebP; continue recent series."
+    },
+    {
+      "date": "2026-12-29T21:49:29.020Z",
+      "newTitleIds": [
+        1984,
+        1985,
+        1986,
+        1987
+      ],
+      "newActors": [],
+      "skipped": [
+        "What a Boss Wants ID 1326",
+        "The Substitute ID 1481",
+        "One of a Kind Romance ID 1575",
+        "Tantara ID 1982",
+        "Happy Anding ID 1983"
+      ],
+      "pending": [
+        {
+          "title": "The Return of Iljimae",
+          "source": "https://content.mbc.co.kr/english/drama/09/1728011_56083.html",
+          "reason": "TVmaze 37343 correct 24 eps and actors resolved (Kim Min Jong · 1249 via KOFIC + existing Rules of Love); CDN only DVD cover, not broadcaster promo poster."
+        },
+        {
+          "title": "Queen of Housewives",
+          "source": "https://www.tvmaze.com/shows/33636/queen-of-housewives",
+          "reason": "Correct poster and episode count, need resolve Choi Chul Ho new actor and licensed portrait"
+        },
+        {
+          "title": "Boys over Flowers",
+          "source": "https://www.tvmaze.com/shows/3637/boys-over-flowers",
+          "reason": "Correct show 25 eps; need verified licensed Koo Hye Sun and Kim Joon photos."
+        },
+        {
+          "title": "Dream High",
+          "source": "https://www.tvmaze.com/shows/3633/dream-high",
+          "reason": "TVmaze main poster incorrectly depicts season 2; select season 1 and verify Jang Woo Young portrait."
+        },
+        {
+          "title": "Purple Dahlia",
+          "source": "https://www.tvmaze.com/shows/84919/purple-dahlia",
+          "reason": "Verified official poster and 12 episodes; pending new principal actor Vincent Wong and Zuo Xiao Qing, other cast."
+        },
+        {
+          "title": "All I Hear Is You",
+          "source": "https://www.tvmaze.com/shows/62459/all-i-hear-is-you",
+          "reason": "24 episode, official old title on poster, pending new lead Wang Xiao Chen licensed portrait."
+        },
+        {
+          "title": "Gift",
+          "source": "https://www.tvmaze.com/shows/95121/gift",
+          "reason": "Pending two new actors Cha Been/Han Si Hyun exact licensed photos."
+        }
+      ],
+      "source": "TVmaze exact show/episode/cast + official distributor credits and promotional title artwork; all posters visually reviewed; artwork caching per TVmaze API and CDN availability; no claim of CC license to images.",
+      "cursor": "2026 December China/Korea and missing 2008-2011 MBC/SBS classics."
+    },
+    {
+      "date": "2026-12-29T21:51:26.843Z",
+      "newTitleIds": [
+        1988
+      ],
+      "newActors": [
+        "Kim Joon"
+      ],
+      "skipped": [],
+      "pending": [],
+      "source": "TVmaze exact show/episode/cast + Netflix licensed distributor + Korean Cine21 reference; two independently reviewed open-licensed Commons portraits.",
+      "cursor": "Closed Boys Over Flowers Korea 2009, distinct adaptation from Thai and Japanese records.",
+      "existingActorAliasResolved": {
+        "Koo Hye Sun": "Gu Hye Seon",
+        "canonicalKey": "231-gu-hye-seon"
+      }
     }
   ]
 }

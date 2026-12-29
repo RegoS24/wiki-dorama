@@ -232,7 +232,7 @@ function voteView(d){
   }catch{message('Не удалось сохранить оценку')}
  };
 }
-const plotPublisherHosts=new Set(["about.netflix.com","bkso.baidu.com","content.mbc.co.kr","dl.hunantv.com","ent.people.com.cn","gdj.beijing.gov.cn","kbsworld.kbs.co.kr","lulb.fncent.com","news.66wz.com","news.sina.com.cn","open.tving.com","piaofang.maoyan.com","tv.apple.com","tv.sohu.com","w.mgtv.com","welcon.kocca.kr","wetv.vip","www.chinawriter.com.cn","www.disneyplus.com","www.gagaoolala.com","www.huacemedia.com","www.imdb.com","www.iq.com","www.iqiyi.com","www.mgtv.com","www.netflix.com","www.primevideo.com","www.studiodragon.net","www.tving.com","www.tvmaze.com","www.viki.com","www.youtube.com","yule.360.com","tvn.cjenm.com","www.its-new.co.kr","cf.ent.sbs.co.kr","ent.sbs.co.kr","www.soompi.com","koreandramacalendar.com","news.sbs.co.kr","www.jtbcmediacomm.co.kr"]);
+const plotPublisherHosts=new Set(["about.netflix.com","bkso.baidu.com","content.mbc.co.kr","dl.hunantv.com","ent.people.com.cn","gdj.beijing.gov.cn","kbsworld.kbs.co.kr","lulb.fncent.com","news.66wz.com","news.sina.com.cn","open.tving.com","piaofang.maoyan.com","tv.apple.com","tv.sohu.com","w.mgtv.com","welcon.kocca.kr","wetv.vip","www.chinawriter.com.cn","www.disneyplus.com","www.gagaoolala.com","www.huacemedia.com","www.imdb.com","www.iq.com","www.iqiyi.com","www.mgtv.com","www.netflix.com","www.primevideo.com","www.studiodragon.net","www.tving.com","www.tvmaze.com","www.viki.com","www.youtube.com","yule.360.com","tvn.cjenm.com","www.its-new.co.kr","cf.ent.sbs.co.kr","ent.sbs.co.kr","www.soompi.com","programs.sbs.co.kr","koreandramacalendar.com","news.sbs.co.kr","www.jtbcmediacomm.co.kr"]);
 function safePlotSource(value){
  try{const u=new URL(value);if(u.protocol!=='https:'||u.username||u.password||u.port)return false;
   if(u.hostname==='www.tvmaze.com')return /^\/shows\/\d+\//.test(u.pathname);
@@ -251,22 +251,42 @@ function movieJump(target){
  const el=modal.querySelector('#'+target);
  if(el){el.scrollIntoView({block:'start',behavior:motion.matches?'instant':'smooth'});el.focus({preventScroll:true})}
 }
-function openMovie(d,result){
- const rated=ratingIndex().get(d.id),state=airState(d),actors=castOf(d),related=suggest(d).slice(0,6);
+// An explicitly supplied editorial widescreen banner may be used here. When
+// there is no verified wide artwork, make the real poster an atmospheric
+// background, never treat a stretched portrait as a scene from the drama.
+function filmBackdrop(d){
+ const editorial=typeof prefs==='object'&&prefs?.heroes?.find(h=>h.id===d.id&&/^[a-f0-9]{64}\.webp$/.test(h.image||''));
+ return {source:editorial?mediaURL(editorial.image):coverHero(d),wide:!!editorial};
+}
+function movieDetailMarkup(d,result=false){
+ const rated=ratingIndex().get(d.id),state=airState(d),actors=castOf(d),related=suggest(d).slice(0,6),backdrop=filmBackdrop(d);
  const tags=[d.year,d.country,d.count?d.count+' '+seriesNoun(d.count):'',state?airLabels[state]:''].filter(Boolean);
- show(`<div class="film cinemaDetail" style="--tone:${tone(d)}"><div class="still cinemaBanner" style="--still:url(${coverHero(d)})"><img data-poster-id="${d.id}" decoding="async" fetchpriority="high" referrerpolicy="no-referrer" src="${esc(art(d))}" alt=""><div class="detailHeroCopy"><small class="detailKicker">${result?'Твоя дорама на вечер':'WIKI DORAMA · КАРТОЧКА ДОРАМЫ'}</small>${titleBar(d.title)}${d.original?'<p class="detailOriginal">'+esc(d.original)+'</p>':''}<div class="detailFacts">${tags.map(tag=>'<span>'+esc(tag)+'</span>').join('')}</div><p class="detailGenre">${esc(d.genre)}</p><span class="bannerRating" ${rated?'':'hidden'}>${rated?'★ '+ratingText(rated)+' · '+rated.count+' оценок':''}</span></div></div>
- <div class="detailPrimary"><button class="primary" data-film-jump="filmEpisodes">${icon('play')}${progress(d).state===1?'Продолжить просмотр':'Серии и перевод'}</button>${statusPicker()}</div>
- <div class="bar movieTools"><button class="secondary" data-list-add="${d.id}">＋ В подборку</button><button class="secondary" data-like="${d.id}"></button><button class="circle" aria-label="Поделиться" data-share="${d.id}">${icon('share')}</button>${editor?'<button class="link" data-edit="'+d.id+'">Изменить</button>':''}</div>
+ const summary=d.plotAvailable!==false?String(d.plot||'').trim().replace(/\s+/g,' '):'';
+ const sentence=summary.match(/^.{20,190}?[.!?](?=\s|$)/u)?.[0];
+ const teaser=summary.length>105?(sentence&&sentence.length<summary.length?sentence:summary.slice(0,170).replace(/\s+\S*$/,'')+'…'):'';
+ return `<div class="film cinemaDetail premiumDetail" style="--tone:${tone(d)}">
+ <div class="still cinemaBanner premiumFilmHero ${backdrop.wide?'hasWideArt':'hasPosterAtmosphere'}" style="--still:url(&quot;${esc(backdrop.source)}&quot;)">
+ <img class="detailPoster" data-poster-id="${d.id}" decoding="async" fetchpriority="high" referrerpolicy="no-referrer" src="${esc(art(d))}" alt="Постер · ${esc(d.title)}">
+ <div class="detailHeroCopy"><small class="detailKicker">${result?'Твоя дорама на вечер':'WIKI DORAMA · КИНОТЕКА'}</small>${titleBar(d.title)}${d.original?'<p class="detailOriginal">'+esc(d.original)+'</p>':''}
+ <div class="detailFacts">${tags.map(tag=>'<span>'+esc(tag)+'</span>').join('')}</div>
+ <p class="detailGenre">${esc(d.genre)}</p><span class="bannerRating" ${rated?'':'hidden'}>${rated?'★ '+ratingText(rated)+' · '+rated.count+' оценок':''}</span>
+ ${teaser?'<p class="detailTeaser" aria-hidden="true">'+esc(teaser)+'</p>':''}</div></div>
+ <div class="detailActions"><div class="detailPrimary"><button class="primary" data-film-jump="filmEpisodes">${icon('play')}${progress(d).state===1?'Продолжить просмотр':'Серии и перевод'}</button>${statusPicker()}</div>
+ <div class="bar movieTools"><button class="secondary" data-list-add="${d.id}">＋ В подборку</button><button class="secondary" data-like="${d.id}"></button><button class="circle" aria-label="Поделиться" data-share="${d.id}">${icon('share')}</button>${editor?'<button class="link" data-edit="'+d.id+'">Изменить</button>':''}</div></div>
  ${result?'<p>'+esc(d.why)+'</p><div class="links"><button class="link" data-quiz>Пройти заново</button><button class="link" data-next>Ещё вариант ›</button></div>':''}
  ${typeof trackingCard==='function'?trackingCard(d):''}
- <div class="detailJump" aria-label="Разделы дорамы">${[['filmStory','Сюжет'],['filmEpisodes','Серии'],['filmCast','Актёры'],['filmRelated','Похожие'],['filmTalk','Комментарии']].map(([id,label])=>`<button data-film-jump="${id}">${label}</button>`).join('')}</div>
- <section class="detailSection" id="filmStory" tabindex="-1">${plotView(d)}<div class="detailVote"><h3>Твоя оценка</h3><div class="bar" id="stars"></div></div>
- <div class="bar refs">${officialLinks(d)}</div></section>
+ <div role="navigation" class="detailJump" aria-label="Разделы дорамы">${[['filmStory','Сюжет'],['filmEpisodes','Серии'],['filmCast','Актёры'],['filmRelated','Похожие'],['filmTalk','Комментарии']].map(([id,label])=>`<button data-film-jump="${id}">${label}</button>`).join('')}</div>
+ <section class="detailSection detailStory" id="filmStory" tabindex="-1">${plotView(d)}
+ <aside class="detailStorySide"><div class="detailVote"><h3>Твоя оценка</h3><div class="bar" id="stars"></div></div><div class="bar refs">${officialLinks(d)}</div></aside></section>
  <div class="playerBox detailSection" id="filmEpisodes" tabindex="-1"><h3>Серии и перевод</h3>${d.count?'<small>Серий по каталогу · '+d.count+'</small>':''}<section id="series"></section>
  ${d.viki?'<small>На Viki доступность и языки зависят от региона.</small>':''}</div>
  <section class="detailSection" id="filmCast" tabindex="-1"><h3>В ролях <span>${actors.length||''}</span></h3>${actors.length?'<div class="detailCast">'+actors.map(actorChip).join('')+'</div>':'<p class="hint">Актёрский состав пока не добавлен.</p>'}</section>
  <section class="detailSection" id="filmRelated" tabindex="-1"><h3>Похожие дорамы</h3><p class="hint">По жанрам, стране и актёрскому составу.</p>${related.length?rail(related):'<p class="hint">Похожих дорам пока нет.</p>'}</section>
- <section class="detailSection" id="filmTalk" tabindex="-1"><h3>Комментарии</h3><section id="reviews">Загрузка…</section></section></div>`);
+ <section class="detailSection" id="filmTalk" tabindex="-1"><h3>Комментарии</h3><section id="reviews">Загрузка…</section></section></div>`;
+}
+function openMovie(d,result){
+ const state=airState(d);
+ show(movieDetailMarkup(d,result));
  modal.dataset.titleId=d.id;refreshHearts();voteView(d);reviews(d);loadEpisodes(d);quest('open');
  bindStatusPicker(d);
  if(typeof refreshTracking==='function'&&state==='live')refreshTracking().catch(()=>{});
@@ -299,10 +319,7 @@ async function actorRating(n,root){
  try{draw(await rpc('actor.rating',{actorKey:key}))}catch{if(root.isConnected)root.textContent='Не удалось загрузить оценку.'}
  root.onclick=async e=>{const b=e.target.closest('[data-actor-stars]');if(!b||!account||busy)return;busy=true;try{draw(await rpc('actor.rate',{actorKey:key,stars:+b.dataset.actorStars}));message('Оценка сохранена')}catch(err){message(err.message)}finally{busy=false}};
 }
-async function actorPage(n){
- const list=visible().filter(d=>castOf(d).some(x=>personKey(x)===personKey(n))),pic=photoFor(n);
- const [name,,slug,birth,localName,place]=actorIndex.get(n)||[];
- list.sort((a,b)=>a.year-b.year);
+function actorDetailMarkup(n,list,pic,birth,localName,place,name,slug){
  const intro=[name!==n?name||actorArticles.get(n):'',localName].filter(Boolean).join(' · ');
  const geography=uniq(list.map(d=>d.country)).join(', ');
  const first=list[0],last=list.at(-1);
@@ -311,12 +328,29 @@ async function actorPage(n){
  const [peer,times]=[...appearances].sort((a,b)=>b[1]-a[1])[0]||[];
  const expansionBio=typeof expansionActors==='undefined'?null:expansionActors.find(a=>a.name===n);
  const bio=expansionBio?esc(expansionBio.biography):first?`${esc(n)} — в актёрском составе ${list.length>1?'сериалов':'сериала'} «${esc(first.title)}» (${first.year})${list.length>1?' и «'+esc(last.title)+'» ('+last.year+')':''}. ${times>1?'Совместных работ с '+esc(peer)+' в каталоге — '+times+'. ':''}Производство · ${esc(geography)}.`:'';
- show(`<section class="actorCard"><div class="portrait">${pic?'<img data-actor="'+esc(n)+'" alt="" decoding="async" referrerpolicy="no-referrer" src="'+esc(pic)+'">':''}${pic&&portraitCredit(n,pic)?'<a class="link" data-wiki-photo-credit href="'+esc(portraitCredit(n,pic).link)+'" target="_blank" rel="noopener noreferrer">'+esc(portraitCredit(n,pic).label||'Источник фото ↗')+'</a>'+(portraitCredit(n,pic).license?'<a class="link" href="'+esc(portraitCredit(n,pic).license)+'" target="_blank" rel="noopener noreferrer">Лицензия фото</a>':''):''}</div><div>${titleBar(n)}<button class="link" data-fav-actor="${esc(n)}">${actorLike(n)}</button><br><small>${esc(intro)}</small>
- ${birth?'<p>Дата рождения · '+esc(new Date(birth).toLocaleDateString('ru-RU',{timeZone:'UTC',dateStyle:'long'}))+'</p>':''}
- ${place?'<small>Место рождения · '+esc(place)+'</small>':''}
- <p class="bio">${bio}</p>${slug?'<a class="link" target="_blank" rel="noopener noreferrer" href="https://mydramalist.com/people/'+esc(slug)+'">Профиль на MyDramaList ↗</a>':''}</div></section>
- <section class="actorDiscussionPanel"><div id="actorRating" class="actorRatingCard" aria-live="polite">Загрузка оценок…</div><h3>Комментарии</h3><section id="actorComments"></section></section>
- <h3>Фильмография · ${list.length}</h3>${list.reverse().map(d=>smallPick(d)).join('')}`);
+ const date=birth&&Number.isFinite(Date.parse(birth))?new Date(birth).toLocaleDateString('ru-RU',{timeZone:'UTC',dateStyle:'long'}):'';
+ const credit=pic?portraitCredit(n,pic):null;
+ const facts=[['Работы в каталоге',list.length],['Годы работ',first?(first.year===last.year?first.year:first.year+'–'+last.year):''],['Страны',geography],['Дата рождения',date],['Место рождения',place]].filter(([,v])=>v!==''&&v!==undefined&&v!==null);
+ const score=ratingIndex();
+ const ordered=[...list].reverse();
+ return `<article class="actorDetail premiumDetail">
+ <section class="actorCard"><div class="actorHero"><div class="portrait">${pic?'<img data-actor="'+esc(n)+'" alt="'+esc(n)+'" decoding="async" fetchpriority="high" referrerpolicy="no-referrer" src="'+esc(pic)+'">':'<div class="actorPortraitEmpty" aria-label="Фото пока недоступно">'+esc(n.slice(0,1))+'</div>'}
+ ${credit?'<div class="actorPortraitCredits"><a class="link" data-wiki-photo-credit href="'+esc(credit.link)+'" target="_blank" rel="noopener noreferrer">'+esc(credit.label||'Источник фото ↗')+'</a>'+(credit.license?'<a class="link" href="'+esc(credit.license)+'" target="_blank" rel="noopener noreferrer">Лицензия фото</a>':'')+'</div>':''}</div>
+ <div class="actorCopy"><small class="actorKicker">WIKI DORAMA · АКТЁР</small>${titleBar(n)}${intro?'<p class="actorOriginal">'+esc(intro)+'</p>':''}</div>
+ <dl class="actorFacts">${facts.map(([label,value])=>'<div><dt>'+esc(label)+'</dt><dd>'+esc(value)+'</dd></div>').join('')}</dl>
+ <button class="secondary actorFavorite" data-fav-actor="${esc(n)}">${actorLike(n)}</button></div>
+ <div class="actorBio"><h3>Биография</h3><p class="bio">${bio||'Подтверждённая биография пока не добавлена.'}</p>${slug?'<a class="link" target="_blank" rel="noopener noreferrer" href="https://mydramalist.com/people/'+esc(slug)+'">Профиль на MyDramaList ↗</a>':''}</div></section>
+ <section class="actorRatingArea"><div id="actorRating" class="actorRatingCard" aria-live="polite">Загрузка оценок…</div></section>
+ <section class="actorWorks"><div class="actorSectionHead"><h3>Фильмография <span>${list.length}</span></h3><small>Сначала новые работы</small></div>
+ ${ordered.length?'<div class="grid dramaGrid actorFilmGrid">'+ordered.map((d,i)=>dramaCard(d,{score,eager:i<4})).join('')+'</div>':'<p class="hint">В каталоге пока нет работ этого актёра.</p>'}</section>
+ <section class="actorDiscussionPanel"><h3>Комментарии</h3><section id="actorComments"></section></section>
+ </article>`;
+}
+async function actorPage(n){
+ const list=visible().filter(d=>castOf(d).some(x=>personKey(x)===personKey(n))),pic=photoFor(n);
+ const [name,,slug,birth,localName,place]=actorIndex.get(n)||[];
+ list.sort((a,b)=>a.year-b.year||a.id-b.id);
+ show(actorDetailMarkup(n,list,pic,birth,localName,place,name,slug));
  refreshHearts();actorRating(n,$('#actorRating'));reviews(null,'comment',n);
  moreAbout(n,list,$('.actorCard'),pic,birth);
 }

@@ -148,3 +148,64 @@ dialog:has(.vikiChat){padding:0;overflow:hidden}
 .batch{margin:0 0 16px}
 .newHeading button{white-space:nowrap}
 @media(max-width:365px){.newHeading h2{font-size:1.04rem}}
+
+/* Home hero: a quiet widescreen composition from the same real artwork.
+   Portraits keep their aspect ratio; only their soft-focus backdrop is cropped.
+   A genuine panoramic cover retains a full-bleed treatment. */
+html[data-theme] .hero.heroCinema{overflow:hidden;isolation:isolate;border-radius:24px;background:#082820;box-shadow:0 12px 32px var(--shadow)}
+html[data-theme] .hero.heroCinema .slide{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);align-items:center;gap:clamp(16px,3vw,54px);padding:clamp(27px,4.2vw,64px) 5.2% 72px;min-height:clamp(440px,36vw,535px);isolation:isolate;overflow:hidden;text-align:left;background:#082820}
+/* The original image arrives once through v93's loader. The backdrop references
+   that loaded URL instead of pre-requesting hidden slide artwork via CSS. */
+html[data-theme] .hero.heroCinema .heroPoster:after{content:'';position:absolute;inset:-28px;z-index:-3;background:var(--hero-image,none) center 42%/cover no-repeat;filter:blur(19px) saturate(.72);transform:scale(1.05);opacity:.73;pointer-events:none}
+html[data-theme] .hero.heroCinema .heroPoster:before{content:'';position:absolute;inset:0;z-index:-2;background:radial-gradient(ellipse at 86% 22%,#F2C5822B,transparent 58%),linear-gradient(90deg,#051F1CF5 0%,#082A23DF 35%,#102E25A6 59%,#0B281F4D 100%),linear-gradient(0deg,#061E1BD6 0%,transparent 42%);pointer-events:none}
+html[data-theme] .hero.heroCinema .heroPoster .keyArt{position:relative;inset:auto;grid-column:2;grid-row:1;justify-self:center;align-self:center;display:block;width:auto;max-width:100%;height:clamp(260px,28vw,406px);max-height:100%;object-fit:contain;object-position:center;aspect-ratio:auto;z-index:0;border-radius:10px;box-shadow:0 22px 48px #00140C80;filter:none;background:transparent}
+html[data-theme] .hero.heroCinema .heroLandscape .keyArt{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:77% center;z-index:-3;border-radius:0;box-shadow:none;background:transparent}
+html[data-theme] .hero.heroCinema .heroLandscape:before{content:'';position:absolute;inset:0;z-index:-2;background:radial-gradient(ellipse at 89% 19%,#F2C5821F,transparent 55%),linear-gradient(90deg,#051F1CF5,#082A23D4 31%,#082A2361 56%,transparent 80%),linear-gradient(0deg,#061E1BC5 0%,transparent 38%);pointer-events:none}
+html[data-theme] .hero.heroCinema .slideCopy{width:100%;max-width:570px;min-width:0;grid-column:1;grid-row:1;z-index:1;align-self:center}
+html[data-theme] .hero.heroCinema .slide h1{font-size:clamp(35px,4.6vw,67px);line-height:1.04;letter-spacing:-.045em;overflow-wrap:anywhere;text-wrap:balance;color:#FFFBEE;text-shadow:0 1px 15px #041F1B40}
+html[data-theme] .hero.heroCinema .slide h1.longTitle{font-size:clamp(27px,3.55vw,48px);line-height:1.1}
+html[data-theme] .hero.heroCinema .tag{font-size:10px;letter-spacing:.13em;margin-bottom:12px;background:none;border:0;box-shadow:none}
+html[data-theme] .hero.heroCinema .filmFacts{margin-top:13px;font-size:clamp(12px,1.08vw,15px);line-height:1.45;gap:4px 9px}
+html[data-theme] .hero.heroCinema .slide p{font-size:clamp(13px,1.15vw,17px);max-width:53ch;line-height:1.58;margin:12px 0 23px;color:var(--media-muted)}
+html[data-theme] .hero.heroCinema .controls{right:3.1%;bottom:16px;gap:6px;backdrop-filter:none}
+html[data-theme] .hero.heroCinema .controls [data-index]{width:clamp(45px,4.2vw,62px);height:clamp(27px,2.7vw,39px);border-radius:8px;opacity:.62;box-shadow:none}
+html[data-theme] .hero.heroCinema .controls [data-index][aria-pressed=true]{opacity:1;transform:none}
+html[data-theme] .hero.heroCinema .controls [data-index]:hover{opacity:1;transform:translateY(-1px)}
+html[data-theme] .hero.heroCinema .frost{right:3.1%;top:16px;box-shadow:none}
+html[data-theme] body:not(.no-event) .hero.heroCinema .flakes{opacity:.42}
+html[data-theme] body:not(.no-event) .hero.heroCinema .flakes i:nth-child(4n){width:8px!important;height:8px;filter:none}
+/* Seasonal greeting is a small warm-lit introduction, not a second loud hero. */
+html[data-theme] .heroHomeGreeting.newYearWelcome{min-height:84px;gap:14px;padding:12px clamp(18px,4.8vw,64px) 12px clamp(80px,11vw,155px);background:radial-gradient(ellipse at 7% 0%,#FFDA8F29,transparent 54%),linear-gradient(105deg,#163E31,#204537 64%,#3F3528);border:1px solid #DABB7460;border-radius:18px;box-shadow:none;color:#FFF7E4}
+html[data-theme] .heroHomeGreeting.newYearWelcome:before{opacity:.60;width:clamp(80px,13vw,184px);left:-10px}
+html[data-theme] .heroHomeGreeting.newYearWelcome:after{display:none}
+html[data-theme] .heroHomeGreeting .newYearMessage strong{font-size:clamp(20px,2.1vw,30px);color:inherit}
+html[data-theme] .heroHomeGreeting .newYearMessage small{color:#E9DFCA}
+html[data-theme] .heroHomeGreeting .newYearEyebrow{color:#FFE0A0;letter-spacing:.11em}
+html[data-theme=light] .heroHomeGreeting.newYearWelcome{background:radial-gradient(ellipse at 7% 0%,#E6C16B45,transparent 54%),linear-gradient(105deg,#F0E7D1,#FAF5E9 64%,#EBD9C0);color:#163E31;border-color:#BEA670}
+html[data-theme=light] .heroHomeGreeting .newYearMessage small{color:#4C6356}
+html[data-theme=light] .heroHomeGreeting .newYearEyebrow{color:#805924}
+@media(max-width:1000px){html[data-theme] .hero.heroCinema .slide{padding-bottom:66px;min-height:390px;gap:22px}html[data-theme] .hero.heroCinema .slide h1{font-size:clamp(32px,4.6vw,49px)}html[data-theme] .hero.heroCinema .slide h1.longTitle{font-size:clamp(26px,3.35vw,37px)}}
+@media(max-width:690px){
+ html[data-theme] .hero.heroCinema{border-radius:19px}
+ html[data-theme] .hero.heroCinema .slide{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:10px;align-items:start;padding:17px 5% 57px;min-height:0}
+ html[data-theme] .hero.heroCinema .heroPoster .keyArt{grid-column:1;grid-row:1;width:auto;height:clamp(183px,60vw,270px);max-width:90%;max-height:none;object-fit:contain;justify-self:center;align-self:start;border-radius:8px;box-shadow:0 12px 22px #00140C70}
+ html[data-theme] .hero.heroCinema .heroPoster:after{inset:-20px;filter:blur(15px);opacity:.57}
+ html[data-theme] .hero.heroCinema .heroPoster:before{background:radial-gradient(ellipse at 70% 9%,#F2C58229, transparent 56%),linear-gradient(180deg,#082A2359 0%,#082A238C 45%,#051F1CF5 72%,#051F1C 100%)}
+ html[data-theme] .hero.heroCinema .slideCopy{grid-column:1;grid-row:2;align-self:end;width:100%;max-width:none}
+ html[data-theme] .hero.heroCinema .slide h1{font-size:clamp(28px,7vw,42px);line-height:1.07}
+ html[data-theme] .hero.heroCinema .slide h1.longTitle{font-size:clamp(22px,5.6vw,31px);line-height:1.1}
+ html[data-theme] .hero.heroCinema .tag{font-size:9px;margin-bottom:7px}
+ html[data-theme] .hero.heroCinema .filmFacts{font-size:11px;gap:3px 7px;margin-top:8px}
+ html[data-theme] .hero.heroCinema .slide p{font-size:13px;line-height:1.46;-webkit-line-clamp:2;margin:8px 0 15px}
+ html[data-theme] .hero.heroCinema .heroLandscape{grid-template-rows:clamp(168px,44vw,245px) minmax(0,1fr);min-height:clamp(407px,105vw,520px)}
+ html[data-theme] .hero.heroCinema .heroLandscape .keyArt{height:68%;object-position:82% 32%;width:100%;max-width:none}
+ html[data-theme] .hero.heroCinema .heroLandscape:before{background:linear-gradient(180deg,#082A2333 0%,transparent 37%,#051F1CD9 59%,#051F1C 80%)}
+ html[data-theme] .hero.heroCinema .controls{inset:auto auto 8px 5%;gap:3px;transform:none}
+ html[data-theme] .hero.heroCinema .controls [data-index]{width:24px;height:40px;border:0;opacity:1}
+ html[data-theme] .hero.heroCinema .frost{right:13px;top:13px}
+ html[data-theme] .heroHomeGreeting.newYearWelcome{min-height:72px;padding:10px 11px 10px clamp(48px,16vw,76px);gap:7px;border-radius:15px;margin-top:8px;margin-bottom:10px}
+ html[data-theme] .heroHomeGreeting.newYearWelcome:before{width:100px;left:-42px;opacity:.48}
+ html[data-theme] .heroHomeGreeting .newYearMessage strong{font-size:clamp(17px,4.6vw,23px)}
+ html[data-theme] .heroHomeGreeting .newYearMessage small{font-size:11px}
+ html[data-theme] .heroHomeGreeting .newYearEyebrow{font-size:8px}
+}

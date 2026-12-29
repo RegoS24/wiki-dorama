@@ -288,6 +288,7 @@ function toolsRow(){
  <div class="bar airTabs">${airTabs()}</div><div id="chosen"></div><div class="resultbar"><strong id="count" role="status"></strong><label class="sort">${icon('sort')}<select id="sort" aria-label="Сортировка">${[['default','По умолчанию'],['new','Сначала новые'],['old','Сначала старые'],['rating','По рейтингу зрителей'],['az','От А до Я'],['za','От Я до А']].map(([k,t])=>'<option value="'+k+'" '+(f.sort===k?'selected':'')+'>'+t+'</option>').join('')}</select></label></div>`;
 }
 const offsets={};
+let routeMotion;
 const profileRoutes=['overview','library','rewards','appearance','settings'];
 let profileSection='overview';
 const profileRoute=section=>section==='overview'?'profile':'profile-'+section;
@@ -322,6 +323,11 @@ function navigate(where,historyMove=false){
   $('#sort').onchange=e=>{searchState().sort=e.target.value;drawList()};
  }
  drawList();
+ // Only genuine navigation receives a short compositor-only fade. Catalogue
+ // filter/sync updates and the first paint never replay an entrance animation.
+ if(old!==routeKey()&&!startupHydrating&&!motion.matches&&typeof main.animate==='function'){
+  routeMotion?.cancel();routeMotion=main.animate([{opacity:.94},{opacity:1}],{duration:210,easing:'cubic-bezier(.2,.8,.2,1)'});
+ }
  const top=where==='search'||where==='latest'||old===routeKey()?0:offsets[routeKey()]||0;
  window.scrollTo(0,top);
  if(where==='search')$('#lookup').focus();

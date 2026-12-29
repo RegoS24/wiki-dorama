@@ -54,3 +54,6 @@ html[data-theme] .hero .primary,html[data-theme] #member,html[data-theme] .movie
 @media(prefers-reduced-motion:reduce){
  html[data-theme] :is(.poster,.rail button,.primary,.secondary,.dashShortcut):is(:hover,:active){transform:none}
 }
+
+/* Route navigation alone animates; replacing results never flashes the catalogue. */
+html[data-theme] #main>section{animation:none}

@@ -111,7 +111,7 @@ actorIndex.set("Jung Min Ah",["Jung Min Ah","B1ey6_5s.jpg","2910-jung-min-ah"]);
 actorIndex.set("Kwon Hwa Woon",["Kwon Hwa Woon","QQKnQ_5s.jpg","8951-kwon-shi-hyun"]);
 actorIndex.set("Ko Kyu Pil",["Ko Kyu Pil","Lw8q2x_5s.jpg","10173-go-kyu-pil"]);
 actorIndex.set("Lee Joo Young · 17954",["Lee Joo Young","XdEmQn_5s.jpg","17954-lee-joo-young","1992-02-14","이주영",""]);
-actorIndex.set("Gu Hye Seon",["Gu Hye Seon","EoYx5_5s.jpg","231-gu-hye-seon"]);
+actorIndex.set("Gu Hye Seon",["Gu Hye Seon","EoYx5_5s.jpg","231-gu-hye-seon","1984-11-09","구혜선","Incheon, South Korea"]);
 actorIndex.set("Ryan Cheng",["Ryan Cheng","yWDn53_5s.jpg","68393-cheng-lei"]);
 actorIndex.set("Zhang Kang Le",["Zhang Kang Le","LwVY3L_5s.jpg","56441-zhang-kang-le"]);
 actorIndex.set("Bai Shu",["Bai Shu","x4goDE_5s.jpg","13350-bai-shu"]);

@@ -45,14 +45,14 @@ function holidayHome(){
   if(data){paused=data.paused??paused;snow=data.snow??snow;quests.forEach(([k])=>{if(data.earned?.includes(k))earned.add(k)})}
  }catch{}
  
- const greeting=festival()?`<aside class="newYearWelcome" aria-label="Новогоднее оформление">
+ const greeting=festival()?`<aside class="newYearWelcome heroHomeGreeting" aria-label="Новогоднее оформление">
  <div class="newYearMessage"><span class="newYearEyebrow">✦ &nbsp; Зимние каникулы</span><strong>Новогодняя сказка</strong><small>Уютные вечера и любимые дорамы</small></div>
  <button class="newYearFestival" data-tree><span aria-hidden="true">❄</span> Зимний фестиваль <span aria-hidden="true">›</span></button>
  </aside>`:'';
- return greeting+`<section class="hero" aria-roledescription="карусель" aria-label="Рекомендуем">
+ return greeting+`<section class="hero heroCinema" aria-roledescription="карусель" aria-label="Рекомендуем">
  ${cards.map(([img,line,accent,desc,action,attr,id],i)=>{
  const d=movie(id),blurb=d?.plotAvailable===false?'Описание сюжета пока отсутствует.':d?.plot||(id?'':'Вики выберет историю под твоё настроение. Ответь на четыре коротких вопроса.');
- return `<div class="slide" aria-hidden="${i!==current}" ${i!==current?'inert':''}>
+ return `<div class="slide ${d?'heroPoster':'heroLandscape'}" aria-hidden="${i!==current}" ${i!==current?'inert':''}>
  <img class="keyArt" alt="" decoding="async" referrerpolicy="no-referrer" ${d?'data-poster-id="'+d.id+'"':''} fetchpriority="${i===current?'high':'low'}" ${i===current?'src':'data-hero-src'}="${esc(img)}">
  <div class="slideCopy">
  <small class="tag">${icon('glint')}${d?(festival()?'Зимний выбор':'В центре внимания'):'Выбор Вики'}</small>
@@ -62,7 +62,7 @@ function holidayHome(){
  <div class="bar"><button class="primary" ${attr}>${icon(!id?'glint':d?.videos?.length?'play':'info')}${id&&!d?.videos?.length?'Подробнее':action}</button>
  ${d?`<button class="glass favHero" data-like="${d.id}">${icon('heart')}</button>`:'<button class="glass" data-lucky>Мне повезёт</button>'}</div>
  </div></div>`}).join('')}
- <div class="flakes" aria-hidden="true" ${snow?'':'hidden'}>${Array.from({length:25},(_,i)=>`<i style="left:${i*37%100}%;width:${i%4+2}px;animation-duration:${6+i%7}s;animation-delay:-${(i*5.79)%13}s"></i>`).join('')}</div>
+ <div class="flakes" aria-hidden="true" ${snow?'':'hidden'}>${Array.from({length:12},(_,i)=>`<i style="left:${i*37%100}%;width:${i%3+2}px;animation-duration:${6+i%7}s;animation-delay:-${(i*5.79)%13}s"></i>`).join('')}</div>
  <button class="frost" data-snow aria-label="Снег" title="Включить или выключить снег" aria-pressed="${snow}">${icon('snow')}</button>
  <div class="controls"><button data-move="-1" aria-label="Предыдущая карточка">${icon('prev')}</button>
  ${cards.map((c,i)=>`<button data-index="${i}" aria-label="${c[1]} ${c[2]}" aria-pressed="${current===i}"><picture><source media="(min-width:691px)" srcset="${esc(c[0])}"><img alt="" decoding="async" fetchpriority="low"></picture></button>`).join('')}
@@ -81,6 +81,22 @@ function winterHeading(){
 }
 // Only the active slide is fetched eagerly on mobile; prepare the next one
 // after the initial paint so carousel artwork cannot compete with the visible hero.
+// Preserve the actual artwork: never stretch a portrait over the landscape hero.
+// Derive the background from the exact same successfully loaded source. A custom
+// wide cover remains a full-width image, whereas a poster is shown in its entirety.
+function paintHeroArtwork(slide,img){
+ if(!slide||!img?.naturalWidth||!img.naturalHeight)return;
+ const panoramic=img.naturalWidth/img.naturalHeight>=1.35;
+ slide.classList.toggle('heroLandscape',panoramic);
+ slide.classList.toggle('heroPoster',!panoramic);
+ const source=img.currentSrc||img.src;
+ if(source)slide.style.setProperty('--hero-image',`url(${JSON.stringify(source)})`);
+}
+function bindHeroArtwork(slide){
+ const img=slide?.querySelector('.keyArt');if(!img)return;
+ img.addEventListener('load',()=>paintHeroArtwork(slide,img));
+ if(img.complete&&img.naturalWidth)paintHeroArtwork(slide,img);
+}
 function loadHeroArt(slide,priority='high'){
  const img=slide?.querySelector('.keyArt');
  if(!img)return;
@@ -128,7 +144,7 @@ function mountHoliday(){
   el.previousElementSibling.textContent=now.getUTCMonth()===0?now.getUTCFullYear():'До Нового года';
  }
  tick();clockTimer=setInterval(tick,1000);updateTree();playButton();schedule();
- const hero=$('.hero');let touch;
+ const hero=$('.hero');hero.querySelectorAll('.slide').forEach(bindHeroArtwork);let touch;
  hero.ontouchstart=e=>{touch=e.touches.length===1?e.touches[0]:null};
  hero.ontouchend=e=>{
   if(!touch)return;
