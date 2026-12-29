@@ -12,7 +12,7 @@ const ratings=[{title:1,average:4.7,n:12},{title:2,average:4.7,n:4},{title:3,ave
 const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;');
 const context={document:{addEventListener(){}},window:{addEventListener(){}},dramas,additions:[],ratings,
  saved:new Set([1]),me:{history:{1:{state:1,season:1,episode:2,time:132,stamp:1}},genres:['Фэнтези'],stars:[],finished:['1/1/1']},account:{},personalMode:()=>false,visible:()=>dramas,available:d=>!!d&&!d.hidden,movie:id=>dramas[id-1],datesOf:d=>d.schedule,art:d=>'assets/'+d.id+'.webp',esc,escapeText:esc,icon:k=>'<svg></svg>',displayDate:d=>d,epText:k=>'Серия '+k.split(':')[1],airLabels:{},moods:{}};
-const app=runInNewContext(js('discover')+'\n'+js('cinema')+'\n;({ratingIndex,filterTitles,baseState,badges,posters,suggest,upcomingRows,continueWatching,episodeGrid})',context),serialize=input=>JSON.parse(JSON.stringify(input));
+const app=runInNewContext(js('discover')+'\n'+js('cinema')+'\n;({ratingIndex,filterTitles,baseState,badges,posters,rail,dramaCard,suggest,upcomingRows,continueWatching,episodeGrid})',context),serialize=input=>JSON.parse(JSON.stringify(input));
 const filter=f=>Array.from(app.filterTitles({...app.baseState(),...f},dramas,new Set([1])),d=>d.id);
 assert.deepEqual(filter({rating:'4.5',sort:'rating'}),[1,2]);
 assert.deepEqual(filter({sort:'rating'}),[1,2,3,4]);
@@ -23,6 +23,22 @@ assert.equal(app.ratingIndex().has(4),false);
 assert.match(app.badges({...app.baseState(),rating:'4.5'})[0],/4,5/);
 assert.match(app.posters([dramas[0]]),/catalogRating/);
 assert.doesNotMatch(app.posters([dramas[3]]),/catalogRating/);
+const rendered=app.dramaCard(dramas[0],{score:app.ratingIndex(),eager:true,priority:true});
+assert.ok(app.posters([dramas[0]]).includes(rendered));
+const shelf=app.rail([dramas[0]]),ranked=app.rail([dramas[0]],d=>d.country,true);
+for(const markup of [rendered,shelf,ranked]){
+ assert.match(markup,/class="dramaCard/);
+ assert.match(markup,/class="poster" data-open="1"/);
+ assert.match(markup,/class="dramaArt"/);
+ assert.match(markup,/class="catalogRating" aria-label="Рейтинг/);
+ assert.match(markup,/data-like="1" aria-pressed="true"/);
+ assert.match(markup,/data-poster-id="1"/);
+}
+assert.match(ranked,/class="dramaRank" aria-label="Место 1"/);
+assert.doesNotMatch(shelf,/class="dramaRank"/);
+assert.match(app.rail([dramas[3]]),/data-like="4" aria-pressed="false"/);
+assert.doesNotMatch(app.rail([dramas[3]]),/catalogRating/);
+
 assert.equal(app.suggest()[0].id,2);
 assert.equal(app.suggest(dramas[0])[0].id,2);
 assert.deepEqual(serialize(app.upcomingRows(dramas,'2027-01-01',7)),[{date:'2027-01-03',key:'1:1',id:2},{date:'2027-01-05',key:'1:2',id:1}]);

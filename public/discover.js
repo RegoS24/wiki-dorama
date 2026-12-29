@@ -151,9 +151,14 @@ function sourceTitles(){
  if(page==='favorites')return [...saved].reverse().map(id=>dramas[id-1]);
  return dramas;
 }
+// A single cover card for catalogue, recommendations, collections and related titles.
+function dramaCard(d,{subtitle=d.year+' · '+d.genre,rank=0,eager=false,priority=false,score}={}){
+ const rating=score?.get(d.id),liked=saved.has(d.id);
+ return `<article class="dramaCard${rank?' hasRank':''}"><button class="poster" data-open="${d.id}"><span class="dramaArt"><img src="${esc(art(d))}" alt="" data-poster-id="${d.id}" decoding="async" referrerpolicy="no-referrer" loading="${eager?'eager':'lazy'}" fetchpriority="${priority?'high':'auto'}">${rank?'<strong class="dramaRank" aria-label="Место '+rank+'">'+rank+'</strong>':''}${d.videos?.length?'<em class="dramaEpisodes">▶ '+d.videos.length+'</em>':''}${rating?'<i class="catalogRating" aria-label="Рейтинг '+ratingText(rating)+'">★ '+rating.average.toLocaleString('ru-RU',{maximumFractionDigits:1})+'</i>':''}</span><b>${escapeText(d.title)}</b><small>${esc(subtitle)}</small></button><button class="like circle dramaFavorite" data-like="${d.id}" aria-pressed="${liked}" aria-label="${esc((liked?'Убрать из избранного. ':'В избранное. ')+d.title)}">${icon('heart')}</button></article>`;
+}
 function posters(items){
  const score=ratingIndex();
- return '<div class="grid">'+items.filter(available).map((d,i)=>`<article><button class="poster" data-open="${d.id}"><span><img src="${esc(art(d))}" alt="" data-poster-id="${d.id}" decoding="async" referrerpolicy="no-referrer" loading="${i<6?'eager':'lazy'}" fetchpriority="${i<2?'high':'auto'}">${d.videos?.length?'<em>▶ '+d.videos.length+'</em>':''}${score.has(d.id)?'<i class="catalogRating" aria-label="Рейтинг '+ratingText(score.get(d.id))+'">★ '+score.get(d.id).average.toLocaleString('ru-RU',{maximumFractionDigits:1})+'</i>':''}</span><b>${escapeText(d.title)}</b><small>${d.year} · ${esc(d.genre)}</small></button><button class="like circle" data-like="${d.id}">${icon('heart')}</button></article>`).join('')+'</div>';
+ return '<div class="grid dramaGrid">'+items.filter(available).map((d,i)=>dramaCard(d,{score,eager:i<6,priority:i<2})).join('')+'</div>';
 }
 function shelves(list){
  return '<div class="shelves">'+list.map(c=>{const coverIds=(c.coverIds||c.ids).filter(id=>c.ids.includes(id));return `<button data-set="${c.key}" class="shelf" aria-label="${esc(c.title+' · '+labelCount(c.ids.length)+' · '+c.desc)}" style="--shade:${c.color}"><span class="fan">${[1,2,0].map(i=>{const d=movie(coverIds[i%coverIds.length]);if(!available(d))return '';return '<img data-poster-id="'+d.id+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="" src="'+esc(art(d))+'">'}).join('')}</span><span class="shelfTitle"><b>${esc(c.title)}</b><small>${labelCount(c.ids.length)}</small></span></button>`}).join('')+'</div>';

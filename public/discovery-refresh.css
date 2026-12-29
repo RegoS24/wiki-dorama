@@ -85,3 +85,81 @@ html[data-theme] .cinemaDetail button.episodeTile[aria-pressed=true]{background:
 }
 .cinemaDetail .bannerRating[hidden]{display:none}
 .homeCalendar .agendaCredit{display:block;margin:10px 0 0;color:var(--muted);font-size:.77rem}
+
+/* One compact cover system, based on the clean "For you" shelf.
+   Cards in grids and shelves have identical anatomy and reading rhythm. */
+html[data-theme] .dramaGrid{
+ --drama-cols:6;--drama-gap:16px;
+ grid-template-columns:repeat(var(--drama-cols),minmax(0,1fr));
+ gap:24px var(--drama-gap);
+}
+html[data-theme] .dramaCard{min-width:0;position:relative;align-self:start;scroll-snap-align:start}
+html[data-theme] .dramaCard>.poster{display:block;position:relative;width:100%;min-width:0;padding:0;text-align:left;border-radius:14px;gap:0}
+html[data-theme] .dramaCard>.poster>.dramaArt{
+ position:relative;display:block;width:100%;aspect-ratio:2/3;overflow:hidden;
+ border-radius:14px;background:var(--wash);box-shadow:0 6px 16px var(--shadow);
+ transition:transform .28s ease,box-shadow .28s ease;
+}
+html[data-theme] .dramaCard>.poster>.dramaArt>img{
+ display:block;width:100%;height:100%;aspect-ratio:2/3;object-fit:cover;
+ border-radius:0;box-shadow:none;transform:none;
+}
+html[data-theme] .dramaCard>.poster>b{
+ display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;
+ white-space:normal;overflow:hidden;overflow-wrap:anywhere;min-height:0;
+ margin:11px 0 0;padding:0;font-size:clamp(.875rem,1.15vw,1.02rem);
+ font-weight:750;line-height:1.28;letter-spacing:-.02em;
+}
+html[data-theme] .dramaCard>.poster>small{
+ display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+ margin:4px 0 0;padding:0;font-size:clamp(.75rem,.98vw,.86rem);
+ line-height:1.4;color:var(--muted);
+}
+html[data-theme] .dramaCard .catalogRating,
+html[data-theme] .dramaCard .dramaEpisodes{
+ position:absolute;z-index:1;left:8px;top:8px;bottom:auto;
+ width:auto;height:auto;display:inline-flex;align-items:center;
+ padding:4px 7px;border-radius:7px;line-height:1.1;font-style:normal;
+ font-size:.72rem;font-weight:750;white-space:nowrap;
+ color:var(--media-gold);background:var(--media-bg);
+ border:1px solid var(--control-border);
+}
+html[data-theme] .dramaCard.hasRank .catalogRating{top:40px}
+html[data-theme] .dramaCard .dramaEpisodes{top:auto;bottom:8px;color:var(--media-ink)}
+html[data-theme] .dramaCard>.dramaFavorite{
+ position:absolute;z-index:2;right:8px;top:8px;display:inline-flex;
+ justify-content:center;align-items:center;width:34px;height:34px;
+ padding:0;min-width:0;aspect-ratio:1;border-radius:50%;font-size:.92rem;
+ color:var(--media-ink);background:var(--media-bg);
+ border:1px solid var(--control-border);
+ transition:opacity .2s ease,transform .28s ease;
+}
+html[data-theme] .dramaCard>.dramaFavorite[aria-pressed=true]{color:var(--media-berry)}
+html[data-theme] .shelfRail .rail.ranked .dramaCard .dramaRank{
+ top:8px;left:8px;bottom:auto;min-width:26px;height:26px;
+ padding:0 5px;border-radius:7px;font-size:.81rem;line-height:1;font-weight:800;
+}
+html[data-theme] .shelfRail .rail.ranked .dramaCard:not(:first-child) .dramaRank{
+ color:var(--media-ink);background:var(--media-bg)
+}
+html[data-theme] .shelfRail .rail.ranked .dramaCard:first-child .dramaRank{
+ color:var(--gold-ink);background:var(--gold-bg)
+}
+@media (hover:hover) and (pointer:fine){
+ /* The cover stays visually clean until the user interacts; keyboard focus
+    exposes the same controls, and saved hearts remain visible. */
+ html[data-theme] .dramaCard:not(:hover):not(:focus-within) :is(.catalogRating,.dramaEpisodes),
+ html[data-theme] .dramaCard:not(:hover):not(:focus-within)>.dramaFavorite:not([aria-pressed=true]){opacity:0}
+ html[data-theme] .dramaCard:hover>.poster>.dramaArt{transform:translateY(-4px)}
+ html[data-theme] .dramaCard:hover>.dramaFavorite{transform:translateY(-4px)}
+}
+@media(max-width:1160px){html[data-theme] .dramaGrid{--drama-cols:5}}
+@media(max-width:910px){html[data-theme] .dramaGrid{--drama-cols:4;--drama-gap:12px}}
+@media(max-width:690px){html[data-theme] .dramaGrid{--drama-cols:3;--drama-gap:10px;row-gap:20px}
+ html[data-theme] .dramaCard>.poster>.dramaArt{border-radius:12px}
+ html[data-theme] .dramaCard>.poster>b{font-size:.875rem;margin-top:8px}
+ html[data-theme] .dramaCard>.poster>small{font-size:.75rem}
+}
+@media(max-width:490px){html[data-theme] .dramaGrid{--drama-cols:2}}
+@media(pointer:coarse){html[data-theme] .dramaCard>.dramaFavorite{width:40px;height:40px}}
+@media(prefers-reduced-motion:reduce){html[data-theme] .dramaCard:hover>.poster>.dramaArt,html[data-theme] .dramaCard:hover>.dramaFavorite{transform:none}}

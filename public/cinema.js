@@ -27,7 +27,8 @@ function suggest(seed){
  return pool.filter(d=>!favs.includes(d)&&(seed||![3,4].includes(progress(d).state))).sort((a,b)=>score(b)-score(a)||quality(b)-quality(a)||b.year-a.year).slice(0,10);
 }
 function rail(list,subtitle=d=>d.year+' · '+d.genre,top=false){
- return `<div class="shelfRail"><button class="scrollArrow" hidden data-slide-by="-1" aria-label="Предыдущие дорамы">${icon('prev')}</button><div class="rail ${top?'ranked':''}">${list.map((d,i)=>`<button data-open="${d.id}">${top?'<strong>'+(i+1)+'</strong>':''}<img loading="lazy" data-poster-id="${d.id}" decoding="async" referrerpolicy="no-referrer" src="${esc(art(d))}" alt=""><b>${esc(d.title)}</b><small>${esc(subtitle(d))}</small></button>`).join('')}</div><button class="scrollArrow" hidden data-slide-by="1" aria-label="Следующие дорамы">${icon('prev')}</button></div>`;
+ const score=ratingIndex();
+ return `<div class="shelfRail"><button class="scrollArrow" hidden data-slide-by="-1" aria-label="Предыдущие дорамы">${icon('prev')}</button><div class="rail ${top?'ranked':''}">${list.map((d,i)=>dramaCard(d,{score,subtitle:subtitle(d),rank:top?i+1:0})).join('')}</div><button class="scrollArrow" hidden data-slide-by="1" aria-label="Следующие дорамы">${icon('prev')}</button></div>`;
 }
 const episodeLabel=v=>`С${v.season} · Серия ${v.episode}`;
 const clock=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
