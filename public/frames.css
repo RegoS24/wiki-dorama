@@ -80,24 +80,15 @@ html[data-theme] .baseFrameChoice[aria-pressed=true]{border-color:var(--lilac);b
 @media(max-width:365px){.baseFrameChoice .framedAvatar{margin:3px}}
 
 /* Premium rarity collection in four distinct gem colors. Existing 0–7 artwork is untouched. */
-.framedAvatar[data-ring="8"]{--ring-art:url(assets/frame-royal-hd-dragon.webp);--gold-period:6s;--gold-delay:-.5s;--gold-angle:118deg;--shine-a:#B4FFE683;--shine-b:#EBFFF4E7;--ring-glow:#2FDCAD9B;--gem-speed:5.7s;--gold-effect:premiumGoldSweep;--glow-effect:premiumGemGlow}
-.framedAvatar[data-ring="9"]{--ring-art:url(assets/frame-royal-hd-phoenix.webp);--gold-period:5.4s;--gold-delay:-1.6s;--gold-angle:55deg;--shine-a:#FF8A586D;--shine-b:#FFF3C7EA;--ring-glow:#FF573B9B;--gem-speed:4.7s;--gold-effect:premiumEmberSweep;--glow-effect:premiumEmberGlow}
-.framedAvatar[data-ring="10"]{--ring-art:url(assets/frame-royal-hd-celestial.webp);--gold-period:7.6s;--gold-delay:-3.1s;--gold-angle:147deg;--shine-a:#B5B8FF86;--shine-b:#F4F2FFEF;--ring-glow:#8089F5A0;--gem-speed:6.4s;--gold-effect:premiumStarlight;--glow-effect:premiumGemGlow}
-.framedAvatar[data-ring="11"]{--ring-art:url(assets/frame-royal-hd-cinema.webp);--gold-period:6.8s;--gold-delay:-2.2s;--gold-angle:105deg;--shine-a:#E7B8EB75;--shine-b:#FFFFFFF0;--ring-glow:#D8C6F293;--gem-speed:5.4s;--gold-effect:premiumPrismSweep;--glow-effect:premiumGemGlow}
+
+.framedAvatar[data-ring="8"]{--ring-art:url(assets/frame-royal-hd-dragon.webp);--ring-glow:#2FDCAD4A}
+.framedAvatar[data-ring="9"]{--ring-art:url(assets/frame-royal-hd-phoenix.webp);--ring-glow:#FF573B42}
+.framedAvatar[data-ring="10"]{--ring-art:url(assets/frame-royal-hd-celestial.webp);--ring-glow:#8089F54D}
+.framedAvatar[data-ring="11"]{--ring-art:url(assets/frame-royal-hd-cinema.webp);--ring-glow:#D8C6F247}
 .framedAvatar[data-premium]{--ring-size:158%}
-.framedAvatar[data-premium]:after{filter:saturate(1.09) contrast(1.035) drop-shadow(0 0 2px var(--ring-glow)) drop-shadow(0 0 5px var(--ring-glow))}
-.framedAvatar[data-premium]:before{content:"";position:absolute;z-index:3;pointer-events:none;left:50%;top:50%;width:var(--ring-size);aspect-ratio:1;transform:translate(-50%,-50%);background:linear-gradient(var(--gold-angle,115deg),transparent 25%,transparent 35%,var(--shine-a) 42%,var(--shine-b) 47%,var(--shine-a) 53%,transparent 65%) -170% 50%/250% 100% no-repeat;-webkit-mask:var(--ring-art) center/contain no-repeat;mask:var(--ring-art) center/contain no-repeat;mix-blend-mode:screen;opacity:0}
-@media(prefers-reduced-motion:no-preference){
- .framedAvatar[data-premium]:before{animation:var(--gold-effect,premiumGoldSweep) var(--gold-period,6s) var(--gold-delay,0s) ease-in-out infinite}
- .framedAvatar[data-premium]:after{animation:var(--glow-effect,premiumGemGlow) var(--gold-period,6s) var(--gold-delay,0s) ease-in-out infinite}
-}
-@keyframes premiumGoldSweep{0%,12%{background-position:-170% 50%;opacity:0}23%{opacity:.83}52%{background-position:190% 50%;opacity:.9}63%,100%{background-position:190% 50%;opacity:0}}
-@keyframes premiumGemGlow{0%,100%{filter:saturate(1.09) contrast(1.035) drop-shadow(0 0 2px var(--ring-glow)) drop-shadow(0 0 5px var(--ring-glow))}35%{filter:saturate(1.12) contrast(1.035) drop-shadow(0 0 3px var(--ring-glow)) drop-shadow(0 0 10px var(--ring-glow))}65%{filter:saturate(1.09) contrast(1.035) drop-shadow(0 0 2px var(--ring-glow)) drop-shadow(0 0 5px var(--ring-glow))}}
-@keyframes premiumEmberGlow{0%,100%{filter:saturate(1.09) contrast(1.035) drop-shadow(0 0 2px var(--ring-glow)) drop-shadow(0 0 5px var(--ring-glow))}32%{filter:saturate(1.12) contrast(1.035) drop-shadow(0 0 4px var(--ring-glow)) drop-shadow(0 0 11px var(--ring-glow))}48%{filter:saturate(1.1) contrast(1.035) drop-shadow(0 0 2px var(--ring-glow)) drop-shadow(0 0 7px var(--ring-glow))}67%{filter:saturate(1.12) contrast(1.035) drop-shadow(0 0 3px var(--ring-glow)) drop-shadow(0 0 10px var(--ring-glow))}}
-@keyframes premiumEmberSweep{0%,8%{background-position:-170% 50%;opacity:0}20%{opacity:.65}36%{background-position:190% 50%;opacity:.9}49%{opacity:0}52%{background-position:-170% 50%;opacity:0}65%{opacity:.55}83%{background-position:190% 50%;opacity:.8}90%,100%{opacity:0}}
-@keyframes premiumStarlight{0%,18%{background-position:190% 50%;opacity:0}27%{opacity:.85}48%{background-position:30% 50%;opacity:.45}62%{background-position:-170% 50%;opacity:.95}75%,100%{opacity:0}}
-@keyframes premiumPrismSweep{0%,22%{background-position:-170% 50%;opacity:0}36%{opacity:.8}65%{background-position:190% 50%;opacity:1}76%,100%{opacity:0}}
-@media(prefers-reduced-motion:reduce){.framedAvatar[data-premium]:before{display:none}.framedAvatar[data-premium]:after{animation:none}}
+.framedAvatar[data-premium]:after{filter:drop-shadow(0 1px 3px var(--ring-glow));animation:none}
+.framedAvatar[data-premium] .premiumMotion{position:absolute;display:block;z-index:4;pointer-events:none;left:50%;top:50%;width:var(--ring-size);height:var(--ring-size);aspect-ratio:1;transform:translate(-50%,-50%);background:transparent;overflow:visible}
+@media(prefers-reduced-motion:reduce){.premiumMotion{display:none!important}}
 #member .framedAvatar[data-premium],.discussionByline .framedAvatar[data-premium],.discussionComposeHead .framedAvatar[data-premium]{--ring-size:155%}
 .premiumFrameSection{margin-top:24px;padding-top:22px;border-top:1px solid var(--stroke)}
 .premiumFrameHead{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin:0 0 14px}
@@ -120,20 +111,3 @@ html[data-theme] .baseFrameChoice[aria-pressed=true]{border-color:var(--lilac);b
 .frameCard.premiumFrameCard[data-try-frame="9"],.frameFitting[data-premium-fit][data-try-frame="9"]{--glow:#C73C4A2C}
 .frameCard.premiumFrameCard[data-try-frame="10"],.frameFitting[data-premium-fit][data-try-frame="10"]{--glow:#6979E32B}
 .frameCard.premiumFrameCard[data-try-frame="11"],.frameFitting[data-premium-fit][data-try-frame="11"]{--glow:#B089C52B}
-/* Three independent jewel reflections placed on the ornament, never inside the face. */
-.framedAvatar[data-premium] .premiumSparkles{position:absolute;z-index:4;pointer-events:none;left:50%;top:50%;transform:translate(-50%,-50%);width:var(--ring-size);aspect-ratio:1;overflow:visible}
-.premiumSparkles>i{position:absolute;display:block;width:12%;aspect-ratio:1;opacity:0;transform:translate(-50%,-50%) scale(.25);background:var(--shine-b);clip-path:polygon(50% 0,56% 40%,72% 28%,60% 44%,100% 50%,60% 56%,72% 72%,56% 60%,50% 100%,44% 60%,28% 72%,40% 56%,0 50%,40% 44%,28% 28%,44% 40%);filter:drop-shadow(0 0 3px var(--ring-glow))}
-.premiumSparkles>i:first-child{left:50%;top:12%;width:13%;--glint-delay:-.4s}
-.premiumSparkles>i:nth-child(2){left:18%;top:42%;width:9%;--glint-delay:-2.1s}
-.premiumSparkles>i:nth-child(3){left:50%;top:86%;width:10%;--glint-delay:-4s}
-[data-ring="9"] .premiumSparkles>i:nth-child(2){left:82%;top:28%}
-[data-ring="10"] .premiumSparkles>i:nth-child(2){left:17%;top:49%}
-[data-ring="10"] .premiumSparkles>i:nth-child(3){left:82%;top:51%}
-[data-ring="11"] .premiumSparkles>i:nth-child(2){left:20%;top:53%}
-.premiumSparkles>i:after{content:"";position:absolute;inset:30%;border-radius:50%;background:#fff;filter:blur(.2px)}
-@media(prefers-reduced-motion:no-preference){
- .premiumSparkles>i{animation:premiumJewelStar var(--gem-speed,5.7s) var(--glint-delay,0s) ease-in-out infinite}
-}
-@keyframes premiumJewelStar{0%,14%,100%{opacity:0;transform:translate(-50%,-50%) scale(.25) rotate(-12deg)}21%{opacity:1;transform:translate(-50%,-50%) scale(1.12) rotate(0)}27%{opacity:.42;transform:translate(-50%,-50%) scale(.72) rotate(6deg)}34%,99%{opacity:0;transform:translate(-50%,-50%) scale(.25) rotate(12deg)}}
-#member .premiumSparkles>i:not(:first-child),.discussionByline .premiumSparkles>i:not(:first-child),.discussionComposeHead .premiumSparkles>i:not(:first-child){display:none}
-@media(prefers-reduced-motion:reduce){.premiumSparkles{display:none!important}}

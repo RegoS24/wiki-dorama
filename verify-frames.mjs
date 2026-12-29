@@ -63,8 +63,8 @@ assert.match(app.framedAvatar('xyz',7),/data-ring="7"/);
 assert.match(app.framedAvatar('xyz',99),/data-ring="0"/);
 assert.doesNotMatch(app.framedAvatar('xyz',7),/data-premium/);
 assert.match(app.framedAvatar('xyz',8),/data-ring="8" data-premium/);
-assert.match(app.framedAvatar('xyz',8),/premiumSparkles" aria-hidden="true"/);
-assert.doesNotMatch(app.framedAvatar('xyz',7),/premiumSparkles/);
+assert.match(app.framedAvatar('xyz',8),/premiumMotion" aria-hidden="true"/);
+assert.doesNotMatch(app.framedAvatar('xyz',7),/premiumMotion/);
 assert.match(app.frameGallery(),/Премиум-коллекция/);
 app.guest({});
 for(const id of [8,9,10,11,12])assert.equal(app.wearFrame(id),false);
@@ -108,11 +108,45 @@ for(const [offset,name] of ['dragon','phoenix','celestial','cinema'].entries()){
  assert.ok(img.includes(Buffer.from('ALPH'))||img.includes(Buffer.from('VP8L')));
  assert.ok(img.length<180000);
 }
-assert.match(frameCss,/mask:var\(--ring-art\) center\/contain no-repeat/);
-for(const effect of ['premiumGoldSweep','premiumEmberSweep','premiumStarlight','premiumPrismSweep'])assert.ok(frameCss.includes('@keyframes '+effect));
-assert.match(frameCss,/prefers-reduced-motion:reduce\)\{\.framedAvatar\[data-premium\]:before\{display:none/);
-console.log('OK: four generated transparent Gold assets with masked motion and reduced-motion support');
+assert.match(frameCss,/\.premiumMotion\{position:absolute/);
+for(const effect of ['jade','flames','constellation','lens'])assert.ok(js('frames').includes('function '+effect+'('));
+assert.match(frameCss,/prefers-reduced-motion:reduce\)\{\.premiumMotion\{display:none!important/);
+console.log('OK: four generated transparent Gold assets with independent masked motion and reduced-motion support');
 
-assert.match(frameCss,/@keyframes premiumJewelStar/);
-assert.match(frameCss,/prefers-reduced-motion:reduce\)\{\.premiumSparkles\{display:none!important/);
-console.log('OK: independent sparkle layers only on premium frames and motion preferences respected');
+assert.match(js('frames'),/globalCompositeOperation='destination-in'/);
+assert.match(js('frames'),/IntersectionObserver/);
+assert.match(js('frames'),/document.hidden/);
+assert.match(frameCss,/prefers-reduced-motion:reduce\)\{\.premiumMotion\{display:none!important/);
+console.log('OK: motion canvas only on premium frames and motion preferences respected');
+
+// Exercise the actual compositor with a deterministic 2D canvas recorder.
+const animationSource=js('frames').slice(js('frames').indexOf('// Premium motion compositor.'));
+let nextFrame=null,intersection,mutation,reduced=false,hidden=false;
+const listeners={},motionToggles=[],canvases=[];
+const makeCtx=()=>{const ops={lines:0,colors:0,masked:0,clears:0};return {ops,setTransform(){},save(){},restore(){},translate(){},rotate(){},scale(){},clearRect(){ops.clears++},createRadialGradient(){return {addColorStop(){ops.colors++}}},fillRect(){},beginPath(){},moveTo(){},lineTo(){},stroke(){ops.lines++},drawImage(){ops.masked++}}};
+for(let i=8;i<=11;i++){
+ const ctx=makeCtx();canvases.push({nodeType:1,isConnected:true,clientWidth:190,width:0,height:0,parentElement:{dataset:{ring:String(i)}},getContext:()=>ctx,ctx});
+}
+class Observer{constructor(cb){intersection=cb}observe(){}unobserve(){}}
+class Mutation{constructor(cb){mutation=cb}observe(){}}
+class LoadedImage{set src(s){this.onload?.()}get src(){return ''}}
+const doc={body:{nodeType:1,matches:()=>false,querySelectorAll:()=>canvases},readyState:'complete',get hidden(){return hidden},addEventListener:(k,fn)=>listeners[k]=fn};
+const win={IntersectionObserver:Observer,requestAnimationFrame:cb=>{nextFrame=cb;return 1},cancelAnimationFrame:()=>{nextFrame=null},devicePixelRatio:2,matchMedia:()=>({get matches(){return reduced},addEventListener:(_,fn)=>motionToggles.push(fn)})};
+runInNewContext(animationSource,{window:win,document:doc,IntersectionObserver:Observer,MutationObserver:Mutation,Image:LoadedImage,getComputedStyle:()=>({backgroundImage:'url("assets/test.webp")'}),Math});
+assert.equal(nextFrame,null);
+intersection(canvases.map(target=>({target,isIntersecting:true})));
+assert.ok(nextFrame);
+for(const ms of [33,67,103,143,183,300,1200,2300,6400,9000]){const now=nextFrame;now(ms)}
+for(const c of canvases){
+ assert.equal(c.width,380);assert.equal(c.height,380);
+ assert.ok(c.ctx.ops.masked>0,'Artwork alpha mask not applied');
+ assert.ok(c.ctx.ops.lines>0,'Technique did not draw moving trails');
+ assert.ok(c.ctx.ops.colors>0);
+}
+reduced=true;motionToggles[0]();assert.equal(nextFrame,null);
+reduced=false;motionToggles[0]();assert.ok(nextFrame);
+hidden=true;listeners.visibilitychange();assert.equal(nextFrame,null);
+hidden=false;listeners.visibilitychange();assert.ok(nextFrame);
+intersection(canvases.map(target=>({target,isIntersecting:false})));const offFrame=nextFrame;nextFrame=null;offFrame(10000);assert.equal(nextFrame,null);
+canvases[0].isConnected=false;mutation([{addedNodes:[]}]);
+console.log('OK: composited per-theme art masks, moving trails, DPR scaling, visible-only loop, reduced motion and hidden tabs');
