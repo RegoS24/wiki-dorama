@@ -15,4 +15,7 @@ assert.match(css,/select\.wikiNativeSelect\{display:none!important\}/);
 assert.match(css,/input\[type=checkbox\]:not\(\.prefToggle input,\.genreGrid input\)/);
 assert.match(css,/\.wikiSelectMenu[^\n]*background:var\(--panel\)/);
 assert.match(html,/src="app.js"/);assert.ok(app.indexOf('boot();')<app.indexOf('// Keep the native select as the form'));assert.match(html,/href="controls.css"/);
+assert.match(css,/\.searchbar>\.field:hover,[\s\S]*?\.searchbar>\.field:focus-within\{\s*background:var\(--panel\);border-color:var\(--control-border\)/);
+assert.match(css,/input#lookup:is\(:hover,:focus,:focus-visible\)\{[\s\S]*?background:transparent;[\s\S]*?border:0;border-radius:0;box-shadow:none;outline:none/);
+assert.match(css,/data-input-mode=keyboard[^\n]*:has\(#lookup:focus-visible\)\{\s*outline:2px solid var\(--focus\)/);
 console.log('OK: theme-aware select options, hidden/disabled and grouped entries, native input/change dispatch, keyboard and pointer separation, form checkbox style');
