@@ -2940,6 +2940,35 @@ html[data-theme] #feedback .discussionSend{min-height:42px;padding:9px 15px}
 .albumTile.is-locked:not(.albumPhotoReady) .albumPhotoStatus{inset:13% 11% auto;height:25%;gap:3px}
 .albumTile.is-locked:not(.albumPhotoReady) .albumPhotoStatus i{width:15px;height:15px}
 .albumTile.is-locked:not(.albumPhotoReady) .albumPhotoStatus small{display:none}
+
+/* Center every caption line without moving its existing lower anchor. The gem
+   shares the rarity line rather than floating over the upper portrait. */
+.albumTile .albumCaption,.albumTile.albumCompact .albumCaption{align-items:center;text-align:center}
+.albumTile .albumCaptionRank{display:flex;align-items:center;justify-content:center;gap:.32em;white-space:nowrap;max-width:100%;height:1.15em;line-height:1.15}
+.albumTile .albumCaptionRank .albumRankEmblem{width:1.32em;height:1.15em;flex:none;aspect-ratio:auto}
+.albumTile .albumCaptionRank .albumRankEmblem img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 1px 2px #000b)}
+.albumTile .albumCaption b,.albumTile .albumCaption>span{max-width:100%;text-align:center}
+/* The complete uncollected collectible, including the ornament and gem, is
+   monochrome. Unlocking it restores the original colors automatically. */
+.albumTile.is-locked{filter:grayscale(1)}
+.albumTile.is-locked .albumPhoto{filter:grayscale(1) brightness(.84)}
+.albumTile.is-locked .albumFrame{filter:none;animation:none!important}
+.albumTile.is-locked:hover{box-shadow:0 6px 16px #0005}
+/* Subtle ruby radiance on earned mythic frames; a richer, warm golden halo on
+   earned GOLD. Localized frame effects leave the photo and text untouched. */
+.albumTile.rarity-3.is-owned .albumFrame{filter:drop-shadow(0 0 2px #db413957);animation:albumRubyHalo 6.4s ease-in-out infinite}
+@keyframes albumRubyHalo{0%,100%{filter:drop-shadow(0 0 2px #db413945)}50%{filter:brightness(1.09) drop-shadow(0 0 5px #f25c5375)}}
+.albumTile.rarity-4.is-owned .albumFrame{filter:drop-shadow(0 0 5px #ffdfa17d);animation:albumGoldHalo 6.8s ease-in-out infinite}
+@keyframes albumGoldHalo{0%,100%{filter:brightness(1.04) drop-shadow(0 0 4px #f4c97b65)}45%{filter:brightness(1.2) drop-shadow(0 0 8px #ffdf9ba0) drop-shadow(0 0 2px #fff3d4a0)}70%{filter:brightness(1.07) drop-shadow(0 0 5px #f4c97b80)}}
+/* Diagonal light travels from bottom left to top right over the image itself.
+   The clipped layer never covers the decorative outer border or caption. */
+.albumShimmer{position:absolute;inset:0;border-radius:inherit;overflow:hidden;z-index:2;pointer-events:none;isolation:isolate}
+.albumShimmer::before{content:'';position:absolute;inset:-15%;background:linear-gradient(45deg,transparent 35%,#ffd17305 40%,#ffe4a723 45%,#fff5d34b 49%,#fffef675 50%,#fff1c33d 52%,#ffe2a717 56%,transparent 65%);mix-blend-mode:screen;opacity:0;transform:translate(-91%,91%);animation:albumGoldDiagonal 6.8s cubic-bezier(.30,.18,.55,.95) infinite}
+@keyframes albumGoldDiagonal{0%,13%{transform:translate(-91%,91%);opacity:0}18%{opacity:.82}42%{opacity:.88}53%{transform:translate(91%,-91%);opacity:0}100%{transform:translate(91%,-91%);opacity:0}}
+.albumTile:not(.albumPhotoReady) .albumShimmer{visibility:hidden}
+.albumTile.rarity-4.is-owned .albumImage:after{width:5px;height:5px;left:49.4%;top:-3.7%;box-shadow:0 0 5px 1px #fff3cc,0 0 9px 2px #ffdd90;animation:albumCrystal 6.8s ease-in-out infinite}
+@media(max-width:620px){.albumTile .albumCaptionRank .albumRankEmblem{width:1.25em;height:1.15em}.albumTile.rarity-4.is-owned .albumFrame{filter:drop-shadow(0 0 4px #ffdfa177)}}
+@media(prefers-reduced-motion:reduce){.albumTile.rarity-3.is-owned .albumFrame,.albumTile.rarity-4.is-owned .albumFrame{animation:none!important}.albumShimmer::before{animation:none;opacity:0}.albumTile.rarity-4.is-owned .albumImage:after{animation:none!important;opacity:0}}
 </style></head>
 <body>
 <div id="opening" role="status"><div><svg viewBox="0 0 64 50" aria-hidden="true"><g transform="rotate(-10 32 25)"><rect x="3" y="6" width="58" height="38" rx="5" fill="#C6193B"/><path fill="#FFDB8B" d="M32 13l4 7.6 8.5 1.4-6.1 6 1.4 8.5-7.8-4-7.8 4 1.4-8.5-6.1-6 8.5-1.4z"/></g></svg><strong>Wiki Dorama</strong><p id="openingLine">Открываем каталог…</p>
@@ -11496,7 +11525,7 @@ function albumLockedSeal(){
 function albumTile(key,owned=true,compact=false){
  const c=albumCard(key),r=albumRanks[c.rank];
  const photo=c.image?`<img class="albumPhoto" ${c.actor?'data-actor="'+esc(c.id)+'"':'data-poster-id="'+esc(c.id)+'"'} src="${esc(c.image)}" alt="" decoding="async" loading="${owned?'eager':'lazy'}" referrerpolicy="no-referrer">`:'<img class="albumPhoto" alt="" decoding="async">';
- return `<button type="button" class="albumTile ${!c.image?'albumPhotoFailed ':''}rarity-${c.rank} ${owned?'is-owned':'is-locked'}${compact?' albumCompact':''}" data-album-key="${esc(key)}" style="--rank:${r.color}" aria-label="${esc(c.name)} · ${r.name}${owned?'':' · не получена'}"><span class="albumImage">${photo}<span class="albumPhotoStatus" aria-hidden="true"><i></i><b>Фото загружается</b><small>Нажми для просмотра</small></span><img class="albumFrame" src="${esc(albumArt(r.art))}" alt="" loading="lazy" decoding="async"><span class="albumRankMark">${albumRankEmblem(c.rank)}</span>${owned?'':albumLockedSeal()}</span><span class="albumCaption"><small>${r.name}</small><b>${esc(c.name)}</b><span>${esc(c.detail)}</span></span></button>`;
+ return `<button type="button" class="albumTile ${!c.image?'albumPhotoFailed ':''}rarity-${c.rank} ${owned?'is-owned':'is-locked'}${compact?' albumCompact':''}" data-album-key="${esc(key)}" style="--rank:${r.color}" aria-label="${esc(c.name)} · ${r.name}${owned?'':' · не получена'}"><span class="albumImage">${photo}<span class="albumPhotoStatus" aria-hidden="true"><i></i><b>Фото загружается</b><small>Нажми для просмотра</small></span><img class="albumFrame" src="${esc(albumArt(r.art))}" alt="" loading="lazy" decoding="async">${owned&&c.rank===4?'<span class="albumShimmer" aria-hidden="true"></span>':''}${owned?'':albumLockedSeal()}</span><span class="albumCaption"><small class="albumCaptionRank">${albumRankEmblem(c.rank)}<span>${r.name}</span></small><b>${esc(c.name)}</b><span>${esc(c.detail)}</span></span></button>`;
 }
 // Image loads are observed even if completed before mutation delivery.
 if(typeof MutationObserver!=='undefined')new MutationObserver(records=>{for(const r of records)for(const n of r.addedNodes){if(n.nodeType!==1)continue;const imgs=[...(n.matches?.('.albumPhoto')?[n]:[]),...(n.querySelectorAll?.('.albumPhoto')||[])];for(const img of imgs){const tile=img.closest('.albumTile'),key=tile?.dataset.albumKey;if(!key)continue;if(img.complete&&img.naturalWidth)albumImageLoaded(img);if(tile.classList.contains('is-owned'))albumReadCached(key).then(url=>{if(url&&img.isConnected&&!tile.classList.contains('albumPhotoReady'))img.src=url});if(!img.getAttribute('src'))albumImageFailure(img)}}}).observe(document.documentElement,{subtree:true,childList:true});

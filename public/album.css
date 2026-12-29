@@ -105,3 +105,32 @@
 .albumTile.is-locked:not(.albumPhotoReady) .albumPhotoStatus{inset:13% 11% auto;height:25%;gap:3px}
 .albumTile.is-locked:not(.albumPhotoReady) .albumPhotoStatus i{width:15px;height:15px}
 .albumTile.is-locked:not(.albumPhotoReady) .albumPhotoStatus small{display:none}
+
+/* Center every caption line without moving its existing lower anchor. The gem
+   shares the rarity line rather than floating over the upper portrait. */
+.albumTile .albumCaption,.albumTile.albumCompact .albumCaption{align-items:center;text-align:center}
+.albumTile .albumCaptionRank{display:flex;align-items:center;justify-content:center;gap:.32em;white-space:nowrap;max-width:100%;height:1.15em;line-height:1.15}
+.albumTile .albumCaptionRank .albumRankEmblem{width:1.32em;height:1.15em;flex:none;aspect-ratio:auto}
+.albumTile .albumCaptionRank .albumRankEmblem img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 1px 2px #000b)}
+.albumTile .albumCaption b,.albumTile .albumCaption>span{max-width:100%;text-align:center}
+/* The complete uncollected collectible, including the ornament and gem, is
+   monochrome. Unlocking it restores the original colors automatically. */
+.albumTile.is-locked{filter:grayscale(1)}
+.albumTile.is-locked .albumPhoto{filter:grayscale(1) brightness(.84)}
+.albumTile.is-locked .albumFrame{filter:none;animation:none!important}
+.albumTile.is-locked:hover{box-shadow:0 6px 16px #0005}
+/* Subtle ruby radiance on earned mythic frames; a richer, warm golden halo on
+   earned GOLD. Localized frame effects leave the photo and text untouched. */
+.albumTile.rarity-3.is-owned .albumFrame{filter:drop-shadow(0 0 2px #db413957);animation:albumRubyHalo 6.4s ease-in-out infinite}
+@keyframes albumRubyHalo{0%,100%{filter:drop-shadow(0 0 2px #db413945)}50%{filter:brightness(1.09) drop-shadow(0 0 5px #f25c5375)}}
+.albumTile.rarity-4.is-owned .albumFrame{filter:drop-shadow(0 0 5px #ffdfa17d);animation:albumGoldHalo 6.8s ease-in-out infinite}
+@keyframes albumGoldHalo{0%,100%{filter:brightness(1.04) drop-shadow(0 0 4px #f4c97b65)}45%{filter:brightness(1.2) drop-shadow(0 0 8px #ffdf9ba0) drop-shadow(0 0 2px #fff3d4a0)}70%{filter:brightness(1.07) drop-shadow(0 0 5px #f4c97b80)}}
+/* Diagonal light travels from bottom left to top right over the image itself.
+   The clipped layer never covers the decorative outer border or caption. */
+.albumShimmer{position:absolute;inset:0;border-radius:inherit;overflow:hidden;z-index:2;pointer-events:none;isolation:isolate}
+.albumShimmer::before{content:'';position:absolute;inset:-15%;background:linear-gradient(45deg,transparent 35%,#ffd17305 40%,#ffe4a723 45%,#fff5d34b 49%,#fffef675 50%,#fff1c33d 52%,#ffe2a717 56%,transparent 65%);mix-blend-mode:screen;opacity:0;transform:translate(-91%,91%);animation:albumGoldDiagonal 6.8s cubic-bezier(.30,.18,.55,.95) infinite}
+@keyframes albumGoldDiagonal{0%,13%{transform:translate(-91%,91%);opacity:0}18%{opacity:.82}42%{opacity:.88}53%{transform:translate(91%,-91%);opacity:0}100%{transform:translate(91%,-91%);opacity:0}}
+.albumTile:not(.albumPhotoReady) .albumShimmer{visibility:hidden}
+.albumTile.rarity-4.is-owned .albumImage:after{width:5px;height:5px;left:49.4%;top:-3.7%;box-shadow:0 0 5px 1px #fff3cc,0 0 9px 2px #ffdd90;animation:albumCrystal 6.8s ease-in-out infinite}
+@media(max-width:620px){.albumTile .albumCaptionRank .albumRankEmblem{width:1.25em;height:1.15em}.albumTile.rarity-4.is-owned .albumFrame{filter:drop-shadow(0 0 4px #ffdfa177)}}
+@media(prefers-reduced-motion:reduce){.albumTile.rarity-3.is-owned .albumFrame,.albumTile.rarity-4.is-owned .albumFrame{animation:none!important}.albumShimmer::before{animation:none;opacity:0}.albumTile.rarity-4.is-owned .albumImage:after{animation:none!important;opacity:0}}
