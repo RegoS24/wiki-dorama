@@ -172,3 +172,9 @@ dialog:has(.albumDemo){width:min(calc(100% - 34px),1050px);padding:clamp(18px,3v
 @keyframes albumGoldMist{0%,100%{filter:drop-shadow(0 0 5px #f7cc817f) drop-shadow(0 0 2px #fff3d4a0)}45%{filter:drop-shadow(0 0 7px #f4c778bc) drop-shadow(0 0 3px #fff5d5c5)}}
 @keyframes albumRubyMist{0%,100%{filter:drop-shadow(0 0 2px #d9463955)}50%{filter:drop-shadow(0 0 4px #f1625477)}}
 @media(prefers-reduced-motion:reduce){.albumTile.rarity-3.is-owned .albumFrame,.albumTile.rarity-4.is-owned .albumFrame{animation:none!important}}
+/* True holographic foil reflection instead of the old plain diagonal stripe.
+   The 7.2s alpha film drives iridescent facets and pinpoints on the photo only. */
+.albumTile .albumShimmer{background:none;mix-blend-mode:normal;isolation:auto}
+.albumTile .albumShimmer[data-motion-visible]{background-image:var(--album-foil);background-size:100% 100%;background-position:center;background-repeat:no-repeat}
+.albumTile .albumShimmer::before{content:none!important;animation:none!important}
+@media(prefers-reduced-motion:reduce){.albumShimmer{background-image:none!important;display:none!important}}

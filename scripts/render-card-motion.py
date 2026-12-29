@@ -4,9 +4,9 @@ the original static frame is not modified. Both overlays stay transparent in
 the portrait aperture and are used only on owned collectibles.
 """
 from pathlib import Path
-from PIL import Image, ImageFilter
+from PIL import Image, ImageDraw, ImageFilter
 import numpy as np
-import math
+import math,sys
 W,H=288,384
 FPS,PERIOD=18,8
 N=FPS*PERIOD
@@ -58,6 +58,7 @@ MYTH=[
  ([(75,57),(108,49),(147,42),(190,38),(234,43),(274,49),(307,60)],.36,.74,10,.12)
 ]
 for name,paths in [('gold',GOLD),('mythic',MYTH)]:
+    if len(sys.argv)>1 and name!=sys.argv[1]:continue
     gold=name=='gold'
     base=Image.open(BASE/f'card-regalia-{name}.webp').convert('RGBA').resize((W,H),Image.Resampling.LANCZOS)
     ar=np.asarray(base).astype(np.float32)/255
@@ -76,6 +77,11 @@ for name,paths in [('gold',GOLD),('mythic',MYTH)]:
     col=col*(1-lum[:,:,None]*.24)+lum[:,:,None]*.24
     gemx,gemy=192,40
     gemmask=ellipse(gemx,gemy,21,24)
+    # The upper GOLD ornament is a real white diamond, not gold metal.
+    # This traced polygon follows its visible facet edges, leaving gold prongs and jade outside.
+    diamond=Image.new('L',(W,H),0)
+    ImageDraw.Draw(diamond).polygon([(round(x*W/384),round(y*H/512)) for x,y in [(192,7),(212,34),(209,49),(192,63),(175,49),(172,34)]],fill=255)
+    diamond=np.asarray(diamond.filter(ImageFilter.GaussianBlur(.65)),dtype=np.float32)/255 if gold else np.zeros((H,W),np.float32)
     scan_coord=(X-gemx)+.53*(Y-gemy)
     frames=[]
     for i in range(N):
@@ -94,17 +100,24 @@ for name,paths in [('gold',GOLD),('mythic',MYTH)]:
         energy+=(.94 if gold else .53)*scan
         jewels=[(192,40,30,.20),(192,40,24,.70),(192,76,13,.65),(27,494,16,.48),(359,494,16,.81),(54,48,13,.34),(349,76,12,.87)] if gold else [(192,42,15,.23),(75,55,9,.53),(307,55,9,.74),(75,474,10,.45),(309,474,10,.86)]
         # Tiny metallic and gem flashes at fixed, actually illustrated stones.
-        flare=np.zeros((H,W),np.float32)
+        flare=np.zeros((H,W),np.float32);diamondFlare=np.zeros_like(flare)
         for j,(x,y,r,p) in enumerate(jewels):
             k=pulse(t,p,.035 if gold else .028)
             energy+=ellipse(x,y,r*.54,r*.48)*k*(.55 if gold else .30)
-            flare=np.maximum(flare,star(x,y,r,k,.88 if gold else .47,(-.14+j*.13)))
+            ray=star(x,y,r,k,.88 if gold else .47,(-.14+j*.13))
+            flare=np.maximum(flare,ray)
+            if gold and x==192 and y==40:diamondFlare=np.maximum(diamondFlare,ray)
         # Restrict the moving reflection to original artwork. A few faint
         # diffraction rays may extend across the stone edge, never the photo.
         a=np.clip(energy*spec*alpha*(1.02 if gold else 1.00),0,.91 if gold else .69)
         a=np.maximum(a,flare*(.93 if gold else .62))
         a=np.where(a<.018,0,a)
         color=col*(1-flare[:,:,None]*.58)+flare[:,:,None]*.58
+        # White diamond and its diffraction rays have neutral/cool-white light.
+        # The metallic body and emeralds retain their original warm/green reflections.
+        if gold:
+            cold=np.maximum(diamond,np.clip(diamondFlare*20,0,1))[:,:,None]
+            color=color*(1-cold)+np.array([.985,.995,1],np.float32)*cold
         out=np.zeros((H,W,4),np.uint8)
         out[:,:,:3]=np.uint8(np.clip(color,0,1)*255)
         out[:,:,3]=np.uint8(np.round(a*255/5)*5)
@@ -112,7 +125,7 @@ for name,paths in [('gold',GOLD),('mythic',MYTH)]:
         assert out[H//2,W//2,3]==0
         frames.append(Image.fromarray(out,'RGBA'))
     dur=[round((i+1)*1000/FPS)-round(i*1000/FPS) for i in range(N)]
-    target=BASE/f'card-motion-{name}.webp'
+    target=BASE/('card-motion-gold-white.webp' if gold else 'card-motion-mythic.webp')
     frames[0].save(target,save_all=True,append_images=frames[1:],duration=dur,loop=0,quality=74,method=4,allow_mixed=False,kmin=12,kmax=24)
     with Image.open(target) as f:
         assert f.n_frames==N and f.size==(W,H)
