@@ -42,8 +42,8 @@ function unlockFrames(notify=true){
 }
 function restoreFrames(){
  // Credit existing collections before the daily quiz record is cleared.
- const frames=unlockFrames(false),achievements=unlockAchievements();
- if(frames||achievements)saveMe();
+ const frames=unlockFrames(false),avatars=unlockAvatars(false),achievements=unlockAchievements();
+ if(frames||avatars||achievements)saveMe();
 }
 function wearFrame(id){
  if(!frameAvailable(id))return false;
@@ -54,7 +54,7 @@ function framedAvatar(content,id=wornFrame()){
  const ring=Number.isInteger(id)&&avatarFrames[id]?id:0;
  // Effects live outside the photo and do not intercept avatar clicks.
  const premium=avatarFrames[ring].premium,glints=premium?'<span class="premiumMotion" aria-hidden="true"></span>':'';
- return `<i class="framedAvatar" data-ring="${ring}"${premium?' data-premium':''}>${content}${glints}</i>`;
+ return `<i class="framedAvatar" data-ring="${ring}"${premium?' data-premium':''}>${content}${avatarMotionForContent(content)}${glints}</i>`;
 }
 function framePreview(id){
  const src=signedIn()?photoUrl():portraits[foxIndex()];
@@ -107,6 +107,75 @@ document.addEventListener('click',e=>{
  if('wearFrame'in a&&wearFrame(+a.wearFrame))modal.close();
 });
 
+// Permanent portrait IDs: legacy mascot presets 0–5, base 6–9, quests 10–13, GOLD 14–17.
+const avatarCollection=[
+ {id:6,name:'Весенняя Сора',tier:'base'},
+ {id:7,name:'Книжное кафе',tier:'base'},
+ {id:8,name:'Утро в Сеуле',tier:'base'},
+ {id:9,name:'Город под дождём',tier:'base'},
+ {id:10,name:'Снежная лисица',tier:'quest',goal:5,task:'Добавь 5 дорам в избранное',count:()=>saved.size,action:'data-nav="catalog"',label:'В каталог'},
+ {id:11,name:'Страж нефрита',tier:'quest',goal:15,task:'Заверши 15 разных серий',count:()=>new Set(me.finished||[]).size,action:'data-nav="profile-library"',label:'Мои дорамы'},
+ {id:12,name:'Хранительница фонарей',tier:'quest',goal:5,task:'Выбери 5 любимых актёров',count:()=>new Set(me.stars||[]).size,action:'data-nav="catalog"',label:'В каталог'},
+ {id:13,name:'Лунный мудрец',tier:'quest',goal:8,task:'Достигни 8-го уровня дружбы',count:()=>1+Math.floor((Number(me.xp)||0)/50),action:'data-tree',label:'К заданиям Вики'},
+ {id:14,name:'Нефритовый император',tier:'gold',goal:60,task:'Заверши 60 разных дорам',count:()=>Object.values(me.history||{}).filter(x=>x?.state===3).length,action:'data-nav="profile-library"',label:'Мои дорамы'},
+ {id:15,name:'Императрица феникса',tier:'gold',goal:600,task:'Посмотри 600 разных серий',count:()=>new Set(me.finished||[]).size,action:'data-nav="profile-library"',label:'Мои дорамы'},
+ {id:16,name:'Небесная императрица',tier:'gold',goal:30,task:'Достигни 30-го уровня дружбы',count:()=>1+Math.floor((Number(me.xp)||0)/50),action:'data-tree',label:'К заданиям Вики'},
+ {id:17,name:'Повелитель кино',tier:'gold',goal:180,task:'Набери 180 часов просмотра',count:()=>Math.floor((me.seconds||0)/3600),action:'data-nav="profile-library"',label:'Мои дорамы'}
+];
+const avatarDefinition=id=>avatarCollection.find(a=>a.id===id);
+const portraitAvailable=id=>Number.isInteger(id)&&id>=0&&id<18&&(id<10||(Array.isArray(me?.unlockedAvatars)&&me.unlockedAvatars.includes(id)));
+const portraitLabel=id=>id===-1?'Фото профиля':avatarDefinition(id)?.name||'Вики '+(id+1);
+const chosenPortrait=()=>Number.isInteger((account||devicePerson)?.portrait)?(account||devicePerson).portrait:-1;
+function availablePortraitChoices(){return portraits.flatMap((url,id)=>portraitAvailable(id)?[[url,id]]:[])}
+function unlockAvatars(notify=true){
+ const fresh=avatarCollection.filter(a=>a.goal&&!portraitAvailable(a.id)&&Number(a.count())>=a.goal).map(a=>a.id);
+ if(!fresh.length)return false;
+ me.unlockedAvatars=[...new Set([...(Array.isArray(me.unlockedAvatars)?me.unlockedAvatars.filter(id=>id>=10&&id<=17):[]),...fresh])];
+ if(notify){const owner=me;queueMicrotask(()=>{if(me===owner)message(fresh.length===1?'Открыта аватарка «'+avatarDefinition(fresh[0]).name+'»!':'Открыто новых аватарок: '+fresh.length)})}
+ return true;
+}
+function avatarMotionMarkup(id){
+ return Number.isInteger(id)&&id>=14&&id<=17?'<span class="avatarMotion" data-avatar-motion="'+id+'" aria-hidden="true"></span>':'';
+}
+function avatarMotionForContent(content){
+ if(typeof portraits==='undefined')return '';
+ for(let id=14;id<=17;id++)if(portraits[id]&&content.includes('src="'+esc(portraits[id])+'"'))return avatarMotionMarkup(id);
+ return '';
+}
+function avatarPreview(id,ring=0){
+ return framedAvatar('<img alt="" loading="lazy" decoding="async" src="'+esc(portraits[id])+'">',ring);
+}
+function portraitStatus(a){
+ if(portraitAvailable(a.id))return '<span class="frameWon">'+icon('check')+(chosenPortrait()===a.id?'Выбрана':a.goal?'Получена':'Доступна')+'</span>';
+ return '<span class="frameProgress">'+icon('lock')+'<progress aria-label="'+esc(a.name)+'" max="'+a.goal+'" value="'+Math.min(a.goal,Math.max(0,Number(a.count())||0))+'"></progress>'+Math.min(a.goal,Math.max(0,Number(a.count())||0))+' / '+a.goal+'</span>';
+}
+function avatarGallery(){
+ const tiers=[['base','Базовая коллекция','Четыре истории из повседневных дорам. Доступны сразу.'],['quest','Коллекция за задания','Получай редкие портреты за активность на сайте.'],['gold','Премиум-коллекция GOLD','Живые блики на кристаллах, украшениях и одежде.']];
+ return '<div class="avatarCollectionHead"><div><h2>Коллекция аватарок</h2><p>12 новых образов · '+avatarCollection.filter(a=>portraitAvailable(a.id)).length+' / 12 открыто</p></div><button class="link" data-avatar-menu>Примерить ›</button></div>'+tiers.map(([tier,title,desc])=>'<section class="avatarTier" data-avatar-tier="'+tier+'"><div class="avatarTierHead"><div><h3>'+title+'</h3><p>'+desc+'</p></div>'+(tier==='gold'?premiumTier():'')+'</div><div class="avatarCollectionGrid">'+avatarCollection.filter(a=>a.tier===tier).map(a=>'<button class="avatarCollectCard" data-try-avatar="'+a.id+'" aria-haspopup="dialog" aria-pressed="'+(chosenPortrait()===a.id)+'">'+(a.tier==='gold'?premiumTier():'')+avatarPreview(a.id)+'<b>'+a.name+'</b><small>'+ (a.task||'Без задания')+'</small>'+portraitStatus(a)+'</button>').join('')+'</div></section>').join('');
+}
+function avatarDialog(id){
+ const a=avatarDefinition(id);if(!a)return;
+ const available=portraitAvailable(id),chosen=chosenPortrait()===id;
+ show(titleBar('Примерка аватарок')+'<div class="avatarFitting" data-avatar-tier="'+a.tier+'">'+(a.tier==='gold'?premiumTier():'')+'<div class="avatarFittingArt">'+avatarPreview(id,wornFrame())+'</div><h3>'+a.name+'</h3>'+portraitStatus(a)+'<p>'+(a.task?(available?'Награда получена и останется в коллекции.':a.task+'. Аватарка откроется автоматически.'):'Доступна всем зрителям.')+'</p>'+(available?'<button class="primary" data-wear-avatar="'+id+'">'+(chosen?'Готово':'Выбрать аватарку')+'</button>':'<button class="primary" '+a.action+'>'+a.label+'</button>')+'</div><div class="avatarDialogChoices">'+avatarCollection.map(p=>'<button data-try-avatar="'+p.id+'" title="'+esc(p.name)+'" aria-label="'+esc(p.name)+'" aria-pressed="'+(id===p.id)+'">'+avatarPreview(p.id)+(portraitAvailable(p.id)?'':'<span class="avatarChoiceLock">'+icon('lock')+'</span>')+'</button>').join('')+'</div>');
+}
+function wearPortrait(id){
+ if(!portraitAvailable(id)||loginBusy)return false;
+ if(!account&&!devicePerson&&!connection()){viewerSettings(0,id);return false}
+ if(account){account.portrait=id;saveMe()}
+ else{
+  const record={name:profileName(),portrait:id};
+  if(!persist('_person',record)){message('Не удалось сохранить аватарку.');return false}
+  devicePerson=record;saveMe();
+ }
+ updateViewer();message('Аватарка выбрана');return true;
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if('avatarMenu'in b.dataset)avatarDialog(avatarDefinition(chosenPortrait())?.id||6);
+ if('tryAvatar'in b.dataset)avatarDialog(Number(b.dataset.tryAvatar));
+ if('wearAvatar'in b.dataset&&wearPortrait(Number(b.dataset.wearAvatar)))modal.close();
+});
+
 // The ornament overlays are pre-rendered with a verified alpha channel.
 // Never cover the photo with a hardware-composited canvas: some Chromium/Windows
 // GPU configurations present transparent low-latency canvas pixels as opaque black.
@@ -124,8 +193,8 @@ function initPremiumMotion(){
  }
  function scan(node=document.body){
   if(node.nodeType!==1)return;
-  if(node.matches?.('span.premiumMotion'))add(node);
-  node.querySelectorAll?.('span.premiumMotion').forEach(add);
+  if(node.matches?.('span.premiumMotion,span.avatarMotion'))add(node);
+  node.querySelectorAll?.('span.premiumMotion,span.avatarMotion').forEach(add);
  }
  const refresh=()=>known.forEach(update);
  if(window.MutationObserver){

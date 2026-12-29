@@ -112,3 +112,40 @@ html[data-theme] .baseFrameChoice[aria-pressed=true]{border-color:var(--lilac);b
 .frameCard.premiumFrameCard[data-try-frame="9"],.frameFitting[data-premium-fit][data-try-frame="9"]{--glow:#C73C4A2C}
 .frameCard.premiumFrameCard[data-try-frame="10"],.frameFitting[data-premium-fit][data-try-frame="10"]{--glow:#6979E32B}
 .frameCard.premiumFrameCard[data-try-frame="11"],.frameFitting[data-premium-fit][data-try-frame="11"]{--glow:#B089C52B}
+
+
+/* Avatar portraits are intentionally independent of the chosen frame.
+ * Transparent animated WebP layers are the same verified playback path as Gold frames. */
+.framedAvatar .avatarMotion{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;border-radius:50%;overflow:hidden;background:transparent}
+.avatarMotion[data-avatar-motion="14"]{--avatar-motion:url(assets/avatar-motion-dragon.webp)}
+.avatarMotion[data-avatar-motion="15"]{--avatar-motion:url(assets/avatar-motion-phoenix.webp)}
+.avatarMotion[data-avatar-motion="16"]{--avatar-motion:url(assets/avatar-motion-dynasty.webp)}
+.avatarMotion[data-avatar-motion="17"]{--avatar-motion:url(assets/avatar-motion-cinema.webp)}
+.framedAvatar .avatarMotion[data-motion-visible]{background-image:var(--avatar-motion,none);background-position:center;background-size:100% 100%;background-repeat:no-repeat}
+@media(prefers-reduced-motion:reduce){.avatarMotion{display:none!important;background-image:none!important}}
+.avatarCollectionHead,.avatarTierHead{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.avatarCollectionHead h2,.avatarTierHead h3{margin:0 0 5px}
+.avatarCollectionHead p,.avatarTierHead p{color:var(--muted);font-size:13px;margin:0;line-height:1.45}
+.avatarTier{padding-top:17px;margin-top:18px;border-top:1px solid var(--stroke)}
+.avatarTier[data-avatar-tier="gold"] h3{color:var(--gold)}
+.avatarCollectionGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(9px,1.4vw,16px);margin-top:13px}
+.avatarCollectCard{display:flex;align-items:center;text-align:center;flex-direction:column;justify-content:flex-start;gap:7px;min-width:0;border:1px solid var(--stroke);border-radius:18px;background:var(--wash);padding:16px 9px;color:var(--ink)}
+.avatarCollectCard:hover,.avatarCollectCard[aria-pressed=true]{border-color:var(--gold)}
+.avatarCollectCard .framedAvatar{width:clamp(85px,10vw,128px);aspect-ratio:1;flex:none;margin:3px auto 8px;grid-template-columns:1fr}
+.avatarCollectCard .framedAvatar>img,.avatarFittingArt .framedAvatar>img,.avatarDialogChoices .framedAvatar>img{width:100%;height:100%;aspect-ratio:1;object-fit:cover}
+.avatarCollectCard b{font-size:clamp(13px,1.4vw,16px);line-height:1.2}
+.avatarCollectCard small,.avatarFitting p{color:var(--muted);font-size:12px;line-height:1.4}
+.avatarCollectCard small{margin-bottom:auto;max-width:23ch;min-height:2.6em}
+.avatarCollectCard .frameWon,.avatarCollectCard .frameProgress{font-size:12px;margin:4px auto 0}
+.avatarFitting{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;border:1px solid var(--stroke);border-radius:20px;padding:24px 12px 18px;background:var(--wash)}
+.avatarFitting h3{margin:6px 0 0;font-size:20px}
+.avatarFittingArt{display:grid;place-items:center;min-height:285px;padding:12px}
+.avatarFittingArt .framedAvatar{width:clamp(140px,16vw,174px);height:auto;aspect-ratio:1;display:grid;grid-template-columns:1fr}
+.avatarFitting p{margin:0 0 4px;max-width:34ch}
+.avatarDialogChoices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:14px 0}
+.avatarDialogChoices button{position:relative;display:grid;place-items:center;border:1px solid var(--stroke);border-radius:15px;background:var(--wash);padding:8px;min-width:0}
+.avatarDialogChoices button[aria-pressed=true]{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+.avatarDialogChoices .framedAvatar{width:clamp(39px,12vw,66px);aspect-ratio:1}
+.avatarChoiceLock{position:absolute;bottom:5px;right:5px;display:grid;place-items:center;border:1px solid var(--stroke);border-radius:50%;background:var(--panel);color:var(--muted);width:22px;height:22px}
+.avatarChoiceLock svg{width:13px;height:13px}
+@media(max-width:780px){.avatarCollectionGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.avatarCollectCard .framedAvatar{width:clamp(79px,25vw,113px)}.avatarCollectCard{border-radius:15px;padding:13px 8px}.avatarFittingArt{min-height:235px}}

@@ -14,7 +14,7 @@ const genres=['Романтика','Драма'];const preferences=()=>[];const 
 const statusNames=['Без статуса','Смотрю','В планах','Просмотрено','Брошено'];
 const visible=()=>films,progress=d=>me.history[d.id]||{},byTime=(a,b)=>progress(b).stamp-progress(a).stamp,level=()=>1;
 const icon=k=>'['+k+']',esc=s=>s,fox=()=>'<img alt="Вики">',resetDay=()=>{},signedIn=()=>!!account,connection=()=>null;
-const frameAvailable=id=>false,framePreview=id=>'<span>frame'+id+'</span>',frameStatus=()=>'<progress/>',wornFrame=()=>0,frameGallery=()=>'<div>Рамки аватара</div>';
+const frameAvailable=id=>false,framePreview=id=>'<span>frame'+id+'</span>',frameStatus=()=>'<progress/>',wornFrame=()=>0,frameGallery=()=>'<div>Рамки аватара</div>',avatarGallery=()=>'<div>Коллекция аватарок</div>';
 const suggest=()=>films,rail=(list,subtitle)=>list.map(d=>d.title+' '+subtitle(d)).join(' '),posters=list=>list.map(d=>d.title).join(' '),episodeLabel=()=> 'Серия 3',clock=t=>'01:15',actorChip=x=>x;
 const myLists=()=>[],personalSets=()=>'',personalMode=()=>false,album=()=>'<p>Коллекция актёров</p>',awards=()=>'<span>Киноман</span>';
 const profileHeader=()=>'<header>Аватар</header>',profileAccess=()=>'<div>Связанные аккаунты</div>',providerButtons=()=>'<button>Войти через Google</button>',festival=()=>true;

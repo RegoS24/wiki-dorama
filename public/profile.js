@@ -1,6 +1,6 @@
 'use strict';
 const profileSlot='wiki_dorama_profile_v1',vkEntry='https://vk.ru/app54996619#profile';
-const portraits=Array.from({length:4},(_,i)=>'assets/season-'+i+'.webp').concat(['assets/viki-1.webp','assets/viki-3.webp']);
+const portraits=Array.from({length:4},(_,i)=>'assets/season-'+i+'.webp').concat(['assets/viki-1.webp','assets/viki-3.webp','assets/avatar-base-sakura.webp','assets/avatar-base-cafe.webp','assets/avatar-base-city.webp','assets/avatar-base-rain.webp','assets/avatar-quest-snow.webp','assets/avatar-quest-jade.webp','assets/avatar-quest-lantern.webp','assets/avatar-quest-moon.webp','assets/avatar-gold-dragon.webp','assets/avatar-gold-phoenix.webp','assets/avatar-gold-dynasty.webp','assets/avatar-gold-cinema.webp']);
 const profileEncoder=new TextEncoder();
 const asHex=bytes=>Array.from(new Uint8Array(bytes),n=>n.toString(16).padStart(2,'0')).join('');
 const newProfileCode=()=>asHex(crypto.getRandomValues(new Uint8Array(16)));
@@ -42,7 +42,7 @@ let devicePerson=null;
 let googleViewer=null;
 const connection=()=>vkViewer||googleViewer;
 const profileName=()=>account?.name||devicePerson?.name||connection()?.first_name||'Гость';
-const photoUrl=()=>portraits[(account||devicePerson)?.portrait]||connection()?.photo_100||portraits[0];
+const photoUrl=()=>{const id=(account||devicePerson)?.portrait;return (portraitAvailable(id)?portraits[id]:null)||connection()?.photo_100||portraits[0]};
 const rememberKey=()=>localKey+'_access';
 function updateViewer(){
  viewer={first_name:account||connection()||devicePerson?profileName():'',photo_100:photoUrl()};
@@ -193,14 +193,14 @@ function guarded(action){
 }
 function editAccount(mode){
  const login=mode==='login';
- const idx=account?.portrait??(vkViewer?.photo_100?-1:0);
- const choices=portraits.map((url,i)=>[url,i]);
+ const savedPortrait=(account||devicePerson)?.portrait,idx=portraitAvailable(savedPortrait)?savedPortrait:(vkViewer?.photo_100?-1:0);
+ const choices=availablePortraitChoices();
  if(vkViewer?.photo_100)choices.unshift([vkViewer.photo_100,-1]);
  accountDialog(login?'Войти по коду':'Создать облачный профиль',`<form class="form" id="profileForm">
  ${login?`<p>Открой «Профиль» → «Личный код» на устройстве, где ты уже вошёл. Вставь код сюда.</p>
  <label>Личный код Wiki Dorama<input name="pass" type="password" maxlength="64" required spellcheck="false" autocomplete="off" placeholder="32 символа"></label><small>Гостевые данные останутся на этом устройстве отдельно.</small>`:
  `<label>Твоё имя или ник<input required name="nick" autocomplete="nickname" maxlength="32" placeholder="Например, Сора" value="${esc(account?.name||devicePerson?.name||connection()?.first_name||'')}"></label>
- <fieldset class="faces"><legend>Выбери аватар</legend>${choices.map(([url,i])=>`<label><input type="radio" name="face" value="${i}" ${i===idx||idx===-1&&!vkViewer?.photo_100&&i===0?'checked':''} aria-label="${i<0?'Фото ВК':'Вики '+(i+1)}"><img alt="" src="${esc(url)}"></label>`).join('')}</fieldset>
+ <fieldset class="faces"><legend>Выбери аватар</legend>${choices.map(([url,i])=>`<label><input type="radio" name="face" value="${i}" ${i===idx||idx===-1&&!vkViewer?.photo_100&&i===0?'checked':''} aria-label="${portraitLabel(i)}"><img alt="" src="${esc(url)}"></label>`).join('')}</fieldset>
  <p>Скопирую в профиль избранное, историю просмотра, награды и настройки. Для входа на другом устройстве ты получишь личный код.</p>`}
  ${googleViewer||vk&&!vkViewer?'':`<label class="remember"><input type="checkbox" name="remember" checked>${vk?'Сохранить код в хранилище ВК для автовхода':'Запомнить на этом устройстве'}</label>`}
  <button class="primary">${login?'Войти':'Создать профиль'}</button>
@@ -217,7 +217,7 @@ function editAccount(mode){
     return;
    }
    const name=data.get('nick').trim(),portrait=Number(data.get('face'));
-   if(!name||name.length>32||/[<>\x00-\x1f]/.test(name))throw Error('Введи имя без угловых скобок, до 32 символов.');
+   if(!name||name.length>32||!choices.some(([,id])=>id===portrait)||/[<>\x00-\x1f]/.test(name))throw Error('Введи имя без угловых скобок, до 32 символов.');
    const acc=await accountKeys(newProfileCode());
    const record=snapshotProfile(name,portrait);
    const payload=await sealProfile(acc,record);

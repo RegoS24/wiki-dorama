@@ -195,19 +195,19 @@ function profileAccess(){
  ${!vk&&!active&&typeof googleOrigin==='function'&&googleOrigin()?'<button class="link" data-member="google-code">Ввести код привязки</button>':''}
  ${cloudActions()}${sessionMessage?'<small role="status">'+esc(sessionMessage)+'</small>':''}</div>`;
 }
-function viewerSettings(part=0){
+function viewerSettings(part=0,preferred=null){
  if(loginBusy)return message('Подожди завершения входа.');
  const person=account||devicePerson;
- const images=portraits.map((url,i)=>[url,i]);
+ const images=availablePortraitChoices();
  if(connection()?.photo_100)images.unshift([connection().photo_100,-1]);
- const face=images.some(([,i])=>person?.portrait===i)?person.portrait:images[0][1];
+ const face=images.some(([,i])=>preferred===i)?preferred:images.some(([,i])=>person?.portrait===i)?person.portrait:images[0][1];
  const prefsToggle=(name,text,check)=>`<label class="prefToggle">${text}<input type="checkbox" name="${name}" ${check?'checked':''}></label>`;
  accountDialog(signedIn()?'Настройки профиля':'Новый профиль',`<form id="memberForm" novalidate>
  <div class="sectionTabs">${['Профиль','Интересы','Просмотр'].map((t,i)=>`<button type="button" aria-pressed="${i===0}" data-part="${i}">${t}</button>`).join('')}</div>
  <div class="memberParts">
  <section>
  <div class="miniBanner">${personalCoverView(me)}${framedAvatar(`<img referrerpolicy="no-referrer" alt="" id="facePreview" src="${esc(images.find(([,i])=>i===face)[0])}">`)}</div>
- <fieldset class="faces"><legend>Аватар</legend>${images.map(([url,i])=>`<label><input type="radio" name="face" value="${i}" ${face===i?'checked':''} aria-label="${i<0?'Фото профиля':'Вики '+(i+1)}"><img alt="" referrerpolicy="no-referrer" src="${esc(url)}"></label>`).join('')}</fieldset>
+ <fieldset class="faces"><legend>Аватар</legend>${images.map(([url,i])=>`<label><input type="radio" name="face" value="${i}" ${face===i?'checked':''} aria-label="${portraitLabel(i)}"><img alt="" referrerpolicy="no-referrer" src="${esc(url)}"></label>`).join('')}</fieldset>
  <label class="editText">Имя или ник<input required autocomplete="nickname" name="nick" placeholder="Например, Сора" maxlength="32" value="${esc(signedIn()?profileName():'')}"></label>
  ${connection()||account?'<button type="button" class="secondary authSettingsLink" data-member="connections">Связанные аккаунты · Google и ВК</button>':''}
  <label class="editText">О себе<textarea rows="2" name="bio" maxlength="120" placeholder="Что тебе нравится смотреть?">${esc(me.bio||'')}</textarea></label>
@@ -234,7 +234,7 @@ function viewerSettings(part=0){
  select([0,1,2].includes(part)?part:0);
  form.onchange=e=>{
   const field=e.target;
-  if(field.name==='face')$('#facePreview').src=field.nextElementSibling.src;
+  if(field.name==='face'){const image=$('#facePreview');image.src=field.nextElementSibling.src;image.parentElement.querySelector('.avatarMotion')?.remove();image.insertAdjacentHTML('afterend',avatarMotionMarkup(Number(field.value)))}
   if(field.name==='cover')$('.miniBanner .myCover').style.backgroundImage='url("'+field.nextElementSibling.src+'")';
  };
  form.onsubmit=e=>{

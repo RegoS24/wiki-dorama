@@ -53,7 +53,7 @@ window.addEventListener('storage',e=>{
  refreshHearts();
 });
 function cache(){
- if(unlockFrames())saveMe();
+ const frames=unlockFrames(),avatars=unlockAvatars();if(frames||avatars)saveMe();
  if(account){queueProfile();return true}
  try{localStorage.setItem(localKey,JSON.stringify([...saved]));return true}catch{return false}
 }

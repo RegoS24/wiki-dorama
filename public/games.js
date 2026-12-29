@@ -6,7 +6,7 @@ function mergeGuest(){
  const other=local('_cinema',null);if(!other)return;
  for(const [key,value] of Object.entries(other)){
   if(key==='history')continue;
-  if(['unlockedFrames','unlockedAchievements'].includes(key)&&Array.isArray(value)){me[key]=uniq([...(me[key]||[]),...value]);continue}
+  if(['unlockedFrames','unlockedAchievements','unlockedAvatars'].includes(key)&&Array.isArray(value)){me[key]=uniq([...(me[key]||[]),...value]);continue}
   if(JSON.stringify(me[key])===guestSnapshot[key])me[key]=value;
  }
 }
@@ -24,7 +24,7 @@ function mergeGuestHistory(){
 }
 function saveMe(){
  if(!account){mergeGuest();mergeGuestHistory()}
- unlockFrames();unlockAchievements();
+ unlockFrames();unlockAvatars();unlockAchievements();
  if(account){queueProfile();return true}
  const ok=persist('_cinema',me);if(ok)rememberGuest();return ok;
 }
@@ -218,13 +218,15 @@ function profileRewards(){
  const premiumTotal=typeof premiumFrameIds!=='undefined'?premiumFrameIds.length:0,premiumUnlocked=typeof premiumFrameIds!=='undefined'?premiumFrameIds.filter(frameAvailable).length:0;
  return `<div class="dashRewardLead"><section class="dashPanel"><span class="dashIcon">${icon('snow')}</span><strong>${me.coins}</strong><p>Снежинок</p><button class="primary" data-tree>Задания и игры</button></section><section class="dashPanel"><span class="dashIcon">${icon('star')}</span><strong>${unlocked} / ${total}</strong><p>Коллекционные рамки${premiumTotal?' · GOLD '+premiumUnlocked+'/'+premiumTotal:''}</p><button class="secondary" data-frame-menu>Примерить рамки</button></section><section class="dashPanel"><span class="dashIcon">${icon('glint')}</span><strong>${level()}</strong><p>Уровень дружбы · ${me.xp%50}/50</p><progress class="level" max="50" value="${me.xp%50}"></progress></section></div>
  <section class="dashPanel dashFrames">${frameGallery()}</section>
+ <section class="dashPanel dashAvatars">${avatarGallery()}</section>
  <div class="dashTwo"><section class="dashPanel">${sectionHead('Достижения','Награды за активность')}<div class="dashAwards">${awards()}</div></section>
  <section class="dashPanel">${sectionHead('Карточки актёров · '+me.cards.length,'Твоя коллекция')}${album()}<button class="link" data-tree>Открыть задания ›</button></section></div>`;
 }
 function profileAppearance(){
  const selected=presetCoverIndex(me),custom=privateCoverData(me);
- return `<div class="dashTwo"><section class="dashPanel">${sectionHead('Аватар и рамка','Персональный образ')}<div class="dashAvatarPreview">${framePreview(wornFrame())}<div><b>${avatarFrames[wornFrame()].name}</b><small>Текущая рамка</small></div></div><div class="dashActions"><button class="primary" data-account="device">Изменить аватар</button><button class="secondary" data-frame-menu>Примерить рамку</button></div></section>
+ return `<div class="dashTwo"><section class="dashPanel">${sectionHead('Аватар и рамка','Персональный образ')}<div class="dashAvatarPreview">${framePreview(wornFrame())}<div><b>${avatarFrames[wornFrame()].name}</b><small>Текущая рамка</small></div></div><div class="dashActions"><button class="primary" data-avatar-menu>Коллекция аватарок</button><button class="secondary" data-frame-menu>Примерить рамку</button><button class="link" data-account="device">Редактировать профиль</button></div></section>
  <section class="dashPanel">${sectionHead('Образ Вики','Выбери любимую помощницу')}<div class="dashAvatarPreview">${fox()}<div><b>${looks[me.look||0]}</b><small>Текущий образ</small></div></div><button class="secondary" data-look>Открыть гардероб</button></section></div>
+ <section class="dashPanel dashAvatars">${avatarGallery()}</section>
  <section class="dashPanel">${sectionHead('Обложка профиля','Выбери фон шапки. Смена применяется сразу.')}<div class="dashCovers">${covers.map((name,i)=>`<button data-profile-cover="${i}" aria-pressed="${!custom&&i===selected}" aria-label="Обложка ${i+1}"><img alt="" src="assets/${name}.webp"><span>${['Киноистория','Вечер вдвоём','Мир дорам','Зимняя сказка'][i]||'Обложка '+(i+1)}${!custom&&i===selected?' · ✓':''}</span></button>`).join('')}</div>
  <div class="customCoverPanel"><div class="customCoverSample">${custom?`<img alt="Моя обложка" src="${custom}">`:`<span>${icon('edit')}</span>`}</div><div><h3>Своя обложка ${custom?'· ✓':''}</h3><p>JPG, PNG или WebP до 12 МБ. Кадрируем центр в формате 3:1. Фото видно только в твоём профиле.</p><small>${account?'Хранится в зашифрованном облачном профиле.':'Хранится в этом браузере.'}</small><div class="dashActions"><label class="coverUpload secondary">${custom?'Заменить фото':'Загрузить фото'}<input type="file" accept="image/jpeg,image/png,image/webp" data-upload-cover></label>${custom?'<button class="link" data-reset-cover>Вернуть стандартную</button>':''}</div></div></div>
  </section>`;
