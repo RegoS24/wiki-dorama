@@ -1,4 +1,5 @@
 'use strict';
+// Gold collection release; verified assets are immutable by their cache version.
 // IDs are shared with saved profiles and published club cards. Keep 0–7 stable.
 const avatarFrames=[
  {name:'Без рамки'},

@@ -1,4 +1,5 @@
 'use strict';
+// Gold collection release; verified assets are immutable by their cache version.
 let me,tabState=1,guestSnapshot={};
 function mergeGuest(){
  if(account||!me)return;

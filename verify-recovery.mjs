@@ -33,6 +33,7 @@ for(const base of [primary,mirror]){
   const path=url.slice((backup?other:base).length).split('?')[0];
   assert(path,'the offline page must come from the release, never from a navigation request');
   if(backup)fallbacks++;
+  if(/\.(?:js|css)$/.test(path))assert.equal(params.cache,'reload');
   if(path==='public/catalog.js'&&(mode==='corrupt'||!backup))return new Response('invalid content');
   return new Response(fs.readFileSync(path||'index.html'),{headers:{'Content-Type':path?'text/javascript':'text/html'}});
  };
