@@ -32,7 +32,7 @@ for(const id of [-1,1.2,2,3,4,5,6,7,8,NaN])assert.equal(app.wearFrame(id),false)
 assert.ok(app.wearFrame(1));
 app.me().xp=50;assert.ok(app.wearFrame(2));assert.equal(app.wearFrame(3),false);
 app.me().xp=150;assert.ok(app.wearFrame(3));
-assert.equal((app.frameGallery().match(/<progress/g)||[]).length,4);
+assert.equal((app.frameGallery().match(/<progress/g)||[]).length,8);
 app.frameDialog(4);assert.match(app.output(),/data-quiz/);
 assert.doesNotMatch(app.output(),/data-wear-frame/);
 app.quest('quiz');assert.ok(app.wearFrame(4));
@@ -61,6 +61,29 @@ app.installProfile({key:'other'},{likes:[],holiday:{year:2027,earned:['quiz']},m
 assert.ok(app.wearFrame(4));assert.equal(app.queued(),2);
 assert.match(app.framedAvatar('xyz',7),/data-ring="7"/);
 assert.match(app.framedAvatar('xyz',99),/data-ring="0"/);
+assert.doesNotMatch(app.framedAvatar('xyz',7),/data-premium/);
+assert.match(app.framedAvatar('xyz',8),/data-ring="8" data-premium/);
+assert.match(app.frameGallery(),/Золотая коллекция/);
+app.guest({});
+for(const id of [8,9,10,11,12])assert.equal(app.wearFrame(id),false);
+app.frameDialog(8);assert.match(app.output(),/max="50" value="0"/);assert.doesNotMatch(app.output(),/data-wear-frame/);
+app.me().history=Object.fromEntries(Array.from({length:49},(_,i)=>[i+1,{state:3}]));
+app.cache();assert.equal(app.wearFrame(8),false);
+app.mark({id:50},3);assert.ok(app.wearFrame(8));
+app.me().finished=Array.from({length:499},(_,i)=>'1/1/'+(i+1));
+app.me().finished.push(app.me().finished[0]);app.cache();assert.equal(app.wearFrame(9),false);
+app.me().finished.push('2/1/1');app.cache();assert.ok(app.wearFrame(9));
+app.me().xp=1199;app.cache();assert.equal(app.wearFrame(10),false);
+app.me().xp=1200;app.cache();assert.ok(app.wearFrame(10));
+app.me().seconds=539999;app.cache();assert.equal(app.wearFrame(11),false);
+app.me().seconds=540000;app.cache();assert.ok(app.wearFrame(11));
+app.me().history={};app.me().finished=[];app.me().xp=0;app.me().seconds=0;
+app.mark({id:1},0);app.startProfile();assert.equal(app.wornFrame(),11);
+assert.ok([8,9,10,11].every(i=>app.me().unlockedFrames.includes(i)));
+assert.match(app.frameGallery(),/GOLD/);app.frameDialog(11);assert.match(app.output(),/Снять рамку/);
+app.installProfile({key:'new'},{likes:[],me:{xp:0,date:app.me().date,daily:[],history:{}}},1);
+assert.equal(app.wearFrame(11),false);
+console.log('OK: four individual Gold rewards, boundary checks, unique episode count, permanent unlocks and isolated accounts');
 console.log('OK: frame quests, progress, legacy levels, award persistence, guest and cloud isolation, avatar and club previews');
 const frameCss=readFileSync('public/frames.css','utf8');
 for(const [offset,name] of ['lilac','aurora','gold','fir','ice','sakura','crown'].entries()){
@@ -74,3 +97,16 @@ for(const [offset,name] of ['lilac','aurora','gold','fir','ice','sakura','crown'
 assert.doesNotMatch(frameCss,/\.framedAvatar\[data-ring="(?:1|2|3)"\]\{box-shadow/);
 assert.match(frameCss,/\.framedAvatar:not\(\[data-ring="0"\]\):after/);
 console.log('OK: all seven themed transparent WebP overlays; stable frame IDs and plain avatar without decoration');
+
+for(const [offset,name] of ['dragon','phoenix','celestial','cinema'].entries()){
+ const id=offset+8;
+ assert.ok(frameCss.includes('[data-ring="'+id+'"]{--ring-art:url(assets/frame-premium-'+name+'.webp)'));
+ const img=readFileSync('public/assets/frame-premium-'+name+'.webp');
+ assert.equal(img.toString('ascii',8,12),'WEBP');
+ assert.ok(img.includes(Buffer.from('ALPH'))||img.includes(Buffer.from('VP8L')));
+ assert.ok(img.length<110000);
+}
+assert.match(frameCss,/mask:var\(--ring-art\) center\/contain no-repeat/);
+assert.match(frameCss,/@keyframes premiumGoldSweep/);
+assert.match(frameCss,/prefers-reduced-motion:reduce\)\{\.framedAvatar\[data-premium\]:before\{display:none/);
+console.log('OK: four generated transparent Gold assets with masked motion and reduced-motion support');

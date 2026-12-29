@@ -78,3 +78,37 @@ html[data-theme] .baseFrameChoice[aria-pressed=true]{border-color:var(--lilac);b
 .frameChoices button{padding-block:17px}
 @media(max-width:780px){.frameFitting{padding-top:28px}}
 @media(max-width:365px){.baseFrameChoice .framedAvatar{margin:3px}}
+
+/* Gold-tier collection is an additive layer. Existing 0–7 artwork is untouched. */
+.framedAvatar[data-ring="8"]{--ring-art:url(assets/frame-premium-dragon.webp);--gold-period:6s;--gold-delay:-.5s;--gold-angle:118deg}
+.framedAvatar[data-ring="9"]{--ring-art:url(assets/frame-premium-phoenix.webp);--gold-period:5.4s;--gold-delay:-1.6s;--gold-angle:55deg}
+.framedAvatar[data-ring="10"]{--ring-art:url(assets/frame-premium-celestial.webp);--gold-period:7.6s;--gold-delay:-3.1s;--gold-angle:147deg}
+.framedAvatar[data-ring="11"]{--ring-art:url(assets/frame-premium-cinema.webp);--gold-period:6.8s;--gold-delay:-2.2s;--gold-angle:105deg}
+.framedAvatar[data-premium]{--ring-size:148%}
+.framedAvatar[data-premium]:after{filter:drop-shadow(0 1px 2px #B078363B)}
+.framedAvatar[data-premium]:before{content:"";position:absolute;z-index:3;pointer-events:none;left:50%;top:50%;width:var(--ring-size);aspect-ratio:1;transform:translate(-50%,-50%);background:linear-gradient(var(--gold-angle,115deg),transparent 25%,#FFD98B00 35%,#FFEAB857 42%,#FFFFFFD9 47%,#FFE0A253 53%,transparent 65%) -170% 50%/250% 100% no-repeat;-webkit-mask:var(--ring-art) center/contain no-repeat;mask:var(--ring-art) center/contain no-repeat;mix-blend-mode:screen;opacity:0}
+@media(prefers-reduced-motion:no-preference){
+ .framedAvatar[data-premium]:before{animation:premiumGoldSweep var(--gold-period,6s) var(--gold-delay,0s) ease-in-out infinite}
+ .framedAvatar[data-premium]:after{animation:premiumGoldGlow var(--gold-period,6s) var(--gold-delay,0s) ease-in-out infinite}
+}
+@keyframes premiumGoldSweep{0%,12%{background-position:-170% 50%;opacity:0}23%{opacity:.83}52%{background-position:190% 50%;opacity:.9}63%,100%{background-position:190% 50%;opacity:0}}
+@keyframes premiumGoldGlow{0%,100%{filter:drop-shadow(0 1px 2px #B078363B)}35%{filter:drop-shadow(0 0 4px #E8B9568A)}65%{filter:drop-shadow(0 1px 2px #B0783655)}}
+@media(prefers-reduced-motion:reduce){.framedAvatar[data-premium]:before{display:none}.framedAvatar[data-premium]:after{animation:none}}
+#member .framedAvatar[data-premium],.discussionByline .framedAvatar[data-premium],.discussionComposeHead .framedAvatar[data-premium]{--ring-size:145%}
+.premiumFrameSection{margin-top:24px;padding-top:22px;border-top:1px solid var(--stroke)}
+.premiumFrameHead{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin:0 0 14px}
+.premiumFrameHead h3{margin:0 0 5px;font-weight:850;font-size:clamp(18px,2vw,24px);color:var(--gold)}
+.premiumFrameHead p{color:var(--muted);margin:0;line-height:1.4;font-size:13px}
+.premiumTier{display:inline-flex;align-items:center;justify-content:center;gap:5px;color:var(--gold);background:var(--wash);border:1px solid var(--gold);border-radius:100px;padding:4px 8px;font-size:10px;font-weight:850;letter-spacing:.09em;white-space:nowrap;line-height:1.3}
+.frameCard.premiumFrameCard{--glow:#CF9A3527;background:radial-gradient(ellipse at 50% 28%,var(--glow),transparent 67%),var(--panel);padding-top:23px}
+.premiumFrameCard .framedAvatar{width:clamp(80px,8.5vw,116px);margin:15px auto 16px}
+.premiumFrameCard .premiumTier{margin-bottom:5px}
+.premiumFrameCard .frameTask{min-height:2.4em}
+.premiumFrameCard:hover,.premiumFrameCard[aria-pressed=true]{border-color:var(--gold)}
+.frameFitting[data-premium-fit]{--glow:#CF9A3524;padding-top:25px}
+.frameFitting[data-premium-fit] .framedAvatar{width:clamp(94px,14vw,144px);margin:22px auto 19px}
+.premiumFrameChoices{grid-template-columns:repeat(4,minmax(0,1fr))}
+.premiumFrameChoices button{border-color:var(--stroke)}
+.premiumFrameChoices button[aria-pressed=true]{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+@media(max-width:780px){.premiumFrameHead h3{font-size:19px}.premiumFrameCard .framedAvatar{width:80px}}
+@media(max-width:365px){.premiumFrameHead{flex-wrap:wrap}}

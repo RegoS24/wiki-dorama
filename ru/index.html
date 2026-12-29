@@ -1782,6 +1782,40 @@ html[data-theme] .baseFrameChoice[aria-pressed=true]{border-color:var(--lilac);b
 @media(max-width:780px){.frameFitting{padding-top:28px}}
 @media(max-width:365px){.baseFrameChoice .framedAvatar{margin:3px}}
 
+/* Gold-tier collection is an additive layer. Existing 0–7 artwork is untouched. */
+.framedAvatar[data-ring="8"]{--ring-art:url(assets/frame-premium-dragon.webp);--gold-period:6s;--gold-delay:-.5s;--gold-angle:118deg}
+.framedAvatar[data-ring="9"]{--ring-art:url(assets/frame-premium-phoenix.webp);--gold-period:5.4s;--gold-delay:-1.6s;--gold-angle:55deg}
+.framedAvatar[data-ring="10"]{--ring-art:url(assets/frame-premium-celestial.webp);--gold-period:7.6s;--gold-delay:-3.1s;--gold-angle:147deg}
+.framedAvatar[data-ring="11"]{--ring-art:url(assets/frame-premium-cinema.webp);--gold-period:6.8s;--gold-delay:-2.2s;--gold-angle:105deg}
+.framedAvatar[data-premium]{--ring-size:148%}
+.framedAvatar[data-premium]:after{filter:drop-shadow(0 1px 2px #B078363B)}
+.framedAvatar[data-premium]:before{content:"";position:absolute;z-index:3;pointer-events:none;left:50%;top:50%;width:var(--ring-size);aspect-ratio:1;transform:translate(-50%,-50%);background:linear-gradient(var(--gold-angle,115deg),transparent 25%,#FFD98B00 35%,#FFEAB857 42%,#FFFFFFD9 47%,#FFE0A253 53%,transparent 65%) -170% 50%/250% 100% no-repeat;-webkit-mask:var(--ring-art) center/contain no-repeat;mask:var(--ring-art) center/contain no-repeat;mix-blend-mode:screen;opacity:0}
+@media(prefers-reduced-motion:no-preference){
+ .framedAvatar[data-premium]:before{animation:premiumGoldSweep var(--gold-period,6s) var(--gold-delay,0s) ease-in-out infinite}
+ .framedAvatar[data-premium]:after{animation:premiumGoldGlow var(--gold-period,6s) var(--gold-delay,0s) ease-in-out infinite}
+}
+@keyframes premiumGoldSweep{0%,12%{background-position:-170% 50%;opacity:0}23%{opacity:.83}52%{background-position:190% 50%;opacity:.9}63%,100%{background-position:190% 50%;opacity:0}}
+@keyframes premiumGoldGlow{0%,100%{filter:drop-shadow(0 1px 2px #B078363B)}35%{filter:drop-shadow(0 0 4px #E8B9568A)}65%{filter:drop-shadow(0 1px 2px #B0783655)}}
+@media(prefers-reduced-motion:reduce){.framedAvatar[data-premium]:before{display:none}.framedAvatar[data-premium]:after{animation:none}}
+#member .framedAvatar[data-premium],.discussionByline .framedAvatar[data-premium],.discussionComposeHead .framedAvatar[data-premium]{--ring-size:145%}
+.premiumFrameSection{margin-top:24px;padding-top:22px;border-top:1px solid var(--stroke)}
+.premiumFrameHead{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin:0 0 14px}
+.premiumFrameHead h3{margin:0 0 5px;font-weight:850;font-size:clamp(18px,2vw,24px);color:var(--gold)}
+.premiumFrameHead p{color:var(--muted);margin:0;line-height:1.4;font-size:13px}
+.premiumTier{display:inline-flex;align-items:center;justify-content:center;gap:5px;color:var(--gold);background:var(--wash);border:1px solid var(--gold);border-radius:100px;padding:4px 8px;font-size:10px;font-weight:850;letter-spacing:.09em;white-space:nowrap;line-height:1.3}
+.frameCard.premiumFrameCard{--glow:#CF9A3527;background:radial-gradient(ellipse at 50% 28%,var(--glow),transparent 67%),var(--panel);padding-top:23px}
+.premiumFrameCard .framedAvatar{width:clamp(80px,8.5vw,116px);margin:15px auto 16px}
+.premiumFrameCard .premiumTier{margin-bottom:5px}
+.premiumFrameCard .frameTask{min-height:2.4em}
+.premiumFrameCard:hover,.premiumFrameCard[aria-pressed=true]{border-color:var(--gold)}
+.frameFitting[data-premium-fit]{--glow:#CF9A3524;padding-top:25px}
+.frameFitting[data-premium-fit] .framedAvatar{width:clamp(94px,14vw,144px);margin:22px auto 19px}
+.premiumFrameChoices{grid-template-columns:repeat(4,minmax(0,1fr))}
+.premiumFrameChoices button{border-color:var(--stroke)}
+.premiumFrameChoices button[aria-pressed=true]{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+@media(max-width:780px){.premiumFrameHead h3{font-size:19px}.premiumFrameCard .framedAvatar{width:80px}}
+@media(max-width:365px){.premiumFrameHead{flex-wrap:wrap}}
+
 /* Wiki Dorama: personal dashboard, scoped away from the global/VK navigation. */
 html[data-theme] .profileDashboard{display:grid;gap:18px;margin:12px 0 32px;min-width:0}
 .profileDashboard *{min-width:0}
@@ -11072,7 +11106,8 @@ function profileLibrary(){
 }
 function profileRewards(){
  const total=rewardIds.length,unlocked=rewardIds.filter(frameAvailable).length;
- return `<div class="dashRewardLead"><section class="dashPanel"><span class="dashIcon">${icon('snow')}</span><strong>${me.coins}</strong><p>Снежинок</p><button class="primary" data-tree>Задания и игры</button></section><section class="dashPanel"><span class="dashIcon">${icon('star')}</span><strong>${unlocked} / ${total}</strong><p>Коллекционные рамки</p><button class="secondary" data-frame-menu>Примерить рамки</button></section><section class="dashPanel"><span class="dashIcon">${icon('glint')}</span><strong>${level()}</strong><p>Уровень дружбы · ${me.xp%50}/50</p><progress class="level" max="50" value="${me.xp%50}"></progress></section></div>
+ const premiumTotal=typeof premiumFrameIds!=='undefined'?premiumFrameIds.length:0,premiumUnlocked=typeof premiumFrameIds!=='undefined'?premiumFrameIds.filter(frameAvailable).length:0;
+ return `<div class="dashRewardLead"><section class="dashPanel"><span class="dashIcon">${icon('snow')}</span><strong>${me.coins}</strong><p>Снежинок</p><button class="primary" data-tree>Задания и игры</button></section><section class="dashPanel"><span class="dashIcon">${icon('star')}</span><strong>${unlocked} / ${total}</strong><p>Коллекционные рамки${premiumTotal?' · GOLD '+premiumUnlocked+'/'+premiumTotal:''}</p><button class="secondary" data-frame-menu>Примерить рамки</button></section><section class="dashPanel"><span class="dashIcon">${icon('glint')}</span><strong>${level()}</strong><p>Уровень дружбы · ${me.xp%50}/50</p><progress class="level" max="50" value="${me.xp%50}"></progress></section></div>
  <section class="dashPanel dashFrames">${frameGallery()}</section>
  <div class="dashTwo"><section class="dashPanel">${sectionHead('Достижения','Награды за активность')}<div class="dashAwards">${awards()}</div></section>
  <section class="dashPanel">${sectionHead('Карточки актёров · '+me.cards.length,'Твоя коллекция')}${album()}<button class="link" data-tree>Открыть задания ›</button></section></div>`;
@@ -11190,7 +11225,7 @@ document.addEventListener('click',async e=>{
 </script>
 <script>
 'use strict';
-// IDs are shared with saved profiles and published club cards. Keep 0–3 stable.
+// IDs are shared with saved profiles and published club cards. Keep 0–7 stable.
 const avatarFrames=[
  {name:'Без рамки'},
  {name:'Сирень'},
@@ -11203,9 +11238,15 @@ const avatarFrames=[
  {name:'Снежная сакура',goal:2,task:'Выбери 2 любимых актёров',hint:'Открой дораму, нажми на имя актёра и выбери «В любимые актёры».',
   count:()=>new Set(me.stars).size},
  {name:'Корона киномана',goal:5,task:'Отметь 5 дорам как просмотренные',hint:'В карточке каждой дорамы выбери статус «Просмотрено».',
-  count:()=>Object.values(me.history||{}).filter(p=>p?.state===3).length}
+  count:()=>Object.values(me.history||{}).filter(p=>p?.state===3).length},
+ {name:'Императорский дракон',premium:true,goal:50,task:'Заверши 50 дорам',hint:'Отметь 50 разных дорам как просмотренные. Эту рамку можно заслужить, а не купить.',count:()=>Object.values(me.history||{}).filter(p=>p?.state===3).length,action:'data-nav="profile-library"',label:'Мои дорамы'},
+ {name:'Золотой феникс',premium:true,goal:500,task:'Посмотри 500 серий',hint:'Заверши 500 разных серий. Повторный просмотр одной серии не увеличивает счётчик.',count:()=>new Set(me.finished||[]).size},
+ {name:'Небесная династия',premium:true,goal:25,task:'Достигни 25-го уровня дружбы',hint:'Выполняй задания Вики и повышай уровень дружбы до 25.',count:()=>1+Math.floor((Number(me.xp)||0)/50),action:'data-tree',label:'К заданиям Вики'},
+ {name:'Вечное кино',premium:true,goal:150,task:'Набери 150 часов просмотра',hint:'Накопи 150 часов просмотра дорам. Пройденное время сохраняется в профиле.',count:()=>Math.floor((me.seconds||0)/3600),action:'data-nav="profile-library"',label:'Мои дорамы'}
 ];
-const rewardIds=avatarFrames.flatMap((f,i)=>f.goal?[i]:[]);
+const rewardIds=avatarFrames.flatMap((f,i)=>f.goal&&!f.premium?[i]:[]);
+const premiumFrameIds=avatarFrames.flatMap((f,i)=>f.premium?[i]:[]);
+const allRewardFrameIds=[...rewardIds,...premiumFrameIds];
 const frameAvailable=id=>{
  const f=avatarFrames[id];
  return Number.isInteger(id)&&!!f&&(f.goal?!!me.unlockedFrames?.includes(id):!f.level||level()>=f.level);
@@ -11213,7 +11254,7 @@ const frameAvailable=id=>{
 const wornFrame=()=>frameAvailable(me.frame)?me.frame:0;
 
 function unlockFrames(notify=true){
- const fresh=rewardIds.filter(id=>!frameAvailable(id)&&avatarFrames[id].count()>=avatarFrames[id].goal);
+ const fresh=allRewardFrameIds.filter(id=>!frameAvailable(id)&&avatarFrames[id].count()>=avatarFrames[id].goal);
  if(!fresh.length)return false;
  me.unlockedFrames=[...me.unlockedFrames||[],...fresh];
  if(notify){
@@ -11236,7 +11277,7 @@ function wearFrame(id){
 }
 function framedAvatar(content,id=wornFrame()){
  const ring=Number.isInteger(id)&&avatarFrames[id]?id:0;
- return `<i class="framedAvatar" data-ring="${ring}">${content}</i>`;
+ return `<i class="framedAvatar" data-ring="${ring}"${avatarFrames[ring].premium?' data-premium':''}>${content}</i>`;
 }
 function framePreview(id){
  const src=signedIn()?photoUrl():portraits[foxIndex()];
@@ -11254,7 +11295,14 @@ function frameGallery(){
   const f=avatarFrames[id];
   return `<button class="frameCard" data-try-frame="${id}" aria-haspopup="dialog" aria-pressed="${wornFrame()===id}">
    ${framePreview(id)}<b>${f.name}</b><span class="frameTask">${f.task}</span>${frameStatus(id,true)}</button>`;
- }).join('')+'</div><h3 class="baseFrameTitle">Базовые рамки и уровни дружбы</h3><div class="baseFrameGrid">'+avatarFrames.slice(0,4).map((f,id)=>`<button class="baseFrameChoice" data-try-frame="${id}" aria-pressed="${wornFrame()===id}">${framePreview(id)}<span><b>${f.name}</b><small>${wornFrame()===id?'Надета · ✓':frameAvailable(id)?'Доступна': 'Уровень '+level()+' / '+f.level}</small></span></button>`).join('')+'</div>';
+ }).join('')+'</div><h3 class="baseFrameTitle">Базовые рамки и уровни дружбы</h3><div class="baseFrameGrid">'+avatarFrames.slice(0,4).map((f,id)=>`<button class="baseFrameChoice" data-try-frame="${id}" aria-pressed="${wornFrame()===id}">${framePreview(id)}<span><b>${f.name}</b><small>${wornFrame()===id?'Надета · ✓':frameAvailable(id)?'Доступна': 'Уровень '+level()+' / '+f.level}</small></span></button>`).join('')+'</div>'+premiumFrameGallery();
+}
+const premiumTier=()=>'<span class="premiumTier" aria-label="Золотая премиальная рамка">✦ GOLD</span>';
+function premiumFrameGallery(){
+ return '<section class="premiumFrameSection"><div class="premiumFrameHead"><div><h3>Золотая коллекция</h3><p>Редкие анимированные рамки за выдающиеся достижения.</p></div><span class="premiumTier">✦ PREMIUM</span></div><div class="frameGrid premiumFrameGrid">'+premiumFrameIds.map(id=>{
+  const f=avatarFrames[id];
+  return `<button class="frameCard premiumFrameCard" data-try-frame="${id}" aria-haspopup="dialog" aria-pressed="${wornFrame()===id}">${premiumTier()}${framePreview(id)}<b>${f.name}</b><span class="frameTask">${f.task}</span>${frameStatus(id,true)}</button>`;
+ }).join('')+'</div></section>';
 }
 function frameDialog(id){
  const f=avatarFrames[id];if(!f)return;
@@ -11266,10 +11314,11 @@ function frameDialog(id){
  const desc=f.goal?(open?'Задание выполнено. Рамка останется в коллекции.':f.hint)
  :open?(id?'Базовая рамка':'Аватар без украшений'):'Достигни уровня дружбы '+f.level+'. Сейчас у тебя уровень '+level()+'.';
  show(titleBar('Рамки аватара')+`<div class="frameRoom">
-  <div class="frameFitting" data-try-frame="${id}">${framePreview(id)}
+  <div class="frameFitting" data-try-frame="${id}"${f.premium?' data-premium-fit':''}>${f.premium?premiumTier():''}${framePreview(id)}
    <h3>${f.name}</h3>${f.goal?frameStatus(id):''}<p>${desc}</p>${action}
   </div>
   <div class="frameChoices">${rewardIds.map(i=>`<button aria-label="${avatarFrames[i].name}" data-try-frame="${i}" aria-pressed="${id===i}">${framePreview(i)}</button>`).join('')}</div>
+  <h3 class="baseFrameTitle">Золотая коллекция</h3><div class="frameChoices premiumFrameChoices">${premiumFrameIds.map(i=>`<button aria-label="${avatarFrames[i].name}" data-try-frame="${i}" aria-pressed="${id===i}">${framePreview(i)}</button>`).join('')}</div>
   <div class="filters">${avatarFrames.slice(0,4).map((v,i)=>`<button data-try-frame="${i}" aria-pressed="${i===id}">${v.name}${frameAvailable(i)?'':' · ур. '+v.level}</button>`).join('')}</div>
  </div>`);
 }
