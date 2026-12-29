@@ -2871,6 +2871,24 @@ html[data-theme] #feedback .discussionSend{min-height:42px;padding:9px 15px}
 @media(prefers-reduced-motion:reduce){.albumTile.rarity-4.is-owned .albumFrame{animation:none}}
 /* Keep the engravings clear of the card title and rank marker. */
 .albumTile .albumCaption{padding:27% 12% 12%}.albumTile.albumCompact .albumCaption{padding-bottom:12%}.albumTile .albumRankMark{left:10%;top:9%}.albumTile.is-locked .albumLock{right:10%;top:9%}
+/* The frame overlays, rather than sits inside, the card perimeter. No second yellow outline. */
+.albumTile{border:0!important;overflow:visible!important;isolation:isolate;border-radius:12px;background:#172820;box-shadow:0 3px 12px #0003}
+.albumTile .albumImage{border-radius:inherit}.albumTile .albumPhoto{border-radius:inherit;clip-path:inset(0 round 12px);object-fit:cover}
+.albumTile .albumCaption{border-radius:0 0 12px 12px;clip-path:inset(0 round 0 0 12px 12px)}
+.albumTile .albumFrame{inset:-1.35%;width:102.7%;height:102.7%;max-width:none;object-fit:fill;z-index:5;pointer-events:none}
+.albumTile .albumRankMark,.albumTile.is-locked .albumLock{z-index:6}
+/* The identity and frame never vanish while the image is loading or if a provider is down. */
+.albumTile:not(.albumPhotoReady) .albumImage,.albumTile:not(.albumPhotoReady) .albumCaption{visibility:visible}
+.albumTile:not(.albumPhotoReady){background:linear-gradient(140deg,#24463b,#142b24);box-shadow:0 3px 12px #0003}
+.albumTile:not(.albumPhotoReady)::before{content:none}
+.albumTile.albumPhotoFailed{display:block!important}
+.albumTile:not(.albumPhotoReady) .albumPhoto{visibility:hidden}
+.albumPhotoStatus{position:absolute;inset:10% 12% 25%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#dbe4db;text-align:center;z-index:1;pointer-events:none;font-size:.75rem}
+.albumPhotoStatus i{width:24px;height:24px;border:2px solid #ffffff3d;border-top-color:var(--rank);border-radius:50%;animation:albumLoadingSpin 1s linear infinite}
+.albumPhotoStatus b,.albumPhotoStatus small{font-size:.72rem;line-height:1.3}.albumPhotoStatus small{font-size:.65rem;color:#c5d2c7}
+.albumTile.albumPhotoReady .albumPhotoStatus{display:none}.albumTile.albumPhotoFailed .albumPhotoStatus i{animation:none;border-color:var(--rank);border-radius:6px;opacity:.65}.albumTile.albumPhotoFailed .albumPhotoStatus b{font-size:0}.albumTile.albumPhotoFailed .albumPhotoStatus b::after{content:'Фото пока недоступно';font-size:.72rem}.albumTile.albumPhotoFailed .albumPhotoStatus small{font-size:0}.albumTile.albumPhotoFailed .albumPhotoStatus small::after{content:'Нажми, чтобы открыть карточку';font-size:.63rem}
+.albumRetryButton{justify-self:end;font-size:.79rem;min-height:34px}.albumRetryDetail{display:none}.albumDetail:has(.albumPhotoFailed) .albumRetryDetail{display:inline-flex}
+@keyframes albumLoadingSpin{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.albumPhotoStatus i{animation:none}}@media(max-width:620px){.albumTile{border-radius:9px}.albumTile .albumPhoto{clip-path:inset(0 round 9px)}.albumTile .albumCaption{border-radius:0 0 9px 9px;clip-path:inset(0 round 0 0 9px 9px)}}
 </style></head>
 <body>
 <div id="opening" role="status"><div><svg viewBox="0 0 64 50" aria-hidden="true"><g transform="rotate(-10 32 25)"><rect x="3" y="6" width="58" height="38" rx="5" fill="#C6193B"/><path fill="#FFDB8B" d="M32 13l4 7.6 8.5 1.4-6.1 6 1.4 8.5-7.8-4-7.8 4 1.4-8.5-6.1-6 8.5-1.4z"/></g></svg><strong>Wiki Dorama</strong><p id="openingLine">Открываем каталог…</p>
@@ -11302,32 +11320,62 @@ function albumRank(key){const v=albumHash('wiki-card-v1:'+albumIdentity(key))%10
 function albumKeys(){return albumDistinct([...new Set([...(Array.isArray(me.albumCards)?me.albumCards:[]).filter(k=>typeof k==='string'&&/^[ad]:.+/.test(k)),...(Array.isArray(me.cards)?me.cards:[]).filter(n=>typeof n==='string'&&n).map(n=>'a:'+n)])])}
 const albumName=key=>key.startsWith('a:')?key.slice(2):movie(+key.slice(2))?.title||'Дорама #'+key.slice(2);
 // A card is rendered and awarded only after a real source decodes. Never accept the catalogue's generated text placeholder.
-const albumConfirmed=new Map(),albumProbes=new Map(),albumFailed=new Map(),albumAwardLocks=new Set();
+const albumConfirmed=new Map(),albumProbes=new Map(),albumFailed=new Map(),albumAwardLocks=new Set(),albumBlobUrls=new Map(),albumCacheJobs=new Map();
+const albumCacheName='wiki-dorama-collection-media-v1';
 const albumRealImage=u=>typeof u==='string'&&u.length>0&&!/\b(?:icon\.svg|winter-icon\.svg)($|[?#])/i.test(u)&&(!u.startsWith('data:')||/^data:image\/(?:webp|jpeg|png);base64,/i.test(u));
+function albumBundledImage(key){const actor=key.startsWith('a:'),d=actor?null:movie(+key.slice(2)),p=actor?actorLocalPhotos.get(key.slice(2))?.url:d&&storedArt(d.id);return typeof p==='string'&&/^assets\/(?:posters\/\d+\.webp|actor-[\w-]+\.webp)$/.test(p)?p:null}
 function albumImageCandidates(key){
- const id=key.slice(2),actor=key.startsWith('a:'),d=actor?null:movie(+id),confirmed=albumConfirmed.get(albumIdentity(key));
+ const id=key.slice(2),actor=key.startsWith('a:'),d=actor?null:movie(+id),confirmed=albumConfirmed.get(albumIdentity(key)),local=albumBundledImage(key);
  if(typeof fileEdition!=='undefined'&&fileEdition)return [confirmed,d&&art(d)].filter(albumRealImage);
- const source=actor?actorSources(id):d?posterSources(d):[];
- return [...new Set([confirmed,...source].filter(albumRealImage))];
+ const source=actor?actorSources(id):d?posterSources(d):[];const official=actor&&id==='Yang Xi Zi'&&typeof service!=='undefined'?service+'/cast/15338':null;const alternate=local&&typeof service!=='undefined'?service+'/app/public/'+local:null;
+ // Local official artwork is stable; otherwise keep the catalogue's preferred source and its alternatives.
+ return [...new Set([confirmed,local,alternate,official,...source].filter(albumRealImage))];
 }
-function albumProbe(url){return new Promise(resolve=>{if(!albumRealImage(url))return resolve(null);const img=new Image();let done=false;const finish=ok=>{if(done)return;done=true;clearTimeout(timer);img.onload=img.onerror=null;resolve(ok?url:null)};const timer=setTimeout(()=>finish(false),3000);img.referrerPolicy='no-referrer';img.onload=()=>finish(img.naturalWidth>=60&&img.naturalHeight>=60);img.onerror=()=>finish(false);img.src=url;if(img.complete&&img.naturalWidth>=60&&img.naturalHeight>=60)finish(true)})}
+function albumProbe(url,ms=8500){return new Promise(resolve=>{if(!albumRealImage(url))return resolve(null);const img=new Image();let done=false;const finish=ok=>{if(done)return;done=true;clearTimeout(timer);img.onload=img.onerror=null;resolve(ok?url:null)};const timer=setTimeout(()=>finish(false),ms);img.referrerPolicy='no-referrer';img.onload=()=>finish(img.naturalWidth>=60&&img.naturalHeight>=60);img.onerror=()=>finish(false);img.src=url;if(img.complete&&img.naturalWidth>=60&&img.naturalHeight>=60)finish(true)})}
+function albumAny(promises){return new Promise(resolve=>{if(!promises.length)return resolve(null);let n=promises.length,done=false;for(const p of promises)Promise.resolve(p).then(v=>{if(done)return;if(v){done=true;resolve(v)}else if(!--n){done=true;resolve(null)}},()=>{if(!done&&!--n){done=true;resolve(null)}})})}
+function albumCacheKey(key){return new URL('__collection_image_v1__/'+encodeURIComponent(albumIdentity(key)),document.baseURI).href}
+async function albumReadCached(key){
+ if(typeof caches==='undefined'||typeof URL==='undefined'||!URL.createObjectURL)return null;
+ const id=albumIdentity(key),previous=albumBlobUrls.get(id);if(previous)return previous;
+ try{const bucket=await caches.open(albumCacheName),r=await bucket.match(albumCacheKey(key));if(!r||!/^image\/(?:jpeg|png|webp)$/i.test(r.headers.get('Content-Type')||''))return null;
+  const b=await r.blob();if(!b.size||b.size>1800000)return null;const u=URL.createObjectURL(b);
+  if(await albumProbe(u,2000)){albumBlobUrls.set(id,u);albumConfirmed.set(id,u);return u}URL.revokeObjectURL(u);await bucket.delete(albumCacheKey(key));
+ }catch{}return null;
+}
+function albumIsBundled(key,url){const local=albumBundledImage(key);if(!local||!url)return false;try{return new URL(url,document.baseURI).href===new URL(local,document.baseURI).href||typeof service!=='undefined'&&new URL(url,document.baseURI).href===service+'/app/public/'+local}catch{return false}}
+async function albumStorePhoto(key,url){
+ if(!albumRealImage(url))return false;if(albumIsBundled(key,url)||url.startsWith('data:image/'))return true;
+ if(url.startsWith('blob:'))return albumBlobUrls.get(albumIdentity(key))===url;
+ if(typeof caches==='undefined'||typeof fetch==='undefined'||typeof URL==='undefined'||!URL.createObjectURL)return false;
+ const id=albumIdentity(key);if(albumCacheJobs.has(id))return albumCacheJobs.get(id);
+ const job=(async()=>{try{const bucket=await caches.open(albumCacheName),cacheKey=albumCacheKey(key),exists=await bucket.match(cacheKey);if(exists&&/^image\//i.test(exists.headers.get('Content-Type')||''))return true;
+  // Reuse a browser-cached public response or a normal CORS image fetch. No private requests or arbitrary URLs.
+  const absolute=new URL(url,document.baseURI).href;if(!albumImageCandidates(key).includes(url)&&!albumImageCandidates(key).includes(absolute))return false;
+  let r=await caches.match(absolute);if(!r||r.type==='opaque'||!r.ok)r=await fetch(absolute,{mode:'cors',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(9000)});
+  const type=(r.headers.get('Content-Type')||'').split(';')[0];if(!r.ok||!/^image\/(?:jpeg|png|webp)$/i.test(type)||Number(r.headers.get('Content-Length')||0)>1800000)return false;
+  const body=await r.blob();if(!body.size||body.size>1800000)return false;const object=URL.createObjectURL(body);const real=await albumProbe(object,2500);URL.revokeObjectURL(object);if(!real)return false;
+  await bucket.put(cacheKey,new Response(body,{headers:{'Content-Type':type}}));return true;
+ }catch{return false}})();albumCacheJobs.set(id,job);try{return await job}finally{albumCacheJobs.delete(id)}
+}
 async function albumResolveImage(key,force=false,exclude=''){
- const id=albumIdentity(key),previous=albumConfirmed.get(id);if(previous&&!force)return previous;
- if(!force&&Date.now()-(albumFailed.get(id)||0)<60000)return null;
+ const id=albumIdentity(key),cached=await albumReadCached(key),previous=albumConfirmed.get(id);if(cached&&cached!==exclude)return cached;if(previous&&!force)return previous;
+ if(!force&&Date.now()-(albumFailed.get(id)||0)<15000)return null;
  if(albumProbes.has(id))return albumProbes.get(id);
  const task=(async()=>{const sources=albumImageCandidates(key).filter(u=>u!==exclude);let found=null;
-  // Probe at most two alternatives together, limiting traffic and waiting time.
-  for(let i=0;i<sources.length&&!found;i+=2){const rs=await Promise.all(sources.slice(i,i+2).map(albumProbe));found=rs.find(Boolean)}
+  // Race only a small group of known sources. Allow slower connections and never remove the owned card.
+  for(let i=0;i<sources.length&&!found;i+=2)found=await albumAny(sources.slice(i,i+2).map(u=>albumProbe(u,10000)));
   if(found){albumConfirmed.set(id,found);albumFailed.delete(id);return found}albumConfirmed.delete(id);albumFailed.set(id,Date.now());return null;
  })();albumProbes.set(id,task);try{return await task}finally{albumProbes.delete(id)}
 }
+function albumSetFailure(tile){if(!tile)return;tile.classList.remove('albumPhotoReady');tile.classList.add('albumPhotoFailed');tile.querySelector('.albumPhotoStatus')?.removeAttribute('hidden')}
 function albumImageFailure(el){
  const tile=el.closest?.('.albumTile'),key=tile?.dataset.albumKey;if(!key||el.dataset.albumResolving)return;
- el.dataset.albumResolving='1';const tries=+(el.dataset.albumTries||0);el.dataset.albumTries=String(tries+1);tile.classList.remove('albumPhotoReady');albumConfirmed.delete(albumIdentity(key));
- // The screenshot's text-only SVG must never become a card photo.
- (tries<2?albumResolveImage(key,true,el.currentSrc||el.src):Promise.resolve(null)).then(url=>{if(!el.isConnected)return;if(url){delete el.dataset.albumResolving;el.src=url;el.loading='eager'}else{tile.classList.add('albumPhotoFailed');tile.removeAttribute('data-album-key');const detail=tile.closest('.albumDetail');if(detail&&!detail.querySelector('.albumMediaNotice'))tile.insertAdjacentHTML('afterend','<p class="albumMediaNotice">Фото временно недоступно. Полученная карточка сохранена.</p>');else if(tile.closest('.albumGrid')&&!tile.closest('.albumPanel')?.querySelector('.albumMediaNotice'))tile.closest('.albumGrid').insertAdjacentHTML('afterend','<p class="albumMediaNotice">Карточки без доступного фото скрыты. Полученные карточки не удаляются.</p>')}}).catch(()=>{tile.classList.add('albumPhotoFailed')});
+ el.dataset.albumResolving='1';const tries=+(el.dataset.albumTries||0);el.dataset.albumTries=String(tries+1);tile.classList.remove('albumPhotoReady','albumPhotoFailed');albumConfirmed.delete(albumIdentity(key));
+ // Do not remove the identity, its button, caption, rarity or ownership on an image failure.
+ (tries<3?albumResolveImage(key,true,el.currentSrc||el.src):Promise.resolve(null)).then(url=>{if(!el.isConnected)return;delete el.dataset.albumResolving;if(url){el.src=url;el.loading='eager'}else albumSetFailure(tile)}).catch(()=>{delete el.dataset.albumResolving;albumSetFailure(tile)});
 }
-function albumImageLoaded(el){const tile=el.closest?.('.albumTile'),key=tile?.dataset.albumKey;if(!key)return;if(!albumRealImage(el.currentSrc||el.src)||el.naturalWidth<60||el.naturalHeight<60){albumImageFailure(el);return}albumConfirmed.set(albumIdentity(key),el.currentSrc||el.src);tile.classList.add('albumPhotoReady');tile.classList.remove('albumPhotoFailed');delete el.dataset.albumTries}
+function albumImageLoaded(el){const tile=el.closest?.('.albumTile'),key=tile?.dataset.albumKey;if(!key)return;if(!albumRealImage(el.currentSrc||el.src)||el.naturalWidth<60||el.naturalHeight<60){albumImageFailure(el);return}const url=el.currentSrc||el.src;albumConfirmed.set(albumIdentity(key),url);tile.classList.add('albumPhotoReady');tile.classList.remove('albumPhotoFailed');delete el.dataset.albumTries;delete el.dataset.albumResolving;if(tile.classList.contains('is-owned'))albumStorePhoto(key,url).catch(()=>{})}
+async function albumRetry(tile){const key=tile?.dataset.albumKey;if(!key)return;const el=tile.querySelector('.albumPhoto');if(!el)return;tile.classList.remove('albumPhotoFailed','albumPhotoReady');delete el.dataset.albumTries;delete el.dataset.albumResolving;albumFailed.delete(albumIdentity(key));const src=await albumResolveImage(key,true);if(!tile.isConnected)return;if(src){el.src=src;el.loading='eager';if(el.complete&&el.naturalWidth)albumImageLoaded(el)}else albumSetFailure(tile)}
 document.addEventListener('load',e=>{if(e.target.classList?.contains('albumPhoto'))albumImageLoaded(e.target)},true);
 function albumCard(key){
  const actor=key.startsWith('a:'),id=key.slice(2),d=actor?null:movie(+id),name=actor?id:d?.title||'Дорама #'+id;
@@ -11353,8 +11401,9 @@ async function takeAlbumCard(rank=-1,pool=albumPool(),random=Math.random,valid=(
  const keys=sample.map(albumIdentity);keys.forEach(k=>albumAwardLocks.add(k));let key=null;
  try{
   // First group is random; packaged media is a safe fallback at the exact same rank.
-  const ready=await Promise.all(sample.slice(0,2).map(async k=>await albumResolveImage(k)?k:null));key=ready.find(Boolean);
-  if(!key){const fallback=await Promise.all(sample.slice(2).map(async k=>await albumResolveImage(k)?k:null));key=fallback.find(Boolean)}
+  const verify=async k=>{const url=await albumResolveImage(k);if(!url)return null;return await albumStorePhoto(k,url)?k:null};
+  // Prefer a decoded, persistable real photo; bundled artwork is immediately durable.
+  key=await albumAny(sample.map(verify));
   if(!key||me!==profile||!valid()||albumKeys().some(k=>albumIdentity(k)===albumIdentity(key)))return null;
   if(key.startsWith('a:'))me.cards=[...new Set([...(Array.isArray(me.cards)?me.cards:[]),key.slice(2)])];else me.albumCards=[...new Set([...(Array.isArray(me.albumCards)?me.albumCards:[]),key])];return key;
  }finally{keys.forEach(k=>albumAwardLocks.delete(k))}
@@ -11378,11 +11427,11 @@ async function albumDailyGift(){
 function albumArt(file){return typeof fileEdition!=='undefined'&&fileEdition?offlineAssets[file]:'assets/'+file}
 function albumTile(key,owned=true,compact=false){
  const c=albumCard(key),r=albumRanks[c.rank];
- const photo=c.image?`<img class="albumPhoto" ${c.actor?'data-actor="'+esc(c.id)+'"':'data-poster-id="'+esc(c.id)+'"'} src="${esc(c.image)}" alt="" decoding="async" loading="lazy" referrerpolicy="no-referrer">`:'<span class="albumMediaNotice">Фото временно недоступно</span>';
- return `<button type="button" class="albumTile ${!c.image?'albumPhotoFailed ':''}rarity-${c.rank} ${owned?'is-owned':'is-locked'}${compact?' albumCompact':''}" data-album-key="${esc(key)}" style="--rank:${r.color}" aria-label="${esc(c.name)} · ${r.name}${owned?'':' · не получена'}"><span class="albumImage">${photo}<img class="albumFrame" src="${esc(albumArt(r.art))}" alt="" loading="lazy" decoding="async"><span class="albumRankMark">${r.mark}</span>${owned?'':'<span class="albumLock">'+icon('lock')+'</span>'}</span><span class="albumCaption"><small>${r.name}</small><b>${esc(c.name)}</b><span>${esc(c.detail)}</span></span></button>`;
+ const photo=c.image?`<img class="albumPhoto" ${c.actor?'data-actor="'+esc(c.id)+'"':'data-poster-id="'+esc(c.id)+'"'} src="${esc(c.image)}" alt="" decoding="async" loading="${owned?'eager':'lazy'}" referrerpolicy="no-referrer">`:'<img class="albumPhoto" alt="" decoding="async">';
+ return `<button type="button" class="albumTile ${!c.image?'albumPhotoFailed ':''}rarity-${c.rank} ${owned?'is-owned':'is-locked'}${compact?' albumCompact':''}" data-album-key="${esc(key)}" style="--rank:${r.color}" aria-label="${esc(c.name)} · ${r.name}${owned?'':' · не получена'}"><span class="albumImage">${photo}<span class="albumPhotoStatus" aria-hidden="true"><i></i><b>Фото загружается</b><small>Нажми для просмотра</small></span><img class="albumFrame" src="${esc(albumArt(r.art))}" alt="" loading="lazy" decoding="async"><span class="albumRankMark">${r.mark}</span>${owned?'':'<span class="albumLock">'+icon('lock')+'</span>'}</span><span class="albumCaption"><small>${r.name}</small><b>${esc(c.name)}</b><span>${esc(c.detail)}</span></span></button>`;
 }
 // Image loads are observed even if completed before mutation delivery.
-if(typeof MutationObserver!=='undefined')new MutationObserver(records=>{for(const r of records)for(const n of r.addedNodes){if(n.nodeType!==1)continue;const imgs=[...(n.matches?.('.albumPhoto')?[n]:[]),...(n.querySelectorAll?.('.albumPhoto')||[])];for(const img of imgs){if(img.complete&&img.naturalWidth)albumImageLoaded(img);else if(img.complete&&img.getAttribute('src'))albumImageFailure(img)}}}).observe(document.documentElement,{subtree:true,childList:true});
+if(typeof MutationObserver!=='undefined')new MutationObserver(records=>{for(const r of records)for(const n of r.addedNodes){if(n.nodeType!==1)continue;const imgs=[...(n.matches?.('.albumPhoto')?[n]:[]),...(n.querySelectorAll?.('.albumPhoto')||[])];for(const img of imgs){const tile=img.closest('.albumTile'),key=tile?.dataset.albumKey;if(!key)continue;if(img.complete&&img.naturalWidth)albumImageLoaded(img);if(tile.classList.contains('is-owned'))albumReadCached(key).then(url=>{if(url&&img.isConnected&&!tile.classList.contains('albumPhotoReady'))img.src=url});if(!img.getAttribute('src'))albumImageFailure(img)}}}).observe(document.documentElement,{subtree:true,childList:true});
 let albumType='all',albumRarity='all',albumStatus='owned',albumPage=1,albumSearch='';
 function albumSelectRows(pool,owned){const own=new Set(owned.map(albumIdentity)),q=albumSearch.trim().toLocaleLowerCase('ru');return albumDistinct([...owned,...pool]).filter(k=>(albumStatus==='all'||(albumStatus==='owned'?own.has(albumIdentity(k)):!own.has(albumIdentity(k))))&&(albumType==='all'||k.startsWith(albumType+':'))&&(albumRarity==='all'||albumRank(k)===+albumRarity)&&(!q||albumName(k).toLocaleLowerCase('ru').includes(q))).sort((a,b)=>Number(own.has(albumIdentity(b)))-Number(own.has(albumIdentity(a)))||albumRank(b)-albumRank(a)||albumName(a).localeCompare(albumName(b),'ru'))}
 function albumOverview(){
@@ -11392,11 +11441,11 @@ function albumOverview(){
  return `<section class="rewardPanel albumPanel"><div class="albumHeader"><div><small>WIKI DORAMA · КОЛЛЕКЦИЯ</small><h2>Альбом карточек</h2><p>Собирай настоящих актёров и дорамы. Пять редкостей, одна карточка каждого героя или дорамы, без повторов.</p><div class="albumMainProgress"><b>${owned.length}<span> / ${all.length}</span></b><small>карточек собрано</small><progress max="${Math.max(all.length,1)}" value="${owned.length}"></progress></div><div class="albumActions"><button class="primary" data-card ${me.coins<20||!rankWeights(pool).some(Boolean)?'disabled':''}>Колесо карточек · 20 ${icon('snow')}</button><button class="secondary" data-wheel>Колесо удачи</button></div></div><div class="albumHeaderArt" aria-hidden="true">${[2,3,4].map(i=>`<img src="${esc(albumArt(albumRanks[i].art))}" alt="">`).join('')}</div></div>
  <div class="albumTierStats">${byRank.map(({r,i,own,total})=>`<button data-album-rarity="${i}" style="--rank:${r.color}" aria-pressed="${albumRarity===String(i)}"><span>${r.mark}</span><b>${r.plural}</b><small>${own} / ${total}</small><progress max="${Math.max(1,total)}" value="${own}"></progress></button>`).join('')}</div>
  <div class="albumSources"><div><b>Задания</b><small>${me.albumQuestDate===today()?'Карточка за день получена':'Выполни 3 задания сегодня · '+Math.min(3,new Set((me.daily||[]).filter(k=>k!=='gift')).size)+'/3'}</small>${me.albumQuestDate!==today()&&new Set((me.daily||[]).filter(k=>k!=='gift')).size>=3?'<button class="link" data-album-quest>Забрать карточку ›</button>':'<button class="link" data-tree>К заданиям ›</button>'}</div><div><b>Достижения</b><small>${claim.length?'Доступно карточек: '+claim.length:'По одной карточке за каждое достижение'}</small></div><div><b>Подарок дня</b><small>${me.gifts?.includes(today())?'Подарок на сегодня открыт':'35% шанс получить карточку'}</small><button class="link" data-present ${me.gifts?.includes(today())&&!me.albumGift?.pending?'disabled':''}>Открыть подарок ›</button></div></div>${claim.length?`<div class="albumClaims">${claim.map(x=>`<button class="secondary" data-album-claim="${esc(x.id)}">${icon('star')} ${esc(x.name)} · забрать карточку</button>`).join('')}</div>`:''}
- <div class="albumTools"><div class="albumFilters" role="group" aria-label="Тип карточки">${filters('type',[['all','Все'],['a','Актёры'],['d','Дорамы']],albumType)}</div><div class="albumFilters" role="group" aria-label="Состояние коллекции">${filters('status',[['owned','Полученные'],['all','Весь альбом'],['locked','Не получены']],albumStatus)}</div><div class="albumFilters" role="group" aria-label="Редкость">${filters('rarity',[['all','Все уровни'],...albumRanks.map((r,i)=>[i,r.plural])],albumRarity)}</div><form class="albumSearch" data-album-search><input name="q" placeholder="Поиск по альбому" aria-label="Поиск карточек" value="${esc(albumSearch)}"><button class="secondary" type="submit">Найти</button></form></div>
+ <div class="albumTools"><button class="albumRetryButton secondary" data-album-retry-all type="button">Обновить фотографии</button><div class="albumFilters" role="group" aria-label="Тип карточки">${filters('type',[['all','Все'],['a','Актёры'],['d','Дорамы']],albumType)}</div><div class="albumFilters" role="group" aria-label="Состояние коллекции">${filters('status',[['owned','Полученные'],['all','Весь альбом'],['locked','Не получены']],albumStatus)}</div><div class="albumFilters" role="group" aria-label="Редкость">${filters('rarity',[['all','Все уровни'],...albumRanks.map((r,i)=>[i,r.plural])],albumRarity)}</div><form class="albumSearch" data-album-search><input name="q" placeholder="Поиск по альбому" aria-label="Поиск карточек" value="${esc(albumSearch)}"><button class="secondary" type="submit">Найти</button></form></div>
  <div class="albumGrid">${pageRows.map(k=>albumTile(k,ownedSet.has(albumIdentity(k)))).join('')||'<div class="albumEmpty"><b>Здесь пока нет карточек</b><p>Открой колесо или выбери весь альбом.</p></div>'}</div><div class="albumPages"><button class="secondary" data-album-page="${albumPage-1}" ${albumPage<=1?'disabled':''}>Назад</button><small>${albumPage} из ${max} · карточек: ${rows.length}</small><button class="secondary" data-album-page="${albumPage+1}" ${albumPage>=max?'disabled':''}>Далее</button></div></section>`;
 }
 function albumSummary(){const collection=albumKeys();return `<div class="albumTeaser"><div><h3>Коллекционный альбом</h3><small>Карточек: ${collection.length} · 5 уровней редкости</small></div><button class="secondary" data-album-open>Открыть альбом ›</button>${collection.length?'<div class="albumMiniGrid">'+collection.slice(-3).map(k=>albumTile(k,true,true)).join('')+'</div>':''}</div>`}
-function albumDetail(key){const c=albumCard(key),owned=albumKeys().some(k=>albumIdentity(k)===albumIdentity(key)),r=albumRanks[c.rank];show(titleBar(owned?'Карточка коллекции':'Карточка ещё не получена')+`<div class="albumDetail" style="--rank:${r.color}">${albumTile(key,owned)}<h3>${esc(c.name)}</h3><p>${r.name} · ${owned?'В твоём альбоме':'Можно получить за задания, достижения, подарок дня или в колесе'}</p><div class="albumActions">${c.actor?`<button class="primary" data-cast="${esc(c.id)}">Открыть актёра</button>`:c.available?`<button class="primary" data-open="${esc(c.id)}">Открыть дораму</button>`:''}<button class="secondary" data-album-open>К альбому</button></div></div>`)}
+function albumDetail(key){const c=albumCard(key),owned=albumKeys().some(k=>albumIdentity(k)===albumIdentity(key)),r=albumRanks[c.rank];show(titleBar(owned?'Карточка коллекции':'Карточка ещё не получена')+`<div class="albumDetail" style="--rank:${r.color}">${albumTile(key,owned)}<h3>${esc(c.name)}</h3><p>${r.name} · ${owned?'В твоём альбоме':'Можно получить за задания, достижения, подарок дня или в колесе'}</p><div class="albumActions">${c.actor?`<button class="primary" data-cast="${esc(c.id)}">Открыть актёра</button>`:c.available?`<button class="primary" data-open="${esc(c.id)}">Открыть дораму</button>`:''}<button class="secondary albumRetryDetail" data-album-retry="${esc(key)}">Обновить фото</button><button class="secondary" data-album-open>К альбому</button></div></div>`)}
 function albumReveal(key,heading='Новая карточка!'){const c=albumCard(key),r=albumRanks[c.rank];show(titleBar(heading)+`<div class="albumDetail albumReveal" style="--rank:${r.color}"><span class="albumRevealMark">✦ ${r.name} ✦</span>${albumTile(key,true)}<h3>${esc(c.name)}</h3><p>Карточка сохранена в твоём альбоме.</p><div class="albumActions"><button class="primary" data-album-open>В альбом</button><button class="secondary" data-card>Колесо карточек</button></div></div>`)}
 function albumOpen(){if(modal.open)modal.close();rewardTab='cards';albumPage=1;navigate('profile-rewards');if(page==='profile'&&profileSection==='rewards')drawList()}
 function albumRefresh(){if(page==='profile'&&profileSection==='rewards'&&rewardTab==='cards'&&!modal.open)drawList()}
@@ -11423,6 +11472,8 @@ function albumWheel(mode='luck'){
 document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset;
  if(a.albumOpen!==undefined)albumOpen();
  if(a.albumKey)albumDetail(a.albumKey);
+ if(a.albumRetry!==undefined){const tile=b.closest('.albumDetail')?.querySelector('.albumTile');b.disabled=true;await albumRetry(tile);b.disabled=false}
+ if(a.albumRetryAll!==undefined){b.disabled=true;const tiles=[...document.querySelectorAll('.albumGrid .albumTile:not(.albumPhotoReady)')];for(let i=0;i<tiles.length;i+=3)await Promise.all(tiles.slice(i,i+3).map(albumRetry));b.disabled=false}
  if(a.albumClaim||a.albumQuest!==undefined){b.disabled=true;const key=a.albumClaim?await albumClaimAchievement(a.albumClaim):await albumQuestReward();if(key)albumReveal(key,a.albumClaim?'Карточка за достижение!':'Карточка за задания!');else{b.disabled=false;message('Фото пока не загрузилось или награда уже получена.')}}
  if(['all','a','d'].includes(a.albumType)){albumType=a.albumType;albumPage=1;albumRefresh()}
  if(['all','owned','locked'].includes(a.albumStatus)){albumStatus=a.albumStatus;albumPage=1;albumRefresh()}
