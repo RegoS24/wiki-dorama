@@ -94,7 +94,7 @@ function installProfile(acc,data,version){
   snow=data.holiday.snow;paused=data.holiday.paused;
   for(const k of data.holiday.earned)earned.add(k);
  }
- tabState=1;applyLook();resetDay();updateViewer();refreshHearts();loadCatalog(true);
+ tabState=1;restoreFrames();applyLook();resetDay();updateViewer();refreshHearts();loadCatalog(true);
  if(page!=='profile')drawList();
 }
 async function reloadProfile(acc){

@@ -1,0 +1,90 @@
+'use strict';
+// IDs are shared with saved profiles and published club cards. Keep 0–3 stable.
+const avatarFrames=[
+ {name:'Без рамки'},
+ {name:'Сирень'},
+ {name:'Северное сияние',level:2},
+ {name:'Золото',level:4},
+ {name:'Хвойный звон',goal:1,task:'Пройди дорамометр',hint:'Ответь на все вопросы и получи подборку от Вики.',
+  count:()=>Number(earned.has('quiz')||!!me.daily?.includes('quiz')),action:'data-quiz',label:'Пройти дорамометр'},
+ {name:'Ледяная звезда',goal:3,task:'Добавь 3 дорамы в избранное',hint:'Нажми на сердечко у трёх разных дорам.',
+  count:()=>saved.size},
+ {name:'Снежная сакура',goal:2,task:'Выбери 2 любимых актёров',hint:'Открой дораму, нажми на имя актёра и выбери «В любимые актёры».',
+  count:()=>new Set(me.stars).size},
+ {name:'Корона киномана',goal:5,task:'Отметь 5 дорам как просмотренные',hint:'В карточке каждой дорамы выбери статус «Просмотрено».',
+  count:()=>Object.values(me.history||{}).filter(p=>p?.state===3).length}
+];
+const rewardIds=avatarFrames.flatMap((f,i)=>f.goal?[i]:[]);
+const frameAvailable=id=>{
+ const f=avatarFrames[id];
+ return Number.isInteger(id)&&!!f&&(f.goal?!!me.unlockedFrames?.includes(id):!f.level||level()>=f.level);
+};
+const wornFrame=()=>frameAvailable(me.frame)?me.frame:0;
+
+function unlockFrames(notify=true){
+ const fresh=rewardIds.filter(id=>!frameAvailable(id)&&avatarFrames[id].count()>=avatarFrames[id].goal);
+ if(!fresh.length)return false;
+ me.unlockedFrames=[...me.unlockedFrames||[],...fresh];
+ if(notify){
+  const owner=me;
+  queueMicrotask(()=>{
+   if(me===owner)message(fresh.length===1?'Открыта рамка «'+avatarFrames[fresh[0]].name+'»!':'Открыто рамок в профиле — '+fresh.length);
+  });
+ }
+ return true;
+}
+function restoreFrames(){
+ // Credit existing collections before the daily quiz record is cleared.
+ if(unlockFrames(false))saveMe();
+}
+function wearFrame(id){
+ if(!frameAvailable(id))return false;
+ me.frame=id;saveMe();paintMember();
+ return true;
+}
+function framedAvatar(content,id=wornFrame()){
+ const ring=Number.isInteger(id)&&avatarFrames[id]?id:0;
+ return `<i class="framedAvatar" data-ring="${ring}">${content}</i>`;
+}
+function framePreview(id){
+ const src=signedIn()?photoUrl():portraits[foxIndex()];
+ return framedAvatar(`<img alt="" referrerpolicy="no-referrer" src="${esc(src)}">`,id);
+}
+function frameStatus(id,compact=false){
+ const f=avatarFrames[id];
+ if(frameAvailable(id))return `<span class="frameWon">${icon('check')}${wornFrame()===id?'Надета':'Получена'}</span>`;
+ const n=Math.min(f.count(),f.goal);
+ return `<span class="frameProgress">${icon('lock')}<progress ${compact?'aria-hidden="true"':'aria-label="'+f.name+'"'} max="${f.goal}" value="${n}"></progress>${n} / ${f.goal}</span>`;
+}
+function frameGallery(){
+ return heading('Рамки аватара','<button data-frame-menu>Все рамки ›</button>')+
+ '<div class="frameGrid">'+rewardIds.map(id=>{
+  const f=avatarFrames[id];
+  return `<button class="frameCard" data-try-frame="${id}" aria-haspopup="dialog" aria-pressed="${wornFrame()===id}">
+   ${framePreview(id)}<b>${f.name}</b><span class="frameTask">${f.task}</span>${frameStatus(id,true)}</button>`;
+ }).join('')+'</div>';
+}
+function frameDialog(id){
+ const f=avatarFrames[id];if(!f)return;
+ const active=wornFrame()===id,open=frameAvailable(id);
+ const label=active&&!id?'Готово':active||!id?'Снять рамку':'Надеть рамку';
+ const action=open?`<button class="primary" data-wear-frame="${active?0:id}">${label}</button>`
+ :f.goal?`<button class="primary" ${f.action||'data-nav="catalog"'}>${f.label||'В каталог'}</button>`
+ :'<button class="primary" data-tree>К заданиям Вики</button>';
+ const desc=f.goal?(open?'Задание выполнено. Рамка останется в коллекции.':f.hint)
+ :open?(id?'Базовая рамка':'Аватар без украшений'):'Достигни уровня дружбы '+f.level+'. Сейчас у тебя уровень '+level()+'.';
+ show(titleBar('Рамки аватара')+`<div class="frameRoom">
+  <div class="frameFitting" data-try-frame="${id}">${framePreview(id)}
+   <h3>${f.name}</h3>${f.goal?frameStatus(id):''}<p>${desc}</p>${action}
+  </div>
+  <div class="frameChoices">${rewardIds.map(i=>`<button aria-label="${avatarFrames[i].name}" data-try-frame="${i}" aria-pressed="${id===i}">${framePreview(i)}</button>`).join('')}</div>
+  <div class="filters">${avatarFrames.slice(0,4).map((v,i)=>`<button data-try-frame="${i}" aria-pressed="${i===id}">${v.name}${frameAvailable(i)?'':' · ур. '+v.level}</button>`).join('')}</div>
+ </div>`);
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ const a=b.dataset;
+ if('frameMenu'in a)frameDialog(wornFrame()||rewardIds[0]);
+ if('tryFrame'in a)frameDialog(+a.tryFrame);
+ if('wearFrame'in a&&wearFrame(+a.wearFrame))modal.close();
+});

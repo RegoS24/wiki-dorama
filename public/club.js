@@ -1,6 +1,6 @@
 'use strict';
 const covers=['feature-0','feature-1','feature-2','winter'];
-const coverView=o=>`<div class="myCover" data-ring="${Number(o.frame)||0}" style="background-image:url(assets/${covers[o.cover]||covers[0]}.webp)"></div>`;
+const coverView=o=>`<div class="myCover" style="background-image:url(assets/${covers[o.cover]||covers[0]}.webp)"></div>`;
 const actorLike=n=>me.stars?.includes(n)?'♥ Любимый актёр':'♡ В любимые актёры';
 const tone=d=>/Триллер|Боевик/.test(d.genre)?'#6BB7B5':/Истор/.test(d.genre)?'#D3AB69':/Романтика/.test(d.genre)?'#C67F91':'#A3B9C9';
 const preferences=()=>me.genres||[];
@@ -30,16 +30,14 @@ function clubProfile(){
  ${personalSets()}${clubStrip()}`;
 }
 function personalize(){
- const frames=['Классика','Сирень','Северное сияние','Золото'];
- const req=[true,true,level()>=2,level()>=4];
  show(titleBar('Оформление и вкусы')+`<div class="options"><h3>Обложка профиля</h3><div class="coverOptions">${covers.map((name,i)=>`<button data-background="${i}" aria-label="Обложка ${i+1}" aria-pressed="${i===(me.cover||0)}"><img alt="" src="assets/${name}.webp"></button>`).join('')}</div>
- <h3>Рамка аватара</h3><div class="filters">${frames.map((t,i)=>`<button data-frame="${i}" aria-pressed="${i===(me.frame||0)}" ${req[i]?'':'disabled'}>${t}${req[i]?'':' · ур. '+(i===2?2:4)}</button>`).join('')}</div>
+ <h3>Рамки аватара</h3><button class="link" data-frame-menu>Примерить и выбрать ›</button>
  <h3>Любимые жанры</h3><p class="hint">Жанры и любимые актёры влияют на раздел «Для тебя». Актёра можно добавить в его карточке.</p><div class="filters">${genres.map(g=>`<button data-prefer="${esc(g)}" aria-pressed="${preferences().includes(g)}">${esc(g)}</button>`).join('')}</div><button class="primary" data-close>Готово</button></div>`);
  $('.options').onclick=e=>{
   const b=e.target.closest('button');if(!b)return;
-  const {background,frame,prefer}=b.dataset;
+  const {background,prefer}=b.dataset;
   if(prefer){me.genres=preferences().includes(prefer)?preferences().filter(x=>x!==prefer):[...preferences(),prefer];b.setAttribute('aria-pressed',String(me.genres.includes(prefer)))}
-  else if(frame||background){if(frame)me.frame=+frame;else me.cover=+background;for(const x of b.parentNode.children)x.setAttribute('aria-pressed',String(x===b))}
+  else if(background){me.cover=+background;for(const x of b.parentNode.children)x.setAttribute('aria-pressed',String(x===b))}
   else return;
   saveMe();
  };
@@ -90,7 +88,7 @@ async function publicView(slug){
  const box=$('#viewProfile');
  try{
   const c=await rpc('showcase',{slug});if(!box.isConnected)return;
-  box.innerHTML=coverView(c)+`<div class="personLine"><img class="avatar" alt="" src="${portraits[c.portrait]}"><h2>${esc(c.name)}</h2></div>`+personalSets(c.sets,false);refreshHearts();
+  box.innerHTML=coverView(c)+`<div class="personLine">${framedAvatar(`<img class="avatar" alt="" src="${portraits[c.portrait]}">`,c.frame??0)}<h2>${esc(c.name)}</h2></div>`+personalSets(c.sets,false);refreshHearts();
  }catch(err){box.textContent=err.message}
 }
 async function privacy(){

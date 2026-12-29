@@ -2,6 +2,8 @@
 const $=s=>document.querySelector(s);
 const main=$('#main'), modal=$('#modal'), toast=$('#toast');
 const icons={
+ lock:'<rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 15v2"/>',
+ check:'<path d="m5 12 4 4L19 6"/>',
  moon:'<path d="M20.7 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.7 14Z"/>',
  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>',
  play:'<path fill="currentColor" stroke="none" d="M5 4a1.5 1.5 0 0 1 2.4-1.3l13 8a1.5 1.5 0 0 1 0 2.6l-13 8A1.5 1.5 0 0 1 5 20z"/>',
@@ -50,6 +52,7 @@ window.addEventListener('storage',e=>{
  refreshHearts();
 });
 function cache(){
+ if(unlockFrames())saveMe();
  if(account){queueProfile();return true}
  try{localStorage.setItem(localKey,JSON.stringify([...saved]));return true}catch{return false}
 }

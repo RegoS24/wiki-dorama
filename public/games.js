@@ -5,6 +5,7 @@ function mergeGuest(){
  const other=local('_cinema',null);if(!other)return;
  for(const [key,value] of Object.entries(other)){
   if(key==='history')continue;
+  if(key==='unlockedFrames'){me.unlockedFrames=uniq([...(me.unlockedFrames||[]),...value]);continue}
   if(JSON.stringify(me[key])===guestSnapshot[key])me[key]=value;
  }
 }
@@ -21,14 +22,15 @@ function mergeGuestHistory(){
  }
 }
 function saveMe(){
+ if(!account){mergeGuest();mergeGuestHistory()}
+ unlockFrames();
  if(account)return queueProfile();
- mergeGuest();mergeGuestHistory();
  persist('_cinema',me);rememberGuest();
 }
 window.addEventListener('storage',e=>{
  if(account||e.key!==localKey+'_cinema')return;
  mergeGuest();mergeGuestHistory();rememberGuest();
- if(!modal.open)applyLook();
+ if(!modal.open){applyLook();paintMember()}
  if(page==='profile'&&!modal.open)drawList();
 });
 const tasks={open:'Открой дораму',like:'Добавь в избранное',chat:'Спроси Вики',quiz:'Пройди дорамометр',gift:'Забери подарок',guess:'Угадай дораму',rate:'Оцени дораму',episode:'Посмотри серию'};
@@ -38,7 +40,7 @@ function startProfile(){
  const starting=!me||loginBusy,mode=window.wikiInitialAppearance?.mode;
  me={history:{},finished:[],seconds:0,auto:true,xp:0,coins:0,daily:[],cards:[],toys:[],gifts:[],look:0,theme:vk?'auto':'dark',...local('_cinema',{})};
  if(starting&&['auto','dark','light'].includes(mode))me.theme=mode;
- rememberGuest();applyLook();resetDay();
+ rememberGuest();restoreFrames();applyLook();resetDay();
 }
 function resetDay(){
  if(me.date===today())return;
@@ -51,8 +53,11 @@ function quest(k){
  me.daily.push(k);grant(k==='gift'?15:5);
  document.querySelectorAll('[data-balance]').forEach(x=>x.textContent=me.coins);
 }
+function foxIndex(){
+ return me.look?me.look-1:festival()?0:Math.floor((new Date().getMonth()+1)%12/3)||1;
+}
 function fox(){
- const index=me.look?me.look-1:festival()?0:Math.floor((new Date().getMonth()+1)%12/3)||1;
+ const index=foxIndex();
  return `<span class="mascot" style="--fur:url(assets/season-${index}.webp);animation-delay:-${performance.now()%5400}ms"><img src="assets/season-${index}.webp" alt="Вики"><i class="tail"></i><i class="ear"></i><i class="eyes" style="background-image:url(assets/season-${index+4}.webp)"></i><i class="feeling"></i></span>`;
 }
 function applyLook(){
@@ -82,6 +87,7 @@ function profileView(){
  ${!localEdition&&!ownerSite?'<a class="link" href="https://regos24.github.io/wiki-dorama/ru/" rel="noreferrer">Версия для России</a>':''}
  </div>
  ${auth.person?'<details><summary>Код для назначения редактором</summary><code>'+auth.person+'</code> <button class="link" data-code>Копировать</button></details>':''}</section>
+ ${frameGallery()}
  ${heading('Мои дорамы')}<div class="filters">${statusNames.slice(1).map((n,i)=>`<button data-tab="${i+1}" aria-pressed="${i+1===tabState}">${n}</button>`).join('')}</div>
  ${list.length?rail(list):'<p class="hint">Выбери статус в карточке дорамы. <button data-nav="catalog" class="link">В каталог ›</button></p>'}
  ${clubProfile()}${heading('Достижения')}<div class="bar">${awards()}</div>${heading('Карточки актёров · '+me.cards.length)}${album()}`;
@@ -95,7 +101,7 @@ function gameRoom(){
  const giftDays=Array.from({length:days},(_,i)=>today().slice(0,8)+String(i+1).padStart(2,'0'));
  const keys={open:'data-lucky',like:'data-lucky',chat:'data-viki',quiz:'data-quiz',gift:'data-present',guess:'data-guess',rate:'data-lucky',episode:'data-nav="catalog"'};
  show(`<div class="games">${titleBar(festival()?prefs.name||'Зимний фестиваль':'Задания Вики')}<p>${esc(prefs.greeting||'Каждое задание приносит 5 снежинок один раз в день. За подарок дня получишь 15!')}</p>
- <div class="bar"><b>❄ <span data-balance>${me.coins}</span></b> · Дружба ур. ${level()}<button data-look class="link">Гардероб</button></div>
+ <div class="bar"><b>❄ <span data-balance>${me.coins}</span></b> · Дружба ур. ${level()}<button data-look class="link">Гардероб</button><button class="link" data-frame-menu>Рамки аватара</button></div>
  ${festival()?`${musicButton()}<div class="firBox"><img src="assets/winter-tree-photo.webp" alt="Моя ёлка">${me.toys.map(i=>`<span style="left:${[50,40,59,32,49,66][i]}%;top:${[14,38,38,64,64,64][i]}%">${decor[i]}</span>`).join('')}</div>
  <small>Укрась ёлку · 10 ❄ за игрушку</small><div class="bar">${decor.map((x,i)=>`<button aria-label="Игрушка ${i+1}" data-toy="${i}" ${me.toys.includes(i)?'disabled':''}>${x}</button>`).join('')}</div>
  <h3>Адвент · ${now.toLocaleString('ru',{month:'long'})}</h3><div class="week">${giftDays.map(day=>`<button data-present ${day!==today()||me.gifts.includes(day)?'disabled':''}>${day.slice(8)}<br>${me.gifts.includes(day)?'✓':day===today()?'🎁':day>today()?'◇':'·'}</button>`).join('')}</div>

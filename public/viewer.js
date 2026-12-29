@@ -55,7 +55,7 @@ function paintMember(){
  btn.disabled=loginBusy;
  btn.classList.toggle('hasMember',signedIn());
  btn.title=signedIn()?profileName()+' · Мой профиль':'Войти в Wiki Dorama';
- btn.innerHTML=signedIn()?`<img referrerpolicy="no-referrer" alt="" src="${esc(photoUrl())}"><span>${esc(profileName())}</span>`:icon('user')+(loginBusy?'Входим…':'Войти');
+ btn.innerHTML=signedIn()?`${framedAvatar(`<img referrerpolicy="no-referrer" alt="" src="${esc(photoUrl())}">`)}<span>${esc(profileName())}</span>`:icon('user')+(loginBusy?'Входим…':'Войти');
 }
 function jwtBytes(chunk){
  if(!/^[A-Za-z0-9_-]+$/.test(chunk))throw Error('Неверный формат ответа Google.');
@@ -175,7 +175,7 @@ function profileHeader(){
  const bio=me.bio||(!active?'Собирай любимые дорамы, следи за сериями и выбирай, что посмотреть дальше.':'');
  return `<div class="identityHero ${active?'identified':''}">
  ${coverView(me)}<div class="personLine">
- ${active?`<img class="avatar" referrerpolicy="no-referrer" alt="" src="${esc(photoUrl())}">`:fox()}
+ ${framedAvatar(active?`<img class="avatar" referrerpolicy="no-referrer" alt="" src="${esc(photoUrl())}">`:fox())}
  <div><small class="profileType">${esc(badge)}</small><h2>${esc(title)}</h2>${bio?'<p>'+esc(bio)+'</p>':''}</div></div>
  <div class="welcomeActions">
  ${loginBusy?'<span>Проверяем вход…</span>':!active?providerButtons():''}
@@ -207,7 +207,7 @@ function viewerSettings(){
  <div class="sectionTabs">${['Профиль','Интересы','Просмотр'].map((t,i)=>`<button type="button" aria-pressed="${i===0}" data-part="${i}">${t}</button>`).join('')}</div>
  <div class="memberParts">
  <section>
- <div class="miniBanner">${coverView(me)}<img referrerpolicy="no-referrer" alt="" id="facePreview" src="${esc(images.find(([,i])=>i===face)[0])}"></div>
+ <div class="miniBanner">${coverView(me)}${framedAvatar(`<img referrerpolicy="no-referrer" alt="" id="facePreview" src="${esc(images.find(([,i])=>i===face)[0])}">`)}</div>
  <fieldset class="faces"><legend>Аватар</legend>${images.map(([url,i])=>`<label><input type="radio" name="face" value="${i}" ${face===i?'checked':''} aria-label="${i<0?'Фото профиля':'Вики '+(i+1)}"><img alt="" referrerpolicy="no-referrer" src="${esc(url)}"></label>`).join('')}</fieldset>
  <label class="editText">Имя или ник<input required autocomplete="nickname" name="nick" placeholder="Например, Сора" maxlength="32" value="${esc(signedIn()?profileName():'')}"></label>
  ${connection()||account?'<button type="button" class="secondary authSettingsLink" data-member="connections">Связанные аккаунты · Google и ВК</button>':''}

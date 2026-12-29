@@ -26,7 +26,7 @@ const ctx={
  }
 };
 const part=(s,start,end)=>s.slice(s.indexOf(start),s.indexOf(end,s.indexOf(start)+1));
-const app=runInNewContext([js('provider-config'),js('profile'),js('viewer'),part(js('editor'),'function local(','async function rpc('),
+const app=runInNewContext([js('provider-config'),js('frames'),js('profile'),js('viewer'),part(js('editor'),'function local(','async function rpc('),
  part(js('app'),'function decode(','async function loadSaved('),
  `const key='likes',guestKey='likes_browser',vk={isEmbedded:()=>true,isWebView:()=>false},params=new URLSearchParams('vk_user_id=931');
  const motion={matches:false},earned=new Set(),season=()=>2027,page='profile',modal={open:false,close(){}};

@@ -122,6 +122,8 @@ html[data-theme=light] #opening a{background:#AB1232;color:white}
 
 
 
+
+
 <script>
 (()=>{"use strict";let e;var t={};let n="u">typeof window,o=!!(n&&window.AndroidBridge),r=!!(n&&window.webkit?.messageHandlers?.VKWebAppClose),i=!!(n&&window.ReactNativeWebView&&"function"==typeof window.ReactNativeWebView.postMessage),a=n&&!o&&!r,d=a&&/(^\?|&)vk_platform=mobile_web(&|$)/.test(location.search),l=a?"message":"VKWebAppEvent",p=["VKWebAppInit","VKWebAppGetCommunityAuthToken","VKWebAppAddToCommunity","VKWebAppAddToHomeScreenInfo","VKWebAppClose","VKWebAppCopyText","VKWebAppCreateHash","VKWebAppGetUserInfo","VKWebAppSetLocation","VKWebAppSendToClient","VKWebAppGetClientVersion","VKWebAppGetPhoneNumber","VKWebAppGetEmail","VKWebAppGetGroupInfo","VKWebAppGetGeodata","VKWebAppGetCommunityToken","VKWebAppGetConfig","VKWebAppGetLaunchParams","VKWebAppSetTitle","VKWebAppGetAuthToken","VKWebAppCallAPIMethod","VKWebAppJoinGroup","VKWebAppLeaveGroup","VKWebAppAllowMessagesFromGroup","VKWebAppDenyNotifications","VKWebAppAllowNotifications","VKWebAppOpenPayForm","VKWebAppOpenApp","VKWebAppShare","VKWebAppShowWallPostBox","VKWebAppScroll","VKWebAppShowOrderBox","VKWebAppShowLeaderBoardBox","VKWebAppShowInviteBox","VKWebAppShowRequestBox","VKWebAppAddToFavorites","VKWebAppShowStoryBox","VKWebAppStorageGet","VKWebAppStorageGetKeys","VKWebAppStorageSet","VKWebAppFlashGetInfo","VKWebAppSubscribeStoryApp","VKWebAppOpenWallPost","VKWebAppCheckAllowedScopes","VKWebAppCheckBannerAd","VKWebAppHideBannerAd","VKWebAppShowBannerAd","VKWebAppCheckNativeAds","VKWebAppShowNativeAds","VKWebAppRetargetingPixel","VKWebAppConversionHit","VKWebAppShowSubscriptionBox","VKWebAppCheckSurvey","VKWebAppShowSurvey","VKWebAppScrollTop","VKWebAppScrollTopStart","VKWebAppScrollTopStop","VKWebAppShowSlidesSheet","VKWebAppTranslate","VKWebAppRecommend","VKWebAppAddToProfile","VKWebAppGetFriends",...a&&!d?["VKWebAppResizeWindow","VKWebAppAddToMenu","VKWebAppShowInstallPushBox","VKWebAppShowCommunityWidgetPreviewBox","VKWebAppCallStart","VKWebAppCallJoin","VKWebAppCallGetStatus"]:["VKWebAppShowImages"]],s=n?window.AndroidBridge:void 0,c=r?window.webkit.messageHandlers:void 0,u=a?parent:void 0;function m(e){return"u">typeof navigator&&navigator.clipboard?.writeText?navigator.clipboard.writeText(e).catch(()=>f(e)):Promise.resolve(f(e))}function f(e){if("u"<typeof document)return;let t=document.createElement("textarea");t.value=e,t.style.position="fixed",t.style.top="0",t.style.left="0",t.style.opacity="0",document.body.appendChild(t),t.focus(),t.select();try{document.execCommand("copy")}catch{}t.remove()}let b="vk-bridge-log",x=`${b}-style`;function h(e){let t=new Date(e),n=e=>String(e).padStart(2,"0");return`${n(t.getHours())}:${n(t.getMinutes())}:${n(t.getSeconds())}.${String(t.getMilliseconds()).padStart(3,"0")}`}function g(e){return e.method.startsWith("VKWebApp")}function y(e,t){if(e.method.toLowerCase().includes(t))return!0;try{return JSON.stringify(e.data).toLowerCase().includes(t)}catch{return!1}}function w(e,t){let n=t.threshold??0,o=-1,r=0,i=0,a=!1;e.addEventListener("pointerdown",n=>{n.isPrimary&&t.onStart?.(n)!==!1&&(o=n.pointerId,r=n.clientX,i=n.clientY,a=!1,e.setPointerCapture(n.pointerId),n.preventDefault())}),e.addEventListener("pointermove",e=>{if(e.pointerId===o){if(!a){if(Math.abs(e.clientX-r)<n&&Math.abs(e.clientY-i)<n)return;a=!0}t.onMove(e,e.clientX-r,e.clientY-i)}});let d=e=>{if(e.pointerId!==o)return;o=-1;let n=a;a=!1,t.onEnd?.(n)};e.addEventListener("pointerup",d),e.addEventListener("pointercancel",d)}let v=`${b}-exec-methods`,S=function(t){var n,d;let m,f,b,x,h,g=[],y=Math.random().toString(36).substring(2,5);function w(e){g.push(e)}function v(e){return o?!!(s&&"function"==typeof s[e]):r?!!(c?.[e]&&"function"==typeof c[e].postMessage):!!a&&p.includes(e)}function S(){return r||o}function A(){return a&&window.parent!==window}function $(){return S()||A()}function W(e){if(r||o)return[...g].map(t=>t.call(null,e));let t=e?.data;if(!a||!t)return;if(i&&"string"==typeof t)try{t=JSON.parse(t)}catch{}let{type:n,data:d,frameId:l}=t;if(n){if("VKWebAppSettings"===n){m=l;return}[...g].map(e=>e({detail:{type:n,data:d}}))}}i&&/(android)/i.test(navigator.userAgent)?document.addEventListener(l,W):"u">typeof window&&"addEventListener"in window&&window.addEventListener(l,W);let V=(n=function(e,n){s?.[e]?s[e](JSON.stringify(n)):c?.[e]&&"function"==typeof c[e].postMessage?c[e].postMessage?.(n):i?window.ReactNativeWebView.postMessage(JSON.stringify({handler:e,params:n})):u&&"function"==typeof u.postMessage&&u.postMessage({handler:e,params:n,type:"vk-connect",webFrameId:m,connectVersion:t},"*")},d=(e,t)=>{f?.(e,t)},b={current:0,next(){return++this.current}},x={},h={add(e,t){let n=null!=t?t:`${b.next()}_${y}`;return x[n]=e,n},resolve(e,t,n){let o=x[e];o&&(n(t)?o.resolve(t):o.reject(t),x[e]=null)}},w(e=>{if(e.detail?.data&&"object"==typeof e.detail.data&&"request_id"in e.detail.data){let{request_id:t,...n}=e.detail.data;t&&h.resolve(t,n,e=>!("error_type"in e))}}),function(e,t={}){return new Promise((o,r)=>{let i=h.add({resolve:o,reject:r},t.request_id),a={...t,request_id:i};d?.(e,a),n(e,a)})});async function K(t){if(o||r)return v(t);if(e)return e.has(t);try{let t=await V("SetSupportedHandlers");e=new Set(t.supportedHandlers)}catch(t){e=new Set(["VKWebAppInit"])}return e.has(t)}return w(t=>{t.detail&&"SetSupportedHandlers"===t.detail.type&&(e=new Set(t.detail.data.supportedHandlers))}),{send:V,sendPromise:V,subscribe:w,unsubscribe:function(e){let t=g.indexOf(e);t>-1&&g.splice(t,1)},supports:function(e){return console.warn("bridge.supports method is deprecated. Use bridge.supportsAsync instead."),v(e)},supportsAsync:K,isWebView:S,isIframe:A,isEmbedded:$,isStandalone:function(){return!$()},__setOnSend(e){f=e}}}("3.1.0");!function(e){let t,n,o;if(!function(){try{if("u">typeof localStorage&&"1"===localStorage.getItem("vk-bridge-log"))return!0;if("u">typeof location){let e=new URLSearchParams(location.hash.replace(/^#/,""));if("1"===e.get("vk_log"))return!0;let t=new URLSearchParams(location.search);if("1"===t.get("vk_log"))return!0}}catch{}return!1}()||"u"<typeof window)return;let r=(t=[],n=(e,n)=>{t.push({id:0,dir:"out",method:String(e??""),data:n,ts:Date.now(),requestId:n?.request_id})},o=e=>{let n=e?.detail?.data;t.push({id:0,dir:"in",method:String(e?.detail?.type??""),data:n,ts:Date.now(),requestId:function(e){if(e&&"object"==typeof e&&"request_id"in e){let t=e.request_id;return null!=t?t:void 0}}(n)})},e.__setOnSend?.(n),e.subscribe(o),{pending:t,incomingListener:o,onSend:n});!function(e,t){e.__setOnSend?.(void 0),e.unsubscribe?.(t.incomingListener);let n=function(e={}){let t=e.maxSize??500,n=[],o=0,r=new Set;function i(){for(let e of r)try{e()}catch{}}return{maxSize:t,push(e){let r={id:((o+=1)>0x7fffffff&&(o=1),o),...e};n.push(r),n.length>t&&n.splice(0,n.length-t),i()},all:()=>n.slice(),filter(e){let t=e.trim().toLowerCase();return t?n.filter(e=>{if(e.method.toLowerCase().includes(t))return!0;try{return JSON.stringify(e.data).toLowerCase().includes(t)}catch{return!1}}):n.slice()},clear(){n.length=0,i()},getById:e=>n.find(t=>t.id===e)??null,serialize(e){try{return JSON.stringify(e,null,2)}catch{return JSON.stringify(e.map(e=>({...e,data:"[unserializable]"})),null,2)}},onChange:e=>(r.add(e),()=>r.delete(e))}}({maxSize:500});for(let e of t.pending)n.push({dir:e.dir,method:e.method,data:e.data,ts:e.ts,requestId:e.requestId});e.__setOnSend?.((e,t)=>{n.push({dir:"out",method:String(e??""),data:t,ts:Date.now(),requestId:t?.request_id})}),e.subscribe(e=>{let t=e?.detail?.data;n.push({dir:"in",method:String(e?.detail?.type??""),data:t,ts:Date.now(),requestId:function(e){if(e&&"object"==typeof e&&"request_id"in e){let t=e.request_id;return null!=t?t:void 0}}(t)})});let o=null;try{o=function(e,t){let n,o;if("u"<typeof document)return{show(){},hide(){}};!function(){if("u"<typeof document||document.getElementById(x))return;let e=document.createElement("style");e.id=x,e.textContent=`
 .${b}-root{all:initial;position:fixed;z-index:2147483647;right:12px;bottom:12px;
@@ -799,9 +801,6 @@ html[data-theme] :is(.chip,.clubStrip button,.games [data-music],.reactions butt
 .myCover+.personLine{padding:0 12px 10px;align-items:flex-end;position:relative;min-width:0}
 .myCover+.personLine>div,.myCover+.personLine>h2{padding-top:37px;overflow-wrap:anywhere;min-width:0}
 .myCover+.personLine :is(.avatar,.mascot){width:clamp(78px,11vw,120px);height:auto;aspect-ratio:1;object-fit:cover;border-radius:50%;border:4px solid var(--panel);background:var(--panel)}
-.myCover[data-ring="1"]+.personLine :is(.avatar,.mascot){box-shadow:0 0 0 3px #ab83e7}
-.myCover[data-ring="2"]+.personLine :is(.avatar,.mascot){box-shadow:0 0 0 3px #38bbca,0 0 24px #48e1c389}
-.myCover[data-ring="3"]+.personLine :is(.avatar,.mascot){box-shadow:0 0 0 2px #ab6e1d,0 0 0 5px #ffe09f}
 .coverOptions{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
 .coverOptions button{border:3px solid transparent;overflow:hidden;border-radius:15px;min-width:0}
 .coverOptions button[aria-pressed=true]{border-color:var(--lilac)}
@@ -1139,7 +1138,8 @@ dialog:has(#memberForm){width:min(94%,565px);padding-bottom:10px;max-height:92dv
 .sectionTabs button[aria-pressed=true]{color:var(--ink);background:var(--panel);box-shadow:0 2px 6px #0001}
 .miniBanner{position:relative;margin:0 0 25px}
 .miniBanner .myCover{height:104px;margin:0;border-radius:15px}
-.miniBanner img{position:absolute;bottom:-16px;left:17px;width:73px;height:73px;border-radius:50%;object-fit:cover;background:var(--wash);border:3px solid var(--panel)}
+.miniBanner .framedAvatar{position:absolute;bottom:-16px;left:17px}
+.miniBanner img{width:73px;height:73px;border-radius:50%;object-fit:cover;background:var(--wash);border:3px solid var(--panel)}
 #memberForm .faces{grid-template-columns:repeat(7,minmax(0,1fr));gap:7px;margin:14px 0}
 #memberForm .faces img{display:block}
 #memberForm .faces legend,.editText,#memberForm h3{display:block;font-weight:700;color:var(--ink);font-size:14px;margin-bottom:8px}
@@ -1548,6 +1548,71 @@ html[data-theme] body:not(.no-event) footer:after{content:"";position:absolute;i
 }
 @media(max-width:340px){html[data-theme] .newYearWelcome{padding-left:54px}html[data-theme] .newYearWelcome:before{left:-64px}}
 @media(prefers-reduced-motion:reduce){html[data-theme] body:not(.no-event) .hero .flakes{display:none}}
+
+/* The clear openings of the four painted rings sit just inside the avatar. */
+.framedAvatar{position:relative;display:inline-grid;flex:none;border-radius:50%;isolation:isolate;font-style:normal}
+.framedAvatar>img{display:block;object-fit:cover;border-radius:50%}
+.framedAvatar[data-ring="1"]{box-shadow:0 0 0 3px #ab83e7}
+.framedAvatar[data-ring="2"]{box-shadow:0 0 0 3px #38bbca,0 0 24px #48e1c389}
+.framedAvatar[data-ring="3"]{box-shadow:0 0 0 2px #ab6e1d,0 0 0 5px #ffe09f}
+[data-ring="4"]{--ring-art:url(assets/frame-fir.webp);--ring-size:132%;--ring-y:1%}
+[data-ring="5"]{--ring-art:url(assets/frame-ice.webp);--ring-size:130%}
+[data-ring="6"]{--ring-art:url(assets/frame-sakura.webp);--ring-size:132%}
+[data-ring="7"]{--ring-art:url(assets/frame-crown.webp);--ring-size:138%}
+.framedAvatar:after{content:"";position:absolute;z-index:2;pointer-events:none;left:50%;top:calc(50% + var(--ring-y,0%));width:var(--ring-size,0%);aspect-ratio:1;transform:translate(-50%,-50%);background:var(--ring-art,none) center/contain no-repeat}
+.framedAvatar .mascot{animation:none;overflow:hidden}
+.personLine .framedAvatar:not([data-ring="0"]){margin:6px}
+#member .framedAvatar:not([data-ring="0"]) img{width:28px;height:28px;margin:2px}
+#member .framedAvatar:is([data-ring="1"],[data-ring="2"],[data-ring="3"]){box-shadow:0 0 0 2px var(--edge,#ab83e7)}
+#member [data-ring="2"]{--edge:#38bbca}
+#member [data-ring="3"]{--edge:#ffe09f}
+
+.frameGrid,.frameChoices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.3vw,20px)}
+.frameCard,.frameFitting{
+ --glow:#50cd9640;
+ background:radial-gradient(ellipse at 50% 25%,var(--glow),transparent 68%),var(--panel);
+ border:1px solid var(--stroke);border-radius:20px;align-items:center;text-align:center;
+ display:flex;flex-direction:column;justify-content:flex-start;gap:6px;min-width:0;
+ padding:clamp(24px,2.4vw,36px) clamp(10px,1.2vw,20px) 18px
+}
+[data-try-frame="5"]{--glow:#6dafff44}
+[data-try-frame="6"]{--glow:#ff91ad3b}
+[data-try-frame="7"]{--glow:#9977fa45}
+.frameCard .framedAvatar,.frameFitting .framedAvatar,.frameChoices .framedAvatar{width:clamp(75px,7vw,100px);aspect-ratio:1;background:var(--wash);margin:0 auto 17px;flex:none}
+.frameRoom img,.frameCard img{width:100%;height:100%;min-width:0}
+.frameCard b,.frameFitting h3{line-height:1.2;font-size:clamp(1rem,1.3vw,1.2rem);font-weight:800;letter-spacing:-.02em}
+.frameTask,.frameFitting p{color:var(--muted);font-size:.89rem;line-height:1.45;text-wrap:balance}
+.frameTask{margin-bottom:auto;max-width:23ch}
+.frameProgress,.frameWon{display:flex;align-items:center;justify-content:center;gap:9px;font-weight:750;color:var(--muted);margin:7px auto 0;font-size:.84rem;min-height:20px;white-space:nowrap;width:min(100%,180px);font-variant-numeric:tabular-nums}
+.frameWon{color:var(--success)}
+.frameProgress progress{flex:1;width:0;min-width:20px;height:6px;background:var(--stroke);border:none;overflow:hidden;border-radius:8px;appearance:none}
+.frameProgress progress::-webkit-progress-bar{background:var(--stroke)}
+.frameProgress progress::-webkit-progress-value{background:var(--lilac);border-radius:8px}
+.frameProgress progress::-moz-progress-bar{background:var(--lilac);border-radius:8px}
+.frameCard:hover,.frameChoices button:hover{border-color:var(--control-border)}
+.frameCard[aria-pressed=true],.frameChoices button[aria-pressed=true]{border-color:var(--lilac);box-shadow:inset 0 0 0 1px var(--lilac)}
+.frameRoom{margin-top:20px}
+html[data-theme] .frameFitting .primary{background:var(--accent-bg);color:var(--accent-ink)}
+html[data-theme] .frameFitting .primary:hover{background:var(--accent-hover)}
+.frameFitting{padding:30px 12px 18px;background-color:var(--bg)}
+.frameFitting .framedAvatar{width:110px}
+.frameFitting h3{font-size:1.3rem}
+.frameFitting p{margin:4px auto 8px;max-width:40ch}
+.frameFitting .frameProgress,.frameFitting .frameWon{margin-top:0}
+.frameChoices{gap:8px;margin:16px 0}
+.frameChoices button{border:1px solid var(--stroke);border-radius:16px;background:var(--wash);padding:14px 0}
+.frameChoices .framedAvatar{width:clamp(35px,10.5vw,55px);margin:0}
+.frameRoom .filters{justify-content:center;gap:8px;margin:0}
+.frameRoom .filters button{font-size:.83rem;padding:8px 12px}
+@media(max-width:780px){
+ .frameGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .frameTask,.frameWon,.frameProgress{font-size:.8rem}
+ .frameCard{padding-inline:8px;padding-bottom:13px;border-radius:16px}
+ .frameCard b{font-size:.93rem}
+ .frameFitting .framedAvatar{width:88px}
+ .frameFitting{padding-top:22px}
+ .frameProgress{gap:6px}
+}
 </style></head>
 <body>
 <div id="opening" role="status"><div><svg viewBox="0 0 64 50" aria-hidden="true"><g transform="rotate(-10 32 25)"><rect x="3" y="6" width="58" height="38" rx="5" fill="#C6193B"/><path fill="#FFDB8B" d="M32 13l4 7.6 8.5 1.4-6.1 6 1.4 8.5-7.8-4-7.8 4 1.4-8.5-6.1-6 8.5-1.4z"/></g></svg><strong>Wiki Dorama</strong><p id="openingLine">Открываем каталог…</p>
@@ -9568,6 +9633,7 @@ function mergeGuest(){
  const other=local('_cinema',null);if(!other)return;
  for(const [key,value] of Object.entries(other)){
   if(key==='history')continue;
+  if(key==='unlockedFrames'){me.unlockedFrames=uniq([...(me.unlockedFrames||[]),...value]);continue}
   if(JSON.stringify(me[key])===guestSnapshot[key])me[key]=value;
  }
 }
@@ -9584,14 +9650,15 @@ function mergeGuestHistory(){
  }
 }
 function saveMe(){
+ if(!account){mergeGuest();mergeGuestHistory()}
+ unlockFrames();
  if(account)return queueProfile();
- mergeGuest();mergeGuestHistory();
  persist('_cinema',me);rememberGuest();
 }
 window.addEventListener('storage',e=>{
  if(account||e.key!==localKey+'_cinema')return;
  mergeGuest();mergeGuestHistory();rememberGuest();
- if(!modal.open)applyLook();
+ if(!modal.open){applyLook();paintMember()}
  if(page==='profile'&&!modal.open)drawList();
 });
 const tasks={open:'Открой дораму',like:'Добавь в избранное',chat:'Спроси Вики',quiz:'Пройди дорамометр',gift:'Забери подарок',guess:'Угадай дораму',rate:'Оцени дораму',episode:'Посмотри серию'};
@@ -9601,7 +9668,7 @@ function startProfile(){
  const starting=!me||loginBusy,mode=window.wikiInitialAppearance?.mode;
  me={history:{},finished:[],seconds:0,auto:true,xp:0,coins:0,daily:[],cards:[],toys:[],gifts:[],look:0,theme:vk?'auto':'dark',...local('_cinema',{})};
  if(starting&&['auto','dark','light'].includes(mode))me.theme=mode;
- rememberGuest();applyLook();resetDay();
+ rememberGuest();restoreFrames();applyLook();resetDay();
 }
 function resetDay(){
  if(me.date===today())return;
@@ -9614,8 +9681,11 @@ function quest(k){
  me.daily.push(k);grant(k==='gift'?15:5);
  document.querySelectorAll('[data-balance]').forEach(x=>x.textContent=me.coins);
 }
+function foxIndex(){
+ return me.look?me.look-1:festival()?0:Math.floor((new Date().getMonth()+1)%12/3)||1;
+}
 function fox(){
- const index=me.look?me.look-1:festival()?0:Math.floor((new Date().getMonth()+1)%12/3)||1;
+ const index=foxIndex();
  return `<span class="mascot" style="--fur:url(assets/season-${index}.webp);animation-delay:-${performance.now()%5400}ms"><img src="assets/season-${index}.webp" alt="Вики"><i class="tail"></i><i class="ear"></i><i class="eyes" style="background-image:url(assets/season-${index+4}.webp)"></i><i class="feeling"></i></span>`;
 }
 function applyLook(){
@@ -9645,6 +9715,7 @@ function profileView(){
  ${!localEdition&&!ownerSite?'<a class="link" href="https://regos24.github.io/wiki-dorama/ru/" rel="noreferrer">Версия для России</a>':''}
  </div>
  ${auth.person?'<details><summary>Код для назначения редактором</summary><code>'+auth.person+'</code> <button class="link" data-code>Копировать</button></details>':''}</section>
+ ${frameGallery()}
  ${heading('Мои дорамы')}<div class="filters">${statusNames.slice(1).map((n,i)=>`<button data-tab="${i+1}" aria-pressed="${i+1===tabState}">${n}</button>`).join('')}</div>
  ${list.length?rail(list):'<p class="hint">Выбери статус в карточке дорамы. <button data-nav="catalog" class="link">В каталог ›</button></p>'}
  ${clubProfile()}${heading('Достижения')}<div class="bar">${awards()}</div>${heading('Карточки актёров · '+me.cards.length)}${album()}`;
@@ -9658,7 +9729,7 @@ function gameRoom(){
  const giftDays=Array.from({length:days},(_,i)=>today().slice(0,8)+String(i+1).padStart(2,'0'));
  const keys={open:'data-lucky',like:'data-lucky',chat:'data-viki',quiz:'data-quiz',gift:'data-present',guess:'data-guess',rate:'data-lucky',episode:'data-nav="catalog"'};
  show(`<div class="games">${titleBar(festival()?prefs.name||'Зимний фестиваль':'Задания Вики')}<p>${esc(prefs.greeting||'Каждое задание приносит 5 снежинок один раз в день. За подарок дня получишь 15!')}</p>
- <div class="bar"><b>❄ <span data-balance>${me.coins}</span></b> · Дружба ур. ${level()}<button data-look class="link">Гардероб</button></div>
+ <div class="bar"><b>❄ <span data-balance>${me.coins}</span></b> · Дружба ур. ${level()}<button data-look class="link">Гардероб</button><button class="link" data-frame-menu>Рамки аватара</button></div>
  ${festival()?`${musicButton()}<div class="firBox"><img src="assets/winter-tree-photo.webp" alt="Моя ёлка">${me.toys.map(i=>`<span style="left:${[50,40,59,32,49,66][i]}%;top:${[14,38,38,64,64,64][i]}%">${decor[i]}</span>`).join('')}</div>
  <small>Укрась ёлку · 10 ❄ за игрушку</small><div class="bar">${decor.map((x,i)=>`<button aria-label="Игрушка ${i+1}" data-toy="${i}" ${me.toys.includes(i)?'disabled':''}>${x}</button>`).join('')}</div>
  <h3>Адвент · ${now.toLocaleString('ru',{month:'long'})}</h3><div class="week">${giftDays.map(day=>`<button data-present ${day!==today()||me.gifts.includes(day)?'disabled':''}>${day.slice(8)}<br>${me.gifts.includes(day)?'✓':day===today()?'🎁':day>today()?'◇':'·'}</button>`).join('')}</div>
@@ -9751,6 +9822,99 @@ function compose(text,reply,node){
  brain.postMessage({id,text,context:context||reply.line});
 }
 
+
+</script>
+<script>
+'use strict';
+// IDs are shared with saved profiles and published club cards. Keep 0–3 stable.
+const avatarFrames=[
+ {name:'Без рамки'},
+ {name:'Сирень'},
+ {name:'Северное сияние',level:2},
+ {name:'Золото',level:4},
+ {name:'Хвойный звон',goal:1,task:'Пройди дорамометр',hint:'Ответь на все вопросы и получи подборку от Вики.',
+  count:()=>Number(earned.has('quiz')||!!me.daily?.includes('quiz')),action:'data-quiz',label:'Пройти дорамометр'},
+ {name:'Ледяная звезда',goal:3,task:'Добавь 3 дорамы в избранное',hint:'Нажми на сердечко у трёх разных дорам.',
+  count:()=>saved.size},
+ {name:'Снежная сакура',goal:2,task:'Выбери 2 любимых актёров',hint:'Открой дораму, нажми на имя актёра и выбери «В любимые актёры».',
+  count:()=>new Set(me.stars).size},
+ {name:'Корона киномана',goal:5,task:'Отметь 5 дорам как просмотренные',hint:'В карточке каждой дорамы выбери статус «Просмотрено».',
+  count:()=>Object.values(me.history||{}).filter(p=>p?.state===3).length}
+];
+const rewardIds=avatarFrames.flatMap((f,i)=>f.goal?[i]:[]);
+const frameAvailable=id=>{
+ const f=avatarFrames[id];
+ return Number.isInteger(id)&&!!f&&(f.goal?!!me.unlockedFrames?.includes(id):!f.level||level()>=f.level);
+};
+const wornFrame=()=>frameAvailable(me.frame)?me.frame:0;
+
+function unlockFrames(notify=true){
+ const fresh=rewardIds.filter(id=>!frameAvailable(id)&&avatarFrames[id].count()>=avatarFrames[id].goal);
+ if(!fresh.length)return false;
+ me.unlockedFrames=[...me.unlockedFrames||[],...fresh];
+ if(notify){
+  const owner=me;
+  queueMicrotask(()=>{
+   if(me===owner)message(fresh.length===1?'Открыта рамка «'+avatarFrames[fresh[0]].name+'»!':'Открыто рамок в профиле — '+fresh.length);
+  });
+ }
+ return true;
+}
+function restoreFrames(){
+ // Credit existing collections before the daily quiz record is cleared.
+ if(unlockFrames(false))saveMe();
+}
+function wearFrame(id){
+ if(!frameAvailable(id))return false;
+ me.frame=id;saveMe();paintMember();
+ return true;
+}
+function framedAvatar(content,id=wornFrame()){
+ const ring=Number.isInteger(id)&&avatarFrames[id]?id:0;
+ return `<i class="framedAvatar" data-ring="${ring}">${content}</i>`;
+}
+function framePreview(id){
+ const src=signedIn()?photoUrl():portraits[foxIndex()];
+ return framedAvatar(`<img alt="" referrerpolicy="no-referrer" src="${esc(src)}">`,id);
+}
+function frameStatus(id,compact=false){
+ const f=avatarFrames[id];
+ if(frameAvailable(id))return `<span class="frameWon">${icon('check')}${wornFrame()===id?'Надета':'Получена'}</span>`;
+ const n=Math.min(f.count(),f.goal);
+ return `<span class="frameProgress">${icon('lock')}<progress ${compact?'aria-hidden="true"':'aria-label="'+f.name+'"'} max="${f.goal}" value="${n}"></progress>${n} / ${f.goal}</span>`;
+}
+function frameGallery(){
+ return heading('Рамки аватара','<button data-frame-menu>Все рамки ›</button>')+
+ '<div class="frameGrid">'+rewardIds.map(id=>{
+  const f=avatarFrames[id];
+  return `<button class="frameCard" data-try-frame="${id}" aria-haspopup="dialog" aria-pressed="${wornFrame()===id}">
+   ${framePreview(id)}<b>${f.name}</b><span class="frameTask">${f.task}</span>${frameStatus(id,true)}</button>`;
+ }).join('')+'</div>';
+}
+function frameDialog(id){
+ const f=avatarFrames[id];if(!f)return;
+ const active=wornFrame()===id,open=frameAvailable(id);
+ const label=active&&!id?'Готово':active||!id?'Снять рамку':'Надеть рамку';
+ const action=open?`<button class="primary" data-wear-frame="${active?0:id}">${label}</button>`
+ :f.goal?`<button class="primary" ${f.action||'data-nav="catalog"'}>${f.label||'В каталог'}</button>`
+ :'<button class="primary" data-tree>К заданиям Вики</button>';
+ const desc=f.goal?(open?'Задание выполнено. Рамка останется в коллекции.':f.hint)
+ :open?(id?'Базовая рамка':'Аватар без украшений'):'Достигни уровня дружбы '+f.level+'. Сейчас у тебя уровень '+level()+'.';
+ show(titleBar('Рамки аватара')+`<div class="frameRoom">
+  <div class="frameFitting" data-try-frame="${id}">${framePreview(id)}
+   <h3>${f.name}</h3>${f.goal?frameStatus(id):''}<p>${desc}</p>${action}
+  </div>
+  <div class="frameChoices">${rewardIds.map(i=>`<button aria-label="${avatarFrames[i].name}" data-try-frame="${i}" aria-pressed="${id===i}">${framePreview(i)}</button>`).join('')}</div>
+  <div class="filters">${avatarFrames.slice(0,4).map((v,i)=>`<button data-try-frame="${i}" aria-pressed="${i===id}">${v.name}${frameAvailable(i)?'':' · ур. '+v.level}</button>`).join('')}</div>
+ </div>`);
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ const a=b.dataset;
+ if('frameMenu'in a)frameDialog(wornFrame()||rewardIds[0]);
+ if('tryFrame'in a)frameDialog(+a.tryFrame);
+ if('wearFrame'in a&&wearFrame(+a.wearFrame))modal.close();
+});
 
 </script>
 <script>
@@ -10013,7 +10177,7 @@ function installProfile(acc,data,version){
   snow=data.holiday.snow;paused=data.holiday.paused;
   for(const k of data.holiday.earned)earned.add(k);
  }
- tabState=1;applyLook();resetDay();updateViewer();refreshHearts();loadCatalog(true);
+ tabState=1;restoreFrames();applyLook();resetDay();updateViewer();refreshHearts();loadCatalog(true);
  if(page!=='profile')drawList();
 }
 async function reloadProfile(acc){
@@ -10211,7 +10375,7 @@ document.addEventListener('visibilitychange',()=>{
 <script>
 'use strict';
 const covers=['feature-0','feature-1','feature-2','winter'];
-const coverView=o=>`<div class="myCover" data-ring="${Number(o.frame)||0}" style="background-image:url(assets/${covers[o.cover]||covers[0]}.webp)"></div>`;
+const coverView=o=>`<div class="myCover" style="background-image:url(assets/${covers[o.cover]||covers[0]}.webp)"></div>`;
 const actorLike=n=>me.stars?.includes(n)?'♥ Любимый актёр':'♡ В любимые актёры';
 const tone=d=>/Триллер|Боевик/.test(d.genre)?'#6BB7B5':/Истор/.test(d.genre)?'#D3AB69':/Романтика/.test(d.genre)?'#C67F91':'#A3B9C9';
 const preferences=()=>me.genres||[];
@@ -10241,16 +10405,14 @@ function clubProfile(){
  ${personalSets()}${clubStrip()}`;
 }
 function personalize(){
- const frames=['Классика','Сирень','Северное сияние','Золото'];
- const req=[true,true,level()>=2,level()>=4];
  show(titleBar('Оформление и вкусы')+`<div class="options"><h3>Обложка профиля</h3><div class="coverOptions">${covers.map((name,i)=>`<button data-background="${i}" aria-label="Обложка ${i+1}" aria-pressed="${i===(me.cover||0)}"><img alt="" src="assets/${name}.webp"></button>`).join('')}</div>
- <h3>Рамка аватара</h3><div class="filters">${frames.map((t,i)=>`<button data-frame="${i}" aria-pressed="${i===(me.frame||0)}" ${req[i]?'':'disabled'}>${t}${req[i]?'':' · ур. '+(i===2?2:4)}</button>`).join('')}</div>
+ <h3>Рамки аватара</h3><button class="link" data-frame-menu>Примерить и выбрать ›</button>
  <h3>Любимые жанры</h3><p class="hint">Жанры и любимые актёры влияют на раздел «Для тебя». Актёра можно добавить в его карточке.</p><div class="filters">${genres.map(g=>`<button data-prefer="${esc(g)}" aria-pressed="${preferences().includes(g)}">${esc(g)}</button>`).join('')}</div><button class="primary" data-close>Готово</button></div>`);
  $('.options').onclick=e=>{
   const b=e.target.closest('button');if(!b)return;
-  const {background,frame,prefer}=b.dataset;
+  const {background,prefer}=b.dataset;
   if(prefer){me.genres=preferences().includes(prefer)?preferences().filter(x=>x!==prefer):[...preferences(),prefer];b.setAttribute('aria-pressed',String(me.genres.includes(prefer)))}
-  else if(frame||background){if(frame)me.frame=+frame;else me.cover=+background;for(const x of b.parentNode.children)x.setAttribute('aria-pressed',String(x===b))}
+  else if(background){me.cover=+background;for(const x of b.parentNode.children)x.setAttribute('aria-pressed',String(x===b))}
   else return;
   saveMe();
  };
@@ -10301,7 +10463,7 @@ async function publicView(slug){
  const box=$('#viewProfile');
  try{
   const c=await rpc('showcase',{slug});if(!box.isConnected)return;
-  box.innerHTML=coverView(c)+`<div class="personLine"><img class="avatar" alt="" src="${portraits[c.portrait]}"><h2>${esc(c.name)}</h2></div>`+personalSets(c.sets,false);refreshHearts();
+  box.innerHTML=coverView(c)+`<div class="personLine">${framedAvatar(`<img class="avatar" alt="" src="${portraits[c.portrait]}">`,c.frame??0)}<h2>${esc(c.name)}</h2></div>`+personalSets(c.sets,false);refreshHearts();
  }catch(err){box.textContent=err.message}
 }
 async function privacy(){
@@ -10965,7 +11127,7 @@ function paintMember(){
  btn.disabled=loginBusy;
  btn.classList.toggle('hasMember',signedIn());
  btn.title=signedIn()?profileName()+' · Мой профиль':'Войти в Wiki Dorama';
- btn.innerHTML=signedIn()?`<img referrerpolicy="no-referrer" alt="" src="${esc(photoUrl())}"><span>${esc(profileName())}</span>`:icon('user')+(loginBusy?'Входим…':'Войти');
+ btn.innerHTML=signedIn()?`${framedAvatar(`<img referrerpolicy="no-referrer" alt="" src="${esc(photoUrl())}">`)}<span>${esc(profileName())}</span>`:icon('user')+(loginBusy?'Входим…':'Войти');
 }
 function jwtBytes(chunk){
  if(!/^[A-Za-z0-9_-]+$/.test(chunk))throw Error('Неверный формат ответа Google.');
@@ -11085,7 +11247,7 @@ function profileHeader(){
  const bio=me.bio||(!active?'Собирай любимые дорамы, следи за сериями и выбирай, что посмотреть дальше.':'');
  return `<div class="identityHero ${active?'identified':''}">
  ${coverView(me)}<div class="personLine">
- ${active?`<img class="avatar" referrerpolicy="no-referrer" alt="" src="${esc(photoUrl())}">`:fox()}
+ ${framedAvatar(active?`<img class="avatar" referrerpolicy="no-referrer" alt="" src="${esc(photoUrl())}">`:fox())}
  <div><small class="profileType">${esc(badge)}</small><h2>${esc(title)}</h2>${bio?'<p>'+esc(bio)+'</p>':''}</div></div>
  <div class="welcomeActions">
  ${loginBusy?'<span>Проверяем вход…</span>':!active?providerButtons():''}
@@ -11117,7 +11279,7 @@ function viewerSettings(){
  <div class="sectionTabs">${['Профиль','Интересы','Просмотр'].map((t,i)=>`<button type="button" aria-pressed="${i===0}" data-part="${i}">${t}</button>`).join('')}</div>
  <div class="memberParts">
  <section>
- <div class="miniBanner">${coverView(me)}<img referrerpolicy="no-referrer" alt="" id="facePreview" src="${esc(images.find(([,i])=>i===face)[0])}"></div>
+ <div class="miniBanner">${coverView(me)}${framedAvatar(`<img referrerpolicy="no-referrer" alt="" id="facePreview" src="${esc(images.find(([,i])=>i===face)[0])}">`)}</div>
  <fieldset class="faces"><legend>Аватар</legend>${images.map(([url,i])=>`<label><input type="radio" name="face" value="${i}" ${face===i?'checked':''} aria-label="${i<0?'Фото профиля':'Вики '+(i+1)}"><img alt="" referrerpolicy="no-referrer" src="${esc(url)}"></label>`).join('')}</fieldset>
  <label class="editText">Имя или ник<input required autocomplete="nickname" name="nick" placeholder="Например, Сора" maxlength="32" value="${esc(signedIn()?profileName():'')}"></label>
  ${connection()||account?'<button type="button" class="secondary authSettingsLink" data-member="connections">Связанные аккаунты · Google и ВК</button>':''}
@@ -11345,6 +11507,8 @@ document.addEventListener('click',e=>{
 const $=s=>document.querySelector(s);
 const main=$('#main'), modal=$('#modal'), toast=$('#toast');
 const icons={
+ lock:'<rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 15v2"/>',
+ check:'<path d="m5 12 4 4L19 6"/>',
  moon:'<path d="M20.7 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.7 14Z"/>',
  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>',
  play:'<path fill="currentColor" stroke="none" d="M5 4a1.5 1.5 0 0 1 2.4-1.3l13 8a1.5 1.5 0 0 1 0 2.6l-13 8A1.5 1.5 0 0 1 5 20z"/>',
@@ -11393,6 +11557,7 @@ window.addEventListener('storage',e=>{
  refreshHearts();
 });
 function cache(){
+ if(unlockFrames())saveMe();
  if(account){queueProfile();return true}
  try{localStorage.setItem(localKey,JSON.stringify([...saved]));return true}catch{return false}
 }
