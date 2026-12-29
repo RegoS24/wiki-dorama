@@ -48,7 +48,7 @@ function applyData(data){
  }
  prefs=data.prefs||{heroes:[],sets:[],hiddenSets:[],event:true,name:'',greeting:''};
  popular=data.hits;ratings=data.votes;
- const setDefs=prefs.sets.map((c,i)=>({...c,key:'custom'+i,color:['#714980','#835460','#236770'][i%3]}));
+ const setDefs=prefs.sets.map((c,i)=>({...c,key:'custom'+i,color:['#6B484A','#80534B','#236770'][i%3]}));
  collections.splice(0,collections.length,...[...setDefs,...basicSets.filter(c=>!prefs.hiddenSets.includes(c.key))].map(c=>({...c,ids:c.ids.filter(id=>available(movie(id)))})).filter(c=>c.ids.length));
  countries.splice(0,countries.length,...new Set(visible().map(d=>d.country)));
  genres.splice(0,genres.length,...[...new Set(visible().flatMap(d=>d.genre.split(', ')))].sort());

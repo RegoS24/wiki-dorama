@@ -181,7 +181,7 @@ function imageFallback({target:el}){
  }
  const text=actor||d?.title||'Wiki Dorama';
  const words=(text.match(/.{1,14}(?:\s|$)|.{1,14}/gu)||[text]).slice(0,5);
- const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 450"><defs><linearGradient id="a" x2="1" y2="1"><stop stop-color="#685598"/><stop offset="1" stop-color="#152141"/></linearGradient></defs><rect fill="url(#a)" width="300" height="450"/><g text-anchor="middle" fill="#faf6ff" font-family="sans-serif"><text x="150" y="130" font-size="25">✦</text>${words.map((w,i)=>'<text x="150" y="'+(205-words.length*12+i*32)+'" font-size="24">'+esc(w)+'</text>').join('')}<text font-size="14" x="150" y="363">${actor?'Фото недоступно':'Постер недоступен'}</text></g></svg>`;
+ const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 450"><defs><linearGradient id="a" x2="1" y2="1"><stop stop-color="#215242"/><stop offset="1" stop-color="#041F1B"/></linearGradient></defs><rect fill="url(#a)" width="300" height="450"/><g text-anchor="middle" fill="#FFFBEE" font-family="sans-serif"><text x="150" y="130" font-size="25">✦</text>${words.map((w,i)=>'<text x="150" y="'+(205-words.length*12+i*32)+'" font-size="24">'+esc(w)+'</text>').join('')}<text font-size="14" x="150" y="363">${actor?'Фото недоступно':'Постер недоступен'}</text></g></svg>`;
  el.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
 }
 const trackNames={dub:'Озвучка',sub:'Субтитры',original:'Оригинал'};

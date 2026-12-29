@@ -120,10 +120,10 @@ html[data-theme] #threadFilters select[hidden]{display:none}
 .actorRatingCard{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border:1px solid var(--stroke);background:var(--panel);border-radius:16px;padding:14px;color:var(--muted)}
 .actorScoreSummary{display:flex;align-items:center;gap:10px;min-width:0}.actorScoreSummary>div{display:grid;gap:4px}.actorScoreSummary b{font-size:1.03rem;color:var(--ink)}
 .actorScoreSummary small,.actorScoreActions small{color:var(--muted);font-size:.73rem}
-.actorScoreMark{display:grid;place-items:center;width:43px;height:43px;background:var(--wash);border:1px solid var(--stroke);border-radius:12px;color:#d9aa48;font-size:1.4rem}
+.actorScoreMark{display:grid;place-items:center;width:43px;height:43px;background:var(--wash);border:1px solid var(--stroke);border-radius:12px;color:var(--gold);font-size:1.4rem}
 .actorScoreActions{display:flex;flex-direction:column;align-items:flex-end;gap:4px;min-width:0}.actorScoreStars{display:flex;align-items:center;gap:4px}
 .actorScoreStars button{width:34px;height:34px;border:1px solid var(--stroke);border-radius:9px;color:var(--muted);background:var(--bg);font-size:1.15rem;line-height:1}
-.actorScoreStars button.selected,.actorScoreStars button:hover:not(:disabled){color:#d9aa48;border-color:#d9aa48;background:var(--wash)}
+.actorScoreStars button.selected,.actorScoreStars button:hover:not(:disabled){color:var(--gold);border-color:var(--gold);background:var(--wash)}
 .actorScoreStars button:disabled{opacity:.55;cursor:default}
 @media(max-width:540px){.discussionLogin{grid-template-columns:30px minmax(0,1fr) auto;gap:7px}.discussionLogin>svg{width:30px;height:30px;padding:6px}.discussionLogin b{font-size:.8rem}.discussionLogin p{font-size:.7rem}.discussionByline .framedAvatar,.discussionComposeHead .framedAvatar{width:32px;height:32px}.actorScoreStars button{width:33px;height:33px}.actorRatingCard{padding:10px}.actorScoreActions{align-items:flex-start}}
 /* The login CTA must not inherit the fixed width and font of the star buttons. */
