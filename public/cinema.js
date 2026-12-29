@@ -14,17 +14,111 @@ const sample=a=>a[Math.floor(Math.random()*a.length)];
 function affinity(d,seed){
  return d.genre.split(', ').filter(x=>seed.genre.split(', ').includes(x)).length*3+castOf(seed).filter(x=>castOf(d).includes(x)).length*5+(d.country===seed.country);
 }
-function suggest(seed){
- const pool=visible(),liked=new Set(ratings.filter(x=>x.mine>=4).map(x=>x.title).concat(!account&&personalMode()?Object.entries(local('_privateRatings',{})||{}).filter(([,n])=>n>=4).map(([id])=>+id):[])),favs=seed?[seed]:pool.filter(d=>saved.has(d.id)||[1,3].includes(progress(d).state)||liked.has(d.id));
- const points=new Map(),keys=d=>[d.country,...d.genre.split(', ').map(g=>'g'+g),...castOf(d).map(n=>'a'+n)];
- for(const f of favs)for(const k of keys(f))points.set(k,(points.get(k)||0)+(k[0]==='g'?3:k[0]==='a'?5:1));
- if(!seed){
-  for(const name of me.stars||[])points.set('a'+name,(points.get('a'+name)||0)+12);
-  for(const genre of me.genres||[])points.set('g'+genre,(points.get('g'+genre)||0)+8);
+// Recommendations use the active profile in memory. No extra storage, service requests or trackers.
+const recoText=s=>String(s??'').trim().normalize('NFKC').toLowerCase().replace(/ё/g,'е');
+const recoGenres=d=>uniq(String(d.genre||'').split(',').map(g=>g.trim()).filter(Boolean));
+const recoCast=d=>uniq(String(d.cast||'').split(',').map(n=>n.trim()).filter(Boolean));
+const recoSignedIn=()=>typeof signedIn==='function'?signedIn():!!(typeof account!=='undefined'&&account);
+function recommendationList(seed=null){
+ const pool=visible(),signed=!seed&&recoSignedIn();
+ // Cache repeated genres and actor aliases for this ranking only. Fresh on every account/taste change.
+ const textCache=new Map(),actorCache=new Map();
+ const textKey=name=>{if(!textCache.has(name))textCache.set(name,recoText(name));return textCache.get(name)};
+ const actorKey=name=>{if(!actorCache.has(name))actorCache.set(name,textKey(typeof personKey==='function'?personKey(name):name));return actorCache.get(name)};
+ const ratingsRows=typeof ratings==='undefined'?[]:ratings;
+ const publicVotes=ratingIndex(ratingsRows);
+ const hitMap=new Map((typeof popular==='undefined'?[]:popular).map(h=>[Number(h.title),Math.max(0,Number(h.n)||0)]));
+ const prior=3.5,quality=d=>{
+  const r=publicVotes.get(d.id);const confidence=r?r.count/(r.count+12):0;
+  // A single five-star vote must not outrank a strongly supported score.
+  return (r?(r.average-prior)*confidence:0)*.7+Math.min(.9,Math.log1p(hitMap.get(d.id)||0)*.15)+Math.max(-.18,Math.min(.22,(Number(d.year)-2015)*.015));
+ };
+ const features=new Map(pool.map(d=>[d.id,{genres:recoGenres(d),actors:recoCast(d),country:textKey(d.country)}]));
+ const genreWeights=new Map(),actorWeights=new Map(),countryWeights=new Map();
+ const ownGenres=new Set(),ownActors=new Map(),historyGenre=new Map(),historyActor=new Map();
+ const observed=new Set(),explicit=new Set(),counts=new Map();
+ const bump=(map,key,n)=>{if(key&&n)map.set(key,(map.get(key)||0)+n)};
+ for(const d of pool)for(const g of features.get(d.id).genres)bump(counts,textKey(g),1);
+ const genreInfluence=new Map([...counts].map(([g,n])=>[g,1+Math.min(.75,Math.log((pool.length+1)/(1+n))*.12)]));
+ let signalCount=0;
+ if(seed){
+  const g=recoGenres(seed),actors=recoCast(seed);
+  for(const name of g)bump(genreWeights,textKey(name),4);
+  for(const name of actors)bump(actorWeights,actorKey(name),9);
+  bump(countryWeights,textKey(seed.country),.65);
+  observed.add(seed.id);
+ }else if(signed){
+  const state=me||{},favorites=typeof saved==='undefined'?new Set():saved;
+  const mine=new Map(ratingsRows.filter(r=>Number.isInteger(Number(r.mine))&&Number(r.mine)>=1&&Number(r.mine)<=5).map(r=>[Number(r.title),Number(r.mine)]));
+  // Local profile ratings are scoped by the existing localKey and never uploaded here.
+  if(!account&&typeof local==='function')for(const [id,n] of Object.entries(local('_privateRatings',{})||{}))if(Number.isInteger(Number(n))&&Number(n)>=1&&Number(n)<=5)mine.set(Number(id),Number(n));
+  const finished=new Map();
+  for(const item of new Set(state.finished||[])){
+   const id=Number(String(item).split('/')[0]);
+   bump(finished,id,1);
+  }
+  for(const name of state.genres||[]){const key=textKey(name);if(!key||ownGenres.has(key))continue;ownGenres.add(key);explicit.add('g:'+key);bump(genreWeights,key,8)}
+  for(const name of state.stars||[]){const key=actorKey(name);if(!key||ownActors.has(key))continue;ownActors.set(key,name);explicit.add('a:'+key);bump(actorWeights,key,17)}
+  const evidence=[];
+  for(const d of pool){
+   const watch=Number(state.history?.[d.id]?.state)||0,liked=favorites.has(d.id),rate=mine.get(d.id),episodes=finished.get(d.id)||0;
+   if(watch||liked||rate||episodes)observed.add(d.id);
+   let signal=0;
+   if(rate===1||rate===2)signal=rate===1?-5:-3.5;
+   else if(watch===4&&!(rate>=4))signal=-3.5;
+   else {
+    signal=rate===5?5:rate===4?3.5:0;
+    signal+=liked?3:0;
+    signal+=watch===3?2.3:watch===1?1.7:watch===2?.8:0;
+    signal+=episodes?Math.min(1.6,.5+Math.log1p(episodes)*.3):0;
+    if(rate===3)signal*=.4;
+    signal=Math.min(7,signal);
+   }
+   if(signal)evidence.push([d,signal]);
+  }
+  signalCount=evidence.length;
+  // Limit history influence as the user's watched list grows; explicit tastes remain important.
+  const scale=1/Math.sqrt(Math.max(1,evidence.length/5));
+  for(const [d,signal] of evidence){
+   const f=features.get(d.id),w=signal*scale;
+   for(const g of f.genres){const k=textKey(g);bump(genreWeights,k,w/Math.sqrt(Math.max(1,f.genres.length)));bump(historyGenre,k,w)}
+   for(const n of f.actors){const k=actorKey(n);bump(actorWeights,k,w*1.35/Math.sqrt(Math.max(1,f.actors.length)));bump(historyActor,k,w)}
+   bump(countryWeights,f.country,w*.12);
+  }
  }
- const scores=new Map(pool.map(d=>[d,keys(d).reduce((n,k)=>n+(points.get(k)||0),0)])),score=d=>scores.get(d);
- const rated=ratingIndex(),quality=d=>rated.get(d.id)?.average||0;
- return pool.filter(d=>!favs.includes(d)&&(seed||![3,4].includes(progress(d).state))).sort((a,b)=>score(b)-score(a)||quality(b)-quality(a)||b.year-a.year).slice(0,10);
+ const personalized=signed&&(explicit.size>0||signalCount>0);
+ const rows=pool.filter(d=>!observed.has(d.id)).map(d=>{
+  const f=features.get(d.id),
+  gs=genreWeights.size?f.genres.map(g=>{const key=textKey(g);return [g,(genreWeights.get(key)||0)*(genreInfluence.get(key)||1)]}):[],
+  as=actorWeights.size?f.actors.map(name=>[name,actorWeights.get(actorKey(name))||0]):[];
+  const relevance=gs.reduce((n,x)=>n+x[1],0)/Math.sqrt(Math.max(1,gs.length))+as.reduce((n,x)=>n+x[1],0)/Math.sqrt(Math.max(1,as.length)/3+1)+(countryWeights.get(f.country)||0);
+  let reason='';
+  if(personalized){
+   const star=as.find(([n,w])=>w>0&&ownActors.has(actorKey(n)));
+   const genre=gs.find(([g,w])=>ownGenres.has(textKey(g))&&w>0);
+   const fromHistory=[...gs].filter(([g,w])=>w>0&&(historyGenre.get(textKey(g))||0)>0).sort((a,b)=>b[1]-a[1])[0];
+   const actorHistory=[...as].filter(([n,w])=>w>0&&(historyActor.get(actorKey(n))||0)>0).sort((a,b)=>b[1]-a[1])[0];
+   if(relevance>0)reason=star?'Любимый актёр: '+ownActors.get(actorKey(star[0])):genre?'Любимый жанр: '+genre[0]:actorHistory?'Знакомый актёр: '+actorHistory[0]:fromHistory?'По просмотрам: '+fromHistory[0]:'';
+  }
+  return {d,score:relevance+quality(d),reason,first:textKey(f.genres[0]),country:f.country};
+ });
+ rows.sort((a,b)=>b.score-a.score||b.d.year-a.d.year||a.d.id-b.d.id);
+ const chosen=[],genresUsed=new Map(),countriesUsed=new Map();
+ // Modest diversification among similarly scored titles, never at the expense of strong taste matches.
+ for(let i=0;i<10&&rows.length;i++){
+  const adjusted=r=>r.score-(genresUsed.get(r.first)||0)*.16-(countriesUsed.get(r.country)||0)*.12;
+  let best=0;
+  for(let j=1;j<Math.min(80,rows.length);j++)if(adjusted(rows[j])>adjusted(rows[best]))best=j;
+  const row=rows.splice(best,1)[0];chosen.push(row);bump(genresUsed,row.first,1);bump(countriesUsed,row.country,1);
+ }
+ return {items:chosen,personalized,signed};
+}
+function suggest(seed){return recommendationList(seed).items.map(r=>r.d)}
+function recommendationShelf(list=recommendationList()){
+ const reasons=new Map(list.items.map(r=>[r.d.id,r.reason]));
+ return heading(list.signed?'Для тебя':'Что посмотреть','<button class="link" data-nav="profile-settings">'+(list.signed?'Мои вкусы':'Настроить профиль')+' ›</button>')+
+ '<p class="homeSub">'+(list.personalized?'Подбор по твоим интересам, оценкам и просмотрам.':'Общие рекомендации: учитываем популярность, оценки зрителей и разные жанры.')+'</p>'+
+ (list.items.length?rail(list.items.map(r=>r.d),d=>reasons.get(d.id)||d.year+' · '+d.genre):'<p class="hint">Пока нет новых рекомендаций. Загляни в каталог, чтобы найти больше дорам.</p>');
 }
 function rail(list,subtitle=d=>d.year+' · '+d.genre,top=false){
  const score=ratingIndex();
@@ -58,11 +152,9 @@ function homeRows(){
  const latest=pool.filter(d=>d.videos?.length);
  const fresh=d=>[...d.videos].sort((a,b)=>b.added-a.added)[0];
  latest.sort((a,b)=>fresh(b).added-fresh(a).added);
- const personal=!!(saved.size||me.stars?.length||me.genres?.length||Object.keys(me.history).length||ratings.some(r=>r.mine>=4));
- const recs=suggest();
  return '<div class="homeDiscovery">'+
  (next.length?'<section class="homeContinue">'+heading('Продолжить просмотр','<button class="link" data-nav="profile-library">Мои дорамы ›</button>')+continueWatching(next)+'</section>':'')+
- '<section class="homePersonal">'+heading('Для тебя','<button class="link" data-nav="profile-settings">Мои вкусы ›</button>')+'<p class="homeSub">'+(personal?'Подбор по твоим интересам, оценкам и просмотрам.':'Отметь любимые жанры, актёров и дорамы, чтобы рекомендации стали точнее.')+'</p>'+(recs.length?rail(recs):'<p class="hint">Пока нет новых рекомендаций. Загляни в каталог, чтобы найти больше дорам.</p>')+'</section>'+
+ '<section class="homePersonal">'+recommendationShelf()+'</section>'+
  '<section>'+heading(hits.length>=10?'Топ-10 недели':hits.length?'Популярно сейчас':'Выбор редакции','<button class="link" data-nav="catalog">Весь каталог '+icon('prev')+'</button>')+
  (hits.length&&hits.length<10?'<p class="homeSub">Сначала самые открываемые за неделю, затем выбор редакции.</p>':'')+
  rail(top,d=>hits.includes(d)?'Открытий за неделю · '+popular.find(h=>h.title===d.id).n:d.country,true)+'</section>'+

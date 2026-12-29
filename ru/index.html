@@ -1005,6 +1005,9 @@ dialog>.close{position:sticky;float:right;top:0;right:auto;margin:0 0 -40px -40p
 @media(max-width:545px){#dailyGuide :is(input[type=date],select,button){width:100%;flex-basis:100%}}
 
 
+/* Creator-only catalog quality dashboard: shared theme tokens in all variants. */
+.quality-dashboard{min-width:0}.quality-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:10px;margin:16px 0}.quality-stat{display:flex;flex-direction:column;gap:6px;min-width:0;padding:13px;border:1px solid var(--stroke);border-radius:14px;background:var(--card,var(--panel,transparent));color:var(--ink)}.quality-stat strong{font-size:clamp(1.35rem,4vw,1.9rem);line-height:1}.quality-stat small,.quality-stat span,.quality-row small{color:var(--muted);font-size:.77rem;line-height:1.45;overflow-wrap:anywhere}.quality-status{color:var(--muted);font-size:.86rem}.quality-nav{display:flex;flex-wrap:wrap;gap:6px}.quality-nav button[aria-pressed=true]{color:var(--ink);border-color:var(--accent,var(--stroke));box-shadow:inset 0 -2px var(--accent,var(--stroke))}.quality-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px 0}.quality-filters[hidden]{display:none}.quality-filters label{min-width:0;color:var(--muted);font-size:.8rem}.quality-filters input{width:100%;margin-top:6px}.quality-row{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;border-top:1px solid var(--stroke);padding:12px 0}.quality-row>div{min-width:0;display:grid;gap:4px;overflow-wrap:anywhere}.quality-row>button{flex:none}.quality-tag{display:inline-block;width:fit-content;border:1px solid var(--stroke);border-radius:8px;font-size:.75rem;padding:3px 7px}.quality-related button{white-space:normal;overflow-wrap:anywhere}.quality-dashboard h3{margin:18px 0 8px}@media (max-width:520px){.quality-filters{grid-template-columns:1fr}.quality-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.quality-stat{padding:10px}.quality-row{gap:7px}.quality-row>button{font-size:.77rem;padding-inline:8px}.quality-nav button{font-size:.8rem;flex:1 1 43%}}
+
 /* Wiki Dorama — кинотеатр */
 body{--inset:max(4%,(100% - 1440px)/2);background:var(--bg);color:var(--ink);font-weight:500;letter-spacing:-.012em}
 html[data-theme] body>header{height:82px;gap:14px;align-items:center;justify-content:flex-start;background:var(--bg);z-index:12}
@@ -3119,6 +3122,26 @@ html[data-theme] #threadFilters select[hidden]{display:none}
 html[data-theme] #stars button[data-member]{width:auto;min-width:0;min-height:32px;padding:6px 10px;flex:0 0 auto;white-space:nowrap;overflow-wrap:normal;color:var(--lilac);font:800 .78rem/1.35 Manrope,sans-serif;border:1px solid var(--stroke);border-radius:8px}
 html[data-theme] #stars button[data-member]:hover{background:var(--wash);color:var(--ink)}
 html[data-theme] #stars{flex-wrap:wrap;align-items:center}
+
+/* A compact, accessible complaint form uses the same comment palette. */
+.discussionMenuPanel button:disabled{opacity:.55;cursor:default}
+.discussionReportSlot[hidden]{display:none}
+.discussionReportForm{display:grid;gap:12px;padding:12px;border:1px solid var(--stroke);border-radius:12px;background:var(--wash);text-align:left}
+.discussionReportHeading{display:flex;align-items:flex-start;gap:9px;color:var(--ink)}.discussionReportHeading>svg{width:24px;height:24px;flex:none;color:var(--lilac)}
+.discussionReportHeading>div{display:grid;gap:3px;min-width:0}.discussionReportHeading b{font-size:.87rem}.discussionReportHeading small{font-size:.72rem;color:var(--muted)}
+.discussionReportForm fieldset{margin:0;padding:4px 0 0;border:0;min-width:0;display:grid;gap:5px}
+.discussionReportForm legend{font-size:.72rem;font-weight:750;color:var(--muted);padding:0 0 4px}
+.discussionReportForm fieldset label{display:flex;align-items:center;gap:8px;padding:8px;border:1px solid var(--stroke);border-radius:8px;background:var(--panel);color:var(--ink);font-size:.81rem;cursor:pointer;min-height:36px}
+.discussionReportForm fieldset label:has(input:checked){border-color:var(--lilac)}
+.discussionReportForm input{accent-color:var(--accent-bg);margin:0;width:17px;height:17px;flex:none}
+.discussionReportActions{display:flex;justify-content:flex-end;align-items:center;gap:7px;flex-wrap:wrap}
+.discussionReportActions .secondary{min-height:36px;padding:7px 12px;font-size:.81rem}
+.moderationPanel .moderationCard{margin:10px 0;padding:12px;display:grid;gap:9px}
+.moderationHead{display:grid;gap:4px}.moderationHead small{color:var(--muted);font-size:.73rem}
+.moderationReportCount{display:grid;gap:3px;border-left:3px solid var(--danger);padding:8px 10px;background:var(--wash);border-radius:8px}
+.moderationReportCount b{color:var(--danger);font-size:.85rem}.moderationReportCount small{font-size:.76rem}
+.moderationActions .discussionDanger{color:var(--danger)}
+@media(max-width:420px){.discussionReportForm{padding:9px;gap:9px}.discussionReportForm fieldset label{font-size:.76rem;padding:7px}.discussionReportActions .discussionSend{font-size:.76rem;padding-inline:9px}.moderationActions{gap:6px;flex-wrap:wrap}}
 
 /* One visual language across pointer, keyboard, mobile and desktop controls. */
 html[data-theme],html[data-theme] *{-webkit-tap-highlight-color:transparent}
@@ -7918,7 +7941,7 @@ atlas.push([13,"40257","tt10919420","1301710",9,"X6vkX_4c.jpg?v=1","","40257-rou
 atlas.push([14,"27885","tt8242904","1112966",16,"jr3Dzc.jpg?v=1","35835c-whats-wrong-with-secretary-kim","27885-why-secretary-kim",null,null,null,null,null,null,["Пак Мин Ён","Пак Со Джун","Lee Tae Hwan","Pyo Ye Jin","Kim Hye Ok","Kim Byung Ok"]]);
 atlas.push([15,"35039","tt11228748","1262941",16,"eoD8Wc.jpg?v=1","","35039-the-king-the-eternal-monarch",null,null,null,null,null,null,["Ли Мин Хо","Ким Го Ын","У До Хван","Lee Jung Jin","Kim Kyung Nam","Jung Eun Chae"]]);
 atlas.push([16,"","tt3243098","756487",20,"","",""]);
-atlas.push([17,"","tt3141190","765093",0,"","",""]);
+atlas.push([17,"","tt3141190","765093",18,"","",""]);
 atlas.push([18,"","tt4623604","922144",11,"","",""]);
 atlas.push([19,"15931","tt5646594","973053",20,"o7DVPc.jpg?v=1","29810c-hwarang-the-poet-warrior-youth","15931-hwarang-the-poet-warrior-youth",null,null,null,null,null,null,["Пак Со Джун","Go A Ra","Пак Хён Сик","Со Е Джи","Choi Min Ho","Do Ji Han"]]);
 atlas.push([20,"23920","tt7094780","1045501",24,"vKrdW_4c.jpg?v=1","","23920-mr.-sunshine",null,null,null,null,null,null,["Ли Бён Хон","Ким Тхэ Ри","Ю Ён Сок","Kim Min Jung","Byun Yo Han","Kim Gab Soo"]]);
@@ -7950,23 +7973,23 @@ atlas.push([45,"697563","tt17506706","4885823",15,"qZyPz_4c.jpg?v=1","","697563-
 atlas.push([46,"62337","tt14872986","4540347",32,"ABOljq_4c.jpg?v=1","38684c-you-are-my-glory","62337-you-are-my-glory",null,null,null,null,null,null,["Ян Ян","Дильраба Дильмурат","Pan Yue Ming","Hu Ke","Wang Yan Lin","Sun Ya Li"]]);
 atlas.push([47,"687167","tt21301278","",56,"q4PlK_4c.jpg?v=1","","687167-xing-han-can-lan",null,null,null,null,null,null,["Чжао Лу Сы","У Лэй","Guo Tao","Zeng Li","Li Yun Rui","Yu Cheng En"]]);
 atlas.push([48,"736749","tt32484114","",40,"Dke8Qy_4c.jpg?v=1","40573c-the-double","736749-di-jia-qian-jin",null,null,null,null,null,null,["У Цзинь Янь","Ван Син Юэ","Chen Xin Hai","Liang Yong Qi","Li Meng","Джо Чэнь"]]);
-atlas.push([49,"","tt10795658","1293403",0,"","",""]);
-atlas.push([50,"","tt23328252","",0,"","",""]);
-atlas.push([51,"","tt5917100","994681",0,"","",""]);
-atlas.push([52,"","tt1882928","",0,"","",""]);
-atlas.push([53,"","tt5520732","996643",0,"","",""]);
-atlas.push([54,"","tt1370332","453318",0,"","",""]);
-atlas.push([55,"","tt13660288","4297159",0,"","",""]);
-atlas.push([56,"","tt8824648","1187903",0,"","",""]);
-atlas.push([57,"","tt13660938","4750569",0,"","",""]);
-atlas.push([58,"","tt13368804","2003403",0,"","",""]);
-atlas.push([59,"","tt11262762","1323417",0,"","",""]);
-atlas.push([60,"","tt12079212","1346483",0,"","",""]);
-atlas.push([61,"","tt3469052","809154",0,"","",""]);
+atlas.push([49,"","tt10795658","1293403",8,"","",""]);
+atlas.push([50,"","tt23328252","",11,"","",""]);
+atlas.push([51,"","tt5917100","994681",11,"","",""]);
+atlas.push([52,"","tt1882928","",10,"","",""]);
+atlas.push([53,"","tt5520732","996643",17,"","",""]);
+atlas.push([54,"","tt1370332","453318",11,"","",""]);
+atlas.push([55,"","tt13660288","4297159",16,"","",""]);
+atlas.push([56,"","tt8824648","1187903",13,"","",""]);
+atlas.push([57,"","tt13660938","4750569",12,"","",""]);
+atlas.push([58,"","tt13368804","2003403",5,"","",""]);
+atlas.push([59,"","tt11262762","1323417",13,"","",""]);
+atlas.push([60,"","tt12079212","1346483",8,"","",""]);
+atlas.push([61,"","tt3469052","809154",21,"","",""]);
 atlas.push([62,"18816","tt5766194","981352",20,"BjZj6c.jpg?v=1","32240c-the-legend-of-the-blue-sea","18816-the-legend-of-the-blue-sea",null,null,null,null,null,null,["Чон Джи Хён","Ли Мин Хо","Ли Хи Джун","Shin Won Ho","Park Ji Il","Шин Хе Сон"]]);
 atlas.push([63,"10904","tt4925000","963340",16,"vN26Zc.jpg?v=1","23205c-descendants-of-the-sun","10904-descendants-of-the-sun",null,null,null,null,null,null,["Сон Джун Ки","Сон Хе Гё","Jin Goo","Ким Джи Вон","Lee Seung Jun","Seo Jung Yeon"]]);
-atlas.push([64,"","tt4284216","888109",0,"","",""]);
-atlas.push([65,"","tt4201628","843778",0,"","",""]);
+atlas.push([64,"","tt4284216","888109",20,"","",""]);
+atlas.push([65,"","tt4201628","843778",20,"","",""]);
 atlas.push([66,"16589","","",16,"6wjE0_4c.jpg?v=1","30854c-w","16589-w",null,null,null,null,null,null,["Ли Чон Сок","Хан Хё Джу","Ким Ый Сон","Lee Tae Hwan","Jung Eugene","Lee Si Eon"]]);
 atlas.push([67,"21576","tt6256484","1008118",32,"jQV45J_4c.jpg?v=1","33538c-while-you-were-sleeping","21576-while-you-were-sleeping",null,null,null,null,null,null,["Пэ Су Джи","Ли Чон Сок","Lee Sang Yeob","Чон Хэ Ин","Hwang Young Hee","Shin Jae Ha"]]);
 atlas.push([68,"33768","tt10826102","1261541",32,"E24zpc.jpg?v=1","36728c-extra-ordinary-you","33768-july-found-by-chance",null,null,null,null,null,null,["Ким Хе Юн","Ро Ун","Ли Джэ Ук","Lee Na Eun","Kim Young Dae","Jung Gun Joo"]]);
@@ -7981,17 +8004,17 @@ atlas.push([76,"15999","tt5320412","984001",20,"jWJxbc.jpg?v=1","40923c-moon-lov
 atlas.push([77,"58365","tt13400006","1387213",20,"b3RmlV_4c.jpg?v=1","37480c-mr-queen","58365-queen-cheorin",null,null,null,null,null,null,["Шин Хе Сон","Ким Джон Хён","Bae Jong Ok","Kim Tae Woo","Jo Yun Hee","Seor In A"]]);
 atlas.push([78,"61399","tt14687200","4446937",17,"2WpKk_4c.jpg?v=1","38101c-the-red-sleeve","61399-dress-sleeved-red",null,null,null,null,null,null,["Ли Джун Хо","Ли Се Ён","Kang Hoon","Lee Deok Hwa","Park Ji Young","Jang Hee Jin"]]);
 atlas.push([79,"683673","tt14609428","4374858",20,"XVVjx_4c.jpg?v=1","","683673-affection",null,null,null,null,null,null,["Пак Ын Бин","Ро Ун","Nam Yoon Su","Choi Byung Chan","Bae Yoon Kyung","Jung Chae Yeon"]]);
-atlas.push([80,"","tt0409546","494187",0,"","",""]);
+atlas.push([80,"","tt0409546","494187",54,"","",""]);
 atlas.push([81,"705723","tt20869502","",16,"dgJJz_4c.jpg?v=1","","705723-strange-lawyer-woo-young-woo",null,null,null,null,null,null,["Пак Ын Бин","Кан Тэ О","Kang Ki Young","Jeon Bae Soo","Baek Ji Won","Jin Kyung"]]);
 atlas.push([82,"36269","tt11769304","1281965",12,"RXXL6_4c.jpg?v=1","","36269-doctor-playbook",null,null,null,null,null,null,["Чо Джон Сок","Ю Ён Сок","Чон Кён Хо","Kim Dae Myung","Чон Ми До","Shin Hyun Been"]]);
 atlas.push([83,"19510","tt6157190","1006699",20,"KxgYRc.jpg?v=1","32754c-dr-romantic","19510-romantic-doctor-teacher-kim",null,null,null,null,null,null,["Хан Сок Кю","Ю Ён Сок","Seo Hyun Jin","Choi Jin Ho","Yang Se Jong","Jang Hyuk Jin"]]);
-atlas.push([84,"","tt3184708","782229",0,"","",""]);
+atlas.push([84,"","tt3184708","782229",20,"","",""]);
 atlas.push([85,"744311","tt27135274","",16,"d0YzR5_4c.jpg?v=1","","744311-doctor-slump",null,null,null,null,null,null,["Пак Хён Сик","Пак Син Хе","Yoon Bak","Gong Sung Ha","Oh Dong Min","Jang Hye Jin"]]);
 atlas.push([86,"25172","tt7923710","1048567",16,"2lb8k_4c.jpg?v=1","35740c-my-mister","25172-my-ajusshi",null,null,null,null,null,null,["Ли Сон Гюн","Айю","Park Ho San","Song Sae Byuk","Ли Джи А","Kim Young Min"]]);
-atlas.push([87,"","tt4240730","855906",0,"","",""]);
+atlas.push([87,"","tt4240730","855906",20,"","",""]);
 atlas.push([88,"22624","tt7622902","1046736",16,"xXK7yc.jpg?v=1","","22624-wise-prison-life",null,null,null,null,null,null,["Пак Хэ Су","Чон Кён Хо","Krystal Jung","Im Hwa Young","Ye Soo Jung","Kim Kyung Nam"]]);
 atlas.push([89,"49231","tt11052470","1309991",10,"Rle36_4c.jpg?v=1","","49231-move-to-heaven",null,null,null,null,null,null,["Ли Джэ Хун","Тан Джун Сан","Hong Seung Hee","Jung Suk Yong","Jung Young Joo","Lee Moon Sik"]]);
-atlas.push([90,"","tt2782216","708668",0,"","",""]);
+atlas.push([90,"","tt2782216","708668",16,"","",""]);
 atlas.push([91,"52921","tt13759970","1445230",16,"2Bkww_4c.jpg?v=1","","52921-model-taxi",null,null,null,null,null,null,["Ли Джэ Хун","Esom","Ким Ый Сон","Pyo Ye Jin","Jang Hyuk Jin","Bae Yoo Ram"]]);
 atlas.push([92,"28742","tt8523042","1112902",16,"qboZPc.jpg?v=1","","28742-vagabond",null,null,null,null,null,null,["Ли Сын Ги","Пэ Су Джи","Shin Sung Rok","Moon Jeong Hee","Baek Yoon Shik","Moon Sung Keun"]]);
 atlas.push([93,"59001","","",6,"XkYln_4c.jpg?v=1","","59001-d-p-dog-day",null,null,null,null,null,null,["Чон Хэ Ин","Ку Гё Хван","Kim Sung Kyun","Son Suk Ku","Hong Kyung","Jo Hyun Chul"]]);
@@ -8042,26 +8065,26 @@ atlas.push([137,"24018","tt10732794","1289686",40,"2O0xEc.jpg?v=1","41189c-the-k
 atlas.push([138,"700427","tt26235088","",39,"kAzzKw_4c.jpg?v=1","","700427-punch-out",null,null,null,null,null,null,["Чжан И","Чжан Сун Вэнь","Li Yi Tong","Zhang Zhi Jian","Wu Gang","Ni Da Hong"]]);
 atlas.push([139,"70249","tt18774086","",20,"0LODK_4c.jpg?v=1","38406c-under-the-skin","70249-lie-zui-tu-jian",null,null,null,null,null,null,["Тань Цзянь Цы","Цзинь Ши Цзя","Baby Zhang","Zhu Jia Qi","Lu Yan Qi","Qin Hai Lu"]]);
 atlas.push([140,"63487","","",30,"dPP3D_4c.jpg?v=1","39255c-three-body","63487-the-three-body-problem",null,null,null,null,null,null,["Чжан Лу И","Юй Хэ Вэй","Chen Jin","Wang Zi Wen","Lin Yong Jian","Li Xiao Ran"]]);
-atlas.push([141,"","tt0489597","401468",0,"","",""]);
-atlas.push([142,"","tt0965546","",0,"","",""]);
-atlas.push([143,"","tt22001792","",0,"","",""]);
-atlas.push([144,"","tt0431557","",0,"","",""]);
-atlas.push([145,"","tt11290750","1321179",0,"","",""]);
-atlas.push([146,"","tt7521882","1252388",0,"","",""]);
-atlas.push([147,"","tt13068006","",0,"","",""]);
-atlas.push([148,"","tt7573686","1071385",0,"","",""]);
-atlas.push([149,"","tt26134148","",0,"","",""]);
-atlas.push([150,"","tt22187798","",0,"","",""]);
-atlas.push([151,"","tt12048276","1402880",0,"","",""]);
-atlas.push([152,"","tt19370256","",0,"","",""]);
-atlas.push([153,"","tt6428698","1040581",0,"","",""]);
-atlas.push([154,"","tt9136312","1204384",0,"","",""]);
-atlas.push([155,"","tt13660780","4399635",0,"","",""]);
-atlas.push([156,"","tt1293316","447164",0,"","",""]);
-atlas.push([157,"","tt0885981","401470",0,"","",""]);
-atlas.push([158,"","tt1483930","470923",0,"","",""]);
-atlas.push([159,"","tt15808044","4668640",0,"","",""]);
-atlas.push([160,"","tt26687035","",0,"","",""]);
+atlas.push([141,"","tt0489597","401468",9,"","",""]);
+atlas.push([142,"","tt0965546","",11,"","",""]);
+atlas.push([143,"","tt22001792","",12,"","",""]);
+atlas.push([144,"","tt0431557","",11,"","",""]);
+atlas.push([145,"","tt11290750","1321179",10,"","",""]);
+atlas.push([146,"","tt7521882","1252388",10,"","",""]);
+atlas.push([147,"","tt13068006","",11,"","",""]);
+atlas.push([148,"","tt7573686","1071385",12,"","",""]);
+atlas.push([149,"","tt26134148","",10,"","",""]);
+atlas.push([150,"","tt22187798","",7,"","",""]);
+atlas.push([151,"","tt12048276","1402880",13,"","",""]);
+atlas.push([152,"","tt19370256","",14,"","",""]);
+atlas.push([153,"","tt6428698","1040581",15,"","",""]);
+atlas.push([154,"","tt9136312","1204384",13,"","",""]);
+atlas.push([155,"","tt13660780","4399635",10,"","",""]);
+atlas.push([156,"","tt1293316","447164",20,"","",""]);
+atlas.push([157,"","tt0885981","401470",19,"","",""]);
+atlas.push([158,"","tt1483930","470923",24,"","",""]);
+atlas.push([159,"","tt15808044","4668640",8,"","",""]);
+atlas.push([160,"","tt26687035","",8,"","",""]);
 atlas.push([161,"739603","tt27446493","",16,"2w44jE_4c.jpg?v=1","40131c-twinkling-watermelon","739603-sparkling-watermelon","Мерцающий арбуз","Twinkling Watermelon","반짝이는 워터멜론",2023,true,["Романтика","Молодёжный","Драма","Фэнтези"],["Ryeo Un","Чхве Хён Ук","Seor In A","Shin Eun Soo","Kim Joo Ryoung","Bong Jae Hyun"],["tvN"],["Son Jung Hyun"]]);
 atlas.push([162,"24351","tt7521778","1047774",32,"X4LAdc.jpg?v=1","35618c-i-am-not-a-robot","24351-im-not-a-robot","Я не робот","I'm Not a Robot","로봇이 아니야",2017,true,["Комедия","Романтика","Драма","Фантастика"],["Yoo Seung Ho","Chae Soo Bin","Uhm Ki Joon","Park Se Wan","Song Jae Ryong","Go Geon Han"],["MBC"],["Jeong Dae Yun","Park Seung Woo"]]);
 atlas.push([163,"32293","tt9899340","1234916",16,"AvL7vc.jpg?v=1","36550c-her-private-life","32293-her-private-life","Её личная жизнь","Her Private Life","그녀의 사생활",2019,true,["Бизнес","Комедия","Романтика","Драма"],["Пак Мин Ён","Kim Jae Uck","Ан Бо Хён","One","Kim Bo Ra","Park Jin Joo"],["tvN"],["Hong Jong Chan"]]);
@@ -8082,6 +8105,66 @@ atlas.push([177,"30817","tt9466990","1193043",16,"pWVlnc.jpg?v=1","36416c-touch-
 atlas.push([178,"54697","tt28106730","",8,"735qBe_4c.jpg?v=1","","54697-golden-hour","Травматологический центр. Герои по вызову","The Trauma Code: Heroes on Call","중증외상센터",2025,true,["Боевик","Комедия","Драма","Медицина"],["Чу Джи Хун","Choo Young Woo","Ha Young","Yoon Kyung Ho","Jung Jae Kwang","Ким Ый Сон"],["Netflix"],["Lee Do Yoon"]]);
 atlas.push([179,"62151","tt13777028","1388588",16,"xJdOy_4c.jpg?v=1","37880c-my-roommate-is-a-gumiho","62151-frightening-cohabitation","Мой сосед – кумихо","My Roommate Is a Gumiho","간 떨어지는 동거",2021,true,["Комедия","Романтика","Фэнтези"],["Jang Ki Yong","Ли Хе Ри","Kang Han Na","Kim Do Wan","Bae In Hyuk","Park Kyung Hye"],["tvN"],["Nam Sung Woo"]]);
 atlas.push([180,"58651","tt13271834","1363067",16,"B5OKq_4c.jpg?v=1","","58651-run-on","Продолжаем","Run On","런온",2020,true,["Романтика","Повседневность","Драма","Спорт"],["Им Ши Ван","Shin Sae Kyeong","Choi Soo Young","Кан Тэ О","Park Young Gyu","Cha Hwa Yun"],["JTBC"],["Lee Jae Hoon"]]);
+
+// Verified legacy cast metadata: empty external image and slug preserve existing Russian person keys and credited portraits.
+actorIndex.set("Апо Наттавин",["Nattawin Wattanagitiphat","","","1994-02-24","",""]);
+actorIndex.set("Арата Иура",["Arata Iura","","","1974-09-15","",""]);
+actorIndex.set("Барби Сюй",["Barbie Hsu","","","1976-10-06","",""]);
+actorIndex.set("Биллкин",["Putthipong Assaratanakul","","","1999-10-08","",""]);
+actorIndex.set("Брайт Вачиравит",["Vachirawit Chivaaree","","","1997-12-27","",""]);
+actorIndex.set("Ван Цзин",["Gingle Wang","","","","",""]);
+actorIndex.set("Вин Метавин",["Metawin Opas-iamkajorn","","","1999-02-21","",""]);
+actorIndex.set("Го Аяно",["Go Ayano","","","","綾野剛",""]);
+actorIndex.set("Грег Сюй",["Greg Hsu","","","","許光漢",""]);
+actorIndex.set("Гэн Хосино",["Gen Hoshino","","","1981-01-28","",""]);
+actorIndex.set("Джерри Янь",["Jerry Yan","","","1977-01-01","",""]);
+actorIndex.set("Джо Чэн",["Joseph Cheng","","","1982-06-19","",""]);
+actorIndex.set("Джозеф Чан",["Joseph Chang","","","1983-12-28","",""]);
+actorIndex.set("Дзюн Мацумото",["Jun Matsumoto","","","1983-08-30","",""]);
+actorIndex.set("Дзюри Уэно",["Juri Ueno","","","1986-05-25","",""]);
+actorIndex.set("Каору Кобаяси",["Kaoru Kobayashi","","","1951-04-09","",""]);
+actorIndex.set("Кахо",["Kaho","","","","夏帆",""]);
+actorIndex.set("Ко Сибасаки",["Ko Shibasaki","","","1981-08-05","",""]);
+actorIndex.set("Крист Пирават",["Perawat Sangpotirat","","","1995-10-18","",""]);
+actorIndex.set("Кэнто Ямадзаки",["Kento Yamazaki","","","1994-09-07","",""]);
+actorIndex.set("Майл Пхакпхум",["Phakphum Romsaithong","","","1992-01-05","",""]);
+actorIndex.set("Мао Иноуэ",["Mao Inoue","","","1987-01-09","",""]);
+actorIndex.set("Масатака Кубота",["Masataka Kubota","","","","",""]);
+actorIndex.set("Микс Сахапхап",["Sahaphap Wongratch","","","1998-07-22","",""]);
+actorIndex.set("Мио Юки",["Mio Yuki","","","1999-04-05","",""]);
+actorIndex.set("Монэ Камисираиси",["Mone Kamishiraishi","","","1998-01-27","",""]);
+actorIndex.set("Нанон Корапат",["Korapat Kirdpan","","","2000-12-18","",""]);
+actorIndex.set("Одзи Судзука",["Oji Suzuka","","","2000-01-11","",""]);
+actorIndex.set("Ом Пават",["Pawat Chittsawangdee","","","2000-03-22","",""]);
+actorIndex.set("Пи Пи Крит",["Krit Amnuaydechkorn","","","1999-04-30","",""]);
+actorIndex.set("Пэ Ён Джун",["Bae Yong-joon","","","","",""]);
+actorIndex.set("Рэн Мэгуро",["Ren Meguro","","","1997-02-16","",""]);
+actorIndex.set("Рё Нисикидо",["Ryo Nishikido","","","1984-11-03","",""]);
+actorIndex.set("Сакура Андо",["Sakura Ando","","","","安藤サクラ",""]);
+actorIndex.set("Сара Минами",["Sara Minami","","","2002-06-11","",""]);
+actorIndex.set("Сатоми Исихара",["Satomi Ishihara","","","1986-12-24","",""]);
+actorIndex.set("Сатоси Цумабуки",["Satoshi Tsumabuki","","","1980-12-13","",""]);
+actorIndex.set("Се Ин Сюань",["Hsieh Ying-hsuan","","","","",""]);
+actorIndex.set("Сингто Прачайя",["Prachaya Ruangroj","","","1994-07-28","",""]);
+actorIndex.set("Сюнъя Сираиси",["Shunya Shiraishi","","","1990-08-03","",""]);
+actorIndex.set("Сё Касамацу",["Show Kasamatsu","","","","",""]);
+actorIndex.set("Такэру Сато",["Takeru Satoh","","","1989-03-21","",""]);
+actorIndex.set("Тао Цутия",["Tao Tsuchiya","","","1995-02-03","",""]);
+actorIndex.set("Тиффани Сюй",["Tiffany Hsu","","","1984-08-07","",""]);
+actorIndex.set("Тонтаван Тантиветчакун",["Tontawan Tantivejakul","","","2000-11-07","",""]);
+actorIndex.set("Харука Фукухара",["Haruka Fukuhara","","","1998-08-28","",""]);
+actorIndex.set("Харуна Кавагути",["Haruna Kawaguchi","","","1995-02-10","",""]);
+actorIndex.set("Хикари Мицусима",["Hikari Mitsushima","","","","",""]);
+actorIndex.set("Хироси Тамаки",["Hiroshi Tamaki","","","1980-01-14","",""]);
+actorIndex.set("Чимон Вачиравит",["Wachirawit Ruangwiwat","","","2000-01-15","",""]);
+actorIndex.set("Чича Аматаякул",["Chicha Amatayakul","","","1993-08-05","",""]);
+actorIndex.set("Шерил Ян",["Cheryl Yang","","","","",""]);
+actorIndex.set("Элис Кэ",["Alice Ko","","","","柯佳嬿",""]);
+actorIndex.set("Эрика Савадзири",["Erika Sawajiri","","","1986-04-08","",""]);
+actorIndex.set("Эрт Пирапат",["Pirapat Watthanasetsiri","","","1994-02-23","",""]);
+actorIndex.set("Юи Арагаки",["Yui Aragaki","","","1988-06-11","",""]);
+actorIndex.set("Юки Фурукава",["Yuki Furukawa","","","1987-12-18","",""]);
+actorIndex.set("Юя Ягира",["Yuya Yagira","","","1990-03-26","",""]);
 
 </script>
 <script>
@@ -10354,9 +10437,14 @@ function discussionPostText(row){
 function discussionAvatar(content,frame){
  return '<span class="discussionAvatarSlot">'+framedAvatar(content,frame)+'</span>';
 }
+const discussionReportReasons={spoiler:'Спойлер без предупреждения',abuse:'Оскорбления или травля',spam:'Спам или реклама',other:'Другое нарушение'};
+function discussionReportMarkup(){
+ return '<form class="discussionReportForm"><div class="discussionReportHeading">'+discussionIcons.shield()+'<div><b>Пожаловаться на комментарий</b><small>Причину увидит только создатель сайта.</small></div></div><fieldset><legend>Причина жалобы</legend>'+Object.entries(discussionReportReasons).map(([key,label],i)=>'<label><input type="radio" name="reason" value="'+key+'" '+(!i?'checked':'')+' required><span>'+esc(label)+'</span></label>').join('')+'</fieldset><div class="discussionReportActions"><button type="button" class="secondary" data-post-action="cancel-report">Отмена</button><button type="submit" class="discussionSend">Отправить жалобу</button></div></form>';
+}
 function publication(row,mine=false){
- const author=esc(row.author||'Зритель'),day=discussionPostDate(row.stamp);
- const actions=(!mine&&row.mine&&account?'<button type="button" data-post-action="edit">'+icon('edit')+' Изменить</button>':'')+(row.mine||editor?'<button type="button" class="discussionDanger" data-post-action="remove">Удалить</button>':'');
+ const author=esc(row.author||'Зритель'),day=discussionPostDate(row.stamp),owner=typeof auth!=='undefined'&&auth.owner;
+ const canReport=!mine&&row.visible&&!row.mine&&!!account;
+ const actions=(!mine&&row.mine&&account?'<button type="button" data-post-action="edit">'+icon('edit')+' Изменить</button>':'')+((row.mine&&account||owner)?'<button type="button" class="discussionDanger" data-post-action="remove">Удалить</button>':'')+(canReport?'<button type="button" class="discussionDanger" data-post-action="report" '+(row.reported?'disabled':'')+'>'+discussionIcons.shield()+(row.reported?' Жалоба отправлена':' Пожаловаться')+'</button>':'');
  const canReply=!mine&&row.visible&&!!account;
  return `<article class="post discussionPost${row.parent?' discussionReply':''}" data-post="${Number(row.id)}">
  ${mine?(row.actorKey?`<button class="discussionMovie" data-cast="${esc(actorNameForKey(row.actorKey))}">${esc(typeof actorDisplayName==='function'?actorDisplayName(actorNameForKey(row.actorKey)):actorNameForKey(row.actorKey))} ${icon('prev')}</button>`:`<button class="discussionMovie" data-open="${Number(row.title)}">${esc(movie(row.title)?.title||'К дораме')} ${icon('prev')}</button>`):''}
@@ -10364,18 +10452,18 @@ function publication(row,mine=false){
  <div class="discussionHeadActions">${row.stars?'<span class="discussionRating" aria-label="Оценка '+Number(row.stars)+' из 5">★ '+Number(row.stars)+'/5</span>':''}${row.visible?'':'<span class="discussionPending">На проверке</span>'}${actions?'<details class="discussionMenu"><summary aria-label="Действия с публикацией" title="Действия с публикацией">'+discussionIcons.more()+'</summary><div class="discussionMenuPanel">'+actions+'</div></details>':''}</div></div>
  ${row.parent?'<div class="discussionQuote">'+discussionIcons.reply()+'<span>В ответ на <b>'+esc(row.replied||'запись недоступна')+'</b></span></div>':''}
  <div class="discussionContent">${discussionPostText(row)}</div>
- ${row.visible&&!mine?`<div class="discussionPostFoot">${reactionBar(row)}${canReply?'<button type="button" class="discussionReplyButton" data-post-action="reply">'+discussionIcons.reply()+' Ответить</button>':''}</div>`:''}</article>`;
+ ${row.visible&&!mine?`<div class="discussionPostFoot">${reactionBar(row)}${canReply?'<button type="button" class="discussionReplyButton" data-post-action="reply">'+discussionIcons.reply()+' Ответить</button>':''}</div>`:''}${canReport?'<div class="discussionReportSlot" hidden></div>':''}</article>`;
 }
 function actorNameForKey(key){return [...actorIndex.keys()].find(n=>personKey(n)===key)||key}
 function discussionComposerMarkup({kind,editing,reply,row,author,portrait,frame=0,draft,accountName}){
  const action=editing?'Сохранить':reply?'Ответить':'Опубликовать',purpose=editing?'Редактирование':reply?'Ответ зрителю':'Твой комментарий';
- const current=draft?.body??(editing?row.comment:''),name=author,spoiler=draft?.spoiler??(editing&&row.spoiler);
+ const current=draft?.body??(editing?row.comment:''),name=author,forceSpoiler=!!(reply&&row?.spoiler),spoiler=forceSpoiler||(draft?.spoiler??(editing&&row.spoiler));
  return `<form class="form discussionComposer" id="feedback">
  ${editing||reply?`<div class="discussionComposeMode"><span>${editing?icon('edit'):discussionIcons.reply()}${editing?'Редактирование':'Ответ · '+esc(row.author||'Зритель')}</span><button type="button" class="discussionIconBtn" data-cancel-post aria-label="Отменить действие" title="Отмена">${icon('close')}</button></div>`:''}
  <div class="discussionComposeHead">${discussionAvatar('<img class="discussionOwnAvatar" src="'+esc(portraits[portrait]||portraits[0])+'" alt="">',frame)}<div><b>${esc(name||'Зритель')}</b><small>${purpose} · из профиля</small></div></div>
  <div class="discussionInput"><textarea name="body" required maxlength="1000" rows="2" aria-label="Текст" placeholder="${reply?'Напиши ответ…':'Напиши комментарий…'}">${esc(current||'')}</textarea>
  <div class="discussionInputMeta"><span class="discussionCount" aria-label="Количество символов">${String(current||'').length}/1000</span></div></div>
- <div class="discussionComposeFoot"><label class="spoilerCheck"><input name="spoiler" type="checkbox" ${spoiler?'checked':''}><span>Спойлер</span></label><button class="discussionSend" type="submit">${discussionIcons.send()}<span>${action}</span></button></div>
+ <div class="discussionComposeFoot"><label class="spoilerCheck"><input name="spoiler" type="checkbox" ${spoiler?'checked':''} ${forceSpoiler?'disabled aria-label="Ответ на спойлер скрывается"':''}><span>${forceSpoiler?'Ответ на спойлер':'Спойлер'}</span></label><button class="discussionSend" type="submit">${discussionIcons.send()}<span>${action}</span></button></div>
  <div class="discussionComposeNote">${discussionIcons.shield()}<small>Комментарии видны всем после проверки.</small></div></form>`;
 }
 function discussionState(kind,state,own=false){
@@ -10448,7 +10536,7 @@ function reviews(d,kind='comment',actorName=null){
    // Use the values of this composer, not a tab or episode selected while the request is in flight.
    const submitKind='comment',episode=actorKey?'':topic.value;
    try{
-    await rpc(editing?'revise':'feedback',{id:d?.id||0,actorKey:actorKey||undefined,entry:editing?row.id:undefined,parent:reply?row.id:undefined,kind:submitKind,episode,author:account.name,text:data.get('body').trim(),portrait:Math.max(0,account.portrait||0),frame:wornFrame(),spoiler:data.has('spoiler')});
+    await rpc(editing?'revise':'feedback',{id:d?.id||0,actorKey:actorKey||undefined,entry:editing?row.id:undefined,parent:reply?row.id:undefined,kind:submitKind,episode,author:account.name,text:data.get('body').trim(),portrait:Math.max(0,account.portrait||0),frame:wornFrame(),spoiler:form.elements.spoiler.checked});
     drafts.delete(currentKey);
     if(form.isConnected){if(reply)kind='comment';composePost('',undefined,true);load();message('Запись отправлена на проверку')}
    }catch(err){message(err.message)}finally{saving=false;topic.disabled=false;order.disabled=false;if(form.isConnected){form.setAttribute('aria-busy','false');label.textContent=previous;resize()}else write.querySelector('textarea')?.dispatchEvent(new Event('input'))}
@@ -10491,9 +10579,24 @@ function reviews(d,kind='comment',actorName=null){
   if(a.postAction!=='remove'&&!account)return;
   const record=b.closest('[data-post]'),row=rows.find(x=>x.id===+record?.dataset.post);if(!row)return;
   record.querySelector('.discussionMenu')?.removeAttribute('open');
+  if(a.postAction==='cancel-report'){const slot=record.querySelector('.discussionReportSlot');if(slot){slot.hidden=true;slot.innerHTML=''}return}
+  if(a.postAction==='report'){
+   if(!account||!row.visible||row.mine||row.reported||row.reportBusy)return;
+   const slot=record.querySelector('.discussionReportSlot');if(!slot)return;
+   slot.hidden=false;slot.innerHTML=discussionReportMarkup();const form=slot.querySelector('form');
+   form.onsubmit=async ev=>{
+    ev.preventDefault();if(!account||row.reportBusy||row.reported)return;
+    const reason=new FormData(form).get('reason');if(!Object.hasOwn(discussionReportReasons,reason))return;
+    row.reportBusy=true;const submit=form.querySelector('[type=submit]');submit.disabled=true;
+    try{await rpc('comment.report',{id:row.id,edited:row.edited||0,reason});row.reported=true;
+     if(record.isConnected){const action=record.querySelector('[data-post-action=report]');if(action){action.disabled=true;action.innerHTML=discussionIcons.shield()+' Жалоба отправлена'}slot.hidden=true;slot.innerHTML='';message('Жалоба отправлена создателю')}
+    }catch(err){message(err.message)}finally{row.reportBusy=false;if(form.isConnected)submit.disabled=false}
+   };
+   form.querySelector('input')?.focus();return;
+  }
   if(a.postAction!=='remove')return composePost(a.postAction,row);
   if(!await askFirst('Удалить эту запись?'))return;
-  try{await rpc('remove',{id:row.id});if(target===row)composePost();load()}catch{message('Не удалось удалить запись')}
+  try{await rpc('remove',{id:row.id,edited:row.edited||0});if(target===row)composePost();load()}catch(err){message(err.message||'Не удалось удалить запись')}
  };
  composePost();load();
 }
@@ -10768,7 +10871,7 @@ async function rpc(op,fields={}){
   if(!r.ok)throw Error('Открой панель под аккаунтом владельца');
   ticket=await r.json();
  }
- const r=await serviceRequest(op,JSON.stringify({op,key:identity,ticket,...fields,profileKey:['load','rate','actor.rating','actor.rate','reviews','feedback','revise','remove','myPosts','myCard','react','publishCard','problem','community.list','community.feed','community.state','community.follow'].includes(op)?account?.key:undefined}));
+ const r=await serviceRequest(op,JSON.stringify({op,key:identity,ticket,...fields,profileKey:['load','rate','actor.rating','actor.rate','reviews','feedback','revise','remove','comment.report','myPosts','myCard','react','publishCard','problem','community.list','community.feed','community.state','community.follow'].includes(op)?account?.key:undefined}));
  const result=await r.json();
  if(!r.ok||result.error)throw Error(result.error||'Нет подключения к каталогу');
  return result;
@@ -10950,8 +11053,19 @@ const collectionSeeds=[
 ].map(([key,title,desc,ids,color])=>({key,title,desc,ids,color}));
 // Collections are rebuilt from the complete catalogue, including editor additions.
 // Keep stable route keys and the original editorial picks, then append relevant discoveries.
-const collectionGenre=(d,...tags)=>tags.some(g=>String(d.genre||'').split(', ').includes(g));
-const collectionWords=(d,re)=>re.test([d.title,d.original,d.alias,d.plot].filter(Boolean).join(' '));
+// Catalogue rows are replaced on a synced update. Cache immutable derived fields
+// by object identity, and stop scanning once a shelf's fixed limit is filled.
+const collectionFieldCache=new WeakMap();
+function collectionFields(d){
+ let fields=collectionFieldCache.get(d);
+ if(!fields){fields={genres:new Set(String(d.genre||'').split(', ')),text:null};collectionFieldCache.set(d,fields)}
+ return fields;
+}
+const collectionGenre=(d,...tags)=>tags.some(g=>collectionFields(d).genres.has(g));
+const collectionWords=(d,re)=>{const f=collectionFields(d);return re.test(f.text??=[d.title,d.original,d.alias,d.plot].filter(Boolean).join(' '));};
+function firstMatches(rows,match,limit){
+ const list=[];for(const row of rows){if(match(row)){list.push(row);if(list.length>=limit)break}}return list;
+}
 const collectionRules={
  winter:d=>collectionWords(d,/зим[ауыоен]|снег|снежн|мороз|рождеств|новогод|winter|snow|christmas/i),
  magic:d=>collectionGenre(d,'Фэнтези','Уся','Фантастика'),
@@ -10998,11 +11112,11 @@ function buildCollectionIndex(pool){
  // ID order records when a card was added. Mix recent imports with already-curated favourites.
  const recent=[...valid].sort((a,b)=>b.id-a.id);
  const fresh=collectionSeeds.map(s=>{
-  const seed=s.ids.filter(id=>byId.has(id)),seedSet=new Set(seed),matches=recent.filter(d=>!seedSet.has(d.id)&&collectionRules[s.key]?.(d)).slice(0,30).map(d=>d.id);
+  const seed=s.ids.filter(id=>byId.has(id)),seedSet=new Set(seed),matches=firstMatches(recent,d=>!seedSet.has(d.id)&&collectionRules[s.key]?.(d),30).map(d=>d.id);
   return {...s,group:'editorial',ids:[...matches.slice(0,6),...seed,...matches.slice(6)]};
  }).filter(c=>c.ids.length);
- const extra=additionalCollections.map(([key,title,desc,group,color,match,limit])=>({key,title,desc,group,color,ids:recent.filter(match).slice(0,limit).map(d=>d.id)})).filter(c=>c.ids.length);
- const all=[...fresh,...extra],used=new Set(latestCollectionIds(pool,3));
+ const extra=additionalCollections.map(([key,title,desc,group,color,match,limit])=>({key,title,desc,group,color,ids:firstMatches(recent,match,limit).map(d=>d.id)})).filter(c=>c.ids.length);
+ const all=[...fresh,...extra],used=new Set(recent.slice(0,3).map(d=>d.id));
  // Keep the three-cover previews diverse across shelves, without changing membership.
  for(const c of all){const candidates=c.ids.filter(id=>!used.has(id));c.coverIds=[...candidates,...c.ids.filter(id=>!candidates.includes(id))].slice(0,3);c.coverIds.forEach(id=>used.add(id))}
  return all;
@@ -11027,13 +11141,47 @@ let states={catalog:baseState(),favorites:baseState()},activeSet=null;
 const searchState=()=>states[activeSet?.key||page]??=baseState();
 const norm=s=>s.toLowerCase().replace(/ё/g,'е').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^\p{L}\p{N}]/gu,'');
 const labelCount=n=>n+' '+(n%100>=11&&n%100<=14?'дорам':n%10===1?'дорама':[2,3,4].includes(n%10)?'дорамы':'дорам');
-const normalizedIndex=new WeakMap();
+// Split cheap title/cast fields from long descriptions. An exact actor
+// search no longer has to normalize every synopsis first. All derived rows
+// follow the actual catalogue object so server/editor replacements invalidate
+// them automatically, without caching search results or manual images.
+const normalizedIndex=new WeakMap(),normalizedTitles=new WeakMap(),normalizedCastNames=new WeakMap(),castNameNorm=new Map();
+function normCastName(name){
+ if(!castNameNorm.has(name)){if(castNameNorm.size>=8000)castNameNorm.clear();castNameNorm.set(name,norm(name))}
+ return castNameNorm.get(name);
+}
+function castSearchRow(d){
+ let row=normalizedCastNames.get(d);
+ if(!row||row.cast!==d.cast){row={cast:d.cast,combined:norm(d.cast||''),keys:null};normalizedCastNames.set(d,row)}
+ return row;
+}
+function castNameKeys(d){const row=castSearchRow(d);return row.keys??=new Set(String(d.cast||'').split(', ').map(normCastName))}
+const castMatch=(d,q)=>castSearchRow(d).combined.includes(q)&&castNameKeys(d).has(q);
+function titleSearchFields(d){
+ let f=normalizedTitles.get(d);if(!f){f=[d.title,d.original,d.alias].map(v=>norm(v||''));normalizedTitles.set(d,f)}return f;
+}
+function searchFields(d){
+ let f=normalizedIndex.get(d);
+ if(!f){const titles=titleSearchFields(d),base=[castSearchRow(d).combined,...[d.country,d.genre,d.year+''].map(v=>norm(v||''))];f={titles,base,basic:[...titles,...base],plot:null,aliases:null,all:null};normalizedIndex.set(d,f)}
+ return f;
+}
+const actorSearchEpoch=()=>typeof actorRecords==='object'?actorRecords:null;
+function searchAliases(d,f=searchFields(d)){
+ const epoch=actorSearchEpoch();
+ if(f.aliases===null||f.actorEpoch!==epoch){const extra=typeof actorAliases==='function'?String(d.cast||'').split(', ').map(actorAliases).join(' '):'';f.aliases=norm(extra);f.actorEpoch=epoch;f.all=null}
+ return f.aliases;
+}
+function searchPlot(d,f=searchFields(d)){return f.plot??=norm(d.plot||'')}
 function indexedFields(d){
- if(!normalizedIndex.has(d)){
-  const extra=typeof actorAliases==='function'?d.cast.split(', ').map(actorAliases).join(' '):'';
-  normalizedIndex.set(d,[d.title,d.original,d.alias,d.cast,d.country,d.genre,d.plot,d.year+'',extra].map(v=>norm(v||'')));
- }
- return normalizedIndex.get(d);
+ const f=searchFields(d);return [...f.titles,...f.base.slice(0,3),searchPlot(d,f),f.base[3],searchAliases(d,f)];
+}
+function matchesSearch(d,tokens){
+ const f=searchFields(d),epoch=actorSearchEpoch();
+ if(f.all&&f.actorEpoch===epoch)return tokens.every(token=>f.all.some(v=>v.includes(token)));
+ if(tokens.every(token=>f.basic.some(v=>v.includes(token))))return true;
+ const aliases=searchAliases(d,f);
+ f.all=[...f.basic,aliases,searchPlot(d,f)];
+ return tokens.every(token=>f.all.some(v=>v.includes(token)));
 }
 // Only actual community votes count as a public rating. Unrated titles are not zero-rated.
 function ratingIndex(rows=typeof ratings==='undefined'?[]:ratings){
@@ -11048,19 +11196,19 @@ const ratingText=r=>r.average.toLocaleString('ru-RU',{maximumFractionDigits:1})+
 function filterTitles(f,source,hearts){
  const score=ratingIndex();
  const tokens=f.q.split(/[\s,]+/).map(norm).filter(Boolean);
- const actorQuery=tokens.length>1&&dramas.some(d=>indexedFields(d)[3].includes(tokens.join(''))&&d.cast.split(', ').some(n=>norm(n)===tokens.join('')));
+ const joined=tokens.join('');
+ const actorQuery=tokens.length>1&&dramas.some(d=>castMatch(d,joined));
  const result=source.filter(d=>{if(!d||d.hidden)return false;
   if(f.countries.length&&!f.countries.includes(d.country))return false;
-  if(f.genres.some(g=>!d.genre.split(', ').includes(g)))return false;
-  if(f.exclude?.some(g=>d.genre.split(', ').includes(g)))return false;
+  if(f.genres.some(g=>!collectionFields(d).genres.has(g)))return false;
+  if(f.exclude?.some(g=>collectionFields(d).genres.has(g)))return false;
   if(f.air&&airState(d)!==f.air||f.mood&&!moods[f.mood].test(d.genre))return false;
   if(f.from&&d.year<+f.from||f.to&&d.year>+f.to)return false;
   if(f.rating&&(!score.has(d.id)||score.get(d.id).average<Number(f.rating)))return false;
   if(f.videos&&!d.videos?.length||f.liked&&!hearts.has(d.id))return false;
-  if(actorQuery&&!tokens.every(t=>[d.title,d.original,d.alias].some(v=>norm(v||'').includes(t))))return d.cast.split(", ").some(n=>norm(n)===tokens.join(""));
+  if(actorQuery)return castMatch(d,joined)||tokens.every(t=>titleSearchFields(d).some(v=>v.includes(t)));
   if(!tokens.length)return true;
-  const fields=indexedFields(d);
-  return tokens.every(token=>fields.some(s=>s.includes(token)));
+  return matchesSearch(d,tokens);
  });
  if(!result.length&&tokens.length&&tokens.join('').length>=4&&tokens.join('').length<=60&&typeof closeTitle==='function'){
   const q=tokens.join('');const pool=filterTitles({...f,q:''},source,hearts);
@@ -11070,8 +11218,8 @@ function filterTitles(f,source,hearts){
  const compare={rating:(a,b)=>(score.get(b.id)?.average||0)-(score.get(a.id)?.average||0)||(score.get(b.id)?.count||0)-(score.get(a.id)?.count||0)||b.year-a.year||a.title.localeCompare(b.title,'ru'),new:(a,b)=>b.year-a.year,old:(a,b)=>a.year-b.year,az:(a,b)=>a.title.localeCompare(b.title,'ru'),za:(a,b)=>b.title.localeCompare(a.title,'ru')};
  if(compare[f.sort])result.sort(compare[f.sort]);
  else if(tokens.length){
-  const rank=d=>norm(d.title)===tokens.join('')?-2:norm(d.original)===tokens.join('')?-1:tokens.every(t=>[d.title,d.alias,d.original].some(s=>norm(s||'').includes(t)))?0:1;
-  result.sort((a,b)=>rank(a)-rank(b));
+  const ranks=new Map();for(const d of result){const titles=titleSearchFields(d);ranks.set(d,titles[0]===joined?-2:titles[1]===joined?-1:tokens.every(t=>titles.some(v=>v.includes(t)))?0:1)}
+  result.sort((a,b)=>ranks.get(a)-ranks.get(b));
  }
  return result;
 }
@@ -11085,9 +11233,9 @@ function dramaCard(d,{subtitle=d.year+' · '+d.genre,rank=0,eager=false,priority
  const rating=score?.get(d.id),liked=saved.has(d.id);
  return `<article class="dramaCard${rank?' hasRank':''}"><button class="poster" data-open="${d.id}"><span class="dramaArt"><img src="${esc(art(d))}" alt="" data-poster-id="${d.id}" decoding="async" referrerpolicy="no-referrer" loading="${eager?'eager':'lazy'}" fetchpriority="${priority?'high':'auto'}">${rank?'<strong class="dramaRank" aria-label="Место '+rank+'">'+rank+'</strong>':''}${d.videos?.length?'<em class="dramaEpisodes">▶ '+d.videos.length+'</em>':''}${rating?'<i class="catalogRating" aria-label="Рейтинг '+ratingText(rating)+'">★ '+rating.average.toLocaleString('ru-RU',{maximumFractionDigits:1})+'</i>':''}</span><b>${escapeText(d.title)}</b><small>${esc(subtitle)}</small></button><button class="like circle dramaFavorite" data-like="${d.id}" aria-pressed="${liked}" aria-label="${esc((liked?'Убрать из избранного. ':'В избранное. ')+d.title)}">${icon('heart')}</button></article>`;
 }
-function posters(items){
+function posters(items,{initial=true}={}){
  const score=ratingIndex();
- return '<div class="grid dramaGrid">'+items.filter(available).map((d,i)=>dramaCard(d,{score,eager:i<6,priority:i<2})).join('')+'</div>';
+ return '<div class="grid dramaGrid">'+items.filter(available).map((d,i)=>dramaCard(d,{score,eager:initial&&i<6,priority:initial&&i<2})).join('')+'</div>';
 }
 function shelves(list){
  return '<div class="shelves">'+list.map(c=>{const coverIds=(c.coverIds||c.ids).filter(id=>c.ids.includes(id));return `<button data-set="${c.key}" class="shelf" aria-label="${esc(c.title+' · '+labelCount(c.ids.length)+' · '+c.desc)}" style="--shade:${c.color}"><span class="fan">${[1,2,0].map(i=>{const d=movie(coverIds[i%coverIds.length]);if(!available(d))return '';return '<img data-poster-id="'+d.id+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="" src="'+esc(art(d))+'">'}).join('')}</span><span class="shelfTitle"><b>${esc(c.title)}</b><small>${labelCount(c.ids.length)}</small></span></button>`}).join('')+'</div>';
@@ -11113,7 +11261,7 @@ function bindListLoader(area,items){
   if(observer)observer.disconnect();
   try{
    const next=Math.min(items.length,shown+listBatch),template=document.createElement('template');
-   template.innerHTML=posters(items.slice(shown,next));
+   template.innerHTML=posters(items.slice(shown,next),{initial:false});
    const cards=Array.from(template.content.querySelector('.grid')?.children||[]);
    const wasFocused=document.activeElement===button;
    grid.append(...cards);
@@ -11182,7 +11330,15 @@ function replaceListMarkup(area,markup){
  }
  return true;
 }
+let lookupTimer=null;
+function cancelLookupDraw(){if(lookupTimer!==null){clearTimeout(lookupTimer);lookupTimer=null}}
+function queueLookupDraw(input,immediate=false){
+ const state=searchState();state.q=input.value;cancelLookupDraw();
+ const refresh=()=>{lookupTimer=null;if(input.isConnected&&searchState()===state)drawList()};
+ if(immediate)refresh();else lookupTimer=setTimeout(refresh,65);
+}
 function drawList(){
+ cancelLookupDraw();
  if(typeof clearPreview==='function')clearPreview();
  resetListLoader();
  const area=$('#list');
@@ -11224,6 +11380,7 @@ const profileRoute=section=>section==='overview'?'profile':'profile-'+section;
 const parseProfileRoute=value=>value==='profile'?'overview':value.startsWith('profile-')&&profileRoutes.includes(value.slice(8))?value.slice(8):null;
 const routeKey=()=>activeSet?.key||(page==='profile'?profileRoute(profileSection):page);
 function navigate(where,historyMove=false){
+ cancelLookupDraw();
  const profilePart=parseProfileRoute(where);
  const next=where===newTitles.key?newTitles:collections.find(c=>c.key===where);
  if(!profilePart&&!next&&!['home','catalog','collections','favorites','profile','search','latest'].includes(where))where='home';
@@ -11248,7 +11405,10 @@ function navigate(where,historyMove=false){
  }
  main.insertAdjacentHTML('beforeend','<section id="list" aria-label="'+(page==='profile'?'Личный профиль':'Дорамы')+'"></section>');
  if($('#lookup')){
-  $('#lookup').oninput=e=>{searchState().q=e.target.value;drawList()};
+  const input=$('#lookup');
+  input.oninput=e=>{if(e.isComposing){searchState().q=e.target.value;cancelLookupDraw()}else queueLookupDraw(e.target)};
+  input.oncompositionend=e=>queueLookupDraw(e.target);
+  input.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)queueLookupDraw(e.target,true)};
   $('#sort').onchange=e=>{searchState().sort=e.target.value;drawList()};
  }
  drawList();
@@ -11619,17 +11779,111 @@ const sample=a=>a[Math.floor(Math.random()*a.length)];
 function affinity(d,seed){
  return d.genre.split(', ').filter(x=>seed.genre.split(', ').includes(x)).length*3+castOf(seed).filter(x=>castOf(d).includes(x)).length*5+(d.country===seed.country);
 }
-function suggest(seed){
- const pool=visible(),liked=new Set(ratings.filter(x=>x.mine>=4).map(x=>x.title).concat(!account&&personalMode()?Object.entries(local('_privateRatings',{})||{}).filter(([,n])=>n>=4).map(([id])=>+id):[])),favs=seed?[seed]:pool.filter(d=>saved.has(d.id)||[1,3].includes(progress(d).state)||liked.has(d.id));
- const points=new Map(),keys=d=>[d.country,...d.genre.split(', ').map(g=>'g'+g),...castOf(d).map(n=>'a'+n)];
- for(const f of favs)for(const k of keys(f))points.set(k,(points.get(k)||0)+(k[0]==='g'?3:k[0]==='a'?5:1));
- if(!seed){
-  for(const name of me.stars||[])points.set('a'+name,(points.get('a'+name)||0)+12);
-  for(const genre of me.genres||[])points.set('g'+genre,(points.get('g'+genre)||0)+8);
+// Recommendations use the active profile in memory. No extra storage, service requests or trackers.
+const recoText=s=>String(s??'').trim().normalize('NFKC').toLowerCase().replace(/ё/g,'е');
+const recoGenres=d=>uniq(String(d.genre||'').split(',').map(g=>g.trim()).filter(Boolean));
+const recoCast=d=>uniq(String(d.cast||'').split(',').map(n=>n.trim()).filter(Boolean));
+const recoSignedIn=()=>typeof signedIn==='function'?signedIn():!!(typeof account!=='undefined'&&account);
+function recommendationList(seed=null){
+ const pool=visible(),signed=!seed&&recoSignedIn();
+ // Cache repeated genres and actor aliases for this ranking only. Fresh on every account/taste change.
+ const textCache=new Map(),actorCache=new Map();
+ const textKey=name=>{if(!textCache.has(name))textCache.set(name,recoText(name));return textCache.get(name)};
+ const actorKey=name=>{if(!actorCache.has(name))actorCache.set(name,textKey(typeof personKey==='function'?personKey(name):name));return actorCache.get(name)};
+ const ratingsRows=typeof ratings==='undefined'?[]:ratings;
+ const publicVotes=ratingIndex(ratingsRows);
+ const hitMap=new Map((typeof popular==='undefined'?[]:popular).map(h=>[Number(h.title),Math.max(0,Number(h.n)||0)]));
+ const prior=3.5,quality=d=>{
+  const r=publicVotes.get(d.id);const confidence=r?r.count/(r.count+12):0;
+  // A single five-star vote must not outrank a strongly supported score.
+  return (r?(r.average-prior)*confidence:0)*.7+Math.min(.9,Math.log1p(hitMap.get(d.id)||0)*.15)+Math.max(-.18,Math.min(.22,(Number(d.year)-2015)*.015));
+ };
+ const features=new Map(pool.map(d=>[d.id,{genres:recoGenres(d),actors:recoCast(d),country:textKey(d.country)}]));
+ const genreWeights=new Map(),actorWeights=new Map(),countryWeights=new Map();
+ const ownGenres=new Set(),ownActors=new Map(),historyGenre=new Map(),historyActor=new Map();
+ const observed=new Set(),explicit=new Set(),counts=new Map();
+ const bump=(map,key,n)=>{if(key&&n)map.set(key,(map.get(key)||0)+n)};
+ for(const d of pool)for(const g of features.get(d.id).genres)bump(counts,textKey(g),1);
+ const genreInfluence=new Map([...counts].map(([g,n])=>[g,1+Math.min(.75,Math.log((pool.length+1)/(1+n))*.12)]));
+ let signalCount=0;
+ if(seed){
+  const g=recoGenres(seed),actors=recoCast(seed);
+  for(const name of g)bump(genreWeights,textKey(name),4);
+  for(const name of actors)bump(actorWeights,actorKey(name),9);
+  bump(countryWeights,textKey(seed.country),.65);
+  observed.add(seed.id);
+ }else if(signed){
+  const state=me||{},favorites=typeof saved==='undefined'?new Set():saved;
+  const mine=new Map(ratingsRows.filter(r=>Number.isInteger(Number(r.mine))&&Number(r.mine)>=1&&Number(r.mine)<=5).map(r=>[Number(r.title),Number(r.mine)]));
+  // Local profile ratings are scoped by the existing localKey and never uploaded here.
+  if(!account&&typeof local==='function')for(const [id,n] of Object.entries(local('_privateRatings',{})||{}))if(Number.isInteger(Number(n))&&Number(n)>=1&&Number(n)<=5)mine.set(Number(id),Number(n));
+  const finished=new Map();
+  for(const item of new Set(state.finished||[])){
+   const id=Number(String(item).split('/')[0]);
+   bump(finished,id,1);
+  }
+  for(const name of state.genres||[]){const key=textKey(name);if(!key||ownGenres.has(key))continue;ownGenres.add(key);explicit.add('g:'+key);bump(genreWeights,key,8)}
+  for(const name of state.stars||[]){const key=actorKey(name);if(!key||ownActors.has(key))continue;ownActors.set(key,name);explicit.add('a:'+key);bump(actorWeights,key,17)}
+  const evidence=[];
+  for(const d of pool){
+   const watch=Number(state.history?.[d.id]?.state)||0,liked=favorites.has(d.id),rate=mine.get(d.id),episodes=finished.get(d.id)||0;
+   if(watch||liked||rate||episodes)observed.add(d.id);
+   let signal=0;
+   if(rate===1||rate===2)signal=rate===1?-5:-3.5;
+   else if(watch===4&&!(rate>=4))signal=-3.5;
+   else {
+    signal=rate===5?5:rate===4?3.5:0;
+    signal+=liked?3:0;
+    signal+=watch===3?2.3:watch===1?1.7:watch===2?.8:0;
+    signal+=episodes?Math.min(1.6,.5+Math.log1p(episodes)*.3):0;
+    if(rate===3)signal*=.4;
+    signal=Math.min(7,signal);
+   }
+   if(signal)evidence.push([d,signal]);
+  }
+  signalCount=evidence.length;
+  // Limit history influence as the user's watched list grows; explicit tastes remain important.
+  const scale=1/Math.sqrt(Math.max(1,evidence.length/5));
+  for(const [d,signal] of evidence){
+   const f=features.get(d.id),w=signal*scale;
+   for(const g of f.genres){const k=textKey(g);bump(genreWeights,k,w/Math.sqrt(Math.max(1,f.genres.length)));bump(historyGenre,k,w)}
+   for(const n of f.actors){const k=actorKey(n);bump(actorWeights,k,w*1.35/Math.sqrt(Math.max(1,f.actors.length)));bump(historyActor,k,w)}
+   bump(countryWeights,f.country,w*.12);
+  }
  }
- const scores=new Map(pool.map(d=>[d,keys(d).reduce((n,k)=>n+(points.get(k)||0),0)])),score=d=>scores.get(d);
- const rated=ratingIndex(),quality=d=>rated.get(d.id)?.average||0;
- return pool.filter(d=>!favs.includes(d)&&(seed||![3,4].includes(progress(d).state))).sort((a,b)=>score(b)-score(a)||quality(b)-quality(a)||b.year-a.year).slice(0,10);
+ const personalized=signed&&(explicit.size>0||signalCount>0);
+ const rows=pool.filter(d=>!observed.has(d.id)).map(d=>{
+  const f=features.get(d.id),
+  gs=genreWeights.size?f.genres.map(g=>{const key=textKey(g);return [g,(genreWeights.get(key)||0)*(genreInfluence.get(key)||1)]}):[],
+  as=actorWeights.size?f.actors.map(name=>[name,actorWeights.get(actorKey(name))||0]):[];
+  const relevance=gs.reduce((n,x)=>n+x[1],0)/Math.sqrt(Math.max(1,gs.length))+as.reduce((n,x)=>n+x[1],0)/Math.sqrt(Math.max(1,as.length)/3+1)+(countryWeights.get(f.country)||0);
+  let reason='';
+  if(personalized){
+   const star=as.find(([n,w])=>w>0&&ownActors.has(actorKey(n)));
+   const genre=gs.find(([g,w])=>ownGenres.has(textKey(g))&&w>0);
+   const fromHistory=[...gs].filter(([g,w])=>w>0&&(historyGenre.get(textKey(g))||0)>0).sort((a,b)=>b[1]-a[1])[0];
+   const actorHistory=[...as].filter(([n,w])=>w>0&&(historyActor.get(actorKey(n))||0)>0).sort((a,b)=>b[1]-a[1])[0];
+   if(relevance>0)reason=star?'Любимый актёр: '+ownActors.get(actorKey(star[0])):genre?'Любимый жанр: '+genre[0]:actorHistory?'Знакомый актёр: '+actorHistory[0]:fromHistory?'По просмотрам: '+fromHistory[0]:'';
+  }
+  return {d,score:relevance+quality(d),reason,first:textKey(f.genres[0]),country:f.country};
+ });
+ rows.sort((a,b)=>b.score-a.score||b.d.year-a.d.year||a.d.id-b.d.id);
+ const chosen=[],genresUsed=new Map(),countriesUsed=new Map();
+ // Modest diversification among similarly scored titles, never at the expense of strong taste matches.
+ for(let i=0;i<10&&rows.length;i++){
+  const adjusted=r=>r.score-(genresUsed.get(r.first)||0)*.16-(countriesUsed.get(r.country)||0)*.12;
+  let best=0;
+  for(let j=1;j<Math.min(80,rows.length);j++)if(adjusted(rows[j])>adjusted(rows[best]))best=j;
+  const row=rows.splice(best,1)[0];chosen.push(row);bump(genresUsed,row.first,1);bump(countriesUsed,row.country,1);
+ }
+ return {items:chosen,personalized,signed};
+}
+function suggest(seed){return recommendationList(seed).items.map(r=>r.d)}
+function recommendationShelf(list=recommendationList()){
+ const reasons=new Map(list.items.map(r=>[r.d.id,r.reason]));
+ return heading(list.signed?'Для тебя':'Что посмотреть','<button class="link" data-nav="profile-settings">'+(list.signed?'Мои вкусы':'Настроить профиль')+' ›</button>')+
+ '<p class="homeSub">'+(list.personalized?'Подбор по твоим интересам, оценкам и просмотрам.':'Общие рекомендации: учитываем популярность, оценки зрителей и разные жанры.')+'</p>'+
+ (list.items.length?rail(list.items.map(r=>r.d),d=>reasons.get(d.id)||d.year+' · '+d.genre):'<p class="hint">Пока нет новых рекомендаций. Загляни в каталог, чтобы найти больше дорам.</p>');
 }
 function rail(list,subtitle=d=>d.year+' · '+d.genre,top=false){
  const score=ratingIndex();
@@ -11663,11 +11917,9 @@ function homeRows(){
  const latest=pool.filter(d=>d.videos?.length);
  const fresh=d=>[...d.videos].sort((a,b)=>b.added-a.added)[0];
  latest.sort((a,b)=>fresh(b).added-fresh(a).added);
- const personal=!!(saved.size||me.stars?.length||me.genres?.length||Object.keys(me.history).length||ratings.some(r=>r.mine>=4));
- const recs=suggest();
  return '<div class="homeDiscovery">'+
  (next.length?'<section class="homeContinue">'+heading('Продолжить просмотр','<button class="link" data-nav="profile-library">Мои дорамы ›</button>')+continueWatching(next)+'</section>':'')+
- '<section class="homePersonal">'+heading('Для тебя','<button class="link" data-nav="profile-settings">Мои вкусы ›</button>')+'<p class="homeSub">'+(personal?'Подбор по твоим интересам, оценкам и просмотрам.':'Отметь любимые жанры, актёров и дорамы, чтобы рекомендации стали точнее.')+'</p>'+(recs.length?rail(recs):'<p class="hint">Пока нет новых рекомендаций. Загляни в каталог, чтобы найти больше дорам.</p>')+'</section>'+
+ '<section class="homePersonal">'+recommendationShelf()+'</section>'+
  '<section>'+heading(hits.length>=10?'Топ-10 недели':hits.length?'Популярно сейчас':'Выбор редакции','<button class="link" data-nav="catalog">Весь каталог '+icon('prev')+'</button>')+
  (hits.length&&hits.length<10?'<p class="homeSub">Сначала самые открываемые за неделю, затем выбор редакции.</p>':'')+
  rail(top,d=>hits.includes(d)?'Открытий за неделю · '+popular.find(h=>h.title===d.id).n:d.country,true)+'</section>'+
@@ -12975,15 +13227,25 @@ async function publish(button,task){
 function selectTitle(id){
  return '<select aria-label="Тайтл">'+visible().map(d=>opt(d.id,id,d.id+' · '+d.title)).join('')+'</select>';
 }
+function commentModerationPanel(current){
+ if(!auth.owner)return '';
+ const comments=current.comments||[],reports=current.commentReports||[];
+ const moderationCard=(c,reported=false)=>{
+  const label=c.actorKey?actorDisplayName(actorNameForKey(c.actorKey)):movie(c.title)?.title||'Дорама',edited=Number(c.edited)||0,id=Number(c.id);
+  const reasons=String(c.reasons||'').split(',').filter(k=>Object.hasOwn(discussionReportReasons,k)).map(k=>discussionReportReasons[k]);
+  return `<article class="box moderationCard"><div class="moderationHead"><b>${esc(label)} · Комментарий</b><small>${esc(c.author||'Зритель')}${c.spoiler?' · Спойлер':''}${c.parent?' · Ответ':''} · ${c.visible?'Опубликовано':'На проверке'}</small></div>${reported?'<div class="moderationReportCount"><b>Жалоб: '+Number(c.reportCount)+'</b><small>'+esc(reasons.join(' · '))+'</small></div>':''}${discussionPostText(c)}<div class="bar moderationActions">${!c.visible?'<button class="primary" data-edited="'+edited+'" data-approve="'+id+'">Одобрить</button>':''}${!c.spoiler?'<button class="secondary" data-edited="'+edited+'" data-comment-spoiler="'+id+'">'+(c.visible?'Пометить спойлером':'Одобрить как спойлер')+'</button>':''}${reported?'<button class="secondary" data-edited="'+edited+'" data-comment-dismiss="'+id+'">Закрыть жалобы</button>':''}<button class="link discussionDanger" data-edited="${edited}" data-reject="${id}">Удалить</button></div></article>`;
+ };
+ return `<details class="moderationPanel"><summary>Комментарии · ${comments.length} на проверке</summary><p class="hint">Публикации проверяет только создатель сайта.</p>${comments.map(c=>moderationCard(c)).join('')||'<p class="hint">Новых комментариев нет.</p>'}</details><details class="moderationPanel"><summary>Жалобы · ${reports.length} записей</summary><p class="hint">Жалоба не скрывает опубликованный комментарий автоматически. Проверь причину и выбери, как поступить.</p>${reports.map(c=>moderationCard(c,true)).join('')||'<p class="hint">Открытых жалоб нет.</p>'}</details>`;
+}
 function tools(){
  const {roles,comments,stats}=report;
  return `<div class="studio">${titleBar(auth.owner?'Студия создателя':'Студия редактора')}
  <div class="bar"><button class="primary" data-edit="0">+ Тайтл</button><button class="secondary" data-edit-actors>Актёры</button><button class="secondary" data-settings>Главная и события</button></div>
  ${deskTools()}
  ${auth.owner?'<details><summary>Резервная копия каталога</summary><p class="hint">Сохраняются опубликованные правки и оформление главной страницы. Основной каталог хранится в истории версий сайта. Личные профили, комментарии и ключи в архив не включаются.</p><p id="backupState" role="status">Проверяю ежедневную копию…</p><button class="secondary" type="button" id="downloadBackup">Скачать актуальную копию</button></details>':''}
- <details><summary>Комментарии · ${comments.length} на проверке</summary>${comments.map(c=>`<div class="box"><b>${esc(c.actorKey?actorDisplayName(actorNameForKey(c.actorKey)):movie(c.title)?.title||'Дорама')} · Комментарий</b><small>${esc(c.author)} ${c.spoiler?"· Спойлер":""}</small><p>${esc(c.comment)}</p><div class="bar"><button class="link" data-edited="${c.edited}" data-approve="${c.id}">Одобрить</button><button class="link" data-reject="${c.id}">Удалить</button></div></div>`).join('')}</details>
+ ${commentModerationPanel(report)}
  <details><summary>Статистика за 7 дней</summary><p>Один зритель с одного устройства учитывается один раз за сутки для каждого тайтла и типа действия.</p><table><tr><th>Тайтл</th><th>Открытия</th><th>Запуски</th></tr>${stats.map(x=>`<tr><td>${esc(movie(x.title)?.title)}</td><td>${x.opens}</td><td>${x.plays}</td></tr>`).join('')}</table></details>
- ${auth.owner?`<details><summary>Kodik · ${auth.kodik?'подключён':'подключить'}</summary><p>Поиск серий при открытии дорамы по ID. Используй ключ поставщика, выданный для твоего сайта. Без ключа доступны отдельные ссылки на плеер.</p><form class="form" id="provider"><label>Ключ API Kodik<input autocomplete="off" type="password" required name="token" maxlength="256"></label><button class="primary">Проверить и подключить</button></form>${auth.kodik?'<button class="link" id="unlink">Отключить Kodik</button>':''}</details><details><summary>Редакторы · ${roles.length}</summary><p>Укажи код из профиля редактора на его устройстве. Редактор сможет менять каталог, главную страницу и проверять отзывы.</p><form class="form" id="role">${field('person','Код из профиля','','text',true)}${field('label','Имя для владельца','','text',true)}<button class="primary">Назначить</button></form>${roles.map(x=>`<div class="bar">${esc(x.label)} <button class="link" data-revoke="${x.person}">Отозвать права</button></div>`).join('')}</details>`:''}
+ ${auth.owner?`<details><summary>Kodik · ${auth.kodik?'подключён':'подключить'}</summary><p>Поиск серий при открытии дорамы по ID. Используй ключ поставщика, выданный для твоего сайта. Без ключа доступны отдельные ссылки на плеер.</p><form class="form" id="provider"><label>Ключ API Kodik<input autocomplete="off" type="password" required name="token" maxlength="256"></label><button class="primary">Проверить и подключить</button></form>${auth.kodik?'<button class="link" id="unlink">Отключить Kodik</button>':''}</details><details><summary>Редакторы · ${roles.length}</summary><p>Укажи код из профиля редактора на его устройстве. Редактор сможет менять каталог и главную страницу. Модерация комментариев доступна только создателю.</p><form class="form" id="role">${field('person','Код из профиля','','text',true)}${field('label','Имя для владельца','','text',true)}<button class="primary">Назначить</button></form>${roles.map(x=>`<div class="bar">${esc(x.label)} <button class="link" data-revoke="${x.person}">Отозвать права</button></div>`).join('')}</details>`:''}
  <label class="form">Поиск по названию или номеру · до 80 совпадений<input id="findTitle" type="search"></label><div id="titles"></div></div>`;
 }
 async function studio(){
@@ -13160,7 +13422,10 @@ document.addEventListener('click',async e=>{
   if(!d.hidden&&visible().length===1)return message('Оставь хотя бы один тайтл');
   if(await askFirst((d.hidden?'Вернуть в каталог':'Убрать из каталога')+' «'+d.title+'»?'))publish(b,()=>rpc('archive',{id:d.id,hidden:!d.hidden,rev:d.rev||0}));
  }
- if(a.approve||a.reject)publish(b,()=>rpc(a.approve?'approve':'remove',{id:+(a.approve||a.reject),edited:+a.edited||0}));
+ if(a.approve&&auth.owner)publish(b,()=>rpc('approve',{id:+a.approve,edited:+a.edited||0}));
+ if(a.commentSpoiler&&auth.owner)publish(b,()=>rpc('comment.moderate',{id:+a.commentSpoiler,edited:+a.edited||0,action:'spoiler'}));
+ if(a.commentDismiss&&auth.owner)publish(b,()=>rpc('comment.moderate',{id:+a.commentDismiss,edited:+a.edited||0,action:'dismiss'}));
+ if(a.reject&&auth.owner&&await askFirst('Удалить этот комментарий?'))publish(b,()=>rpc('remove',{id:+a.reject,edited:+a.edited||0}));
  if(a.revoke)publish(b,()=>rpc('role',{person:a.revoke,remove:true}));
 });
 
@@ -13179,7 +13444,8 @@ async function accountKeys(value){
  const digest=label=>crypto.subtle.digest('SHA-256',profileEncoder.encode('wiki-dorama:1:'+label+':'+code));
  const key=asHex(await digest('storage'));
  const cipher=await crypto.subtle.importKey('raw',await digest('data'),'AES-GCM',false,['encrypt','decrypt']);
- return {key,cipher,code,version:0};
+ const draftId=asHex(await digest('draft-local'));
+ return {key,cipher,code,draftId,version:0};
 }
 async function sealProfile(acc,profile){
  const iv=crypto.getRandomValues(new Uint8Array(12));
@@ -13227,9 +13493,38 @@ function syncLabel(value){
  const el=$('#syncState');if(el)el.textContent=value;
  document.querySelectorAll?.('[data-sync-label]').forEach(x=>x.textContent=value);
 }
+// A queued cloud write is also an encrypted, account-scoped recovery draft.
+// A different device's revision is never overwritten automatically.
+const profileDraftKey=acc=>'wiki_dorama_pending_v1:'+acc.draftId;
+function readProfileDraft(acc){
+ try{const d=JSON.parse(localStorage.getItem(profileDraftKey(acc)));return d&&Number.isInteger(d.version)&&typeof d.payload==='string'?d:null}catch{return null}
+}
+function clearProfileDraft(acc,expected){
+ try{if(readProfileDraft(acc)?.payload===expected)localStorage.removeItem(profileDraftKey(acc))}catch{}
+}
+function stageProfileDraft(acc){
+ const seq=acc.draftSeq=(acc.draftSeq||0)+1;
+ // sealProfile serializes synchronously before its first await, so later changes cannot alter this snapshot.
+ const promise=sealProfile(acc,snapshotProfile(acc.name,acc.portrait)).then(payload=>{
+  const d={version:acc.draftBase??acc.version,payload};
+  if(account===acc&&acc.draftSeq===seq){
+   try{localStorage.setItem(profileDraftKey(acc),JSON.stringify(d));acc.draftPayload=payload}catch{}
+  }
+  return d;
+ });
+ acc.draftFlight=promise;promise.catch(()=>{});return promise;
+}
+async function installRecoveredProfile(acc,data,version,payload){
+ const draft=readProfileDraft(acc);
+ if(draft?.payload===payload){clearProfileDraft(acc,payload);installProfile(acc,data,version);return}
+ if(draft){
+  try{const restored=await openProfile(acc,draft.payload);installProfile(acc,restored,version,draft);return}catch{/* A damaged draft must not prevent a verified cloud login. */}
+ }
+ installProfile(acc,data,version);
+}
 function queueProfile(){
  if(!account)return;
- account.pending=true;
+ account.pending=true;stageProfileDraft(account);
  syncLabel('Изменения на этом устройстве');
  if(!profileTimer&&!account.conflict)profileTimer=setTimeout(()=>flushProfile().catch(()=>{}),playing?12000:600);
 }
@@ -13239,12 +13534,18 @@ async function flushProfile(){
  if(profileFlight){await profileFlight;if(account===acc&&acc.pending)return flushProfile();return}
  if(!acc.pending)return;
  if(acc.conflict)throw Error('Открой синхронизацию и выбери версию профиля.');
- acc.pending=false;syncLabel('Сохраняю…');
+ acc.pending=false;const draftPromise=stageProfileDraft(acc);syncLabel('Сохраняю…');
  profileFlight=(async()=>{
   try{
-   const payload=await sealProfile(acc,snapshotProfile(acc.name,acc.portrait));
+   const {payload}=await draftPromise;
    const r=await profileRequest(acc,'write',{payload});
-   acc.version=r.version;
+   acc.version=r.version;acc.draftBase=undefined;
+   if(acc.pending){
+    // Rebase our own newer snapshot on the acknowledged write, never another tab's draft.
+    const later=readProfileDraft(acc);
+    if(later&&later.payload===acc.draftPayload&&later.payload!==payload){try{localStorage.setItem(profileDraftKey(acc),JSON.stringify({...later,version:r.version}))}catch{}}
+    else clearProfileDraft(acc,payload);
+   }else clearProfileDraft(acc,payload);
    if(!acc.pending)syncLabel('Синхронизировано');
   }catch(e){
    acc.pending=true;acc.conflict=e.status===409;
@@ -13252,11 +13553,12 @@ async function flushProfile(){
    throw e;
   }finally{profileFlight=null}
  })();
- return profileFlight;
+ await profileFlight;
+ if(account===acc&&acc.pending)return flushProfile();
 }
-function installProfile(acc,data,version){
+function installProfile(acc,data,version,draft=null){
  if(account?.key!==acc.key)ratings=ratings.map(r=>({...r,mine:0}));
- account=Object.assign(acc,{name:data.name,portrait:data.portrait,version,pending:false,conflict:false,label:'Синхронизировано'});
+ account=Object.assign(acc,{name:data.name,portrait:data.portrait,version,draftPayload:draft?.payload,pending:!!draft,conflict:!!draft&&draft.version!==version,draftBase:draft&&draft.version!==version?draft.version:undefined,label:draft?(draft.version!==version?'Есть изменения на другом устройстве':'Восстановлены несохранённые изменения'):'Синхронизировано'});
  me=data.me;saved=new Set(data.likes);dirty=true;
  if(data.privateData&&typeof data.privateData==='object'){try{for(const [field,storage] of [['notes','_notes'],['ratings','_privateRatings']])if(data.privateData[field]&&typeof data.privateData[field]==='object')localStorage.setItem(localKey+storage,JSON.stringify(data.privateData[field]));}catch{}}
  earned.clear();
@@ -13270,10 +13572,11 @@ function installProfile(acc,data,version){
   if(page!=='profile')drawList();
  }
  if(typeof refreshTracking==='function')refreshTracking().catch(()=>{});
+ if(draft&&!account.conflict)queueProfile();
 }
 async function reloadProfile(acc){
  const r=await profileRequest(acc,'read');
- return {data:await openProfile(acc,r.payload),version:r.version};
+ return {data:await openProfile(acc,r.payload),version:r.version,payload:r.payload};
 }
 async function refreshProfile(){
  const acc=account;
@@ -13296,18 +13599,15 @@ async function rememberAccount(acc,remember){
  }catch{sessionMessage='Автовход недоступен. Сохрани личный код.'}
 }
 async function connectProfile(tryVK=false){
- if(account||connection()||loginBusy)return;
+ if(account||googleViewer||loginBusy)return;
  if(vk&&!tryVK&&local('_signedOut',false))return;
  loginBusy=true;sessionMessage='';updateViewer();
  let code='';
  try{
   if(vk){
    if(!trustedVKFrame())throw Error('Открой мини-приложение ВК.');
-   if(tryVK)await bridgeRequest('VKWebAppInit');
-   else if(!await init)throw Error();
-   const user=readVKViewer(await bridgeRequest('VKWebAppGetUserInfo'));
-   activateViewer('vk',user);
-   loadSaved();
+   if(!vkViewer){if(tryVK)await bridgeRequest('VKWebAppInit');else if(!await init)throw Error()}
+   if(!vkViewer){const user=readVKViewer(await bridgeRequest('VKWebAppGetUserInfo'));activateViewer('vk',user);loadSaved()}
    if(!vkViewer)return;
    try{
     const r=await bridgeRequest('VKWebAppStorageGet',{keys:[profileSlot]});
@@ -13317,7 +13617,7 @@ async function connectProfile(tryVK=false){
   if(code){
    const acc=await accountKeys(code),r=await reloadProfile(acc);
    acc.linked=!!vk;sessionMessage='';
-   installProfile(acc,r.data,r.version);
+   await installRecoveredProfile(acc,r.data,r.version,r.payload);
    if(vkViewer&&typeof socialRequest==='function'){try{const status=await socialRequest('auth.vkconfirm',{code:acc.code});acc.socialLinks=status.links}catch{}}
   }
  }catch(e){
@@ -13384,7 +13684,7 @@ function editAccount(mode){
   guarded(async()=>{
    if(login){
     const acc=await accountKeys(data.get('pass')),r=await reloadProfile(acc);
-    sessionMessage='';installProfile(acc,r.data,r.version);
+    sessionMessage='';await installRecoveredProfile(acc,r.data,r.version,r.payload);
     await rememberAccount(acc,data.has('remember'));updateViewer();modal.close();message('С возвращением, '+account.name+'!');
     return;
    }
@@ -13444,22 +13744,25 @@ document.addEventListener('click',e=>{
     try{await bridgeRequest('VKWebAppStorageSet',{key:profileSlot,value:''})}
     catch{throw Error('Не удалось отключить автовход ВК. Проверь подключение.')}
    }
-   if(action==='erase')await profileRequest(acc,'delete');
+   if(action==='erase'){await profileRequest(acc,'delete');try{localStorage.removeItem(profileDraftKey(acc))}catch{}}
    logoutProfile(action==='erase');return;
   }
   if(action==='refresh'||action==='local'||action==='remote'){
    if(profileFlight)await profileFlight;
-   if(action==='local'){acc.version=(await profileRequest(acc,'read')).version;acc.conflict=false}
+   if(action==='local'){acc.version=(await profileRequest(acc,'read')).version;acc.conflict=false;acc.draftBase=undefined}
    if(action!=='remote')await flushProfile();
    const r=await reloadProfile(acc);
+   if(action==='remote'){const draft=readProfileDraft(acc);if(draft&&draft.payload===acc.draftPayload)clearProfileDraft(acc,draft.payload);acc.draftSeq=(acc.draftSeq||0)+1}
    installProfile(acc,r.data,r.version);modal.close();message('Синхронизировано');
   }
  });
 });
-window.addEventListener('online',()=>refreshProfile().catch(()=>{}));
+const retryCloudProfile=()=>{if(vkViewer&&!account&&!loginBusy&&!modal.open)connectProfile().catch(()=>{});else refreshProfile().catch(()=>{})};
+window.addEventListener('online',retryCloudProfile);
+window.addEventListener('pagehide',()=>flushProfile().catch(()=>{}));
 document.addEventListener('visibilitychange',()=>{
  if(document.hidden)flushProfile().catch(()=>{});
- else refreshProfile().catch(()=>{});
+ else retryCloudProfile();
 });
 
 
@@ -13898,10 +14201,18 @@ function nearWord(a,b){
  if(a.length!==b.length)return a.slice(i)===b.slice(i+1);
  return a.slice(i+1)===b.slice(i+1)||a[i]===b[i+1]&&a[i+1]===b[i]&&a.slice(i+2)===b.slice(i+2);
 }
-const namesForSearch=new WeakMap();
+const namesForSearch=new WeakMap(),fuzzyActorNames=new Map();
+let fuzzyActorEpoch;
+function fuzzyNamesForActor(n,epoch){
+ if(fuzzyActorEpoch!==epoch){fuzzyActorNames.clear();fuzzyActorEpoch=epoch}
+ let names=fuzzyActorNames.get(n);
+ if(!names){names=[normCastName(n),norm(actorIndex.get(n)?.[0]||''),norm(typeof actorDisplayName==='function'?actorDisplayName(n):n)];fuzzyActorNames.set(n,names)}
+ return names;
+}
 function closeTitle(d,q){
- if(!namesForSearch.has(d))namesForSearch.set(d,[...indexedFields(d).slice(0,3),...castOf(d).flatMap(n=>[norm(n),norm(actorIndex.get(n)?.[0]||''),norm(typeof actorDisplayName==='function'?actorDisplayName(n):n)]),...d.title.split(' ').map(norm)]);
- return namesForSearch.get(d).some(x=>nearWord(q,x));
+ const epoch=actorSearchEpoch();let cached=namesForSearch.get(d);
+ if(!cached||cached.epoch!==epoch){cached={epoch,names:[...titleSearchFields(d),...castOf(d).flatMap(n=>fuzzyNamesForActor(n,epoch)),...d.title.split(' ').map(norm)]};namesForSearch.set(d,cached)}
+ return cached.names.some(x=>nearWord(q,x));
 }
 let trackMusic;
 function musicButton(){
@@ -14209,7 +14520,7 @@ async function importDates(b,d){
  catch{message('TVmaze не вернул даты для этого ID')}finally{b.disabled=false}
 }
 function deskTools(){
- return `<div class="bar"><button class="secondary" data-audit>Проверка каталога</button><button class="secondary" data-mass>Массовая правка</button></div>
+ return `<div class="bar">${auth.owner&&ownerSite?'<button class="primary" data-quality>Качество каталога</button>':''}<button class="secondary" data-audit>Проверка каталога</button><button class="secondary" data-mass>Массовая правка</button></div>
  <details><summary>Проблемы с видео · ${report.problems?.length||0}</summary>
  ${(report.problems||[]).map((r,i)=>`<div class="box"><b>${esc(movie(r.title)?.title)}</b><p>${epText(r.episode)} · ${problems[r.kind]} · ${r.n}</p><div class="bar"><button class="link" data-edit="${r.title}">Проверить</button><button class="secondary" data-resolved="${i}">Решено</button></div></div>`).join('')}</details>`;
 }
@@ -14287,6 +14598,130 @@ function inspectTitle(d,context){
  else if(d.count>count)issues.push('Добавлено серий · '+count+' из '+d.count);
  for(const v of d.videos||[])try{videoSource(v.url)}catch{issues.push('Неверная ссылка · '+episodeLabel(v))}
  return issues;
+}
+// This dashboard is independent of the editor's existing on-demand link
+// audit. It never requests external images; actual cache metadata is supplied
+// by the creator-only catalog.quality RPC, and missing evidence remains unknown.
+const qualitySourceLabels={manual:'Ручная правка · ссылка',bundled:'Встроено в сайт',approved:'R2 · утверждённые метаданные',packaged:'R2 · из сборки',legacy:'R2 · старый кэш',uncertain:'R2 · без подтверждения',external:'Внешний источник · не проверен',none:'Нет известного источника'};
+const qualityR2States=new Set(['approved','packaged','legacy','uncertain']);
+function qualityIdentityGroups(rows,keys,id){
+ const groups=new Map(),matches=new Map();
+ for(const r of rows)for(const raw of keys(r)){
+  if(!raw)continue;
+  const list=groups.get(raw)||new Set();list.add(id(r));groups.set(raw,list);
+ }
+ for(const ids of groups.values())if(ids.size>1)for(const v of ids){
+  const found=matches.get(v)||new Set();for(const other of ids)if(other!==v)found.add(other);matches.set(v,found);
+ }
+ return matches;
+}
+function qualityCatalogSnapshot(list,media={}){
+ const context=auditCatalogContext(list),posterCache=new Map((media.posters?.items||[]).map(r=>[String(r.id),r.state])),actorCache=new Map((media.actors?.items||[]).map(r=>[String(r.id),r.state]));
+ const observed=(cache,inventory,id)=>{const state=cache.get(String(id));return qualityR2States.has(state)?state:inventory?.complete?'absent':'unknown'};
+ const source=(manual,bundled,r2,external)=>manual?'manual':bundled?'bundled':qualityR2States.has(r2)?r2:external?'external':'none';
+ const has=v=>typeof v==='string'&&v.trim().length>0;
+ const nameKey=(name,d)=>has(name)&&d.year?('name:'+norm(name)+'|'+d.year+'|'+norm(d.country||'')):'';
+ const titleDup=qualityIdentityGroups(list,d=>[
+  d.imdb&&'imdb:'+d.imdb,d.kp&&'kp:'+d.kp,d.slug&&'slug:'+d.slug,d.sourceKey&&'source:'+d.sourceKey,d.viki&&'viki:'+d.viki,
+  ...[d.title,d.original,d.alias].map(n=>nameKey(n,d))
+ ],d=>d.id);
+ const titles=list.map(d=>{
+  const r2=observed(posterCache,media.posters,d.id),bundled=!!storedArt(d.id),manual=!!d.cover;
+  const external=!!(d.poster||privatePosterCredits[d.id]||publisherPosters[d.id]),kind=source(manual,bundled,r2,external);
+  const fields=[];
+  if(!has(d.title))fields.push('Название');if(!has(d.original)&&!has(d.alias))fields.push('Оригинальное название');
+  if(!Number.isInteger(+d.year)||+d.year<1900||+d.year>new Date().getFullYear()+5)fields.push('Год');
+  if(!has(d.country))fields.push('Страна');if(!has(d.genre))fields.push('Жанры');if(!d.plotAvailable||!has(d.plot))fields.push('Подтверждённое описание');
+  if(!has(d.cast))fields.push('Актёрский состав');if(!Number.isInteger(+d.count)||+d.count<1)fields.push('Подтверждённое число серий');
+  const related=titleDup.get(d.id)||context.duplicates.get(d.id)||new Set();
+  return {id:d.id,name:d.title,original:d.original||d.alias||'',kind,r2,fields,related:[...related],approved:!!privatePosterCredits[d.id],type:'title'};
+ });
+ const aliases=new Map();
+ for(const n of [...actorIndex.keys(),...list.flatMap(castOf)]){
+  if(typeof n!=='string'||!n.trim())continue;const key=personKey(n);
+  if(!aliases.has(key))aliases.set(key,n);
+ }
+ const expansion=new Map((typeof expansionActors==='undefined'?[]:expansionActors).map(a=>[personKey(a.name),a]));
+ const actors=[...aliases].map(([key,n])=>{
+  const base=actorIndex.get(n)||[],edit=typeof actorEditFor==='function'?actorEditFor(n):null,exp=expansion.get(key),r2=observed(actorCache,media.actors,key);
+  const name=typeof actorDisplayName==='function'?actorDisplayName(n):n;
+  const native=edit?edit.original:exp?.native||base[4],birth=edit?edit.birth:exp?.birth||base[3],place=edit?edit.place:exp?.birthplace||base[5],bio=edit?edit.bio:exp?.biography;
+  const manual=!!(edit?.photo||context.editedActors.has(key)),bundled=actorLocalPhotos.has(n);
+  const external=!!(privateMediaCredits[key]||actorWikiPhotos.has(n)||actorOtherPhotos.has(n)||actorAgencyPhoto.has(n)||base[1]);
+  const fields=[];if(!has(native))fields.push('Имя на родном языке');if(!has(birth))fields.push('Дата рождения');if(!has(place))fields.push('Место рождения');if(!has(bio))fields.push('Биография');
+  return {id:key,n,name,original:native||base[0]||'',birth:birth||'',kind:source(manual,bundled,r2,external),r2,approved:!!privateMediaCredits[key],fields,related:[],type:'actor'};
+ });
+ // Same normalized name and birth, or original name and birth, is a review
+ // candidate only. Names alone cannot safely establish an actor's identity.
+ const actorDup=qualityIdentityGroups(actors,a=>a.birth?[a.name&&'actor:'+norm(a.name)+'|'+a.birth,a.original&&'actor:'+norm(a.original)+'|'+a.birth]:[],a=>a.id);
+ for(const a of actors)a.related=[...(actorDup.get(a.id)||[])];
+ const counts=rows=>({total:rows.length,noSource:rows.filter(r=>r.kind==='none').length,external:rows.filter(r=>r.kind==='external').length,incomplete:rows.filter(r=>r.fields.length).length,duplicates:rows.filter(r=>r.related.length).length,r2:rows.filter(r=>qualityR2States.has(r.r2)).length,approved:rows.filter(r=>r.r2==='approved'||r.r2==='packaged').length,legacy:rows.filter(r=>r.r2==='legacy').length,uncertain:rows.filter(r=>r.r2==='uncertain').length,bundled:rows.filter(r=>r.kind==='bundled').length,manual:rows.filter(r=>r.kind==='manual').length});
+ return {titles,actors,counts:{titles:counts(titles),actors:counts(actors)}};
+}
+function qualityAllowed(){return !!(editor&&auth.owner&&ownerSite)}
+async function catalogQualityDashboard(){
+ if(!qualityAllowed())return;
+ show('<div class="studio quality-dashboard">'+titleBar('Качество каталога')+
+ '<p class="hint">Панель создателя · только чтение. Никакие записи автоматически не объединяются, не удаляются и не исправляются.</p>'+
+ '<div class="quality-grid" id="qualityMetrics"></div><p id="qualityStatus" role="status" class="quality-status">Проверяю состояние частного хранилища и журнал…</p>'+
+ '<div class="bar quality-nav" role="group" aria-label="Раздел качества"><button type="button" class="secondary" data-quality-tab="titles" aria-pressed="true">Дорамы</button><button type="button" class="secondary" data-quality-tab="actors" aria-pressed="false">Актёры</button><button type="button" class="secondary" data-quality-tab="duplicates" aria-pressed="false">Дубли</button><button type="button" class="secondary" data-quality-tab="history" aria-pressed="false">Журнал</button></div>'+
+ '<div id="qualityFilters" class="quality-filters"><label>Поиск по названию, имени или ID<input id="qualitySearch" type="search" placeholder="Например, 438"></label><label>Состояние<select id="qualityFilter"><option value="all">Все записи</option><option value="missing">Нет известного источника</option><option value="external">Только внешний источник</option><option value="incomplete">Неполные данные</option><option value="duplicates">Возможные дубли</option><option value="unconfirmed">R2 · старый или неподтверждённый</option></select></label></div>'+
+ '<div id="qualityRows"></div><p class="hint">R2 показывает наличие объекта и метаданных на момент проверки, не повторное чтение и хеширование всех файлов. Внешние ссылки не проверяются и не означают, что изображение загружается. Скрытые тайтлы исключены из показателей; журнал сохраняет их версии.</p><div class="bar">'+cancelBtn+'</div></div>');
+ const box=$('#qualityRows'),metrics=$('#qualityMetrics'),status=$('#qualityStatus'),search=$('#qualitySearch'),filter=$('#qualityFilter'),filters=$('#qualityFilters');
+ let tab='titles',limit=40,data=null,snapshot=qualityCatalogSnapshot(visible());
+ const active=()=>box.isConnected&&qualityAllowed();
+ const number=n=>Number(n).toLocaleString('ru-RU');
+ const stat=(label,n,detail)=>'<div class="quality-stat"><small>'+esc(label)+'</small><strong>'+esc(n)+'</strong><span>'+esc(detail)+'</span></div>';
+ const mediaDetail=(which,c)=>data?.media?.[which]?.complete?'Подтвержд. метаданные: '+number(c.approved)+' · старый: '+number(c.legacy)+' · неизвестно: '+number(c.uncertain):'Полнота проверки неизвестна';
+ function renderMetrics(){
+  const t=snapshot.counts.titles,a=snapshot.counts.actors;
+  metrics.innerHTML=stat('Дорамы',number(t.total),number(t.incomplete)+' с неполными данными')+
+   stat('Актёры',number(a.total),number(a.incomplete)+' с неполными данными')+
+   stat('Постеры · без источника',number(t.noSource),number(t.external)+' только внешних')+
+   stat('Фото · без источника',number(a.noSource),number(a.external)+' только внешних')+
+   stat('Постеры · объекты R2',data?.media?.posters?.complete?number(t.r2):'—',mediaDetail('posters',t))+
+   stat('Фото · объекты R2',data?.media?.actors?.complete?number(a.r2):'—',mediaDetail('actors',a))+
+   stat('Постеры · встроенные',number(t.bundled),number(t.manual)+' ссылок ручной правки')+
+   stat('Фото · встроенные',number(a.bundled),number(a.manual)+' ссылок ручной правки');
+ }
+ const queryRow=r=>{const q=norm(search.value);return !q||String(r.id)===search.value.trim()||norm([r.name,r.original,r.id].join(' ')).includes(q)};
+ const filterRow=r=>({all:true,missing:r.kind==='none',external:r.kind==='external',incomplete:r.fields.length>0,duplicates:r.related.length>0,unconfirmed:r.r2==='legacy'||r.r2==='uncertain'}[filter.value]);
+ function historyHTML(){
+  if(!data)return '<p class="hint">Журнал пока недоступен. Повторно открой панель после подключения.</p>';
+  const stamp=v=>Number(v)>0?new Date(v).toLocaleString('ru-RU',{timeZone:'Europe/Moscow'})+' МСК':'Снимок на начало ведения истории';
+  const recent=(data.history||[]).slice(0,100).map(r=>'<div class="quality-row"><div><b>'+esc(r.title||movie(+r.id)?.title||('Тайтл '+r.id))+'</b><small>'+esc(stamp(r.stamp))+' · версия '+esc(r.rev)+(r.hidden?' · в архиве':'')+'</small></div><button type="button" class="link" data-title-history="'+Number(r.id)+'">История →</button></div>').join('');
+  const actors=(data.actorEdits||[]).slice(0,100).map(r=>'<div class="quality-row"><div><b>'+esc(r.name||actorNameForKey(r.actorKey)||'Актёр')+'</b><small>Текущая версия · '+esc(r.rev)+'</small></div><button type="button" class="link" data-edit-actor="'+esc(actorNameForKey(r.actorKey))+'">Открыть →</button></div>').join('');
+  return '<h3>Последние сохранённые версии тайтлов · до 100</h3>'+(recent||'<p class="hint">Сохранённых ревизий пока нет.</p>')+
+   '<h3>Опубликованные правки актёров · до 100</h3><p class="hint">Сохраняются текущие ревизии актёров; предыдущие версии и даты правок не ведутся. Это не хронологический журнал.</p>'+(actors||'<p class="hint">Правок пока нет.</p>');
+ }
+ function rowHTML(r){
+  const key=r.type==='title'?'data-edit="'+Number(r.id)+'"':'data-edit-actor="'+esc(r.n)+'"';
+  const peer=(r.type==='title'?snapshot.titles:snapshot.actors),related=r.related.map(id=>{const item=peer.find(x=>x.id===id);return item?'<button type="button" class="link" '+(r.type==='title'?'data-edit="'+Number(id)+'"':'data-edit-actor="'+esc(item.n)+'"')+'>'+esc(item.name)+' · '+esc(id)+'</button>':''}).join(' ');
+  const cache=qualityR2States.has(r.r2)?qualitySourceLabels[r.r2]:r.r2==='absent'?'R2 · объект не найден':'R2 · не проверен';
+  return '<div class="quality-row"><div><b>'+esc(r.name)+'</b><small>'+esc(r.original)+' · ID '+esc(r.id)+'</small><span class="quality-tag">'+esc(qualitySourceLabels[r.kind])+'</span><small>'+esc(cache)+(r.approved?' · источник утверждён в каталоге':'')+'</small>'+
+   (r.fields.length?'<small>Не заполнено: '+esc(r.fields.join(', '))+'</small>':'')+(related?'<div class="quality-related"><small>Возможные совпадения · '+related+'</small></div>':'')+'</div><button type="button" class="secondary" '+key+'>Проверить</button></div>';
+ }
+ function display(){
+  if(!active())return;renderMetrics();filters.hidden=tab==='history';
+  if(tab==='history'){box.innerHTML=historyHTML();return}
+  const rows=tab==='duplicates'?[...snapshot.titles,...snapshot.actors].filter(r=>r.related.length):snapshot[tab],matched=rows.filter(r=>queryRow(r)&&filterRow(r));
+  box.innerHTML=(tab==='duplicates'?'<p class="hint">Это кандидаты для ручной сверки. Одинаковое название или имя не является основанием для объединения.</p>':'')+
+   '<p role="status" class="hint">Найдено: '+number(matched.length)+' · показано '+number(Math.min(limit,matched.length))+'</p>'+matched.slice(0,limit).map(rowHTML).join('')+
+   (matched.length>limit?'<button type="button" id="qualityMore" class="secondary">Показать ещё</button>':'')+(!matched.length?'<p class="hint">Нет совпадений по выбранным условиям.</p>':'');
+  if($('#qualityMore'))$('#qualityMore').onclick=()=>{limit+=40;display()};
+ }
+ for(const b of modal.querySelectorAll('[data-quality-tab]'))b.onclick=()=>{
+  tab=b.dataset.qualityTab;limit=40;filter.value='all';search.value='';
+  for(const other of modal.querySelectorAll('[data-quality-tab]'))other.setAttribute('aria-pressed',String(other===b));
+  display();
+ };
+ search.oninput=filter.onchange=()=>{limit=40;display()};display();
+ try{
+  const result=await rpc('catalog.quality');if(!active())return;
+  data=result;snapshot=qualityCatalogSnapshot(visible(),result.media||{});
+  status.textContent='Проверено '+new Date(result.checkedAt).toLocaleString('ru-RU',{timeZone:'Europe/Moscow'})+' МСК'+(result.media?.posters?.complete&&result.media?.actors?.complete?' · инвентаризация завершена':' · проверка R2 неполная; неизвестное не считается отсутствующим');
+ }catch{if(!active())return;status.textContent='R2 и журнал недоступны. Показаны только известные источники и поля текущего каталога.';}
+ display();
 }
 function testPicture(url){
  return new Promise(resolve=>{
@@ -14369,6 +14804,7 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!editor||!b)return;
  if('mass'in b.dataset)massEdit();
  if('audit'in b.dataset)audit();
+ if('quality'in b.dataset&&qualityAllowed())catalogQualityDashboard();
  if('resolved'in b.dataset)publish(b,()=>rpc('resolved',{...report.problems[+b.dataset.resolved],id:report.problems[+b.dataset.resolved].title}));
 });
 
@@ -14691,7 +15127,7 @@ async function socialLoad(data,provider){
   if(!googleViewer)activateViewer('google',{id:user.id,first_name:viewerName(user.first_name),photo_100:providerPhoto(user.photo_100,true)});
   else if(googleViewer.id!==user.id)throw Error('Сначала выйди из текущего профиля.');
  }
- installProfile(acc,record,data.version);
+ await installRecoveredProfile(acc,record,data.version,data.payload);
 }
 async function resumeGoogle(){
  const session=socialSession();if(!googleOrigin()||!pairPattern.test(session))return false;
@@ -14739,13 +15175,18 @@ async function completeGoogle(result,nonce,pair,active=()=>true){
  pairingCode='';return true;
 }
 async function refreshSocialLinks(){
- if(!account)return;
- try{const result=await socialRequest('auth.status',{code:account.code});if(account)account.socialLinks=result.links}catch{}
+ const acc=account;if(!acc)return;
+ try{const result=await socialRequest('auth.status',{code:acc.code});if(account===acc)acc.socialLinks=result.links}catch{}
 }
 async function ensureVKCloud(){
  if(!vkViewer||!trustedVKFrame())throw Error('Войди через ВК в мини-приложении.');
  if(account){await confirmedVKStorage(account.code);account.linked=true}
  else{
+  // An existing VK profile may be temporarily inaccessible rather than absent.
+  const stored=await bridgeRequest('VKWebAppStorageGet',{keys:[profileSlot]});
+  const existing=stored.keys?.find(k=>k.key===profileSlot)?.value;
+  if(!Array.isArray(stored.keys))throw Error('ВК не подтвердил хранилище. Повтори попытку.');
+  if(existing){await connectProfile();if(!account)throw Error('Существующий профиль ВК пока недоступен. Повтори подключение.');return account}
   const acc=await accountKeys(newProfileCode()),record=snapshotProfile(profileName(),devicePerson?.portrait??-1);
   const payload=await sealProfile(acc,record),r=await profileRequest(acc,'register',{payload});
   // Install only after VK has acknowledged the storage write and read-back.
@@ -14789,6 +15230,8 @@ function vkPairDialog(pair=''){
  accountDialog('Привязать ВКонтакте',`<form class="form authFlow" id="vkPairForm"><p class="authLead">Вставь одноразовый код, полученный в настройках Google-профиля Wiki Dorama.</p><label>Код привязки<input name="pair" autocomplete="off" spellcheck="false" maxlength="64" value="${esc(pair)}" required></label><p class="authNote">После подтверждения ВК откроет тот же облачный профиль. Локальные избранное и история будут добавлены без замены уже сохранённых данных.</p><button class="primary">Привязать аккаунт</button></form>`);
  $('#vkPairForm').onsubmit=e=>{e.preventDefault();const p=String(new FormData(e.target).get('pair')||'').trim();guarded(async()=>{
   if(!pairPattern.test(p))throw Error('Проверь одноразовый код.');
+  const stored=await bridgeRequest('VKWebAppStorageGet',{keys:[profileSlot]});
+  if(!Array.isArray(stored.keys)||stored.keys.some(k=>k.key===profileSlot&&k.value))throw Error('Не удалось подтвердить, что хранилище ВК свободно. Сначала восстанови имеющийся профиль.');
   const localLikes=[...saved],localHistory=copyData(me.history||{}),localFinished=[...(me.finished||[])];
   const result=await socialRequest('auth.vk',{pair:p});const acc=await accountKeys(result.code),record=await openProfile(acc,result.payload);
   // Read-back avoids saying VK is linked if its own persistent storage failed.

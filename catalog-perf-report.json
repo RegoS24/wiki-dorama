@@ -1,0 +1,140 @@
+{
+  "baseCommit": "72a83a04d80269ddb871c43e15c2519bcacc1c03",
+  "titles": 1993,
+  "rounds": 5,
+  "semantics": "14 full-catalog filter/ordering cases, initial and updated shelf equivalence, replaced title/cast/plot search",
+  "scope": "Node/V8 VM: actual catalogue/client functions, no DOM or network, not mobile Web Vitals.",
+  "metrics": {
+    "coldActor": {
+      "before_ms": 13.06,
+      "after_ms": 10.95,
+      "change_pct": -16.1
+    },
+    "warmActor": {
+      "before_ms": 10.39,
+      "after_ms": 1.32,
+      "change_pct": -87.3
+    },
+    "typing": {
+      "before_ms": 394.43,
+      "after_ms": 116.11,
+      "change_pct": -70.6
+    },
+    "coldTitle": {
+      "before_ms": 83.8,
+      "after_ms": 64.99,
+      "change_pct": -22.4
+    },
+    "initialCollection": {
+      "before_ms": 54.37,
+      "after_ms": 24.65,
+      "change_pct": -54.7
+    },
+    "collection": {
+      "before_ms": 46.32,
+      "after_ms": 19.79,
+      "change_pct": -57.3
+    },
+    "missing": {
+      "before_ms": 42.51,
+      "after_ms": 43.19,
+      "change_pct": 1.6
+    }
+  },
+  "samples": {
+    "before": [
+      {
+        "coldActor": 13.061741999999981,
+        "warmActor": 10.386471166666675,
+        "typing": 469.25019,
+        "coldTitle": 83.8018599999998,
+        "initialCollection": 54.373602000000005,
+        "collection": 40.665714999999864,
+        "missing": 42.512289999999894
+      },
+      {
+        "coldActor": 26.821518000000196,
+        "warmActor": 10.090170166666667,
+        "typing": 346.8891779999999,
+        "coldTitle": 90.60948400000007,
+        "initialCollection": 54.0622800000001,
+        "collection": 63.90814,
+        "missing": 47.4090540000002
+      },
+      {
+        "coldActor": 21.371153999999933,
+        "warmActor": 14.346516750000015,
+        "typing": 301.5583969999998,
+        "coldTitle": 100.81074799999988,
+        "initialCollection": 58.0308,
+        "collection": 69.71066399999927,
+        "missing": 66.12495899999976
+      },
+      {
+        "coldActor": 12.858726000000388,
+        "warmActor": 10.687941333333356,
+        "typing": 394.4303520000003,
+        "coldTitle": 68.25056399999994,
+        "initialCollection": 44.517713999999614,
+        "collection": 45.09560599999986,
+        "missing": 39.40344599999935
+      },
+      {
+        "coldActor": 12.604629000000386,
+        "warmActor": 10.093590333333319,
+        "typing": 404.2775220000003,
+        "coldTitle": 62.00700799999959,
+        "initialCollection": 55.017103000000134,
+        "collection": 46.318318999999974,
+        "missing": 39.858705999999984
+      }
+    ],
+    "after": [
+      {
+        "coldActor": 10.062228000000005,
+        "warmActor": 1.2878650833333343,
+        "typing": 129.09169799999995,
+        "coldTitle": 64.99358100000018,
+        "initialCollection": 19.004245999999966,
+        "collection": 18.741985000000113,
+        "missing": 62.92588799999976
+      },
+      {
+        "coldActor": 10.953056999999717,
+        "warmActor": 1.3049014166666666,
+        "typing": 116.112079,
+        "coldTitle": 59.446174000000156,
+        "initialCollection": 24.64834400000018,
+        "collection": 19.79185899999993,
+        "missing": 56.64090400000032
+      },
+      {
+        "coldActor": 16.216660999999476,
+        "warmActor": 2.1927415833333725,
+        "typing": 112.06504700000005,
+        "coldTitle": 68.00105499999972,
+        "initialCollection": 27.427098999999544,
+        "collection": 19.188704999999572,
+        "missing": 43.193960999999945
+      },
+      {
+        "coldActor": 10.776612000000569,
+        "warmActor": 1.3241060000000289,
+        "typing": 131.72944899999948,
+        "coldTitle": 88.91977499999939,
+        "initialCollection": 22.01563400000032,
+        "collection": 20.335320000000138,
+        "missing": 36.53816999999981
+      },
+      {
+        "coldActor": 21.103673000000526,
+        "warmActor": 1.597772083333363,
+        "typing": 114.1098949999996,
+        "coldTitle": 58.733084999999846,
+        "initialCollection": 26.640972999999576,
+        "collection": 33.69402700000046,
+        "missing": 40.84768600000007
+      }
+    ]
+  }
+}

@@ -20,7 +20,7 @@ try{
   scripts.forEach(js=>new Script(js));
   const data=scripts.filter(js=>/^(?:\s*)(?:\/\/ Последняя колонка|const actorIndex=|const licensedPlots=|actorIndex\.set|atlas\.push)|const expansionTitleCount=|const expansionActors=|const licensedPlots=\{|const posterMap=new Map\(\)/.test(js));
   const totals=runInNewContext(data.join('\n')+'\n;[dramas.length,actorIndex.size,new Set(dramas.map(d=>d.id)).size,dramas.filter(d=>d.plotAvailable===true).length]');
-  const expansion=JSON.parse(fs.readFileSync('catalog-expansion.json','utf8'));const n=1894+expansion.titles.length;assert.deepEqual([...totals],[n,4298+expansion.actors.length,n,n]);
+  const expansion=JSON.parse(fs.readFileSync('catalog-expansion.json','utf8'));const n=1894+expansion.titles.length;assert.deepEqual([...totals],[n,4298+JSON.parse(fs.readFileSync('catalog-v100-data-evidence.json','utf8')).actorCorrections.length+expansion.actors.length,n,n]);
  }
  assert.match(standalone,/default-src 'none'/);
  assert.doesNotMatch(standalone,/<img [^>]+src="assets\//);
@@ -56,5 +56,5 @@ try{
    assert.equal(app.local('_notes',{})[1],'Личная заметка');
   }
  }
- console.log('OK: 1894 titles and 4298 cast records, VK initialisation, no public writes in local mode, 403, timeout, normal access');
+ console.log('OK: complete catalogue and indexed cast records, VK initialisation, no public writes in local mode, 403, timeout, normal access');
 }finally{fs.rmSync(temp,{recursive:true,force:true})}

@@ -10,7 +10,8 @@ async function accountKeys(value){
  const digest=label=>crypto.subtle.digest('SHA-256',profileEncoder.encode('wiki-dorama:1:'+label+':'+code));
  const key=asHex(await digest('storage'));
  const cipher=await crypto.subtle.importKey('raw',await digest('data'),'AES-GCM',false,['encrypt','decrypt']);
- return {key,cipher,code,version:0};
+ const draftId=asHex(await digest('draft-local'));
+ return {key,cipher,code,draftId,version:0};
 }
 async function sealProfile(acc,profile){
  const iv=crypto.getRandomValues(new Uint8Array(12));
@@ -58,9 +59,38 @@ function syncLabel(value){
  const el=$('#syncState');if(el)el.textContent=value;
  document.querySelectorAll?.('[data-sync-label]').forEach(x=>x.textContent=value);
 }
+// A queued cloud write is also an encrypted, account-scoped recovery draft.
+// A different device's revision is never overwritten automatically.
+const profileDraftKey=acc=>'wiki_dorama_pending_v1:'+acc.draftId;
+function readProfileDraft(acc){
+ try{const d=JSON.parse(localStorage.getItem(profileDraftKey(acc)));return d&&Number.isInteger(d.version)&&typeof d.payload==='string'?d:null}catch{return null}
+}
+function clearProfileDraft(acc,expected){
+ try{if(readProfileDraft(acc)?.payload===expected)localStorage.removeItem(profileDraftKey(acc))}catch{}
+}
+function stageProfileDraft(acc){
+ const seq=acc.draftSeq=(acc.draftSeq||0)+1;
+ // sealProfile serializes synchronously before its first await, so later changes cannot alter this snapshot.
+ const promise=sealProfile(acc,snapshotProfile(acc.name,acc.portrait)).then(payload=>{
+  const d={version:acc.draftBase??acc.version,payload};
+  if(account===acc&&acc.draftSeq===seq){
+   try{localStorage.setItem(profileDraftKey(acc),JSON.stringify(d));acc.draftPayload=payload}catch{}
+  }
+  return d;
+ });
+ acc.draftFlight=promise;promise.catch(()=>{});return promise;
+}
+async function installRecoveredProfile(acc,data,version,payload){
+ const draft=readProfileDraft(acc);
+ if(draft?.payload===payload){clearProfileDraft(acc,payload);installProfile(acc,data,version);return}
+ if(draft){
+  try{const restored=await openProfile(acc,draft.payload);installProfile(acc,restored,version,draft);return}catch{/* A damaged draft must not prevent a verified cloud login. */}
+ }
+ installProfile(acc,data,version);
+}
 function queueProfile(){
  if(!account)return;
- account.pending=true;
+ account.pending=true;stageProfileDraft(account);
  syncLabel('Изменения на этом устройстве');
  if(!profileTimer&&!account.conflict)profileTimer=setTimeout(()=>flushProfile().catch(()=>{}),playing?12000:600);
 }
@@ -70,12 +100,18 @@ async function flushProfile(){
  if(profileFlight){await profileFlight;if(account===acc&&acc.pending)return flushProfile();return}
  if(!acc.pending)return;
  if(acc.conflict)throw Error('Открой синхронизацию и выбери версию профиля.');
- acc.pending=false;syncLabel('Сохраняю…');
+ acc.pending=false;const draftPromise=stageProfileDraft(acc);syncLabel('Сохраняю…');
  profileFlight=(async()=>{
   try{
-   const payload=await sealProfile(acc,snapshotProfile(acc.name,acc.portrait));
+   const {payload}=await draftPromise;
    const r=await profileRequest(acc,'write',{payload});
-   acc.version=r.version;
+   acc.version=r.version;acc.draftBase=undefined;
+   if(acc.pending){
+    // Rebase our own newer snapshot on the acknowledged write, never another tab's draft.
+    const later=readProfileDraft(acc);
+    if(later&&later.payload===acc.draftPayload&&later.payload!==payload){try{localStorage.setItem(profileDraftKey(acc),JSON.stringify({...later,version:r.version}))}catch{}}
+    else clearProfileDraft(acc,payload);
+   }else clearProfileDraft(acc,payload);
    if(!acc.pending)syncLabel('Синхронизировано');
   }catch(e){
    acc.pending=true;acc.conflict=e.status===409;
@@ -83,11 +119,12 @@ async function flushProfile(){
    throw e;
   }finally{profileFlight=null}
  })();
- return profileFlight;
+ await profileFlight;
+ if(account===acc&&acc.pending)return flushProfile();
 }
-function installProfile(acc,data,version){
+function installProfile(acc,data,version,draft=null){
  if(account?.key!==acc.key)ratings=ratings.map(r=>({...r,mine:0}));
- account=Object.assign(acc,{name:data.name,portrait:data.portrait,version,pending:false,conflict:false,label:'Синхронизировано'});
+ account=Object.assign(acc,{name:data.name,portrait:data.portrait,version,draftPayload:draft?.payload,pending:!!draft,conflict:!!draft&&draft.version!==version,draftBase:draft&&draft.version!==version?draft.version:undefined,label:draft?(draft.version!==version?'Есть изменения на другом устройстве':'Восстановлены несохранённые изменения'):'Синхронизировано'});
  me=data.me;saved=new Set(data.likes);dirty=true;
  if(data.privateData&&typeof data.privateData==='object'){try{for(const [field,storage] of [['notes','_notes'],['ratings','_privateRatings']])if(data.privateData[field]&&typeof data.privateData[field]==='object')localStorage.setItem(localKey+storage,JSON.stringify(data.privateData[field]));}catch{}}
  earned.clear();
@@ -101,10 +138,11 @@ function installProfile(acc,data,version){
   if(page!=='profile')drawList();
  }
  if(typeof refreshTracking==='function')refreshTracking().catch(()=>{});
+ if(draft&&!account.conflict)queueProfile();
 }
 async function reloadProfile(acc){
  const r=await profileRequest(acc,'read');
- return {data:await openProfile(acc,r.payload),version:r.version};
+ return {data:await openProfile(acc,r.payload),version:r.version,payload:r.payload};
 }
 async function refreshProfile(){
  const acc=account;
@@ -127,18 +165,15 @@ async function rememberAccount(acc,remember){
  }catch{sessionMessage='Автовход недоступен. Сохрани личный код.'}
 }
 async function connectProfile(tryVK=false){
- if(account||connection()||loginBusy)return;
+ if(account||googleViewer||loginBusy)return;
  if(vk&&!tryVK&&local('_signedOut',false))return;
  loginBusy=true;sessionMessage='';updateViewer();
  let code='';
  try{
   if(vk){
    if(!trustedVKFrame())throw Error('Открой мини-приложение ВК.');
-   if(tryVK)await bridgeRequest('VKWebAppInit');
-   else if(!await init)throw Error();
-   const user=readVKViewer(await bridgeRequest('VKWebAppGetUserInfo'));
-   activateViewer('vk',user);
-   loadSaved();
+   if(!vkViewer){if(tryVK)await bridgeRequest('VKWebAppInit');else if(!await init)throw Error()}
+   if(!vkViewer){const user=readVKViewer(await bridgeRequest('VKWebAppGetUserInfo'));activateViewer('vk',user);loadSaved()}
    if(!vkViewer)return;
    try{
     const r=await bridgeRequest('VKWebAppStorageGet',{keys:[profileSlot]});
@@ -148,7 +183,7 @@ async function connectProfile(tryVK=false){
   if(code){
    const acc=await accountKeys(code),r=await reloadProfile(acc);
    acc.linked=!!vk;sessionMessage='';
-   installProfile(acc,r.data,r.version);
+   await installRecoveredProfile(acc,r.data,r.version,r.payload);
    if(vkViewer&&typeof socialRequest==='function'){try{const status=await socialRequest('auth.vkconfirm',{code:acc.code});acc.socialLinks=status.links}catch{}}
   }
  }catch(e){
@@ -215,7 +250,7 @@ function editAccount(mode){
   guarded(async()=>{
    if(login){
     const acc=await accountKeys(data.get('pass')),r=await reloadProfile(acc);
-    sessionMessage='';installProfile(acc,r.data,r.version);
+    sessionMessage='';await installRecoveredProfile(acc,r.data,r.version,r.payload);
     await rememberAccount(acc,data.has('remember'));updateViewer();modal.close();message('С возвращением, '+account.name+'!');
     return;
    }
@@ -275,21 +310,24 @@ document.addEventListener('click',e=>{
     try{await bridgeRequest('VKWebAppStorageSet',{key:profileSlot,value:''})}
     catch{throw Error('Не удалось отключить автовход ВК. Проверь подключение.')}
    }
-   if(action==='erase')await profileRequest(acc,'delete');
+   if(action==='erase'){await profileRequest(acc,'delete');try{localStorage.removeItem(profileDraftKey(acc))}catch{}}
    logoutProfile(action==='erase');return;
   }
   if(action==='refresh'||action==='local'||action==='remote'){
    if(profileFlight)await profileFlight;
-   if(action==='local'){acc.version=(await profileRequest(acc,'read')).version;acc.conflict=false}
+   if(action==='local'){acc.version=(await profileRequest(acc,'read')).version;acc.conflict=false;acc.draftBase=undefined}
    if(action!=='remote')await flushProfile();
    const r=await reloadProfile(acc);
+   if(action==='remote'){const draft=readProfileDraft(acc);if(draft&&draft.payload===acc.draftPayload)clearProfileDraft(acc,draft.payload);acc.draftSeq=(acc.draftSeq||0)+1}
    installProfile(acc,r.data,r.version);modal.close();message('Синхронизировано');
   }
  });
 });
-window.addEventListener('online',()=>refreshProfile().catch(()=>{}));
+const retryCloudProfile=()=>{if(vkViewer&&!account&&!loginBusy&&!modal.open)connectProfile().catch(()=>{});else refreshProfile().catch(()=>{})};
+window.addEventListener('online',retryCloudProfile);
+window.addEventListener('pagehide',()=>flushProfile().catch(()=>{}));
 document.addEventListener('visibilitychange',()=>{
  if(document.hidden)flushProfile().catch(()=>{});
- else refreshProfile().catch(()=>{});
+ else retryCloudProfile();
 });
 

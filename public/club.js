@@ -431,10 +431,18 @@ function nearWord(a,b){
  if(a.length!==b.length)return a.slice(i)===b.slice(i+1);
  return a.slice(i+1)===b.slice(i+1)||a[i]===b[i+1]&&a[i+1]===b[i]&&a.slice(i+2)===b.slice(i+2);
 }
-const namesForSearch=new WeakMap();
+const namesForSearch=new WeakMap(),fuzzyActorNames=new Map();
+let fuzzyActorEpoch;
+function fuzzyNamesForActor(n,epoch){
+ if(fuzzyActorEpoch!==epoch){fuzzyActorNames.clear();fuzzyActorEpoch=epoch}
+ let names=fuzzyActorNames.get(n);
+ if(!names){names=[normCastName(n),norm(actorIndex.get(n)?.[0]||''),norm(typeof actorDisplayName==='function'?actorDisplayName(n):n)];fuzzyActorNames.set(n,names)}
+ return names;
+}
 function closeTitle(d,q){
- if(!namesForSearch.has(d))namesForSearch.set(d,[...indexedFields(d).slice(0,3),...castOf(d).flatMap(n=>[norm(n),norm(actorIndex.get(n)?.[0]||''),norm(typeof actorDisplayName==='function'?actorDisplayName(n):n)]),...d.title.split(' ').map(norm)]);
- return namesForSearch.get(d).some(x=>nearWord(q,x));
+ const epoch=actorSearchEpoch();let cached=namesForSearch.get(d);
+ if(!cached||cached.epoch!==epoch){cached={epoch,names:[...titleSearchFields(d),...castOf(d).flatMap(n=>fuzzyNamesForActor(n,epoch)),...d.title.split(' ').map(norm)]};namesForSearch.set(d,cached)}
+ return cached.names.some(x=>nearWord(q,x));
 }
 let trackMusic;
 function musicButton(){

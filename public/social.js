@@ -61,9 +61,14 @@ function discussionPostText(row){
 function discussionAvatar(content,frame){
  return '<span class="discussionAvatarSlot">'+framedAvatar(content,frame)+'</span>';
 }
+const discussionReportReasons={spoiler:'Спойлер без предупреждения',abuse:'Оскорбления или травля',spam:'Спам или реклама',other:'Другое нарушение'};
+function discussionReportMarkup(){
+ return '<form class="discussionReportForm"><div class="discussionReportHeading">'+discussionIcons.shield()+'<div><b>Пожаловаться на комментарий</b><small>Причину увидит только создатель сайта.</small></div></div><fieldset><legend>Причина жалобы</legend>'+Object.entries(discussionReportReasons).map(([key,label],i)=>'<label><input type="radio" name="reason" value="'+key+'" '+(!i?'checked':'')+' required><span>'+esc(label)+'</span></label>').join('')+'</fieldset><div class="discussionReportActions"><button type="button" class="secondary" data-post-action="cancel-report">Отмена</button><button type="submit" class="discussionSend">Отправить жалобу</button></div></form>';
+}
 function publication(row,mine=false){
- const author=esc(row.author||'Зритель'),day=discussionPostDate(row.stamp);
- const actions=(!mine&&row.mine&&account?'<button type="button" data-post-action="edit">'+icon('edit')+' Изменить</button>':'')+(row.mine||editor?'<button type="button" class="discussionDanger" data-post-action="remove">Удалить</button>':'');
+ const author=esc(row.author||'Зритель'),day=discussionPostDate(row.stamp),owner=typeof auth!=='undefined'&&auth.owner;
+ const canReport=!mine&&row.visible&&!row.mine&&!!account;
+ const actions=(!mine&&row.mine&&account?'<button type="button" data-post-action="edit">'+icon('edit')+' Изменить</button>':'')+((row.mine&&account||owner)?'<button type="button" class="discussionDanger" data-post-action="remove">Удалить</button>':'')+(canReport?'<button type="button" class="discussionDanger" data-post-action="report" '+(row.reported?'disabled':'')+'>'+discussionIcons.shield()+(row.reported?' Жалоба отправлена':' Пожаловаться')+'</button>':'');
  const canReply=!mine&&row.visible&&!!account;
  return `<article class="post discussionPost${row.parent?' discussionReply':''}" data-post="${Number(row.id)}">
  ${mine?(row.actorKey?`<button class="discussionMovie" data-cast="${esc(actorNameForKey(row.actorKey))}">${esc(typeof actorDisplayName==='function'?actorDisplayName(actorNameForKey(row.actorKey)):actorNameForKey(row.actorKey))} ${icon('prev')}</button>`:`<button class="discussionMovie" data-open="${Number(row.title)}">${esc(movie(row.title)?.title||'К дораме')} ${icon('prev')}</button>`):''}
@@ -71,18 +76,18 @@ function publication(row,mine=false){
  <div class="discussionHeadActions">${row.stars?'<span class="discussionRating" aria-label="Оценка '+Number(row.stars)+' из 5">★ '+Number(row.stars)+'/5</span>':''}${row.visible?'':'<span class="discussionPending">На проверке</span>'}${actions?'<details class="discussionMenu"><summary aria-label="Действия с публикацией" title="Действия с публикацией">'+discussionIcons.more()+'</summary><div class="discussionMenuPanel">'+actions+'</div></details>':''}</div></div>
  ${row.parent?'<div class="discussionQuote">'+discussionIcons.reply()+'<span>В ответ на <b>'+esc(row.replied||'запись недоступна')+'</b></span></div>':''}
  <div class="discussionContent">${discussionPostText(row)}</div>
- ${row.visible&&!mine?`<div class="discussionPostFoot">${reactionBar(row)}${canReply?'<button type="button" class="discussionReplyButton" data-post-action="reply">'+discussionIcons.reply()+' Ответить</button>':''}</div>`:''}</article>`;
+ ${row.visible&&!mine?`<div class="discussionPostFoot">${reactionBar(row)}${canReply?'<button type="button" class="discussionReplyButton" data-post-action="reply">'+discussionIcons.reply()+' Ответить</button>':''}</div>`:''}${canReport?'<div class="discussionReportSlot" hidden></div>':''}</article>`;
 }
 function actorNameForKey(key){return [...actorIndex.keys()].find(n=>personKey(n)===key)||key}
 function discussionComposerMarkup({kind,editing,reply,row,author,portrait,frame=0,draft,accountName}){
  const action=editing?'Сохранить':reply?'Ответить':'Опубликовать',purpose=editing?'Редактирование':reply?'Ответ зрителю':'Твой комментарий';
- const current=draft?.body??(editing?row.comment:''),name=author,spoiler=draft?.spoiler??(editing&&row.spoiler);
+ const current=draft?.body??(editing?row.comment:''),name=author,forceSpoiler=!!(reply&&row?.spoiler),spoiler=forceSpoiler||(draft?.spoiler??(editing&&row.spoiler));
  return `<form class="form discussionComposer" id="feedback">
  ${editing||reply?`<div class="discussionComposeMode"><span>${editing?icon('edit'):discussionIcons.reply()}${editing?'Редактирование':'Ответ · '+esc(row.author||'Зритель')}</span><button type="button" class="discussionIconBtn" data-cancel-post aria-label="Отменить действие" title="Отмена">${icon('close')}</button></div>`:''}
  <div class="discussionComposeHead">${discussionAvatar('<img class="discussionOwnAvatar" src="'+esc(portraits[portrait]||portraits[0])+'" alt="">',frame)}<div><b>${esc(name||'Зритель')}</b><small>${purpose} · из профиля</small></div></div>
  <div class="discussionInput"><textarea name="body" required maxlength="1000" rows="2" aria-label="Текст" placeholder="${reply?'Напиши ответ…':'Напиши комментарий…'}">${esc(current||'')}</textarea>
  <div class="discussionInputMeta"><span class="discussionCount" aria-label="Количество символов">${String(current||'').length}/1000</span></div></div>
- <div class="discussionComposeFoot"><label class="spoilerCheck"><input name="spoiler" type="checkbox" ${spoiler?'checked':''}><span>Спойлер</span></label><button class="discussionSend" type="submit">${discussionIcons.send()}<span>${action}</span></button></div>
+ <div class="discussionComposeFoot"><label class="spoilerCheck"><input name="spoiler" type="checkbox" ${spoiler?'checked':''} ${forceSpoiler?'disabled aria-label="Ответ на спойлер скрывается"':''}><span>${forceSpoiler?'Ответ на спойлер':'Спойлер'}</span></label><button class="discussionSend" type="submit">${discussionIcons.send()}<span>${action}</span></button></div>
  <div class="discussionComposeNote">${discussionIcons.shield()}<small>Комментарии видны всем после проверки.</small></div></form>`;
 }
 function discussionState(kind,state,own=false){
@@ -155,7 +160,7 @@ function reviews(d,kind='comment',actorName=null){
    // Use the values of this composer, not a tab or episode selected while the request is in flight.
    const submitKind='comment',episode=actorKey?'':topic.value;
    try{
-    await rpc(editing?'revise':'feedback',{id:d?.id||0,actorKey:actorKey||undefined,entry:editing?row.id:undefined,parent:reply?row.id:undefined,kind:submitKind,episode,author:account.name,text:data.get('body').trim(),portrait:Math.max(0,account.portrait||0),frame:wornFrame(),spoiler:data.has('spoiler')});
+    await rpc(editing?'revise':'feedback',{id:d?.id||0,actorKey:actorKey||undefined,entry:editing?row.id:undefined,parent:reply?row.id:undefined,kind:submitKind,episode,author:account.name,text:data.get('body').trim(),portrait:Math.max(0,account.portrait||0),frame:wornFrame(),spoiler:form.elements.spoiler.checked});
     drafts.delete(currentKey);
     if(form.isConnected){if(reply)kind='comment';composePost('',undefined,true);load();message('Запись отправлена на проверку')}
    }catch(err){message(err.message)}finally{saving=false;topic.disabled=false;order.disabled=false;if(form.isConnected){form.setAttribute('aria-busy','false');label.textContent=previous;resize()}else write.querySelector('textarea')?.dispatchEvent(new Event('input'))}
@@ -198,9 +203,24 @@ function reviews(d,kind='comment',actorName=null){
   if(a.postAction!=='remove'&&!account)return;
   const record=b.closest('[data-post]'),row=rows.find(x=>x.id===+record?.dataset.post);if(!row)return;
   record.querySelector('.discussionMenu')?.removeAttribute('open');
+  if(a.postAction==='cancel-report'){const slot=record.querySelector('.discussionReportSlot');if(slot){slot.hidden=true;slot.innerHTML=''}return}
+  if(a.postAction==='report'){
+   if(!account||!row.visible||row.mine||row.reported||row.reportBusy)return;
+   const slot=record.querySelector('.discussionReportSlot');if(!slot)return;
+   slot.hidden=false;slot.innerHTML=discussionReportMarkup();const form=slot.querySelector('form');
+   form.onsubmit=async ev=>{
+    ev.preventDefault();if(!account||row.reportBusy||row.reported)return;
+    const reason=new FormData(form).get('reason');if(!Object.hasOwn(discussionReportReasons,reason))return;
+    row.reportBusy=true;const submit=form.querySelector('[type=submit]');submit.disabled=true;
+    try{await rpc('comment.report',{id:row.id,edited:row.edited||0,reason});row.reported=true;
+     if(record.isConnected){const action=record.querySelector('[data-post-action=report]');if(action){action.disabled=true;action.innerHTML=discussionIcons.shield()+' Жалоба отправлена'}slot.hidden=true;slot.innerHTML='';message('Жалоба отправлена создателю')}
+    }catch(err){message(err.message)}finally{row.reportBusy=false;if(form.isConnected)submit.disabled=false}
+   };
+   form.querySelector('input')?.focus();return;
+  }
   if(a.postAction!=='remove')return composePost(a.postAction,row);
   if(!await askFirst('Удалить эту запись?'))return;
-  try{await rpc('remove',{id:row.id});if(target===row)composePost();load()}catch{message('Не удалось удалить запись')}
+  try{await rpc('remove',{id:row.id,edited:row.edited||0});if(target===row)composePost();load()}catch(err){message(err.message||'Не удалось удалить запись')}
  };
  composePost();load();
 }

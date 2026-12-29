@@ -1,14 +1,14 @@
 import fs from 'node:fs';
 import vm from 'node:vm';
 import assert from 'node:assert/strict';
-const src=fs.readFileSync('public/social.js','utf8'),play=fs.readFileSync('public/play.js','utf8'),css=fs.readFileSync('public/discussion.css','utf8');
+const src=fs.readFileSync('public/social.js','utf8'),studio=fs.readFileSync('public/studio.js','utf8'),play=fs.readFileSync('public/play.js','utf8'),css=fs.readFileSync('public/discussion.css','utf8');
 const fixture=`
-let account={name:'Зритель'};const framedAvatar=(content,id)=>'<i class="framedAvatar" data-ring="'+id+'">'+content+'</i>';const portraits=['assets/viewer.webp'];const editor=false,cardSlug=s=>/^[a-f0-9]{32}$/.test(s||'');
+let account={name:'Зритель'},auth={owner:false};const actorIndex=new Map([['Тестовый актёр','test_actor']]),personKey=n=>actorIndex.get(n)||n,actorDisplayName=n=>n;const framedAvatar=(content,id)=>'<i class="framedAvatar" data-ring="'+id+'">'+content+'</i>';const portraits=['assets/viewer.webp'];const editor=false,cardSlug=s=>/^[a-f0-9]{32}$/.test(s||'');
 const esc=s=>String(s).replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
 const epText=k=>'Сезон '+Number(k.split(':')[0])+' · Серия '+Number(k.split(':')[1]);
 const icon=n=>'<svg data-test-icon="'+n+'"></svg>',movie=id=>({id,title:'Дорама <Тест>'});
 `;
-const api=vm.runInNewContext([fixture,src.slice(src.indexOf('const discussionSVG='),src.indexOf('function showPrivateNotes(')),play.slice(play.indexOf('function reactionBar('),play.indexOf('function updateTopics(')),'({publication,discussionComposerMarkup,discussionState,reactionBar,guest:()=>{account=null}})'].join('\n'));
+const api=vm.runInNewContext([fixture,src.slice(src.indexOf('const discussionSVG='),src.indexOf('function showPrivateNotes(')),play.slice(play.indexOf('function reactionBar('),play.indexOf('function updateTopics(')),studio.slice(studio.indexOf('function commentModerationPanel('),studio.indexOf('function tools(')),'({publication,discussionComposerMarkup,discussionReportMarkup,commentModerationPanel,discussionState,reactionBar,guest:()=>{account=null},owner:()=>{auth.owner=true}})'].join('\n'));
 const row={id:1,title:2,author:'<img onerror=alert(1)>',comment:'<script>bad</script>\nДве строки',portrait:0,frame:2,stamp:Date.now(),kind:'comment',spoiler:true,parent:3,replied:'<b>Автор</b>',episode:'1:2',stars:5,visible:true,mine:false,reaction:'heart',hearts:2,helpful:4,wow:1,slug:'a'.repeat(32)};
 const card=api.publication(row);
 assert.match(card,/discussionReply/);assert.match(card,/discussionQuote/);assert.match(card,/&lt;b&gt;Автор&lt;\/b&gt;/);
@@ -18,13 +18,34 @@ assert.match(api.publication({...row,mine:true,visible:false}),/На прове�
 const form=api.discussionComposerMarkup({kind:'comment',editing:false,reply:false,author:'<guest>',portrait:0,draft:{body:'<script>draft</script>',author:'<guest>',spoiler:true}});
 assert.match(form,/&lt;guest&gt;/);assert.doesNotMatch(form,/name="author"/);assert.match(card,/<span class="discussionAvatarSlot"><i class="framedAvatar" data-ring="2">/);assert.match(form,/<span class="discussionAvatarSlot"><i class="framedAvatar" data-ring="0">/);assert.match(card,/\d{2}:\d{2}/);assert.match(form,/maxlength="1000"/);assert.match(form,/&lt;script&gt;draft&lt;\/script&gt;/);assert.match(form,/name="spoiler" type="checkbox" checked/);assert.match(form,/type="submit"/);assert.match(form,/<textarea[\s\S]*?<\/textarea>\s*<div class="discussionInputMeta">[\s\S]*?<\/div><\/div>\s*<div class="discussionComposeFoot">[\s\S]*?name="spoiler"[\s\S]*?type="submit"/);assert.match(form,/Опубликовать/);assert.doesNotMatch(form,/<script>/);
 assert.match(api.discussionComposerMarkup({kind:'comment',reply:true,editing:false,row,author:'A',portrait:0}),/data-cancel-post/);
+assert.match(api.discussionComposerMarkup({kind:'comment',reply:true,row,author:'A',portrait:0}),/name="spoiler" type="checkbox" checked disabled/);
+assert.match(api.discussionComposerMarkup({kind:'comment',reply:true,row,author:'A',portrait:0,draft:{body:'ответ',spoiler:false}}),/checked disabled/);
+assert.match(card,/data-post-action="report"/);
+assert.match(card,/discussionReportSlot" hidden/);
+assert.doesNotMatch(api.publication({...row,mine:true}),/data-post-action="report"/);
+assert.doesNotMatch(api.publication({...row,visible:false}),/data-post-action="report"/);
+assert.match(api.publication({...row,reported:1}),/data-post-action="report" disabled/);
+assert.equal((api.discussionReportMarkup().match(/type="radio"/g)||[]).length,4);
+assert.match(api.discussionReportMarkup(),/data-post-action="cancel-report"/);
+assert.equal(api.commentModerationPanel({comments:[row],commentReports:[row]}),'','editor not permitted to see moderation');
+assert.match(src,/rpc\('comment.report',\{id:row.id,edited:row.edited\|\|0,reason\}/);
+assert.match(css,/discussionReportSlot\[hidden\]\{display:none\}/);
+assert.match(css,/@media\(max-width:420px\)\{\.discussionReportForm/);
+
 assert.match(api.discussionState('comment','empty'),/Пока нет комментариев/);assert.match(api.discussionState('review','error'),/data-post-retry/);
 assert.match(src,/saveDraft\(\)/);assert.match(src,/loadedCount\+=result.length/);
-api.guest();assert.doesNotMatch(api.publication(row),/data-post-action="reply"/);assert.match(api.publication(row),/disabled/);
+api.guest();assert.doesNotMatch(api.publication(row),/data-post-action="reply"/);assert.doesNotMatch(api.publication(row),/data-post-action="report"/);assert.match(api.publication(row),/disabled/);
 assert.match(api.discussionComposerMarkup({kind:'comment',author:'neMOY',portrait:0,frame:8}),/discussionAvatarSlot"><i class="framedAvatar" data-ring="8">/);
 assert.match(css,/discussionAvatarSlot:has\(>\.framedAvatar\[data-premium\],>\.framedAvatar>\.avatarMotion\)\{--discussion-slot:68px\}/);
 assert.match(css,/--discussion-slot:60px/);
 assert.match(css,/discussionComposeHead\{display:flex;align-items:center;gap:11px/);
 assert.doesNotMatch(css,/discussionComposeHead\{grid-template-columns:32px/);
+api.owner();const moderation=api.commentModerationPanel({comments:[{...row,visible:false}],commentReports:[{...row,reportCount:2,reasons:'spoiler,spam',actorKey:'test_actor'}]});
+assert.match(moderation,/Жалобы · 1 записей/);assert.match(moderation,/Причину|Жалоба не скрывает/);
+assert.match(moderation,/Тестовый актёр/);assert.match(moderation,/Спойлер без предупреждения · Спам или реклама/);
+assert.match(moderation,/data-comment-dismiss="1"/);assert.match(moderation,/data-approve="1"/);assert.match(moderation,/discussionSpoiler/);assert.doesNotMatch(moderation,/<script>|<img onerror=/);
+assert.match(api.commentModerationPanel({commentReports:[{...row,spoiler:false,reportCount:1,reasons:'other'}]}),/data-comment-spoiler="1"/);
+assert.match(api.publication(row),/data-post-action="remove"/,'owner can moderate others');
+
 console.log('OK: framed avatar slots reserve room for premium overlays on desktop and mobile');
 console.log('OK: compact discussion markup, reply/edit/delete, protected spoilers, safe escaped user text, reaction state, draft and load states');

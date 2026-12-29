@@ -1,0 +1,2261 @@
+{
+  "baseCommit": "72a83a04d80269ddb871c43e15c2519bcacc1c03",
+  "note": "Existing IDs, cast names, source images, overrides, and actor public keys unchanged. Counts are regular episodes of premiere season, matching the catalog convention; specialty cuts noted. No new actor profiles are introduced; pre-existing cast aliases are indexed with an unchanged fallback Russian person key. TVmaze (CC BY-SA) identity/episode data and official publisher sources.",
+  "license": "https://www.tvmaze.com/api",
+  "episodeCorrections": [
+    {
+      "id": 17,
+      "title": "I Can Hear Your Voice",
+      "year": 2013,
+      "imdb": "tt3141190",
+      "countBefore": 0,
+      "season": 1,
+      "countAfter": 18,
+      "source": "TVmaze (regular numbered episodes; original first season)",
+      "tvmazeId": 15495,
+      "sourceUrl": "https://www.tvmaze.com/shows/15495/i-hear-your-voice/episodes",
+      "apiUrl": "https://api.tvmaze.com/shows/15495/episodes",
+      "seasonCounts": {
+        "1": 18
+      },
+      "seasonFirstAirDate": "2013-06-05",
+      "seasonLastAirDate": "2013-08-01",
+      "excludedSpecialsAndLaterSeasons": true
+    },
+    {
+      "id": 49,
+      "title": "Alice in Borderland",
+      "year": 2020,
+      "imdb": "tt10795658",
+      "countBefore": 0,
+      "season": 1,
+      "countAfter": 8,
+      "source": "TVmaze (regular numbered episodes; original first season)",
+      "tvmazeId": 50036,
+      "sourceUrl": "https://www.tvmaze.com/shows/50036/alice-in-borderland/episodes",
+      "apiUrl": "https://api.tvmaze.com/shows/50036/episodes",
+      "seasonCounts": {
+        "1": 8,
+        "2": 8,
+        "3": 6
+      },
+      "seasonFirstAirDate": "2020-12-10",
+      "seasonLastAirDate": "2020-12-10",
+      "excludedSpecialsAndLaterSeasons": true,
+      "sources": [
+        "https://about.netflix.com/en/news/14-new-cast-members-introduced-for-netflixs-japanese-original-series-alice-in-borderland"
+      ]
+    },
+    {
+      "id": 50,
+      "title": "Silent",
+      "year": 2022,
+      "imdb": "tt23328252",
+      "countBefore": 0,
+      "season": 1,
+      "countAfter": 11,
+      "source": "TVmaze (regular numbered episodes; original first season)",
+      "tvmazeId": 64569,
+      "sourceUrl": "https://www.tvmaze.com/shows/64569/silent/episodes",
+      "apiUrl": "https://api.tvmaze.com/shows/64569/episodes",
+      "seasonCounts": {
+        "1": 11
+      },
+      "seasonFirstAirDate": "2022-10-06",
+      "seasonLastAirDate": "2022-12-22",
+      "excludedSpecialsAndLaterSeasons": true
+    },
+    {
+      "id": 51,
+      "title": "The Full-Time Wife Escapist",
+      "year": 2016,
+      "imdb": "tt5917100",
+      "countBefore": 0,
+      "season": 1,
+      "countAfter": 11,
+      "source": "TVmaze (regular numbered episodes; original first season)",
+      "tvmazeId": 19817,
+      "sourceUrl": "https://www.tvmaze.com/shows/19817/nigeru-wa-haji-daga-yakunitatsu/episodes",
+      "apiUrl": "https://api.tvmaze.com/shows/19817/episodes",
+      "seasonCounts": {
+        "1": 11
+      },
+      "seasonFirstAirDate": "2016-10-11",
+      "seasonLastAirDate": "2016-12-20",
+      "excludedSpecialsAndLaterSeasons": true
+    },
+    {
+      "id": 52,
+      "title": "Midnight Diner",
+      "year": 2009,
+      "imdb": "tt1882928",
+      "countBefore": 0,
+      "season": 1,
+      "countAfter": 10,
+      "source": "TVmaze (regular numbered episodes; original first season)",
+      "tvmazeId": 37376,
+      "sourceUrl": "https://www.tvmaze.com/shows/37376/midnight-diner/episodes",
+      "apiUrl": "https://api.tvmaze.com/shows/37376/episodes",
+      "seasonCounts": {
+        "1": 10,
+        "2": 10,
+        "3": 10
+      },
+      "seasonFirstAirDate": "2009-10-09",
+      "seasonLastAirDate": "2009-12-11",
+      "excludedSpecialsAndLaterSeasons": true
+    },
+    {
+      "id": 53,
+      "title": "Good Morning Call",
+      "year": 2016,
+      "imdb": "tt5520732",
+      "countBefore": 0,
+      "season": 1,
+      "countAfter": 17,
+      "source": "TVmaze (regular numbered episodes; original first season)",
+      "tvmazeId": 19444,
+      "sourceUrl": "https://www.tvmaze.com/shows/19444/good-morning-call/episodes",
+      "apiUrl": "https://api.tvmaze.com/shows/19444/episodes",
+      "seasonCounts": {
+        "1": 17,
+        "2": 10
+      },
+      "seasonFirstAirDate": "2016-02-12",
+      "seasonLastAirDate": "2016-06-10",
+      "excludedSpecialsAndLaterSeasons": true
+    },
+    {
+      "id": 54,
+      "title": "1 Litre of Tears",
+      "year": 2005,
+      "imdb": "tt1370332",
+      "countBefore": 0,
+      "season": 1,
+      "countAfter": 11,
+      "source": "TVmaze (regular numbered episodes; original first season)",
+      "tvmazeId": 6414,
+      "sourceUrl": "https://www.tvmaze.com/shows/6414/1-litre-no-namida/episodes",
+      "apiUrl": "https://api.tvmaze.com/shows/6414/episodes",
+      "seasonCounts": {
+        "1": 11
+      },
+      "seasonFirstAirDate": "2005-10-11",
+      "seasonLastAirDate": "2005-12-20",
+      "excludedSpecialsAndLaterSeasons": true
+    },
+    {
+      "id": 55,
+      "title": "F4 Thailand: Boys Over Flowers",
+      "year": 2021,
+      "imdb": "tt13660288",
+      "countBefore": 0,
+      "season": 1,
+      "countAfter": 16,
+      "source": "TVmaze (regular numbered episodes; original first season)",
+      "tvmazeId": 52218,
+      "sourceUrl": "https://www.tvmaze.com/shows/52218/f4-thailand-boys-over-flowers/episodes",
+      "apiUrl": "https://api.tvmaze.com/shows/52218/episodes",
+      "seasonCounts": {
+        "1": 16
+      },
+      "seasonFirstAirDate": "2021-12-18",
+      "seasonLastAirDate": "2022-04-09",
+      "excludedSpecialsAndLaterSeasons": true,
+      "sources": [
+        "https://www.gmm-tv.com/contents/episode/ZMvGQ/?fbrefresh=CAN_BE_ANYTHING&v=8OnpJ"
+      ]
+    },
+    {
+      "id": 56,
+      "title": "Girl from Nowhere",
+      "year": 2018,
+      "imdb": "tt8824648",
+      "countBefore": 0,
+      "season": 1,
+      "countAfter": 13,
+      "source": "TVmaze (regular numbered episodes; original first season)",
+      "tvmazeId": 39998,
+      "sourceUrl": "https://www.tvmaze.com/shows/39998/girl-from-nowhere/episodes",
+      "apiUrl": "https://api.tvmaze.com/shows/39998/episodes",
+      "seasonCounts": {
+        "1": 13,
+        "2": 8
+      },
+      "seasonFirstAirDate": "2018-08-08",
+      "seasonLastAirDate": "2018-10-31",
+      "excludedSpecialsAndLaterSeasons": true
+    },
+    {
+      "id": 57,
+      "title": "Bad Buddy",
+      "year": 2021,
+      "imdb": "tt13660938",
+      "countBefore": 0,
+      "season": 1,
+      "countAfter": 12,
+      "source": "TVmaze (regular numbered episodes; original first season)",
+      "tvmazeId": 52237,
+      "sourceUrl": "https://www.tvmaze.com/shows/52237/bad-buddy/episodes",
+      "apiUrl": "https://api.tvmaze.com/shows/52237/episodes",
+      "seasonCounts": {
+        "1": 12
+      },
+      "seasonFirstAirDate": "2021-10-29",
+      "seasonLastAirDate": "2022-01-21",
+      "excludedSpecialsAndLaterSeasons": true
+    },
+    {
+      "id": 58,
+      "title": "I Told Sunset About You",
+      "year": 2020,
+      "imdb": "tt13368804",
+      "countBefore": 0,
+      "season": 1,
+      "countAfter": 5,
+      "source": "TVmaze (regular numbered episodes; original first season)",
+      "tvmazeId": 46406,
+      "sourceUrl": "https://www.tvmaze.com/shows/46406/i-told-sunset-about-you/episodes",
+      "apiUrl": "https://api.tvmaze.com/shows/46406/episodes",
+      "seasonCounts": {
+        "1": 5,
+        "2": 5
+      },
+      "seasonFirstAirDate": "2020-10-22",
+      "seasonLastAirDate": "2020-11-19",
+      "excludedSpecialsAndLaterSeasons": true
+    },
+    {
+      "id": 59,
+      "title": "Someday or One Day",
+      "year": 2019,
+      "imdb": "tt11262762",
+      "countBefore": 0,
+      "season": 1,
+      "countAfter": 13,
+      "source": "TVmaze (regular numbered episodes; original first season)",
+      "tvmazeId": 45449,
+      "sourceUrl": "https://www.tvmaze.com/shows/45449/someday-or-one-day/episodes",
+      "apiUrl": "https://api.tvmaze.com/shows/45449/episodes",
+      "seasonCounts": {
+        "1": 13
+      },
+      "seasonFirstAirDate": "2019-11-17",
+      "seasonLastAirDate": "2020-02-16",
+      "excludedSpecialsAndLaterSeasons": true,
+      "sources": [
+        "https://www.yoosonn.com.tw/CMS/someday-or-one-day-2019"
+      ]
+    },
+    {
+      "id": 60,
+      "title": "The Victims’ Game",
+      "year": 2020,
+      "imdb": "tt12079212",
+      "countBefore": 0,
+      "season": 1,
+      "countAfter": 8,
+      "source": "TVmaze (regular numbered episodes; original first season)",
+      "tvmazeId": 46342,
+      "sourceUrl": "https://www.tvmaze.com/shows/46342/the-victims-game/episodes",
+      "apiUrl": "https://api.tvmaze.com/shows/46342/episodes",
+      "seasonCounts": {
+        "1": 8,
+        "2": 8
+      },
+      "seasonFirstAirDate": "2020-04-30",
+      "seasonLastAirDate": "2020-04-30",
+      "excludedSpecialsAndLaterSeasons": true,
+      "sources": [
+        "https://about.netflix.com/en/news/exclusive-chinese-series-the-victims-game-debuts-worldwide-today"
+      ]
+    },
+    {
+      "id": 61,
+      "title": "My Love from the Star",
+      "year": 2013,
+      "imdb": "tt3469052",
+      "countBefore": 0,
+      "season": 1,
+      "countAfter": 21,
+      "source": "TVmaze (regular numbered episodes; original first season)",
+      "tvmazeId": 3704,
+      "sourceUrl": "https://www.tvmaze.com/shows/3704/my-love-from-the-star/episodes",
+      "apiUrl": "https://api.tvmaze.com/shows/3704/episodes",
+      "seasonCounts": {
+        "1": 21
+      },
+      "seasonFirstAirDate": "2013-12-18",
+      "seasonLastAirDate": "2014-02-27",
+      "excludedSpecialsAndLaterSeasons": true
+    },
+    {
+      "id": 64,
+      "title": "Healer",
+      "year": 2014,
+      "imdb": "tt4284216",
+      "countBefore": 0,
+      "season": 1,
+      "countAfter": 20,
+      "source": "TVmaze (regular numbered episodes; original first season)",
+      "tvmazeId": 3350,
+      "sourceUrl": "https://www.tvmaze.com/shows/3350/healer/episodes",
+      "apiUrl": "https://api.tvmaze.com/shows/3350/episodes",
+      "seasonCounts": {
+        "1": 20
+      },
+      "seasonFirstAirDate": "2014-12-08",
+      "seasonLastAirDate": "2015-02-10",
+      "excludedSpecialsAndLaterSeasons": true
+    },
+    {
+      "id": 65,
+      "title": "Pinocchio",
+      "year": 2014,
+      "imdb": "tt4201628",
+      "countBefore": 0,
+      "season": 1,
+      "countAfter": 20,
+      "source": "TVmaze (regular numbered episodes; original first season)",
+      "tvmazeId": 3446,
+      "sourceUrl": "https://www.tvmaze.com/shows/3446/pinocchio/episodes",
+      "apiUrl": "https://api.tvmaze.com/shows/3446/episodes",
+      "seasonCounts": {
+        "1": 20
+      },
+      "seasonFirstAirDate": "2014-11-12",
+      "seasonLastAirDate": "2015-01-15",
+      "excludedSpecialsAndLaterSeasons": true
+    },
+    {
+      "id": 80,
+      "title": "Jewel in the Palace",
+      "year": 2003,
+      "imdb": "tt0409546",
+      "countBefore": 0,
+      "season": 1,
+      "countAfter": 54,
+      "source": "TVmaze (regular numbered episodes; original first season)",
+      "tvmazeId": 12432,
+      "sourceUrl": "https://www.tvmaze.com/shows/12432/jewel-in-the-palace/episodes",
+      "apiUrl": "https://api.tvmaze.com/shows/12432/episodes",
+      "seasonCounts": {
+        "1": 54
+      },
+      "seasonFirstAirDate": "2003-09-15",
+      "seasonLastAirDate": "2004-03-23",
+      "excludedSpecialsAndLaterSeasons": true
+    },
+    {
+      "id": 84,
+      "title": "Good Doctor",
+      "year": 2013,
+      "imdb": "tt3184708",
+      "countBefore": 0,
+      "season": 1,
+      "countAfter": 20,
+      "source": "TVmaze (regular numbered episodes; original first season)",
+      "tvmazeId": 14931,
+      "sourceUrl": "https://www.tvmaze.com/shows/14931/good-doctor/episodes",
+      "apiUrl": "https://api.tvmaze.com/shows/14931/episodes",
+      "seasonCounts": {
+        "1": 20
+      },
+      "seasonFirstAirDate": "2013-08-05",
+      "seasonLastAirDate": "2013-10-08",
+      "excludedSpecialsAndLaterSeasons": true
+    },
+    {
+      "id": 87,
+      "title": "Misaeng: Incomplete Life",
+      "year": 2014,
+      "imdb": "tt4240730",
+      "countBefore": 0,
+      "season": 1,
+      "countAfter": 20,
+      "source": "Studio Dragon / tvN",
+      "sourceUrl": "https://www.studiodragon.net/ko/works/portfolio/%EB%AF%B8%EC%83%9D/",
+      "sources": [
+        "https://tvn.cjenm.com/ko/misaeng/",
+        "https://www.tving.com/contents/E000734054"
+      ]
+    },
+    {
+      "id": 90,
+      "title": "Reply 1997",
+      "year": 2012,
+      "imdb": "tt2782216",
+      "countBefore": 0,
+      "season": 1,
+      "countAfter": 16,
+      "source": "TVmaze (regular numbered episodes; original first season)",
+      "tvmazeId": 7266,
+      "sourceUrl": "https://www.tvmaze.com/shows/7266/answer-me-1997/episodes",
+      "apiUrl": "https://api.tvmaze.com/shows/7266/episodes",
+      "seasonCounts": {
+        "1": 16
+      },
+      "seasonFirstAirDate": "2012-07-24",
+      "seasonLastAirDate": "2012-09-18",
+      "excludedSpecialsAndLaterSeasons": true
+    },
+    {
+      "id": 141,
+      "title": "Hana Yori Dango",
+      "year": 2005,
+      "imdb": "tt0489597",
+      "countBefore": 0,
+      "season": 1,
+      "countAfter": 9,
+      "source": "TVmaze (regular numbered episodes; original first season)",
+      "tvmazeId": 6423,
+      "sourceUrl": "https://www.tvmaze.com/shows/6423/hana-yori-dango/episodes",
+      "apiUrl": "https://api.tvmaze.com/shows/6423/episodes",
+      "seasonCounts": {
+        "1": 9,
+        "2": 11
+      },
+      "seasonFirstAirDate": "2005-10-21",
+      "seasonLastAirDate": "2005-12-16",
+      "excludedSpecialsAndLaterSeasons": true
+    },
+    {
+      "id": 142,
+      "title": "Nodame Cantabile",
+      "year": 2006,
+      "imdb": "tt0965546",
+      "countBefore": 0,
+      "season": 1,
+      "countAfter": 11,
+      "source": "TVmaze (regular numbered episodes; original first season)",
+      "tvmazeId": 6898,
+      "sourceUrl": "https://www.tvmaze.com/shows/6898/nodame-cantabile/episodes",
+      "apiUrl": "https://api.tvmaze.com/shows/6898/episodes",
+      "seasonCounts": {
+        "1": 11
+      },
+      "seasonFirstAirDate": "2006-10-16",
+      "seasonLastAirDate": "2006-12-25",
+      "excludedSpecialsAndLaterSeasons": true
+    },
+    {
+      "id": 143,
+      "title": "From Me to You: Kimi ni Todoke",
+      "year": 2023,
+      "imdb": "tt22001792",
+      "countBefore": 0,
+      "season": 1,
+      "countAfter": 12,
+      "source": "TVmaze (regular numbered episodes; original first season)",
+      "tvmazeId": 63983,
+      "sourceUrl": "https://www.tvmaze.com/shows/63983/kimi-ni-todoke/episodes",
+      "apiUrl": "https://api.tvmaze.com/shows/63983/episodes",
+      "seasonCounts": {
+        "1": 12
+      },
+      "seasonFirstAirDate": "2023-03-30",
+      "seasonLastAirDate": "2023-03-30",
+      "excludedSpecialsAndLaterSeasons": true
+    },
+    {
+      "id": 144,
+      "title": "Orange Days",
+      "year": 2004,
+      "imdb": "tt0431557",
+      "countBefore": 0,
+      "season": 1,
+      "countAfter": 11,
+      "source": "TVmaze (regular numbered episodes; original first season)",
+      "tvmazeId": 2774,
+      "sourceUrl": "https://www.tvmaze.com/shows/2774/orange-days/episodes",
+      "apiUrl": "https://api.tvmaze.com/shows/2774/episodes",
+      "seasonCounts": {
+        "1": 11
+      },
+      "seasonFirstAirDate": "2004-04-11",
+      "seasonLastAirDate": "2004-06-20",
+      "excludedSpecialsAndLaterSeasons": true,
+      "sources": [
+        "https://www.tbs.co.jp/tbs-ch/item/d1165/"
+      ]
+    },
+    {
+      "id": 145,
+      "title": "An Incurable Case of Love",
+      "year": 2020,
+      "imdb": "tt11290750",
+      "countBefore": 0,
+      "season": 1,
+      "countAfter": 10,
+      "source": "TVmaze (regular numbered episodes; original first season)",
+      "tvmazeId": 46868,
+      "sourceUrl": "https://www.tvmaze.com/shows/46868/koi-wa-tsuzuku-yo-dokomademo/episodes",
+      "apiUrl": "https://api.tvmaze.com/shows/46868/episodes",
+      "seasonCounts": {
+        "1": 10
+      },
+      "seasonFirstAirDate": "2020-01-14",
+      "seasonLastAirDate": "2020-03-17",
+      "excludedSpecialsAndLaterSeasons": true
+    },
+    {
+      "id": 146,
+      "title": "Unnatural",
+      "year": 2018,
+      "imdb": "tt7521882",
+      "countBefore": 0,
+      "season": 1,
+      "countAfter": 10,
+      "source": "TVmaze (regular numbered episodes; original first season)",
+      "tvmazeId": 35148,
+      "sourceUrl": "https://www.tvmaze.com/shows/35148/unnatural/episodes",
+      "apiUrl": "https://api.tvmaze.com/shows/35148/episodes",
+      "seasonCounts": {
+        "1": 10
+      },
+      "seasonFirstAirDate": "2018-01-12",
+      "seasonLastAirDate": "2018-03-16",
+      "excludedSpecialsAndLaterSeasons": true
+    },
+    {
+      "id": 147,
+      "title": "MIU404",
+      "year": 2020,
+      "imdb": "tt13068006",
+      "countBefore": 0,
+      "season": 1,
+      "countAfter": 11,
+      "source": "TBS",
+      "sourceUrl": "https://www.tbs.co.jp/tbs-ch/item/d3161/",
+      "sources": [
+        "https://shopping.tbs.co.jp/tbs/product/P0097858"
+      ]
+    },
+    {
+      "id": 148,
+      "title": "Erased",
+      "year": 2017,
+      "imdb": "tt7573686",
+      "countBefore": 0,
+      "season": 1,
+      "countAfter": 12,
+      "source": "TVmaze (regular numbered episodes; original first season)",
+      "tvmazeId": 34006,
+      "sourceUrl": "https://www.tvmaze.com/shows/34006/boku-dake-ga-inai-machi/episodes",
+      "apiUrl": "https://api.tvmaze.com/shows/34006/episodes",
+      "seasonCounts": {
+        "1": 12
+      },
+      "seasonFirstAirDate": "2017-12-15",
+      "seasonLastAirDate": "2017-12-15",
+      "excludedSpecialsAndLaterSeasons": true
+    },
+    {
+      "id": 149,
+      "title": "Brush Up Life",
+      "year": 2023,
+      "imdb": "tt26134148",
+      "countBefore": 0,
+      "season": 1,
+      "countAfter": 10,
+      "source": "TVmaze (regular numbered episodes; original first season)",
+      "tvmazeId": 67489,
+      "sourceUrl": "https://www.tvmaze.com/shows/67489/brush-up-life/episodes",
+      "apiUrl": "https://api.tvmaze.com/shows/67489/episodes",
+      "seasonCounts": {
+        "1": 10
+      },
+      "seasonFirstAirDate": "2023-01-08",
+      "seasonLastAirDate": "2023-03-12",
+      "excludedSpecialsAndLaterSeasons": true,
+      "sources": [
+        "https://www.ntv.co.jp/brushup-life/articles/3236p2ih423rijoea2bf.html"
+      ]
+    },
+    {
+      "id": 150,
+      "title": "Gannibal",
+      "year": 2022,
+      "imdb": "tt22187798",
+      "countBefore": 0,
+      "season": 1,
+      "countAfter": 7,
+      "source": "TVmaze (regular numbered episodes; original first season)",
+      "tvmazeId": 65571,
+      "sourceUrl": "https://www.tvmaze.com/shows/65571/gannibal/episodes",
+      "apiUrl": "https://api.tvmaze.com/shows/65571/episodes",
+      "seasonCounts": {
+        "1": 7,
+        "2": 8
+      },
+      "seasonFirstAirDate": "2022-12-28",
+      "seasonLastAirDate": "2023-02-01",
+      "excludedSpecialsAndLaterSeasons": true
+    },
+    {
+      "id": 151,
+      "title": "2gether: The Series",
+      "year": 2020,
+      "imdb": "tt12048276",
+      "countBefore": 0,
+      "season": 1,
+      "countAfter": 13,
+      "source": "TVmaze (regular numbered episodes; original first season)",
+      "tvmazeId": 44467,
+      "sourceUrl": "https://www.tvmaze.com/shows/44467/2gether-the-series/episodes",
+      "apiUrl": "https://api.tvmaze.com/shows/44467/episodes",
+      "seasonCounts": {
+        "1": 13,
+        "2": 5
+      },
+      "seasonFirstAirDate": "2020-02-21",
+      "seasonLastAirDate": "2020-05-15",
+      "excludedSpecialsAndLaterSeasons": true
+    },
+    {
+      "id": 152,
+      "title": "KinnPorsche",
+      "year": 2022,
+      "imdb": "tt19370256",
+      "countBefore": 0,
+      "season": 1,
+      "countAfter": 14,
+      "source": "TVmaze (regular numbered episodes; original first season)",
+      "tvmazeId": 54158,
+      "sourceUrl": "https://www.tvmaze.com/shows/54158/kinnporsche/episodes",
+      "apiUrl": "https://api.tvmaze.com/shows/54158/episodes",
+      "seasonCounts": {
+        "1": 14
+      },
+      "seasonFirstAirDate": "2022-04-02",
+      "seasonLastAirDate": "2022-07-09",
+      "excludedSpecialsAndLaterSeasons": true
+    },
+    {
+      "id": 153,
+      "title": "SOTUS",
+      "year": 2016,
+      "imdb": "tt6428698",
+      "countBefore": 0,
+      "season": 1,
+      "countAfter": 15,
+      "source": "TVmaze (regular numbered episodes; original first season)",
+      "tvmazeId": 20643,
+      "sourceUrl": "https://www.tvmaze.com/shows/20643/sotus-the-series/episodes",
+      "apiUrl": "https://api.tvmaze.com/shows/20643/episodes",
+      "seasonCounts": {
+        "1": 15,
+        "2": 13
+      },
+      "seasonFirstAirDate": "2016-08-20",
+      "seasonLastAirDate": "2017-01-07",
+      "excludedSpecialsAndLaterSeasons": true
+    },
+    {
+      "id": 154,
+      "title": "The Gifted",
+      "year": 2018,
+      "imdb": "tt9136312",
+      "countBefore": 0,
+      "season": 1,
+      "countAfter": 13,
+      "source": "TVmaze (regular numbered episodes; original first season)",
+      "tvmazeId": 39022,
+      "sourceUrl": "https://www.tvmaze.com/shows/39022/the-gifted/episodes",
+      "apiUrl": "https://api.tvmaze.com/shows/39022/episodes",
+      "seasonCounts": {
+        "1": 13,
+        "2": 13
+      },
+      "seasonFirstAirDate": "2018-08-05",
+      "seasonLastAirDate": "2018-11-04",
+      "excludedSpecialsAndLaterSeasons": true
+    },
+    {
+      "id": 155,
+      "title": "A Tale of Thousand Stars",
+      "year": 2021,
+      "imdb": "tt13660780",
+      "countBefore": 0,
+      "season": 1,
+      "countAfter": 10,
+      "source": "TVmaze (regular numbered episodes; original first season)",
+      "tvmazeId": 44470,
+      "sourceUrl": "https://www.tvmaze.com/shows/44470/a-tale-of-thousand-stars/episodes",
+      "apiUrl": "https://api.tvmaze.com/shows/44470/episodes",
+      "seasonCounts": {
+        "1": 10
+      },
+      "seasonFirstAirDate": "2021-01-29",
+      "seasonLastAirDate": "2021-04-02",
+      "excludedSpecialsAndLaterSeasons": true
+    },
+    {
+      "id": 156,
+      "title": "It Started with a Kiss",
+      "year": 2005,
+      "imdb": "tt1293316",
+      "countBefore": 0,
+      "season": 1,
+      "countAfter": 20,
+      "source": "TVmaze (regular numbered episodes; original first season)",
+      "tvmazeId": 16104,
+      "sourceUrl": "https://www.tvmaze.com/shows/16104/it-started-with-a-kiss/episodes",
+      "apiUrl": "https://api.tvmaze.com/shows/16104/episodes",
+      "seasonCounts": {
+        "1": 20,
+        "2": 20
+      },
+      "seasonFirstAirDate": "2005-09-25",
+      "seasonLastAirDate": "2006-02-12",
+      "excludedSpecialsAndLaterSeasons": true
+    },
+    {
+      "id": 157,
+      "title": "Meteor Garden",
+      "year": 2001,
+      "imdb": "tt0885981",
+      "countBefore": 0,
+      "season": 1,
+      "countAfter": 19,
+      "source": "Original production count, producer Angie Chai interview and original series academic study",
+      "sourceUrl": "https://www.mirrormedia.mg/story/20180521insight001",
+      "sources": [
+        "https://c030.wzu.edu.tw/datas/upload/files/2020%E5%B9%B4%E5%BA%A6%E5%B0%88%E9%A1%8C/UA2020%E5%B0%88%E9%A1%8C%E8%A3%BD%E4%BD%9C/109GP_1106209023_%E5%BB%96%E9%9F%8B%E5%A9%B7.pdf#page=24",
+        "https://www.tvmaze.com/shows/11787/meteor-garden/episodes"
+      ],
+      "tvmazeId": 11787,
+      "note": "19 original CTS broadcast episodes; TVmaze lists an alternative 27-episode cut. Other later variants excluded."
+    },
+    {
+      "id": 158,
+      "title": "Fated to Love You",
+      "year": 2008,
+      "imdb": "tt1483930",
+      "countBefore": 0,
+      "season": 1,
+      "countAfter": 24,
+      "source": "TVmaze (regular numbered episodes; original first season)",
+      "tvmazeId": 13048,
+      "sourceUrl": "https://www.tvmaze.com/shows/13048/fated-to-love-you/episodes",
+      "apiUrl": "https://api.tvmaze.com/shows/13048/episodes",
+      "seasonCounts": {
+        "1": 24
+      },
+      "seasonFirstAirDate": "2008-03-16",
+      "seasonLastAirDate": "2008-08-24",
+      "excludedSpecialsAndLaterSeasons": true
+    },
+    {
+      "id": 159,
+      "title": "Light the Night",
+      "year": 2021,
+      "imdb": "tt15808044",
+      "countBefore": 0,
+      "season": 1,
+      "countAfter": 8,
+      "source": "TVmaze (regular numbered episodes; original first season)",
+      "tvmazeId": 59171,
+      "sourceUrl": "https://www.tvmaze.com/shows/59171/light-the-night/episodes",
+      "apiUrl": "https://api.tvmaze.com/shows/59171/episodes",
+      "seasonCounts": {
+        "1": 8,
+        "2": 8,
+        "3": 8
+      },
+      "seasonFirstAirDate": "2021-11-26",
+      "seasonLastAirDate": "2021-11-26",
+      "excludedSpecialsAndLaterSeasons": true
+    },
+    {
+      "id": 160,
+      "title": "Wave Makers",
+      "year": 2023,
+      "imdb": "tt26687035",
+      "countBefore": 0,
+      "season": 1,
+      "countAfter": 8,
+      "source": "TVmaze (regular numbered episodes; original first season)",
+      "tvmazeId": 68318,
+      "sourceUrl": "https://www.tvmaze.com/shows/68318/wave-makers/episodes",
+      "apiUrl": "https://api.tvmaze.com/shows/68318/episodes",
+      "seasonCounts": {
+        "1": 8
+      },
+      "seasonFirstAirDate": "2023-04-28",
+      "seasonLastAirDate": "2023-04-28",
+      "excludedSpecialsAndLaterSeasons": true,
+      "sources": [
+        "https://www.netflix.com/title/81655481"
+      ]
+    }
+  ],
+  "actorCorrections": [
+    {
+      "name": "Апо Наттавин",
+      "personKey": "Апо Наттавин",
+      "credits": [
+        152
+      ],
+      "row": [
+        "Nattawin Wattanagitiphat",
+        "",
+        "",
+        "1994-02-24",
+        "",
+        ""
+      ],
+      "sources": [
+        "https://www.tvmaze.com/people/308518/nattawin-wattanagitiphat",
+        "https://www.tvmaze.com/shows/54158/kinnporsche/cast"
+      ],
+      "verifiedCast": [
+        {
+          "externalPersonId": 308518,
+          "titleId": 152,
+          "role": "Porsche"
+        }
+      ]
+    },
+    {
+      "name": "Арата Иура",
+      "personKey": "Арата Иура",
+      "credits": [
+        146
+      ],
+      "row": [
+        "Arata Iura",
+        "",
+        "",
+        "1974-09-15",
+        "",
+        ""
+      ],
+      "sources": [
+        "https://www.tvmaze.com/people/128025/arata-iura",
+        "https://www.tvmaze.com/shows/35148/unnatural/cast"
+      ],
+      "verifiedCast": [
+        {
+          "externalPersonId": 128025,
+          "titleId": 146,
+          "role": "Kai Nakado"
+        }
+      ]
+    },
+    {
+      "name": "Барби Сюй",
+      "personKey": "Барби Сюй",
+      "credits": [
+        157
+      ],
+      "row": [
+        "Barbie Hsu",
+        "",
+        "",
+        "1976-10-06",
+        "",
+        ""
+      ],
+      "sources": [
+        "https://www.tvmaze.com/people/112915/barbie-hsu",
+        "https://www.tvmaze.com/shows/11787/meteor-garden/cast"
+      ],
+      "verifiedCast": [
+        {
+          "externalPersonId": 112915,
+          "titleId": 157,
+          "role": "Shan Cai"
+        }
+      ]
+    },
+    {
+      "name": "Биллкин",
+      "personKey": "Биллкин",
+      "credits": [
+        58
+      ],
+      "row": [
+        "Putthipong Assaratanakul",
+        "",
+        "",
+        "1999-10-08",
+        "",
+        ""
+      ],
+      "sources": [
+        "https://www.tvmaze.com/people/258912/putthipong-assaratanakul",
+        "https://www.tvmaze.com/shows/46406/i-told-sunset-about-you/cast"
+      ],
+      "verifiedCast": [
+        {
+          "externalPersonId": 258912,
+          "titleId": 58,
+          "role": "Teh"
+        }
+      ]
+    },
+    {
+      "name": "Брайт Вачиравит",
+      "personKey": "Брайт Вачиравит",
+      "credits": [
+        55,
+        151
+      ],
+      "row": [
+        "Vachirawit Chivaaree",
+        "",
+        "",
+        "1997-12-27",
+        "",
+        ""
+      ],
+      "sources": [
+        "https://www.tvmaze.com/people/249089/vachirawit-chivaaree",
+        "https://www.tvmaze.com/shows/52218/f4-thailand-boys-over-flowers/cast",
+        "https://www.tvmaze.com/shows/44467/2gether-the-series/cast"
+      ],
+      "verifiedCast": [
+        {
+          "externalPersonId": 249089,
+          "titleId": 55,
+          "role": "Thyme"
+        },
+        {
+          "externalPersonId": 249089,
+          "titleId": 151,
+          "role": "Sarawat"
+        }
+      ]
+    },
+    {
+      "name": "Ван Цзин",
+      "personKey": "Ван Цзин",
+      "credits": [
+        160
+      ],
+      "row": [
+        "Gingle Wang",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "sources": [
+        "https://www.netflix.com/title/81655481"
+      ],
+      "verifiedCast": [],
+      "officialCreditTitleId": 160
+    },
+    {
+      "name": "Вин Метавин",
+      "personKey": "Вин Метавин",
+      "credits": [
+        151
+      ],
+      "row": [
+        "Metawin Opas-iamkajorn",
+        "",
+        "",
+        "1999-02-21",
+        "",
+        ""
+      ],
+      "sources": [
+        "https://www.tvmaze.com/people/249090/metawin-opas-iamkajorn",
+        "https://www.tvmaze.com/shows/44467/2gether-the-series/cast"
+      ],
+      "verifiedCast": [
+        {
+          "externalPersonId": 249090,
+          "titleId": 151,
+          "role": "Tine"
+        }
+      ]
+    },
+    {
+      "name": "Го Аяно",
+      "personKey": "Го Аяно",
+      "credits": [
+        147
+      ],
+      "row": [
+        "Go Ayano",
+        "",
+        "",
+        "",
+        "綾野剛",
+        ""
+      ],
+      "sources": [
+        "https://www.tbs.co.jp/MIU404_TBS/intro/"
+      ],
+      "verifiedCast": [],
+      "officialCreditTitleId": 147
+    },
+    {
+      "name": "Грег Сюй",
+      "personKey": "Грег Сюй",
+      "credits": [
+        59
+      ],
+      "row": [
+        "Greg Hsu",
+        "",
+        "",
+        "",
+        "許光漢",
+        ""
+      ],
+      "sources": [
+        "https://www.ctv.com.tw/Cms_Data/Contents/CTV4/Media/investorRelations/pdf/shareholder_investorconf108-1.pdf#page=11"
+      ],
+      "verifiedCast": [],
+      "officialCreditTitleId": 59
+    },
+    {
+      "name": "Гэн Хосино",
+      "personKey": "Гэн Хосино",
+      "credits": [
+        51,
+        147
+      ],
+      "row": [
+        "Gen Hoshino",
+        "",
+        "",
+        "1981-01-28",
+        "",
+        ""
+      ],
+      "sources": [
+        "https://www.tvmaze.com/people/89268/hoshino-gen",
+        "https://www.tvmaze.com/shows/19817/nigeru-wa-haji-daga-yakunitatsu/cast",
+        "https://www.tbs.co.jp/MIU404_TBS/intro/"
+      ],
+      "verifiedCast": [
+        {
+          "externalPersonId": 89268,
+          "titleId": 51,
+          "role": "Tsuzaki Hiramasa"
+        }
+      ]
+    },
+    {
+      "name": "Джерри Янь",
+      "personKey": "Джерри Янь",
+      "credits": [
+        157
+      ],
+      "row": [
+        "Jerry Yan",
+        "",
+        "",
+        "1977-01-01",
+        "",
+        ""
+      ],
+      "sources": [
+        "https://www.tvmaze.com/people/94976/jerry-yan",
+        "https://www.tvmaze.com/shows/11787/meteor-garden/cast"
+      ],
+      "verifiedCast": [
+        {
+          "externalPersonId": 94976,
+          "titleId": 157,
+          "role": "Daoming Si"
+        }
+      ]
+    },
+    {
+      "name": "Джо Чэн",
+      "personKey": "Джо Чэн",
+      "credits": [
+        156
+      ],
+      "row": [
+        "Joseph Cheng",
+        "",
+        "",
+        "1982-06-19",
+        "",
+        ""
+      ],
+      "sources": [
+        "https://www.tvmaze.com/people/127582/joe-cheng",
+        "https://www.tvmaze.com/shows/16104/it-started-with-a-kiss/cast"
+      ],
+      "verifiedCast": [
+        {
+          "externalPersonId": 127582,
+          "titleId": 156,
+          "role": "Zhi Shu"
+        }
+      ]
+    },
+    {
+      "name": "Джозеф Чан",
+      "personKey": "Джозеф Чан",
+      "credits": [
+        60
+      ],
+      "row": [
+        "Joseph Chang",
+        "",
+        "",
+        "1983-12-28",
+        "",
+        ""
+      ],
+      "sources": [
+        "https://www.tvmaze.com/people/216666/joseph-chang",
+        "https://www.tvmaze.com/shows/46342/the-victims-game/cast"
+      ],
+      "verifiedCast": [
+        {
+          "externalPersonId": 216666,
+          "titleId": 60,
+          "role": "Fang Yi Ren"
+        }
+      ]
+    },
+    {
+      "name": "Дзюн Мацумото",
+      "personKey": "Дзюн Мацумото",
+      "credits": [
+        141
+      ],
+      "row": [
+        "Jun Matsumoto",
+        "",
+        "",
+        "1983-08-30",
+        "",
+        ""
+      ],
+      "sources": [
+        "https://www.tvmaze.com/people/93235/jun-matsumoto",
+        "https://www.tvmaze.com/shows/6423/hana-yori-dango/cast"
+      ],
+      "verifiedCast": [
+        {
+          "externalPersonId": 93235,
+          "titleId": 141,
+          "role": "Tsukasa Doumyouji"
+        }
+      ]
+    },
+    {
+      "name": "Дзюри Уэно",
+      "personKey": "Дзюри Уэно",
+      "credits": [
+        142
+      ],
+      "row": [
+        "Juri Ueno",
+        "",
+        "",
+        "1986-05-25",
+        "",
+        ""
+      ],
+      "sources": [
+        "https://www.tvmaze.com/people/81906/juri-ueno",
+        "https://www.tvmaze.com/shows/6898/nodame-cantabile/cast"
+      ],
+      "verifiedCast": [
+        {
+          "externalPersonId": 81906,
+          "titleId": 142,
+          "role": "Megumi \"Nodame\" Noda"
+        }
+      ],
+      "knownLegacyAlias": {
+        "existing": "Ueno Juri",
+        "existingKey": "205-ueno-juri",
+        "note": "Same individual. Existing two public person keys retained intentionally to avoid changing historic ratings/comments/album/owner records; merge requires separately agreed migration."
+      }
+    },
+    {
+      "name": "Каору Кобаяси",
+      "personKey": "Каору Кобаяси",
+      "credits": [
+        52
+      ],
+      "row": [
+        "Kaoru Kobayashi",
+        "",
+        "",
+        "1951-04-09",
+        "",
+        ""
+      ],
+      "sources": [
+        "https://www.tvmaze.com/people/82240/kaoru-kobayashi",
+        "https://www.tvmaze.com/shows/37376/midnight-diner/cast"
+      ],
+      "verifiedCast": [
+        {
+          "externalPersonId": 82240,
+          "titleId": 52,
+          "role": "Master"
+        }
+      ]
+    },
+    {
+      "name": "Кахо",
+      "personKey": "Кахо",
+      "credits": [
+        149
+      ],
+      "row": [
+        "Kaho",
+        "",
+        "",
+        "",
+        "夏帆",
+        ""
+      ],
+      "sources": [
+        "https://www.ntv.co.jp/brushup-life/articles/3236p2ih423rijoea2bf.html"
+      ],
+      "verifiedCast": [],
+      "officialCreditTitleId": 149
+    },
+    {
+      "name": "Ко Сибасаки",
+      "personKey": "Ко Сибасаки",
+      "credits": [
+        144
+      ],
+      "row": [
+        "Ko Shibasaki",
+        "",
+        "",
+        "1981-08-05",
+        "",
+        ""
+      ],
+      "sources": [
+        "https://www.tvmaze.com/people/81901/kou-shibasaki",
+        "https://www.tvmaze.com/shows/2774/orange-days/cast"
+      ],
+      "verifiedCast": [
+        {
+          "externalPersonId": 81901,
+          "titleId": 144,
+          "role": "Hagio Sae"
+        }
+      ]
+    },
+    {
+      "name": "Крист Пирават",
+      "personKey": "Крист Пирават",
+      "credits": [
+        153
+      ],
+      "row": [
+        "Perawat Sangpotirat",
+        "",
+        "",
+        "1995-10-18",
+        "",
+        ""
+      ],
+      "sources": [
+        "https://www.tvmaze.com/people/143352/perawat-sangpotirat",
+        "https://www.tvmaze.com/shows/20643/sotus-the-series/cast"
+      ],
+      "verifiedCast": [
+        {
+          "externalPersonId": 143352,
+          "titleId": 153,
+          "role": "Artit"
+        }
+      ]
+    },
+    {
+      "name": "Кэнто Ямадзаки",
+      "personKey": "Кэнто Ямадзаки",
+      "credits": [
+        18,
+        49
+      ],
+      "row": [
+        "Kento Yamazaki",
+        "",
+        "",
+        "1994-09-07",
+        "",
+        ""
+      ],
+      "sources": [
+        "https://www.tvmaze.com/people/88559/kento-yamazaki",
+        "https://www.tvmaze.com/shows/50036/alice-in-borderland/cast",
+        "https://www.ntv.co.jp/english/pc/2015/03/death-note.html"
+      ],
+      "verifiedCast": [
+        {
+          "externalPersonId": 88559,
+          "titleId": 49,
+          "role": "Ryohei Arisu / Alice"
+        }
+      ]
+    },
+    {
+      "name": "Майл Пхакпхум",
+      "personKey": "Майл Пхакпхум",
+      "credits": [
+        152
+      ],
+      "row": [
+        "Phakphum Romsaithong",
+        "",
+        "",
+        "1992-01-05",
+        "",
+        ""
+      ],
+      "sources": [
+        "https://www.tvmaze.com/people/308517/phakphum-romsaithong",
+        "https://www.tvmaze.com/shows/54158/kinnporsche/cast"
+      ],
+      "verifiedCast": [
+        {
+          "externalPersonId": 308517,
+          "titleId": 152,
+          "role": "Kinn"
+        }
+      ]
+    },
+    {
+      "name": "Мао Иноуэ",
+      "personKey": "Мао Иноуэ",
+      "credits": [
+        141
+      ],
+      "row": [
+        "Mao Inoue",
+        "",
+        "",
+        "1987-01-09",
+        "",
+        ""
+      ],
+      "sources": [
+        "https://www.tvmaze.com/people/93236/mao-inoue",
+        "https://www.tvmaze.com/shows/6423/hana-yori-dango/cast"
+      ],
+      "verifiedCast": [
+        {
+          "externalPersonId": 93236,
+          "titleId": 141,
+          "role": "Tsukushi Makino"
+        }
+      ]
+    },
+    {
+      "name": "Масатака Кубота",
+      "personKey": "Масатака Кубота",
+      "credits": [
+        18
+      ],
+      "row": [
+        "Masataka Kubota",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "sources": [
+        "https://www.ntv.co.jp/english/pc/2015/03/death-note.html"
+      ],
+      "verifiedCast": [],
+      "officialCreditTitleId": 18
+    },
+    {
+      "name": "Микс Сахапхап",
+      "personKey": "Микс Сахапхап",
+      "credits": [
+        155
+      ],
+      "row": [
+        "Sahaphap Wongratch",
+        "",
+        "",
+        "1998-07-22",
+        "",
+        ""
+      ],
+      "sources": [
+        "https://www.tvmaze.com/people/277741/sahaphap-wongratch",
+        "https://www.tvmaze.com/shows/44470/a-tale-of-thousand-stars/cast"
+      ],
+      "verifiedCast": [
+        {
+          "externalPersonId": 277741,
+          "titleId": 155,
+          "role": "Tian"
+        }
+      ]
+    },
+    {
+      "name": "Мио Юки",
+      "personKey": "Мио Юки",
+      "credits": [
+        148
+      ],
+      "row": [
+        "Mio Yuki",
+        "",
+        "",
+        "1999-04-05",
+        "",
+        ""
+      ],
+      "sources": [
+        "https://www.tvmaze.com/people/88560/mio-yuki",
+        "https://www.tvmaze.com/shows/34006/boku-dake-ga-inai-machi/cast"
+      ],
+      "verifiedCast": [
+        {
+          "externalPersonId": 88560,
+          "titleId": 148,
+          "role": "Airi Katagiri"
+        }
+      ]
+    },
+    {
+      "name": "Монэ Камисираиси",
+      "personKey": "Монэ Камисираиси",
+      "credits": [
+        145
+      ],
+      "row": [
+        "Mone Kamishiraishi",
+        "",
+        "",
+        "1998-01-27",
+        "",
+        ""
+      ],
+      "sources": [
+        "https://www.tvmaze.com/people/153558/mone-kamishiraishi",
+        "https://www.tvmaze.com/shows/46868/koi-wa-tsuzuku-yo-dokomademo/cast"
+      ],
+      "verifiedCast": [
+        {
+          "externalPersonId": 153558,
+          "titleId": 145,
+          "role": "Nanase Sakura"
+        }
+      ]
+    },
+    {
+      "name": "Нанон Корапат",
+      "personKey": "Нанон Корапат",
+      "credits": [
+        57,
+        154
+      ],
+      "row": [
+        "Korapat Kirdpan",
+        "",
+        "",
+        "2000-12-18",
+        "",
+        ""
+      ],
+      "sources": [
+        "https://www.tvmaze.com/people/162709/korapat-kirdpan",
+        "https://www.tvmaze.com/shows/52237/bad-buddy/cast",
+        "https://www.tvmaze.com/shows/39022/the-gifted/cast"
+      ],
+      "verifiedCast": [
+        {
+          "externalPersonId": 162709,
+          "titleId": 57,
+          "role": "Pran"
+        },
+        {
+          "externalPersonId": 162709,
+          "titleId": 154,
+          "role": "Pang"
+        }
+      ]
+    },
+    {
+      "name": "Одзи Судзука",
+      "personKey": "Одзи Судзука",
+      "credits": [
+        143
+      ],
+      "row": [
+        "Oji Suzuka",
+        "",
+        "",
+        "2000-01-11",
+        "",
+        ""
+      ],
+      "sources": [
+        "https://www.tvmaze.com/people/357078/oji-suzuka",
+        "https://www.tvmaze.com/shows/63983/kimi-ni-todoke/cast"
+      ],
+      "verifiedCast": [
+        {
+          "externalPersonId": 357078,
+          "titleId": 143,
+          "role": "Shōta Kazahaya"
+        }
+      ]
+    },
+    {
+      "name": "Ом Пават",
+      "personKey": "Ом Пават",
+      "credits": [
+        57
+      ],
+      "row": [
+        "Pawat Chittsawangdee",
+        "",
+        "",
+        "2000-03-22",
+        "",
+        ""
+      ],
+      "sources": [
+        "https://www.tvmaze.com/people/166019/pawat-chittsawangdee",
+        "https://www.tvmaze.com/shows/52237/bad-buddy/cast"
+      ],
+      "verifiedCast": [
+        {
+          "externalPersonId": 166019,
+          "titleId": 57,
+          "role": "Pat"
+        }
+      ]
+    },
+    {
+      "name": "Пи Пи Крит",
+      "personKey": "Пи Пи Крит",
+      "credits": [
+        58
+      ],
+      "row": [
+        "Krit Amnuaydechkorn",
+        "",
+        "",
+        "1999-04-30",
+        "",
+        ""
+      ],
+      "sources": [
+        "https://www.tvmaze.com/people/258913/krit-amnuaydechkorn",
+        "https://www.tvmaze.com/shows/46406/i-told-sunset-about-you/cast"
+      ],
+      "verifiedCast": [
+        {
+          "externalPersonId": 258913,
+          "titleId": 58,
+          "role": "Oh-aew"
+        }
+      ]
+    },
+    {
+      "name": "Пэ Ён Джун",
+      "personKey": "Пэ Ён Джун",
+      "credits": [
+        5
+      ],
+      "row": [
+        "Bae Yong-joon",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "sources": [
+        "https://world.kbs.co.kr/service/contents_view.htm?board_seq=271860&lang=e"
+      ],
+      "verifiedCast": [],
+      "officialCreditTitleId": 5
+    },
+    {
+      "name": "Рэн Мэгуро",
+      "personKey": "Рэн Мэгуро",
+      "credits": [
+        50
+      ],
+      "row": [
+        "Ren Meguro",
+        "",
+        "",
+        "1997-02-16",
+        "",
+        ""
+      ],
+      "sources": [
+        "https://www.tvmaze.com/people/326637/meguro-ren",
+        "https://www.tvmaze.com/shows/64569/silent/cast"
+      ],
+      "verifiedCast": [
+        {
+          "externalPersonId": 326637,
+          "titleId": 50,
+          "role": "Sakura So"
+        }
+      ]
+    },
+    {
+      "name": "Рё Нисикидо",
+      "personKey": "Рё Нисикидо",
+      "credits": [
+        54
+      ],
+      "row": [
+        "Ryo Nishikido",
+        "",
+        "",
+        "1984-11-03",
+        "",
+        ""
+      ],
+      "sources": [
+        "https://www.tvmaze.com/people/93206/ryo-nishikido",
+        "https://www.tvmaze.com/shows/6414/1-litre-no-namida/cast"
+      ],
+      "verifiedCast": [
+        {
+          "externalPersonId": 93206,
+          "titleId": 54,
+          "role": "Asou Haruto"
+        }
+      ]
+    },
+    {
+      "name": "Сакура Андо",
+      "personKey": "Сакура Андо",
+      "credits": [
+        149
+      ],
+      "row": [
+        "Sakura Ando",
+        "",
+        "",
+        "",
+        "安藤サクラ",
+        ""
+      ],
+      "sources": [
+        "https://www.ntv.co.jp/brushup-life/articles/3236p2ih423rijoea2bf.html"
+      ],
+      "verifiedCast": [],
+      "officialCreditTitleId": 149
+    },
+    {
+      "name": "Сара Минами",
+      "personKey": "Сара Минами",
+      "credits": [
+        143
+      ],
+      "row": [
+        "Sara Minami",
+        "",
+        "",
+        "2002-06-11",
+        "",
+        ""
+      ],
+      "sources": [
+        "https://www.tvmaze.com/people/357077/sara-minami",
+        "https://www.tvmaze.com/shows/63983/kimi-ni-todoke/cast"
+      ],
+      "verifiedCast": [
+        {
+          "externalPersonId": 357077,
+          "titleId": 143,
+          "role": "Sawako Kuronuma"
+        }
+      ]
+    },
+    {
+      "name": "Сатоми Исихара",
+      "personKey": "Сатоми Исихара",
+      "credits": [
+        146
+      ],
+      "row": [
+        "Satomi Ishihara",
+        "",
+        "",
+        "1986-12-24",
+        "",
+        ""
+      ],
+      "sources": [
+        "https://www.tvmaze.com/people/93124/satomi-ishihara",
+        "https://www.tvmaze.com/shows/35148/unnatural/cast"
+      ],
+      "verifiedCast": [
+        {
+          "externalPersonId": 93124,
+          "titleId": 146,
+          "role": "Mikoto Misumi"
+        }
+      ]
+    },
+    {
+      "name": "Сатоси Цумабуки",
+      "personKey": "Сатоси Цумабуки",
+      "credits": [
+        144
+      ],
+      "row": [
+        "Satoshi Tsumabuki",
+        "",
+        "",
+        "1980-12-13",
+        "",
+        ""
+      ],
+      "sources": [
+        "https://www.tvmaze.com/people/81900/satoshi-tsumabuki",
+        "https://www.tvmaze.com/shows/2774/orange-days/cast"
+      ],
+      "verifiedCast": [
+        {
+          "externalPersonId": 81900,
+          "titleId": 144,
+          "role": "Yuuki Kai"
+        }
+      ]
+    },
+    {
+      "name": "Се Ин Сюань",
+      "personKey": "Се Ин Сюань",
+      "credits": [
+        160
+      ],
+      "row": [
+        "Hsieh Ying-hsuan",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "sources": [
+        "https://www.netflix.com/title/81655481"
+      ],
+      "verifiedCast": [],
+      "officialCreditTitleId": 160
+    },
+    {
+      "name": "Сингто Прачайя",
+      "personKey": "Сингто Прачайя",
+      "credits": [
+        153
+      ],
+      "row": [
+        "Prachaya Ruangroj",
+        "",
+        "",
+        "1994-07-28",
+        "",
+        ""
+      ],
+      "sources": [
+        "https://www.tvmaze.com/people/143351/prachaya-ruangroj",
+        "https://www.tvmaze.com/shows/20643/sotus-the-series/cast"
+      ],
+      "verifiedCast": [
+        {
+          "externalPersonId": 143351,
+          "titleId": 153,
+          "role": "Kongpob"
+        }
+      ]
+    },
+    {
+      "name": "Сюнъя Сираиси",
+      "personKey": "Сюнъя Сираиси",
+      "credits": [
+        53
+      ],
+      "row": [
+        "Shunya Shiraishi",
+        "",
+        "",
+        "1990-08-03",
+        "",
+        ""
+      ],
+      "sources": [
+        "https://www.tvmaze.com/people/140075/shunya-shiraishi",
+        "https://www.tvmaze.com/shows/19444/good-morning-call/cast"
+      ],
+      "verifiedCast": [
+        {
+          "externalPersonId": 140075,
+          "titleId": 53,
+          "role": "Hisashi Uehara"
+        }
+      ]
+    },
+    {
+      "name": "Сё Касамацу",
+      "personKey": "Сё Касамацу",
+      "credits": [
+        150
+      ],
+      "row": [
+        "Show Kasamatsu",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "sources": [
+        "https://www.disneyplus.com/en-gs/browse/entity-71a78f9b-14d5-47a9-8ceb-6192d2856c41"
+      ],
+      "verifiedCast": [],
+      "officialCreditTitleId": 150
+    },
+    {
+      "name": "Такэру Сато",
+      "personKey": "Такэру Сато",
+      "credits": [
+        7,
+        145
+      ],
+      "row": [
+        "Takeru Satoh",
+        "",
+        "",
+        "1989-03-21",
+        "",
+        ""
+      ],
+      "sources": [
+        "https://www.tvmaze.com/people/82247/takeru-sato",
+        "https://www.tvmaze.com/shows/46868/koi-wa-tsuzuku-yo-dokomademo/cast",
+        "https://about.netflix.com/en/news/netflix-debuts-first-love-main-trailer-and-key-art"
+      ],
+      "verifiedCast": [
+        {
+          "externalPersonId": 82247,
+          "titleId": 145,
+          "role": "Kairi Tendo"
+        }
+      ]
+    },
+    {
+      "name": "Тао Цутия",
+      "personKey": "Тао Цутия",
+      "credits": [
+        49
+      ],
+      "row": [
+        "Tao Tsuchiya",
+        "",
+        "",
+        "1995-02-03",
+        "",
+        ""
+      ],
+      "sources": [
+        "https://www.tvmaze.com/people/108526/tao-tsuchiya",
+        "https://www.tvmaze.com/shows/50036/alice-in-borderland/cast"
+      ],
+      "verifiedCast": [
+        {
+          "externalPersonId": 108526,
+          "titleId": 49,
+          "role": "Yuzuha Usagi / Rabbit"
+        }
+      ]
+    },
+    {
+      "name": "Тиффани Сюй",
+      "personKey": "Тиффани Сюй",
+      "credits": [
+        60
+      ],
+      "row": [
+        "Tiffany Hsu",
+        "",
+        "",
+        "1984-08-07",
+        "",
+        ""
+      ],
+      "sources": [
+        "https://www.tvmaze.com/people/148554/tiffany-hsu",
+        "https://www.tvmaze.com/shows/46342/the-victims-game/cast"
+      ],
+      "verifiedCast": [
+        {
+          "externalPersonId": 148554,
+          "titleId": 60,
+          "role": "Xu Hai Yin"
+        }
+      ],
+      "knownLegacyAlias": {
+        "existing": "Tiffany Hsu",
+        "existingKey": "646-hsu-tiffany",
+        "note": "Same individual. Existing two public person keys retained intentionally to avoid changing historic ratings/comments/album/owner records; merge requires separately agreed migration."
+      }
+    },
+    {
+      "name": "Тонтаван Тантиветчакун",
+      "personKey": "Тонтаван Тантиветчакун",
+      "credits": [
+        55
+      ],
+      "row": [
+        "Tontawan Tantivejakul",
+        "",
+        "",
+        "2000-11-07",
+        "",
+        ""
+      ],
+      "sources": [
+        "https://www.tvmaze.com/people/296337/tontawan-tantivejakul",
+        "https://www.tvmaze.com/shows/52218/f4-thailand-boys-over-flowers/cast"
+      ],
+      "verifiedCast": [
+        {
+          "externalPersonId": 296337,
+          "titleId": 55,
+          "role": "Gorya"
+        }
+      ]
+    },
+    {
+      "name": "Харука Фукухара",
+      "personKey": "Харука Фукухара",
+      "credits": [
+        53
+      ],
+      "row": [
+        "Haruka Fukuhara",
+        "",
+        "",
+        "1998-08-28",
+        "",
+        ""
+      ],
+      "sources": [
+        "https://www.tvmaze.com/people/140074/haruka-fukuhara",
+        "https://www.tvmaze.com/shows/19444/good-morning-call/cast"
+      ],
+      "verifiedCast": [
+        {
+          "externalPersonId": 140074,
+          "titleId": 53,
+          "role": "Nao Yoshikawa"
+        }
+      ]
+    },
+    {
+      "name": "Харуна Кавагути",
+      "personKey": "Харуна Кавагути",
+      "credits": [
+        50
+      ],
+      "row": [
+        "Haruna Kawaguchi",
+        "",
+        "",
+        "1995-02-10",
+        "",
+        ""
+      ],
+      "sources": [
+        "https://www.tvmaze.com/people/84211/haruna-kawaguchi",
+        "https://www.tvmaze.com/shows/64569/silent/cast"
+      ],
+      "verifiedCast": [
+        {
+          "externalPersonId": 84211,
+          "titleId": 50,
+          "role": "Aoba Tsumugi"
+        }
+      ]
+    },
+    {
+      "name": "Хикари Мицусима",
+      "personKey": "Хикари Мицусима",
+      "credits": [
+        7
+      ],
+      "row": [
+        "Hikari Mitsushima",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "sources": [
+        "https://about.netflix.com/en/news/netflix-debuts-first-love-main-trailer-and-key-art"
+      ],
+      "verifiedCast": [],
+      "officialCreditTitleId": 7
+    },
+    {
+      "name": "Хироси Тамаки",
+      "personKey": "Хироси Тамаки",
+      "credits": [
+        142
+      ],
+      "row": [
+        "Hiroshi Tamaki",
+        "",
+        "",
+        "1980-01-14",
+        "",
+        ""
+      ],
+      "sources": [
+        "https://www.tvmaze.com/people/95120/hiroshi-tamaki",
+        "https://www.tvmaze.com/shows/6898/nodame-cantabile/cast"
+      ],
+      "verifiedCast": [
+        {
+          "externalPersonId": 95120,
+          "titleId": 142,
+          "role": "Shinichi Chiaki"
+        }
+      ]
+    },
+    {
+      "name": "Чимон Вачиравит",
+      "personKey": "Чимон Вачиравит",
+      "credits": [
+        154
+      ],
+      "row": [
+        "Wachirawit Ruangwiwat",
+        "",
+        "",
+        "2000-01-15",
+        "",
+        ""
+      ],
+      "sources": [
+        "https://www.tvmaze.com/people/207639/wachirawit-ruangwiwat",
+        "https://www.tvmaze.com/shows/39022/the-gifted/cast"
+      ],
+      "verifiedCast": [
+        {
+          "externalPersonId": 207639,
+          "titleId": 154,
+          "role": "Wave"
+        }
+      ]
+    },
+    {
+      "name": "Чича Аматаякул",
+      "personKey": "Чича Аматаякул",
+      "credits": [
+        56
+      ],
+      "row": [
+        "Chicha Amatayakul",
+        "",
+        "",
+        "1993-08-05",
+        "",
+        ""
+      ],
+      "sources": [
+        "https://www.tvmaze.com/people/240190/chicha-amatayakul",
+        "https://www.tvmaze.com/shows/39998/girl-from-nowhere/cast"
+      ],
+      "verifiedCast": [
+        {
+          "externalPersonId": 240190,
+          "titleId": 56,
+          "role": "Nanno"
+        }
+      ]
+    },
+    {
+      "name": "Шерил Ян",
+      "personKey": "Шерил Ян",
+      "credits": [
+        159
+      ],
+      "row": [
+        "Cheryl Yang",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "sources": [
+        "https://www.netflix.com/title/81477952"
+      ],
+      "verifiedCast": [],
+      "officialCreditTitleId": 159
+    },
+    {
+      "name": "Элис Кэ",
+      "personKey": "Элис Кэ",
+      "credits": [
+        59
+      ],
+      "row": [
+        "Alice Ko",
+        "",
+        "",
+        "",
+        "柯佳嬿",
+        ""
+      ],
+      "sources": [
+        "https://www.ctv.com.tw/Cms_Data/Contents/CTV4/Media/investorRelations/pdf/shareholder_investorconf108-1.pdf#page=11"
+      ],
+      "verifiedCast": [],
+      "officialCreditTitleId": 59
+    },
+    {
+      "name": "Эрика Савадзири",
+      "personKey": "Эрика Савадзири",
+      "credits": [
+        54
+      ],
+      "row": [
+        "Erika Sawajiri",
+        "",
+        "",
+        "1986-04-08",
+        "",
+        ""
+      ],
+      "sources": [
+        "https://www.tvmaze.com/people/93218/erika-sawajiri",
+        "https://www.tvmaze.com/shows/6414/1-litre-no-namida/cast"
+      ],
+      "verifiedCast": [
+        {
+          "externalPersonId": 93218,
+          "titleId": 54,
+          "role": "Ikeuchi Aya"
+        }
+      ]
+    },
+    {
+      "name": "Эрт Пирапат",
+      "personKey": "Эрт Пирапат",
+      "credits": [
+        155
+      ],
+      "row": [
+        "Pirapat Watthanasetsiri",
+        "",
+        "",
+        "1994-02-23",
+        "",
+        ""
+      ],
+      "sources": [
+        "https://www.tvmaze.com/people/173480/pirapat-watthanasetsiri",
+        "https://www.tvmaze.com/shows/44470/a-tale-of-thousand-stars/cast"
+      ],
+      "verifiedCast": [
+        {
+          "externalPersonId": 173480,
+          "titleId": 155,
+          "role": "Phupha"
+        }
+      ]
+    },
+    {
+      "name": "Юи Арагаки",
+      "personKey": "Юи Арагаки",
+      "credits": [
+        51
+      ],
+      "row": [
+        "Yui Aragaki",
+        "",
+        "",
+        "1988-06-11",
+        "",
+        ""
+      ],
+      "sources": [
+        "https://www.tvmaze.com/people/88488/yui-aragaki",
+        "https://www.tvmaze.com/shows/19817/nigeru-wa-haji-daga-yakunitatsu/cast"
+      ],
+      "verifiedCast": [
+        {
+          "externalPersonId": 88488,
+          "titleId": 51,
+          "role": "Moriyama Mikuri"
+        }
+      ]
+    },
+    {
+      "name": "Юки Фурукава",
+      "personKey": "Юки Фурукава",
+      "credits": [
+        148
+      ],
+      "row": [
+        "Yuki Furukawa",
+        "",
+        "",
+        "1987-12-18",
+        "",
+        ""
+      ],
+      "sources": [
+        "https://www.tvmaze.com/people/104741/yuki-furukawa",
+        "https://www.tvmaze.com/shows/34006/boku-dake-ga-inai-machi/cast"
+      ],
+      "verifiedCast": [
+        {
+          "externalPersonId": 104741,
+          "titleId": 148,
+          "role": "Satoru Fujinuma (29)"
+        }
+      ]
+    },
+    {
+      "name": "Юя Ягира",
+      "personKey": "Юя Ягира",
+      "credits": [
+        150
+      ],
+      "row": [
+        "Yuya Yagira",
+        "",
+        "",
+        "1990-03-26",
+        "",
+        ""
+      ],
+      "sources": [
+        "https://www.tvmaze.com/people/123793/yuya-yagira",
+        "https://www.tvmaze.com/shows/65571/gannibal/cast"
+      ],
+      "verifiedCast": [
+        {
+          "externalPersonId": 123793,
+          "titleId": 150,
+          "role": "Agawa Daigo"
+        }
+      ]
+    }
+  ]
+}

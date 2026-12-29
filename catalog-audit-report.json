@@ -3,8 +3,8 @@
   "totals": {
     "titles": 1993,
     "atlasRows": 1993,
-    "actorIndexRows": 4315,
-    "canonicalActorKeys": 4303,
+    "actorIndexRows": 4373,
+    "canonicalActorKeys": 4361,
     "distinctCastNames": 4363,
     "plots": 1993
   },
@@ -1071,6 +1071,10 @@
           {
             "name": "Jerry Yan · 317",
             "id": "317-yan-jerry"
+          },
+          {
+            "name": "Джерри Янь",
+            "id": ""
           }
         ]
       },
@@ -1460,6 +1464,19 @@
         ]
       },
       {
+        "key": "tiffanyhsu",
+        "rows": [
+          {
+            "name": "Tiffany Hsu",
+            "id": "646-hsu-tiffany"
+          },
+          {
+            "name": "Тиффани Сюй",
+            "id": ""
+          }
+        ]
+      },
+      {
         "key": "zhangyuqi",
         "rows": [
           {
@@ -1490,393 +1507,13 @@
   "fields": {
     "missingTitleMetadata": [],
     "invalidYear": [],
-    "unknownEpisodeCount": [
-      {
-        "id": 17,
-        "title": "Я слышу твой голос",
-        "original": "I Can Hear Your Voice",
-        "year": 2013,
-        "imdb": "tt3141190",
-        "count": 0
-      },
-      {
-        "id": 49,
-        "title": "Алиса в Пограничье",
-        "original": "Alice in Borderland",
-        "year": 2020,
-        "imdb": "tt10795658",
-        "count": 0
-      },
-      {
-        "id": 50,
-        "title": "Тишина",
-        "original": "Silent",
-        "year": 2022,
-        "imdb": "tt23328252",
-        "count": 0
-      },
-      {
-        "id": 51,
-        "title": "Сбегать стыдно, но полезно",
-        "original": "The Full-Time Wife Escapist",
-        "year": 2016,
-        "imdb": "tt5917100",
-        "count": 0
-      },
-      {
-        "id": 52,
-        "title": "Полуночная закусочная",
-        "original": "Midnight Diner",
-        "year": 2009,
-        "imdb": "tt1882928",
-        "count": 0
-      },
-      {
-        "id": 53,
-        "title": "Доброе утро, звонок",
-        "original": "Good Morning Call",
-        "year": 2016,
-        "imdb": "tt5520732",
-        "count": 0
-      },
-      {
-        "id": 54,
-        "title": "Один литр слёз",
-        "original": "1 Litre of Tears",
-        "year": 2005,
-        "imdb": "tt1370332",
-        "count": 0
-      },
-      {
-        "id": 55,
-        "title": "Цветочки после ягодок. Таиланд",
-        "original": "F4 Thailand: Boys Over Flowers",
-        "year": 2021,
-        "imdb": "tt13660288",
-        "count": 0
-      },
-      {
-        "id": 56,
-        "title": "Девушка из ниоткуда",
-        "original": "Girl from Nowhere",
-        "year": 2018,
-        "imdb": "tt8824648",
-        "count": 0
-      },
-      {
-        "id": 57,
-        "title": "Плохой приятель",
-        "original": "Bad Buddy",
-        "year": 2021,
-        "imdb": "tt13660938",
-        "count": 0
-      },
-      {
-        "id": 58,
-        "title": "Я рассказал закату о тебе",
-        "original": "I Told Sunset About You",
-        "year": 2020,
-        "imdb": "tt13368804",
-        "count": 0
-      },
-      {
-        "id": 59,
-        "title": "Однажды или когда-нибудь",
-        "original": "Someday or One Day",
-        "year": 2019,
-        "imdb": "tt11262762",
-        "count": 0
-      },
-      {
-        "id": 60,
-        "title": "Игра жертв",
-        "original": "The Victims’ Game",
-        "year": 2020,
-        "imdb": "tt12079212",
-        "count": 0
-      },
-      {
-        "id": 61,
-        "title": "Человек со звезды",
-        "original": "My Love from the Star",
-        "year": 2013,
-        "imdb": "tt3469052",
-        "count": 0
-      },
-      {
-        "id": 64,
-        "title": "Хилер",
-        "original": "Healer",
-        "year": 2014,
-        "imdb": "tt4284216",
-        "count": 0
-      },
-      {
-        "id": 65,
-        "title": "Пиноккио",
-        "original": "Pinocchio",
-        "year": 2014,
-        "imdb": "tt4201628",
-        "count": 0
-      },
-      {
-        "id": 80,
-        "title": "Жемчужина дворца",
-        "original": "Jewel in the Palace",
-        "year": 2003,
-        "imdb": "tt0409546",
-        "count": 0
-      },
-      {
-        "id": 84,
-        "title": "Хороший доктор",
-        "original": "Good Doctor",
-        "year": 2013,
-        "imdb": "tt3184708",
-        "count": 0
-      },
-      {
-        "id": 87,
-        "title": "Неудавшаяся жизнь",
-        "original": "Misaeng: Incomplete Life",
-        "year": 2014,
-        "imdb": "tt4240730",
-        "count": 0
-      },
-      {
-        "id": 90,
-        "title": "Ответ в 1997",
-        "original": "Reply 1997",
-        "year": 2012,
-        "imdb": "tt2782216",
-        "count": 0
-      },
-      {
-        "id": 141,
-        "title": "Цветочки после ягодок. Япония",
-        "original": "Hana Yori Dango",
-        "year": 2005,
-        "imdb": "tt0489597",
-        "count": 0
-      },
-      {
-        "id": 142,
-        "title": "Нодамэ Кантабиле",
-        "original": "Nodame Cantabile",
-        "year": 2006,
-        "imdb": "tt0965546",
-        "count": 0
-      },
-      {
-        "id": 143,
-        "title": "Дотянуться до тебя",
-        "original": "From Me to You: Kimi ni Todoke",
-        "year": 2023,
-        "imdb": "tt22001792",
-        "count": 0
-      },
-      {
-        "id": 144,
-        "title": "Оранжевые дни",
-        "original": "Orange Days",
-        "year": 2004,
-        "imdb": "tt0431557",
-        "count": 0
-      },
-      {
-        "id": 145,
-        "title": "Любовь длится вечно",
-        "original": "An Incurable Case of Love",
-        "year": 2020,
-        "imdb": "tt11290750",
-        "count": 0
-      },
-      {
-        "id": 146,
-        "title": "Неестественная смерть",
-        "original": "Unnatural",
-        "year": 2018,
-        "imdb": "tt7521882",
-        "count": 0
-      },
-      {
-        "id": 147,
-        "title": "Мобильная следственная группа 404",
-        "original": "MIU404",
-        "year": 2020,
-        "imdb": "tt13068006",
-        "count": 0
-      },
-      {
-        "id": 148,
-        "title": "Город, в котором меня нет",
-        "original": "Erased",
-        "year": 2017,
-        "imdb": "tt7573686",
-        "count": 0
-      },
-      {
-        "id": 149,
-        "title": "Перезагрузка жизни",
-        "original": "Brush Up Life",
-        "year": 2023,
-        "imdb": "tt26134148",
-        "count": 0
-      },
-      {
-        "id": 150,
-        "title": "Ганнибал",
-        "original": "Gannibal",
-        "year": 2022,
-        "imdb": "tt22187798",
-        "count": 0
-      },
-      {
-        "id": 151,
-        "title": "Потому что мы вместе",
-        "original": "2gether: The Series",
-        "year": 2020,
-        "imdb": "tt12048276",
-        "count": 0
-      },
-      {
-        "id": 152,
-        "title": "КиннПорш",
-        "original": "KinnPorsche",
-        "year": 2022,
-        "imdb": "tt19370256",
-        "count": 0
-      },
-      {
-        "id": 153,
-        "title": "Сотус",
-        "original": "SOTUS",
-        "year": 2016,
-        "imdb": "tt6428698",
-        "count": 0
-      },
-      {
-        "id": 154,
-        "title": "Одарённые",
-        "original": "The Gifted",
-        "year": 2018,
-        "imdb": "tt9136312",
-        "count": 0
-      },
-      {
-        "id": 155,
-        "title": "История тысячи звёзд",
-        "original": "A Tale of Thousand Stars",
-        "year": 2021,
-        "imdb": "tt13660780",
-        "count": 0
-      },
-      {
-        "id": 156,
-        "title": "Всё началось с поцелуя",
-        "original": "It Started with a Kiss",
-        "year": 2005,
-        "imdb": "tt1293316",
-        "count": 0
-      },
-      {
-        "id": 157,
-        "title": "Сад падающих звёзд. Тайвань",
-        "original": "Meteor Garden",
-        "year": 2001,
-        "imdb": "tt0885981",
-        "count": 0
-      },
-      {
-        "id": 158,
-        "title": "Ты моя судьба",
-        "original": "Fated to Love You",
-        "year": 2008,
-        "imdb": "tt1483930",
-        "count": 0
-      },
-      {
-        "id": 159,
-        "title": "Зажги эту ночь",
-        "original": "Light the Night",
-        "year": 2021,
-        "imdb": "tt15808044",
-        "count": 0
-      },
-      {
-        "id": 160,
-        "title": "Создатели волн",
-        "original": "Wave Makers",
-        "year": 2023,
-        "imdb": "tt26687035",
-        "count": 0
-      }
-    ],
+    "unknownEpisodeCount": [],
     "missingPlot": [],
     "noCyrillicPlot": [],
     "missingPlotSource": [],
     "invalidPlotSource": [],
     "plotSourceIdsNotInCatalogue": [],
-    "manualCastOutsideIndex": [
-      "Апо Наттавин",
-      "Арата Иура",
-      "Барби Сюй",
-      "Биллкин",
-      "Брайт Вачиравит",
-      "Ван Цзин",
-      "Вин Метавин",
-      "Го Аяно",
-      "Грег Сюй",
-      "Гэн Хосино",
-      "Джерри Янь",
-      "Джо Чэн",
-      "Джозеф Чан",
-      "Дзюн Мацумото",
-      "Дзюри Уэно",
-      "Каору Кобаяси",
-      "Кахо",
-      "Ко Сибасаки",
-      "Крист Пирават",
-      "Кэнто Ямадзаки",
-      "Майл Пхакпхум",
-      "Мао Иноуэ",
-      "Масатака Кубота",
-      "Микс Сахапхап",
-      "Мио Юки",
-      "Монэ Камисираиси",
-      "Нанон Корапат",
-      "Одзи Судзука",
-      "Ом Пават",
-      "Пи Пи Крит",
-      "Пэ Ён Джун",
-      "Рэн Мэгуро",
-      "Рё Нисикидо",
-      "Сакура Андо",
-      "Сара Минами",
-      "Сатоми Исихара",
-      "Сатоси Цумабуки",
-      "Се Ин Сюань",
-      "Сингто Прачайя",
-      "Сюнъя Сираиси",
-      "Сё Касамацу",
-      "Такэру Сато",
-      "Тао Цутия",
-      "Тиффани Сюй",
-      "Тонтаван Тантиветчакун",
-      "Харука Фукухара",
-      "Харуна Кавагути",
-      "Хикари Мицусима",
-      "Хироси Тамаки",
-      "Чимон Вачиравит",
-      "Чича Аматаякул",
-      "Шерил Ян",
-      "Элис Кэ",
-      "Эрика Савадзири",
-      "Эрт Пирапат",
-      "Юи Арагаки",
-      "Юки Фурукава",
-      "Юя Ягира"
-    ],
+    "manualCastOutsideIndex": [],
     "emptyActorName": []
   },
   "media": {

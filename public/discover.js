@@ -21,8 +21,19 @@ const collectionSeeds=[
 ].map(([key,title,desc,ids,color])=>({key,title,desc,ids,color}));
 // Collections are rebuilt from the complete catalogue, including editor additions.
 // Keep stable route keys and the original editorial picks, then append relevant discoveries.
-const collectionGenre=(d,...tags)=>tags.some(g=>String(d.genre||'').split(', ').includes(g));
-const collectionWords=(d,re)=>re.test([d.title,d.original,d.alias,d.plot].filter(Boolean).join(' '));
+// Catalogue rows are replaced on a synced update. Cache immutable derived fields
+// by object identity, and stop scanning once a shelf's fixed limit is filled.
+const collectionFieldCache=new WeakMap();
+function collectionFields(d){
+ let fields=collectionFieldCache.get(d);
+ if(!fields){fields={genres:new Set(String(d.genre||'').split(', ')),text:null};collectionFieldCache.set(d,fields)}
+ return fields;
+}
+const collectionGenre=(d,...tags)=>tags.some(g=>collectionFields(d).genres.has(g));
+const collectionWords=(d,re)=>{const f=collectionFields(d);return re.test(f.text??=[d.title,d.original,d.alias,d.plot].filter(Boolean).join(' '));};
+function firstMatches(rows,match,limit){
+ const list=[];for(const row of rows){if(match(row)){list.push(row);if(list.length>=limit)break}}return list;
+}
 const collectionRules={
  winter:d=>collectionWords(d,/зим[ауыоен]|снег|снежн|мороз|рождеств|новогод|winter|snow|christmas/i),
  magic:d=>collectionGenre(d,'Фэнтези','Уся','Фантастика'),
@@ -69,11 +80,11 @@ function buildCollectionIndex(pool){
  // ID order records when a card was added. Mix recent imports with already-curated favourites.
  const recent=[...valid].sort((a,b)=>b.id-a.id);
  const fresh=collectionSeeds.map(s=>{
-  const seed=s.ids.filter(id=>byId.has(id)),seedSet=new Set(seed),matches=recent.filter(d=>!seedSet.has(d.id)&&collectionRules[s.key]?.(d)).slice(0,30).map(d=>d.id);
+  const seed=s.ids.filter(id=>byId.has(id)),seedSet=new Set(seed),matches=firstMatches(recent,d=>!seedSet.has(d.id)&&collectionRules[s.key]?.(d),30).map(d=>d.id);
   return {...s,group:'editorial',ids:[...matches.slice(0,6),...seed,...matches.slice(6)]};
  }).filter(c=>c.ids.length);
- const extra=additionalCollections.map(([key,title,desc,group,color,match,limit])=>({key,title,desc,group,color,ids:recent.filter(match).slice(0,limit).map(d=>d.id)})).filter(c=>c.ids.length);
- const all=[...fresh,...extra],used=new Set(latestCollectionIds(pool,3));
+ const extra=additionalCollections.map(([key,title,desc,group,color,match,limit])=>({key,title,desc,group,color,ids:firstMatches(recent,match,limit).map(d=>d.id)})).filter(c=>c.ids.length);
+ const all=[...fresh,...extra],used=new Set(recent.slice(0,3).map(d=>d.id));
  // Keep the three-cover previews diverse across shelves, without changing membership.
  for(const c of all){const candidates=c.ids.filter(id=>!used.has(id));c.coverIds=[...candidates,...c.ids.filter(id=>!candidates.includes(id))].slice(0,3);c.coverIds.forEach(id=>used.add(id))}
  return all;
@@ -98,13 +109,47 @@ let states={catalog:baseState(),favorites:baseState()},activeSet=null;
 const searchState=()=>states[activeSet?.key||page]??=baseState();
 const norm=s=>s.toLowerCase().replace(/ё/g,'е').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^\p{L}\p{N}]/gu,'');
 const labelCount=n=>n+' '+(n%100>=11&&n%100<=14?'дорам':n%10===1?'дорама':[2,3,4].includes(n%10)?'дорамы':'дорам');
-const normalizedIndex=new WeakMap();
+// Split cheap title/cast fields from long descriptions. An exact actor
+// search no longer has to normalize every synopsis first. All derived rows
+// follow the actual catalogue object so server/editor replacements invalidate
+// them automatically, without caching search results or manual images.
+const normalizedIndex=new WeakMap(),normalizedTitles=new WeakMap(),normalizedCastNames=new WeakMap(),castNameNorm=new Map();
+function normCastName(name){
+ if(!castNameNorm.has(name)){if(castNameNorm.size>=8000)castNameNorm.clear();castNameNorm.set(name,norm(name))}
+ return castNameNorm.get(name);
+}
+function castSearchRow(d){
+ let row=normalizedCastNames.get(d);
+ if(!row||row.cast!==d.cast){row={cast:d.cast,combined:norm(d.cast||''),keys:null};normalizedCastNames.set(d,row)}
+ return row;
+}
+function castNameKeys(d){const row=castSearchRow(d);return row.keys??=new Set(String(d.cast||'').split(', ').map(normCastName))}
+const castMatch=(d,q)=>castSearchRow(d).combined.includes(q)&&castNameKeys(d).has(q);
+function titleSearchFields(d){
+ let f=normalizedTitles.get(d);if(!f){f=[d.title,d.original,d.alias].map(v=>norm(v||''));normalizedTitles.set(d,f)}return f;
+}
+function searchFields(d){
+ let f=normalizedIndex.get(d);
+ if(!f){const titles=titleSearchFields(d),base=[castSearchRow(d).combined,...[d.country,d.genre,d.year+''].map(v=>norm(v||''))];f={titles,base,basic:[...titles,...base],plot:null,aliases:null,all:null};normalizedIndex.set(d,f)}
+ return f;
+}
+const actorSearchEpoch=()=>typeof actorRecords==='object'?actorRecords:null;
+function searchAliases(d,f=searchFields(d)){
+ const epoch=actorSearchEpoch();
+ if(f.aliases===null||f.actorEpoch!==epoch){const extra=typeof actorAliases==='function'?String(d.cast||'').split(', ').map(actorAliases).join(' '):'';f.aliases=norm(extra);f.actorEpoch=epoch;f.all=null}
+ return f.aliases;
+}
+function searchPlot(d,f=searchFields(d)){return f.plot??=norm(d.plot||'')}
 function indexedFields(d){
- if(!normalizedIndex.has(d)){
-  const extra=typeof actorAliases==='function'?d.cast.split(', ').map(actorAliases).join(' '):'';
-  normalizedIndex.set(d,[d.title,d.original,d.alias,d.cast,d.country,d.genre,d.plot,d.year+'',extra].map(v=>norm(v||'')));
- }
- return normalizedIndex.get(d);
+ const f=searchFields(d);return [...f.titles,...f.base.slice(0,3),searchPlot(d,f),f.base[3],searchAliases(d,f)];
+}
+function matchesSearch(d,tokens){
+ const f=searchFields(d),epoch=actorSearchEpoch();
+ if(f.all&&f.actorEpoch===epoch)return tokens.every(token=>f.all.some(v=>v.includes(token)));
+ if(tokens.every(token=>f.basic.some(v=>v.includes(token))))return true;
+ const aliases=searchAliases(d,f);
+ f.all=[...f.basic,aliases,searchPlot(d,f)];
+ return tokens.every(token=>f.all.some(v=>v.includes(token)));
 }
 // Only actual community votes count as a public rating. Unrated titles are not zero-rated.
 function ratingIndex(rows=typeof ratings==='undefined'?[]:ratings){
@@ -119,19 +164,19 @@ const ratingText=r=>r.average.toLocaleString('ru-RU',{maximumFractionDigits:1})+
 function filterTitles(f,source,hearts){
  const score=ratingIndex();
  const tokens=f.q.split(/[\s,]+/).map(norm).filter(Boolean);
- const actorQuery=tokens.length>1&&dramas.some(d=>indexedFields(d)[3].includes(tokens.join(''))&&d.cast.split(', ').some(n=>norm(n)===tokens.join('')));
+ const joined=tokens.join('');
+ const actorQuery=tokens.length>1&&dramas.some(d=>castMatch(d,joined));
  const result=source.filter(d=>{if(!d||d.hidden)return false;
   if(f.countries.length&&!f.countries.includes(d.country))return false;
-  if(f.genres.some(g=>!d.genre.split(', ').includes(g)))return false;
-  if(f.exclude?.some(g=>d.genre.split(', ').includes(g)))return false;
+  if(f.genres.some(g=>!collectionFields(d).genres.has(g)))return false;
+  if(f.exclude?.some(g=>collectionFields(d).genres.has(g)))return false;
   if(f.air&&airState(d)!==f.air||f.mood&&!moods[f.mood].test(d.genre))return false;
   if(f.from&&d.year<+f.from||f.to&&d.year>+f.to)return false;
   if(f.rating&&(!score.has(d.id)||score.get(d.id).average<Number(f.rating)))return false;
   if(f.videos&&!d.videos?.length||f.liked&&!hearts.has(d.id))return false;
-  if(actorQuery&&!tokens.every(t=>[d.title,d.original,d.alias].some(v=>norm(v||'').includes(t))))return d.cast.split(", ").some(n=>norm(n)===tokens.join(""));
+  if(actorQuery)return castMatch(d,joined)||tokens.every(t=>titleSearchFields(d).some(v=>v.includes(t)));
   if(!tokens.length)return true;
-  const fields=indexedFields(d);
-  return tokens.every(token=>fields.some(s=>s.includes(token)));
+  return matchesSearch(d,tokens);
  });
  if(!result.length&&tokens.length&&tokens.join('').length>=4&&tokens.join('').length<=60&&typeof closeTitle==='function'){
   const q=tokens.join('');const pool=filterTitles({...f,q:''},source,hearts);
@@ -141,8 +186,8 @@ function filterTitles(f,source,hearts){
  const compare={rating:(a,b)=>(score.get(b.id)?.average||0)-(score.get(a.id)?.average||0)||(score.get(b.id)?.count||0)-(score.get(a.id)?.count||0)||b.year-a.year||a.title.localeCompare(b.title,'ru'),new:(a,b)=>b.year-a.year,old:(a,b)=>a.year-b.year,az:(a,b)=>a.title.localeCompare(b.title,'ru'),za:(a,b)=>b.title.localeCompare(a.title,'ru')};
  if(compare[f.sort])result.sort(compare[f.sort]);
  else if(tokens.length){
-  const rank=d=>norm(d.title)===tokens.join('')?-2:norm(d.original)===tokens.join('')?-1:tokens.every(t=>[d.title,d.alias,d.original].some(s=>norm(s||'').includes(t)))?0:1;
-  result.sort((a,b)=>rank(a)-rank(b));
+  const ranks=new Map();for(const d of result){const titles=titleSearchFields(d);ranks.set(d,titles[0]===joined?-2:titles[1]===joined?-1:tokens.every(t=>titles.some(v=>v.includes(t)))?0:1)}
+  result.sort((a,b)=>ranks.get(a)-ranks.get(b));
  }
  return result;
 }
@@ -156,9 +201,9 @@ function dramaCard(d,{subtitle=d.year+' · '+d.genre,rank=0,eager=false,priority
  const rating=score?.get(d.id),liked=saved.has(d.id);
  return `<article class="dramaCard${rank?' hasRank':''}"><button class="poster" data-open="${d.id}"><span class="dramaArt"><img src="${esc(art(d))}" alt="" data-poster-id="${d.id}" decoding="async" referrerpolicy="no-referrer" loading="${eager?'eager':'lazy'}" fetchpriority="${priority?'high':'auto'}">${rank?'<strong class="dramaRank" aria-label="Место '+rank+'">'+rank+'</strong>':''}${d.videos?.length?'<em class="dramaEpisodes">▶ '+d.videos.length+'</em>':''}${rating?'<i class="catalogRating" aria-label="Рейтинг '+ratingText(rating)+'">★ '+rating.average.toLocaleString('ru-RU',{maximumFractionDigits:1})+'</i>':''}</span><b>${escapeText(d.title)}</b><small>${esc(subtitle)}</small></button><button class="like circle dramaFavorite" data-like="${d.id}" aria-pressed="${liked}" aria-label="${esc((liked?'Убрать из избранного. ':'В избранное. ')+d.title)}">${icon('heart')}</button></article>`;
 }
-function posters(items){
+function posters(items,{initial=true}={}){
  const score=ratingIndex();
- return '<div class="grid dramaGrid">'+items.filter(available).map((d,i)=>dramaCard(d,{score,eager:i<6,priority:i<2})).join('')+'</div>';
+ return '<div class="grid dramaGrid">'+items.filter(available).map((d,i)=>dramaCard(d,{score,eager:initial&&i<6,priority:initial&&i<2})).join('')+'</div>';
 }
 function shelves(list){
  return '<div class="shelves">'+list.map(c=>{const coverIds=(c.coverIds||c.ids).filter(id=>c.ids.includes(id));return `<button data-set="${c.key}" class="shelf" aria-label="${esc(c.title+' · '+labelCount(c.ids.length)+' · '+c.desc)}" style="--shade:${c.color}"><span class="fan">${[1,2,0].map(i=>{const d=movie(coverIds[i%coverIds.length]);if(!available(d))return '';return '<img data-poster-id="'+d.id+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="" src="'+esc(art(d))+'">'}).join('')}</span><span class="shelfTitle"><b>${esc(c.title)}</b><small>${labelCount(c.ids.length)}</small></span></button>`}).join('')+'</div>';
@@ -184,7 +229,7 @@ function bindListLoader(area,items){
   if(observer)observer.disconnect();
   try{
    const next=Math.min(items.length,shown+listBatch),template=document.createElement('template');
-   template.innerHTML=posters(items.slice(shown,next));
+   template.innerHTML=posters(items.slice(shown,next),{initial:false});
    const cards=Array.from(template.content.querySelector('.grid')?.children||[]);
    const wasFocused=document.activeElement===button;
    grid.append(...cards);
@@ -253,7 +298,15 @@ function replaceListMarkup(area,markup){
  }
  return true;
 }
+let lookupTimer=null;
+function cancelLookupDraw(){if(lookupTimer!==null){clearTimeout(lookupTimer);lookupTimer=null}}
+function queueLookupDraw(input,immediate=false){
+ const state=searchState();state.q=input.value;cancelLookupDraw();
+ const refresh=()=>{lookupTimer=null;if(input.isConnected&&searchState()===state)drawList()};
+ if(immediate)refresh();else lookupTimer=setTimeout(refresh,65);
+}
 function drawList(){
+ cancelLookupDraw();
  if(typeof clearPreview==='function')clearPreview();
  resetListLoader();
  const area=$('#list');
@@ -295,6 +348,7 @@ const profileRoute=section=>section==='overview'?'profile':'profile-'+section;
 const parseProfileRoute=value=>value==='profile'?'overview':value.startsWith('profile-')&&profileRoutes.includes(value.slice(8))?value.slice(8):null;
 const routeKey=()=>activeSet?.key||(page==='profile'?profileRoute(profileSection):page);
 function navigate(where,historyMove=false){
+ cancelLookupDraw();
  const profilePart=parseProfileRoute(where);
  const next=where===newTitles.key?newTitles:collections.find(c=>c.key===where);
  if(!profilePart&&!next&&!['home','catalog','collections','favorites','profile','search','latest'].includes(where))where='home';
@@ -319,7 +373,10 @@ function navigate(where,historyMove=false){
  }
  main.insertAdjacentHTML('beforeend','<section id="list" aria-label="'+(page==='profile'?'Личный профиль':'Дорамы')+'"></section>');
  if($('#lookup')){
-  $('#lookup').oninput=e=>{searchState().q=e.target.value;drawList()};
+  const input=$('#lookup');
+  input.oninput=e=>{if(e.isComposing){searchState().q=e.target.value;cancelLookupDraw()}else queueLookupDraw(e.target)};
+  input.oncompositionend=e=>queueLookupDraw(e.target);
+  input.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)queueLookupDraw(e.target,true)};
   $('#sort').onchange=e=>{searchState().sort=e.target.value;drawList()};
  }
  drawList();

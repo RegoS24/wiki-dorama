@@ -7,7 +7,7 @@ const meta=f.previewText({plot:'Оригинальное название — «
 assert.equal(f.previewText({plot:'Адвокат и наследница вспоминают отношения.',cast:'Ким'}).kind,'Сюжет');
 console.log('OK: preview stays inside its card, clipped rail cards skipped, metadata distinguished from plot');
 
-const draw=readFileSync('public/discover.js','utf8');const drawPart=draw.slice(draw.indexOf('function drawList(){'),draw.indexOf('function toolsRow(){'));let cleared=0;runInNewContext(drawPart+'\n;drawList()',{$:()=>null,resetListLoader(){},clearPreview(){cleared++}});assert.equal(cleared,1,'redrawing the list dismisses any preview of a removed card');
+const draw=readFileSync('public/discover.js','utf8');const drawPart=draw.slice(draw.indexOf('let lookupTimer=null;'),draw.indexOf('function toolsRow(){'));let cleared=0,cancelled=0;runInNewContext(drawPart+'\n;lookupTimer=1;drawList()',{$:()=>null,clearTimeout(){cancelled++},resetListLoader(){},clearPreview(){cleared++}});assert.equal(cancelled,1,'stale lookup is cancelled');assert.equal(cleared,1,'redrawing the list dismisses any preview of a removed card');
 console.log('OK: no orphaned preview after catalogue search or redraw');
 
 assert.equal(f.previewText({plotAvailable:false,plot:'Оригинальное название — тест',cast:'Актёр'}).body,'Описание сюжета пока отсутствует.');

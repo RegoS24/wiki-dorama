@@ -55,15 +55,25 @@ async function publish(button,task){
 function selectTitle(id){
  return '<select aria-label="Тайтл">'+visible().map(d=>opt(d.id,id,d.id+' · '+d.title)).join('')+'</select>';
 }
+function commentModerationPanel(current){
+ if(!auth.owner)return '';
+ const comments=current.comments||[],reports=current.commentReports||[];
+ const moderationCard=(c,reported=false)=>{
+  const label=c.actorKey?actorDisplayName(actorNameForKey(c.actorKey)):movie(c.title)?.title||'Дорама',edited=Number(c.edited)||0,id=Number(c.id);
+  const reasons=String(c.reasons||'').split(',').filter(k=>Object.hasOwn(discussionReportReasons,k)).map(k=>discussionReportReasons[k]);
+  return `<article class="box moderationCard"><div class="moderationHead"><b>${esc(label)} · Комментарий</b><small>${esc(c.author||'Зритель')}${c.spoiler?' · Спойлер':''}${c.parent?' · Ответ':''} · ${c.visible?'Опубликовано':'На проверке'}</small></div>${reported?'<div class="moderationReportCount"><b>Жалоб: '+Number(c.reportCount)+'</b><small>'+esc(reasons.join(' · '))+'</small></div>':''}${discussionPostText(c)}<div class="bar moderationActions">${!c.visible?'<button class="primary" data-edited="'+edited+'" data-approve="'+id+'">Одобрить</button>':''}${!c.spoiler?'<button class="secondary" data-edited="'+edited+'" data-comment-spoiler="'+id+'">'+(c.visible?'Пометить спойлером':'Одобрить как спойлер')+'</button>':''}${reported?'<button class="secondary" data-edited="'+edited+'" data-comment-dismiss="'+id+'">Закрыть жалобы</button>':''}<button class="link discussionDanger" data-edited="${edited}" data-reject="${id}">Удалить</button></div></article>`;
+ };
+ return `<details class="moderationPanel"><summary>Комментарии · ${comments.length} на проверке</summary><p class="hint">Публикации проверяет только создатель сайта.</p>${comments.map(c=>moderationCard(c)).join('')||'<p class="hint">Новых комментариев нет.</p>'}</details><details class="moderationPanel"><summary>Жалобы · ${reports.length} записей</summary><p class="hint">Жалоба не скрывает опубликованный комментарий автоматически. Проверь причину и выбери, как поступить.</p>${reports.map(c=>moderationCard(c,true)).join('')||'<p class="hint">Открытых жалоб нет.</p>'}</details>`;
+}
 function tools(){
  const {roles,comments,stats}=report;
  return `<div class="studio">${titleBar(auth.owner?'Студия создателя':'Студия редактора')}
  <div class="bar"><button class="primary" data-edit="0">+ Тайтл</button><button class="secondary" data-edit-actors>Актёры</button><button class="secondary" data-settings>Главная и события</button></div>
  ${deskTools()}
  ${auth.owner?'<details><summary>Резервная копия каталога</summary><p class="hint">Сохраняются опубликованные правки и оформление главной страницы. Основной каталог хранится в истории версий сайта. Личные профили, комментарии и ключи в архив не включаются.</p><p id="backupState" role="status">Проверяю ежедневную копию…</p><button class="secondary" type="button" id="downloadBackup">Скачать актуальную копию</button></details>':''}
- <details><summary>Комментарии · ${comments.length} на проверке</summary>${comments.map(c=>`<div class="box"><b>${esc(c.actorKey?actorDisplayName(actorNameForKey(c.actorKey)):movie(c.title)?.title||'Дорама')} · Комментарий</b><small>${esc(c.author)} ${c.spoiler?"· Спойлер":""}</small><p>${esc(c.comment)}</p><div class="bar"><button class="link" data-edited="${c.edited}" data-approve="${c.id}">Одобрить</button><button class="link" data-reject="${c.id}">Удалить</button></div></div>`).join('')}</details>
+ ${commentModerationPanel(report)}
  <details><summary>Статистика за 7 дней</summary><p>Один зритель с одного устройства учитывается один раз за сутки для каждого тайтла и типа действия.</p><table><tr><th>Тайтл</th><th>Открытия</th><th>Запуски</th></tr>${stats.map(x=>`<tr><td>${esc(movie(x.title)?.title)}</td><td>${x.opens}</td><td>${x.plays}</td></tr>`).join('')}</table></details>
- ${auth.owner?`<details><summary>Kodik · ${auth.kodik?'подключён':'подключить'}</summary><p>Поиск серий при открытии дорамы по ID. Используй ключ поставщика, выданный для твоего сайта. Без ключа доступны отдельные ссылки на плеер.</p><form class="form" id="provider"><label>Ключ API Kodik<input autocomplete="off" type="password" required name="token" maxlength="256"></label><button class="primary">Проверить и подключить</button></form>${auth.kodik?'<button class="link" id="unlink">Отключить Kodik</button>':''}</details><details><summary>Редакторы · ${roles.length}</summary><p>Укажи код из профиля редактора на его устройстве. Редактор сможет менять каталог, главную страницу и проверять отзывы.</p><form class="form" id="role">${field('person','Код из профиля','','text',true)}${field('label','Имя для владельца','','text',true)}<button class="primary">Назначить</button></form>${roles.map(x=>`<div class="bar">${esc(x.label)} <button class="link" data-revoke="${x.person}">Отозвать права</button></div>`).join('')}</details>`:''}
+ ${auth.owner?`<details><summary>Kodik · ${auth.kodik?'подключён':'подключить'}</summary><p>Поиск серий при открытии дорамы по ID. Используй ключ поставщика, выданный для твоего сайта. Без ключа доступны отдельные ссылки на плеер.</p><form class="form" id="provider"><label>Ключ API Kodik<input autocomplete="off" type="password" required name="token" maxlength="256"></label><button class="primary">Проверить и подключить</button></form>${auth.kodik?'<button class="link" id="unlink">Отключить Kodik</button>':''}</details><details><summary>Редакторы · ${roles.length}</summary><p>Укажи код из профиля редактора на его устройстве. Редактор сможет менять каталог и главную страницу. Модерация комментариев доступна только создателю.</p><form class="form" id="role">${field('person','Код из профиля','','text',true)}${field('label','Имя для владельца','','text',true)}<button class="primary">Назначить</button></form>${roles.map(x=>`<div class="bar">${esc(x.label)} <button class="link" data-revoke="${x.person}">Отозвать права</button></div>`).join('')}</details>`:''}
  <label class="form">Поиск по названию или номеру · до 80 совпадений<input id="findTitle" type="search"></label><div id="titles"></div></div>`;
 }
 async function studio(){
@@ -240,7 +250,10 @@ document.addEventListener('click',async e=>{
   if(!d.hidden&&visible().length===1)return message('Оставь хотя бы один тайтл');
   if(await askFirst((d.hidden?'Вернуть в каталог':'Убрать из каталога')+' «'+d.title+'»?'))publish(b,()=>rpc('archive',{id:d.id,hidden:!d.hidden,rev:d.rev||0}));
  }
- if(a.approve||a.reject)publish(b,()=>rpc(a.approve?'approve':'remove',{id:+(a.approve||a.reject),edited:+a.edited||0}));
+ if(a.approve&&auth.owner)publish(b,()=>rpc('approve',{id:+a.approve,edited:+a.edited||0}));
+ if(a.commentSpoiler&&auth.owner)publish(b,()=>rpc('comment.moderate',{id:+a.commentSpoiler,edited:+a.edited||0,action:'spoiler'}));
+ if(a.commentDismiss&&auth.owner)publish(b,()=>rpc('comment.moderate',{id:+a.commentDismiss,edited:+a.edited||0,action:'dismiss'}));
+ if(a.reject&&auth.owner&&await askFirst('Удалить этот комментарий?'))publish(b,()=>rpc('remove',{id:+a.reject,edited:+a.edited||0}));
  if(a.revoke)publish(b,()=>rpc('role',{person:a.revoke,remove:true}));
 });
 

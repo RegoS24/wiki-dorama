@@ -33,7 +33,7 @@ async function socialLoad(data,provider){
   if(!googleViewer)activateViewer('google',{id:user.id,first_name:viewerName(user.first_name),photo_100:providerPhoto(user.photo_100,true)});
   else if(googleViewer.id!==user.id)throw Error('Сначала выйди из текущего профиля.');
  }
- installProfile(acc,record,data.version);
+ await installRecoveredProfile(acc,record,data.version,data.payload);
 }
 async function resumeGoogle(){
  const session=socialSession();if(!googleOrigin()||!pairPattern.test(session))return false;
@@ -81,13 +81,18 @@ async function completeGoogle(result,nonce,pair,active=()=>true){
  pairingCode='';return true;
 }
 async function refreshSocialLinks(){
- if(!account)return;
- try{const result=await socialRequest('auth.status',{code:account.code});if(account)account.socialLinks=result.links}catch{}
+ const acc=account;if(!acc)return;
+ try{const result=await socialRequest('auth.status',{code:acc.code});if(account===acc)acc.socialLinks=result.links}catch{}
 }
 async function ensureVKCloud(){
  if(!vkViewer||!trustedVKFrame())throw Error('Войди через ВК в мини-приложении.');
  if(account){await confirmedVKStorage(account.code);account.linked=true}
  else{
+  // An existing VK profile may be temporarily inaccessible rather than absent.
+  const stored=await bridgeRequest('VKWebAppStorageGet',{keys:[profileSlot]});
+  const existing=stored.keys?.find(k=>k.key===profileSlot)?.value;
+  if(!Array.isArray(stored.keys))throw Error('ВК не подтвердил хранилище. Повтори попытку.');
+  if(existing){await connectProfile();if(!account)throw Error('Существующий профиль ВК пока недоступен. Повтори подключение.');return account}
   const acc=await accountKeys(newProfileCode()),record=snapshotProfile(profileName(),devicePerson?.portrait??-1);
   const payload=await sealProfile(acc,record),r=await profileRequest(acc,'register',{payload});
   // Install only after VK has acknowledged the storage write and read-back.
@@ -131,6 +136,8 @@ function vkPairDialog(pair=''){
  accountDialog('Привязать ВКонтакте',`<form class="form authFlow" id="vkPairForm"><p class="authLead">Вставь одноразовый код, полученный в настройках Google-профиля Wiki Dorama.</p><label>Код привязки<input name="pair" autocomplete="off" spellcheck="false" maxlength="64" value="${esc(pair)}" required></label><p class="authNote">После подтверждения ВК откроет тот же облачный профиль. Локальные избранное и история будут добавлены без замены уже сохранённых данных.</p><button class="primary">Привязать аккаунт</button></form>`);
  $('#vkPairForm').onsubmit=e=>{e.preventDefault();const p=String(new FormData(e.target).get('pair')||'').trim();guarded(async()=>{
   if(!pairPattern.test(p))throw Error('Проверь одноразовый код.');
+  const stored=await bridgeRequest('VKWebAppStorageGet',{keys:[profileSlot]});
+  if(!Array.isArray(stored.keys)||stored.keys.some(k=>k.key===profileSlot&&k.value))throw Error('Не удалось подтвердить, что хранилище ВК свободно. Сначала восстанови имеющийся профиль.');
   const localLikes=[...saved],localHistory=copyData(me.history||{}),localFinished=[...(me.finished||[])];
   const result=await socialRequest('auth.vk',{pair:p});const acc=await accountKeys(result.code),record=await openProfile(acc,result.payload);
   // Read-back avoids saying VK is linked if its own persistent storage failed.

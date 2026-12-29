@@ -15,5 +15,5 @@ for(const t of m.titles){
  for(const a of t.cast)assert.ok(known.has(a),a);
 }
 for(const a of m.actors){assert.ok(known.has(a.name)&&m.titles.some(t=>t.cast.includes(a.name)));assert.ok(a.author&&a.license.startsWith('CC BY')&&a.licenseUrl.startsWith('https://creativecommons.org/')&&a.photoSource.startsWith('https://commons.wikimedia.org/'));const hash=checkPhoto(a.image);assert.ok(!actorArt.has(hash));actorArt.add(hash)}
-assert.equal(atlas.length,1894+m.titles.length);assert.equal(actors.length,4298+m.actors.length);
+assert.equal(atlas.length,1894+m.titles.length);assert.equal(actors.length,4298+JSON.parse(fs.readFileSync('catalog-v100-data-evidence.json','utf8')).actorCorrections.length+m.actors.length);
 console.log('OK: '+m.titles.length+' expansion cards, '+m.actors.length+' licensed portraits, stable IDs, verified metadata, distinct images and no orphan actor records');
