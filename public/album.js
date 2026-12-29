@@ -36,7 +36,7 @@ async function albumReadCached(key){
   if(await albumProbe(u,2000)){albumBlobUrls.set(id,u);albumConfirmed.set(id,u);return u}URL.revokeObjectURL(u);await bucket.delete(albumCacheKey(key));
  }catch{}return null;
 }
-function albumIsBundled(key,url){const local=albumBundledImage(key);if(!local||!url)return false;try{return new URL(url,document.baseURI).href===new URL(local,document.baseURI).href||typeof service!=='undefined'&&new URL(url,document.baseURI).href===service+'/app/public/'+local}catch{return false}}
+function albumIsBundled(key,url){const local=albumBundledImage(key);if(!url)return false;try{const exact=new URL(url,document.baseURI).href;const stored=typeof privateMediaImage==='function'?privateMediaImage(key.startsWith('a:')?'actor':'poster',key.startsWith('a:')?personKey(key.slice(2)):key.slice(2)):'';return !!(stored&&exact===stored||local&&(exact===new URL(local,document.baseURI).href||typeof service!=='undefined'&&exact===service+'/app/public/'+local))}catch{return false}}
 async function albumStorePhoto(key,url){
  if(!albumRealImage(url))return false;if(albumIsBundled(key,url)||url.startsWith('data:image/'))return true;
  if(url.startsWith('blob:'))return albumBlobUrls.get(albumIdentity(key))===url;

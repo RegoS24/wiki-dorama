@@ -19,7 +19,7 @@ for(const [name,id] of [['Yoo In Na',633],['Yook Sung Jae',5451]]){
 }
 const actor='Kim Won Hae';assert.ok(!current.actorWikiPhotos.has(actor));
 const el={tagName:'IMG',isConnected:true,dataset:{actor},src:current.photoFor(actor),closest:()=>null,naturalWidth:0};elements.push(el);
-current.imageFallback({target:el});assert.ok(el.src.endsWith('/cast/4553'));
+assert.match(el.src,/media\/actor\/4553-/);current.imageFallback({target:el});assert.match(el.src,/mydramalist.com/);current.imageFallback({target:el});assert.ok(el.src.endsWith('/cast/4553'));
 current.imageFallback({target:el});assert.ok(el.src.startsWith('data:'));
 await current.recoverActorPortrait(actor,el);
 for(let i=0;i<10&&!el.src.startsWith(example);i++)await new Promise(r=>setTimeout(r,10));
