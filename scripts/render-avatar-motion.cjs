@@ -13,13 +13,13 @@ const palette={
 };
 const clamp=x=>Math.max(0,Math.min(1,x)),phase=x=>((x%1)+1)%1;
 const rgba=(c,a)=>'rgba('+c.join(',')+','+clamp(a)+')';
-function spot(ctx,x,y,r,c,a){if(a<=.005)return;let g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,rgba(c,a));g.addColorStop(.24,rgba(c,a*.52));g.addColorStop(1,rgba(c,0));ctx.fillStyle=g;ctx.fillRect(x-r,y-r,2*r,2*r)}
-function gleam(ctx,x,y,r,p,k,a=-.65){if(k<.005)return;ctx.save();ctx.translate(x,y);ctx.rotate(a);ctx.scale(1,.38);spot(ctx,0,0,r,p.c,.53*k);spot(ctx,0,0,r*.60,p.w,.87*k);ctx.restore()}
-function flare(ctx,x,y,r,p,k){spot(ctx,x,y,r*1.35,p.c,.28*k);spot(ctx,x,y,r*.28,p.w,.88*k);if(k<.06)return;
+function spot(ctx,x,y,r,c,a){if(a<=.005)return;let g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,rgba(c,a));g.addColorStop(.22,rgba(c,a*.72));g.addColorStop(.58,rgba(c,a*.23));g.addColorStop(1,rgba(c,0));ctx.fillStyle=g;ctx.fillRect(x-r,y-r,2*r,2*r)}
+function gleam(ctx,x,y,r,p,k,a=-.65){if(k<.005)return;ctx.save();ctx.translate(x,y);ctx.rotate(a);ctx.scale(1,.43);spot(ctx,0,0,r*1.35,p.c,.88*k);spot(ctx,0,0,r*.70,p.w,1.0*k);spot(ctx,0,0,r*.22,p.w,.88*k);ctx.restore()}
+function flare(ctx,x,y,r,p,k){spot(ctx,x,y,r*1.65,p.c,.51*k);spot(ctx,x,y,r*.49,p.w,.43*k);spot(ctx,x,y,r*.19,p.w,.98*k);if(k<.06)return;
  for(const [a,scale] of [[-.12,1],[Math.PI/2-.12,.68],[Math.PI/4,.22],[-Math.PI/4,.18]]){
   const dx=Math.cos(a)*r*scale,dy=Math.sin(a)*r*scale,g=ctx.createLinearGradient(x-dx,y-dy,x+dx,y+dy);
   g.addColorStop(0,rgba(p.w,0));g.addColorStop(.5,rgba(p.w,.9*k));g.addColorStop(1,rgba(p.w,0));
-  ctx.strokeStyle=g;ctx.lineWidth=1.05;ctx.beginPath();ctx.moveTo(x-dx,y-dy);ctx.lineTo(x+dx,y+dy);ctx.stroke()
+  ctx.strokeStyle=g;ctx.lineWidth=1.8;ctx.beginPath();ctx.moveTo(x-dx,y-dy);ctx.lineTo(x+dx,y+dy);ctx.stroke()
  }
 }
 function sample(points,u){const z=clamp(u)*(points.length-1),i=Math.min(points.length-2,Math.floor(z)),k=z-i;return points[i].map((x,j)=>x+(points[i+1][j]-x)*k)}
@@ -27,10 +27,10 @@ function draw(ctx,p,t,n){
  ctx.clearRect(0,0,512,512);ctx.globalCompositeOperation='lighter';
  // Each piece of jewelry has a bright glint that advances across its own facet.
  for(const [i,[x,y,r]] of p.gems.entries()){
-  const u=phase(t/(i===0?2.5:5)+i*.173),k=(.5+.5*Math.cos(TAU*u))**5;
-  spot(ctx,x,y,r*1.55,p.c,.11+.27*k);
-  gleam(ctx,x+(u-.5)*r*.7,y+(u-.5)*r*.28,r*1.25,p,.28+.69*k,-.8+i*.21);
-  flare(ctx,x-r*.13,y-r*.12,r*(1.15+.32*k),p,k*.87);
+  const u=phase(t/(i===0?2.5:5)+i*.173),k=(.5+.5*Math.cos(TAU*u))**2.5;
+  spot(ctx,x,y,r*1.95,p.c,.22+.44*k);
+  gleam(ctx,x+(u-.5)*r*.7,y+(u-.5)*r*.28,r*1.55,p,.42+.58*k,-.8+i*.21);
+  flare(ctx,x-r*.13,y-r*.12,r*(1.7+.5*k),p,k*.98);
  }
  // Moving sheen follows embroidered collars, actual feather tips, hair ornaments,
  // stars, and the paths of the background dragon / cinema ribbon.
@@ -40,18 +40,47 @@ function draw(ctx,p,t,n){
    const u=head-.24*j/6;if(u<0||u>1)continue;
    const [x,y]=sample(points,u),a=sample(points,u-.014),b=sample(points,u+.014);
    const ang=Math.atan2(b[1]-a[1],b[0]-a[0]),k=(1-j/7)**1.4*Math.sin(Math.PI*clamp(head/1.24))**1.25;
-   gleam(ctx,x,y,n==='dragon'?28:23,p,k*.86,ang);
+   gleam(ctx,x,y,n==='dragon'?42:35,p,k*.98,ang);
   }
  }
- // The face is untouched; bright particles are confined to the environment.
- const env=n==='dragon'?[[39,179],[60,96],[465,103],[465,239],[36,331]]:n==='phoenix'?[[43,68],[65,200],[467,125],[483,280]]:n==='dynasty'?[[59,66],[88,148],[465,164],[45,267],[472,316],[92,432]]:[[51,121],[478,96],[460,222],[26,296]];
- for(const [i,[x,y]] of env.entries()){
-  const k=.5+.5*Math.sin(TAU*t/5+i*1.7);
-  const ang=TAU*t/10+i;
-  if(n==='dragon'||n==='phoenix'){
-   ctx.save();ctx.translate(x+Math.cos(ang)*10,y+Math.sin(ang)*12);ctx.rotate(ang*.2);ctx.scale(1,.65);spot(ctx,0,0,57,p.c,.09+.07*k);ctx.restore()
-  } else flare(ctx,x,y,10,p,k**4*.74)
+ // Soft volumetric light in the background, at the edges INSIDE the
+ // circular crop. No generic strobe or uniform overlay.
+ const rim={
+  dragon:[[[103,91],[75,144],[63,205],[70,271],[92,334],[137,398]],[[402,92],[441,149],[455,210],[449,269],[427,331],[391,394]],[[159,427],[222,472],[281,475],[340,447],[391,394]]],
+  phoenix:[[[110,88],[82,132],[66,196],[70,258],[87,308]],[[395,89],[430,130],[452,180],[449,249],[425,316]],[[119,386],[159,432],[215,465],[282,470],[350,446],[397,402]]],
+  dynasty:[[[102,88],[74,130],[63,188],[69,243]],[[407,91],[441,147],[453,209],[440,263]],[[119,389],[163,435],[218,469],[286,473],[351,442],[401,399]]],
+  cinema:[[[102,91],[76,143],[62,203],[76,270]],[[391,100],[430,148],[449,204],[441,266]],[[132,399],[183,447],[241,472],[302,470],[356,442],[403,392]]]
+ }[n];
+ for(const [i,points] of rim.entries()){
+  const phaseHead=phase(t/5+i*.32)*1.24;
+  for(let j=0;j<10;j++){
+   const u=phaseHead-.24*j/9;if(u<0||u>1)continue;
+   const [x,y]=sample(points,u),a=sample(points,u-.015),b=sample(points,u+.015),angle=Math.atan2(b[1]-a[1],b[0]-a[0]);
+   const k=(1-j/10)**1.5*Math.sin(Math.PI*clamp(phaseHead/1.24))**1.25;
+   ctx.save();ctx.translate(x,y);ctx.rotate(angle);ctx.scale(1,.65);
+   spot(ctx,0,0,66,p.c,k*.29);
+   spot(ctx,0,0,30,p.c,k*.30);
+   ctx.restore();
+   if(j===0)gleam(ctx,x,y,27,p,k*.72,angle);
+  }
  }
+ const env=n==='dragon'?[[82,158],[105,104],[424,129],[446,234],[91,326]]:n==='phoenix'?[[111,93],[84,200],[426,131],[439,280],[363,396]]:n==='dynasty'?[[105,103],[87,164],[433,164],[76,267],[430,316],[122,412]]:[[89,155],[426,135],[437,222],[80,296]];
+ for(const [i,[x,y]] of env.entries()){
+  const k=.5+.5*Math.sin(TAU*t/5+i*1.7),ang=TAU*t/10+i;
+  if(n==='dragon'||n==='phoenix'){
+   ctx.save();ctx.translate(x+Math.cos(ang)*12,y+Math.sin(ang)*13);ctx.rotate(ang*.2);ctx.scale(1,.61);
+   spot(ctx,0,0,75,p.c,.22+.19*k);ctx.restore();
+  }else{
+   spot(ctx,x,y,49,p.c,.12+.17*k);flare(ctx,x,y,16,p,k**2*.88);
+  }
+ }
+ // Preserve eyes, nose, and mouth entirely; a feathered cutout avoids abrupt
+ // edges while keeping jewelry near the forehead and ears luminous.
+ ctx.globalCompositeOperation='destination-out';
+ ctx.save();ctx.translate(258,228);ctx.scale(.83,1.12);spot(ctx,0,0,104,[0,0,0],1);ctx.restore();
+ ctx.globalCompositeOperation='source-over';
+ // The very central portrait pixels must be fully transparent, never a glow on lips.
+ ctx.save();ctx.beginPath();ctx.ellipse(258,228,54,69,0,0,TAU);ctx.clip();ctx.clearRect(175,144,165,170);ctx.restore();
  ctx.globalCompositeOperation='source-over';
 }
 for(const [name,p] of Object.entries(palette)){
