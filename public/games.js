@@ -213,14 +213,101 @@ function profileLibrary(){
  <section class="dashPanel">${sectionHead('Личные подборки','Создавай свои списки дорам','<button class="primary" data-custom="-1">＋ Создать</button>')}${myLists().length?personalSets():'<div class="dashEmpty"><p>Создай первую подборку под настроение или событие.</p></div>'}</section>
  <section class="dashPanel">${sectionHead(personalMode()?'Мои заметки':'Мои публикации','Личные записи и обсуждения','<button class="secondary" data-posts>Открыть ›</button>')}</section>`;
 }
+/* Reward hub: earned entries use the existing permanent unlock rules and IDs. */
+let rewardTab='overview',rewardFilter='all';
+const rewardTabs=[['overview','Обзор','home'],['achievements','Достижения','star'],['frames','Рамки аватара','glint'],['avatars','Аватарки','user'],['cards','Карточки актёров','sets']];
+const rewardProgress=(current,goal)=>Math.max(0,Math.min(goal,Number(current)||0));
+function rewardEntries(){
+ const achievement=achievementRows().map(x=>({...x,kind:'achievement',tier:'achievement',available:x.won,art:'badge-'+x.id+'.webp'}));
+ const frames=allRewardFrameIds.map(id=>{const f=avatarFrames[id],available=frameAvailable(id);return {id,name:f.name,task:f.task,goal:f.goal,current:available?f.goal:rewardProgress(f.count(),f.goal),available,kind:'frame',tier:f.premium?'gold':'quest'}});
+ const avatars=avatarCollection.filter(a=>a.goal).map(a=>{const available=portraitAvailable(a.id);return {...a,current:available?a.goal:rewardProgress(a.count(),a.goal),available,kind:'avatar'}});
+ return [...achievement,...frames,...avatars];
+}
+function rewardDailyTasks(){
+ const active=Object.keys(tasks).filter(k=>(festival()||!['gift','guess'].includes(k))&&(k!=='episode'||visible().some(d=>d.videos?.length)));
+ const meta={open:['play','data-lucky'],like:['heart','data-lucky'],chat:['glint','data-viki'],quiz:['star','data-quiz'],gift:['snow','data-present'],guess:['glint','data-guess'],rate:['star','data-lucky'],episode:['play','data-nav="catalog"']};
+ return active.map(id=>({id,name:tasks[id],done:!!me.daily?.includes(id),points:id==='gift'?15:5,ico:meta[id][0],action:meta[id][1]}));
+}
+function rewardStats(rows){
+ const count=kind=>rows.filter(x=>x.kind===kind);
+ const group=kind=>({total:count(kind).length,won:count(kind).filter(x=>x.available).length});
+ const gold=rows.filter(x=>x.tier==='gold'),won=rows.filter(x=>x.available).length;
+ return {total:rows.length,won,achievement:group('achievement'),frame:group('frame'),avatar:group('avatar'),gold:{total:gold.length,won:gold.filter(x=>x.available).length}};
+}
+function rewardBest(rows){
+ const order={achievement:0,frame:1,avatar:2};
+ const candidates=rows.filter(x=>!x.available).sort((a,b)=>Number(a.tier==='gold')-Number(b.tier==='gold')||b.current/b.goal-a.current/a.goal||a.goal-b.goal||order[a.kind]-order[b.kind]);
+ // Show one near-term goal from each category before repeating a category.
+ const best=[];for(const kind of ['achievement','frame','avatar']){const first=candidates.find(x=>x.kind===kind);if(first)best.push(first)}
+ return [...best,...candidates.filter(x=>!best.includes(x))].slice(0,3).sort((a,b)=>b.current/b.goal-a.current/a.goal);
+}
+function rewardArtwork(x){
+ if(x.kind==='frame')return framePreview(x.id);
+ if(x.kind==='avatar')return avatarPreview(x.id);
+ const url=typeof offlineAssets!=='undefined'&&typeof fileEdition!=='undefined'&&fileEdition?offlineAssets[x.art]:'assets/'+x.art;
+ return '<img class="rewardBadgeArt" loading="eager" decoding="async" src="'+esc(url)+'" alt="">';
+}
+function rewardMeter(x,visibleLabel=true){
+ return '<div class="rewardMeter"><progress aria-label="'+esc(x.name)+' · прогресс" max="'+x.goal+'" value="'+x.current+'"></progress>'+(visibleLabel?'<span>'+x.current+' / '+x.goal+'</span>':'')+'</div>';
+}
+function rewardAction(x){
+ if(x.kind==='frame')return 'data-try-frame="'+x.id+'"';
+ if(x.kind==='avatar')return 'data-try-avatar="'+x.id+'"';
+ return 'data-reward-achievement="'+esc(x.id)+'"';
+}
+function rewardGoalCard(x){
+ const labels={achievement:'Достижение',frame:'Рамка',avatar:'Аватарка'};
+ return `<button class="rewardGoalCard" ${rewardAction(x)} aria-haspopup="dialog"><span class="rewardGoalArt" data-kind="${x.kind}">${rewardArtwork(x)}</span><span class="rewardGoalInfo"><small>${x.tier==='gold'?'GOLD · ':''}${labels[x.kind]}</small><b>${esc(x.name)}</b><span>${esc(x.task)}</span>${rewardMeter(x)}</span>${icon('prev')}</button>`;
+}
+function rewardHero(rows,stats,daily){
+ const percent=Math.round(stats.won/Math.max(1,stats.total)*100),done=daily.filter(x=>x.done).length;
+ return `<section class="rewardHero">
+  <div class="rewardHeroMain"><div class="rewardHeroCopy"><span class="rewardEyebrow">${icon('star')} ЛИЧНАЯ КОЛЛЕКЦИЯ</span><h2>Твоя коллекция наград</h2><p>Смотри дорамы, выполняй задания и открывай уникальные достижения, рамки и аватарки.</p><div class="rewardTotal"><strong>${stats.won}<small> / ${stats.total}</small></strong><span>наград получено · ${percent}%</span></div><progress aria-label="Общий прогресс наград" max="${stats.total}" value="${stats.won}"></progress><small>Учитываются достижения и награды за задания. Базовые образы учитываются отдельно.</small></div>
+  <div class="rewardHeroArt" aria-hidden="true"><img src="assets/badge-cinema.webp" alt=""><img src="assets/badge-viki.webp" alt=""><img src="assets/badge-critic.webp" alt=""></div></div>
+  <div class="rewardHeroSide"><div class="rewardFriend"><span class="rewardFriendAvatar">${fox()}</span><div><small>ДРУЖБА С ВИКИ</small><strong>Уровень ${level()}</strong></div></div><div class="rewardXp"><progress aria-label="Прогресс дружбы" max="50" value="${me.xp%50}"></progress><span>${me.xp%50} / 50 XP до уровня ${level()+1}</span></div><div class="rewardWallet"><div>${icon('snow')}<strong>${Number(me.coins)||0}</strong><span>снежинок</span></div><div>${icon('check')}<strong>${done}/${daily.length}</strong><span>заданий сегодня</span></div></div><button class="primary" data-tree>Задания и игры</button></div>
+ </section>`;
+}
+function rewardNavigation(stats){
+ const count={achievements:stats.achievement,frames:stats.frame,avatars:stats.avatar};
+ return '<div class="rewardTabs" role="group" aria-label="Категории наград">'+rewardTabs.map(([key,title,ico])=>`<button data-reward-tab="${key}" aria-pressed="${rewardTab===key}">${icon(ico)}<span>${title}</span>${count[key]?'<small>'+count[key].won+'/'+count[key].total+'</small>':key==='cards'?'<small>'+new Set(me.cards||[]).size+'</small>':''}</button>`).join('')+'</div>';
+}
+function rewardDaily(daily){
+ const done=daily.filter(x=>x.done).length;
+ const ordered=[...daily].sort((a,b)=>Number(a.done)-Number(b.done));
+ return `<section class="rewardPanel rewardDaily"><div class="rewardPanelHead"><div><h2>Задания на сегодня</h2><p>Обновляются в полночь по Москве.</p></div><span class="rewardCount">${done}/${daily.length}</span></div>
+ <div class="rewardDailyList">${ordered.map(t=>`<div class="rewardDailyRow ${t.done?'is-done':''}"><span class="rewardTaskIcon">${icon(t.done?'check':t.ico)}</span><span class="rewardDailyName"><b>${esc(t.name)}</b><small>${t.done?'Выполнено':'+'+t.points+' XP · +'+t.points+' снежинок'}</small></span>${t.done?'<span class="rewardDone">'+icon('check')+' Готово</span>':'<button class="rewardTaskButton" '+t.action+'>Начать '+icon('prev')+'</button>'}</div>`).join('')}</div>
+ <button class="link rewardLink" data-tree>Все задания и игры ${icon('prev')}</button></section>`;
+}
+function rewardGoldPreview(rows,stats){
+ const list=rows.filter(x=>x.tier==='gold');
+ // Four thematic pairs across the real approved frame and portrait artwork.
+ return `<section class="rewardPanel rewardGoldPanel"><div class="rewardPanelHead"><div><span class="rewardGoldLabel">✦ GOLD</span><h2>Премиум-коллекция</h2><p>Восемь анимированных наград за выдающиеся достижения. Только за активность.</p></div><span class="rewardCount">${stats.gold.won}/${stats.gold.total}</span></div>
+ <div class="rewardGoldGrid">${list.map(x=>`<button class="rewardGoldCard" ${rewardAction(x)} aria-haspopup="dialog"><span class="rewardGoldArt" data-kind="${x.kind}">${rewardArtwork(x)}</span><span class="rewardGoldType">${x.kind==='frame'?'РАМКА':'АВАТАРКА'}</span><b>${esc(x.name)}</b><small>${esc(x.task)}</small>${x.available?'<span class="rewardDone">'+icon('check')+' Получено</span>':rewardMeter(x)}</button>`).join('')}</div></section>`;
+}
+function rewardAchievementPanel(rows,stats){
+ const all=rows.filter(x=>x.kind==='achievement');
+ const filtered=all.filter(x=>rewardFilter==='all'||(rewardFilter==='earned'?x.available:!x.available));
+ return `<section class="rewardPanel rewardAchievementPanel"><div class="rewardPanelHead"><div><h2>Достижения</h2><p>Коллекционные медали остаются в профиле навсегда.</p></div><span class="rewardCount">${stats.achievement.won}/${stats.achievement.total}</span></div>
+ <div class="rewardFilters" role="group" aria-label="Фильтр достижений">${[['all','Все'],['earned','Полученные'],['locked','В процессе']].map(([key,title])=>'<button data-reward-filter="'+key+'" aria-pressed="'+(rewardFilter===key)+'">'+title+'</button>').join('')}</div>
+ <div class="rewardMedalGrid">${filtered.map(x=>`<button class="rewardMedal ${x.available?'is-earned':''}" ${rewardAction(x)} aria-haspopup="dialog"><span class="rewardMedalArt">${rewardArtwork(x)}<span class="rewardMedalState">${icon(x.available?'check':'lock')}</span></span><b>${esc(x.name)}</b><small>${esc(x.task)}</small>${x.available?'<span class="rewardDone">'+icon('check')+' Получено</span>':rewardMeter(x)}</button>`).join('')||'<p class="rewardEmpty">Пока здесь нет наград. Выбери другой фильтр.</p>'}</div></section>`;
+}
+function rewardAchievementDialog(id){
+ const x=rewardEntries().find(v=>v.kind==='achievement'&&v.id===id);if(!x)return;
+ show(titleBar('Достижение')+`<div class="rewardDetail"><span class="rewardDetailArt">${rewardArtwork(x)}</span><h3>${esc(x.name)}</h3><span class="${x.available?'rewardDone':'rewardDetailLocked'}">${icon(x.available?'check':'lock')} ${x.available?'Получено':'Ещё не получено'}</span><p>${esc(x.task)}</p>${rewardMeter(x)}<p class="hint">Награда сохраняется в коллекции после выполнения условия.</p><button class="primary" data-close>Готово</button></div>`);
+}
+function rewardCardsPanel(){
+ const count=new Set(me.cards||[]).size;
+ return `<section class="rewardPanel rewardActorCards"><div class="rewardPanelHead"><div><h2>Карточки актёров</h2><p>Пополняй личный альбом фотографиями любимых актёров.</p></div><span class="rewardCount">${count}</span></div><div class="rewardCardsTrade"><img src="assets/badge-collector.webp" alt=""><div><h3>Открой новую карточку</h3><p>Случайная карточка из каталога за 20 снежинок. Дубликатов не будет.</p><button class="primary" data-card ${me.coins<20?'disabled':''}>Открыть · 20 ${icon('snow')}</button>${festival()?'<button class="link" data-wheel>Колесо удачи</button>':''}</div></div><div class="rewardAlbum">${album()}</div></section>`;
+}
 function profileRewards(){
- const total=rewardIds.length,unlocked=rewardIds.filter(frameAvailable).length;
- const premiumTotal=typeof premiumFrameIds!=='undefined'?premiumFrameIds.length:0,premiumUnlocked=typeof premiumFrameIds!=='undefined'?premiumFrameIds.filter(frameAvailable).length:0;
- return `<div class="dashRewardLead"><section class="dashPanel"><span class="dashIcon">${icon('snow')}</span><strong>${me.coins}</strong><p>Снежинок</p><button class="primary" data-tree>Задания и игры</button></section><section class="dashPanel"><span class="dashIcon">${icon('star')}</span><strong>${unlocked} / ${total}</strong><p>Коллекционные рамки${premiumTotal?' · GOLD '+premiumUnlocked+'/'+premiumTotal:''}</p><button class="secondary" data-frame-menu>Примерить рамки</button></section><section class="dashPanel"><span class="dashIcon">${icon('glint')}</span><strong>${level()}</strong><p>Уровень дружбы · ${me.xp%50}/50</p><progress class="level" max="50" value="${me.xp%50}"></progress></section></div>
- <section class="dashPanel dashFrames">${frameGallery()}</section>
- <section class="dashPanel dashAvatars">${avatarGallery()}</section>
- <div class="dashTwo"><section class="dashPanel">${sectionHead('Достижения','Награды за активность')}<div class="dashAwards">${awards()}</div></section>
- <section class="dashPanel">${sectionHead('Карточки актёров · '+me.cards.length,'Твоя коллекция')}${album()}<button class="link" data-tree>Открыть задания ›</button></section></div>`;
+ const rows=rewardEntries(),stats=rewardStats(rows),daily=rewardDailyTasks(),best=rewardBest(rows);
+ let content='';
+ if(rewardTab==='achievements')content=rewardAchievementPanel(rows,stats);
+ else if(rewardTab==='frames')content='<section class="rewardPanel rewardCollection dashFrames"><div class="rewardPanelHead"><div><h2>Коллекция рамок</h2><p>Примеряй любые рамки; надеть можно только открытые.</p></div><span class="rewardCount">'+stats.frame.won+'/'+stats.frame.total+' за задания</span></div>'+frameGallery()+'</section>';
+ else if(rewardTab==='avatars')content='<section class="rewardPanel rewardCollection dashAvatars">'+avatarGallery()+'</section>';
+ else if(rewardTab==='cards')content=rewardCardsPanel();
+ else content=`<div class="rewardOverview"><section class="rewardPanel rewardGoals"><div class="rewardPanelHead"><div><h2>Ближайшие цели</h2><p>Награды, до которых тебе осталось меньше всего.</p></div><span class="rewardCount">${best.length}</span></div><div class="rewardGoalsList">${best.length?best.map(rewardGoalCard).join(''):'<p class="rewardEmpty">Все награды уже получены. Отличная коллекция!</p>'}</div><div class="rewardMiniStats">${[['achievements','Достижения',stats.achievement],['frames','Рамки',stats.frame],['avatars','Аватарки',stats.avatar]].map(([key,title,stat])=>`<button data-reward-tab="${key}"><strong>${stat.won}/${stat.total}</strong><span>${title}</span><progress aria-label="${title}" max="${stat.total}" value="${stat.won}"></progress></button>`).join('')}</div></section>${rewardDaily(daily)}</div>${rewardGoldPreview(rows,stats)}`;
+ return '<div class="rewardHub">'+rewardHero(rows,stats,daily)+rewardNavigation(stats)+'<div class="rewardTabContent">'+content+'</div></div>';
 }
 function profileAppearance(){
  const selected=presetCoverIndex(me),custom=privateCoverData(me);
@@ -309,6 +396,13 @@ document.addEventListener('click',async e=>{
  const a=b.dataset;
  if('theme'in a){me.theme=document.documentElement.dataset.theme==='dark'?'light':'dark';paintTheme();saveMe();if(page==='profile')drawList()}
  if(a.tab&&[1,2,3,4,5].includes(+a.tab)){tabState=+a.tab;drawList()}
+ if(a.rewardTab&&rewardTabs.some(([key])=>key===a.rewardTab)){
+  rewardTab=a.rewardTab;rewardFilter='all';drawList();
+  document.querySelector('.rewardTabs [data-reward-tab="'+rewardTab+'"]')?.focus({preventScroll:true});
+ }
+ if(['all','earned','locked'].includes(a.rewardFilter)){rewardFilter=a.rewardFilter;drawList();document.querySelector('[data-reward-filter="'+rewardFilter+'"]')?.focus({preventScroll:true})}
+ if(a.rewardAchievement)rewardAchievementDialog(a.rewardAchievement)
+
  if(a.profileGenre&&genres.includes(a.profileGenre)){me.genres=preferences().includes(a.profileGenre)?preferences().filter(g=>g!==a.profileGenre):[...preferences(),a.profileGenre];saveMe();drawList()}
  if(['auto','light','dark'].includes(a.profileTheme)){me.theme=a.profileTheme;paintTheme();saveMe();drawList()}
  if(['auto','rotate','snow'].includes(a.profilePref)){
@@ -327,7 +421,7 @@ document.addEventListener('click',async e=>{
   if(me.coins<10)return message('Нужно ещё '+(10-me.coins)+' ❄');
   me.coins-=10;me.toys.push(+a.toy);saveMe();gameRoom();emotion('✦');
  }
- if('card'in a){const msg=drawActor(20);gameRoom();message(msg)}
+ if('card'in a){const msg=drawActor(20);if(page==='profile'&&profileSection==='rewards'&&rewardTab==='cards'&&!modal.open)drawList();else gameRoom();message(msg)}
  if('secret'in a&&++taps%3===0){if(!me.secret){me.secret=true;grant(30)}bonus()}
  if('guess'in a)guess();
  if('wheel'in a)wheel();

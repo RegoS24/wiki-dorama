@@ -14,6 +14,10 @@ const genres=['Романтика','Драма'];const preferences=()=>[];const 
 const statusNames=['Без статуса','Смотрю','В планах','Просмотрено','Брошено'];
 const visible=()=>films,progress=d=>me.history[d.id]||{},byTime=(a,b)=>progress(b).stamp-progress(a).stamp,level=()=>1;
 const icon=k=>'['+k+']',esc=s=>s,fox=()=>'<img alt="Вики">',resetDay=()=>{},signedIn=()=>!!account,connection=()=>null;
+const allRewardFrameIds=rewardIds,avatarCollection=[{id:10,name:'Новая аватарка',tier:'quest',goal:5,task:'Задание',count:()=>0}],portraitAvailable=()=>false,avatarPreview=id=>'<span>avatar'+id+'</span>';
+const achievementRows=()=>[{id:'cinema',name:'Киноман',task:'Просмотри дораму',goal:1,current:0,ico:'play',won:false}];
+const tasks={open:'Открой дораму',like:'Добавь в избранное',chat:'Спроси Вики',quiz:'Пройди дорамометр',gift:'Забери подарок',guess:'Угадай дораму',rate:'Оцени дораму',episode:'Посмотри серию'};
+
 const frameAvailable=id=>false,framePreview=id=>'<span>frame'+id+'</span>',frameStatus=()=>'<progress/>',wornFrame=()=>0,frameGallery=()=>'<div>Рамки аватара</div>',avatarGallery=()=>'<div>Коллекция аватарок</div>';
 const suggest=()=>films,rail=(list,subtitle)=>list.map(d=>d.title+' '+subtitle(d)).join(' '),posters=list=>list.map(d=>d.title).join(' '),episodeLabel=()=> 'Серия 3',clock=t=>'01:15',actorChip=x=>x;
 const myLists=()=>[],personalSets=()=>'',personalMode=()=>false,album=()=>'<p>Коллекция актёров</p>',awards=()=>'<span>Киноман</span>';

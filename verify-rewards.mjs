@@ -1,0 +1,31 @@
+import assert from 'node:assert/strict';
+import {readFileSync as read} from 'node:fs';
+import {runInNewContext} from 'node:vm';
+const js=n=>read('public/'+n+'.js','utf8');
+const clip=(s,a,b)=>s.slice(s.indexOf(a),s.indexOf(b,s.indexOf(a)+1));
+const source=js('games'),frameSrc=js('frames');
+const fixture=`
+let me={history:{},finished:[],seconds:0,coins:12,xp:17,stars:[],cards:[],daily:[],gifts:[],toys:[],unlockedAchievements:[],unlockedFrames:[],unlockedAvatars:[]},account=null,devicePerson=null,loginBusy=false;
+let saved=new Set(), earned=new Set(),ratings=[],seasonal=true;
+const local=()=>({}),level=()=>1+Math.floor(me.xp/50),esc=s=>String(s),icon=k=>'['+k+']',fox=()=>'<img alt="Вики">',signedIn=()=>false,foxIndex=()=>0,portraits=Array.from({length:18},(_,i)=>'avatar'+i+'.webp');
+const festival=()=>seasonal,visible=()=>[{id:1,videos:[]}],heading=x=>x,titleBar=x=>x,show=x=>out=x,album=()=>me.cards.join(',');
+let out='';
+const unique=a=>[...new Set(a)],message=()=>{},modal={close(){}},queueMicrotask=()=>{};
+`;
+const api=runInNewContext([fixture,clip(source,'const tasks=','const looks='),clip(source,'const milestones=','function awards('),frameSrc,clip(source,'let rewardTab=','function profileAppearance('),`({rewardEntries,rewardStats,rewardBest,rewardDailyTasks,profileRewards,rewardAchievementDialog,me:()=>me,saved:()=>saved,view(t,f='all'){rewardTab=t;rewardFilter=f;return profileRewards()},out:()=>out,setSeasonal:x=>seasonal=x})`].join('\n'),{document:{addEventListener(){}},window:{addEventListener(){}}});
+let rows=api.rewardEntries(),stats=api.rewardStats(rows);assert.equal(rows.length,28);assert.equal(stats.won,0);assert.equal(stats.achievement.total,12);assert.equal(stats.frame.total,8);assert.equal(stats.avatar.total,8);assert.equal(stats.gold.total,8);
+let html=api.profileRewards();assert.match(html,/Ближайшие цели/);assert.match(html,/Задания на сегодня/);assert.match(html,/Премиум-коллекция/);
+assert.equal(api.rewardBest(rows).length,3);assert.equal(new Set(api.rewardBest(rows).map(x=>x.kind)).size,3);
+assert.equal(api.rewardDailyTasks().length,7);assert.equal(api.rewardDailyTasks().find(x=>x.id==='gift').points,15);assert.ok(api.rewardDailyTasks().every(x=>x.id!=='episode'));
+api.setSeasonal(false);assert.equal(api.rewardDailyTasks().length,5);api.setSeasonal(true);
+api.me().daily=['open','gift'];assert.equal(api.rewardDailyTasks().filter(x=>x.done).length,2);
+assert.equal((api.view('achievements','all').match(/class="rewardMedal /g)||[]).length,12);
+assert.match(api.view('achievements','earned'),/Пока здесь нет наград/);
+api.me().unlockedAchievements=['cinema'];api.me().unlockedFrames=[4,8];api.me().unlockedAvatars=[10,14];rows=api.rewardEntries();stats=api.rewardStats(rows);assert.equal(stats.won,5);assert.equal(stats.gold.won,2);assert.equal(rows.find(x=>x.kind==='frame'&&x.id===8).current,50);
+assert.equal((api.view('achievements','earned').match(/class="rewardMedal /g)||[]).length,1);assert.equal((api.view('achievements','locked').match(/class="rewardMedal /g)||[]).length,11);
+assert.equal((api.view('frames').match(/data-try-frame="/g)||[]).length,12);assert.equal((api.view('avatars').match(/data-try-avatar="/g)||[]).length,12);
+assert.match(api.view('cards'),/20 снежинок/);assert.match(api.view('cards'),/data-card disabled/);api.me().coins=20;assert.doesNotMatch(api.view('cards'),/data-card disabled/);
+api.rewardAchievementDialog('cinema');assert.match(api.out(),/Получено/);assert.match(api.out(),/badge-cinema.webp/);
+for(const x of rows.filter(x=>x.kind==='achievement')){const b=read('public/assets/'+x.art);assert.equal(b.toString('ascii',8,12),'WEBP');assert.ok(b.includes(Buffer.from('ALPH')));assert.ok(b.length<70000)}
+const before=JSON.stringify(api.me());api.view('overview');api.view('achievements');api.view('frames');api.view('avatars');assert.equal(JSON.stringify(api.me()),before);
+console.log('OK: 28 real unlockable rewards, 8 GOLD, permanent progress, task availability, achievement filters, avatar/frame preview routes, 12 alpha badge assets, read-only rendering');
