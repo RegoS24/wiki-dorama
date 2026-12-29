@@ -62,3 +62,15 @@ assert.ok(app.wearFrame(4));assert.equal(app.queued(),2);
 assert.match(app.framedAvatar('xyz',7),/data-ring="7"/);
 assert.match(app.framedAvatar('xyz',99),/data-ring="0"/);
 console.log('OK: frame quests, progress, legacy levels, award persistence, guest and cloud isolation, avatar and club previews');
+const frameCss=readFileSync('public/frames.css','utf8');
+for(const [offset,name] of ['lilac','aurora','gold','fir','ice','sakura','crown'].entries()){
+ const id=offset+1;
+ assert.ok(frameCss.includes('[data-ring="'+id+'"]{--ring-art:url(assets/frame-art-'+name+'.webp)}'));
+ const img=readFileSync('public/assets/frame-art-'+name+'.webp');
+ assert.equal(img.toString('ascii',8,12),'WEBP');
+ assert.ok(img.includes(Buffer.from('ALPH'))||img.includes(Buffer.from('VP8L')),'Frame alpha missing: '+name);
+ assert.ok(img.length<70000,'Frame is too large');
+}
+assert.doesNotMatch(frameCss,/\.framedAvatar\[data-ring="(?:1|2|3)"\]\{box-shadow/);
+assert.match(frameCss,/\.framedAvatar:not\(\[data-ring="0"\]\):after/);
+console.log('OK: all seven themed transparent WebP overlays; stable frame IDs and plain avatar without decoration');

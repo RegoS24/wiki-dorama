@@ -1,20 +1,20 @@
-/* The clear openings of the four painted rings sit just inside the avatar. */
-.framedAvatar{position:relative;display:inline-grid;flex:none;border-radius:50%;isolation:isolate;font-style:normal}
+/* Generated, separately packed transparent artwork. Stable data-ring IDs preserve earned rewards. */
+.framedAvatar{position:relative;display:inline-grid;flex:none;border-radius:50%;isolation:isolate;font-style:normal;overflow:visible}
 .framedAvatar>img{display:block;object-fit:cover;border-radius:50%}
-.framedAvatar[data-ring="1"]{box-shadow:0 0 0 3px #ab83e7}
-.framedAvatar[data-ring="2"]{box-shadow:0 0 0 3px #38bbca,0 0 24px #48e1c389}
-.framedAvatar[data-ring="3"]{box-shadow:0 0 0 2px #ab6e1d,0 0 0 5px #ffe09f}
-[data-ring="4"]{--ring-art:url(assets/frame-fir.webp);--ring-size:132%;--ring-y:1%}
-[data-ring="5"]{--ring-art:url(assets/frame-ice.webp);--ring-size:130%}
-[data-ring="6"]{--ring-art:url(assets/frame-sakura.webp);--ring-size:132%}
-[data-ring="7"]{--ring-art:url(assets/frame-crown.webp);--ring-size:138%}
-.framedAvatar:after{content:"";position:absolute;z-index:2;pointer-events:none;left:50%;top:calc(50% + var(--ring-y,0%));width:var(--ring-size,0%);aspect-ratio:1;transform:translate(-50%,-50%);background:var(--ring-art,none) center/contain no-repeat}
+.framedAvatar:not([data-ring="0"]){--ring-size:138%;background:var(--wash)}
+[data-ring="1"]{--ring-art:url(assets/frame-art-lilac.webp)}
+[data-ring="2"]{--ring-art:url(assets/frame-art-aurora.webp)}
+[data-ring="3"]{--ring-art:url(assets/frame-art-gold.webp)}
+[data-ring="4"]{--ring-art:url(assets/frame-art-fir.webp)}
+[data-ring="5"]{--ring-art:url(assets/frame-art-ice.webp)}
+[data-ring="6"]{--ring-art:url(assets/frame-art-sakura.webp)}
+[data-ring="7"]{--ring-art:url(assets/frame-art-crown.webp)}
+.framedAvatar:not([data-ring="0"]):after{content:"";position:absolute;z-index:2;pointer-events:none;left:50%;top:50%;width:var(--ring-size);aspect-ratio:1;transform:translate(-50%,-50%);background:var(--ring-art,none) center/contain no-repeat}
 .framedAvatar .mascot{animation:none;overflow:hidden}
-.personLine .framedAvatar:not([data-ring="0"]){margin:6px}
-#member .framedAvatar:not([data-ring="0"]) img{width:28px;height:28px;margin:2px}
-#member .framedAvatar:is([data-ring="1"],[data-ring="2"],[data-ring="3"]){box-shadow:0 0 0 2px var(--edge,#ab83e7)}
-#member [data-ring="2"]{--edge:#38bbca}
-#member [data-ring="3"]{--edge:#ffe09f}
+.personLine .framedAvatar:not([data-ring="0"]){margin:8px}
+#member .framedAvatar:not([data-ring="0"]) img{width:28px;height:28px;margin:0}
+#member .framedAvatar:not([data-ring="0"]){margin:2px;--ring-size:138%}
+.discussionByline .framedAvatar:not([data-ring="0"]),.discussionComposeHead .framedAvatar:not([data-ring="0"]){margin:3px;--ring-size:136%}
 
 .frameGrid,.frameChoices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.3vw,20px)}
 .frameCard,.frameFitting{
@@ -72,3 +72,9 @@ html[data-theme] .baseFrameChoice{display:flex;gap:12px;align-items:center;text-
 html[data-theme] .baseFrameChoice[aria-pressed=true]{border-color:var(--lilac);box-shadow:inset 0 0 0 1px var(--lilac)}
 @media(max-width:900px){.baseFrameGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:365px){html[data-theme] .baseFrameChoice{padding:10px;gap:8px}.baseFrameChoice .framedAvatar{width:32px}}
+/* Each selection has space for its picture outside the avatar circle. */
+.frameCard,.frameFitting{padding-top:clamp(29px,3vw,42px)}
+.baseFrameChoice .framedAvatar{margin:4px}
+.frameChoices button{padding-block:17px}
+@media(max-width:780px){.frameFitting{padding-top:28px}}
+@media(max-width:365px){.baseFrameChoice .framedAvatar{margin:3px}}
