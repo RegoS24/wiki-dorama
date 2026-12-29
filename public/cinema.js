@@ -46,7 +46,7 @@ function continueWatching(list){
  }).join('')+'</div>';
 }
 function weeklyCalendar(pool){
- const rows=calendarRows(pool).filter(r=>r.date>=today()&&r.date<=calendarAddDays(today(),6)).slice(0,6);
+ const seen=new Set(),rows=calendarRows(pool).filter(r=>r.date>=today()&&r.date<=calendarAddDays(today(),6)).filter(r=>{const key=r.id?'d'+r.id:r.guide||r.title;if(seen.has(key))return false;seen.add(key);return true}).slice(0,6);
  return '<section class="homeCalendar">'+heading('На этой неделе','<button class="link" data-calendar>Весь календарь ›</button>')+
   (rows.length?'<p class="homeSub">Премьеры, новые серии и финалы · даты в стране показа.</p><div class="calHomeGrid">'+rows.map(r=>calendarCard(r,{home:true})).join('')+'</div><small class="agendaCredit">Русский перевод может выйти позже. Расписание может меняться.</small>':'<div class="emptyCalendar">'+icon('sets')+'<span><b>Расписание уточняется</b><small>Проверяй даты выхода любимых дорам в календаре.</small></span><button class="secondary" data-calendar>Открыть</button></div>')+'</section>';
 }
