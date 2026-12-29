@@ -3789,6 +3789,100 @@
       ],
       "id": 1981,
       "poster": "assets/posters/1981.webp"
+    },
+    {
+      "sourceKey": "netflix:tantara",
+      "title": "Тантара",
+      "original": "Tantara",
+      "native": "천천히 강렬하게",
+      "alias": "천천히 강렬하게",
+      "year": 2026,
+      "count": 22,
+      "country": "Южная Корея",
+      "net": "Netflix",
+      "networks": [
+        "Netflix"
+      ],
+      "genres": [
+        "Драма",
+        "Исторический",
+        "Музыка"
+      ],
+      "plot": "Мин Джа и её друг детства Дон Гу вырастают в бедности и пытаются добиться успеха в музыкальной индустрии Кореи. Талант молодой певицы Мин Хи даёт им шанс создать собственное дело. На протяжении трёх десятилетий их дружба и амбиции проходят испытание конкуренцией и переменами в шоу-бизнесе.",
+      "cast": [
+        "Сон Хе Гё",
+        "Кон Ю",
+        "Kim Seol Hyun",
+        "Cha Seung Won",
+        "Lee Ha Nee",
+        "Na Moon Hee"
+      ],
+      "source": "https://about.netflix.com/en/news/tantara-teaser-trailer",
+      "posterSource": "https://www.tvmaze.com/shows/89632/tantara",
+      "posterOriginal": "https://static.tvmaze.com/uploads/images/original_untouched/649/1622955.jpg",
+      "posterCredit": "Netflix / TVmaze · официальный титульный постер",
+      "status": "Завершён",
+      "sources": [
+        "https://www.soompi.com/article/1880565wpp/song-hye-kyo-and-gong-yoos-tantara-announces-premiere-date-with-new-posters",
+        "https://about.netflix.com/en/news/tantara-date-announcement",
+        "https://api.tvmaze.com/shows/89632",
+        "https://api.tvmaze.com/shows/89632/episodes",
+        "https://www.tvmaze.com/api"
+      ],
+      "missingCredits": [
+        "Kim Jeong Woo (Jae Gwan): new actor identity/portrait not yet verified"
+      ],
+      "imdb": "tt35685457",
+      "tvmazeId": 89632,
+      "id": 1982,
+      "poster": "assets/posters/1982.webp"
+    },
+    {
+      "sourceKey": "cjenm:happy",
+      "title": "Счастливое продолжение",
+      "original": "Happy Anding",
+      "native": "뜨거운 안녕",
+      "alias": "뜨거운 안녕",
+      "year": 2026,
+      "count": 12,
+      "country": "Южная Корея",
+      "net": "tvN",
+      "networks": [
+        "tvN"
+      ],
+      "genres": [
+        "Драма",
+        "Комедия",
+        "Повседневность"
+      ],
+      "plot": "Трое молодых комиков выступают вместе, но не добиваются успеха. Знакомство с их преданной поклонницей меняет привычный порядок вещей. Каждый из друзей пытается разобраться, чего хочет от работы, любви и жизни за пределами сцены.",
+      "cast": [
+        "Kang Hoon",
+        "Jo Hyun Chul",
+        "Kim Jung Jin",
+        "Lee E Dam",
+        "Choi Moon Hee",
+        "Yoon Ga Yi"
+      ],
+      "source": "https://tvn.tving.com/en/featured-contents/happy-anding/",
+      "posterSource": "https://www.tvmaze.com/shows/94959/happy-anding",
+      "posterOriginal": "https://static.tvmaze.com/uploads/images/original_untouched/650/1627295.jpg",
+      "posterCredit": "tvN / TVmaze · официальный титульный постер",
+      "status": "Завершён",
+      "sources": [
+        "https://www.ntv.co.jp/english/pressrelease/20261013.html",
+        "https://www.soompi.com/article/1882186wpp/kang-hoon-lee-yi-dam-and-more-embark-on-a-new-chapter-in-their-lives-in-happy-anding",
+        "https://api.tvmaze.com/shows/94959",
+        "https://api.tvmaze.com/shows/94959/episodes",
+        "https://www.tvmaze.com/api"
+      ],
+      "altTitles": [
+        "Life’s Punchline (Korean remake)"
+      ],
+      "imdb": "tt39375461",
+      "tvmazeId": 94959,
+      "id": 1983,
+      "poster": "assets/posters/1983.webp"
     }
   ],
   "actors": [
@@ -5432,6 +5526,34 @@
       ],
       "source": "MBC Global Media, официальный каталог и анонс выпуска",
       "cursor": "MBC 2008–2009, страницы 3–5; продолжить очередь."
+    },
+    {
+      "date": "2026-12-29T20:45:47.655Z",
+      "newTitleIds": [
+        1982,
+        1983
+      ],
+      "newActors": [],
+      "skipped": [
+        "100 Days of Deception already existing, The Remarried Empress already existing"
+      ],
+      "pending": [
+        {
+          "title": "Gift actors: Cha Been, Han Si Hyun",
+          "reason": "Need licensed portraits; no records inserted for unverified actors"
+        },
+        {
+          "title": "Tantara actor Kim Jeong Woo",
+          "reason": "Need licensed portrait and identity verification"
+        },
+        {
+          "title": "Gift",
+          "source": "https://www.tvmaze.com/shows/95121/gift",
+          "reason": "TVmaze exact 12 eps, IMDb tt47963072, official poster available; awaiting licensed photos for two main actors"
+        }
+      ],
+      "source": "Netflix newsroom, CJ ENM official catalog, Nippon TV press release, publisher promotional posters via Soompi",
+      "cursor": "November–December 2026 titles; verified title posters resized to WebP; continue recent series."
     }
   ]
 }
