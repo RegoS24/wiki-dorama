@@ -83,8 +83,8 @@ button:disabled{opacity:.55;cursor:default}
 .games>.link{display:block;margin:10px auto}
 html[data-theme=light]{--bg:#f4f4fd;--ink:#172240;--panel:#fff;--muted:#555c77;--stroke:#d9daef;--lilac:#6a40ad;color-scheme:light}
 [data-theme=light] :is(dialog,header,nav,.field,.secondary,.filters button,.answer,.circle:not(.like,.close),.quests button,.sort,.sort select,.ai,#ask,.tips,.mine,.bubble>div){background:var(--panel);color:var(--ink)}
-[data-theme=light] :is(.primary,.filters [aria-pressed=true]){color:white;background:#6645a7}
-[data-theme=light] :is(.story,.info p,.subtitle,.surprise p,.poster:hover b,.link:hover,.row button:hover,.brand,.filters label,.suggestion,.suggestion small,.hello,.won){color:#433766}
+[data-theme=light] :is(.primary,.filters [aria-pressed=true]){color:var(--accent-ink);background:var(--accent-bg)}
+[data-theme=light] :is(.story,.info p,.subtitle,.surprise p,.poster:hover b,.link:hover,.row button:hover,.brand,.filters label,.suggestion,.suggestion small,.hello,.won){color:var(--ink)}
 [data-theme=light] :is(.festive small,.shelf small,.intro small,.like,.close){color:white}
 @media(min-width:691px) and (max-width:1030px){nav button svg{display:none}nav button{font-size:1.32vw}nav{gap:1.55vw}.brand{font-size:1.7vw}.fox{padding:0;font-size:0}.fox .mascot{width:44px}}
 @media(max-width:850px){.hero .bar{gap:8px}.hero .bar button{font-size:.88rem;padding:10px 14px}.hero .slide{padding-bottom:54px}.slide h1{font-size:clamp(1.7rem,4vw,2.65rem)}}

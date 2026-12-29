@@ -276,8 +276,8 @@ html[data-theme] .editText :is(input,textarea){display:block;font:500 15px/1.45 
  .viewerNumbers>div:nth-child(3){padding-right:1px}
 }
 
-html[data-theme=light] .hero+.festive #ticks{color:#694192}
-html[data-theme=light] #list .filters button[aria-pressed=true]{color:white;background:#6645a7;border-color:#6645a7}
+html[data-theme=light] .hero+.festive #ticks{color:var(--gold)}
+html[data-theme=light] #list .filters button[aria-pressed=true]{color:var(--accent-ink);background:var(--accent-bg);border-color:var(--accent-bg)}
 html[data-theme] #list .filters button:not([aria-pressed=true]){color:var(--ink);border-color:var(--stroke)}
 html[data-theme] .guestContinue{display:flex;width:100%;margin-top:5px;border-top:1px solid var(--stroke);padding-top:10px}
 html[data-theme] .identityHero .actionLine button.primary{background:#d7c3ff;color:#271742}
