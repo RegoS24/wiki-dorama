@@ -37,4 +37,8 @@ assert.equal(networks,5,'direct actor image reused');
 assert.equal(tryRequest('https://example.com/photo.jpg'),undefined);
 assert.equal(tryRequest('https://wiki-dorama-cinema.buddingpanel17.chatgpt.site/api'),undefined);
 const media='https://wiki-dorama-cinema.buddingpanel17.chatgpt.site/media/actor/440-gong-yoo';await tryRequest(media);await tryRequest(media);assert.equal(networks,6);assert.equal(tryRequest(media+'?private=1'),undefined);assert.equal(tryRequest('https://wiki-dorama-cinema.buddingpanel17.chatgpt.site/media-admin/import'),undefined);
+const versioned='https://wiki-dorama-cinema.buddingpanel17.chatgpt.site/media/poster/334?v=abcdef123456';
+await tryRequest(versioned);await tryRequest(versioned);assert.equal(networks,7);
+assert.equal(tryRequest(versioned+'&token=private'),undefined);
+assert.equal(tryRequest(media+'?v=abcdef123456'),undefined);
 console.log('OK: public art cache reuses decoded media responses while excluding private requests and invalid types');

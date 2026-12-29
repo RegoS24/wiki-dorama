@@ -9,7 +9,7 @@ const example='https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Example-
 const service='https://regos24.github.io/wiki-dorama/public/';
 let requests=0;
 function load(){
- return vm.runInNewContext(all+'\n;({actorSources,photoFor,actorCandidates,actorWikiPhotos,rememberWikiActor,actorPhotoLoaded,imageFallback,recoverActorPortrait,actorPage,actorIndex,actorChip,wikiPhoto,preferredPoster,posterPhotoLoaded,posterSources,flushPosterHistory,posterHistory,storedArt,movie,dramas})',{
+ return vm.runInNewContext(all+'\n;({actorSources,photoFor,actorCandidates,actorWikiPhotos,rememberWikiActor,actorPhotoLoaded,imageFallback,recoverActorPortrait,actorPage,actorIndex,actorChip,wikiPhoto,preferredPoster,posterPhotoLoaded,posterSources,flushPosterHistory,posterHistory,storedArt,movie,dramas,privatePosterCredits})',{
  URL,URLSearchParams,AbortSignal,Response,location:{hostname:'regos24.github.io',origin:'https://regos24.github.io'},window:{addEventListener(){}},navigator:{},setTimeout,clearTimeout,matchMedia:()=>({matches:false}),document:{addEventListener(){},querySelector(){},querySelectorAll:()=>elements,baseURI:service},localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v)},fetch:async()=>{requests++;return new Response(JSON.stringify({query:{pages:{1:{pageid:1,title:'Kim Won-hae',terms:{description:['South Korean actor']},thumbnail:{source:example+'?utm_source=en.wikipedia.org'},extract:'Kim Won-hae is a South Korean actor. He appeared in Signal and Strong Woman Do Bong Soon.'}}}}))}});
 }
 let current=load();
@@ -33,7 +33,7 @@ assert.equal(current.wikiPhoto(example+'?utm_source=en.wikipedia.org').url,examp
 console.log('OK: both Goblin portraits are local, cast failure automatically discovers a verified photo, reload reuses it without actor page or network lookup');
 
 // Preserve a decoded, official-source alternative on reload, never custom URLs.
-const target=current.dramas.find(d=>!current.storedArt(d.id)&&!d.cover&&current.posterSources(d).length>=2);
+const target=current.dramas.find(d=>!current.storedArt(d.id)&&!d.cover&&!current.privatePosterCredits[d.id]&&current.posterSources(d).length>=2);
 assert.ok(target);
 const candidates=current.posterSources(target),good=candidates[1],initial=candidates[0];
 assert.equal(current.preferredPoster(target,initial),initial);
@@ -47,3 +47,9 @@ poster.src=good;poster.naturalWidth=0;current.imageFallback({target:poster});
 assert.notEqual(poster.src,good,'failed remembered source retries another verified candidate');
 assert.equal(current.preferredPoster(current.movie(target.id),initial),initial);
 console.log('OK: successful poster fallback persists and failed or unknown sources are not trusted');
+
+const approved=current.movie(334),approvedSources=current.posterSources(approved);
+const fresh=approvedSources.find(s=>/\/media\/poster\/334\?v=[a-f0-9]{12}$/.test(s));
+assert.ok(fresh,'versioned verified poster route');
+current.posterHistory.p334=approvedSources.find(s=>s!==fresh)||fresh;
+assert.equal(current.preferredPoster(approved,fresh),fresh,'approved durable source supersedes old remembered sources');
