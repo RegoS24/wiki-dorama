@@ -155,7 +155,7 @@ function deepLink(){
  if(clubLink(location.hash))return;
  const match=location.hash.match(/^#dorama-(\d+)$/);
  if(match&&dramas[+match[1]-1])details(dramas[+match[1]-1]);
- else navigate(location.hash.slice(1)||'home',true);
+ else navigate(location.hash==='#profile'?'profile-overview':location.hash.slice(1)||'home',true);
 }
 window.addEventListener('hashchange',()=>{if(modal.open)modal.close();deepLink()});
 if(vk&&!Number(params.get('vk_group_id'))){

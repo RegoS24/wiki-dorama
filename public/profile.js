@@ -56,6 +56,7 @@ function syncLabel(value){
  if(!account)return;
  account.label=value;
  const el=$('#syncState');if(el)el.textContent=value;
+ document.querySelectorAll?.('[data-sync-label]').forEach(x=>x.textContent=value);
 }
 function queueProfile(){
  if(!account)return;
@@ -247,7 +248,7 @@ function leaveDialog(remove){
 document.addEventListener('click',e=>{
  const action=e.target.closest('[data-account]')?.dataset.account;
  if(!action)return;
- if(action==='device')return viewerSettings();
+ if(action==='device')return viewerSettings(Number(e.target.closest('[data-account]').dataset.initialPart||0));
  if(action==='checkOnline'){message('Проверяю связь…');return loadCatalog(true).then(()=>{message(online?'Сервис доступен':'Общий сервис пока недоступен');if(online&&!account)connectProfile()})}
  if(action==='edit')return viewerSettings();
  if(['new','login'].includes(action))return editAccount(action);

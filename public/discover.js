@@ -158,13 +158,19 @@ function toolsRow(){
  <div class="bar airTabs">${airTabs()}</div><div id="chosen"></div><div class="resultbar"><strong id="count" role="status"></strong><label class="sort">${icon('sort')}<select id="sort" aria-label="Сортировка">${[['default','По умолчанию'],['new','Сначала новые'],['old','Сначала старые'],['az','От А до Я'],['za','От Я до А']].map(([k,t])=>'<option value="'+k+'" '+(f.sort===k?'selected':'')+'>'+t+'</option>').join('')}</select></label></div>`;
 }
 const offsets={};
-const routeKey=()=>activeSet?.key||page;
+const profileRoutes=['overview','library','rewards','appearance','settings'];
+let profileSection='overview';
+const profileRoute=section=>section==='overview'?'profile':'profile-'+section;
+const parseProfileRoute=value=>value==='profile'?'overview':value.startsWith('profile-')&&profileRoutes.includes(value.slice(8))?value.slice(8):null;
+const routeKey=()=>activeSet?.key||(page==='profile'?profileRoute(profileSection):page);
 function navigate(where,historyMove=false){
+ const profilePart=parseProfileRoute(where);
  const next=where===newTitles.key?newTitles:collections.find(c=>c.key===where);
- if(!next&&!['home','catalog','collections','favorites','profile','search','latest'].includes(where))where='home';
+ if(!profilePart&&!next&&!['home','catalog','collections','favorites','profile','search','latest'].includes(where))where='home';
  const old=routeKey();offsets[old]=window.scrollY;
  activeSet=next||null;
- page=next?'collections':['search','latest'].includes(where)?'catalog':where;
+ if(profilePart)profileSection=where==='profile'&&historyMove&&page==='profile'?profileSection:profilePart;
+ page=profilePart?'profile':next?'collections':['search','latest'].includes(where)?'catalog':where;
  if(where==='latest')states.catalog={...baseState(),sort:'new'};
  if(!historyMove&&old!==routeKey()){
   try{history.pushState(null,'',location.pathname+location.search+'#'+routeKey())}catch{}
@@ -178,9 +184,9 @@ function navigate(where,historyMove=false){
  main.innerHTML=holidayHome();mountHoliday();
  }else{
  const title=next?.title||({catalog:'Каталог дорам',collections:'Подборки',favorites:'Избранное',profile:'Мой профиль'})[page];
- main.innerHTML=(next?'<button class="link trail" data-nav="collections">'+icon('prev')+'Все подборки</button>':'')+'<div class="row inner"><h1>'+esc(title)+'</h1></div>'+(next?'<p class="subtitle">'+esc(next.desc)+'</p>':'')+(page!=='collections'&&page!=='profile'||next?toolsRow():'');
+ main.innerHTML=page==='profile'?'':(next?'<button class="link trail" data-nav="collections">'+icon('prev')+'Все подборки</button>':'')+'<div class="row inner"><h1>'+esc(title)+'</h1></div>'+(next?'<p class="subtitle">'+esc(next.desc)+'</p>':'')+(page!=='collections'&&page!=='profile'||next?toolsRow():'');
  }
- main.insertAdjacentHTML('beforeend','<section id="list" aria-label="Дорамы"></section>');
+ main.insertAdjacentHTML('beforeend','<section id="list" aria-label="'+(page==='profile'?'Личный профиль':'Дорамы')+'"></section>');
  if($('#lookup')){
   $('#lookup').oninput=e=>{searchState().q=e.target.value;drawList()};
   $('#sort').onchange=e=>{searchState().sort=e.target.value;drawList()};

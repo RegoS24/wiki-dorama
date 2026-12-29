@@ -171,32 +171,31 @@ function copyGuestLibrary(){
 }
 function profileHeader(){
  const active=signedIn(),title=loginBusy&&!active?'Открываем профиль…':active?profileName():'Твой киномир';
- const badge=active?providerName()+(account&&connection()?' · Облако':''):'Wiki Dorama';
- const bio=me.bio||(!active?'Собирай любимые дорамы, следи за сериями и выбирай, что посмотреть дальше.':'');
+ const badge=active?providerName()+(account&&connection()?' · Облако':''):'Личный киномир · Wiki Dorama';
+ const bio=me.bio||(!active?'Собирай любимые дорамы, следи за сериями и открывай новые истории.':'');
+ const cover=me.cover==null&&festival()?{...me,cover:3}:me;
  return `<div class="identityHero ${active?'identified':''}">
- ${coverView(me)}<div class="personLine">
+ ${coverView(cover)}<div class="personLine">
  ${framedAvatar(active?`<img class="avatar" referrerpolicy="no-referrer" alt="" src="${esc(photoUrl())}">`:fox())}
  <div><small class="profileType">${esc(badge)}</small><h2>${esc(title)}</h2>${bio?'<p>'+esc(bio)+'</p>':''}</div></div>
  <div class="welcomeActions">
  ${loginBusy?'<span>Проверяем вход…</span>':!active?providerButtons():''}
- <div class="actionLine"><button ${loginBusy?'disabled':''} class="${active||fileEdition?'primary':'link'}" data-account="device">${icon('edit')}${active?'Настроить профиль':'Создать профиль на устройстве'}</button>
+ <div class="actionLine"><button ${loginBusy?'disabled':''} class="${active||fileEdition?'primary':'link'}" data-account="device">${icon('edit')}${active?'Редактировать профиль':'Создать профиль на устройстве'}</button>
  ${devicePerson&&!connection()&&!account&&!fileEdition?'<button class="glass" data-member="signin">Войти</button>':''}
- ${(account||connection())&&!loginBusy?'<button class="glass" data-account="logout">Выйти</button>':''}</div>
- </div></div>
- <div class="memberDetails">
- <div class="viewerNumbers">
- <div><b>${saved.size}</b><span>В избранном</span></div>
- <div><b>${me.finished.length}</b><span>Серий</span></div>
- <div><b>${Math.floor(me.seconds/3600)} ч ${Math.floor(me.seconds/60%60)} м</b><span>В плеере</span></div>
- <div><b>${me.coins} ${icon('snow')}</b><span>Снежинок</span></div>
- <div class="friendship"><b>Уровень ${level()}</b><span>Дружба с Вики · ${me.xp%50}/50</span><progress class="level" max="50" value="${me.xp%50}" aria-label="Прогресс уровня"></progress></div>
- </div>
- <div class="accessArea">
- ${!account?`<small>Настройки и прогресс хранятся в этом браузере.${!vk&&!active&&!fileEdition?' Вход через ВК откроет мини-приложение.':''}</small>`:''}
- ${guestLibrary()?'<button class="link" data-member="import">Перенести гостевые дорамы</button>':''}
- ${connection()||account?'<button class="link" data-member="connections">Связанные аккаунты</button>':''}${!vk&&!active&&typeof googleOrigin==='function'&&googleOrigin()?'<button class="link" data-member="google-code">Ввести код привязки</button>':''}${cloudActions()}${sessionMessage?'<small role="status">'+esc(sessionMessage)+'</small>':''}</div></div>`;
+ ${active?'<button class="glass" data-nav="profile-settings">'+icon('tune')+'Настройки</button>':''}</div>
+ ${account?'<small class="profileSync" data-sync-label>'+esc(account.label)+'</small>':active?'<small class="profileSync">Данные на этом устройстве</small>':''}
+ </div></div>`;
 }
-function viewerSettings(){
+function profileAccess(){
+ const active=signedIn();
+ return `<div class="accessArea">
+ ${!account?`<small>Настройки и прогресс хранятся на этом устройстве.${!vk&&!active&&!fileEdition?' Вход через ВК откроет мини-приложение.':''}</small>`:''}
+ ${guestLibrary()?'<button class="link" data-member="import">Перенести гостевые дорамы</button>':''}
+ ${connection()||account?'<button class="link" data-member="connections">Связанные аккаунты · Google и ВК</button>':''}
+ ${!vk&&!active&&typeof googleOrigin==='function'&&googleOrigin()?'<button class="link" data-member="google-code">Ввести код привязки</button>':''}
+ ${cloudActions()}${sessionMessage?'<small role="status">'+esc(sessionMessage)+'</small>':''}</div>`;
+}
+function viewerSettings(part=0){
  if(loginBusy)return message('Подожди завершения входа.');
  const person=account||devicePerson;
  const images=portraits.map((url,i)=>[url,i]);
@@ -212,7 +211,7 @@ function viewerSettings(){
  <label class="editText">Имя или ник<input required autocomplete="nickname" name="nick" placeholder="Например, Сора" maxlength="32" value="${esc(signedIn()?profileName():'')}"></label>
  ${connection()||account?'<button type="button" class="secondary authSettingsLink" data-member="connections">Связанные аккаунты · Google и ВК</button>':''}
  <label class="editText">О себе<textarea rows="2" name="bio" maxlength="120" placeholder="Что тебе нравится смотреть?">${esc(me.bio||'')}</textarea></label>
- <fieldset class="faces backgrounds"><legend>Обложка</legend>${covers.map((name,i)=>`<label><input type="radio" name="cover" value="${i}" ${i===(me.cover||0)?'checked':''} aria-label="Обложка ${i+1}"><img alt="" src="assets/${name}.webp"></label>`).join('')}</fieldset>
+ <fieldset class="faces backgrounds"><legend>Обложка</legend>${covers.map((name,i)=>`<label><input type="radio" name="cover" value="${i}" ${i===(me.cover??(festival()?3:0))?'checked':''} aria-label="Обложка ${i+1}"><img alt="" src="assets/${name}.webp"></label>`).join('')}</fieldset>
  </section>
  <section hidden><h3>Любимые жанры</h3><p>Отметь несколько жанров. Они помогут Вики подобрать дорамы для раздела «Для тебя».</p>
  <div class="genreGrid">${genres.map(g=>`<label><input type="checkbox" name="genres" value="${esc(g)}" ${preferences().includes(g)?'checked':''}><span>${esc(g)}</span></label>`).join('')}</div></section>
@@ -232,6 +231,7 @@ function viewerSettings(){
   modal.scrollTop=0;
  };
  tabs.forEach((b,i)=>b.onclick=()=>select(i));
+ select([0,1,2].includes(part)?part:0);
  form.onchange=e=>{
   const field=e.target;
   if(field.name==='face')$('#facePreview').src=field.nextElementSibling.src;

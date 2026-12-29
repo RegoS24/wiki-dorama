@@ -30,7 +30,7 @@ function clubProfile(){
  ${personalSets()}${clubStrip()}`;
 }
 function personalize(){
- show(titleBar('Оформление и вкусы')+`<div class="options"><h3>Обложка профиля</h3><div class="coverOptions">${covers.map((name,i)=>`<button data-background="${i}" aria-label="Обложка ${i+1}" aria-pressed="${i===(me.cover||0)}"><img alt="" src="assets/${name}.webp"></button>`).join('')}</div>
+ show(titleBar('Оформление и вкусы')+`<div class="options"><h3>Обложка профиля</h3><div class="coverOptions">${covers.map((name,i)=>`<button data-background="${i}" aria-label="Обложка ${i+1}" aria-pressed="${i===(me.cover??(festival()?3:0))}"><img alt="" src="assets/${name}.webp"></button>`).join('')}</div>
  <h3>Рамки аватара</h3><button class="link" data-frame-menu>Примерить и выбрать ›</button>
  <h3>Любимые жанры</h3><p class="hint">Жанры и любимые актёры влияют на раздел «Для тебя». Актёра можно добавить в его карточке.</p><div class="filters">${genres.map(g=>`<button data-prefer="${esc(g)}" aria-pressed="${preferences().includes(g)}">${esc(g)}</button>`).join('')}</div><button class="primary" data-close>Готово</button></div>`);
  $('.options').onclick=e=>{

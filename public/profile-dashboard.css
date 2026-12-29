@@ -1,0 +1,145 @@
+/* Wiki Dorama: personal dashboard, scoped away from the global/VK navigation. */
+html[data-theme] .profileDashboard{display:grid;gap:18px;margin:12px 0 32px;min-width:0}
+.profileDashboard *{min-width:0}
+html[data-theme] .profileDashboard .dashIdentity{padding:0;margin:0;border:1px solid var(--stroke);border-radius:24px;overflow:hidden;background:var(--panel)}
+html[data-theme] .profileDashboard .identityHero{min-height:242px;display:flex;flex-direction:row;align-items:center;justify-content:space-between;padding:34px 5%;gap:30px}
+html[data-theme] .profileDashboard .identityHero .myCover{background-position:center 42%;background-size:cover}
+html[data-theme] .profileDashboard .identityHero:after{background:linear-gradient(90deg,rgba(8,28,25,.96),rgba(8,28,25,.72) 42%,rgba(8,28,25,.46) 75%,rgba(8,28,25,.72));}
+.profileDashboard .identityHero .personLine{max-width:62%;align-items:center;gap:22px}
+.profileDashboard .identityHero .personLine h2{font-size:clamp(28px,3.8vw,52px);line-height:1.04;overflow-wrap:anywhere}
+.profileDashboard .identityHero .personLine p{max-width:52ch;margin-top:8px;line-height:1.5}
+.profileDashboard .identityHero .myCover+.personLine :is(.avatar,.mascot){width:clamp(82px,9vw,122px)}
+html[data-theme] .profileDashboard .identityHero .welcomeActions{padding:0;max-width:42%;justify-items:end;gap:8px}
+.profileDashboard .identityHero .providers{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.profileDashboard .identityHero .provider{min-width:0!important;padding:10px 15px}
+.profileDashboard .identityHero .actionLine{justify-content:flex-end;gap:8px}
+.profileSync{color:#EAF4EA;font-size:12px;line-height:1.35;text-align:right}
+html[data-theme] .profileDashboard .dashNav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;background:var(--panel);border:1px solid var(--stroke);border-radius:18px;padding:7px}
+html[data-theme] .dashNavButton{display:flex;align-items:center;justify-content:center;text-align:left;gap:10px;padding:12px 8px;min-height:60px;border-radius:12px;border:1px solid transparent;color:var(--muted);background:none}
+.dashNavButton svg{width:21px;height:21px;flex:none}
+.dashNavButton span{display:grid;gap:3px;white-space:nowrap}
+.dashNavButton b{font-size:15px;line-height:1.12;color:var(--ink)}
+.dashNavButton small{font-size:11px;font-weight:500;line-height:1.15;color:var(--muted)}
+html[data-theme] .dashNavButton:hover{background:var(--wash);color:var(--ink)}
+html[data-theme] .dashNavButton[aria-current=page]{background:var(--accent-bg);color:var(--accent-ink);border-color:var(--accent-bg);box-shadow:0 3px 12px var(--shadow)}
+html[data-theme] .dashNavButton[aria-current=page] :is(b,small){color:var(--accent-ink)}
+.profileDashboard .dashBody{display:grid;gap:16px;min-width:0}
+.dashPageTitle{font-size:clamp(24px,2.4vw,36px);line-height:1.1;letter-spacing:-.04em;margin:4px 0 0}
+html[data-theme] .dashPanel{padding:22px;border:1px solid var(--stroke);border-radius:19px;background:var(--panel);color:var(--ink);min-width:0}
+.dashHead{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin:0 0 18px}
+.dashHead h2{font-size:clamp(18px,1.8vw,25px);letter-spacing:-.035em;line-height:1.2}
+.dashHead p{color:var(--muted);font-size:13px;line-height:1.45;margin:5px 0 0}
+.dashHead button{flex:none;min-height:40px}
+.dashStats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+html[data-theme] .dashStat{display:flex;align-items:center;gap:13px;min-height:108px;padding:16px 18px;border:1px solid var(--stroke);border-radius:18px;background:var(--panel)}
+.dashIcon{width:42px;height:42px;display:grid;place-items:center;flex:none;border-radius:13px;color:var(--lilac);background:var(--wash)}
+.dashIcon svg{width:23px;height:23px}
+.dashStat strong{font-size:clamp(19px,2.3vw,30px);display:block;letter-spacing:-.045em;line-height:1.1;overflow-wrap:anywhere}
+.dashStat small{display:block;color:var(--muted);font-size:12px;margin-top:5px;line-height:1.2}
+.dashOverview{display:grid;gap:14px;grid-template-columns:minmax(0,2fr) minmax(270px,1fr);align-items:start}
+.dashSide{display:grid;gap:14px}
+.profileDashboard .dashWatch .rail{--cols:3}
+.dashFriendTop{display:flex;align-items:center;gap:14px}
+.dashFriendTop .mascot{width:72px;flex:none}
+.dashFriendTop h2{font-size:24px;letter-spacing:-.04em}
+.dashFriendTop small{font-size:10px;font-weight:800;letter-spacing:.08em;color:var(--gold)}
+.dashFriendTop p{font-size:14px;color:var(--muted);margin:5px 0}
+.dashFriend .level{margin:15px 0 7px;width:100%}
+.dashFriend>small{display:block;font-size:12px;color:var(--muted);margin-bottom:13px}
+.dashFriend>.primary{width:100%;min-height:42px}
+.dashRewardPreview,.dashAvatarPreview{display:flex;align-items:center;gap:20px;margin:10px 0 18px}
+.dashRewardPreview .framedAvatar{width:84px;aspect-ratio:1;margin:7px;flex:none;background:var(--wash)}
+.dashRewardPreview .framedAvatar img,.dashAvatarPreview .framedAvatar img{width:100%;height:100%;object-fit:cover}
+.dashRewardPreview b,.dashAvatarPreview b{font-size:16px;display:block}
+.dashRewardPreview small,.dashAvatarPreview small{display:block;font-size:12px;color:var(--muted);margin:5px 0 9px}
+.dashNextReward>.link{display:block;margin:10px 0}
+.dashShortcuts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.dashShortcuts.dashSingle{grid-template-columns:1fr}
+html[data-theme] .dashShortcut{min-height:68px;padding:12px 14px;display:flex;align-items:center;text-align:left;gap:12px;border:1px solid var(--stroke);border-radius:14px;background:var(--wash);color:var(--ink)}
+.dashShortcut .dashIcon{width:38px;height:38px;background:var(--panel)}
+.dashShortcut .dashIcon svg{width:20px;height:20px}
+.dashShortcut span:nth-child(2){display:grid;gap:5px;flex:1}
+.dashShortcut b{font-size:14px;line-height:1.15;overflow-wrap:anywhere}
+.dashShortcut small{font-size:12px;line-height:1.3;color:var(--muted);overflow-wrap:anywhere}
+.dashShortcut i{font-style:normal;font-size:24px;color:var(--lilac);flex:none}
+html[data-theme] .dashShortcut:hover{border-color:var(--lilac);background:var(--chip)}
+.dashTwo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+.dashLibraryTabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-bottom:18px}
+html[data-theme] .dashLibraryTabs button{display:grid;gap:4px;text-align:center;padding:11px 6px;border:1px solid var(--stroke);border-radius:12px;background:var(--wash);color:var(--muted);font-size:12px}
+.dashLibraryTabs b{font-size:20px;color:var(--ink)}
+html[data-theme] .dashLibraryTabs button[aria-pressed=true]{background:var(--accent-bg);color:var(--accent-ink);border-color:var(--accent-bg)}
+html[data-theme] .dashLibraryTabs button[aria-pressed=true] b{color:var(--accent-ink)}
+.dashEmpty{display:grid;justify-items:center;gap:8px;text-align:center;padding:24px 12px;color:var(--muted)}
+.dashEmpty h3{color:var(--ink);font-size:17px}
+.dashEmpty p{font-size:13px;line-height:1.5}
+.dashRewardLead{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.dashRewardLead .dashPanel{display:grid;justify-items:start;gap:8px}
+.dashRewardLead strong{font-size:32px;line-height:1.15;letter-spacing:-.05em}
+.dashRewardLead p{color:var(--muted);font-size:14px}
+.dashRewardLead .level{width:100%}
+.dashFrames>.row{margin:0 0 18px}
+.dashFrames .frameCard{background-color:var(--bg)}
+.dashAwards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.dashAwards .badge{padding:11px;border:1px solid var(--stroke);border-radius:10px;background:var(--wash);white-space:normal}
+.dashAwards .badge.won{color:var(--gold)}
+.dashAvatarPreview .framedAvatar,.dashAvatarPreview .mascot{width:90px;aspect-ratio:1;margin:8px;flex:none}
+.dashActions{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.dashCovers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+html[data-theme] .dashCovers button{display:grid;align-content:start;text-align:left;gap:9px;padding:7px;border:1px solid var(--stroke);border-radius:13px;background:var(--wash);color:var(--ink)}
+.dashCovers img{width:100%;aspect-ratio:16/7;object-fit:cover;border-radius:8px}
+.dashCovers span{font-size:12px;line-height:1.2;padding:0 2px 6px}
+html[data-theme] .dashCovers button[aria-pressed=true]{border:2px solid var(--lilac);padding:6px;color:var(--lilac)}
+.profileDashboard .accessArea{display:grid;justify-items:start;gap:10px;margin:12px 0 14px;padding:0 0 14px}
+.profileDashboard .accessArea .accountLinks{justify-content:flex-start;gap:8px}
+.profileDashboard .accessArea .link{min-height:40px;padding:8px 12px;border:1px solid var(--stroke);border-radius:11px;background:var(--wash);text-align:left}
+.profileDashboard .accessArea small{font-size:12px;color:var(--muted);line-height:1.5}
+.profileDashboard .dashPanel details{margin-top:12px;font-size:13px}
+.dashPreferences{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:16px}
+.dashPreferences h3{font-size:15px;margin-bottom:10px}
+.dashChoice{display:flex;flex-wrap:wrap;gap:8px}
+html[data-theme] .dashChoice button{min-height:42px;padding:10px 14px;border:1px solid var(--stroke);border-radius:12px;color:var(--ink);background:var(--wash);font-size:13px}
+html[data-theme] .dashChoice button[aria-pressed=true]{background:var(--accent-bg);color:var(--accent-ink);border-color:var(--accent-bg)}
+html[data-theme] .dashToggle{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:44px;text-align:left;border-bottom:1px solid var(--stroke);color:var(--ink);font-size:13px}
+.dashToggle i{width:40px;height:24px;background:var(--control-border);border-radius:24px;padding:3px;flex:none}
+.dashToggle i:after{content:"";display:block;width:18px;height:18px;background:var(--panel);border-radius:50%}
+.dashToggle[aria-pressed=true] i{background:var(--accent-bg)}
+.dashToggle[aria-pressed=true] i:after{transform:translateX(16px);background:var(--accent-ink)}
+@media(max-width:980px){
+ .dashNavButton small{display:none}.dashNavButton b{font-size:13px}
+ .dashStats{gap:9px}.dashStat{gap:9px!important;padding:12px!important}.dashStat .dashIcon{width:34px;height:34px}
+ .dashOverview{grid-template-columns:1fr}.dashSide{grid-template-columns:1fr 1fr}
+ .profileDashboard .dashWatch .rail{--cols:4}
+}
+@media(max-width:740px){
+ html[data-theme] .profileDashboard{margin-top:8px;gap:12px}
+ html[data-theme] .profileDashboard .identityHero{min-height:225px;padding:24px 18px;display:grid;grid-template-columns:1fr;gap:14px;align-items:end}
+ .profileDashboard .identityHero .personLine{max-width:100%;gap:13px}
+ .profileDashboard .identityHero .personLine h2{font-size:29px}
+ .profileDashboard .identityHero .personLine p{font-size:13px;line-height:1.4;margin-top:6px}
+ .profileDashboard .identityHero .myCover+.personLine :is(.avatar,.mascot){width:67px}
+ html[data-theme] .profileDashboard .identityHero .welcomeActions{max-width:100%;justify-items:start}
+ .profileDashboard .identityHero .providers,.profileDashboard .identityHero .actionLine{justify-content:flex-start}
+ .profileDashboard .identityHero .providers{display:grid;width:100%;grid-template-columns:1fr 1fr}
+ .profileDashboard .identityHero .provider{font-size:12px!important;padding:8px!important;gap:6px!important}
+ .profileDashboard .identityHero .actionLine button{padding:0 12px;min-height:42px;font-size:12px}
+ .profileDashboard .dashNav{padding:5px!important;gap:3px!important}
+ html[data-theme] .dashNavButton{display:grid;justify-items:center;gap:5px;min-height:58px;padding:7px 2px;text-align:center}
+ .dashNavButton span{white-space:normal}
+ .dashNavButton b{font-size:10px;line-height:1.1}
+ .dashNavButton svg{width:20px;height:20px}
+ .dashPanel{padding:15px!important;border-radius:16px!important}
+ .dashHead{margin-bottom:12px;gap:8px}.dashHead button{font-size:12px}
+ .dashHead p{font-size:12px}.dashHead h2{font-size:19px}
+ .dashStats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .dashStat{min-height:82px!important}.dashStat strong{font-size:22px}
+ .dashSide,.dashTwo,.dashPreferences,.dashShortcuts{grid-template-columns:1fr}
+ .profileDashboard .dashWatch .rail{--cols:2}
+ .dashRewardLead{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .dashRewardLead .dashPanel:last-child{grid-column:1/-1}
+ .dashRewardLead .dashPanel strong{font-size:25px}
+ .dashLibraryTabs{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ .dashCovers{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .dashAwards{gap:6px}
+ .dashAwardLead button{min-height:42px}
+}
+@media(max-width:365px){.dashNavButton b{font-size:9px}.dashNavButton svg{width:18px;height:18px}.dashStat strong{font-size:18px}.dashStat small{font-size:10px}.dashStat .dashIcon{width:28px;height:28px}.dashStat .dashIcon svg{width:17px;height:17px}}

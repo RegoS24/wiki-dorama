@@ -76,21 +76,83 @@ function album(){
 function awards(){
  return [['Киноман',me.finished.length>=1],['Знаток',me.daily.includes('guess')||me.guessed],['Коллекционер',me.cards.length>=5],['Друг Вики',level()>=3],['Дизайнер',me.toys.length===6],['Секрет Вики',me.secret],['Кинокритик',ratings.some(r=>r.mine)],['Адвент',me.gifts.length>=7]].map(([n,ok])=>`<span class="badge ${ok?'won':''}">${ok?'★':'☆'} ${n}</span>`).join('');
 }
+const profileNav=[
+ ['overview','Обзор','home','Самое важное'],
+ ['library','Мои дорамы','sets','Личная библиотека'],
+ ['rewards','Награды','star','Задания и коллекция'],
+ ['appearance','Оформление','glint','Твой стиль'],
+ ['settings','Настройки','tune','Аккаунт и просмотр']
+];
+const profileTitles={overview:'Твой киномир',library:'Мои дорамы',rewards:'Награды и достижения',appearance:'Оформление профиля',settings:'Настройки'};
+const sectionHead=(title,desc='',action='')=>`<div class="dashHead"><div><h2>${title}</h2>${desc?'<p>'+desc+'</p>':''}</div>${action}</div>`;
+const profileCard=(title,desc,action,ico)=>`<button class="dashShortcut" ${action}><span class="dashIcon">${icon(ico)}</span><span><b>${title}</b><small>${desc}</small></span><i aria-hidden="true">›</i></button>`;
+function profileStats(){
+ const completed=visible().filter(d=>progress(d).state===3).length;
+ return `<div class="dashStats">
+ ${[['Просмотрено',completed,'check'],['В избранном',saved.size,'heart'],['Серий завершено',me.finished.length,'play'],['Время просмотра',Math.floor(me.seconds/3600)+' ч '+Math.floor(me.seconds/60%60)+' м','sets']].map(([label,n,ico])=>`<div class="dashStat"><span class="dashIcon">${icon(ico)}</span><div><strong>${n}</strong><small>${label}</small></div></div>`).join('')}
+ </div>`;
+}
+function profileOverview(){
+ const watching=visible().filter(d=>progress(d).state===1).sort(byTime);
+ const recent=watching.slice(0,6);
+ const nextReward=rewardIds.filter(id=>!frameAvailable(id)).sort((a,b)=>avatarFrames[b].count()/avatarFrames[b].goal-avatarFrames[a].count()/avatarFrames[a].goal)[0];
+ const next=nextReward===undefined?null:avatarFrames[nextReward];
+ const railTitle=recent.length?'Продолжить просмотр':'Выбор Вики для тебя';
+ const picks=recent.length?recent:suggest().slice(0,6);
+ return profileStats()+`<div class="dashOverview">
+ <section class="dashPanel dashWatch">${sectionHead(railTitle,recent.length?'Твои последние открытые дорамы':'Истории под твои вкусы и настроение','<button class="link" data-nav="profile-library">В библиотеку ›</button>')}
+ ${picks.length?rail(picks,d=>recent.length?(progress(d).url?episodeLabel(progress(d))+' · '+clock(progress(d).time||0):'Смотрю'):d.year+' · '+d.genre):'<div class="dashEmpty">Добавь первую дораму. <button class="primary" data-nav="catalog">Открыть каталог</button></div>'}
+ </section>
+ <aside class="dashSide"><section class="dashPanel dashFriend"><div class="dashFriendTop">${fox()}<div><small>ДРУЖБА С ВИКИ</small><h2>Уровень ${level()}</h2><p>${me.coins} снежинок</p></div></div><progress class="level" max="50" value="${me.xp%50}" aria-label="Прогресс дружбы"></progress><small>${me.xp%50} из 50 до следующего уровня</small><button class="primary" data-tree>Задания Вики</button></section>
+ <section class="dashPanel dashNextReward">${sectionHead('Ближайшая награда','')}
+ ${next?`<div class="dashRewardPreview">${framePreview(nextReward)}<div><b>${next.name}</b><small>${next.task}</small>${frameStatus(nextReward,true)}</div></div><button class="link" data-try-frame="${nextReward}">Посмотреть задание ›</button>`:'<p>Все четыре коллекционные рамки получены!</p>'}
+ <button class="link" data-nav="profile-rewards">Все награды ›</button></section></aside>
+ </div><section class="dashPanel">${sectionHead('Твой киномир','Персональные инструменты и активности')}<div class="dashShortcuts">${profileCard('Дорамный паспорт','Карта просмотренных стран','data-map','layers')}${profileCard('Мой год в дорамах','Персональная статистика','data-year','star')}${profileCard('Дорамометр','Найди историю на вечер','data-quiz','glint')}${profileCard('Календарь','Премьеры и новые серии','data-calendar','sets')}</div></section>`;
+}
+function profileLibrary(){
+ const counts=[1,2,3,4].map(state=>visible().filter(d=>progress(d).state===state).length);
+ const list=tabState===5?visible().filter(d=>saved.has(d.id)):visible().filter(d=>progress(d).state===tabState).sort(byTime);
+ const tabs=[...statusNames.slice(1),'Избранное'];
+ const desc=tabState===5?'Дорамы, которые ты сохранил сердечком.':'Выбери статус в карточке дорамы, и она появится здесь.';
+ return `<section class="dashPanel">${sectionHead('Моя библиотека','Все списки просмотра в одном месте','<button class="link" data-nav="catalog">Каталог ›</button>')}
+ <div class="dashLibraryTabs" role="group" aria-label="Статусы просмотра">${tabs.map((n,i)=>`<button data-tab="${i+1}" aria-pressed="${tabState===i+1}">${n}<b>${i===4?saved.size:counts[i]}</b></button>`).join('')}</div>
+ ${list.length?posters(list):`<div class="dashEmpty"><span class="dashIcon">${icon(tabState===5?'heart':'sets')}</span><h3>Здесь пока пусто</h3><p>${desc}</p><button class="primary" data-nav="catalog">Найти дораму</button></div>`}
+ </section>
+ <section class="dashPanel">${sectionHead('Любимые актёры','Твои любимые лица на экране')}${me.stars?.length?'<div class="bar people">'+me.stars.map(actorChip).join('')+'</div>':'<div class="dashEmpty"><p>Добавь любимого актёра в его карточке.</p><button class="link" data-nav="catalog">Открыть каталог ›</button></div>'}</section>
+ <section class="dashPanel">${sectionHead('Личные подборки','Создавай свои списки дорам','<button class="primary" data-custom="-1">＋ Создать</button>')}${myLists().length?personalSets():'<div class="dashEmpty"><p>Создай первую подборку под настроение или событие.</p></div>'}</section>
+ <section class="dashPanel">${sectionHead(personalMode()?'Мои заметки':'Мои публикации','Личные записи и обсуждения','<button class="secondary" data-posts>Открыть ›</button>')}</section>`;
+}
+function profileRewards(){
+ const total=rewardIds.length,unlocked=rewardIds.filter(frameAvailable).length;
+ return `<div class="dashRewardLead"><section class="dashPanel"><span class="dashIcon">${icon('snow')}</span><strong>${me.coins}</strong><p>Снежинок</p><button class="primary" data-tree>Задания и игры</button></section><section class="dashPanel"><span class="dashIcon">${icon('star')}</span><strong>${unlocked} / ${total}</strong><p>Коллекционные рамки</p><button class="secondary" data-frame-menu>Примерить рамки</button></section><section class="dashPanel"><span class="dashIcon">${icon('glint')}</span><strong>${level()}</strong><p>Уровень дружбы · ${me.xp%50}/50</p><progress class="level" max="50" value="${me.xp%50}"></progress></section></div>
+ <section class="dashPanel dashFrames">${frameGallery()}</section>
+ <div class="dashTwo"><section class="dashPanel">${sectionHead('Достижения','Награды за активность')}<div class="dashAwards">${awards()}</div></section>
+ <section class="dashPanel">${sectionHead('Карточки актёров · '+me.cards.length,'Твоя коллекция')}${album()}<button class="link" data-tree>Открыть задания ›</button></section></div>`;
+}
+function profileAppearance(){
+ const selected=me.cover==null&&festival()?3:(me.cover||0);
+ return `<div class="dashTwo"><section class="dashPanel">${sectionHead('Аватар и рамка','Персональный образ')}<div class="dashAvatarPreview">${framePreview(wornFrame())}<div><b>${avatarFrames[wornFrame()].name}</b><small>Текущая рамка</small></div></div><div class="dashActions"><button class="primary" data-account="device">Изменить аватар</button><button class="secondary" data-frame-menu>Примерить рамку</button></div></section>
+ <section class="dashPanel">${sectionHead('Образ Вики','Выбери любимую помощницу')}<div class="dashAvatarPreview">${fox()}<div><b>${looks[me.look||0]}</b><small>Текущий образ</small></div></div><button class="secondary" data-look>Открыть гардероб</button></section></div>
+ <section class="dashPanel">${sectionHead('Обложка профиля','Выбери фон шапки. Смена применяется сразу.')}<div class="dashCovers">${covers.map((name,i)=>`<button data-profile-cover="${i}" aria-pressed="${i===selected}" aria-label="Обложка ${i+1}"><img alt="" src="assets/${name}.webp"><span>${['Киноистория','Вечер вдвоём','Мир дорам','Зимняя сказка'][i]||'Обложка '+(i+1)}${i===selected?' · ✓':''}</span></button>`).join('')}</div></section>`;
+}
+function profileSettings(){
+ const active=signedIn();
+ return `<div class="dashTwo"><section class="dashPanel">${sectionHead('Аккаунт и безопасность','Вход, облачная синхронизация и связанные аккаунты')}
+ ${!active&&!loginBusy?providerButtons():''}${profileAccess()}
+ ${(account||connection())&&!loginBusy?'<button class="secondary" data-account="logout">Выйти из аккаунта</button>':''}
+ </section><section class="dashPanel">${sectionHead('Личные данные','Имя, описание и приватность')}<div class="dashShortcuts dashSingle">${profileCard(active?'Редактировать профиль':'Создать профиль','Имя, аватар и описание','data-account="device"','edit')}${profileCard('Интересы','Любимые жанры для рекомендаций','data-account="device" data-initial-part="1"','heart')}${personalMode()?'':profileCard('Публичный профиль','Управление публикацией подборок','data-privacy','share')}</div></section></div>
+ <section class="dashPanel">${sectionHead('Приложение','Тема и воспроизведение')}<div class="dashPreferences">
+ <div><h3>Тема сайта</h3><div class="dashChoice">${[['auto','Системная'],['light','Светлая'],['dark','Тёмная']].map(([value,label])=>`<button data-profile-theme="${value}" aria-pressed="${me.theme===value}">${label}</button>`).join('')}</div></div>
+ <div><h3>Воспроизведение и эффекты</h3>${[['auto','Следующая серия автоматически',me.auto],['rotate','Автосмена баннеров',!paused],...(festival()?[['snow','Снег на главной',snow]]:[])].map(([key,label,on])=>`<button class="dashToggle" data-profile-pref="${key}" aria-pressed="${!!on}"><span>${label}</span><i aria-hidden="true"></i></button>`).join('')}</div></div><div class="dashShortcuts">${profileCard('Помощница Вики','Внешность и расположение','data-look','user')}${!fileEdition?profileCard('Проверить подключение','Диагностика сервиса','data-health','info'):''}</div></section>
+ <section class="dashPanel">${sectionHead('Дополнительно','Служебные возможности')}<div class="dashActions">${editor?'<button class="primary" data-studio>Студия редактора</button>':''}${!localEdition&&!ownerSite?'<a class="link" href="https://regos24.github.io/wiki-dorama/ru/" rel="noreferrer">Версия для России</a>':''}</div>
+ ${auth.person?'<details><summary>Код для назначения редактором</summary><code>'+auth.person+'</code> <button class="link" data-code>Копировать</button></details>':''}</section>`;
+}
 function profileView(){
  resetDay();
- const list=visible().filter(d=>progress(d).state===tabState).sort(byTime);
- return `<section class="box account">${profileHeader()}
- <div class="profileLinks">
- <button class="link" data-posts>${personalMode()?'Мои заметки':'Мои публикации'}</button>
- <button class="link" data-look>Образ Вики</button><button class="link" data-tree>Задания</button>
- ${editor?'<button class="primary" data-studio>Студия редактора</button>':''}
- ${!localEdition&&!ownerSite?'<a class="link" href="https://regos24.github.io/wiki-dorama/ru/" rel="noreferrer">Версия для России</a>':''}
- </div>
- ${auth.person?'<details><summary>Код для назначения редактором</summary><code>'+auth.person+'</code> <button class="link" data-code>Копировать</button></details>':''}</section>
- ${frameGallery()}
- ${heading('Мои дорамы')}<div class="filters">${statusNames.slice(1).map((n,i)=>`<button data-tab="${i+1}" aria-pressed="${i+1===tabState}">${n}</button>`).join('')}</div>
- ${list.length?rail(list):'<p class="hint">Выбери статус в карточке дорамы. <button data-nav="catalog" class="link">В каталог ›</button></p>'}
- ${clubProfile()}${heading('Достижения')}<div class="bar">${awards()}</div>${heading('Карточки актёров · '+me.cards.length)}${album()}`;
+ const render={overview:profileOverview,library:profileLibrary,rewards:profileRewards,appearance:profileAppearance,settings:profileSettings};
+ return `<div class="profileDashboard"><section class="box account dashIdentity">${profileHeader()}</section>
+ <div class="dashNav" role="navigation" aria-label="Разделы профиля">${profileNav.map(([part,title,ico,sub])=>`<button class="dashNavButton" data-nav="${profileRoute(part)}" ${profileSection===part?'aria-current="page"':''}>${icon(ico)}<span><b>${title}</b><small>${sub}</small></span></button>`).join('')}</div>
+ <div class="dashBody"><h1 class="dashPageTitle">${profileTitles[profileSection]}</h1>${(render[profileSection]||render.overview)()}</div></div>`;
 }
 function costume(){
  show(titleBar('Гардероб Вики')+'<div class="outfits">'+looks.map((n,i)=>`<button class="box" data-costume="${i}" aria-pressed="${me.look===i}"><img src="assets/season-${i?i-1:Math.floor((new Date().getMonth()+1)%12/3)}.webp" alt="">${n}</button>`).join('')+'</div>'+foxSettings()+'<button class="link" data-viki>Спросить Вики ›</button>');
@@ -147,7 +209,15 @@ document.addEventListener('click',async e=>{
  const b=e.target.closest('button');if(!b)return;
  const a=b.dataset;
  if('theme'in a){me.theme=document.documentElement.dataset.theme==='dark'?'light':'dark';paintTheme();saveMe();if(page==='profile')drawList()}
- if(a.tab){tabState=+a.tab;drawList()}
+ if(a.tab&&[1,2,3,4,5].includes(+a.tab)){tabState=+a.tab;drawList()}
+ if(['auto','light','dark'].includes(a.profileTheme)){me.theme=a.profileTheme;paintTheme();saveMe();drawList()}
+ if(['auto','rotate','snow'].includes(a.profilePref)){
+  if(a.profilePref==='auto')me.auto=!me.auto;
+  else if(a.profilePref==='rotate'){paused=!paused;storeHoliday()}
+  else if(a.profilePref==='snow'&&festival()){snow=!snow;storeHoliday()}
+  saveMe();drawList()
+ }
+ if('profileCover'in a&&covers[+a.profileCover]){me.cover=+a.profileCover;saveMe();drawList();message('Обложка обновлена')}
  if('lucky'in a)details(sample(visible()));
  if('look'in a)costume();
  if(a.costume){me.look=+a.costume;saveMe();applyLook();costume();if(page==='home'||page==='profile')navigate(page,true)}
