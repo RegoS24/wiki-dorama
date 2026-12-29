@@ -96,7 +96,7 @@ async function studio(){
 const removeRow='<button type="button" class="link" data-cut>Удалить строку</button>';
 function studioActors(){
  if(!editor)return;
- const uniqueActors=new Map();for(const n of actorIndex.keys())if(!uniqueActors.has(personKey(n)))uniqueActors.set(personKey(n),n);
+ const uniqueActors=new Map();for(const n of [...actorIndex.keys(),...visible().flatMap(castOf)])if(!uniqueActors.has(personKey(n)))uniqueActors.set(personKey(n),n);
  const names=[...uniqueActors.values()].sort((a,b)=>actorDisplayName(a).localeCompare(actorDisplayName(b),'ru'));
  show(`<div class="studio">${titleBar('Актёры · '+names.length)}<p class="hint">Изменения применяются к актёру во всех дорамах и коллекционных карточках.</p><label class="form">Поиск по имени или ID<input id="findActor" type="search" placeholder="Имя актёра"></label><p id="actorFound" role="status" class="hint"></p><div id="actorEditorList"></div><div class="bar">${cancelBtn}</div></div>`);
  const search=$('#findActor'),out=$('#actorEditorList');
@@ -106,7 +106,7 @@ function studioActors(){
  search.oninput=draw;draw();
 }
 function editActor(n){
- if(!editor||!actorIndex.has(n))return message('Актёр не найден в каталоге.');
+ if(!editor||!actorIndex.has(n)&&!visible().some(d=>castOf(d).includes(n)))return message('Актёр не найден в каталоге.');
  const key=personKey(n),edit=actorEditFor(n),rev=edit?.rev||0,base=actorIndex.get(n)||[],pic=photoFor(n);
  const verified=typeof expansionActors==='undefined'?null:expansionActors.find(a=>personKey(a.name)===key);
  const valuesNow=edit||{name:n,original:base[4]||'',birth:base[3]||'',place:base[5]||'',bio:verified?.biography||'',photo:''};

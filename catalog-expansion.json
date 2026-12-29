@@ -4125,6 +4125,253 @@
       "networkNote": "TVmaze lists KBS1, but Korean broadcaster programme KBS2 confirmed by Korea JoongAng Daily & Korean drama source.",
       "id": 1988,
       "poster": "assets/posters/1988.webp"
+    },
+    {
+      "sourceKey": "tvmaze:11930",
+      "tvmazeId": 11930,
+      "imdb": "tt2283335",
+      "title": "Великолепное наследие",
+      "original": "Shining Inheritance",
+      "alias": "찬란한 유산",
+      "native": "찬란한 유산",
+      "altTitles": [
+        "Brilliant Legacy",
+        "Shining Inheritance",
+        "Beautiful Legacy",
+        "Блестящее наследие (2009)"
+      ],
+      "year": 2009,
+      "count": 28,
+      "country": "Южная Корея",
+      "net": "SBS",
+      "networks": [
+        "SBS"
+      ],
+      "genres": [
+        "Романтика",
+        "Семейный",
+        "Драма"
+      ],
+      "plot": "После гибели отца Ко Ын Сон остаётся почти без средств и теряет связь с младшим братом. Она помогает пожилой владелице компании, которая становится её неожиданной опорой. Знакомство с избалованным наследником Сон У Хваном приводит к соперничеству, сложным семейным отношениям и новым чувствам.",
+      "cast": [
+        "Хан Хё Джу",
+        "Ли Сын Ги",
+        "Мун Чхэ Вон",
+        "Bae Soo Bin"
+      ],
+      "source": "https://programs.sbs.co.kr/drama/usan/about/53822",
+      "posterSource": "https://www.tvmaze.com/shows/11930/shining-inheritance",
+      "posterCredit": "SBS / TVmaze · официальный титульный постер",
+      "posterOriginal": "https://static.tvmaze.com/uploads/images/original_untouched/40/100287.jpg",
+      "status": "Завершён",
+      "sources": [
+        "https://programs.sbs.co.kr/drama/usan/about/53822",
+        "https://play.google.com/store/tv/show/Brilliant_Legacy?hl=en-US&id=F8977D00586A0DFBSH",
+        "https://www.tvmaze.com/shows/11930/shining-inheritance",
+        "https://api.tvmaze.com/shows/11930",
+        "https://api.tvmaze.com/shows/11930/episodes",
+        "https://api.tvmaze.com/shows/11930/cast",
+        "https://www.tvmaze.com/api"
+      ],
+      "id": 1989,
+      "poster": "assets/posters/1989.webp"
+    },
+    {
+      "sourceKey": "tvmaze:2834",
+      "tvmazeId": 2834,
+      "imdb": "tt2074131",
+      "title": "Ты прекрасен!",
+      "original": "You're Beautiful",
+      "alias": "미남이시네요",
+      "native": "미남이시네요",
+      "altTitles": [
+        "He’s Beautiful",
+        "You’re Handsome",
+        "Ты прекрасна"
+      ],
+      "year": 2009,
+      "count": 16,
+      "country": "Южная Корея",
+      "net": "SBS",
+      "networks": [
+        "SBS"
+      ],
+      "genres": [
+        "Романтика",
+        "Комедия",
+        "Музыка"
+      ],
+      "plot": "Ко Ми Нё готовится стать монахиней, но по просьбе менеджера временно подменяет своего брата-близнеца в популярной музыкальной группе. Она старается скрывать свою настоящую личность и справляться с требованиями своенравного лидера Хван Тхэ Гёна. Новая жизнь открывает ей мир музыки, дружбы и любви.",
+      "cast": [
+        "Jang Keun Suk",
+        "Пак Син Хе",
+        "Jung Yong Hwa",
+        "Lee Hong Gi"
+      ],
+      "source": "https://tv.apple.com/de/show/youre-beautiful/umc.cmc.2gmeb0h3acf6eajbr6dx8hl2?l=en",
+      "posterSource": "https://www.tvmaze.com/shows/2834/youre-beautiful",
+      "posterCredit": "SBS / TVmaze · официальный титульный постер",
+      "posterOriginal": "https://static.tvmaze.com/uploads/images/original_untouched/506/1267450.jpg",
+      "status": "Завершён",
+      "sources": [
+        "https://tv.apple.com/de/show/youre-beautiful/umc.cmc.2gmeb0h3acf6eajbr6dx8hl2?l=en",
+        "https://www.youtube.com/watch?v=aPRyNKo8Nxo",
+        "https://www.tvmaze.com/shows/2834/youre-beautiful",
+        "https://api.tvmaze.com/shows/2834",
+        "https://api.tvmaze.com/shows/2834/episodes",
+        "https://api.tvmaze.com/shows/2834/cast",
+        "https://www.tvmaze.com/api"
+      ],
+      "id": 1990,
+      "poster": "assets/posters/1990.webp"
+    },
+    {
+      "sourceKey": "tvmaze:17318",
+      "tvmazeId": 17318,
+      "imdb": "tt2745682",
+      "title": "Скандал в Сонгюнгване",
+      "original": "Sungkyunkwan Scandal",
+      "alias": "성균관 스캔들",
+      "native": "성균관 스캔들",
+      "altTitles": [],
+      "year": 2010,
+      "count": 20,
+      "country": "Южная Корея",
+      "net": "KBS2",
+      "networks": [
+        "KBS2"
+      ],
+      "genres": [
+        "Исторический",
+        "Романтика",
+        "Комедия"
+      ],
+      "plot": "В эпоху Чосон Ким Юн Хи вынуждена зарабатывать на жизнь семьи под мужским именем. Поступив в престижное учебное заведение Сонгюнгван, закрытое для женщин, она заводит друзей и сталкивается с тайнами придворной политики. Её секрет усложняет отношения со студентом Ли Сон Джуном.",
+      "cast": [
+        "Пак Мин Ён",
+        "Park Yoo Chun",
+        "Yoo Ah In",
+        "Сон Джун Ки"
+      ],
+      "source": "https://global.kbsmedia.co.kr/Guide/Data/2015%20KBS%20Program%20Guide_Drama.pdf#page=28",
+      "posterSource": "https://www.tvmaze.com/shows/17318/sungkyunkwan-scandal",
+      "posterCredit": "KBS2 / TVmaze · официальный титульный постер",
+      "posterOriginal": "https://static.tvmaze.com/uploads/images/original_untouched/582/1456535.jpg",
+      "status": "Завершён",
+      "sources": [
+        "https://global.kbsmedia.co.kr/Guide/Data/2015%20KBS%20Program%20Guide_Drama.pdf#page=28",
+        "https://host.cine21.com/db/tv/info/?tv_id=1773",
+        "https://tv.apple.com/us/show/sungkyunkwan-scandal/umc.cmc.5q7vx1xnnrv33ffys78mkgs19",
+        "https://www.tvmaze.com/shows/17318/sungkyunkwan-scandal",
+        "https://api.tvmaze.com/shows/17318",
+        "https://api.tvmaze.com/shows/17318/episodes",
+        "https://api.tvmaze.com/shows/17318/cast",
+        "https://www.tvmaze.com/api"
+      ],
+      "networkNote": "Official Korean Cine21 and KBS guide identify KBS2; TVmaze network mistakenly KBS1.",
+      "id": 1991,
+      "poster": "assets/posters/1991.webp"
+    },
+    {
+      "sourceKey": "tvmaze:8325",
+      "tvmazeId": 8325,
+      "imdb": "tt2255085",
+      "title": "Моя девушка — кумихо",
+      "original": "My Girlfriend is a Gumiho",
+      "alias": "내 여자친구는 구미호",
+      "native": "내 여자친구는 구미호",
+      "altTitles": [
+        "My Girlfriend Is a Nine-Tailed Fox"
+      ],
+      "year": 2010,
+      "count": 16,
+      "country": "Южная Корея",
+      "net": "SBS",
+      "networks": [
+        "SBS"
+      ],
+      "genres": [
+        "Романтика",
+        "Комедия",
+        "Фэнтези"
+      ],
+      "plot": "Молодой человек Чха Дэ Ун случайно освобождает из заточения девятихвостую лисицу, которая принимает облик девушки. Она спасает его после падения с помощью волшебной бусины и просит помочь ей разобраться в человеческой жизни. Из вынужденного союза постепенно рождаются настоящие чувства.",
+      "cast": [
+        "Син Мин А",
+        "Ли Сын Ги",
+        "Noh Min Woo",
+        "Park Soo Jin"
+      ],
+      "source": "https://www.sbs-int.com/en/scripted-catalog/my-girlfriend-is-a-gumiho",
+      "posterSource": "https://www.tvmaze.com/shows/8325/my-girlfriend-is-a-gumiho",
+      "posterCredit": "SBS / TVmaze · официальный титульный постер",
+      "posterOriginal": "https://static.tvmaze.com/uploads/images/original_untouched/582/1455746.jpg",
+      "status": "Завершён",
+      "sources": [
+        "https://www.sbs-int.com/en/scripted-catalog/my-girlfriend-is-a-gumiho",
+        "https://cine21.com/movie/info/?movie_id=28370",
+        "https://www.yna.co.kr/view/AKR20100707045500005",
+        "https://www.tvmaze.com/shows/8325/my-girlfriend-is-a-gumiho",
+        "https://api.tvmaze.com/shows/8325",
+        "https://api.tvmaze.com/shows/8325/episodes",
+        "https://api.tvmaze.com/shows/8325/cast",
+        "https://www.tvmaze.com/api"
+      ],
+      "castNote": "Four leads TVmaze and SBS credits; other supporting characters omitted pending identity/photo verification.",
+      "id": 1992,
+      "poster": "assets/posters/1992.webp"
+    },
+    {
+      "sourceKey": "tvmaze:3633:season:1",
+      "tvmazeId": 3633,
+      "tvmazeSeasonId": 11360,
+      "imdb": "tt1996607",
+      "title": "Одержимые мечтой",
+      "original": "Dream High",
+      "alias": "드림하이",
+      "native": "드림하이",
+      "altTitles": [
+        "Dream High 1",
+        "Высокая мечта"
+      ],
+      "year": 2011,
+      "count": 16,
+      "country": "Южная Корея",
+      "net": "KBS2",
+      "networks": [
+        "KBS2"
+      ],
+      "genres": [
+        "Музыка",
+        "Молодёжный",
+        "Романтика",
+        "Драма"
+      ],
+      "plot": "Шестеро учеников школы искусств Кирин мечтают пробиться на музыкальную сцену. Ко Хе Ми приходится отказаться от прежней мечты об оперном пении, а талантливый деревенский парень Сон Сам Дон впервые пробует себя в музыке. Учёба, конкуренция и сложные отношения помогают героям понять, какими артистами они хотят стать.",
+      "cast": [
+        "Пэ Су Джи",
+        "Ким Су Хён",
+        "Ok Taec Yeon",
+        "Ham Eun Jung",
+        "Айю",
+        "Jang Woo Young"
+      ],
+      "source": "https://kbsworld.kbs.co.kr/program/view.php?pg_seq=640",
+      "posterSource": "https://www.tvmaze.com/seasons/11360/dream-high-season-1",
+      "posterOriginal": "https://static.tvmaze.com/uploads/images/original_untouched/49/123555.jpg",
+      "posterCredit": "KBS2 / TVmaze · официальный титульный постер 1-го сезона",
+      "status": "Завершён",
+      "sources": [
+        "https://www.youtube.com/watch?v=0DHvypx4oFM",
+        "https://global.kbsmedia.co.kr/Guide/Data/2015%20KBS%20Program%20Guide_Drama.pdf#page=27",
+        "https://tv.apple.com/us/show/dream-high/umc.cmc.478fq9v3gd7gtgtim1sxjk9kc",
+        "https://api.tvmaze.com/shows/3633/seasons",
+        "https://api.tvmaze.com/seasons/11360/episodes",
+        "https://www.tvmaze.com/api"
+      ],
+      "seasonNote": "2011 first season only, 16 regular episodes, excludes concert special and sequel. TVmaze show main image is season 2; exact season1 poster used.",
+      "id": 1993,
+      "poster": "assets/posters/1993.webp"
     }
   ],
   "actors": [
@@ -4423,6 +4670,50 @@
       ],
       "birthNote": "Cine21, Viki and LG licensed Commons file concur 1984; TVmaze person metadata gives 1985 and was not used for DOB.",
       "image": "assets/actor-kimjoon-expansion.webp"
+    },
+    {
+      "name": "Park Soo Jin",
+      "english": "Park Soo-jin",
+      "native": "박수진",
+      "birth": "1985-11-27",
+      "birthplace": "Seongnam, South Korea",
+      "country": "Южная Корея",
+      "biography": "Южнокорейская актриса, певица и телеведущая. Начала карьеру в составе женской группы Sugar, затем перешла к актёрской работе. В сериале «Моя девушка — кумихо» сыграла Ын Хе Ин; также снималась в «Цветочках после ягодок» и «Красавчике по соседству».",
+      "photoSource": "https://commons.wikimedia.org/wiki/File:Park_Soo-jin_at_the_2014_Seoul_Fashion_Week.JPG",
+      "photoOriginal": "https://upload.wikimedia.org/wikipedia/commons/6/66/Park_Soo-jin_at_the_2014_Seoul_Fashion_Week.JPG",
+      "author": "Rokiei",
+      "license": "CC BY 2.0 Korea",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/kr/deed.en",
+      "photoChanges": "Resized and converted to WebP; license reviewed 2014-08-10 by JurgenNL.",
+      "sources": [
+        "https://cine21.com/db/person/info/?person_id=66351",
+        "https://www.viki.com/celebrities/13723pr-park-soo-jin",
+        "https://store.kyobobook.co.kr/person/detail/1001014608",
+        "https://narrativegroup.co/talents/park-soo-jin/"
+      ],
+      "identityNote": "Distinct from existing Park So Jin (8080-so-jin, 박소진, b. 1986-05-21). Existing actor index searched exact Korean, date, transliterations Park Soo/Su/Sujin; no duplicate.",
+      "image": "assets/actor-parksoojin-expansion.webp"
+    },
+    {
+      "name": "Jang Woo Young",
+      "english": "Jang Woo-young",
+      "native": "장우영",
+      "birth": "1989-04-30",
+      "birthplace": "Busan, South Korea",
+      "country": "Южная Корея",
+      "biography": "Южнокорейский певец, танцор и актёр, участник группы 2PM. В 2011 году сыграл танцора Джейсона в сериале «Одержимые мечтой»; занимается сольной музыкальной карьерой.",
+      "photoSource": "https://commons.wikimedia.org/wiki/File:Wooyoung_2.jpg",
+      "photoOriginal": "https://upload.wikimedia.org/wikipedia/commons/6/62/Wooyoung_2.jpg",
+      "author": "Sry85",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "photoChanges": "Resized and converted to WebP; Commons image derived from original group photo by Sry85.",
+      "sources": [
+        "https://2pm.jype.com/profile",
+        "https://world.kbs.co.kr/service/contents_view.htm?board_seq=238582&id=&lang=e&menu_cate=artist&page=78",
+        "https://commons.wikimedia.org/wiki/Category:Jang_Wooyoung"
+      ],
+      "image": "assets/actor-jangwooyoung-expansion.webp"
     }
   ],
   "runs": [
@@ -5891,6 +6182,48 @@
         "Koo Hye Sun": "Gu Hye Seon",
         "canonicalKey": "231-gu-hye-seon"
       }
+    },
+    {
+      "date": "2026-12-29T22:48:15.013Z",
+      "newTitleIds": [
+        1989,
+        1990,
+        1991,
+        1992
+      ],
+      "newActors": [
+        "Park Soo Jin"
+      ],
+      "skipped": [],
+      "pending": [
+        {
+          "title": "Gift (2026)",
+          "reason": "Still pending exact licensed photos of Cha Been and Han Si Hyun"
+        },
+        {
+          "title": "The Return of Iljimae",
+          "reason": "TVmaze only DVD artwork; broadcaster poster rights unknown"
+        },
+        {
+          "title": "Queen of Housewives",
+          "reason": "Need exact licensed portrait of Choi Chul Ho"
+        }
+      ],
+      "source": "TVmaze exact show/episode/cast + official SBS/KBS titles, Apple TV distributor; title artwork CDN visual verification; CC BY verified portrait.",
+      "cursor": "Missing classic 2009–2010 KBS/SBS series."
+    },
+    {
+      "date": "2026-12-29T22:49:06.915Z",
+      "newTitleIds": [
+        1993
+      ],
+      "newActors": [
+        "Jang Woo Young"
+      ],
+      "skipped": [],
+      "pending": [],
+      "source": "Official KBS and JYP, TVmaze exact 1st season title image and episode list, Commons CC BY 3.0.",
+      "cursor": "Dream High first season; separate 2012 sequel requires its distinct metadata."
     }
   ]
 }
