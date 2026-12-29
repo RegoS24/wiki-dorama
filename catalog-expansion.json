@@ -693,6 +693,841 @@
       ],
       "id": 1902,
       "sourceKey": "guide:mom"
+    },
+    {
+      "sourceKey": "mbc:2599396",
+      "title": "Королева мая",
+      "original": "May Queen",
+      "alias": "메이퀸",
+      "native": "메이퀸",
+      "altTitles": [],
+      "year": 2012,
+      "count": 38,
+      "country": "Южная Корея",
+      "net": "MBC",
+      "networks": [
+        "MBC"
+      ],
+      "genres": [
+        "Драма",
+        "Романтика",
+        "Мелодрама"
+      ],
+      "plot": "Хэ Джу с детства мечтает о море и кораблях. Повзрослев, она пробивается в судостроительную отрасль Ульсана и узнаёт тайну прошлого своей семьи.",
+      "cast": [
+        "Han Ji Hye",
+        "Kim Jae Won · 335",
+        "Jae Hee"
+      ],
+      "source": "https://content.mbc.co.kr/program/drama/2599396_64284.html",
+      "sources": [
+        "https://content.mbc.co.kr/english/drama/12/2071662_56102.html"
+      ],
+      "posterSource": "https://content.mbc.co.kr/program/drama/2599396_64284.html",
+      "posterCredit": "MBC Global Media · официальный промопостер",
+      "posterOriginal": "https://content.mbc.co.kr/program/drama/__icsFiles/afieldfile/2015/05/13/300x400_11.jpg",
+      "status": "Завершён",
+      "id": 1903,
+      "poster": "assets/posters/1903.webp"
+    },
+    {
+      "sourceKey": "mbc:2599317",
+      "title": "Солнце в объятиях Луны",
+      "original": "Moon Embracing the Sun",
+      "alias": "해를 품은 달",
+      "native": "해를 품은 달",
+      "aka": "The Moon Embracing the Sun",
+      "altTitles": [
+        "The Moon Embracing the Sun"
+      ],
+      "year": 2012,
+      "count": 20,
+      "country": "Южная Корея",
+      "net": "MBC",
+      "networks": [
+        "MBC"
+      ],
+      "genres": [
+        "Исторический",
+        "Романтика",
+        "Мистика"
+      ],
+      "plot": "Молодой правитель Чосона не может забыть свою первую любовь. Встреча с шаманкой, которая похожа на пропавшую возлюбленную, заставляет его заново расследовать давнюю дворцовую загадку.",
+      "cast": [
+        "Han Ga In",
+        "Ким Су Хён",
+        "Jung Il Woo",
+        "Song Jae Hee",
+        "Kim Min Seo"
+      ],
+      "source": "https://content.mbc.co.kr/program/drama/2599317_64284.html",
+      "sources": [
+        "https://content.mbc.co.kr/english/drama/12/1928866_56102.html"
+      ],
+      "posterSource": "https://content.mbc.co.kr/program/drama/2599317_64284.html",
+      "posterCredit": "MBC Global Media · официальный промопостер",
+      "posterOriginal": "https://content.mbc.co.kr/program/drama/__icsFiles/afieldfile/2015/05/13/300x400.jpg",
+      "status": "Завершён",
+      "viki": "2130c-the-moon-embracing-the-sun",
+      "id": 1904,
+      "poster": "assets/posters/1904.webp"
+    },
+    {
+      "sourceKey": "mbc:2598789",
+      "title": "Сыновья",
+      "original": "Rascal Sons",
+      "alias": "아들 녀석들",
+      "native": "아들 녀석들",
+      "aka": "The Sons",
+      "altTitles": [
+        "The Sons"
+      ],
+      "year": 2012,
+      "count": 50,
+      "country": "Южная Корея",
+      "net": "MBC",
+      "networks": [
+        "MBC"
+      ],
+      "genres": [
+        "Семейная",
+        "Драма",
+        "Романтика"
+      ],
+      "plot": "Семья Ю переживает череду личных кризисов: отец уходит из дома, старший сын переживает утрату жены, средний боится серьёзных отношений, а младший скрывает развод. Каждому предстоит переосмыслить любовь и семейную ответственность.",
+      "cast": [
+        "Lee Sung Jae",
+        "Myung Se Bin",
+        "Ryu Soo Young",
+        "Со Ин Гук",
+        "Shin Da Eun"
+      ],
+      "source": "https://content.mbc.co.kr/program/drama/2598789_64284.html",
+      "sources": [
+        "https://content.mbc.co.kr/english/drama/12/2084356_56102.html",
+        "https://www.tvmaze.com/people/133951/shin-da-eun",
+        "https://en.wikipedia.org/wiki/Shin_Da-eun"
+      ],
+      "posterSource": "https://content.mbc.co.kr/program/drama/2598789_64284.html",
+      "posterCredit": "MBC Global Media · официальный промопостер",
+      "posterOriginal": "https://content.mbc.co.kr/program/drama/__icsFiles/afieldfile/2015/05/12/300x400_2.jpg",
+      "status": "Завершён",
+      "id": 1905,
+      "poster": "assets/posters/1905.webp"
+    },
+    {
+      "sourceKey": "mbc:2598805",
+      "title": "О, Чжа Рён идёт!",
+      "original": "Here Comes Mr. Oh",
+      "alias": "오자룡이 간다",
+      "native": "오자룡이 간다",
+      "aka": "Here Comes Oh Ja Ryong",
+      "altTitles": [
+        "Here Comes Oh Ja Ryong"
+      ],
+      "year": 2012,
+      "count": 129,
+      "country": "Южная Корея",
+      "net": "MBC",
+      "networks": [
+        "MBC"
+      ],
+      "genres": [
+        "Семейная",
+        "Романтика",
+        "Драма"
+      ],
+      "plot": "Добрый и прямодушный Чжа Рён влюбляется в девушку из состоятельной семьи. После свадьбы он противостоит расчётливому зятю, который стремится завладеть семейным бизнесом.",
+      "cast": [
+        "Lee Jang Woo",
+        "О Ён Со",
+        "Zin Tae Hyun",
+        "Seo Hyun Jin"
+      ],
+      "source": "https://content.mbc.co.kr/program/drama/2598805_64284.html",
+      "sources": [
+        "https://content.mbc.co.kr/english/drama/12/2127398_56102.html"
+      ],
+      "posterSource": "https://content.mbc.co.kr/program/drama/2598805_64284.html",
+      "posterCredit": "MBC Global Media · официальный промопостер",
+      "posterOriginal": "https://content.mbc.co.kr/program/drama/__icsFiles/afieldfile/2015/05/12/300x400_3.jpg",
+      "status": "Завершён",
+      "id": 1906,
+      "poster": "assets/posters/1906.webp"
+    },
+    {
+      "sourceKey": "mbc:2598811",
+      "title": "Лекарь лошадей",
+      "original": "The King's Doctor",
+      "alias": "마의",
+      "native": "마의",
+      "aka": "Horse Doctor",
+      "altTitles": [
+        "Horse Doctor"
+      ],
+      "year": 2012,
+      "count": 50,
+      "country": "Южная Корея",
+      "net": "MBC",
+      "networks": [
+        "MBC"
+      ],
+      "genres": [
+        "Исторический",
+        "Медицина",
+        "Романтика"
+      ],
+      "plot": "В Чосоне выходец из низшего сословия Пэк Кван Хён начинает с лечения лошадей. Его знания и упорство открывают путь к врачебной практике и борьбе за жизнь пациентов при королевском дворе.",
+      "cast": [
+        "Чо Сын У",
+        "Lee Yo Won",
+        "Lee Sang Woo",
+        "Yoo Sun",
+        "Son Chang Min"
+      ],
+      "source": "https://content.mbc.co.kr/program/drama/2598811_64284.html",
+      "sources": [
+        "https://content.mbc.co.kr/english/drama/12/2105206_56102.html"
+      ],
+      "posterSource": "https://content.mbc.co.kr/program/drama/2598811_64284.html",
+      "posterCredit": "MBC Global Media · официальный промопостер",
+      "posterOriginal": "https://content.mbc.co.kr/program/drama/__icsFiles/afieldfile/2015/05/12/300x400_5.jpg",
+      "status": "Завершён",
+      "id": 1907,
+      "poster": "assets/posters/1907.webp"
+    },
+    {
+      "sourceKey": "mbc:2598968",
+      "title": "Золотая радуга",
+      "original": "Golden Rainbow",
+      "alias": "황금 무지개",
+      "native": "황금 무지개",
+      "altTitles": [],
+      "year": 2013,
+      "count": 41,
+      "country": "Южная Корея",
+      "net": "MBC",
+      "networks": [
+        "MBC"
+      ],
+      "genres": [
+        "Семейная",
+        "Драма",
+        "Романтика"
+      ],
+      "plot": "Семеро приёмных детей становятся настоящей семьёй благодаря взаимной поддержке. Их пути пересекаются с богатым кланом, в котором жажда наследства разрушает отношения, а честность оказывается важнее происхождения.",
+      "cast": [
+        "Uee",
+        "Jung Il Woo",
+        "Cha Ye Ryun",
+        "Lee Jae Yoon"
+      ],
+      "source": "https://content.mbc.co.kr/program/drama/2598968_64284.html",
+      "sources": [
+        "https://content.mbc.co.kr/english/drama/13/index.html"
+      ],
+      "posterSource": "https://content.mbc.co.kr/program/drama/2598968_64284.html",
+      "posterCredit": "MBC Global Media · официальный промопостер",
+      "posterOriginal": "https://content.mbc.co.kr/program/drama/__icsFiles/afieldfile/2015/05/12/300x400_20.jpg",
+      "status": "Завершён",
+      "id": 1908,
+      "poster": "assets/posters/1908.webp"
+    },
+    {
+      "sourceKey": "mbc:2598965",
+      "title": "Лучшая медицинская команда",
+      "original": "Medical Top Team",
+      "alias": "메디컬 탑팀",
+      "native": "메디컬 탑팀",
+      "altTitles": [],
+      "year": 2013,
+      "count": 20,
+      "country": "Южная Корея",
+      "net": "MBC",
+      "networks": [
+        "MBC"
+      ],
+      "genres": [
+        "Медицина",
+        "Драма"
+      ],
+      "plot": "В университетской больнице собирают команду врачей разных специальностей. Сложные случаи заставляют героев искать общий язык, несмотря на конкуренцию, амбиции и личные переживания.",
+      "cast": [
+        "Kwon Sang Woo",
+        "Jung Ryeo Won",
+        "Чу Джи Хун",
+        "О Ён Со",
+        "Choi Min Ho"
+      ],
+      "source": "https://content.mbc.co.kr/program/drama/2598965_64284.html",
+      "sources": [
+        "https://content.mbc.co.kr/english/drama/13/index.html"
+      ],
+      "posterSource": "https://content.mbc.co.kr/program/drama/2598965_64284.html",
+      "posterCredit": "MBC Global Media · официальный промопостер",
+      "posterOriginal": "https://content.mbc.co.kr/program/drama/__icsFiles/afieldfile/2015/05/12/300x400_19.jpg",
+      "status": "Завершён",
+      "id": 1909,
+      "poster": "assets/posters/1909.webp"
+    },
+    {
+      "sourceKey": "mbc:2598970",
+      "title": "Императрица Ки",
+      "original": "Empress Ki",
+      "alias": "기황후",
+      "native": "기황후",
+      "aka": "The Empress Ki",
+      "altTitles": [
+        "The Empress Ki"
+      ],
+      "year": 2013,
+      "count": 51,
+      "country": "Южная Корея",
+      "net": "MBC",
+      "networks": [
+        "MBC"
+      ],
+      "genres": [
+        "Исторический",
+        "Романтика",
+        "Драма",
+        "Политика"
+      ],
+      "plot": "Девушка из Корё попадает ко двору династии Юань и вынуждена отстаивать себя среди придворных интриг. За властью, которой она добивается, стоит непростой выбор между чувствами и политическим долгом.",
+      "cast": [
+        "Ha Ji Won",
+        "Чжи Чан Ук",
+        "Joo Jin Mo · 281",
+        "Jin Yi Han"
+      ],
+      "source": "https://content.mbc.co.kr/program/drama/2598970_64284.html",
+      "sources": [
+        "https://content.mbc.co.kr/english/drama/13/index.html"
+      ],
+      "posterSource": "https://content.mbc.co.kr/program/drama/2598970_64284.html",
+      "posterCredit": "MBC Global Media · официальный промопостер",
+      "posterOriginal": "https://content.mbc.co.kr/program/drama/__icsFiles/afieldfile/2015/05/12/300x400_22.jpg",
+      "status": "Завершён",
+      "id": 1910,
+      "poster": "assets/posters/1910.webp"
+    },
+    {
+      "sourceKey": "mbc:2599389",
+      "title": "Золотое время",
+      "original": "Golden Time",
+      "alias": "골든타임",
+      "native": "골든타임",
+      "altTitles": [],
+      "year": 2012,
+      "count": 23,
+      "country": "Южная Корея",
+      "net": "MBC",
+      "networks": [
+        "MBC"
+      ],
+      "genres": [
+        "Медицина",
+        "Драма",
+        "Романтика"
+      ],
+      "plot": "Неопытные интерны попадают в травматологическое отделение, где промедление стоит жизни. Вместе с опытным хирургом они учатся справляться с экстренными случаями и недостатками больничной системы.",
+      "cast": [
+        "Ли Сон Гюн",
+        "Hwang Jung Eum",
+        "Ли Сон Мин",
+        "Song Sun Mi"
+      ],
+      "source": "https://content.mbc.co.kr/program/drama/2599389_64284.html",
+      "sources": [
+        "https://content.mbc.co.kr/korean/drama/22/2051563_56475.html"
+      ],
+      "posterSource": "https://content.mbc.co.kr/program/drama/2599389_64284.html",
+      "posterCredit": "MBC Global Media · официальный промопостер",
+      "posterOriginal": "https://content.mbc.co.kr/program/drama/__icsFiles/afieldfile/2015/05/13/300x400_9.jpg",
+      "status": "Завершён",
+      "id": 1911,
+      "poster": "assets/posters/1911.webp"
+    },
+    {
+      "sourceKey": "mbc:2599348",
+      "title": "Король двух сердец",
+      "original": "The King 2 Hearts",
+      "alias": "더킹 투하츠",
+      "native": "더킹 투하츠",
+      "aka": "The King Two Hearts",
+      "altTitles": [
+        "The King Two Hearts"
+      ],
+      "year": 2012,
+      "count": 20,
+      "country": "Южная Корея",
+      "net": "MBC",
+      "networks": [
+        "MBC"
+      ],
+      "genres": [
+        "Романтика",
+        "Драма",
+        "Политика",
+        "Комедия"
+      ],
+      "plot": "В альтернативной Корее избалованный южнокорейский принц и северокорейская офицерка знакомятся на совместных учениях. Неприязнь постепенно уступает чувствам, а их отношения приобретают политическое значение.",
+      "cast": [
+        "Ha Ji Won",
+        "Ли Сын Ги",
+        "Lee Yoon Ji",
+        "Yoon Je Moon",
+        "Чо Джон Сок"
+      ],
+      "source": "https://content.mbc.co.kr/program/drama/2599348_64284.html",
+      "sources": [
+        "https://content.mbc.co.kr/program/drama/2599348_64284.html"
+      ],
+      "posterSource": "https://content.mbc.co.kr/program/drama/2599348_64284.html",
+      "posterCredit": "MBC Global Media · официальный промопостер",
+      "posterOriginal": "https://content.mbc.co.kr/program/drama/__icsFiles/afieldfile/2015/05/13/300x400_3.jpg",
+      "status": "Завершён",
+      "id": 1912,
+      "poster": "assets/posters/1912.webp"
+    },
+    {
+      "sourceKey": "mbc:2600035",
+      "title": "Ты слышишь моё сердце?",
+      "original": "Can You Hear My Heart?",
+      "alias": "내 마음이 들리니",
+      "native": "내 마음이 들리니",
+      "aka": "Listen to My Heart",
+      "altTitles": [
+        "Listen to My Heart"
+      ],
+      "year": 2011,
+      "count": 30,
+      "country": "Южная Корея",
+      "net": "MBC",
+      "networks": [
+        "MBC"
+      ],
+      "genres": [
+        "Романтика",
+        "Семейная",
+        "Драма"
+      ],
+      "plot": "В детстве Ча Дон Джу теряет слух и позже скрывает это обстоятельство, чтобы сохранить место в семейном бизнесе. Его дружба с девушкой, выросшей в непростой семье, помогает обоим найти взаимопонимание.",
+      "cast": [
+        "Kim Jae Won · 335",
+        "Hwang Jung Eum",
+        "Namkoong Min",
+        "Go Joon Hee",
+        "Lee Kyu Han"
+      ],
+      "source": "https://content.mbc.co.kr/program/drama/2600035_64284.html",
+      "sources": [
+        "https://content.mbc.co.kr/program/drama/__icsFiles/afieldfile/2015/05/14/2011ListenToMyHeart.pdf"
+      ],
+      "posterSource": "https://content.mbc.co.kr/program/drama/2600035_64284.html",
+      "posterCredit": "MBC Global Media · официальный промопостер",
+      "posterOriginal": "https://content.mbc.co.kr/program/drama/__icsFiles/afieldfile/2015/05/14/300x400_6.jpg",
+      "status": "Завершён",
+      "id": 1913,
+      "poster": "assets/posters/1913.webp"
+    },
+    {
+      "sourceKey": "mbc:2598833",
+      "title": "Книга семьи Гу",
+      "original": "Gu Family Book",
+      "alias": "구가의 서",
+      "native": "구가의 서",
+      "aka": "Kang Chi, the Beginning",
+      "altTitles": [
+        "Kang Chi, the Beginning"
+      ],
+      "year": 2013,
+      "count": 24,
+      "country": "Южная Корея",
+      "net": "MBC",
+      "networks": [
+        "MBC"
+      ],
+      "genres": [
+        "Исторический",
+        "Фэнтези",
+        "Романтика",
+        "Приключения"
+      ],
+      "plot": "Чхве Кан Чи, рождённый от человека и мифического существа, ищет способ стать человеком. В путешествии он знакомится с отважной мастерицей боевых искусств и узнаёт о происхождении своей необычной силы.",
+      "cast": [
+        "Ли Сын Ги",
+        "Пэ Су Джи",
+        "Yoo Dong Geun",
+        "Ю Ён Сок",
+        "Lee Sung Jae"
+      ],
+      "source": "https://content.mbc.co.kr/program/drama/2598833_64284.html",
+      "sources": [
+        "https://content.mbc.co.kr/korean/news/2205541_56512.html",
+        "https://www.youtube.com/watch?v=87yrzLXmBxg"
+      ],
+      "posterSource": "https://content.mbc.co.kr/program/drama/2598833_64284.html",
+      "posterCredit": "MBC Global Media · официальный промопостер",
+      "posterOriginal": "https://content.mbc.co.kr/program/drama/__icsFiles/afieldfile/2015/05/12/300x400_9.jpg",
+      "status": "Завершён",
+      "id": 1914,
+      "poster": "assets/posters/1914.webp"
+    },
+    {
+      "sourceKey": "mbc:2598963",
+      "title": "Немного любви не помешает",
+      "original": "A Little Love Never Hurts",
+      "alias": "사랑해서 남주나",
+      "native": "사랑해서 남주나",
+      "aka": "A Little Love Never Hurt",
+      "altTitles": [
+        "A Little Love Never Hurt"
+      ],
+      "year": 2013,
+      "count": 50,
+      "country": "Южная Корея",
+      "net": "MBC",
+      "networks": [
+        "MBC"
+      ],
+      "genres": [
+        "Семейная",
+        "Романтика",
+        "Драма"
+      ],
+      "plot": "Пожилые влюблённые планируют новый брак, но их взрослые дети не готовы принять перемены. Бывшая пара, неожиданно оказавшаяся рядом из-за этого союза, вновь сталкивается с чувствами и семейными обязанностями.",
+      "cast": [
+        "Lee Sang Yeob",
+        "Hong Soo Hyun",
+        "Shin Da Eun",
+        "Seo Ji Suk"
+      ],
+      "source": "https://content.mbc.co.kr/program/drama/2598963_64285.html",
+      "sources": [
+        "https://content.mbc.co.kr/english/drama/13/index.html"
+      ],
+      "posterSource": "https://content.mbc.co.kr/program/drama/2598963_64285.html",
+      "posterCredit": "MBC Global Media · официальный промопостер",
+      "posterOriginal": "https://content.mbc.co.kr/program/drama/__icsFiles/afieldfile/2015/05/12/300x400_18.jpg",
+      "status": "Завершён",
+      "id": 1915,
+      "poster": "assets/posters/1915.webp"
+    },
+    {
+      "sourceKey": "mbc:2598878",
+      "title": "Золото, появись!",
+      "original": "Pots of Gold",
+      "alias": "금 나와라 뚝딱",
+      "native": "금 나와라 뚝딱",
+      "aka": "I Summon You, Gold!",
+      "altTitles": [
+        "I Summon You, Gold!"
+      ],
+      "year": 2013,
+      "count": 50,
+      "country": "Южная Корея",
+      "net": "MBC",
+      "networks": [
+        "MBC"
+      ],
+      "genres": [
+        "Семейная",
+        "Драма",
+        "Романтика"
+      ],
+      "plot": "Мечтающая о профессии ювелира девушка из небогатой семьи оказывается удивительно похожей на исчезнувшую супругу наследника состоятельного клана. Их знакомство втягивает её в противостояние за семейное наследство.",
+      "cast": [
+        "Han Ji Hye",
+        "Yeon Jung Hoon",
+        "Lee Soo Kyung · 952",
+        "Lee Tae Sung",
+        "Baek Jin Hee",
+        "Пак Со Джун",
+        "Kim Hyung Joon"
+      ],
+      "source": "https://content.mbc.co.kr/program/drama/2598878_64285.html",
+      "sources": [
+        "https://content.mbc.co.kr/english/drama/13/2208245_56108.html",
+        "https://www.tvmaze.com/people/127381/kim-hyung-joon"
+      ],
+      "posterSource": "https://content.mbc.co.kr/program/drama/2598878_64285.html",
+      "posterCredit": "MBC Global Media · официальный промопостер",
+      "posterOriginal": "https://content.mbc.co.kr/program/drama/__icsFiles/afieldfile/2015/05/12/300x400_11.jpg",
+      "status": "Завершён",
+      "id": 1916,
+      "poster": "assets/posters/1916.webp"
+    },
+    {
+      "sourceKey": "mbc:2599393",
+      "title": "Аран и магистрат",
+      "original": "Arang and the Magistrate",
+      "alias": "아랑사또전",
+      "native": "아랑사또전",
+      "aka": "Tale of Arang",
+      "altTitles": [
+        "Tale of Arang"
+      ],
+      "year": 2012,
+      "count": 20,
+      "country": "Южная Корея",
+      "net": "MBC",
+      "networks": [
+        "MBC"
+      ],
+      "genres": [
+        "Исторический",
+        "Фэнтези",
+        "Романтика",
+        "Мистика"
+      ],
+      "plot": "Призрак Аран не помнит обстоятельств своей смерти и обращается за помощью к молодому чиновнику, способному видеть духов. Совместное расследование раскрывает тайны города и неожиданно сближает героев.",
+      "cast": [
+        "Ли Джун Ги",
+        "Син Мин А",
+        "Yeon Woo Jin",
+        "Hwang Bo Ra",
+        "Yoo Seung Ho"
+      ],
+      "source": "https://content.mbc.co.kr/program/drama/2599393_64284.html",
+      "sources": [
+        "https://content.mbc.co.kr/english/drama/12/2065229_56102.html"
+      ],
+      "posterSource": "https://content.mbc.co.kr/program/drama/2599393_64284.html",
+      "posterCredit": "MBC Global Media · официальный промопостер",
+      "posterOriginal": "https://content.mbc.co.kr/program/drama/__icsFiles/afieldfile/2015/05/13/300x400_10.jpg",
+      "status": "Завершён",
+      "id": 1917,
+      "poster": "assets/posters/1917.webp"
+    },
+    {
+      "sourceKey": "mbc:2600093",
+      "title": "Величайшая любовь",
+      "original": "The Greatest Love",
+      "alias": "최고의 사랑",
+      "native": "최고의 사랑",
+      "altTitles": [],
+      "year": 2011,
+      "count": 16,
+      "country": "Южная Корея",
+      "net": "MBC",
+      "networks": [
+        "MBC"
+      ],
+      "genres": [
+        "Комедия",
+        "Романтика",
+        "Драма"
+      ],
+      "plot": "Бывшая звезда женской группы пытается восстановить карьеру и попадает в телевизионное шоу знакомств. Случайные встречи с популярнейшим актёром превращают привычные публичные роли в запутанную личную историю.",
+      "cast": [
+        "Cha Seung Won",
+        "Kong Hyo Jin",
+        "Yoo In Na",
+        "Yoon Kye Sang"
+      ],
+      "source": "https://content.mbc.co.kr/program/drama/2600093_64284.html",
+      "sources": [
+        "https://content.mbc.co.kr/english/drama/11/1800265_56096.html"
+      ],
+      "posterSource": "https://content.mbc.co.kr/program/drama/2600093_64284.html",
+      "posterCredit": "MBC Global Media · официальный промопостер",
+      "posterOriginal": "https://content.mbc.co.kr/program/drama/__icsFiles/afieldfile/2015/05/14/300x400_7.jpg",
+      "status": "Завершён",
+      "id": 1918,
+      "poster": "assets/posters/1918.webp"
+    },
+    {
+      "sourceKey": "mbc:2602451",
+      "title": "Дон И",
+      "original": "Dong Yi",
+      "alias": "동이",
+      "native": "동이",
+      "altTitles": [],
+      "year": 2010,
+      "count": 60,
+      "country": "Южная Корея",
+      "net": "MBC",
+      "networks": [
+        "MBC"
+      ],
+      "genres": [
+        "Исторический",
+        "Романтика",
+        "Драма"
+      ],
+      "plot": "Оставшись сиротой, Дон И поступает на службу во дворец и постепенно поднимается по социальной лестнице Чосона. Её смелость привлекает внимание короля, но дворцовые соперницы вынуждают девушку бороться за своё будущее.",
+      "cast": [
+        "Хан Хё Джу",
+        "Чи Джин Хи",
+        "Lee So Yeon",
+        "Bae Soo Bin"
+      ],
+      "source": "https://content.mbc.co.kr/program/drama/2602451_64285.html",
+      "sources": [
+        "https://content.mbc.co.kr/program/drama/2602451_64284.html"
+      ],
+      "posterSource": "https://content.mbc.co.kr/program/drama/2602451_64285.html",
+      "posterCredit": "MBC Global Media · официальный промопостер",
+      "posterOriginal": "https://content.mbc.co.kr/program/drama/__icsFiles/afieldfile/2015/05/18/300x400_7.jpg",
+      "status": "Завершён",
+      "id": 1919,
+      "poster": "assets/posters/1919.webp"
+    },
+    {
+      "sourceKey": "mbc:2602401",
+      "title": "Паста",
+      "original": "Pasta",
+      "alias": "파스타",
+      "native": "파스타",
+      "altTitles": [],
+      "year": 2010,
+      "count": 20,
+      "country": "Южная Корея",
+      "net": "MBC",
+      "networks": [
+        "MBC"
+      ],
+      "genres": [
+        "Кулинария",
+        "Комедия",
+        "Романтика"
+      ],
+      "plot": "Помощница повара мечтает о карьере в итальянском ресторане. Приход требовательного нового шефа ставит её работу под угрозу, но она не отступает и пытается доказать свой талант.",
+      "cast": [
+        "Kong Hyo Jin",
+        "Ли Сон Гюн",
+        "Lee Ha Nee",
+        "Alex Chu"
+      ],
+      "source": "https://content.mbc.co.kr/program/drama/2602401_64285.html",
+      "sources": [
+        "https://m.imbc.com/program/1002349100000100000"
+      ],
+      "posterSource": "https://kenh14.vn/cine/cong-bo-bo-poster-chinh-thuc-cua-phim-truyen-hinh-pasta-20091226113341519.chn",
+      "posterCredit": "MBC · официальный промопостер, публикация Kenh14; без обрезки",
+      "posterOriginal": "https://kenh14cdn.com/Images/Uploaded/Share/2009/12/26/091227Cinepasta02.jpg",
+      "status": "Завершён",
+      "id": 1920,
+      "poster": "assets/posters/1920.webp"
+    },
+    {
+      "sourceKey": "mbc:2604525",
+      "title": "Первое кафе «Принц»",
+      "original": "Coffee Prince",
+      "alias": "커피프린스 1호점",
+      "native": "커피프린스 1호점",
+      "aka": "The 1st Shop of Coffee Prince",
+      "altTitles": [
+        "The 1st Shop of Coffee Prince"
+      ],
+      "year": 2007,
+      "count": 17,
+      "country": "Южная Корея",
+      "net": "MBC",
+      "networks": [
+        "MBC"
+      ],
+      "genres": [
+        "Романтика",
+        "Комедия",
+        "Драма"
+      ],
+      "plot": "Го Ын Чхан много работает, чтобы содержать семью. Её принимают за парня, и она устраивается в кофейню к богатому наследнику Чхве Хан Гёлю, который постепенно влюбляется в нового сотрудника.",
+      "cast": [
+        "Кон Ю",
+        "Yoon Eun Hye",
+        "Ли Сон Гюн",
+        "Chae Jung An"
+      ],
+      "source": "https://content.mbc.co.kr/program/drama/2604525_64285.html",
+      "sources": [
+        "https://www.viki.com/tv/247c-coffee-prince"
+      ],
+      "posterSource": "https://blog.kocowa.com/congratulations-kim-dong-wook-is-getting-married-to-a-non-celebrity-girlfriend/",
+      "posterCredit": "MBC · официальный промопостер, KOCOWA+; без обрезки",
+      "posterOriginal": "https://i0.wp.com/kocowablog.imgix.net/2021/06/Coffee-Prince-Best-Korean-Drama-Watch-On-Demand-Korea-1.jpg?resize=770%2C601&ssl=1",
+      "status": "Завершён",
+      "viki": "247c-coffee-prince",
+      "id": 1921,
+      "poster": "assets/posters/1921.webp"
+    },
+    {
+      "sourceKey": "mbc:2600008",
+      "title": "Моя принцесса",
+      "original": "My Princess",
+      "alias": "마이 프린세스",
+      "native": "마이 프린세스",
+      "altTitles": [],
+      "year": 2011,
+      "count": 16,
+      "country": "Южная Корея",
+      "net": "MBC",
+      "networks": [
+        "MBC"
+      ],
+      "genres": [
+        "Комедия",
+        "Романтика",
+        "Драма"
+      ],
+      "plot": "Обычная студентка неожиданно оказывается наследницей королевского рода. Ей приходится осваивать дворцовый этикет под руководством дипломата, который не рад перспективе восстановления монархии.",
+      "cast": [
+        "Song Seung Heon",
+        "Kim Tae Hee",
+        "Park Ye Jin",
+        "Ryu Soo Young"
+      ],
+      "source": "https://content.mbc.co.kr/program/drama/2600008_64285.html",
+      "sources": [
+        "https://content.mbc.co.kr/program/drama/2600008_64284.html"
+      ],
+      "posterSource": "https://content.mbc.co.kr/program/drama/2600008_64285.html",
+      "posterCredit": "MBC Global Media · официальный промопостер",
+      "posterOriginal": "https://content.mbc.co.kr/program/drama/__icsFiles/afieldfile/2015/08/07/07.jpg",
+      "status": "Завершён",
+      "id": 1922,
+      "poster": "assets/posters/1922.webp"
+    },
+    {
+      "sourceKey": "mbc:2591044",
+      "title": "Мисс Корея",
+      "original": "Miss Korea",
+      "alias": "미스코리아",
+      "native": "미스코리아",
+      "altTitles": [],
+      "year": 2013,
+      "count": 20,
+      "country": "Южная Корея",
+      "net": "MBC",
+      "networks": [
+        "MBC"
+      ],
+      "genres": [
+        "Романтика",
+        "Комедия",
+        "Драма",
+        "Бизнес"
+      ],
+      "plot": "На фоне финансового кризиса 1997 года сотрудница универмага и владелец небольшого косметического бизнеса объединяются ради смелого плана: победа на конкурсе красоты может помочь обоим изменить жизнь.",
+      "cast": [
+        "Lee Yun Hee",
+        "Ли Сон Гюн",
+        "Lee Mi Sook",
+        "Song Sun Mi",
+        "Ли Сон Мин"
+      ],
+      "source": "https://content.mbc.co.kr/program/drama/2591044_64285.html",
+      "sources": [
+        "https://content.mbc.co.kr/english/drama/14/2366359_57403.html",
+        "https://content.mbc.co.kr/english/news/2353021_56318.html"
+      ],
+      "posterSource": "https://content.mbc.co.kr/program/drama/2591044_64285.html",
+      "posterCredit": "MBC Global Media · официальный промопостер",
+      "posterOriginal": "https://content.mbc.co.kr/program/drama/__icsFiles/afieldfile/2015/04/30/3x4_1.jpg",
+      "status": "Завершён",
+      "id": 1923,
+      "poster": "assets/posters/1923.webp"
     }
   ],
   "actors": [
@@ -716,6 +1551,68 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
       "modification": "Commons portrait reduced to 400×398 and converted to WebP; distribute under CC BY-SA 4.0 and provide attribution/link in actor credit.",
       "image": "assets/actor-kimshinrok-expansion.webp"
+    },
+    {
+      "name": "Shin Da Eun",
+      "english": "Shin Da-eun",
+      "native": "신다은",
+      "birth": "1985-01-07",
+      "country": "Южная Корея",
+      "birthplace": "Южная Корея",
+      "biography": "Южнокорейская актриса театра, кино и телевидения. Начала сценическую карьеру в 2004 году в мюзикле Lunatic, затем работала в телевизионных сериалах и в кино.",
+      "sources": [
+        "https://www.viki.com/celebrities/13934pr-shin-da-eun",
+        "https://www.koreanfilm.or.kr/eng/films/index/peopleView.jsp?peopleCd=20133932",
+        "https://www.tvmaze.com/people/133951/shin-da-eun"
+      ],
+      "photoSource": "https://commons.wikimedia.org/wiki/File:%28%EC%9A%B0%EB%A8%BC%EC%84%BC%EC%8A%A4_%EC%8A%A4%ED%83%80%29_2018%EB%85%84_7%EC%9B%94%ED%98%B8_%EC%8B%A0%EB%8B%A4%EC%9D%80.jpg",
+      "author": "WomanSense TV",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "photoOriginal": "https://upload.wikimedia.org/wikipedia/commons/6/62/%28%EC%9A%B0%EB%A8%BC%EC%84%BC%EC%8A%A4_%EC%8A%A4%ED%83%80%29_2018%EB%85%84_7%EC%9B%94%ED%98%B8_%EC%8B%A0%EB%8B%A4%EC%9D%80.jpg",
+      "modification": "Оригинальное лицензированное фото уменьшено и преобразовано в WebP, без генерации; авторство и ссылка на лицензию указаны.",
+      "image": "assets/actor-shindaeun-expansion.webp"
+    },
+    {
+      "name": "Kim Hyung Joon",
+      "english": "Kim Hyung-jun",
+      "native": "김형준",
+      "birth": "1987-08-03",
+      "country": "Южная Корея",
+      "birthplace": "Сеул",
+      "biography": "Южнокорейский певец и актёр, участник группы SS501. Снимался в телевизионных драмах My Shining Girl, Late Blossom и Pots of Gold.",
+      "sources": [
+        "https://www.tvmaze.com/people/127381/kim-hyung-joon",
+        "https://commons.wikimedia.org/wiki/Category:Kim_Hyung-jun",
+        "https://www.imdb.com/name/nm3368089/"
+      ],
+      "photoSource": "https://commons.wikimedia.org/wiki/File:Kim_Hyung-jun_(SS501)_from_acrofan.jpg",
+      "author": "ACROFAN",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "photoOriginal": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Kim_Hyung-jun_%28SS501%29_from_acrofan.jpg/500px-Kim_Hyung-jun_%28SS501%29_from_acrofan.jpg",
+      "modification": "Оригинальное лицензированное фото уменьшено и преобразовано в WebP, без генерации; авторство и ссылка на лицензию указаны.",
+      "image": "assets/actor-kimhyungjun-expansion.webp"
+    },
+    {
+      "name": "Alex Chu",
+      "english": "Alex Chu",
+      "native": "추헌곤",
+      "birth": "1979-09-02",
+      "country": "Южная Корея",
+      "birthplace": "Ванкувер, Канада",
+      "biography": "Корейско-канадский певец и актёр, вокалист группы Clazziquai. Одной из его первых заметных телевизионных ролей стал владелец ресторана Ким Сан в сериале Pasta.",
+      "sources": [
+        "https://www.tvmaze.com/people/85687/alex-chu",
+        "https://commons.wikimedia.org/wiki/Category:Alex_Chu"
+      ],
+      "photoSource": "https://commons.wikimedia.org/wiki/File:160217_%EC%95%8C%EB%A0%89%EC%8A%A4.jpg",
+      "author": "shaq32",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "photoOriginal": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/160217_%EC%95%8C%EB%A0%89%EC%8A%A4.jpg/500px-160217_%EC%95%8C%EB%A0%89%EC%8A%A4.jpg",
+      "modification": "Оригинальное лицензированное фото уменьшено и преобразовано в WebP, без генерации; авторство и ссылка на лицензию указаны.",
+      "image": "assets/actor-alexchu-expansion.webp"
     }
   ],
   "runs": [
@@ -745,6 +1642,68 @@
         }
       ],
       "source": "Verified publisher / broadcaster title metadata and licensed portraits"
+    },
+    {
+      "date": "2026-12-29T09:54:49.881Z",
+      "newTitleIds": [
+        1903,
+        1904,
+        1905,
+        1906,
+        1907,
+        1908,
+        1909,
+        1910,
+        1911,
+        1912,
+        1913,
+        1914,
+        1915,
+        1916,
+        1917,
+        1918,
+        1919,
+        1920,
+        1921,
+        1922,
+        1923
+      ],
+      "newActors": [
+        "Shin Da Eun",
+        "Kim Hyung Joon",
+        "Alex Chu"
+      ],
+      "skipped": [
+        "Жемчужина дворца (ID 80, Jewel in the Palace)"
+      ],
+      "pending": [
+        {
+          "title": "Заманчивый роман",
+          "reason": "Из предыдущей очереди: нет подтверждённого официального постера",
+          "source": "https://enews.imbc.com/News/RetrieveNewsInfo/529068"
+        },
+        {
+          "title": "Я согласна, я согласен (I Do, I Do)",
+          "reason": "Не найден достоверный портрет с открытой лицензией для Park Gun-hyung (박건형), не путать с Park Geun-hyung.",
+          "source": "https://content.mbc.co.kr/program/drama/2599365_64285.html"
+        },
+        {
+          "title": "Скучаю по тебе (Missing You)",
+          "reason": "Не найден лицензированный портрет Jang Mi-in-ae",
+          "source": "https://content.mbc.co.kr/english/drama/12/2127351_56102.html"
+        },
+        {
+          "title": "Возможно, любовь (Maybe Love)",
+          "reason": "Не все ведущие актёры имеют подтверждённые лицензированные портреты",
+          "source": "https://content.mbc.co.kr/english/drama/12/2115844_56102.html"
+        }
+      ],
+      "source": "MBC Global Media — архивная подборка 2007–2013: официальные страницы вещателя, идентификаторы программы, 19 портретных постеров MBC + 2 проверенных горизонтальных промопостера, CC-атрибутированные портреты актёров",
+      "cursor": {
+        "archive": "MBC Global Media",
+        "years": "2007–2013",
+        "next": "Продолжать архив MBC 2014, 2011–2004, проверяя список уже импортированных broadcaster sourceKey и отложенные карточки"
+      }
     }
   ]
 }
