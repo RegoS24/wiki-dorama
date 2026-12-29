@@ -17,20 +17,28 @@ const albumName=key=>key.startsWith('a:')?key.slice(2):movie(+key.slice(2))?.tit
 const albumConfirmed=new Map(),albumProbes=new Map(),albumFailed=new Map(),albumAwardLocks=new Set(),albumBlobUrls=new Map(),albumCacheJobs=new Map();
 const albumCacheName='wiki-dorama-collection-media-v1';
 const albumRealImage=u=>typeof u==='string'&&u.length>0&&!/\b(?:icon\.svg|winter-icon\.svg)($|[?#])/i.test(u)&&(!u.startsWith('data:')||/^data:image\/(?:webp|jpeg|png);base64,/i.test(u));
-function albumBundledImage(key){const actor=key.startsWith('a:'),d=actor?null:movie(+key.slice(2)),p=actor?actorLocalPhotos.get(key.slice(2))?.url:d&&storedArt(d.id);return typeof p==='string'&&/^assets\/(?:posters\/\d+\.webp|actor-[\w-]+\.webp)$/.test(p)?p:null}
+function albumBundledImage(key){const actor=key.startsWith('a:'),d=actor?null:movie(+key.slice(2)),p=actor?actorLocalPhotos.get(key.slice(2))?.url:d&&storedArt(d.id);return typeof p==='string'&&/^assets\/(?:posters\/\d+\.webp|actor-[\w-]+\.webp)(?:\?v=[a-f0-9]{12})?$/.test(p)?p:null}
+function albumAuthoritative(key){
+ if(key.startsWith('a:'))return typeof editedActorPhoto==='function'?editedActorPhoto(key.slice(2)):'';
+ const d=movie(+key.slice(2));if(!d)return '';
+ if(d.cover&&/^[a-f0-9]{64}\.webp$/.test(d.cover)&&typeof mediaURL==='function'&&(typeof localEdition==='undefined'||!localEdition))return mediaURL(d.cover);
+ const local=albumBundledImage(key);return local&&/\?v=[a-f0-9]{12}$/.test(local)?local:'';
+}
+// An artwork revision is not a new collectible; only the image cache changes.
+const albumImageId=key=>{const primary=albumAuthoritative(key);return albumIdentity(key)+(primary?'|'+primary:'')};
 function albumImageCandidates(key){
- const id=key.slice(2),actor=key.startsWith('a:'),d=actor?null:movie(+id),confirmed=albumConfirmed.get(albumIdentity(key)),local=albumBundledImage(key);
+ const id=key.slice(2),actor=key.startsWith('a:'),d=actor?null:movie(+id),confirmed=albumConfirmed.get(albumImageId(key)),local=albumBundledImage(key),primary=albumAuthoritative(key);
  if(typeof fileEdition!=='undefined'&&fileEdition)return [confirmed,d&&art(d)].filter(albumRealImage);
  const source=actor?actorSources(id):d?posterSources(d):[];const official=actor&&id==='Yang Xi Zi'&&typeof service!=='undefined'?service+'/cast/15338':null;const alternate=local&&typeof service!=='undefined'?service+'/app/public/'+local:null;
  // Local official artwork is stable; otherwise keep the catalogue's preferred source and its alternatives.
- return [...new Set([confirmed,local,alternate,official,...source].filter(albumRealImage))];
+ return [...new Set([primary,confirmed,local,alternate,official,...source].filter(albumRealImage))];
 }
 function albumProbe(url,ms=8500){return new Promise(resolve=>{if(!albumRealImage(url))return resolve(null);const img=new Image();let done=false;const finish=ok=>{if(done)return;done=true;clearTimeout(timer);img.onload=img.onerror=null;resolve(ok?url:null)};const timer=setTimeout(()=>finish(false),ms);img.referrerPolicy='no-referrer';img.onload=()=>finish(img.naturalWidth>=60&&img.naturalHeight>=60);img.onerror=()=>finish(false);img.src=url;if(img.complete&&img.naturalWidth>=60&&img.naturalHeight>=60)finish(true)})}
 function albumAny(promises){return new Promise(resolve=>{if(!promises.length)return resolve(null);let n=promises.length,done=false;for(const p of promises)Promise.resolve(p).then(v=>{if(done)return;if(v){done=true;resolve(v)}else if(!--n){done=true;resolve(null)}},()=>{if(!done&&!--n){done=true;resolve(null)}})})}
-function albumCacheKey(key){return new URL('__collection_image_v1__/'+encodeURIComponent(albumIdentity(key)),document.baseURI).href}
+function albumCacheKey(key){return new URL('__collection_image_v1__/'+encodeURIComponent(albumImageId(key)),document.baseURI).href}
 async function albumReadCached(key){
  if(typeof caches==='undefined'||typeof URL==='undefined'||!URL.createObjectURL)return null;
- const id=albumIdentity(key),previous=albumBlobUrls.get(id);if(previous)return previous;
+ const id=albumImageId(key),previous=albumBlobUrls.get(id);if(previous)return previous;
  try{const bucket=await caches.open(albumCacheName),r=await bucket.match(albumCacheKey(key));if(!r||!/^image\/(?:jpeg|png|webp)$/i.test(r.headers.get('Content-Type')||''))return null;
   const b=await r.blob();if(!b.size||b.size>1800000)return null;const u=URL.createObjectURL(b);
   if(await albumProbe(u,2000)){albumBlobUrls.set(id,u);albumConfirmed.set(id,u);return u}URL.revokeObjectURL(u);await bucket.delete(albumCacheKey(key));
@@ -38,10 +46,10 @@ async function albumReadCached(key){
 }
 function albumIsBundled(key,url){const local=albumBundledImage(key);if(!url)return false;try{const exact=new URL(url,document.baseURI).href;const stored=typeof privateMediaImage==='function'?privateMediaImage(key.startsWith('a:')?'actor':'poster',key.startsWith('a:')?personKey(key.slice(2)):key.slice(2)):'';return !!(stored&&exact===stored||local&&(exact===new URL(local,document.baseURI).href||typeof service!=='undefined'&&exact===service+'/app/public/'+local))}catch{return false}}
 async function albumStorePhoto(key,url){
- if(!albumRealImage(url))return false;if(albumIsBundled(key,url)||url.startsWith('data:image/'))return true;
- if(url.startsWith('blob:'))return albumBlobUrls.get(albumIdentity(key))===url;
+ if(!albumRealImage(url))return false;if(albumIsBundled(key,url)||url===albumAuthoritative(key)||url.startsWith('data:image/'))return true;
+ if(url.startsWith('blob:'))return albumBlobUrls.get(albumImageId(key))===url;
  if(typeof caches==='undefined'||typeof fetch==='undefined'||typeof URL==='undefined'||!URL.createObjectURL)return false;
- const id=albumIdentity(key);if(albumCacheJobs.has(id))return albumCacheJobs.get(id);
+ const id=albumImageId(key);if(albumCacheJobs.has(id))return albumCacheJobs.get(id);
  const job=(async()=>{try{const bucket=await caches.open(albumCacheName),cacheKey=albumCacheKey(key),exists=await bucket.match(cacheKey);if(exists&&/^image\//i.test(exists.headers.get('Content-Type')||''))return true;
   // Reuse a browser-cached public response or a normal CORS image fetch. No private requests or arbitrary URLs.
   const absolute=new URL(url,document.baseURI).href;if(!albumImageCandidates(key).includes(url)&&!albumImageCandidates(key).includes(absolute))return false;
@@ -52,10 +60,12 @@ async function albumStorePhoto(key,url){
  }catch{return false}})();albumCacheJobs.set(id,job);try{return await job}finally{albumCacheJobs.delete(id)}
 }
 async function albumResolveImage(key,force=false,exclude=''){
- const id=albumIdentity(key),cached=await albumReadCached(key),previous=albumConfirmed.get(id);if(cached&&cached!==exclude)return cached;if(previous&&!force)return previous;
+ const id=albumImageId(key),primary=albumAuthoritative(key),cached=primary?null:await albumReadCached(key),previous=albumConfirmed.get(id);if(cached&&cached!==exclude)return cached;if(previous&&!force&&(!primary||previous===primary))return previous;
  if(!force&&Date.now()-(albumFailed.get(id)||0)<15000)return null;
  if(albumProbes.has(id))return albumProbes.get(id);
  const task=(async()=>{const sources=albumImageCandidates(key).filter(u=>u!==exclude);let found=null;
+  if(primary&&primary!==exclude)found=await albumProbe(primary,8000);
+  if(primary&&sources[0]===primary)sources.shift();
   // Race only a small group of known sources. Allow slower connections and never remove the owned card.
   for(let i=0;i<sources.length&&!found;i+=2)found=await albumAny(sources.slice(i,i+2).map(u=>albumProbe(u,10000)));
   if(found){albumConfirmed.set(id,found);albumFailed.delete(id);return found}albumConfirmed.delete(id);albumFailed.set(id,Date.now());return null;
@@ -64,12 +74,12 @@ async function albumResolveImage(key,force=false,exclude=''){
 function albumSetFailure(tile){if(!tile)return;tile.classList.remove('albumPhotoReady');tile.classList.add('albumPhotoFailed');tile.querySelector('.albumPhotoStatus')?.removeAttribute('hidden')}
 function albumImageFailure(el){
  const tile=el.closest?.('.albumTile'),key=tile?.dataset.albumKey;if(!key||el.dataset.albumResolving)return;
- el.dataset.albumResolving='1';const tries=+(el.dataset.albumTries||0);el.dataset.albumTries=String(tries+1);tile.classList.remove('albumPhotoReady','albumPhotoFailed');albumConfirmed.delete(albumIdentity(key));
+ el.dataset.albumResolving='1';const tries=+(el.dataset.albumTries||0);el.dataset.albumTries=String(tries+1);tile.classList.remove('albumPhotoReady','albumPhotoFailed');albumConfirmed.delete(albumImageId(key));
  // Do not remove the identity, its button, caption, rarity or ownership on an image failure.
  (tries<3?albumResolveImage(key,true,el.currentSrc||el.src):Promise.resolve(null)).then(url=>{if(!el.isConnected)return;delete el.dataset.albumResolving;if(url){el.src=url;el.loading='eager'}else albumSetFailure(tile)}).catch(()=>{delete el.dataset.albumResolving;albumSetFailure(tile)});
 }
-function albumImageLoaded(el){const tile=el.closest?.('.albumTile'),key=tile?.dataset.albumKey;if(!key)return;if(!albumRealImage(el.currentSrc||el.src)||el.naturalWidth<60||el.naturalHeight<60){albumImageFailure(el);return}const url=el.currentSrc||el.src;albumConfirmed.set(albumIdentity(key),url);tile.classList.add('albumPhotoReady');tile.classList.remove('albumPhotoFailed');delete el.dataset.albumTries;delete el.dataset.albumResolving;if(tile.classList.contains('is-owned'))albumStorePhoto(key,url).catch(()=>{})}
-async function albumRetry(tile){const key=tile?.dataset.albumKey;if(!key)return;const el=tile.querySelector('.albumPhoto');if(!el)return;tile.classList.remove('albumPhotoFailed','albumPhotoReady');delete el.dataset.albumTries;delete el.dataset.albumResolving;albumFailed.delete(albumIdentity(key));const src=await albumResolveImage(key,true);if(!tile.isConnected)return;if(src){el.src=src;el.loading='eager';if(el.complete&&el.naturalWidth)albumImageLoaded(el)}else albumSetFailure(tile)}
+function albumImageLoaded(el){const tile=el.closest?.('.albumTile'),key=tile?.dataset.albumKey;if(!key)return;if(!albumRealImage(el.currentSrc||el.src)||el.naturalWidth<60||el.naturalHeight<60){albumImageFailure(el);return}const url=el.currentSrc||el.src;if(albumAuthoritative(key)&&!albumImageCandidates(key).some(x=>{try{return new URL(x,document.baseURI).href===new URL(url,document.baseURI).href}catch{return false}}))return;albumConfirmed.set(albumImageId(key),url);tile.classList.add('albumPhotoReady');tile.classList.remove('albumPhotoFailed');delete el.dataset.albumTries;delete el.dataset.albumResolving;if(tile.classList.contains('is-owned'))albumStorePhoto(key,url).catch(()=>{})}
+async function albumRetry(tile){const key=tile?.dataset.albumKey;if(!key)return;const el=tile.querySelector('.albumPhoto');if(!el)return;tile.classList.remove('albumPhotoFailed','albumPhotoReady');delete el.dataset.albumTries;delete el.dataset.albumResolving;albumFailed.delete(albumImageId(key));const src=await albumResolveImage(key,true);if(!tile.isConnected)return;if(src){el.src=src;el.loading='eager';if(el.complete&&el.naturalWidth)albumImageLoaded(el)}else albumSetFailure(tile)}
 document.addEventListener('load',e=>{if(e.target.classList?.contains('albumPhoto'))albumImageLoaded(e.target)},true);
 function albumCard(key){
  const actor=key.startsWith('a:'),id=key.slice(2),d=actor?null:movie(+id),name=actor?id:d?.title||'Дорама #'+id;
@@ -106,16 +116,22 @@ const albumPendingRewards=new WeakMap();
 function albumBusy(profile,key){let set=albumPendingRewards.get(profile);if(!set){set=new Set();albumPendingRewards.set(profile,set)}if(set.has(key))return null;set.add(key);return ()=>set.delete(key)}
 function albumClaimable(){return achievementRows().filter(x=>x.won&&!(me.albumClaimed||[]).includes(x.id))}
 async function albumClaimAchievement(id){if(!albumClaimable().some(x=>x.id===id))return null;const p=me,release=albumBusy(p,'achievement:'+id);if(!release)return null;try{const key=await takeAlbumCard(-1,albumPool(),Math.random,()=>me===p&&!(p.albumClaimed||[]).includes(id));if(!key)return null;p.albumClaimed=[...new Set([...(p.albumClaimed||[]),id])];saveMe();return key}finally{release()}}
+function albumQuestCount(profile=me,day=today()){
+ return profile.date===day?new Set((profile.daily||[]).filter(k=>k!=='gift')).size:0;
+}
 async function albumQuestReward(){
- const p=me,day=today();if(p.albumQuestDate===day||new Set((p.daily||[]).filter(k=>k!=='gift')).size<3)return null;const release=albumBusy(p,'quest:'+day);if(!release)return null;
- try{const key=await takeAlbumCard(-1,albumPool(),Math.random,()=>me===p&&today()===day&&p.albumQuestDate!==day);if(key){p.albumQuestDate=day;p.albumQuestKey=key;saveMe()}return key}finally{release()}
+ const p=me,day=today();if(p.albumQuestDate===day||albumQuestCount(p,day)<3)return null;const release=albumBusy(p,'quest:'+day);if(!release)return null;
+ try{const key=await takeAlbumCard(-1,albumPool(),Math.random,()=>me===p&&today()===day&&albumQuestCount(p,day)>=3&&p.albumQuestDate!==day);if(key){p.albumQuestDate=day;p.albumQuestKey=key;saveMe()}return key}finally{release()}
+}
+function albumGiftCanOpen(profile=me,day=today()){
+ return !profile.gifts?.includes(day)||profile.albumGift?.date!==day||!!profile.albumGift.pending;
 }
 async function albumDailyGift(){
- const p=me,day=today();if(p.albumGift?.date===day&&!p.albumGift.pending)return p.albumGift.key||null;
+ const p=me,day=today();if(!p.gifts?.includes(day))return null;if(p.albumGift?.date===day&&!p.albumGift.pending)return p.albumGift.key||null;
  const release=albumBusy(p,'gift:'+day);if(!release)return null;
  try{if(p.albumGift?.date!==day){p.albumGift={date:day,key:null,pending:Math.random()<.35};saveMe()}
  if(!p.albumGift.pending)return null;
- const key=await takeAlbumCard(-1,albumPool(),Math.random,()=>me===p&&today()===day&&p.albumGift?.pending);if(me===p&&p.albumGift?.date===day){if(key)p.albumGift={date:day,key,pending:false};saveMe()}return key
+ const key=await takeAlbumCard(-1,albumPool(),Math.random,()=>me===p&&today()===day&&p.gifts?.includes(day)&&p.albumGift?.date===day&&p.albumGift?.pending);if(me===p&&p.albumGift?.date===day){if(key)p.albumGift={date:day,key,pending:false};saveMe()}return key
  }finally{release()}
 }
 function albumArt(file){return typeof fileEdition!=='undefined'&&fileEdition?offlineAssets[file]:'assets/'+file}
@@ -143,7 +159,7 @@ function albumOverview(){
  const filters=(field,items,selected)=>items.map(([id,label])=>`<button data-album-${field}="${esc(String(id))}" aria-pressed="${String(id)===String(selected)}">${esc(label)}</button>`).join('');
  return `<section class="rewardPanel albumPanel"><div class="albumHeader"><div><small>WIKI DORAMA · КОЛЛЕКЦИЯ</small><h2>Альбом карточек</h2><p>Собирай настоящих актёров и дорамы. Пять редкостей, одна карточка каждого героя или дорамы, без повторов.</p><div class="albumMainProgress"><b>${owned.length}<span> / ${all.length}</span></b><small>карточек собрано</small><progress max="${Math.max(all.length,1)}" value="${owned.length}"></progress></div><div class="albumActions"><button class="primary" data-card ${me.coins<20||!rankWeights(pool).some(Boolean)?'disabled':''}>Колесо карточек · 20 ${icon('snow')}</button><button class="secondary" data-wheel>Колесо удачи</button></div></div><div class="albumHeaderArt" aria-hidden="true">${[2,3,4].map(i=>`<img src="${esc(albumArt(albumRanks[i].art))}" alt="">`).join('')}</div></div>
  <div class="albumTierStats">${byRank.map(({r,i,own,total})=>`<button data-album-rarity="${i}" style="--rank:${r.color}" aria-pressed="${albumRarity===String(i)}">${albumRankEmblem(i)}<b>${r.plural}</b><small>${own} / ${total}</small><progress max="${Math.max(1,total)}" value="${own}"></progress></button>`).join('')}</div>
- <div class="albumSources"><div><b>Задания</b><small>${me.albumQuestDate===today()?'Карточка за день получена':'Выполни 3 задания сегодня · '+Math.min(3,new Set((me.daily||[]).filter(k=>k!=='gift')).size)+'/3'}</small>${me.albumQuestDate!==today()&&new Set((me.daily||[]).filter(k=>k!=='gift')).size>=3?'<button class="link" data-album-quest>Забрать карточку ›</button>':'<button class="link" data-tree>К заданиям ›</button>'}</div><div><b>Достижения</b><small>${claim.length?'Доступно карточек: '+claim.length:'По одной карточке за каждое достижение'}</small></div><div><b>Подарок дня</b><small>${me.gifts?.includes(today())?'Подарок на сегодня открыт':'35% шанс получить карточку'}</small><button class="link" data-present ${me.gifts?.includes(today())&&!me.albumGift?.pending?'disabled':''}>Открыть подарок ›</button></div></div>${claim.length?`<div class="albumClaims">${claim.map(x=>`<button class="secondary" data-album-claim="${esc(x.id)}">${icon('star')} ${esc(x.name)} · забрать карточку</button>`).join('')}</div>`:''}
+ <div class="albumSources"><div><b>Задания</b><small>${me.albumQuestDate===today()?'Карточка за день получена':'Выполни 3 задания сегодня · '+Math.min(3,albumQuestCount())+'/3'}</small>${me.albumQuestDate!==today()&&albumQuestCount()>=3?'<button class="link" data-album-quest>Забрать карточку ›</button>':'<button class="link" data-tree>К заданиям ›</button>'}</div><div><b>Достижения</b><small>${claim.length?'Доступно карточек: '+claim.length:'По одной карточке за каждое достижение'}</small></div><div><b>Подарок дня</b><small>${me.gifts?.includes(today())?'Подарок на сегодня открыт':'35% шанс получить карточку'}</small><button class="link" data-present ${!albumGiftCanOpen()?'disabled':''}>Открыть подарок ›</button></div></div>${claim.length?`<div class="albumClaims">${claim.map(x=>`<button class="secondary" data-album-claim="${esc(x.id)}">${icon('star')} ${esc(x.name)} · забрать карточку</button>`).join('')}</div>`:''}
  <div class="albumTools"><button class="albumRetryButton secondary" data-album-retry-all type="button">Обновить фотографии</button><div class="albumFilters" role="group" aria-label="Тип карточки">${filters('type',[['all','Все'],['a','Актёры'],['d','Дорамы']],albumType)}</div><div class="albumFilters" role="group" aria-label="Состояние коллекции">${filters('status',[['owned','Полученные'],['all','Весь альбом'],['locked','Не получены']],albumStatus)}</div><div class="albumFilters" role="group" aria-label="Редкость">${filters('rarity',[['all','Все уровни'],...albumRanks.map((r,i)=>[i,r.plural])],albumRarity)}</div><form class="albumSearch" data-album-search><input name="q" placeholder="Поиск по альбому" aria-label="Поиск карточек" value="${esc(albumSearch)}"><button class="secondary" type="submit">Найти</button></form></div>
  <div class="albumGrid">${pageRows.map(k=>albumTile(k,ownedSet.has(albumIdentity(k)))).join('')||'<div class="albumEmpty"><b>Здесь пока нет карточек</b><p>Открой колесо или выбери весь альбом.</p></div>'}</div><div class="albumPages"><button class="secondary" data-album-page="${albumPage-1}" ${albumPage<=1?'disabled':''}>Назад</button><small>${albumPage} из ${max} · карточек: ${rows.length}</small><button class="secondary" data-album-page="${albumPage+1}" ${albumPage>=max?'disabled':''}>Далее</button></div></section>`;
 }
@@ -157,18 +173,24 @@ function albumWheelSvg(segments){
  const total=segments.reduce((n,x)=>n+x.weight,0),point=(a,r)=>[150+Math.sin(a*Math.PI/180)*r,150-Math.cos(a*Math.PI/180)*r];let angle=0;
  return `<svg class="albumWheelDisc" viewBox="0 0 300 300" aria-hidden="true"><defs><radialGradient id="wheelSheen"><stop stop-color="#ffffff" stop-opacity=".19"/><stop offset="1" stop-color="#000000" stop-opacity=".24"/></radialGradient></defs><circle cx="150" cy="150" r="145" fill="#27342e" stroke="#e1bb73" stroke-width="3"/>${segments.map(s=>{const width=s.weight/total*360,start=angle,end=angle+width;angle=end;const a=point(start,133),b=point(end,133),m=point(start+width/2,93);const path=width>=359.999?`M150 17 A133 133 0 1 1 150 283 A133 133 0 1 1 150 17 Z`:`M150 150 L${a.join(' ')} A133 133 0 ${width>180?1:0} 1 ${b.join(' ')} Z`;return `<path d="${path}" fill="${s.color}" stroke="#f9e2b3" stroke-opacity=".55" stroke-width="1"/>${width>17?`<text x="${m[0]}" y="${m[1]}" text-anchor="middle" dominant-baseline="central" fill="#fff" font-size="${width>65?15:11}" font-weight="700">${s.label}</text>`:''}`}).join('')}<circle cx="150" cy="150" r="133" fill="url(#wheelSheen)" pointer-events="none"/><circle cx="150" cy="150" r="137" fill="none" stroke="#f1d29a" stroke-width="2"/>${Array.from({length:36},(_,i)=>{const a=point(i*10,141);return `<circle cx="${a[0]}" cy="${a[1]}" r="1.7" fill="#f2d9a3"/>`}).join('')}</svg>`;
 }
+let albumWheelRefreshTimer;
 function albumWheel(mode='luck'){
- resetDay();const cardMode=mode==='card',pool=albumPool(),weights=availableRanks(pool),sum=weights.reduce((a,b)=>a+b,0),segments=cardMode?albumRanks.map((r,i)=>({label:r.mark,color:['#717b85','#287caf','#8253ac','#a13b46','#b48d37'][i],weight:weights[i],rank:i})).filter(s=>s.weight>0):fortuneSegments.map(x=>({...x,weight:1}));
+ clearTimeout(albumWheelRefreshTimer);
+ resetDay();const openedDay=today(),cardMode=mode==='card',pool=albumPool(),weights=availableRanks(pool),sum=weights.reduce((a,b)=>a+b,0),segments=cardMode?albumRanks.map((r,i)=>({label:r.mark,color:['#717b85','#287caf','#8253ac','#a13b46','#b48d37'][i],weight:weights[i],rank:i})).filter(s=>s.weight>0):fortuneSegments.map(x=>sum||!x.card?({...x,weight:1}):({...x,label:'25 ❄',card:false,coin:25,weight:1}));
  const disabled=cardMode?(me.coins<20||!sum):me.spun,title=cardMode?'Колесо карточек':'Колесо удачи',intro=cardMode?'Новая карточка без повторов за 20 снежинок. Редкость случайна. Снежинки списываются только после проверки фото.':'Одна бесплатная попытка каждый день. Снежинки или новая карточка.';
  show(`<div class="games albumWheelView">${titleBar(title)}<p>${intro}</p><div class="wheelWallet">${icon('snow')} <b>${me.coins}</b> снежинок</div><div class="albumWheelStage"><div class="albumWheelPointer"></div>${segments.length?albumWheelSvg(segments):'<div class="albumWheelEmpty">Альбом собран!</div>'}<span class="albumWheelHub">✦</span></div><div class="wheelLegend">${cardMode?albumRanks.map((r,i)=>`<span style="--rank:${r.color}">${albumRankEmblem(i)}${r.name}<b>${sum?(100*weights[i]/sum).toLocaleString('ru-RU',{maximumFractionDigits:1}):0}%</b></span>`).join(''):segments.map(s=>`<span style="--rank:${s.color}"><i></i>${s.card?'Карточка':s.label}<b>12,5%</b></span>`).join('')}</div><button id="album-spin" class="primary wheelSpin" ${disabled?'disabled':''}>${cardMode?(sum?me.coins<20?'Не хватает снежинок':'Крутить · 20 снежинок':'Все карточки получены'):me.spun?esc(me.prize||'Попытка использована'):'Крутить бесплатно'}</button><p class="wheelResult" role="status" aria-live="polite"></p><div class="albumActions"><button class="secondary" data-album-open>Альбом</button><button class="secondary" ${cardMode?'data-wheel':'data-card'}>${cardMode?'Колесо удачи':'Колесо карточек'}</button><button class="link" data-tree>К заданиям</button></div></div>`);
- const button=$('#album-spin'),disc=$('.albumWheelDisc'),result=$('.wheelResult');if(disabled||!disc)return;
+ const button=$('#album-spin'),disc=$('.albumWheelDisc'),result=$('.wheelResult');
+ // The Moscow daily boundary also refreshes a wheel left open overnight.
+ if(!cardMode)albumWheelRefreshTimer=setTimeout(()=>{if(button.isConnected&&modal.open&&today()!==openedDay)albumWheel(mode)},Math.max(100,Date.parse(openedDay+'T21:00:00Z')-Date.now()+150));
+ if(disabled||!disc)return;
  button.onclick=async()=>{
+  if(!cardMode&&today()!==openedDay)return albumWheel(mode);
   if(button.disabled||cardMode&&me.coins<20||!cardMode&&me.spun)return;const profile=me,attemptDay=today(),release=albumBusy(profile,cardMode?'card-wheel':'luck-wheel');if(!release){result.textContent='Предыдущее колесо ещё проверяет фотографию.';return}button.disabled=true;try{button.textContent='Готовим карточку…';
   const chosen=chooseRank(segments.map(s=>s.weight)),s=segments[chosen];if(!s){button.disabled=false;return}
   let key=null,prize='';if(cardMode){key=await takeAlbumCard(s.rank,pool,Math.random,()=>me===profile&&me.coins>=20);if(!key){if(button.isConnected){button.disabled=false;button.textContent='Крутить · 20 снежинок';result.textContent='Фото не загрузилось. Снежинки не списаны, попробуй снова.'}return}me.coins-=20;prize='Новая карточка · '+albumCard(key).name}
   else{if(s.card){key=await takeAlbumCard(-1,pool,Math.random,()=>me===profile&&today()===attemptDay&&!me.spun);if(me!==profile||today()!==attemptDay||me.spun)return;if(key)prize='Новая карточка · '+albumCard(key).name;else{s.coin=25;me.coins+=25;me.xp+=25;prize='+25 снежинок'}}else{me.coins+=s.coin;me.xp+=s.coin;prize='+'+s.coin+' снежинок'}me.spun=true;me.prize=prize}
   saveMe();const total=segments.reduce((n,x)=>n+x.weight,0),center=(segments.slice(0,chosen).reduce((n,x)=>n+x.weight,0)+s.weight/2)/total*360;disc.style.transform='rotate('+(1800-center)+'deg)';button.textContent='Колесо вращается…';
-  setTimeout(()=>{if(!button.isConnected)return;if(key){albumReveal(key);return}button.textContent=prize;result.textContent=prize;$('.wheelWallet b').textContent=me.coins},motion.matches?0:3400);
+  setTimeout(()=>{if(!button.isConnected||me!==profile)return;if(key){albumReveal(key);return}button.textContent=prize;result.textContent=prize;$('.wheelWallet b').textContent=me.coins},motion.matches?0:3400);
   }finally{release()}
  };
 }

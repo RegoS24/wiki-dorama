@@ -1,0 +1,72 @@
+{
+  "baseCommit": "ed3268c4e8ecb304a1b95a6b2183f8ace2e725e4",
+  "note": "Catalogue IDs preserved; a single demonstrably misidentified packaged poster (ID7) corrected; no user-managed covers modified.",
+  "episodeCorrections": [
+    {
+      "id": 5,
+      "imdb": "tt0395057",
+      "countBefore": 0,
+      "countAfter": 20,
+      "source": "TVmaze",
+      "sourceUrl": "https://www.tvmaze.com/shows/17688/winter-sonata",
+      "episodesUrl": "https://api.tvmaze.com/shows/17688/episodes",
+      "license": "CC BY-SA 4.0",
+      "identity": "Exact IMDb ID, Korean KBS2, 2002, main cast and regular season 1 episodes 1–20; aired dates end on 2002-03-19."
+    },
+    {
+      "id": 7,
+      "imdbBefore": "tt24133542",
+      "imdb": "tt15289042",
+      "countBefore": 0,
+      "countAfter": 9,
+      "source": "Netflix and IMDb",
+      "sourceUrl": "https://www.netflix.com/title/81137509",
+      "imdbUrl": "https://www.imdb.com/title/tt15289042/",
+      "identity": "Japanese First Love: Hatsukoi 2022, Hikari Mitsushima and Takeru Satoh; official Netflix episode list 1–9. Previous IMDb pointed to a different Chinese series with the same English name.",
+      "posterIssue": "Corrected bundled WebP after independent exact Netflix title-page, cast and IMDb checks. TVmaze 64293 directly links Netflix 81137509; its independent IMDb field is null. Chinese TVmaze 61632 had the old IMDb tt24133542. The candidate displays matching Netflix promotion, Japanese title 初恋, and Nov 24 premiere.",
+      "posterReplacement": {
+        "previousSha256": "009775f12796896a74e3b156212faf40955775a2073c56ab617183eabf410ca4",
+        "newSha256": "e707a7d4a3818c00a8f60c53535c06fd1071f50cb15cd5269afd83aaa7ebcedc",
+        "source": "https://static.tvmaze.com/uploads/images/original_untouched/431/1078810.jpg",
+        "sourcePage": "https://www.tvmaze.com/shows/64293/first-love",
+        "officialPage": "https://www.netflix.com/title/81137509",
+        "credit": "Netflix / TVmaze · официальный промопостер",
+        "r2": "Old private R2 object must be separately replaced after explicit verified digest comparison; never overwrite user cover. Bundled source and exact official CDN preferred while R2 is pending."
+      }
+    },
+    {
+      "id": 16,
+      "imdb": "tt3243098",
+      "countBefore": 0,
+      "countAfter": 20,
+      "source": "TVmaze",
+      "sourceUrl": "https://www.tvmaze.com/shows/15525/the-heirs",
+      "episodesUrl": "https://api.tvmaze.com/shows/15525/episodes",
+      "license": "CC BY-SA 4.0",
+      "identity": "Exact IMDb ID, Korean SBS, 2013, complete regular season 1 episodes 1–20 through 2013-12-12."
+    },
+    {
+      "id": 18,
+      "imdb": "tt4623604",
+      "countBefore": 0,
+      "countAfter": 11,
+      "source": "TVmaze",
+      "sourceUrl": "https://www.tvmaze.com/shows/4712/death-note",
+      "episodesUrl": "https://api.tvmaze.com/shows/4712/episodes",
+      "license": "CC BY-SA 4.0",
+      "identity": "Exact IMDb ID, 2015 Japanese live action, Masataka Kubota, complete season 1 regular episodes 1–11."
+    }
+  ],
+  "plotCorrections": [
+    {
+      "id": 191,
+      "source": "Viki",
+      "sourceUrl": "https://www.viki.com/tv/36575c-angels-last-mission-love",
+      "note": "Existing editorial synopsis unchanged; factual premise and 2019 identity confirmed on distributor page."
+    }
+  ],
+  "sources": {
+    "tvmazeTerms": "https://www.tvmaze.com/api",
+    "tvmazeLicense": "https://creativecommons.org/licenses/by-sa/4.0/"
+  }
+}

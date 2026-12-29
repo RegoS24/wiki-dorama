@@ -9,7 +9,7 @@ const example='https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Example-
 const service='https://regos24.github.io/wiki-dorama/public/';
 let requests=0;
 function load(){
- return vm.runInNewContext(all+'\n;({actorSources,photoFor,actorCandidates,actorWikiPhotos,rememberWikiActor,actorPhotoLoaded,imageFallback,recoverActorPortrait,actorPage,actorIndex,actorChip,wikiPhoto,preferredPoster,posterPhotoLoaded,posterSources,flushPosterHistory,posterHistory,storedArt,movie,dramas,privatePosterCredits})',{
+ return vm.runInNewContext(all+'\n;({actorSources,photoFor,actorCandidates,actorWikiPhotos,rememberWikiActor,actorPhotoLoaded,imageFallback,recoverActorPortrait,actorPage,actorIndex,actorChip,wikiPhoto,preferredPoster,posterPhotoLoaded,posterSources,flushPosterHistory,posterHistory,storedArt,movie,dramas,privatePosterCredits,rebuildManualActorPhotos})',{
  URL,URLSearchParams,AbortSignal,Response,location:{hostname:'regos24.github.io',origin:'https://regos24.github.io'},window:{addEventListener(){}},navigator:{},setTimeout,clearTimeout,matchMedia:()=>({matches:false}),document:{addEventListener(){},querySelector(){},querySelectorAll:()=>elements,baseURI:service},localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v)},fetch:async()=>{requests++;return new Response(JSON.stringify({query:{pages:{1:{pageid:1,title:'Kim Won-hae',terms:{description:['South Korean actor']},thumbnail:{source:example+'?utm_source=en.wikipedia.org'},extract:'Kim Won-hae is a South Korean actor. He appeared in Signal and Strong Woman Do Bong Soon.'}}}}))}});
 }
 let current=load();
@@ -53,3 +53,15 @@ const fresh=approvedSources.find(s=>/\/media\/poster\/334\?v=[a-f0-9]{12}$/.test
 assert.ok(fresh,'versioned verified poster route');
 current.posterHistory.p334=approvedSources.find(s=>s!==fresh)||fresh;
 assert.equal(current.preferredPoster(approved,fresh),fresh,'approved durable source supersedes old remembered sources');
+
+// An editor-selected photo stored in the shared media service remains authoritative
+// even when a different external source was remembered on the user's device.
+const fixture=current.dramas.find(d=>d.cast.includes(actor));assert.ok(fixture);
+const manual='a'.repeat(64)+'.webp';fixture.photos={[actor]:manual};current.rebuildManualActorPhotos();
+assert.match(current.photoFor(actor),new RegExp('/media/'+manual));assert.ok(current.actorSources(actor).some(x=>x===example));
+current.actorPhotoLoaded({dataset:{actor},naturalWidth:320,src:example});
+assert.match(current.photoFor(actor),new RegExp('/media/'+manual),'manual editor media beats stale fallback');
+fixture.photos={[actor]:'b'.repeat(64)+'.webp'};current.rebuildManualActorPhotos();
+assert.match(current.photoFor(actor),/\/media\/b{64}\.webp$/);
+delete fixture.photos;current.rebuildManualActorPhotos();assert.equal(current.photoFor(actor),example);
+console.log('OK: editor-selected actor portrait takes precedence, index refreshes after change or rollback');

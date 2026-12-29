@@ -1,0 +1,24 @@
+import assert from 'node:assert/strict';
+import {audit,normalized,groupDuplicates,load} from './scripts/audit-catalog.mjs';
+assert.equal(normalized('The Heirs!'),'theheirs');
+assert.deepEqual(groupDuplicates([{id:1,n:'a'},{id:1,n:'b'},{id:2,n:'c'},{id:0,n:'d'}],x=>x.id,x=>x.n),[{key:1,rows:['a','b']}]);
+const r=audit(),d=load({URL,document:{baseURI:'https://example.test/'},service:'https://media.example.test',fileEdition:false,localEdition:false,storedArt:id=>id===7?'assets/posters/7.webp':'',mediaURL:id=>'https://edited.example.test/'+id});
+assert.equal(r.totals.atlasRows,r.totals.titles);
+assert.equal(r.totals.plots,r.totals.titles);
+for(const k of ['atlasIds','titleIds','imdb','kp','slug','sourceKey','viki','originalYear','plot'])assert.equal(r.duplicates[k].length,0,k);
+for(const k of ['missingTitleMetadata','invalidYear','missingPlot','noCyrillicPlot','missingPlotSource','invalidPlotSource','plotSourceIdsNotInCatalogue','emptyActorName'])assert.equal(r.fields[k].length,0,k);
+for(const [k,v] of Object.entries(r.media.localIntegrity))assert.equal(v.length,0,k);
+for(const k of ['actors','posters'])assert.equal(r.media[k].noKnownSource.length,0,k);
+const angel=d.dramas.find(x=>x.id===191);
+assert.equal(angel.plotSource.url,'https://www.viki.com/tv/36575c-angels-last-mission-love');
+assert.equal(angel.plotSource.manual,true);
+const firstLove=d.dramas.find(x=>x.id===7);
+assert.equal(firstLove.imdb,'tt15289042');
+assert.equal(firstLove.count,9);
+assert.equal(d.posterSources(firstLove)[0],'https://example.test/assets/posters/7.webp');
+assert.equal(d.posterSources(firstLove)[1],'https://static.tvmaze.com/uploads/images/original_untouched/431/1078810.jpg');
+assert.ok(d.posterSources(firstLove).every(u=>!u.includes('media.example.test')));
+assert.equal(d.posterSources({...firstLove,cover:'owner-cover'})[0],'https://edited.example.test/owner-cover');
+assert.deepEqual(r.media.posterManifestIssues,[]);
+
+console.log('OK: static catalogue audit, unique title identities, complete descriptions and verified sources, valid local assets; unknown episode counts/aliases reported without unsafe merges.');

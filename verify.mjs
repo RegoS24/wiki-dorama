@@ -103,7 +103,7 @@ const full=runInNewContext(librarySource+'\n;({dramas,isHoliday,filterTitles,bas
 const expansion=JSON.parse(readFileSync('catalog-expansion.json','utf8'));
 const expectedTitles=1894+expansion.titles.length;
 assert.equal(full.dramas.length,expectedTitles);
-assert.equal(Object.keys(full.licensedPlots).length,1733);
+assert.equal(Object.keys(full.licensedPlots).length,1734);
 assert.equal(full.dramas.filter(d=>d.plotAvailable===true).length,expectedTitles);
 assert.equal(full.dramas.filter(d=>d.plotAvailable===false).length,0);
 for(const [id,p] of Object.entries(full.licensedPlots)){
@@ -111,7 +111,7 @@ for(const [id,p] of Object.entries(full.licensedPlots)){
  if(!p.manual)assert.equal(p.license,'CC BY-SA 4.0');
 }
 assert.ok(full.dramas[163].plotAvailable&&full.dramas[163].plotSource.manual);
-console.log('OK: legacy 1733 descriptions and all expanded titles have plots');
+console.log('OK: legacy 1734 descriptions and all expanded titles have plots');
 
 for(const field of ['title','poster'])assert.equal(new Set(full.dramas.map(x=>x[field])).size,expectedTitles);
 for(const [i,d] of full.dramas.entries()){
@@ -145,7 +145,7 @@ for(const d of images.dramas){
  const path=images.art(d);
  assert.ok(!/^assets\/\d+\.webp$/.test(path),d.title);
  assert.equal(images.coverHero(d),path);
- assert.ok(path.startsWith("https://")||/^assets\/posters\/\d+\.webp$/.test(path),d.title);
+ assert.ok(path.startsWith("https://")||/^assets\/posters\/\d+\.webp$/.test(path)||d.id===7&&path==="assets/posters/7.webp?v=e707a7d4a381",d.title);
  for(const name of d.cast.split(', '))assert.ok(images.photoFor(name),name);
 }
 assert.equal(Object.keys(images.publisherPosters).length,35);
@@ -155,7 +155,7 @@ for(const id of [191,636,...Array.from({length:10},(_,i)=>1885+i)]){
  const content=readFileSync('public/'+path);assert.equal(content.toString('ascii',8,12),'WEBP');
 }
 const originals=JSON.parse(readFileSync('poster-sources.json','utf8'));assert.equal(Object.keys(originals).length,251);
-for(const id of Object.keys(originals)){const url=images.art(images.movie(+id));assert.equal(url,'assets/posters/'+id+'.webp');assert.equal(readFileSync('public/'+url).toString('ascii',8,12),'WEBP');}
+for(const id of Object.keys(originals)){const url=images.art(images.movie(+id));assert.equal(url,'assets/posters/'+id+'.webp'+(id==='7'?'?v=e707a7d4a381':''));assert.equal(readFileSync('public/'+url.split('?')[0]).toString('ascii',8,12),'WEBP');}
 const el={tagName:'IMG',dataset:{posterId:'1'},src:images.art(images.movie(1)),closest:()=>null};
 assert.equal(el.src,'assets/posters/1.webp');images.imageFallback({target:el});assert.ok(el.src.endsWith('/media/poster/1'));images.imageFallback({target:el});assert.match(el.src,/vikiplatform/);images.imageFallback({target:el});assert.match(el.src,/i\.mydramalist\.com\/JkD8Xc/);
 images.imageFallback({target:el});assert.match(el.src,/images\.metahub\.space/);

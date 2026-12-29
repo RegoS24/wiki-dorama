@@ -33,6 +33,7 @@ function tools(){
  return `<div class="studio">${titleBar(auth.owner?'Студия создателя':'Студия редактора')}
  <div class="bar"><button class="primary" data-edit="0">+ Тайтл</button><button class="secondary" data-settings>Главная и события</button></div>
  ${deskTools()}
+ ${auth.owner?'<details><summary>Резервная копия каталога</summary><p class="hint">Сохраняются опубликованные правки и оформление главной страницы. Основной каталог хранится в истории версий сайта. Личные профили, комментарии и ключи в архив не включаются.</p><p id="backupState" role="status">Проверяю ежедневную копию…</p><button class="secondary" type="button" id="downloadBackup">Скачать актуальную копию</button></details>':''}
  <details><summary>Комментарии · ${comments.length} на проверке</summary>${comments.map(c=>`<div class="box"><b>${esc(c.actorKey?actorNameForKey(c.actorKey):movie(c.title)?.title||'Дорама')} · Комментарий</b><small>${esc(c.author)} ${c.spoiler?"· Спойлер":""}</small><p>${esc(c.comment)}</p><div class="bar"><button class="link" data-edited="${c.edited}" data-approve="${c.id}">Одобрить</button><button class="link" data-reject="${c.id}">Удалить</button></div></div>`).join('')}</details>
  <details><summary>Статистика за 7 дней</summary><p>Один зритель с одного устройства учитывается один раз за сутки для каждого тайтла и типа действия.</p><table><tr><th>Тайтл</th><th>Открытия</th><th>Запуски</th></tr>${stats.map(x=>`<tr><td>${esc(movie(x.title)?.title)}</td><td>${x.opens}</td><td>${x.plays}</td></tr>`).join('')}</table></details>
  ${auth.owner?`<details><summary>Kodik · ${auth.kodik?'подключён':'подключить'}</summary><p>Поиск серий при открытии дорамы по ID. Используй ключ поставщика, выданный для твоего сайта. Без ключа доступны отдельные ссылки на плеер.</p><form class="form" id="provider"><label>Ключ API Kodik<input autocomplete="off" type="password" required name="token" maxlength="256"></label><button class="primary">Проверить и подключить</button></form>${auth.kodik?'<button class="link" id="unlink">Отключить Kodik</button>':''}</details><details><summary>Редакторы · ${roles.length}</summary><p>Укажи код из профиля редактора на его устройстве. Редактор сможет менять каталог, главную страницу и проверять отзывы.</p><form class="form" id="role">${field('person','Код из профиля','','text',true)}${field('label','Имя для владельца','','text',true)}<button class="primary">Назначить</button></form>${roles.map(x=>`<div class="bar">${esc(x.label)} <button class="link" data-revoke="${x.person}">Отозвать права</button></div>`).join('')}</details>`:''}
@@ -42,13 +43,22 @@ async function studio(){
  if(!editor)return;
  try{
   report=await rpc('panel');show(tools());
+  if($('#downloadBackup')){
+   const state=$('#backupState'),button=$('#downloadBackup');
+   const refresh=async()=>{try{const result=await rpc('catalog.backup.status');if(state.isConnected)state.textContent=result.lastDaily?'Последняя ежедневная копия · '+result.lastDaily:'Ежедневной копии пока нет. Можно создать сейчас.'}catch{if(state.isConnected)state.textContent='Не удалось проверить резервную копию.'}};
+   refresh();
+   button.onclick=async()=>{button.disabled=true;try{
+    const {backup}=await rpc('catalog.backup');if(!backup||backup.format!=='wiki-dorama-catalog-v1')throw Error('Не удалось получить резервную копию.');
+    const a=document.createElement('a');a.download='wiki-dorama-catalog-'+backup.created.slice(0,10)+'.json';a.href=URL.createObjectURL(new Blob([JSON.stringify(backup,null,2)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000);await refresh();
+   }catch(e){message(e.message)}finally{button.disabled=false}};
+  }
   if($('#provider'))$('#provider').onsubmit=e=>{
    e.preventDefault();const f=e.target,token=f.elements.token.value.trim();f.reset();
    publish(f.querySelector('button'),()=>rpc('configurePlayer',{token}));
   };
   if($('#unlink'))$('#unlink').onclick=async e=>{if(await askFirst('Отключить поиск серий Kodik?'))publish(e.target,()=>rpc('configurePlayer',{disconnect:true}))};
   const search=$('#findTitle');
-  search.oninput=()=>$('#titles').innerHTML=dramas.filter(d=>!search.value||norm(d.title+' '+d.original).includes(norm(search.value))||String(d.id)===search.value).slice(0,80).map(d=>`<div class="bar entry"><b>${d.id} · ${esc(d.title)}</b>${d.hidden?'':`<button class="link" data-edit="${d.id}">Изменить</button>`}<button class="link" data-archive="${d.id}">${d.hidden?'Вернуть':'В архив'}</button></div>`).join('');
+  search.oninput=()=>$('#titles').innerHTML=dramas.filter(d=>!search.value||norm(d.title+' '+d.original).includes(norm(search.value))||String(d.id)===search.value).slice(0,80).map(d=>`<div class="bar entry"><b>${d.id} · ${esc(d.title)}</b>${d.hidden?'':`<button class="link" data-edit="${d.id}">Изменить</button>`}<button class="link" data-title-history="${d.id}">История</button><button class="link" data-archive="${d.id}">${d.hidden?'Вернуть':'В архив'}</button></div>`).join('');
   search.oninput();
   if($('#role'))$('#role').onsubmit=e=>{
    e.preventDefault();const f=e.target;
@@ -66,6 +76,7 @@ function editTitle(id,restore=false){
  const originalRevision=id?movie(id).rev||0:0;
  const d=id?{...movie(id),...(restore?oldDrafts[id]:{})}:{year:new Date().getFullYear()};
  show(`<div class="studio">${titleBar(id?'Изменить тайтл':'Новый тайтл')}
+ ${id?'<button type="button" class="secondary" data-title-history="'+id+'">История изменений</button>':''}
  ${oldDrafts[id]&&!restore?'<button class="link" data-restore="'+id+'">Вставить старый личный черновик</button>':''}
  <form class="form" id="editMovie"><div class="meta form">
  ${[['title','Название'],['original','Оригинальное название'],['year','Год','number'],['country','Страна'],['genre','Жанры через запятую'],['cast','Актёры через запятую'],['plot','Описание','area'],['why','Почему стоит посмотреть','area']].map(([k,t,type])=>field(k,t,d[k],type,k!=='original')).join('')}
@@ -104,6 +115,26 @@ function editTitle(id,restore=false){
    await rpc(id?'save':'add',{id,rev:originalRevision,record});
   });
  };
+}
+async function titleHistory(id){
+ if(!editor)return;
+ const d=movie(id);if(!d)return;
+ show('<div class="studio">'+titleBar('История изменений')+'<h3>'+esc(d.title)+'</h3><div id="titleHistory" role="status">Загружаю версии…</div><div class="bar">'+cancelBtn+'</div></div>');
+ const box=$('#titleHistory');
+ try{
+  const log=await rpc('catalog.history',{id});
+  if(!box.isConnected)return;
+  const stamp=r=>r.base?'Исходный каталог (актуальная базовая запись)':r.stamp?new Date(r.stamp).toLocaleString('ru-RU',{timeZone:'Europe/Moscow'})+' МСК':'Снимок на начало ведения истории';
+  const thumbnail=r=>r.cover&&/^[a-f0-9]{64}\.webp$/.test(r.cover)?'<img class="mini" decoding="async" loading="lazy" src="'+esc(mediaURL(r.cover))+'" alt="Сохранённая обложка">':'';
+  box.innerHTML='<p class="hint">Текущая версия · '+log.current+'. Восстановление создаёт новую версию. Обложки и старые снимки не удаляются.</p>'+log.revisions.map(r=>`<div class="box">${thumbnail(r)}<b>${r.base?'Базовая запись':'Версия '+r.rev}${r.rev===log.current?' · текущая':''}</b><p>${esc(stamp(r))}${r.title?' · '+esc(r.title):''}${r.hidden?' · в архиве':''}</p>${log.canRestore&&r.rev<log.current?`<button class="secondary" type="button" data-revision="${r.rev}">Восстановить</button>`:''}</div>`).join('');
+  for(const button of box.querySelectorAll('[data-revision]'))button.onclick=async()=>{
+   const rev=+button.dataset.revision;
+   if(!await askFirst('Восстановить '+(rev?'версию '+rev:'актуальную базовую запись')+' «'+d.title+'» для всех зрителей?'))return;
+   button.disabled=true;
+   try{await rpc('catalog.restore',{id,rev:log.current,target:rev});await loadCatalog(true);if(box.isConnected){message('Версия восстановлена.');await titleHistory(id)}}
+   catch(e){message(e.message);button.disabled=false}
+  };
+ }catch(e){if(box.isConnected)box.textContent=e.message}
 }
 function settingsForm(){
  const rev=prefs.rev||0;
@@ -148,6 +179,7 @@ document.addEventListener('click',async e=>{
  if('higher'in a&&row.previousElementSibling)row.previousElementSibling.before(row);
  if('include'in a){const x=row.querySelector('[name=ids]');x.value+=(x.value?', ':'')+row.querySelector('select').value}
  if(a.edit)editTitle(+a.edit);
+ if(a.titleHistory)titleHistory(+a.titleHistory);
  if(a.restore)editTitle(+a.restore,true);
  if(a.archive){
   const d=movie(+a.archive);

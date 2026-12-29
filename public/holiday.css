@@ -22,6 +22,14 @@ header .search{margin-left:auto;flex:none}
 .flakes{position:absolute;inset:0;overflow:hidden;pointer-events:none}
 .flakes i{height:auto;aspect-ratio:1;position:absolute;top:-8px;border-radius:100%;background:#fff;box-shadow:0 0 8px white;animation:drift linear infinite}
 @keyframes drift{0%{top:-5%;opacity:0}25%{opacity:.88}70%{transform:translateX(-22px);opacity:.5}100%{top:105%;opacity:0}}
+/* Identical snowfall path without recalculating the layout of all particles on every frame. */
+@supports (height:1cqh){
+ .flakes{container-type:size}
+ .flakes i{top:-5%;animation-name:driftComposited}
+ @keyframes driftComposited{0%{transform:translate3d(0,0,0);opacity:0}25%{opacity:.88}70%{transform:translate3d(-22px,77cqh,0);opacity:.5}100%{transform:translate3d(0,110cqh,0);opacity:0}}
+}
+.hero .controls [data-index] picture{display:block;width:100%;height:100%}
+@media(max-width:690px){.hero .controls [data-index] picture{display:none}}
 .festive{display:grid;grid-template-columns:repeat(4,1fr);margin:18px 0 0;background:linear-gradient(110deg,var(--holiday-a),var(--holiday-b) 68%,var(--holiday-a));border:1px solid var(--holiday-border);border-radius:22px;padding:10px 0}
 .festive>*{display:flex;align-items:center;justify-content:center;gap:clamp(8px,1.3vw,20px);position:relative;text-align:left}
 .festive button:before{content:'';position:absolute;left:0;top:15%;bottom:15%;width:1px;background:#ffffff20}

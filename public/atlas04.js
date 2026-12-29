@@ -517,9 +517,9 @@ atlas.push([1,"18452","tt5994364","996611",16,"JkD8Xc.jpg?v=1","31706c-guardian-
 atlas.push([2,"35729","tt10850932","1267353",16,"g0wylo_4c.jpg?v=1","","35729-emergency-lands-of-love",null,null,null,null,null,null,["Хён Бин","Сон Е Джин","Seo Ji Hye","Ким Джон Хён","Yang Kyung Won","Lee Shin Young"]]);
 atlas.push([3,"32925","tt10220588","1228049",16,"RApq6c.jpg?v=1","36667c-hotel-del-luna","32925-hotel-del-luna",null,null,null,null,null,null,["Айю","Ё Джин Гу","Shin Jung Keun","Bae Hae Seon","P.O","Jo Hyun Chul"]]);
 atlas.push([4,"38627","tt13274038","1398965",16,"qP2kK_4c.jpg?v=1","37374c-true-beauty","38627-true-beauty",null,null,null,null,null,null,["Мун Га Ён","Чха Ын У","Hwang In Youp","Park You Na","Jang Hye Jin","Park Ho San"]]);
-atlas.push([5,"","tt0395057","408967",0,"","",""]);
+atlas.push([5,"","tt0395057","408967",20,"","",""]);
 atlas.push([6,"39601","tt11535086","1302906",16,"2ebvW_4c.jpg?v=1","36913c-ill-go-to-you-when-the-weather-is-nice","39601-i-ll-go-to-you-when-the-weather-is-nice",null,null,null,null,null,null,["Пак Мин Ён","Со Кан Джун","Ли Джэ Ук","Kim Hwan Hee","Moon Jeong Hee","Im Se Mi"]]);
-atlas.push([7,"","tt24133542","",0,"","",""]);
+atlas.push([7,"","tt15289042","",9,"","",""]);
 atlas.push([8,"693591","tt14819828","",12,"v24Pg_4c.jpg?v=1","","693591-in-house-confrontation",null,null,null,null,null,null,["Ан Хё Соп","Ким Се Джон","Kim Min Gue","Seor In A","Lee Deok Hwa","Choi Byung Chan"]]);
 atlas.push([9,"52939","tt20859920","",20,"Beg4z_4c.jpg?v=1","","52939-alchemy-of-souls",null,null,null,null,null,null,["Ли Джэ Ук","Чон Со Мин","Hwang Min Hyun","Shin Seung Ho","Yoo Joon Sang","Oh Na Ra"]]);
 atlas.push([10,"13544","tt5182866","944829",20,"EVe0p_4c.jpg?v=1","26576c-reply-1988","13544-reply-1988",null,null,null,null,null,null,["Ли Хе Ри","Go Kyung Pyo","Ryu Jun Yeol","Пак Бо Гом","Lee Dong Hwi","Sung Dong Il"]]);
@@ -528,9 +528,9 @@ atlas.push([12,"13239","tt5332206","965848",16,"6wYZO_4c.jpg?v=1","26896c-signal
 atlas.push([13,"40257","tt10919420","1301710",9,"X6vkX_4c.jpg?v=1","","40257-round-six",null,null,null,null,null,null,["Ли Джон Джэ","Пак Хэ Су","Jung Ho Yeon","Wi Ha Joon","O Yeong Su","Anupam Tripathi"]]);
 atlas.push([14,"27885","tt8242904","1112966",16,"jr3Dzc.jpg?v=1","35835c-whats-wrong-with-secretary-kim","27885-why-secretary-kim",null,null,null,null,null,null,["Пак Мин Ён","Пак Со Джун","Lee Tae Hwan","Pyo Ye Jin","Kim Hye Ok","Kim Byung Ok"]]);
 atlas.push([15,"35039","tt11228748","1262941",16,"eoD8Wc.jpg?v=1","","35039-the-king-the-eternal-monarch",null,null,null,null,null,null,["Ли Мин Хо","Ким Го Ын","У До Хван","Lee Jung Jin","Kim Kyung Nam","Jung Eun Chae"]]);
-atlas.push([16,"","tt3243098","756487",0,"","",""]);
+atlas.push([16,"","tt3243098","756487",20,"","",""]);
 atlas.push([17,"","tt3141190","765093",0,"","",""]);
-atlas.push([18,"","tt4623604","922144",0,"","",""]);
+atlas.push([18,"","tt4623604","922144",11,"","",""]);
 atlas.push([19,"15931","tt5646594","973053",20,"o7DVPc.jpg?v=1","29810c-hwarang-the-poet-warrior-youth","15931-hwarang-the-poet-warrior-youth",null,null,null,null,null,null,["Пак Со Джун","Go A Ra","Пак Хён Сик","Со Е Джи","Choi Min Ho","Do Ji Han"]]);
 atlas.push([20,"23920","tt7094780","1045501",24,"vKrdW_4c.jpg?v=1","","23920-mr.-sunshine",null,null,null,null,null,null,["Ли Бён Хон","Ким Тхэ Ри","Ю Ён Сок","Kim Min Jung","Byun Yo Han","Kim Gab Soo"]]);
 atlas.push([21,"29185","tt8585954","1142668",16,"DXB6rc.jpg?v=1","36424c-my-id-is-gangnam-beauty","29185-my-id-is-gangnam-beauty",null,null,null,null,null,null,["Им Су Хян","Чха Ын У","Jo Woo Ri","Kwak Dong Yeon","Park Joo Mi","Park Sung Geun"]]);

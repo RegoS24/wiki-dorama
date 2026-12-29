@@ -78,7 +78,14 @@ function resetDay(){
 function grant(n){me.xp+=n;me.coins+=n;saveMe()}
 function quest(k){
  if(!me||!tasks[k])return;
- resetDay();if(me.daily.includes(k))return;
+ resetDay();
+ if(k==='gift'){
+  // Keep the durable Advent claim and the daily grant in the same saved state.
+  // Recover either half of an older partial save without awarding another 15.
+  const day=me.date,received=(me.gifts||[]).includes(day),marked=me.daily.includes(k);
+  if(!received)me.gifts=[...(me.gifts||[]),day];
+  if(received||marked){if(!marked)me.daily.push(k);if(!received||!marked)saveMe();return}
+ }else if(me.daily.includes(k))return;
  me.daily.push(k);grant(k==='gift'?15:5);albumQuestReward().then(card=>{if(card)message('Карточка за задания: '+albumName(card))}).catch(()=>{});
  document.querySelectorAll('[data-balance]').forEach(x=>x.textContent=me.coins);
 }
@@ -375,7 +382,7 @@ function gameRoom(){
  show(`<div class="games">${titleBar(festival()?prefs.name||'Зимний фестиваль':'Задания Вики')}<p>${esc(prefs.greeting||'Каждое задание приносит 5 снежинок один раз в день. За подарок дня получишь 15!')}</p>
  <div class="bar"><b>❄ <span data-balance>${me.coins}</span></b> · Дружба ур. ${level()}<button data-look class="link">Гардероб</button><button class="link" data-frame-menu>Рамки аватара</button></div>
  ${festival()?`${musicButton()}${winterTreeMarkup()}
- <h3>Адвент · ${now.toLocaleString('ru',{month:'long'})}</h3><div class="week">${giftDays.map(day=>`<button data-present ${day!==today()||me.gifts.includes(day)?'disabled':''}>${day.slice(8)}<br>${me.gifts.includes(day)?'✓':day===today()?'🎁':day>today()?'◇':'·'}</button>`).join('')}</div>
+ <h3>Адвент · ${now.toLocaleString('ru',{month:'long'})}</h3><div class="week">${giftDays.map(day=>`<button data-present ${day!==today()||!albumGiftCanOpen()?'disabled':''}>${day.slice(8)}<br>${me.gifts.includes(day)?'✓':day===today()?'🎁':day>today()?'◇':'·'}</button>`).join('')}</div>
  <div class="bar"><button class="primary" data-wheel>Колесо удачи</button><button class="secondary" data-guess>Угадай дораму</button></div>`:''}
  ${earned.size>=4?'<button class="link" data-bonus>Тайный кинозал ›</button>':''}<h3>Задания на сегодня</h3><div class="quests">${Object.keys(tasks).filter(k=>(festival()||!['gift','guess'].includes(k))&&(k!=='episode'||visible().some(d=>d.videos?.length))).map(k=>`<button ${keys[k]} class="${me.daily.includes(k)?'lit':''}">${icon('star')}${tasks[k]}<span>${me.daily.includes(k)?'✓':'›'}</span></button>`).join('')}</div>
  <div class="albumGameActions"><button class="primary" data-card>Колесо карточек · 20 ❄</button><button class="secondary" data-album-open>Альбом</button></div>${album()}<button class="link" data-secret>✦</button></div>`);

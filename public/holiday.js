@@ -8,7 +8,7 @@ const cards=[
 const winterIds=[1,2,6,11,50,5,7,130,61,86,129,148];
 function winterPicks(){return winterIds.slice(0,5).map(i=>dramas[i-1])}
 const motion=matchMedia('(prefers-reduced-motion: reduce)');
-let current=0,paused=motion.matches,snow=!motion.matches,autoTimer,clockTimer;
+let current=0,paused=motion.matches,snow=!motion.matches,autoTimer,clockTimer,heroWarmTimer;
 const earned=new Set();
 const quests=[
  ['gift','Открой подарок дня','data-present'],
@@ -39,7 +39,7 @@ function countdown(now){
 }
 function seriesNoun(n){return n%10===1&&n%100!==11?'серия':[2,3,4].includes(n%10)&&![12,13,14].includes(n%100)?'серии':'серий'}
 function holidayHome(){
- clearTimeout(autoTimer);clearInterval(clockTimer);
+ clearTimeout(autoTimer);clearTimeout(heroWarmTimer);clearInterval(clockTimer);
  try{
   const data=account?null:JSON.parse(localStorage.getItem(holidayKey()));
   if(data){paused=data.paused??paused;snow=data.snow??snow;quests.forEach(([k])=>{if(data.earned?.includes(k))earned.add(k)})}
@@ -53,7 +53,7 @@ function holidayHome(){
  ${cards.map(([img,line,accent,desc,action,attr,id],i)=>{
  const d=movie(id),blurb=d?.plotAvailable===false?'Описание сюжета пока отсутствует.':d?.plot||(id?'':'Вики выберет историю под твоё настроение. Ответь на четыре коротких вопроса.');
  return `<div class="slide" aria-hidden="${i!==current}" ${i!==current?'inert':''}>
- <img class="keyArt" alt="" ${d?'data-poster-id="'+d.id+'" decoding="async" referrerpolicy="no-referrer"':''} fetchpriority="${i?'low':'high'}" src="${esc(img)}">
+ <img class="keyArt" alt="" decoding="async" referrerpolicy="no-referrer" ${d?'data-poster-id="'+d.id+'"':''} fetchpriority="${i===current?'high':'low'}" ${i===current?'src':'data-hero-src'}="${esc(img)}">
  <div class="slideCopy">
  <small class="tag">${icon('glint')}${d?(festival()?'Зимний выбор':'В центре внимания'):'Выбор Вики'}</small>
  <h1 class="${line.length>23?'longTitle':''}">${line}</h1>
@@ -65,7 +65,7 @@ function holidayHome(){
  <div class="flakes" aria-hidden="true" ${snow?'':'hidden'}>${Array.from({length:25},(_,i)=>`<i style="left:${i*37%100}%;width:${i%4+2}px;animation-duration:${6+i%7}s;animation-delay:-${(i*5.79)%13}s"></i>`).join('')}</div>
  <button class="frost" data-snow aria-label="Снег" title="Включить или выключить снег" aria-pressed="${snow}">${icon('snow')}</button>
  <div class="controls"><button data-move="-1" aria-label="Предыдущая карточка">${icon('prev')}</button>
- ${cards.map((c,i)=>`<button data-index="${i}" aria-label="${c[1]} ${c[2]}" aria-pressed="${current===i}"><img alt="" src="${esc(c[0])}"></button>`).join('')}
+ ${cards.map((c,i)=>`<button data-index="${i}" aria-label="${c[1]} ${c[2]}" aria-pressed="${current===i}"><picture><source media="(min-width:691px)" srcset="${esc(c[0])}"><img alt="" decoding="async" fetchpriority="low"></picture></button>`).join('')}
  <button data-move="1" aria-label="Следующая карточка">${icon('prev')}</button><button data-pause></button></div>
  </section>
  <div class="festive">
@@ -79,18 +79,35 @@ function holidayHome(){
 function winterHeading(){
  return `<div class="row winterRow"><h2>${icon('snow')}Зимняя подборка</h2><button class="mix" data-mix aria-label="Сменить дорамы" title="Сменить дорамы"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h3c4 0 8 12 12 12h3m-3-3 3 3-3 3M3 18h3q2 0 4-3m4-6q2-3 4-3h3m-3-3 3 3-3 3"/></svg></button><button data-nav="winter">Все</button></div>`;
 }
+// Only the active slide is fetched eagerly on mobile; prepare the next one
+// after the initial paint so carousel artwork cannot compete with the visible hero.
+function loadHeroArt(slide,priority='high'){
+ const img=slide?.querySelector('.keyArt');
+ if(!img)return;
+ if(priority==='high')img.fetchPriority='high';
+ if(img.dataset.heroSrc){img.fetchPriority=priority;img.src=img.dataset.heroSrc;delete img.dataset.heroSrc}
+}
 function schedule(){
- clearTimeout(autoTimer);
- if(!paused&&page==='home')autoTimer=setTimeout(()=>{
+ clearTimeout(autoTimer);clearTimeout(heroWarmTimer);
+ if(!paused&&page==='home'){
+  heroWarmTimer=setTimeout(()=>{
+   const hero=$('.hero');
+   if(document.hidden||modal.open||!hero||hero.getBoundingClientRect().bottom<0)return;
+   const next=(current+1)%cards.length;loadHeroArt(hero.querySelectorAll('.slide')[next],'low');
+  },1500);
+  autoTimer=setTimeout(()=>{
   const hero=$('.hero');
   if(!hero)return;
   if(document.hidden||modal.open||hero.querySelector('.slide :focus-visible')||(matchMedia('(hover:hover)').matches&&hero.matches(':hover'))||hero.getBoundingClientRect().bottom<0)schedule();
   else changeCard(current+1);
- },9000);
+  },9000);
+ }
 }
 function changeCard(next){
  current=(cards.length+next)%cards.length;
  document.querySelectorAll('.slide').forEach((el,i)=>{
+  if(i===current)loadHeroArt(el);
+  else{const img=el.querySelector('.keyArt');if(img)img.fetchPriority='low'}
   el.inert=i!==current;el.setAttribute('aria-hidden',i!==current);
   $('[data-index="'+i+'"]').setAttribute('aria-pressed',i===current);
  });
@@ -128,7 +145,7 @@ function smallPick(d,fromChat=false){
  return `<div class="suggestion"><button data-open="${d.id}" ${fromChat?"data-from-chat":""}><img data-poster-id="${d.id}" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="${esc(art(d))}" alt=""><span><b>${escapeText(d.title)}</b><small>${d.year} · ${escapeText(d.genre)}</small></span></button><button class="circle" data-like="${d.id}">${icon('heart')}</button></div>`;
 }
 function present(){
- resetDay();const profile=me,dayKey=today();if(!me.gifts.includes(dayKey)){me.gifts.push(dayKey);saveMe()}earn('gift');
+ resetDay();const profile=me,dayKey=today();earn('gift');
  const giftDate=new Date(today()+'T12:00Z'),day=dayNumber();emotion('✦');
  const wishes=['Пусть случайная встреча окажется началом хорошей истории.','Пусть сегодня кто-нибудь скажет именно те слова, которых тебе так хотелось услышать.','Желаю тебе вечера без спешки, с горячим чаем и любимыми героями.','Пусть в новом году будет больше поводов смеяться до слёз.','Пусть твоя мечта сбудется ещё до финальных титров.','Желаю тебе найти своё место силы и людей, с которыми там тепло.','Пусть одна хорошая новость потянет за собой целую гирлянду!'];
  const pick=dayMovie();

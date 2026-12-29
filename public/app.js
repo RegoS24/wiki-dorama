@@ -325,7 +325,7 @@ function trackingChannels(state){
  const channels=state?.channels||(trackingOwner===account?.key?trackingCache?.channels:null)||{};
  const row=(id,mark,name,detail,missing)=>{
   const c=channels[id],ready=c?.ready,enabled=c?.enabled;
-  return `<div><span class="trackEmblem">${mark}</span><span><b>${name}</b><small>${detail}</small></span>${enabled?'<button class="secondary" data-track-channel-off="'+id+'">Отключить</button>':ready&&account?'<button class="secondary" data-track-channel-on="'+id+'">Подключить</button>':'<i class="trackState">'+(ready?'Войди в профиль':missing)+'</i>'}</div>`;
+  return `<div><span class="trackEmblem">${mark}</span><span><b>${name}</b><small>${detail}${enabled&&!ready?' · '+missing:''}</small></span>${enabled?'<button class="secondary" data-track-channel-off="'+id+'">Отключить</button>':ready&&account?'<button class="secondary" data-track-channel-on="'+id+'">Подключить</button>':'<i class="trackState">'+(ready?'Войди в профиль':missing)+'</i>'}</div>`;
  };
  return `<div class="trackChannels" aria-label="Каналы уведомлений"><div><span class="trackEmblem">${icon('bell')}</span><span><b>На сайте</b><small>В разделе уведомлений, синхронизация с профилем</small></span><i class="trackState active">Включено</i></div>${row('gmail','G','Gmail','Письма на подтверждённую почту Google','Не подключён сервис отправки')}${row('vk','ВК','ВКонтакте','Личные сообщения от сообщества Wiki Dorama','Не подключена отправка сообщений')}</div><p class="hint">Письма и личные сообщения приходят только с разрешения пользователя. Вход сам по себе рассылку не включает. Отключить можно здесь в любой момент.</p>`;
 }
@@ -346,8 +346,11 @@ async function connectTrackingVK(){
  if(!vk||!vkViewer||!trustedVKFrame()){message('Открой привязанный профиль в мини-приложении ВК.');return}
  const groupId=trackingCache?.channels?.vk?.groupId;if(!groupId)throw Error('Сообщество не подключено.');
  if(!await askFirst('Разрешить личные сообщения от Wiki Dorama о новых сериях выбранных дорам?'))return;
+ const acc=account,launch=location.search,{nonce}=await trackCall('track.channel.vk.begin',{launch,consent:true});
+ if(acc!==account)throw Error('Профиль изменился.');
  const result=await vk.send('VKWebAppAllowMessagesFromGroup',{group_id:groupId});if(!result?.result)throw Error('ВКонтакте не подтвердил разрешение.');
- await trackCall('track.channel.vk.confirm',{launch:location.search,consent:true});await refreshTracking(true);message('Уведомления ВКонтакте подключены');
+ if(acc!==account)throw Error('Профиль изменился.');
+ await trackCall('track.channel.vk.confirm',{launch,nonce,consent:true});await refreshTracking(true);message('Уведомления ВКонтакте подключены');
 }
 async function trackCall(op,fields={}){
  const acc=account;if(!acc||fileEdition)throw Error('Для подписки войди в облачный профиль.');
@@ -377,7 +380,14 @@ async function refreshTracking(force=false){
  const acc=account;
  if(trackingOwner!==acc.key){resetTracking();trackingOwner=acc.key}
  if(!force&&trackingCache&&Date.now()-trackingLast<60000){updateTrackingUI();return trackingCache}
- if(trackingFlight)return trackingFlight;
+ if(trackingFlight){
+  const pending=trackingFlight;
+  if(!force)return pending;
+  // A mutation may have completed while a status request was in flight.
+  // Wait for that response, then request the definitive state.
+  await pending.catch(()=>{});if(acc!==account)return null;
+  return refreshTracking(true);
+ }
  const serial=++trackingSerial;
  trackingFlight=(async()=>{const result=await trackCall('track.status');if(serial===trackingSerial&&account===acc){trackingCache=result;trackingLast=Date.now();updateTrackingUI()}return result})().finally(()=>{if(serial===trackingSerial)trackingFlight=null});
  return trackingFlight;

@@ -42,11 +42,15 @@
     "sha256": "342c3e995143b4a42eff13f783f7f2c7d9518ae329df7ad9a216297ed04cfef0"
   },
   "7": {
-    "source": "https://images.metahub.space/poster/medium/tt24133542/img",
+    "source": "https://static.tvmaze.com/uploads/images/original_untouched/431/1078810.jpg",
     "title": "Первая любовь",
     "width": 360,
-    "height": 540,
-    "sha256": "009775f12796896a74e3b156212faf40955775a2073c56ab617183eabf410ca4"
+    "height": 533,
+    "sha256": "e707a7d4a3818c00a8f60c53535c06fd1071f50cb15cd5269afd83aaa7ebcedc",
+    "sourcePage": "https://www.tvmaze.com/shows/64293/first-love",
+    "officialPage": "https://www.netflix.com/title/81137509",
+    "credit": "Netflix / TVmaze · официальный промопостер",
+    "rights": "Artwork rights belong to its rightsholders; no Creative Commons claim for artwork."
   },
   "8": {
     "source": "https://i.mydramalist.com/v24Pg_4c.jpg?v=1",

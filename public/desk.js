@@ -57,17 +57,43 @@ function massEdit(){
   };
  };
 }
-function inspectTitle(d){
+function auditCatalogContext(list){
+ const identityFields={
+  imdb:d=>d.imdb,kp:d=>d.kp,slug:d=>d.slug,source:d=>d.sourceKey,viki:d=>d.viki,
+  title:d=>d.title&&d.year?norm(d.title)+'|'+d.year:''
+ };
+ const groups=new Map(),duplicates=new Map(),editedActors=new Set();
+ for(const d of list){
+  for(const [name,get] of Object.entries(identityFields)){
+   const value=get(d);if(!value)continue;
+   const key=name+':'+value;
+   if(!groups.has(key))groups.set(key,[]);
+   groups.get(key).push(d.id);
+  }
+  for(const [n,p] of Object.entries(d.photos||{}))if(p)editedActors.add(personKey(n));
+ }
+ for(const ids of groups.values())if(ids.length>1)for(const id of ids){
+  const found=duplicates.get(id)||new Set();for(const other of ids)if(other!==id)found.add(other);duplicates.set(id,found);
+ }
+ return {duplicates,editedActors};
+}
+function knownActorPhoto(n,context){
+ return !!(context?.editedActors.has(personKey(n))||actorLocalPhotos.has(n)||privateMediaCredits[personKey(n)]||actorWikiPhotos.has(n)||actorOtherPhotos.has(n)||actorAgencyPhoto.has(n)||actorIndex.get(n)?.[1]);
+}
+function inspectTitle(d,context){
  const issues=[];
- if(!d.cover&&!d.poster)issues.push('Нет постера');
+ if(!d.cover&&!storedArt(d.id)&&!d.poster&&!privatePosterCredits[d.id]&&!publisherPosters[d.id])issues.push('Нет источника постера');
+ if(!d.plotAvailable||!d.plot?.trim())issues.push('Нет подтверждённого описания');
+ const repeats=context?.duplicates.get(d.id);if(repeats?.size)issues.push('Возможный дубликат · '+[...repeats].join(', '));
  if(!d.cast?.trim())issues.push('Нет актёров');
  else{
-  const missing=castOf(d).filter(n=>!d.photos?.[n]&&!actorIndex.get(n)?.[1]);
-  if(missing.length)issues.push('Нужны фото · '+missing.join(', '));
+  const missing=castOf(d).filter(n=>!d.photos?.[n]&&!knownActorPhoto(n,context));
+  if(missing.length)issues.push('Нет известного источника фото · '+missing.join(', '));
   const unknown=castOf(d).filter(n=>!actorIndex.get(n)?.[3]);
   if(unknown.length)issues.push('Нет даты рождения · '+unknown.join(', '));
  }
  const count=uniq((d.videos||[]).map(epKey)).length;
+ if(!d.count)issues.push('Не подтверждено число серий');
  if(!count)issues.push('Нет добавленных серий');
  else if(d.count>count)issues.push('Добавлено серий · '+count+' из '+d.count);
  for(const v of d.videos||[])try{videoSource(v.url)}catch{issues.push('Неверная ссылка · '+episodeLabel(v))}
@@ -81,12 +107,12 @@ function testPicture(url){
  });
 }
 function audit(){
- const list=visible(),rows=list.map(d=>({d,issues:inspectTitle(d)}));
+ const list=visible(),context=auditCatalogContext(list),rows=list.map(d=>({d,issues:inspectTitle(d,context)}));
  const posters=list.map(d=>({d})),videos=list.flatMap(d=>(d.videos||[]).map((v,index)=>({d,v,index})));
- show(titleBar('Проверка каталога')+`<p>Проверено записей · ${list.length}. Серии из поиска Kodik и фото из Википедии не входят в отчёт.</p>
+ show(titleBar('Проверка каталога')+`<p>Проверено записей · ${list.length}. Описания, источники обложек и фото, число серий и возможные дубли. Наличие источника не гарантирует, что картинка доступна. Серии из поиска Kodik не входят в отчёт.</p>
  <div class="bar"><button data-run="posters" class="secondary">Проверить обложки</button><button data-run="links" class="secondary">Проверить видео · ${videos.length}</button><button class="link" id="stopScan" hidden>Остановить</button></div>
  <p class="hint">Проверка ссылки показывает ответ сервера. Для проверки воспроизведения открой серию.</p>
- <p id="scanProgress" role="status"></p><div class="bar"><select aria-label="Проблема" id="issueKind">${['Все','постер','актёр','фото','рождения','серий','ссылка','HTTP','таймаут'].map(x=>opt(x,'Все')).join('')}</select><button class="link" id="exportLog">Скачать CSV</button></div><div id="auditRows"></div>${cancelBtn}`);
+ <p id="scanProgress" role="status"></p><div class="bar"><select aria-label="Проблема" id="issueKind">${['Все','описания','дубликат','постер','актёр','фото','рождения','серий','ссылка','HTTP','таймаут'].map(x=>opt(x,'Все')).join('')}</select><button class="link" id="exportLog">Скачать CSV</button></div><div id="auditRows"></div>${cancelBtn}`);
  const results=$('#auditRows'),kind=$('#issueKind'),info=$('#scanProgress'),stop=$('#stopScan');
  let halt=false,limit=35;
  const current=()=>rows.filter(r=>r.issues.some(x=>kind.value==='Все'||x.toLowerCase().includes(kind.value.toLowerCase())));
@@ -116,7 +142,7 @@ function audit(){
      const result=await rpc('probe',{id:d.id,index}).catch(()=>({status:0}));
      if(result.status<200||result.status>=300)note=episodeLabel(v)+' · '+(result.status?'HTTP '+result.status:'таймаут или нет связи');
     }else if(!await testPicture(art(d))){
-     note=d.id<=1894&&await testPicture(service+'/poster/'+d.id)?'Основной постер недоступен, резерв работает':'Недоступен постер';
+     note=await testPicture(service+'/poster/'+d.id)?'Основной постер недоступен, резерв работает':'Недоступен постер';
     }
     if(!info.isConnected||!modal.open)return;
     if(note&&!r.issues.includes(note))r.issues.unshift(note);
