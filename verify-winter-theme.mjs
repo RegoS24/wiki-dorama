@@ -43,3 +43,5 @@ assert.ok(!css.includes('#main{background-image:var(--winter-snow)'),'no repeati
 assert.match(holiday,/assets\/winter-tree-photo\.webp/);
 assert.match(fs.readFileSync('public/games.js','utf8'),/assets\/winter-tree-photo\.webp/);
 console.log('OK: four compressed transparent raster decorations, original vector pattern removed');
+
+assert.match(css,/html\[data-theme\] \.hero \.tag\{background:transparent;[^}]*border:0;box-shadow:none/);
