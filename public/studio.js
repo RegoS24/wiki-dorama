@@ -3,27 +3,54 @@ function field(k,title,value='',type='text',required=false){
  const attrs=`name="${k}" ${required?'required':''}`;
  return `<label>${title}${type==='area'?`<textarea ${attrs}>${esc(value)}</textarea>`:`<input type="${type}" ${attrs} value="${esc(value)}">`}</label>`;
 }
-const fileField=title=>`<label>${title}<input type="file" accept="image/jpeg,image/png,image/webp"></label>`;
+const fileField=title=>`<label>${title}<input type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp"><small class="hint">JPG, PNG или WebP · автоматически оптимизируем размер</small></label>`;
 const cancelBtn='<button type="button" class="link" data-studio>‹ Студия</button>';
 const saveBtn='<div class="bar"><button class="primary" type="submit">Опубликовать</button>'+cancelBtn+'</div>';
+// Limit decoded WebP bytes before base64/JSON encoding, not the original file.
+const studioImageLimit=1000000;
+async function encodeStudioImage(file){
+ if(!file||!file.size)throw Error('Выбери непустой файл JPG, PNG или WebP.');
+ if(file.size>40*1024*1024)throw Error('Изображение больше 40 МБ. Выбери файл поменьше.');
+ if(file.type&&!['image/jpeg','image/png','image/webp'].includes(file.type))throw Error('Выбери JPG, PNG или WebP.');
+ let bitmap,url;
+ try{
+  if(typeof createImageBitmap==='function')try{bitmap=await createImageBitmap(file)}catch{}
+  if(!bitmap){
+   url=URL.createObjectURL(file);bitmap=new Image();bitmap.src=url;
+   try{await bitmap.decode()}catch{throw Error('Не удалось открыть изображение. Проверь файл.')}
+  }
+  const width=bitmap.naturalWidth||bitmap.width,height=bitmap.naturalHeight||bitmap.height;
+  if(!width||!height||width*height>60000000)throw Error('Слишком большое разрешение изображения.');
+  const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
+  if(!ctx)throw Error('Браузер не смог обработать изображение.');
+  let last=0;
+  for(const size of [1600,1440,1280,1120,960,800,640,480,320]){
+   const ratio=Math.min(1,size/Math.max(width,height)),w=Math.max(1,Math.round(width*ratio)),h=Math.max(1,Math.round(height*ratio));
+   if(Math.max(w,h)===last)continue;last=Math.max(w,h);
+   canvas.width=w;canvas.height=h;ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';ctx.drawImage(bitmap,0,0,w,h);
+   for(const quality of [.88,.82,.76,.68,.58]){
+    const data=canvas.toDataURL('image/webp',quality),prefix='data:image/webp;base64,';
+    if(!data.startsWith(prefix))throw Error('Для загрузки нужен браузер с поддержкой WebP.');
+    const raw=data.slice(prefix.length),bytes=raw.length*3/4-(raw.endsWith('==')?2:raw.endsWith('=')?1:0);
+    if(bytes>0&&bytes<=studioImageLimit)return raw;
+   }
+  }
+  throw Error('Не удалось сжать изображение. Попробуй другой файл.');
+ }finally{if(typeof bitmap?.close==='function')bitmap.close();if(url)URL.revokeObjectURL(url)}
+}
 async function uploadPic(box,original=''){
  const f=box.querySelector('input[type=file]').files[0];
  if(!f)return original;
- const bitmap=await createImageBitmap(f),ratio=Math.min(1,1440/Math.max(bitmap.width,bitmap.height));
- const canvas=document.createElement('canvas');
- canvas.width=bitmap.width*ratio;canvas.height=bitmap.height*ratio;
- canvas.getContext('2d').drawImage(bitmap,0,0,canvas.width,canvas.height);bitmap.close();
- const data=canvas.toDataURL('image/webp',.84);
- if(!data.startsWith('data:image/webp'))throw Error('Для загрузки нужен браузер с поддержкой WebP');
- return (await rpc('upload',{image:data.split(',')[1]})).image;
+ try{return (await rpc('upload',{image:await encodeStudioImage(f)})).image}
+ catch(e){throw Error(`${f.name||'Изображение'}: ${e.message}`)}
 }
 async function publish(button,task){
- button.disabled=true;
+ const label=button.textContent;button.disabled=true;button.textContent='Публикую…';
  try{
   await task();await loadCatalog(true);
   if(button.isConnected){await studio();message(online?'Изменения опубликованы':'Сохранено. Обнови каталог.')}
  }catch(e){message(e.message)}
- finally{button.disabled=false}
+ finally{button.disabled=false;button.textContent=label}
 }
 function selectTitle(id){
  return '<select aria-label="Тайтл">'+visible().map(d=>opt(d.id,id,d.id+' · '+d.title)).join('')+'</select>';

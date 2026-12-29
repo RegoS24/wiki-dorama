@@ -31,4 +31,12 @@ await titleHistory(1);assert.match(markup,/История изменений/);a
 await button.onclick();assert.match(confirmed,/для всех зрителей/);assert.equal(restored.id,1);assert.equal(restored.rev,2);assert.equal(restored.target,0);assert.equal(loaded,1);
 log.canRestore=false;await titleHistory(1);assert.doesNotMatch(box.innerHTML,/data-revision=/);
 assert.match(studio,/data-title-history/);assert.match(studio,/if\(a\.titleHistory\)titleHistory/);
+const draws=[],encodes=[];let closed=0,uploaded='';
+const canvas={width:0,height:0,getContext:()=>({drawImage:(_b,_x,_y,w,h)=>draws.push([w,h])}),toDataURL(type,q){encodes.push([this.width,this.height,q]);return 'data:'+type+';base64,'+Buffer.alloc(this.height>1440?1100001:850000).toString('base64')}};
+const {encodeStudioImage,uploadPic}=vm.runInNewContext(studio.slice(studio.indexOf('const studioImageLimit'),studio.indexOf('async function publish'))+';({encodeStudioImage,uploadPic})', {document:{createElement:()=>canvas},createImageBitmap:async()=>({width:2000,height:3000,close:()=>closed++}),rpc:async(op,fields)=>{assert.equal(op,'upload');uploaded=fields.image;return {image:'test.webp'}}});
+const input={size:12000000,type:'image/png',name:'test.png'};
+const boxFile={querySelector:()=>({files:[input]})};
+assert.equal(await uploadPic(boxFile,'old.webp'),'test.webp');assert.equal(Buffer.from(uploaded,'base64').length,850000);assert.equal(closed,1);assert.deepEqual(draws[0],[1067,1600]);assert.equal(encodes[0][2],.88);assert.deepEqual(draws[1],[960,1440]);assert.equal(encodes.length,6);
+assert.equal(await uploadPic({querySelector:()=>({files:[]})},'old.webp'),'old.webp');
+await assert.rejects(encodeStudioImage({size:1,type:'text/plain'}),/JPG/);
 console.log('OK: source-aware catalogue audit, duplicate detection, shared cast photos, missing metadata, protected history controls and confirmed forward revision restore');
