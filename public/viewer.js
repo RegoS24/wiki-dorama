@@ -175,7 +175,7 @@ function profileHeader(){
  const bio=me.bio||(!active?'Собирай любимые дорамы, следи за сериями и открывай новые истории.':'');
  const cover=me.cover==null&&festival()?{...me,cover:3}:me;
  return `<div class="identityHero ${active?'identified':''}">
- ${coverView(cover)}<div class="personLine">
+ ${personalCoverView(cover)}<div class="personLine">
  ${framedAvatar(active?`<img class="avatar" referrerpolicy="no-referrer" alt="" src="${esc(photoUrl())}">`:fox())}
  <div><small class="profileType">${esc(badge)}</small><h2>${esc(title)}</h2>${bio?'<p>'+esc(bio)+'</p>':''}</div></div>
  <div class="welcomeActions">
@@ -206,12 +206,12 @@ function viewerSettings(part=0){
  <div class="sectionTabs">${['Профиль','Интересы','Просмотр'].map((t,i)=>`<button type="button" aria-pressed="${i===0}" data-part="${i}">${t}</button>`).join('')}</div>
  <div class="memberParts">
  <section>
- <div class="miniBanner">${coverView(me)}${framedAvatar(`<img referrerpolicy="no-referrer" alt="" id="facePreview" src="${esc(images.find(([,i])=>i===face)[0])}">`)}</div>
+ <div class="miniBanner">${personalCoverView(me)}${framedAvatar(`<img referrerpolicy="no-referrer" alt="" id="facePreview" src="${esc(images.find(([,i])=>i===face)[0])}">`)}</div>
  <fieldset class="faces"><legend>Аватар</legend>${images.map(([url,i])=>`<label><input type="radio" name="face" value="${i}" ${face===i?'checked':''} aria-label="${i<0?'Фото профиля':'Вики '+(i+1)}"><img alt="" referrerpolicy="no-referrer" src="${esc(url)}"></label>`).join('')}</fieldset>
  <label class="editText">Имя или ник<input required autocomplete="nickname" name="nick" placeholder="Например, Сора" maxlength="32" value="${esc(signedIn()?profileName():'')}"></label>
  ${connection()||account?'<button type="button" class="secondary authSettingsLink" data-member="connections">Связанные аккаунты · Google и ВК</button>':''}
  <label class="editText">О себе<textarea rows="2" name="bio" maxlength="120" placeholder="Что тебе нравится смотреть?">${esc(me.bio||'')}</textarea></label>
- <fieldset class="faces backgrounds"><legend>Обложка</legend>${covers.map((name,i)=>`<label><input type="radio" name="cover" value="${i}" ${i===(me.cover??(festival()?3:0))?'checked':''} aria-label="Обложка ${i+1}"><img alt="" src="assets/${name}.webp"></label>`).join('')}</fieldset>
+ <fieldset class="faces backgrounds"><legend>Обложка</legend>${covers.map((name,i)=>`<label><input type="radio" name="cover" value="${i}" ${!privateCoverData(me)&&i===presetCoverIndex(me)?'checked':''} aria-label="Обложка ${i+1}"><img alt="" src="assets/${name}.webp"></label>`).join('')}${privateCoverData(me)?`<label><input type="radio" name="cover" value="custom" checked aria-label="Моя обложка"><img alt="" src="${privateCoverData(me)}"></label>`:''}</fieldset>
  </section>
  <section hidden><h3>Любимые жанры</h3><p>Отметь несколько жанров. Они помогут Вики подобрать дорамы для раздела «Для тебя».</p>
  <div class="genreGrid">${genres.map(g=>`<label><input type="checkbox" name="genres" value="${esc(g)}" ${preferences().includes(g)?'checked':''}><span>${esc(g)}</span></label>`).join('')}</div></section>
@@ -249,7 +249,8 @@ function viewerSettings(part=0){
    if(!persist('_person',{name,portrait})){$('#accountError').textContent='Не удалось сохранить профиль в браузере.';return}
    devicePerson={name,portrait};
   }
-  Object.assign(me,{bio,genres:data.getAll('genres').filter(x=>genres.includes(x)),cover:+data.get('cover'),theme:data.get('theme'),auto:data.has('auto')});
+  Object.assign(me,{bio,genres:data.getAll('genres').filter(x=>genres.includes(x)),theme:data.get('theme'),auto:data.has('auto')});
+  if(data.get('cover')!=='custom'&&covers[Number(data.get('cover'))]){me.cover=Number(data.get('cover'));me.customCover=''}
   if(festival())snow=data.has('snow');
   paused=!data.has('rotate');
   saveMe();storeHoliday();applyLook();updateViewer();

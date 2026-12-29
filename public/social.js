@@ -154,3 +154,76 @@ document.addEventListener('click',e=>{
  if(e.target.closest('[data-posts]')){show(titleBar(personalMode()?'Мои заметки':'Мои публикации')+'<section id="myPosts"></section>');reviews(null)}
  if(e.target.closest('[data-auto-theme]')){me.theme='auto';paintTheme();saveMe();drawList();message('Тема следует за ВК или устройством')}
 });
+
+// A community feed only uses approved public posts and explicitly listed cards.
+const communityTabs={feed:'Обсуждения',directory:'Подборки зрителей',following:'Мои подписки'};
+function communityProfileCard(c){
+ if(!cardSlug(c.slug))return '';
+ const sets=Array.isArray(c.sets)?c.sets:[];
+ const avatar=framedAvatar(`<img class="avatar" src="${portraits[c.portrait]||portraits[0]}" alt="" loading="lazy">`,c.frame??0);
+ return `<article class="communityPerson">${coverView(c)}<div class="communityPersonInside">${avatar}<div class="communityPersonName"><h3>${esc(c.name)}</h3><span>${sets.length} · подборки${c.following?' · <span class="communityBadge">✓ Подписка</span>':''}</span></div></div>${sets.length?`<ul class="communityListNames">${sets.slice(0,3).map(s=>`<li>${esc(s.title)} <small>${s.ids?.length||0}</small></li>`).join('')}</ul>`:'<p class="hint">Пока без опубликованных подборок.</p>'}<button class="secondary" data-viewer="${c.slug}">Открыть профиль ›</button></article>`;
+}
+function communityThread(row){
+ const d=movie(row.title);if(!available(d))return '';
+ const isComment=row.kind==='comment',episode=String(row.episode||'');
+ const text=`<p class="communityComment">${esc(row.comment||'')}</p>`;
+ return `<article class="communityPost"><div class="communityPostTitle"><button class="communityDrama" data-open="${d.id}"><img src="${esc(art(d))}" alt="" data-poster-id="${d.id}" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span><b>${esc(d.title)}</b><small>${isComment?'Комментарий':'Отзыв'} · ${d.year}</small></span></button><span class="communityTime">${esc(new Date(row.stamp).toLocaleDateString('ru-RU',{day:'numeric',month:'short'}))}</span></div><div class="communityAuthor"><img src="${portraits[row.portrait]||portraits[0]}" alt="" loading="lazy">${cardSlug(row.slug)?`<button class="link" data-viewer="${row.slug}">${esc(row.author||'Зритель')}</button>`:`<b>${esc(row.author||'Зритель')}</b>`}${/^[1-9]\d{0,3}:[1-9]\d{0,3}$/.test(episode)?`<small>${esc(epText(episode))}</small>`:''}</div>${row.spoiler?`<details class="communitySpoiler"><summary>Показать спойлер</summary>${text}</details>`:text}<button class="link communityDiscussion" data-community-thread="${d.id}" data-community-kind="${isComment?'comment':'review'}" data-community-episode="${esc(episode)}">Перейти к обсуждению ›</button></article>`;
+}
+function communityHub(initial='feed'){
+ const owner=account,scope=localKey;
+ let tab=Object.hasOwn(communityTabs,initial)?initial:'feed',followTab='profiles',revision=0,offset=0,rows=[],busy=false;
+ show(titleBar('Клуб зрителей')+`<div class="communityHub"><section class="communityHero"><small class="communityEyebrow">WIKI DORAMA · КЛУБ</small><p>Обсуждай любимые истории, находи зрителей с похожими вкусами и делись подборками.</p>${personalMode()?'':`<button class="secondary" data-privacy>${icon('share')} Опубликовать мои подборки</button>`}</section><div class="communityTabs" role="group" aria-label="Раздел клуба">${Object.entries(communityTabs).map(([v,n])=>`<button type="button" data-community-tab="${v}" aria-pressed="${v===tab}">${n}</button>`).join('')}</div><div id="communitySubtabs"></div><section id="communityResults" aria-live="polite"></section></div>`);
+ const root=modal.querySelector('.communityHub'),out=root.querySelector('#communityResults'),sub=root.querySelector('#communitySubtabs');
+ const active=()=>root.isConnected&&account===owner&&localKey===scope;
+ const following=()=>tab==='following';
+ const cards=()=>tab==='directory'||following()&&followTab==='profiles';
+ function tabs(){
+  root.querySelectorAll('[data-community-tab]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.communityTab===tab)));
+  sub.innerHTML=following()&&owner?`<div class="communitySubtabs" role="group" aria-label="Подписки"><button data-follow-tab="profiles" aria-pressed="${followTab==='profiles'}">Профили</button><button data-follow-tab="posts" aria-pressed="${followTab==='posts'}">Публикации</button></div>`:'';
+ }
+ function empty(){
+  if(tab==='feed')return '<div class="communityEmpty"><b>Первое обсуждение ждёт тебя</b><p>Оставь отзыв или комментарий в карточке любимой дорамы. После проверки он появится в клубе.</p><button class="secondary" data-club-catalog>Выбрать дораму</button></div>';
+  if(tab==='directory')return '<div class="communityEmpty"><b>Пока нет открытых профилей</b><p>В этом разделе появляются только зрители, которые сами включили размещение в клубе.</p><button class="secondary" data-privacy>Опубликовать мой профиль</button></div>';
+  return `<div class="communityEmpty"><b>${cards()?'Пока нет подписок':'Пока нет публикаций'}</b><p>${cards()?'Подпишись на зрителя из клуба или открой публичный профиль по ссылке. Подписки видны только тебе.':'Здесь появятся проверенные отзывы и комментарии авторов твоих подписок.'}</p><button class="secondary" data-community-tab="directory">Найти зрителей</button></div>`;
+ }
+ async function load(append=false){
+  if(!active()||append&&busy)return;
+  const gen=++revision;
+  if(!append){rows=[];offset=0;out.innerHTML='<p class="communityNotice">Загрузка…</p>'}
+  if(following()&&!owner){out.innerHTML='<div class="communityEmpty"><b>Подписки доступны после входа</b><p>Они сохраняются в облачном профиле и не видны другим пользователям.</p><button class="primary" data-club-login>Перейти к профилю</button></div>';return}
+  if(personalMode()){out.innerHTML='<div class="communityEmpty"><b>Общий сервис временно недоступен</b><p>Личная библиотека продолжает работать. Для подписок и публикаций нужен доступ к общему сервису.</p><button class="secondary" data-community-retry>Повторить подключение</button></div>';return}
+  busy=true;
+  const next=out.querySelector('[data-community-more]');if(next)next.disabled=true;
+  try{
+   const result=await rpc(cards()?'community.list':'community.feed',{mode:following()?'following':'all',offset});
+   if(gen!==revision||!active())return;
+   if(!Array.isArray(result.items))throw Error('Некорректный ответ сервиса');
+   const seen=new Set(rows.map(r=>cards()?r.slug:r.id));rows.push(...result.items.filter(r=>!seen.has(cards()?r.slug:r.id)));
+   const content=rows.map(cards()?communityProfileCard:communityThread).join('');
+   out.innerHTML=content?`<div class="${cards()?'communityCardGrid':'communityFeed'}">${content}</div>`:empty();
+   offset=result.next;
+   if(Number.isInteger(offset))out.insertAdjacentHTML('beforeend','<button class="secondary communityMore" data-community-more>Показать ещё</button>');
+  }catch{if(gen===revision&&active())out.innerHTML='<div class="communityEmpty"><b>Не удалось загрузить клуб</b><p>Проверь подключение к интернету и попробуй снова.</p><button class="secondary" data-community-retry>Повторить</button></div>'}
+  finally{if(gen===revision)busy=false}
+ }
+ root.onclick=async e=>{
+  const b=e.target.closest('button');if(!b||!active())return;
+  const a=b.dataset;
+  if(a.communityTab&&Object.hasOwn(communityTabs,a.communityTab)){if(tab!==a.communityTab){tab=a.communityTab;tabs();load()}return}
+  if(a.followTab){if(followTab!==a.followTab){followTab=a.followTab;tabs();load()}return}
+  if('communityMore'in a)return load(true);
+  if('communityRetry'in a){b.disabled=true;await loadCatalog(true);if(active())load();return}
+  if('clubLogin'in a){modal.close();navigate('profile-settings');return}
+  if('clubCatalog'in a){modal.close();navigate('catalog');return}
+  if(a.communityThread){
+   const d=movie(+a.communityThread);if(!available(d))return;details(d);
+   if(personalMode())return;
+   if(a.communityKind==='comment'){
+    modal.querySelector('[data-feed="comment"]')?.click();
+    if(a.communityEpisode){updateTopics(d);const topic=modal.querySelector('#threadFilters select');if(topic){topic.value=a.communityEpisode;topic.onchange?.()}}
+   }
+   modal.querySelector('#reviews')?.scrollIntoView({block:'start'});
+  }
+ };
+ tabs();load();
+}

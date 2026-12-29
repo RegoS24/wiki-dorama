@@ -5,7 +5,7 @@ function mergeGuest(){
  const other=local('_cinema',null);if(!other)return;
  for(const [key,value] of Object.entries(other)){
   if(key==='history')continue;
-  if(key==='unlockedFrames'){me.unlockedFrames=uniq([...(me.unlockedFrames||[]),...value]);continue}
+  if(['unlockedFrames','unlockedAchievements'].includes(key)&&Array.isArray(value)){me[key]=uniq([...(me[key]||[]),...value]);continue}
   if(JSON.stringify(me[key])===guestSnapshot[key])me[key]=value;
  }
 }
@@ -23,9 +23,9 @@ function mergeGuestHistory(){
 }
 function saveMe(){
  if(!account){mergeGuest();mergeGuestHistory()}
- unlockFrames();
- if(account)return queueProfile();
- persist('_cinema',me);rememberGuest();
+ unlockFrames();unlockAchievements();
+ if(account){queueProfile();return true}
+ const ok=persist('_cinema',me);if(ok)rememberGuest();return ok;
 }
 window.addEventListener('storage',e=>{
  if(account||e.key!==localKey+'_cinema')return;
@@ -73,8 +73,37 @@ function activities(){
 function album(){
  return me.cards.length?'<div class="bar people">'+me.cards.map(actorChip).join('')+'</div>':'<small>Выиграй карточку в колесе Вики или обменяй 20 снежинок.</small>';
 }
+// Milestone IDs are permanent so old profiles and switched devices keep their rewards.
+const milestones=[
+ ['cinema','Киноман','Отметь дораму как просмотренную',1,()=>Object.values(me.history||{}).filter(x=>x?.state===3).length||(me.finished?.length?1:0),'play'],
+ ['expert','Знаток','Угадай дораму',1,()=>Number(!!me.guessed||!!me.daily?.includes('guess')),'glint'],
+ ['collector','Коллекционер','Собери пять карточек актёров',5,()=>new Set(me.cards||[]).size,'sets'],
+ ['viki','Друг Вики','Достигни третьего уровня дружбы',3,()=>level(),'heart'],
+ ['designer','Дизайнер','Укрась ёлку шестью игрушками',6,()=>new Set(me.toys||[]).size,'snow'],
+ ['secret','Секрет Вики','Открой тайну помощницы',1,()=>Number(!!me.secret),'star'],
+ ['critic','Кинокритик','Поставь свою первую оценку',1,()=>Number(ratings.some(r=>r.mine)||Object.entries(local('_privateRatings',{})||{}).some(([id,n])=>/^[1-9]\d*$/.test(id)&&Number.isInteger(n)&&n>=1&&n<=5)),'star'],
+ ['advent','Адвент','Собери семь подарков',7,()=>new Set(me.gifts||[]).size,'snow'],
+ ['marathon','Марафон','Заверши 25 серий',25,()=>new Set(me.finished||[]).size,'play'],
+ ['fan','Звёздный клуб','Добавь в любимое пять актёров',5,()=>new Set(me.stars||[]).size,'user'],
+ ['library','Библиотекарь','Создай три личные подборки',3,()=>me.lists?.length||0,'sets'],
+ ['time','Киновечера','Посмотри 20 часов дорам',20,()=>Math.floor((me.seconds||0)/3600),'play']
+];
+function achievementRows(){
+ const old=new Set((me.unlockedAchievements||[]).filter(k=>milestones.some(x=>x[0]===k)));
+ return milestones.map(([id,name,task,goal,count,ico])=>{
+  const current=Math.max(0,Math.min(goal,Number(count())||0)),won=old.has(id)||current>=goal;
+  return {id,name,task,goal,current:won?goal:current,ico,won};
+ });
+}
+function unlockAchievements(){
+ const before=(me.unlockedAchievements||[]).length;
+ const unlocked=achievementRows().filter(x=>x.won).map(x=>x.id);
+ if(unlocked.length!==before||unlocked.some(x=>!me.unlockedAchievements?.includes(x))){me.unlockedAchievements=unlocked;return true}
+ return false;
+}
 function awards(){
- return [['Киноман',me.finished.length>=1],['Знаток',me.daily.includes('guess')||me.guessed],['Коллекционер',me.cards.length>=5],['Друг Вики',level()>=3],['Дизайнер',me.toys.length===6],['Секрет Вики',me.secret],['Кинокритик',ratings.some(r=>r.mine)],['Адвент',me.gifts.length>=7]].map(([n,ok])=>`<span class="badge ${ok?'won':''}">${ok?'★':'☆'} ${n}</span>`).join('');
+ const rows=achievementRows(),unlocked=rows.filter(x=>x.won).length;
+ return `<div class="dashAchievements"><div class="achievementSummary"><b>${unlocked} из ${rows.length}</b><progress aria-label="Получено достижений" max="${rows.length}" value="${unlocked}"></progress><small>Достижения сохраняются в коллекции</small></div><div class="achievementGrid">${rows.map(x=>`<article class="achievementCard ${x.won?'earnedAchievement':''}"><span class="achievementIcon">${icon(x.ico)}</span><div><h3>${x.name}</h3><p>${x.task}</p><progress max="${x.goal}" value="${x.current}" aria-label="${x.name}"></progress><small>${x.won?'Получено · ✓':x.current+' / '+x.goal}</small></div></article>`).join('')}</div></div>`;
 }
 const profileNav=[
  ['overview','Обзор','home','Самое важное'],
@@ -83,6 +112,67 @@ const profileNav=[
  ['appearance','Оформление','glint','Твой стиль'],
  ['settings','Настройки','tune','Аккаунт и просмотр']
 ];
+// Uploaded photos are compressed to a bounded, inert JPEG data URL. They never enter a public card.
+const maxCoverLength=36000;
+function privateCoverData(o){
+ const value=o?.customCover;
+ return typeof value==='string'&&value.length<=maxCoverLength&&/^data:image\/jpeg;base64,\/9j\/[A-Za-z0-9+/]*={0,2}$/.test(value)?value:'';
+}
+function presetCoverIndex(o){return o?.cover??(festival()?3:0)}
+function personalCoverView(o){
+ const custom=privateCoverData(o);
+ return custom?`<div class="myCover" style="background-image:url('${custom}')"></div>`:coverView({...o,cover:presetCoverIndex(o)});
+}
+async function encodeCover(file){
+ if(!file||!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>12*1024*1024||file.size<1)throw Error('Выбери JPG, PNG или WebP размером до 12 МБ.');
+ const url=URL.createObjectURL(file),img=new Image();
+ try{
+  img.src=url;await img.decode();
+  if(!img.naturalWidth||!img.naturalHeight||img.naturalWidth*img.naturalHeight>50000000)throw Error('Слишком большое разрешение изображения.');
+  const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d',{alpha:false});
+  if(!ctx)throw Error('Браузер не смог открыть изображение.');
+  for(const w of [960,840,720,600,480,360]){
+   const h=Math.round(w/3);canvas.width=w;canvas.height=h;
+   const scale=Math.max(w/img.naturalWidth,h/img.naturalHeight),dw=img.naturalWidth*scale,dh=img.naturalHeight*scale;
+   ctx.fillStyle='#102824';ctx.fillRect(0,0,w,h);ctx.drawImage(img,(w-dw)/2,(h-dh)/2,dw,dh);
+   for(const q of [.78,.62,.48,.35]){
+    const result=canvas.toDataURL('image/jpeg',q);
+    if(privateCoverData({customCover:result}))return result;
+   }
+  }
+  throw Error('Не удалось уменьшить изображение. Выбери другое.');
+ }finally{URL.revokeObjectURL(url)}
+}
+function choosePresetCover(index){
+ if(!Number.isInteger(index)||!covers[index])return false;
+ const old=me.cover,custom=me.customCover;
+ me.cover=index;me.customCover='';
+ if(saveMe())return true;
+ me.cover=old;if(custom!==undefined)me.customCover=custom;
+ return false;
+}
+async function applyCustomCover(file,input){
+ const owner=me,currentAccount=account,old=me.customCover;
+ if(input)input.disabled=true;
+ try{
+  const result=await encodeCover(file);
+  if(owner!==me||currentAccount!==account||loginBusy)return;
+  me.customCover=result;
+  // Leave room for AES-GCM framing and future progress in the existing 256k payload limit.
+  if(account&&profileEncoder.encode(JSON.stringify(snapshotProfile(account.name,account.portrait))).length>180000){
+   if(old===undefined)delete me.customCover;else me.customCover=old;
+   return message('Облачный профиль почти заполнен. Выбери стандартную обложку.');
+  }
+  if(!saveMe()){
+   if(old===undefined)delete me.customCover;else me.customCover=old;
+   return;
+  }
+  drawList();
+  if(account){try{await flushProfile();if(owner===me)message('Обложка сохранена в облачном профиле')}catch{if(owner===me)message('Фото выбрано, но синхронизация пока не удалась')}}
+  else message('Обложка сохранена на устройстве');
+ }catch(e){if(owner===me)message(e.message||'Не удалось открыть изображение.')}
+ finally{if(input){input.disabled=false;input.value=''}}
+}
 const profileTitles={overview:'Обзор профиля',library:'Мои дорамы',rewards:'Награды и достижения',appearance:'Оформление профиля',settings:'Настройки'};
 const sectionHead=(title,desc='',action='')=>`<div class="dashHead"><div><h2>${title}</h2>${desc?'<p>'+desc+'</p>':''}</div>${action}</div>`;
 const profileCard=(title,desc,action,ico)=>`<button class="dashShortcut" ${action}><span class="dashIcon">${icon(ico)}</span><span><b>${title}</b><small>${desc}</small></span><i aria-hidden="true">›</i></button>`;
@@ -107,7 +197,7 @@ function profileOverview(){
  <section class="dashPanel dashNextReward">${sectionHead('Ближайшая награда','')}
  ${next?`<div class="dashRewardPreview">${framePreview(nextReward)}<div><b>${next.name}</b><small>${next.task}</small>${frameStatus(nextReward,true)}</div></div><button class="link" data-try-frame="${nextReward}">Посмотреть задание ›</button>`:'<p>Все четыре коллекционные рамки получены!</p>'}
  <button class="link" data-nav="profile-rewards">Все награды ›</button></section></aside>
- </div><section class="dashPanel">${sectionHead('Твой киномир','Персональные инструменты и активности')}<div class="dashShortcuts">${profileCard('Дорамный паспорт','Карта просмотренных стран','data-map','layers')}${profileCard('Мой год в дорамах','Персональная статистика','data-year','star')}${profileCard('Дорамометр','Найди историю на вечер','data-quiz','glint')}${profileCard('Календарь','Премьеры и новые серии','data-calendar','sets')}${profileCard('Для двоих','Совпадение вкусов','data-match','heart')}${profileCard('Колесо судьбы','Случайная дорама','data-fate','glint')}${profileCard('Кто ты в дораме?','Тест на персонажа','data-character','user')}${festival()?'<div class="dashMusic">'+musicButton()+'</div>':''}</div></section>`;
+ </div><section class="dashPanel">${sectionHead('Твой киномир','Персональные инструменты и активности')}<div class="dashShortcuts">${profileCard('Дорамный паспорт','Карта просмотренных стран','data-map','layers')}${profileCard('Мой год в дорамах','Персональная статистика','data-year','star')}${profileCard('Дорамометр','Найди историю на вечер','data-quiz','glint')}${profileCard('Календарь','Премьеры и новые серии','data-calendar','sets')}${profileCard('Для двоих','Совпадение вкусов','data-match','heart')}${profileCard('Колесо судьбы','Случайная дорама','data-fate','glint')}${profileCard('Кто ты в дораме?','Тест на персонажа','data-character','user')}${personalMode()?'':profileCard('Сообщество','Обсуждения и подборки зрителей','data-community','user')}${festival()?'<div class="dashMusic">'+musicButton()+'</div>':''}</div></section>`;
 }
 function profileLibrary(){
  const counts=[1,2,3,4].map(state=>visible().filter(d=>progress(d).state===state).length);
@@ -130,10 +220,12 @@ function profileRewards(){
  <section class="dashPanel">${sectionHead('Карточки актёров · '+me.cards.length,'Твоя коллекция')}${album()}<button class="link" data-tree>Открыть задания ›</button></section></div>`;
 }
 function profileAppearance(){
- const selected=me.cover==null&&festival()?3:(me.cover||0);
+ const selected=presetCoverIndex(me),custom=privateCoverData(me);
  return `<div class="dashTwo"><section class="dashPanel">${sectionHead('Аватар и рамка','Персональный образ')}<div class="dashAvatarPreview">${framePreview(wornFrame())}<div><b>${avatarFrames[wornFrame()].name}</b><small>Текущая рамка</small></div></div><div class="dashActions"><button class="primary" data-account="device">Изменить аватар</button><button class="secondary" data-frame-menu>Примерить рамку</button></div></section>
  <section class="dashPanel">${sectionHead('Образ Вики','Выбери любимую помощницу')}<div class="dashAvatarPreview">${fox()}<div><b>${looks[me.look||0]}</b><small>Текущий образ</small></div></div><button class="secondary" data-look>Открыть гардероб</button></section></div>
- <section class="dashPanel">${sectionHead('Обложка профиля','Выбери фон шапки. Смена применяется сразу.')}<div class="dashCovers">${covers.map((name,i)=>`<button data-profile-cover="${i}" aria-pressed="${i===selected}" aria-label="Обложка ${i+1}"><img alt="" src="assets/${name}.webp"><span>${['Киноистория','Вечер вдвоём','Мир дорам','Зимняя сказка'][i]||'Обложка '+(i+1)}${i===selected?' · ✓':''}</span></button>`).join('')}</div></section>`;
+ <section class="dashPanel">${sectionHead('Обложка профиля','Выбери фон шапки. Смена применяется сразу.')}<div class="dashCovers">${covers.map((name,i)=>`<button data-profile-cover="${i}" aria-pressed="${!custom&&i===selected}" aria-label="Обложка ${i+1}"><img alt="" src="assets/${name}.webp"><span>${['Киноистория','Вечер вдвоём','Мир дорам','Зимняя сказка'][i]||'Обложка '+(i+1)}${!custom&&i===selected?' · ✓':''}</span></button>`).join('')}</div>
+ <div class="customCoverPanel"><div class="customCoverSample">${custom?`<img alt="Моя обложка" src="${custom}">`:`<span>${icon('edit')}</span>`}</div><div><h3>Своя обложка ${custom?'· ✓':''}</h3><p>JPG, PNG или WebP до 12 МБ. Кадрируем центр в формате 3:1. Фото видно только в твоём профиле.</p><small>${account?'Хранится в зашифрованном облачном профиле.':'Хранится в этом браузере.'}</small><div class="dashActions"><label class="coverUpload secondary">${custom?'Заменить фото':'Загрузить фото'}<input type="file" accept="image/jpeg,image/png,image/webp" data-upload-cover></label>${custom?'<button class="link" data-reset-cover>Вернуть стандартную</button>':''}</div></div></div>
+ </section>`;
 }
 function profileSettings(){
  const active=signedIn();
@@ -206,6 +298,7 @@ function guess(){
  };
 }
 let taps=0;
+document.addEventListener('change',e=>{const input=e.target;if(input?.matches?.('[data-upload-cover]')&&input.files?.[0])applyCustomCover(input.files[0],input)});
 document.addEventListener('click',async e=>{
  const b=e.target.closest('button');if(!b)return;
  const a=b.dataset;
@@ -219,7 +312,8 @@ document.addEventListener('click',async e=>{
   else if(a.profilePref==='snow'&&festival()){snow=!snow;storeHoliday()}
   saveMe();drawList()
  }
- if('profileCover'in a&&covers[+a.profileCover]){me.cover=+a.profileCover;saveMe();drawList();message('Обложка обновлена')}
+ if('profileCover'in a&&choosePresetCover(+a.profileCover)){drawList();message('Обложка обновлена')}
+ if('resetCover'in a&&choosePresetCover(presetCoverIndex(me))){drawList();message('Стандартная обложка восстановлена')}
  if('lucky'in a)details(sample(visible()));
  if('look'in a)costume();
  if(a.costume){me.look=+a.costume;saveMe();applyLook();costume();if(page==='home'||page==='profile')navigate(page,true)}

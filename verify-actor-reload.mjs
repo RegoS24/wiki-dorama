@@ -9,7 +9,7 @@ const example='https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Example-
 const service='https://regos24.github.io/wiki-dorama/public/';
 let requests=0;
 function load(){
- return vm.runInNewContext(all+'\n;({actorSources,photoFor,actorCandidates,actorWikiPhotos,rememberWikiActor,actorPhotoLoaded,imageFallback,recoverActorPortrait,actorPage,actorIndex,actorChip,wikiPhoto})',{
+ return vm.runInNewContext(all+'\n;({actorSources,photoFor,actorCandidates,actorWikiPhotos,rememberWikiActor,actorPhotoLoaded,imageFallback,recoverActorPortrait,actorPage,actorIndex,actorChip,wikiPhoto,preferredPoster,posterPhotoLoaded,posterSources,flushPosterHistory,posterHistory,storedArt,movie,dramas})',{
  URL,URLSearchParams,AbortSignal,Response,location:{hostname:'regos24.github.io',origin:'https://regos24.github.io'},window:{addEventListener(){}},navigator:{},setTimeout,clearTimeout,matchMedia:()=>({matches:false}),document:{addEventListener(){},querySelector(){},querySelectorAll:()=>elements,baseURI:service},localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v)},fetch:async()=>{requests++;return new Response(JSON.stringify({query:{pages:{1:{pageid:1,title:'Kim Won-hae',terms:{description:['South Korean actor']},thumbnail:{source:example+'?utm_source=en.wikipedia.org'},extract:'Kim Won-hae is a South Korean actor. He appeared in Signal and Strong Woman Do Bong Soon.'}}}}))}});
 }
 let current=load();
@@ -31,3 +31,19 @@ assert.equal(current.photoFor(actor),example,'verified discovery must survive fu
 assert.ok(current.actorWikiPhotos.has(actor));assert.match(current.actorChip(actor),/Example-Actor/);
 assert.equal(current.wikiPhoto(example+'?utm_source=en.wikipedia.org').url,example);
 console.log('OK: both Goblin portraits are local, cast failure automatically discovers a verified photo, reload reuses it without actor page or network lookup');
+
+// Preserve a decoded, official-source alternative on reload, never custom URLs.
+const target=current.dramas.find(d=>!current.storedArt(d.id)&&!d.cover&&current.posterSources(d).length>=2);
+assert.ok(target);
+const candidates=current.posterSources(target),good=candidates[1],initial=candidates[0];
+assert.equal(current.preferredPoster(target,initial),initial);
+const poster={dataset:{posterId:String(target.id)},naturalWidth:320,src:good,tagName:'IMG',closest:()=>null};
+current.posterPhotoLoaded(poster);current.flushPosterHistory();
+current=load();
+assert.equal(current.preferredPoster(current.movie(target.id),initial),good,'decoded alternate poster survives reload');
+poster.src='https://evil.example/invalid.png';current.posterPhotoLoaded(poster);current.flushPosterHistory();
+assert.equal(current.preferredPoster(current.movie(target.id),initial),good,'untrusted image cannot enter poster history');
+poster.src=good;poster.naturalWidth=0;current.imageFallback({target:poster});
+assert.notEqual(poster.src,good,'failed remembered source retries another verified candidate');
+assert.equal(current.preferredPoster(current.movie(target.id),initial),initial);
+console.log('OK: successful poster fallback persists and failed or unknown sources are not trusted');

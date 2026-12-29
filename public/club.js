@@ -8,11 +8,12 @@ const myLists=()=>me.lists||[];
 function personalSets(sets=myLists(),edit=true){
  return sets.map((s,i)=>{
   const items=s.ids.map(movie).filter(available);
-  return heading(esc(s.title),edit?`<button class="link" data-custom="${i}">Изменить ›</button>`:'')+(items.length?rail(items):'<p>Пока нет доступных дорам</p>');
+  return heading(esc(s.title),edit?`<div class="bar collectionActions">${s.shared&&!personalMode()?`<button class="link" data-collection-share="${i}" aria-label="Поделиться подборкой ${esc(s.title)}">${icon('share')} Поделиться</button>`:''}<button class="link" data-custom="${i}">Изменить ›</button></div>`:'')+(items.length?rail(items):'<p>Пока нет доступных дорам</p>');
  }).join('');
 }
 function clubStrip(){
  return `<div class="clubStrip">
+ <button data-community>${icon('user')}Клуб зрителей</button>
  <button data-calendar>${icon('sets')}Календарь</button>
  <button data-match>${icon('heart')}Для двоих</button>
  <button data-fate>${icon('glint')}Колесо судьбы</button>
@@ -37,7 +38,7 @@ function personalize(){
   const b=e.target.closest('button');if(!b)return;
   const {background,prefer}=b.dataset;
   if(prefer){me.genres=preferences().includes(prefer)?preferences().filter(x=>x!==prefer):[...preferences(),prefer];b.setAttribute('aria-pressed',String(me.genres.includes(prefer)))}
-  else if(background){me.cover=+background;for(const x of b.parentNode.children)x.setAttribute('aria-pressed',String(x===b))}
+  else if(background){me.customCover='';me.cover=+background;for(const x of b.parentNode.children)x.setAttribute('aria-pressed',String(x===b))}
   else return;
   saveMe();
  };
@@ -51,7 +52,7 @@ function customList(i=-1,add=0){
  <div class="bar" id="listChips"></div>
  <label>Найти дораму<input name="query" type="search" placeholder="Название или актёр" autocomplete="off"></label>
  <div class="quickSearch"></div><label class="inlineCheck"><input type="checkbox" name="share" ${existing?.shared?'checked':''}> Включить в публичный профиль</label>
- <small>При публикации видны только отмеченные подборки. Обновить ссылку можно в разделе «Публичный профиль».</small>
+ <small>Только отмеченные подборки попадут в опубликованный профиль. Открыть или обновить публикацию можно в настройках профиля.</small>
  <div class="bar"><button class="primary">Сохранить</button>${existing?'<button type="button" class="link danger" id="dropSet">Удалить подборку</button>':''}</div></form>`);
  const f=$('#customList'),query=f.elements.query;
  f.elements.heading.maxLength=44;
@@ -83,12 +84,71 @@ function addToSet(id){
  $('#newSet').onclick=()=>customList(-1,id);
  for(const b of modal.querySelectorAll('[data-addset]'))b.onclick=()=>customList(+b.dataset.addset,id);
 }
-async function publicView(slug){
- show(titleBar('Профиль зрителя')+'<div id="viewProfile">Загрузка…</div>');
- const box=$('#viewProfile');
+// A shared collection permalink identifies its exact published content, not a
+// mutable list position. Updating or removing a list invalidates its old link.
+const cardSlug=value=>typeof value==='string'&&/^[a-f0-9]{32}$/.test(value);
+async function collectionFingerprint(set){
+ const value=JSON.stringify([set.title,set.ids]);
+ const bytes=new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(value)));
+ return Array.from(bytes.slice(0,12),n=>n.toString(16).padStart(2,'0')).join('');
+}
+function collectionCopy(set){
+ const ids=uniq(set.ids.filter(id=>available(movie(id)))).slice(0,60),title=String(set.title).slice(0,44);
+ if(!ids.length)return message('В подборке нет доступных дорам');
+ if(myLists().some(s=>s.title===title&&JSON.stringify(s.ids)===JSON.stringify(ids)))return message('Такая подборка уже есть у тебя');
+ if(myLists().length>=8)return message('Можно создать до 8 подборок');
+ (me.lists??=[]).push({title,ids,shared:false});saveMe();message('Подборка сохранена у тебя как личная');
+}
+async function sharePublishedCollection(index){
+ const owner=account,localSet=myLists()[index];
+ if(!owner||!localSet||!localSet.shared)return message('Сначала отметь подборку для публикации');
+ try{
+  const {slug}=await rpc('myCard');
+  if(!cardSlug(slug)){message('Сначала опубликуй профиль');return privacy()}
+  const card=await rpc('showcase',{slug});
+  if(owner!==account)return;
+  const shared=card.sets.find(s=>s.title===localSet.title&&JSON.stringify(s.ids)===JSON.stringify(localSet.ids));
+  if(!shared){message('Сначала обнови опубликованный профиль');return privacy()}
+  await shareLink('viewer-'+slug+'-set-'+await collectionFingerprint(shared),'Моя подборка «'+shared.title+'» в Wiki Dorama');
+ }catch(err){message(err.message)}
+}
+async function publicView(slug,setKey=''){
+ if(!cardSlug(slug))return message('Неверная ссылка на профиль');
+ show(titleBar('Профиль зрителя')+'<div id="viewProfile" aria-live="polite">Загрузка…</div>');
+ const box=$('#viewProfile'),scope=localKey,owner=account;
  try{
   const c=await rpc('showcase',{slug});if(!box.isConnected)return;
-  box.innerHTML=coverView(c)+`<div class="personLine">${framedAvatar(`<img class="avatar" alt="" src="${portraits[c.portrait]}">`,c.frame??0)}<h2>${esc(c.name)}</h2></div>`+personalSets(c.sets,false);refreshHearts();
+  const allSets=Array.isArray(c.sets)?c.sets:[];
+  const keys=setKey?await Promise.all(allSets.map(collectionFingerprint)):[];
+  if(!box.isConnected)return;
+  const selected=setKey?keys.indexOf(setKey):-1;
+  const list=setKey?(selected>=0?[selected]:[]):allSets.map((_,i)=>i);
+  box.innerHTML=`${coverView(c)}<div class="personLine">${framedAvatar(`<img class="avatar" alt="" src="${portraits[c.portrait]||portraits[0]}">`,c.frame??0)}<div><small class="communityEyebrow">ПРОФИЛЬ ЗРИТЕЛЯ</small><h2>${esc(c.name)}</h2><p class="hint">${allSets.length} · опубликованные подборки</p></div></div>
+  <div class="communityProfileActions"><button class="secondary" data-club-share-card>${icon('share')} Поделиться</button><button class="secondary" id="clubFollow" ${owner?'disabled':''}>${owner?'Проверяю подписку…':'Войти для подписки'}</button><button class="link" data-community>Клуб зрителей ›</button></div>`+
+  (setKey&&selected<0?`<p class="communityNotice">Подборка была изменена или удалена.</p><button class="primary" data-viewer="${slug}">Открыть профиль</button>`:
+   (list.length?list.map(i=>{const set=allSets[i],items=set.ids.map(movie).filter(available);return `<section class="communityCollection"><div class="communitySectionHead"><div><small class="communityEyebrow">ПОДБОРКА · ${items.length}</small><h3>${esc(set.title)}</h3></div><div class="bar"><button class="secondary" data-copy-collection="${i}">Сохранить себе</button><button class="link" data-share-collection="${i}" aria-label="Поделиться подборкой ${esc(set.title)}">${icon('share')}</button></div></div>${items.length?rail(items):'<p class="hint">Дорамы недоступны</p>'}</section>`}).join(''):'<p class="communityNotice">У зрителя пока нет опубликованных подборок.</p>'))+
+  (setKey&&selected>=0?`<button class="link" data-viewer="${slug}">Все подборки зрителя ›</button>`:'');
+  refreshHearts();
+  box.onclick=async e=>{
+   const b=e.target.closest('button');if(!b||owner!==account||scope!==localKey)return;
+   if('clubShareCard'in b.dataset)await shareLink('viewer-'+slug,'Подборки зрителя '+c.name+' в Wiki Dorama');
+   if('copyCollection'in b.dataset){const set=allSets[+b.dataset.copyCollection];if(set)collectionCopy(set)}
+   if('shareCollection'in b.dataset){const set=allSets[+b.dataset.shareCollection];if(set)await shareLink('viewer-'+slug+'-set-'+await collectionFingerprint(set),'Подборка «'+set.title+'» в Wiki Dorama')}
+  };
+  const follow=box.querySelector('#clubFollow');
+  if(!owner){follow.onclick=()=>{modal.close();navigate('profile-settings')};}
+  else{
+   const setFollow=state=>{follow.disabled=false;follow.setAttribute('aria-pressed',String(state.following));follow.textContent=state.following?'✓ Подписка':'＋ Подписаться';if(state.mine)follow.hidden=true;return state.following};
+   try{
+    const state=await rpc('community.state',{slug});if(!box.isConnected||owner!==account)return;
+    let followed=setFollow(state);
+    follow.onclick=async()=>{if(owner!==account||follow.disabled)return;follow.disabled=true;
+     try{const result=await rpc('community.follow',{slug,active:!followed});if(!box.isConnected||owner!==account)return;followed=setFollow(result);message(followed?'Подписка оформлена':'Подписка отменена')}
+     catch(err){message(err.message);if(box.isConnected&&owner===account)follow.disabled=false}
+    };
+   }catch{if(box.isConnected){follow.textContent='Подписки недоступны';follow.disabled=true}}
+  }
+
  }catch(err){box.textContent=err.message}
 }
 async function privacy(){
@@ -97,26 +157,28 @@ async function privacy(){
  show(titleBar('Публичный профиль')+'<div id="privacy">Проверяю доступ…</div>');
  const box=$('#privacy');
  try{
-  const {slug}=await rpc('myCard');if(!box.isConnected||owner!==account)return;
+  const {slug,discoverable}=await rpc('myCard');if(!box.isConnected||owner!==account)return;
   const sets=myLists().filter(s=>s.shared).map(({title,ids})=>({title,ids}));
   box.innerHTML=`<h3>${slug?'Открыт по ссылке':'Закрыт'}</h3>
-  <p>Зрители увидят имя «${esc(owner.name)}», аватар Вики, обложку, рамку и выбранные подборки. Ссылка появится у твоих отзывов и комментариев, в том числе старых. История, описание и фото из ВК или Google останутся личными.</p>
+  <p>Зрители увидят имя «${esc(owner.name)}», аватар Вики, обложку, рамку и выбранные подборки. Ссылка появится у твоих отзывов и комментариев, в том числе старых. История, описание, личная загруженная обложка и фото из ВК или Google останутся личными. Публично видна только выбранная стандартная обложка.</p>
   <p><b>В публикации</b> · ${sets.map(s=>esc(s.title)+' ('+s.ids.length+')').join(', ')||'без подборок'}</p>
-  <small>После правок заново нажми «Обновить публикацию». Закрытие отключит старую ссылку.</small>
+  <label class="communityOptIn"><input type="checkbox" id="publicDirectory" ${discoverable?'checked':''}><span><b>Показывать профиль в Клубе зрителей</b><small>Без отметки профиль доступен только по ссылке. Подписки и история просмотров никогда не публикуются.</small></span></label>
+  <small>После правок заново нажми «Обновить публикацию». Закрытие отключит старую ссылку и удалит подписки на твой профиль.</small>
   <div class="bar"><button class="primary" id="publishCard">${slug?'Обновить публикацию':'Открыть профиль'}</button>
   ${slug?`<button class="secondary" data-viewer="${slug}">Посмотреть</button><button class="link" id="shareCard">Поделиться</button><button class="link danger" id="hideCard">Закрыть доступ</button>`:''}</div>`;
   async function send(hide){
-   if(owner!==account)return;
+   if(owner!==account||!box.isConnected)return;
+   const directory=box.querySelector('#publicDirectory').checked;
    box.inert=true;
-   try{await rpc('publishCard',{hide,sets,name:owner.name,portrait:owner.portrait,cover:me.cover,frame:me.frame});if(box.isConnected&&modal.open)privacy()}
+   try{await rpc('publishCard',{hide,sets,name:owner.name,portrait:owner.portrait,cover:me.cover,frame:me.frame,directory});if(box.isConnected&&modal.open)privacy()}
    catch(err){message(err.message)}finally{box.inert=false}
   }
   $('#publishCard').onclick=()=>send(false);
-  if(slug){$('#shareCard').onclick=()=>shareLink('viewer-'+slug,'Мои подборки Wiki Dorama');$('#hideCard').onclick=()=>send(true)}
+  if(slug){$('#shareCard').onclick=()=>shareLink('viewer-'+slug,'Мои подборки Wiki Dorama');$('#hideCard').onclick=async()=>{if(await askFirst('Закрыть профиль? Старые ссылки и подписки на профиль перестанут работать.'))send(true)}}
  }catch(e){box.textContent=e.message}
 }
 async function shareLink(hash,text){
- const link='https://vk.ru/app54996619#'+hash;
+ const link=(vk?'https://vk.ru/app54996619':location.origin===service?service+'/app/':'https://regos24.github.io/wiki-dorama/')+'#'+hash;
  try{
   if(vk)return await vk.send('VKWebAppShare',{link});
   if(navigator.share)return await navigator.share({text,url:link});
@@ -348,8 +410,8 @@ function recap(year=today().slice(0,4),shared){
  if(!shared)$('#shareYear').onclick=()=>shareLink('year-'+year+'-'+numbers.join('-'),'Мой год в Wiki Dorama');
 }
 function clubLink(hash){
- const v=hash.match(/^#viewer-([0-9a-f]{32})$/),y=hash.match(/^#year-(20\d\d)-(\d{1,6})-(\d{1,6})-(\d{1,6})$/);
- if(v)publicView(v[1]);else if(y)recap(y[1],y.slice(2).map(Number));else return false;
+ const v=hash.match(/^#viewer-([0-9a-f]{32})(?:-set-([0-9a-f]{24}))?$/),y=hash.match(/^#year-(20\d\d)-(\d{1,6})-(\d{1,6})-(\d{1,6})$/);
+ if(v)publicView(v[1],v[2]||'');else if(y)recap(y[1],y.slice(2).map(Number));else return false;
  return true;
 }
 function matchGame(one){
@@ -410,6 +472,8 @@ document.addEventListener('click',e=>{
  if(a.listAdd)addToSet(+a.listAdd);
  if('personal'in a)personalize();
  if('privacy'in a)privacy();
+ if('community'in a)communityHub();
+ if('collectionShare'in a)sharePublishedCollection(+a.collectionShare);
  if(a.viewer)publicView(a.viewer);
  if('match'in a)matchGame();
  if('character'in a)characterGame();

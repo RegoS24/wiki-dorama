@@ -62,3 +62,13 @@ html[data-theme] .frameFitting .primary:hover{background:var(--accent-hover)}
  .frameFitting{padding-top:22px}
  .frameProgress{gap:6px}
 }
+.baseFrameTitle{font-size:15px;line-height:1.3;margin:20px 0 11px}
+.baseFrameGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+html[data-theme] .baseFrameChoice{display:flex;gap:12px;align-items:center;text-align:left;min-width:0;padding:13px;border:1px solid var(--stroke);border-radius:13px;background:var(--wash);color:var(--ink)}
+.baseFrameChoice .framedAvatar{width:38px;aspect-ratio:1;flex:none}
+.baseFrameChoice .framedAvatar img{width:100%;height:100%}
+.baseFrameChoice b,.baseFrameChoice small{display:block;line-height:1.3;overflow-wrap:anywhere}
+.baseFrameChoice b{font-size:12px}.baseFrameChoice small{font-size:11px;color:var(--muted);margin-top:4px}
+html[data-theme] .baseFrameChoice[aria-pressed=true]{border-color:var(--lilac);box-shadow:inset 0 0 0 1px var(--lilac)}
+@media(max-width:900px){.baseFrameGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:365px){html[data-theme] .baseFrameChoice{padding:10px;gap:8px}.baseFrameChoice .framedAvatar{width:32px}}

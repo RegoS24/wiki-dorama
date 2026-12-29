@@ -5,7 +5,7 @@ function requestTimeout(ms){
  const controller=new AbortController();
  setTimeout(()=>controller.abort(),ms);return controller.signal;
 }
-const retryReads=new Set(['load','reviews','myPosts','myCard','showcase','panel','profile.read','auth.resume','auth.status','kodik']);
+const retryReads=new Set(['load','reviews','myPosts','myCard','showcase','community.list','community.feed','community.state','panel','profile.read','auth.resume','auth.status','kodik']);
 async function serviceRequest(op,body){
  const read=retryReads.has(op);
  const send=ms=>fetch(service+'/api',{method:'POST',credentials:'omit',referrerPolicy:'strict-origin',body,redirect:'error',signal:requestTimeout(ms)});
@@ -31,6 +31,7 @@ function watchCatalog(ok){
 function monitorArt(){
  if(!('IntersectionObserver'in window)||!('MutationObserver'in window))return;
  const waits=new WeakMap();
+ window.addEventListener('pagehide',()=>{if(posterHistoryTimer)flushPosterHistory()});
  function cancel(el){clearTimeout(waits.get(el));waits.delete(el)}
  function arm(el){
   cancel(el);
@@ -43,19 +44,19 @@ function monitorArt(){
   },ms));
  }
  const observer=new IntersectionObserver(items=>{
-  for(const entry of items)if(entry.isIntersecting){if(entry.target.dataset.posterFailed)retryPoster(entry.target);if(entry.target.loading==='lazy')entry.target.loading='eager';arm(entry.target)}else cancel(entry.target);
+  for(const entry of items)if(entry.isIntersecting){if(entry.target.dataset.posterFailed)retryPoster(entry.target);if(entry.target.loading==='lazy'&&!entry.target.closest('.slide[hidden]'))entry.target.loading='eager';arm(entry.target)}else cancel(entry.target);
  },{rootMargin:'320px'});
  const selector='.poster img,.rail img,.still img,.suggestion img,img[data-actor],.activity [data-open] img,.fan img,img[data-poster-id]';
  function inspect(node,added){
   if(node.nodeType!==1)return;
-  const apply=el=>{if(added){observer.observe(el);if(el.dataset.actor&&el.complete&&el.naturalWidth)actorPhotoLoaded(el);}else{observer.unobserve(el);cancel(el)}};
+  const apply=el=>{if(added){observer.observe(el);if(el.complete&&el.naturalWidth){if(el.dataset.actor)actorPhotoLoaded(el);else posterPhotoLoaded(el);}}else{observer.unobserve(el);cancel(el)}};
   if(node.matches(selector))apply(node);
   node.querySelectorAll(selector).forEach(apply);
  }
  new MutationObserver(records=>{for(const r of records){
   r.addedNodes.forEach(n=>inspect(n,true));r.removedNodes.forEach(n=>inspect(n,false));
  }}).observe(document.body,{childList:true,subtree:true});
- document.addEventListener('load',e=>{if(e.target.tagName==='IMG'){cancel(e.target);if(e.target.dataset.actor)actorPhotoLoaded(e.target)}},true);
+ document.addEventListener('load',e=>{if(e.target.tagName==='IMG'){cancel(e.target);if(e.target.dataset.actor)actorPhotoLoaded(e.target);else posterPhotoLoaded(e.target)}},true);
  document.addEventListener('error',e=>{if(e.target.tagName==='IMG'&&e.target.matches(selector))arm(e.target)},true);
  inspect(document.body,true);
  // A failed visible card can recover without scrolling it out and back in.

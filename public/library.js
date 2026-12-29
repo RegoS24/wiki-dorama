@@ -80,6 +80,36 @@ function rememberWikiActor(name,photo){
 }
 const imageURLs=sources=>[...new Set(sources.filter(Boolean).flatMap(x=>{try{return [new URL(x,document.baseURI).href]}catch{return []}}))];
 const posterSources=d=>imageURLs([!localEdition&&d.cover&&mediaURL(d.cover),storedArt(d.id),publisherPosters[d.id],d.poster,d.imdb&&imdbPoster(d.imdb),!fileEdition&&d.id>=1&&d.id<=1894&&service+'/poster/'+d.id]);
+// Preserve only a successfully decoded, source-checked public poster between visits.
+const posterHistoryKey='wiki_dorama_poster_source_v1';
+let posterHistory=Object.create(null),posterHistoryTimer;
+try{Object.assign(posterHistory,JSON.parse(localStorage.getItem(posterHistoryKey)||'{}'))}catch{}
+function flushPosterHistory(){
+ clearTimeout(posterHistoryTimer);posterHistoryTimer=null;
+ const keys=Object.keys(posterHistory);
+ for(const key of keys.slice(0,Math.max(0,keys.length-900)))delete posterHistory[key];
+ try{localStorage.setItem(posterHistoryKey,JSON.stringify(posterHistory))}catch{}
+}
+function savePosterHistory(){
+ clearTimeout(posterHistoryTimer);
+ posterHistoryTimer=setTimeout(flushPosterHistory,350);
+}
+function preferredPoster(d,initial){
+ if(fileEdition||localEdition||storedArt(d.id)||d.cover)return initial;
+ const old=posterHistory['p'+d.id];
+ return old&&posterSources(d).includes(old)?old:initial;
+}
+function posterPhotoLoaded(el){
+ const d=movie(+(el.dataset.posterId||0));
+ if(!d||!el.naturalWidth||!el.src||el.src.startsWith('data:'))return;
+ const src=new URL(el.src,document.baseURI).href;
+ if(!posterSources(d).includes(src))return;
+ delete el.dataset.posterFailed;delete el.dataset.posterRetried;posterAttempts.delete(el);
+ if(!storedArt(d.id)&&!d.cover&&posterHistory['p'+d.id]!==src){
+  delete posterHistory['p'+d.id];posterHistory['p'+d.id]=src;savePosterHistory();
+ }
+}
+const posterAttempts=new WeakMap();
 // Keep only known catalogue sources. A successful alternative remains preferred on reload.
 const actorHistoryKey='wiki_dorama_actor_source_v1',actorCacheName='wiki-dorama-portraits-v1';
 let actorHistory=Object.create(null);
@@ -114,7 +144,7 @@ function retryPoster(img){
  const r=img.getBoundingClientRect();if(r.bottom<-320||r.top>innerHeight+320||r.right<-320||r.left>innerWidth+320)return false;
  const d=movie(+img.dataset.posterId),source=img.dataset.actor?actorSources(img.dataset.actor)[0]:d&&posterSources(d)[0];
  if(!source)return false;
- delete img.dataset.posterFailed;img.dataset.posterRetried=String(attempt+1);if(actor)actorAttempts.delete(img);img.referrerPolicy='no-referrer';img.src=source;return true;
+ delete img.dataset.posterFailed;img.dataset.posterRetried=String(attempt+1);if(actor)actorAttempts.delete(img);else posterAttempts.delete(img);img.referrerPolicy='no-referrer';img.src=source;return true;
 }
 function retryPosters(){for(const img of document.querySelectorAll('img[data-poster-failed]'))retryPoster(img)}
 function imageFallback({target:el}){
@@ -129,7 +159,11 @@ function imageFallback({target:el}){
   const current=new URL(el.src,document.baseURI).href;
   let next;
   if(actor){const attempted=actorAttempts.get(el)||new Set();attempted.add(current);actorAttempts.set(el,attempted);next=urls.find(url=>!attempted.has(url));if(el.isConnected&&!actorWikiPhotos.has(actor))recoverActorPortrait(actor,el);}
-  else next=urls[urls.indexOf(current)+1];
+  else{
+   const attempted=posterAttempts.get(el)||new Set();attempted.add(current);posterAttempts.set(el,attempted);
+   if(posterHistory['p'+d.id]===current){delete posterHistory['p'+d.id];savePosterHistory()}
+   next=urls.find(url=>!attempted.has(url));
+  }
   if(next){
    el.referrerPolicy='no-referrer';el.src=next;
    if(d&&el.closest('.still'))el.closest('.still').style.setProperty('--still','url("'+next+'")');

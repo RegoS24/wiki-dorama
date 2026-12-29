@@ -14,7 +14,7 @@ const mediaURL=name=>service+'/media/'+name;
 const localPosterIds=new Set([164,167,170,176,181,183,194,203,224,226,227,239,240,256,262,263,274,318,338,364,369,375,377,427,436,439,458,461,463,483,484,522,543,549,573,646,649,655,660,704,705,711,730,731,747,753,760,770,782,783,788,807,811,813,828,836,853,858,863,864,899,900,934,939,941,972,976,997,1020,1043,1044,1065,1078,1103,1104,1120,1138,1151,1167,1200,1203,1204,1214,1255,1259,1265,1274,1342,1363,1379,1538]);
 const pinnedPoster=id=>id>=1&&id<=160||localPosterIds.has(id)||id===191||id===636||id>=1885&&id<=1894?'assets/posters/'+id+'.webp':'';
 const storedArt=id=>pinnedPoster(id);
-const art=d=>fileEdition?fileCover(d):!localEdition&&d.cover?mediaURL(d.cover):storedArt(d.id)||publisherPosters[d.id]||d.poster||'icon.svg';
+const art=d=>fileEdition?fileCover(d):!localEdition&&d.cover?mediaURL(d.cover):preferredPoster(d,storedArt(d.id)||publisherPosters[d.id]||d.poster||'icon.svg');
 const available=d=>!!d&&!d.hidden,visible=()=>dramas.filter(available);
 const movie=id=>dramas[id-1];
 let identity,ticket,viewer={},prefs={},report={},auth={},ratings=[],popular=[],online=false,oldDrafts={};
@@ -31,7 +31,7 @@ async function rpc(op,fields={}){
   if(!r.ok)throw Error('Открой панель под аккаунтом владельца');
   ticket=await r.json();
  }
- const r=await serviceRequest(op,JSON.stringify({op,key:identity,ticket,...fields,profileKey:['load','rate','reviews','feedback','revise','remove','myPosts','myCard','react','publishCard','problem'].includes(op)?account?.key:undefined}));
+ const r=await serviceRequest(op,JSON.stringify({op,key:identity,ticket,...fields,profileKey:['load','rate','reviews','feedback','revise','remove','myPosts','myCard','react','publishCard','problem','community.list','community.feed','community.state','community.follow'].includes(op)?account?.key:undefined}));
  const result=await r.json();
  if(!r.ok||result.error)throw Error(result.error||'Нет подключения к каталогу');
  return result;

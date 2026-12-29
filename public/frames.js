@@ -35,7 +35,8 @@ function unlockFrames(notify=true){
 }
 function restoreFrames(){
  // Credit existing collections before the daily quiz record is cleared.
- if(unlockFrames(false))saveMe();
+ const frames=unlockFrames(false),achievements=unlockAchievements();
+ if(frames||achievements)saveMe();
 }
 function wearFrame(id){
  if(!frameAvailable(id))return false;
@@ -62,7 +63,7 @@ function frameGallery(){
   const f=avatarFrames[id];
   return `<button class="frameCard" data-try-frame="${id}" aria-haspopup="dialog" aria-pressed="${wornFrame()===id}">
    ${framePreview(id)}<b>${f.name}</b><span class="frameTask">${f.task}</span>${frameStatus(id,true)}</button>`;
- }).join('')+'</div>';
+ }).join('')+'</div><h3 class="baseFrameTitle">Базовые рамки и уровни дружбы</h3><div class="baseFrameGrid">'+avatarFrames.slice(0,4).map((f,id)=>`<button class="baseFrameChoice" data-try-frame="${id}" aria-pressed="${wornFrame()===id}">${framePreview(id)}<span><b>${f.name}</b><small>${wornFrame()===id?'Надета · ✓':frameAvailable(id)?'Доступна': 'Уровень '+level()+' / '+f.level}</small></span></button>`).join('')+'</div>';
 }
 function frameDialog(id){
  const f=avatarFrames[id];if(!f)return;
