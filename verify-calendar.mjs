@@ -20,6 +20,15 @@ assert.ok(!app.weekly.some(x=>x.guide==='signal'&&x.date==='2026-12-29'));
 assert.ok(!app.weekly.some(x=>x.guide==='nine'&&x.date==='2026-12-30'));
 assert.ok(app.weekly.some(x=>x.guide==='nine'&&x.date==='2027-01-06'));
 assert.ok(app.weekly.some(x=>x.guide==='tempt'&&x.date==='2027-01-25'));
+assert.ok(app.weekly.some(x=>x.guide==='love'&&x.date==='2027-01-02'&&x.number===44&&x.confirmed));
+assert.ok(app.weekly.some(x=>x.guide==='love'&&x.date==='2027-01-03'&&x.number===45&&!x.confirmed));
+assert.ok(!app.weekly.some(x=>x.guide==='love'&&[47,48].includes(x.number)));
+const scheduleManifest=JSON.parse(fs.readFileSync('catalog-expansion.json','utf8'));
+for(const t of scheduleManifest.titles.filter(t=>t.guide&&app.calendarGuide[t.guide])){
+ const guideDates=app.calendarGuide[t.guide].dates.map(([date,number,confirmed])=>({date,number,key:'1:'+number,confirmed:!!confirmed}));
+ assert.equal(JSON.stringify(t.schedule),JSON.stringify(guideDates),t.title+' guide/catalog must agree');
+}
+
 for(const [key,title] of Object.entries(app.calendarGuide)){
  const p=fs.readFileSync('public/assets/calendar-'+key+'.webp');
  assert.equal(p.toString('ascii',8,12),'WEBP');assert.ok(p.length<100000);
@@ -39,4 +48,8 @@ assert.ok(app.calendarExtras.has(guide[1].extraKey));
 assert.match(app.calendarCard(guide[1]),/data-live-calendar=/);
 assert.equal(app.calendarRows().filter(r=>r.id===2&&r.date==='2026-12-29').length,1,'deduplicate same catalogue episode and guide');
 assert.match(app.agenda(app.calendarRows().filter(r=>r.date==='2026-12-29')),/calDayGroup/);
+fetched=[{season:1,number:47,show:{name:'Love on the Menu',type:'Scripted',id:93245}},{season:1,number:44,show:{name:'Love on the Menu',type:'Scripted',id:93245}},{season:1,number:15,show:{name:'Sword & Silence',type:'Scripted',id:89763}}];
+const corrected=await app.calendarFetch('2027-01-02','KR');
+assert.equal(corrected.length,1,'known domestic schedule wins over conflicting episode number on same date');
+assert.equal(corrected[0].number,44);
 console.log('OK: real release date corrections, exact title matching, clickable calendar and home covers, no duplicate rows, weekly/daily filters, guide fallback and source URLs');
