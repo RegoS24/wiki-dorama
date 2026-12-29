@@ -47,7 +47,7 @@ const rememberKey=()=>localKey+'_access';
 function updateViewer(){
  viewer={first_name:account||connection()||devicePerson?profileName():'',photo_100:photoUrl()};
  paintMember();
- if(page==='profile')drawList();
+ if(page==='profile'&&!(typeof deferStartupRender==='function'&&deferStartupRender()))drawList();
 }
 function snapshotProfile(name,portrait){
  return {name,portrait,me,likes:[...saved],privateData:{notes:local('_notes',{}),ratings:local('_privateRatings',{})},holiday:{year:season(new Date()),snow,paused,earned:[...earned]}};
@@ -95,8 +95,11 @@ function installProfile(acc,data,version){
   snow=data.holiday.snow;paused=data.holiday.paused;
   for(const k of data.holiday.earned)earned.add(k);
  }
- tabState=1;restoreFrames();applyLook();resetDay();updateViewer();refreshHearts();loadCatalog(true);
- if(page!=='profile')drawList();
+ tabState=1;restoreFrames();applyLook();resetDay();updateViewer();refreshHearts();
+ if(!(typeof deferStartupRender==='function'&&deferStartupRender(true))){
+  loadCatalog(true);
+  if(page!=='profile')drawList();
+ }
  if(typeof refreshTracking==='function')refreshTracking().catch(()=>{});
 }
 async function reloadProfile(acc){

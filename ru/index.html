@@ -10475,39 +10475,81 @@ function applyData(data){
  current%=cards.length;
  document.body.classList.toggle('no-event',!festival());
 }
+// Boot restores the correct account and its catalogue before showing cards.
+ // Background refreshes are reconciled only when their visible data changes.
 let loadGeneration=0,initialLink=true,catalogChecked=false;
-async function loadCatalog(quiet=false){
+let startupHydrating=false,startupPainted=false,startupDirty=false,startupHomeDirty=false,lastCatalogSnapshot=null;
+const emptyCatalogue=()=>({items:{},prefs:null,hits:[],votes:[]});
+function catalogueFingerprint(data){
+ return JSON.stringify([data.items||{},data.prefs||null,data.hits||[],data.votes||[]]);
+}
+function applyCatalogSnapshot(data){
+ const next=catalogueFingerprint(data);
+ if(next===lastCatalogSnapshot)return false;
+ applyData(data);lastCatalogSnapshot=next;return true;
+}
+function deferStartupRender(home=false){
+ if(!startupHydrating)return false;
+ startupDirty=true;startupHomeDirty||=home;return true;
+}
+function loadScopedCatalogCache(){
+ if(localEdition)return;
+ try{const cached=local('_catalog',null);if(cached&&cached.items&&Array.isArray(cached.hits)&&Array.isArray(cached.votes))applyCatalogSnapshot(cached)}catch{}
+}
+function refreshCatalogView(rebuildHome=false){
+ const top=scrollY;
+ if(page==='home'&&rebuildHome||activeSet||location.hash.startsWith('#custom')){
+  navigate(location.hash.startsWith('#custom')?location.hash.slice(1):routeKey(),true);
+ }else drawList();
+ scrollTo(0,top);
+}
+function catalogDeepLink(final=false){
+ if(!initialLink)return;
+ const hash=location.hash,match=hash.match(/^#dorama-(\d+)$/);
+ if(!modal.open&&(hash==='#calendar'||/^#(viewer-|year-)/.test(hash)||match&&available(movie(+match[1])))){
+  deepLink();initialLink=false;
+ }else if(final||modal.open||!match)initialLink=false;
+}
+async function loadCatalog(quiet=false,bootRequest=false){
  if(localEdition){catalogChecked=true;return}
- const caller=account,version=++loadGeneration,recovered=!online&&!initialLink;
+ // Auth/profile callbacks during startup all converge on the final scoped read.
+ if(startupHydrating&&!bootRequest)return;
+ const caller=account,scope=localKey,device=identity,version=++loadGeneration,recovered=!online&&!initialLink;
+ const wasOnline=online,wasEditor=editor,wasChecked=catalogChecked;
+ const currentRequest=()=>caller===account&&scope===localKey&&device===identity&&loadGeneration===version;
+ let changed=false,heroChanged=false;
  try{
   const data=await rpc('load');
-  if(caller!==account||loadGeneration!==version)return;
+  if(!currentRequest())return;
   if(!data.person)throw Error();
   auth=data;editor=data.editor;online=true;catalogChecked=true;
   const {items,prefs,hits,votes}=data;
   persist('_catalog',{items,prefs,hits,votes:votes.map(v=>({...v,mine:0}))});
-  applyData(data);watchCatalog(true);
-  if(recovered){
+  const oldHero=typeof cards==='undefined'?'':JSON.stringify(cards);
+  changed=applyCatalogSnapshot(data);
+  heroChanged=changed&&oldHero!==(typeof cards==='undefined'?'':JSON.stringify(cards));
+  watchCatalog(true);
+  if(recovered&&!startupHydrating){
    retryPosters();
    const retry=modal.open&&modal.querySelector('[data-post-retry]');
    if(retry)retry.click();
   }
   if(ownerSite)fetch('/api/catalog').then(r=>r.json()).then(r=>oldDrafts=r.items||{}).catch(()=>{});
  }catch{
-  if(caller!==account||loadGeneration!==version)return;
+  if(!currentRequest())return;
   online=false;catalogChecked=true;watchCatalog(false);
   if(!quiet)message('Каталог работает на устройстве. Общие обсуждения пока недоступны.');
-  if(!account&&modal.open&&modal.querySelector('#reviews')&&!modal.querySelector('#feedback textarea')?.value){
+  if(!startupHydrating&&!account&&modal.open&&modal.querySelector('#reviews')&&!modal.querySelector('#feedback textarea')?.value){
    const currentFilm=movie(+modal.dataset.titleId);
    if(currentFilm){reviews(currentFilm);voteView(currentFilm)}
   }
   if(quiet&&recovered)return;
  }
- const top=scrollY;
- if(page==='home'||page==='profile'||activeSet||location.hash.startsWith('#custom'))navigate(location.hash.startsWith('#custom')?location.hash.slice(1):routeKey(),true);else drawList();
- scrollTo(0,top);
- if(initialLink&&!modal.open&&/^#(dorama-|viewer-|year-)/.test(location.hash))deepLink();
- initialLink=false;
+ const modeChanged=wasOnline!==online||wasEditor!==editor||wasChecked!==catalogChecked;
+ if(changed||modeChanged){
+  if(!deferStartupRender(heroChanged))refreshCatalogView(heroChanged);
+ }
+ if(!startupHydrating)catalogDeepLink(true);
 }
 function setIdentity(){
  identity=local('_identity',null)||Array.from(crypto.getRandomValues(new Uint8Array(32)),x=>x.toString(16).padStart(2,'0')).join('');
@@ -10515,23 +10557,49 @@ function setIdentity(){
  ticket=null;auth={};editor=false;
 }
 function boot(){
+ startupHydrating=true;startupPainted=false;startupDirty=false;startupHomeDirty=false;
  document.addEventListener('error',imageFallback,true);monitorArt();
  window.addEventListener('online',()=>{retryPosters();loadCatalog(true);if(account?.pending&&!account.conflict)flushProfile().catch(()=>{})});
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)retryPosters()});
  watchAppearance();setIdentity();
- const initial={items:{},prefs:null,hits:[],votes:[]};
+ const initial=emptyCatalogue();
  catalogChecked=localEdition;
- try{applyData(localEdition?initial:local('_catalog',initial))}catch{applyData(initial)}
+ try{applyCatalogSnapshot(localEdition?initial:local('_catalog',initial))}catch{applyCatalogSnapshot(initial)}
  saved=decode(JSON.stringify([...saved]));try{saved=decode(localStorage.getItem(localKey))}catch{}
  const winter=local('_winter_'+season(new Date()),{});for(const k of winter.earned||[])earned.add(k);
- loadDevicePerson();startProfile();updateViewer();navigate(typeof pairingCode!=='undefined'&&pairingCode?'profile':location.hash.slice(1)||'home',true);
- if(location.hash==='#calendar'||/^#dorama-[1-9]\d*$/.test(location.hash)&&available(movie(+location.hash.slice(8)))){deepLink();initialLink=false}
- loadCatalog();
- if(!fileEdition&&(!localEdition||vk||location.hostname==='regos24.github.io'))connectProfile().then(()=>{if(typeof handlePairAfterBoot==='function')handlePairAfterBoot()});
+ loadDevicePerson();startProfile();updateViewer();
+ const showInitial=()=>{
+  if(startupPainted)return;
+  startupPainted=true;
+  navigate(typeof pairingCode!=='undefined'&&pairingCode?'profile':location.hash.slice(1)||'home',true);
+  catalogDeepLink(false);
+  if(window.wikiOpened)window.wikiOpened();
+  else{document.getElementById('opening')?.remove();document.documentElement.classList.remove('opening')}
+  // If a slow server finishes later, only changes after this paint require reconciliation.
+  startupDirty=false;startupHomeDirty=false;
+ };
  if(!vk) $('footer').insertAdjacentHTML('beforeend','<a href="https://vk.ru/app54996619">Открыть в ВК</a>');
  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&(!modal.open||!online))loadCatalog(true)});
+ // Bound the splash: an offline or slow network must never stop the site opening.
+ let remembered=false;try{remembered=!!localStorage.getItem(rememberKey())}catch{}
+ const hasSession=!!(vk||typeof socialSession==='function'&&socialSession()||remembered);
+ const deadline=setTimeout(showInitial,hasSession?2800:1800);
+ if(fileEdition||localEdition&&!hasSession)showInitial();
+ (async()=>{
+  try{
+   if(!fileEdition&&(!localEdition||vk||location.hostname==='regos24.github.io'))await connectProfile();
+   await loadCatalog(false,true);
+  }catch(error){console.warn('Wiki Dorama: startup sync',error?.name||'Error')}
+  finally{
+   clearTimeout(deadline);
+   startupHydrating=false;
+   if(!startupPainted)showInitial();
+   else if(startupDirty)refreshCatalogView(startupHomeDirty);
+   catalogDeepLink(true);
+   if(typeof handlePairAfterBoot==='function')handlePairAfterBoot();
+  }
+ })();
 }
-
 
 </script>
 <script>
@@ -10749,16 +10817,57 @@ function bindListLoader(area,items){
   }catch{listObserver=null}
  }
 }
+// Keep already decoded covers when a background catalogue refresh changes
+// nearby metadata. A changed manual or versioned source still gets a new image.
+const listMarkupSnapshots=new WeakMap();
+function replaceListMarkup(area,markup){
+ if(listMarkupSnapshots.get(area)===markup&&area.childNodes.length)return false;
+ listMarkupSnapshots.set(area,markup);
+ const template=document.createElement('template');template.innerHTML=markup;
+ const selector='img[data-poster-id]:not(.albumPhoto)';
+ const absolute=value=>{try{return new URL(value,document.baseURI).href}catch{return String(value||'')}};
+ const ident=el=>el.dataset.posterId+'|'+[...el.classList].filter(x=>x!=='ready').join(' ');
+ const images=new Map();
+ for(const el of area.querySelectorAll(selector)){
+  if(el.dataset.posterFailed||el.src.startsWith('data:')&&!(el.complete&&el.naturalWidth))continue;
+  const key=ident(el);
+  if(!images.has(key))images.set(key,[]);
+  images.get(key).push(el);
+ }
+ const rails=new Map();
+ const railKey=el=>el.closest('section')?.querySelector('h2')?.textContent?.trim()||'';
+ for(const el of area.querySelectorAll('.shelfRail .rail')){
+  const key=railKey(el);if(key)rails.set(key,el.scrollLeft);
+ }
+ for(const fresh of template.content.querySelectorAll(selector)){
+  const desired=absolute(fresh.getAttribute('src'));
+  fresh.dataset.renderSrc=desired;
+  const pool=images.get(ident(fresh));
+  if(!pool)continue;
+  const ix=pool.findIndex(el=>absolute(el.getAttribute('src'))===desired||
+    el.dataset.renderSrc===desired&&el.complete&&el.naturalWidth>0);
+  if(ix<0)continue;
+  const old=pool.splice(ix,1)[0];
+  old.dataset.renderSrc=desired;
+  if(fresh.hasAttribute('alt'))old.alt=fresh.alt;
+  fresh.replaceWith(old);
+ }
+ area.replaceChildren(template.content);
+ for(const el of area.querySelectorAll('.shelfRail .rail')){
+  const offset=rails.get(railKey(el));if(offset)el.scrollLeft=offset;
+ }
+ return true;
+}
 function drawList(){
  if(typeof clearPreview==='function')clearPreview();
  resetListLoader();
  const area=$('#list');
  if(!area)return;
  if(page==='home'){
-  area.innerHTML=homeRows();
- }else if(page==="profile"){area.innerHTML=profileView();
+  replaceListMarkup(area,homeRows());
+ }else if(page==="profile"){replaceListMarkup(area,profileView());
  }else if(page==='collections'&&!activeSet){
-  area.innerHTML=clubStrip()+personalSets()+collectionsOverview();
+  replaceListMarkup(area,clubStrip()+personalSets()+collectionsOverview());
  }else{
   const f=searchState(),items=filterTitles(f,sourceTitles(),saved),labels=badges(f);
   if($('.airTabs'))$('.airTabs').innerHTML=airTabs();
@@ -10769,10 +10878,11 @@ function drawList(){
   const guideOnly=page==='catalog'&&!activeSet&&!items.length&&['live','soon'].includes(f.air)&&!f.q&&labels.length===1;
   const stamp=JSON.stringify([routeKey(),f]);
   if(stamp!==listQuery){listSize=listBatch;listQuery=stamp}
-  area.innerHTML=items.length?(items.approx?'<p class="hint">Точного совпадения нет. Похожие названия и имена</p>':'')+posters(items.slice(0,listSize))+(items.length>listSize?'<div class="catalogPagination"><p class="hint" id="listProgress" role="status">Показано '+listSize+' из '+items.length+'</p><button class="secondary more" id="more">Загрузить ещё · '+(items.length-listSize)+'</button></div>':''):`<div class="empty">${icon(empty?'heart':'search')}<h2>${empty?'Пока нет избранных дорам':'Ничего не нашлось'}</h2><p>${empty?'Нажми на сердечко на обложке, чтобы сохранить дораму.':'Попробуй другое название или убери часть фильтров.'}</p><button class="primary" ${empty?'data-nav="catalog"':'data-reset'}>${empty?'В каталог':'Сбросить фильтры'}</button></div>`;
-  if(f.air==='done')area.insertAdjacentHTML('afterbegin','<p class="airHint">Если редактор не указал статус, учитываем число серий и год выпуска. Статус может быть неточным.</p>');
-  if(guideOnly)area.innerHTML='<p class="hint">В каталоге пока нет подтверждённых дат для этого раздела.</p>';
-  if(['live','soon'].includes(f.air)&&!f.q&&page==='catalog'&&!activeSet&&labels.length===1)area.insertAdjacentHTML('beforeend',broadcasts(f.air));
+  let markup=items.length?(items.approx?'<p class="hint">Точного совпадения нет. Похожие названия и имена</p>':'')+posters(items.slice(0,listSize))+(items.length>listSize?'<div class="catalogPagination"><p class="hint" id="listProgress" role="status">Показано '+listSize+' из '+items.length+'</p><button class="secondary more" id="more">Загрузить ещё · '+(items.length-listSize)+'</button></div>':''):`<div class="empty">${icon(empty?'heart':'search')}<h2>${empty?'Пока нет избранных дорам':'Ничего не нашлось'}</h2><p>${empty?'Нажми на сердечко на обложке, чтобы сохранить дораму.':'Попробуй другое название или убери часть фильтров.'}</p><button class="primary" ${empty?'data-nav="catalog"':'data-reset'}>${empty?'В каталог':'Сбросить фильтры'}</button></div>`;
+  if(f.air==='done')markup='<p class="airHint">Если редактор не указал статус, учитываем число серий и год выпуска. Статус может быть неточным.</p>'+markup;
+  if(guideOnly)markup='<p class="hint">В каталоге пока нет подтверждённых дат для этого раздела.</p>';
+  if(['live','soon'].includes(f.air)&&!f.q&&page==='catalog'&&!activeSet&&labels.length===1)markup+=broadcasts(f.air);
+  replaceListMarkup(area,markup);
   bindListLoader(area,items);
  }
  refreshHearts();
@@ -12591,7 +12701,7 @@ const rememberKey=()=>localKey+'_access';
 function updateViewer(){
  viewer={first_name:account||connection()||devicePerson?profileName():'',photo_100:photoUrl()};
  paintMember();
- if(page==='profile')drawList();
+ if(page==='profile'&&!(typeof deferStartupRender==='function'&&deferStartupRender()))drawList();
 }
 function snapshotProfile(name,portrait){
  return {name,portrait,me,likes:[...saved],privateData:{notes:local('_notes',{}),ratings:local('_privateRatings',{})},holiday:{year:season(new Date()),snow,paused,earned:[...earned]}};
@@ -12639,8 +12749,11 @@ function installProfile(acc,data,version){
   snow=data.holiday.snow;paused=data.holiday.paused;
   for(const k of data.holiday.earned)earned.add(k);
  }
- tabState=1;restoreFrames();applyLook();resetDay();updateViewer();refreshHearts();loadCatalog(true);
- if(page!=='profile')drawList();
+ tabState=1;restoreFrames();applyLook();resetDay();updateViewer();refreshHearts();
+ if(!(typeof deferStartupRender==='function'&&deferStartupRender(true))){
+  loadCatalog(true);
+  if(page!=='profile')drawList();
+ }
  if(typeof refreshTracking==='function')refreshTracking().catch(()=>{});
 }
 async function reloadProfile(acc){
@@ -13746,6 +13859,10 @@ function switchStorage(scope){
  snow=state.snow??!motion.matches;paused=state.paused??motion.matches;
  for(const k of state.earned||[])earned.add(k);
  setIdentity();loadDevicePerson();startProfile();updateViewer();
+ if(typeof deferStartupRender==='function'&&deferStartupRender(true)){
+  if(typeof loadScopedCatalogCache==='function')loadScopedCatalogCache();
+  refreshHearts();return;
+ }
  if(page==='home')navigate('home',true);else if(page!=='profile')drawList();
  refreshHearts();loadCatalog(true);
 }
@@ -14393,7 +14510,7 @@ async function loadSaved(){
  const r=await vk.send('VKWebAppStorageGet',{keys:[key]});
  const raw=r.keys.find(k=>k.key===key)?.value;
  if(vkViewer&&scope===localKey&&!dirty && !account && raw){
- saved=decode(raw);cache();drawList();refreshHearts();
+ saved=decode(raw);cache();if(!(typeof deferStartupRender==='function'&&deferStartupRender()))drawList();refreshHearts();
  }
  }catch{}
 }
@@ -14501,10 +14618,6 @@ if(typeof expansionTitleCount==='undefined'||dramas.length<1894+expansionTitleCo
 }else{
  document.querySelectorAll('link[rel="stylesheet"]').forEach(link=>link.media='all');
  boot();
- if(main.children.length){
-  if(window.wikiOpened)window.wikiOpened();
-  else{document.getElementById('opening')?.remove();document.documentElement.classList.remove('opening')}
- }
 }
 const goUp=$('#up');
 window.addEventListener('scroll',()=>goUp.hidden=window.scrollY<650,{passive:true});

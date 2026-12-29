@@ -212,16 +212,57 @@ function bindListLoader(area,items){
   }catch{listObserver=null}
  }
 }
+// Keep already decoded covers when a background catalogue refresh changes
+// nearby metadata. A changed manual or versioned source still gets a new image.
+const listMarkupSnapshots=new WeakMap();
+function replaceListMarkup(area,markup){
+ if(listMarkupSnapshots.get(area)===markup&&area.childNodes.length)return false;
+ listMarkupSnapshots.set(area,markup);
+ const template=document.createElement('template');template.innerHTML=markup;
+ const selector='img[data-poster-id]:not(.albumPhoto)';
+ const absolute=value=>{try{return new URL(value,document.baseURI).href}catch{return String(value||'')}};
+ const ident=el=>el.dataset.posterId+'|'+[...el.classList].filter(x=>x!=='ready').join(' ');
+ const images=new Map();
+ for(const el of area.querySelectorAll(selector)){
+  if(el.dataset.posterFailed||el.src.startsWith('data:')&&!(el.complete&&el.naturalWidth))continue;
+  const key=ident(el);
+  if(!images.has(key))images.set(key,[]);
+  images.get(key).push(el);
+ }
+ const rails=new Map();
+ const railKey=el=>el.closest('section')?.querySelector('h2')?.textContent?.trim()||'';
+ for(const el of area.querySelectorAll('.shelfRail .rail')){
+  const key=railKey(el);if(key)rails.set(key,el.scrollLeft);
+ }
+ for(const fresh of template.content.querySelectorAll(selector)){
+  const desired=absolute(fresh.getAttribute('src'));
+  fresh.dataset.renderSrc=desired;
+  const pool=images.get(ident(fresh));
+  if(!pool)continue;
+  const ix=pool.findIndex(el=>absolute(el.getAttribute('src'))===desired||
+    el.dataset.renderSrc===desired&&el.complete&&el.naturalWidth>0);
+  if(ix<0)continue;
+  const old=pool.splice(ix,1)[0];
+  old.dataset.renderSrc=desired;
+  if(fresh.hasAttribute('alt'))old.alt=fresh.alt;
+  fresh.replaceWith(old);
+ }
+ area.replaceChildren(template.content);
+ for(const el of area.querySelectorAll('.shelfRail .rail')){
+  const offset=rails.get(railKey(el));if(offset)el.scrollLeft=offset;
+ }
+ return true;
+}
 function drawList(){
  if(typeof clearPreview==='function')clearPreview();
  resetListLoader();
  const area=$('#list');
  if(!area)return;
  if(page==='home'){
-  area.innerHTML=homeRows();
- }else if(page==="profile"){area.innerHTML=profileView();
+  replaceListMarkup(area,homeRows());
+ }else if(page==="profile"){replaceListMarkup(area,profileView());
  }else if(page==='collections'&&!activeSet){
-  area.innerHTML=clubStrip()+personalSets()+collectionsOverview();
+  replaceListMarkup(area,clubStrip()+personalSets()+collectionsOverview());
  }else{
   const f=searchState(),items=filterTitles(f,sourceTitles(),saved),labels=badges(f);
   if($('.airTabs'))$('.airTabs').innerHTML=airTabs();
@@ -232,10 +273,11 @@ function drawList(){
   const guideOnly=page==='catalog'&&!activeSet&&!items.length&&['live','soon'].includes(f.air)&&!f.q&&labels.length===1;
   const stamp=JSON.stringify([routeKey(),f]);
   if(stamp!==listQuery){listSize=listBatch;listQuery=stamp}
-  area.innerHTML=items.length?(items.approx?'<p class="hint">Точного совпадения нет. Похожие названия и имена</p>':'')+posters(items.slice(0,listSize))+(items.length>listSize?'<div class="catalogPagination"><p class="hint" id="listProgress" role="status">Показано '+listSize+' из '+items.length+'</p><button class="secondary more" id="more">Загрузить ещё · '+(items.length-listSize)+'</button></div>':''):`<div class="empty">${icon(empty?'heart':'search')}<h2>${empty?'Пока нет избранных дорам':'Ничего не нашлось'}</h2><p>${empty?'Нажми на сердечко на обложке, чтобы сохранить дораму.':'Попробуй другое название или убери часть фильтров.'}</p><button class="primary" ${empty?'data-nav="catalog"':'data-reset'}>${empty?'В каталог':'Сбросить фильтры'}</button></div>`;
-  if(f.air==='done')area.insertAdjacentHTML('afterbegin','<p class="airHint">Если редактор не указал статус, учитываем число серий и год выпуска. Статус может быть неточным.</p>');
-  if(guideOnly)area.innerHTML='<p class="hint">В каталоге пока нет подтверждённых дат для этого раздела.</p>';
-  if(['live','soon'].includes(f.air)&&!f.q&&page==='catalog'&&!activeSet&&labels.length===1)area.insertAdjacentHTML('beforeend',broadcasts(f.air));
+  let markup=items.length?(items.approx?'<p class="hint">Точного совпадения нет. Похожие названия и имена</p>':'')+posters(items.slice(0,listSize))+(items.length>listSize?'<div class="catalogPagination"><p class="hint" id="listProgress" role="status">Показано '+listSize+' из '+items.length+'</p><button class="secondary more" id="more">Загрузить ещё · '+(items.length-listSize)+'</button></div>':''):`<div class="empty">${icon(empty?'heart':'search')}<h2>${empty?'Пока нет избранных дорам':'Ничего не нашлось'}</h2><p>${empty?'Нажми на сердечко на обложке, чтобы сохранить дораму.':'Попробуй другое название или убери часть фильтров.'}</p><button class="primary" ${empty?'data-nav="catalog"':'data-reset'}>${empty?'В каталог':'Сбросить фильтры'}</button></div>`;
+  if(f.air==='done')markup='<p class="airHint">Если редактор не указал статус, учитываем число серий и год выпуска. Статус может быть неточным.</p>'+markup;
+  if(guideOnly)markup='<p class="hint">В каталоге пока нет подтверждённых дат для этого раздела.</p>';
+  if(['live','soon'].includes(f.air)&&!f.q&&page==='catalog'&&!activeSet&&labels.length===1)markup+=broadcasts(f.air);
+  replaceListMarkup(area,markup);
   bindListLoader(area,items);
  }
  refreshHearts();

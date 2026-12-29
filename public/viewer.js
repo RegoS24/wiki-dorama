@@ -39,6 +39,10 @@ function switchStorage(scope){
  snow=state.snow??!motion.matches;paused=state.paused??motion.matches;
  for(const k of state.earned||[])earned.add(k);
  setIdentity();loadDevicePerson();startProfile();updateViewer();
+ if(typeof deferStartupRender==='function'&&deferStartupRender(true)){
+  if(typeof loadScopedCatalogCache==='function')loadScopedCatalogCache();
+  refreshHearts();return;
+ }
  if(page==='home')navigate('home',true);else if(page!=='profile')drawList();
  refreshHearts();loadCatalog(true);
 }

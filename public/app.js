@@ -64,7 +64,7 @@ async function loadSaved(){
  const r=await vk.send('VKWebAppStorageGet',{keys:[key]});
  const raw=r.keys.find(k=>k.key===key)?.value;
  if(vkViewer&&scope===localKey&&!dirty && !account && raw){
- saved=decode(raw);cache();drawList();refreshHearts();
+ saved=decode(raw);cache();if(!(typeof deferStartupRender==='function'&&deferStartupRender()))drawList();refreshHearts();
  }
  }catch{}
 }
@@ -172,10 +172,6 @@ if(typeof expansionTitleCount==='undefined'||dramas.length<1894+expansionTitleCo
 }else{
  document.querySelectorAll('link[rel="stylesheet"]').forEach(link=>link.media='all');
  boot();
- if(main.children.length){
-  if(window.wikiOpened)window.wikiOpened();
-  else{document.getElementById('opening')?.remove();document.documentElement.classList.remove('opening')}
- }
 }
 const goUp=$('#up');
 window.addEventListener('scroll',()=>goUp.hidden=window.scrollY<650,{passive:true});
