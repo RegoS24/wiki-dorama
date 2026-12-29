@@ -1917,6 +1917,12 @@ html[data-theme] .frameUnifiedGrid .frameUnifiedCard,html[data-theme] .frameUnif
 .frameChoiceSection[data-frame-group="gold"] .baseFrameTitle{color:var(--gold)}
 @media(max-width:480px){html[data-theme] .frameChoiceSection .frameUnifiedChoices{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
+/* Portrait and frame galleries share the same card surface, geometry and hover. */
+.avatarCollectCard[data-try-avatar="14"]{--glow:#159A7033}
+.avatarCollectCard[data-try-avatar="15"]{--glow:#C73C4A2C}
+.avatarCollectCard[data-try-avatar="16"]{--glow:#6979E32B}
+.avatarCollectCard[data-try-avatar="17"]{--glow:#B089C52B}
+
 /* Wiki Dorama: personal dashboard, scoped away from the global/VK navigation. */
 html[data-theme] .profileDashboard{display:grid;gap:18px;margin:12px 0 32px;min-width:0}
 .profileDashboard *{min-width:0}
@@ -11800,7 +11806,7 @@ function portraitStatus(a){
 }
 function avatarGallery(){
  const tiers=[['base','Базовая коллекция','Четыре истории из повседневных дорам. Доступны сразу.'],['quest','Коллекция за задания','Получай редкие портреты за активность на сайте.'],['gold','Премиум-коллекция GOLD','Живые блики на кристаллах, украшениях и одежде.']];
- return '<div class="avatarCollectionHead"><div><h2>Коллекция аватарок</h2><p>12 новых образов · '+avatarCollection.filter(a=>portraitAvailable(a.id)).length+' / 12 открыто</p></div><button class="link" data-avatar-menu>Примерить ›</button></div>'+tiers.map(([tier,title,desc])=>'<section class="avatarTier" data-avatar-tier="'+tier+'"><div class="avatarTierHead"><div><h3>'+title+'</h3><p>'+desc+'</p></div>'+(tier==='gold'?avatarTierBadge():'')+'</div><div class="avatarCollectionGrid">'+avatarCollection.filter(a=>a.tier===tier).map(a=>'<button class="avatarCollectCard" data-try-avatar="'+a.id+'" aria-haspopup="dialog" aria-pressed="'+(chosenPortrait()===a.id)+'">'+(a.tier==='gold'?avatarTierBadge():'')+avatarPreview(a.id)+'<b>'+a.name+'</b><small>'+ (a.task||'Без задания')+'</small>'+portraitStatus(a)+'</button>').join('')+'</div></section>').join('');
+ return '<div class="avatarCollectionHead"><div><h2>Коллекция аватарок</h2><p>12 новых образов · '+avatarCollection.filter(a=>portraitAvailable(a.id)).length+' / 12 открыто</p></div><button class="link" data-avatar-menu>Примерить ›</button></div>'+tiers.map(([tier,title,desc])=>'<section class="avatarTier" data-avatar-tier="'+tier+'"><div class="avatarTierHead"><div><h3>'+title+'</h3><p>'+desc+'</p></div>'+(tier==='gold'?avatarTierBadge():'')+'</div><div class="avatarCollectionGrid frameUnifiedGrid">'+avatarCollection.filter(a=>a.tier===tier).map(a=>'<button class="avatarCollectCard frameCard frameUnifiedCard" data-frame-tier="'+a.tier+'" data-try-avatar="'+a.id+'" aria-haspopup="dialog" aria-pressed="'+(chosenPortrait()===a.id)+'"><span class="frameUnifiedTier">'+({base:'БАЗОВАЯ',quest:'ЗА ЗАДАНИЕ',gold:'✦ GOLD'}[a.tier])+'</span><span class="frameUnifiedArt">'+avatarPreview(a.id)+'</span><b>'+a.name+'</b><span class="frameTask">'+(a.task||'Доступна всем')+'</span>'+portraitStatus(a)+'</button>').join('')+'</div></section>').join('');
 }
 function avatarDialog(id){
  const a=avatarDefinition(id);if(!a)return;

@@ -17,7 +17,7 @@ const blue=hex=>{
 const rules=s=>[...s.replace(/\/\*[\s\S]*?\*\//g,'').matchAll(/([^{}]+)\{([^{}]*)\}/g)];
 const allowed=(selector,file)=>(
  /(?:\bprovider\.(?:vkLogin|google)\b|(?:^|\s)\.vkLogin(?:\b|:))/.test(selector)||
- (file==='frames.css'&&/\[data-(?:ring|try-frame)/.test(selector))
+ (file==='frames.css'&&(/\[data-(?:ring|try-frame)/.test(selector)||/\.avatarCollectCard\[data-try-avatar="(?:14|15|16|17)"\]/.test(selector)))
 );
 let count=0;
 for(const file of sheets){

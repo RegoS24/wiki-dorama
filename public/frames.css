@@ -213,3 +213,9 @@ html[data-theme] .frameUnifiedGrid .frameUnifiedCard,html[data-theme] .frameUnif
 .frameCollectionTier .frameUnifiedGrid{margin-top:12px}
 .frameChoiceSection[data-frame-group="gold"] .baseFrameTitle{color:var(--gold)}
 @media(max-width:480px){html[data-theme] .frameChoiceSection .frameUnifiedChoices{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Portrait and frame galleries share the same card surface, geometry and hover. */
+.avatarCollectCard[data-try-avatar="14"]{--glow:#159A7033}
+.avatarCollectCard[data-try-avatar="15"]{--glow:#C73C4A2C}
+.avatarCollectCard[data-try-avatar="16"]{--glow:#6979E32B}
+.avatarCollectCard[data-try-avatar="17"]{--glow:#B089C52B}
