@@ -52,7 +52,9 @@ function wearFrame(id){
 }
 function framedAvatar(content,id=wornFrame()){
  const ring=Number.isInteger(id)&&avatarFrames[id]?id:0;
- return `<i class="framedAvatar" data-ring="${ring}"${avatarFrames[ring].premium?' data-premium':''}>${content}</i>`;
+ // Effects live outside the photo and do not intercept avatar clicks.
+ const premium=avatarFrames[ring].premium,glints=premium?'<span class="premiumSparkles" aria-hidden="true"><i></i><i></i><i></i></span>':'';
+ return `<i class="framedAvatar" data-ring="${ring}"${premium?' data-premium':''}>${content}${glints}</i>`;
 }
 function framePreview(id){
  const src=signedIn()?photoUrl():portraits[foxIndex()];
