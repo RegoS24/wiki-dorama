@@ -321,3 +321,39 @@ html[data-theme] .identityHero .profileSync{color:var(--media-muted);text-shadow
 @media(max-width:550px){.trackCard{display:grid;grid-template-columns:42px 1fr}.trackToggle{grid-column:1/-1;width:100%}.trackChannels .trackEmblem{width:34px;height:34px}.trackState{max-width:105px}.trackInboxSection{padding:12px}.trackFollow>.secondary{padding:8px;font-size:.74rem}}
 @media(max-width:450px){html[data-theme] body>header{gap:5px}.trackBell{width:36px!important;flex-basis:36px}.trackBell svg{width:19px;height:19px}}
 @media(max-width:370px){html[data-theme] body>header .brand span{display:none}.trackBell{width:34px!important;flex-basis:34px}}
+
+
+/* Collections: freshly added titles, editorial shelves and clearly grouped themes. */
+.collectionFeature{display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:20px;position:relative;overflow:hidden;padding:clamp(22px,4vw,48px);border:1px solid var(--stroke);border-radius:24px;background:linear-gradient(115deg,var(--wash),var(--panel));margin:18px 0 30px}
+.collectionFeature>div:first-child{position:relative;z-index:1;min-width:0}
+.collectionEyebrow{font-size:.72rem;letter-spacing:.1em;font-weight:850;color:var(--gold)}
+.collectionFeature h2{font-size:clamp(2rem,4vw,3.8rem);line-height:1.02;letter-spacing:-.04em;margin:10px 0;color:var(--ink)}
+.collectionFeature p{font-size:1rem;color:var(--muted);max-width:45ch;line-height:1.5;margin:10px 0 18px}
+.collectionArt{display:flex;align-items:center;justify-content:center;min-height:180px;isolation:isolate}
+.collectionArt img{width:37%;max-width:152px;aspect-ratio:3/4;object-fit:cover;border-radius:12px;border:2px solid var(--panel);box-shadow:0 12px 28px var(--shadow)}
+.collectionArt img:first-child{transform:translateX(14%) rotate(-12deg);z-index:1}
+.collectionArt img:nth-child(2){transform:translateY(-8%);z-index:2}
+.collectionArt img:last-child{transform:translateX(-14%) rotate(12deg);z-index:1}
+.collectionGroup{margin:28px 0}
+.collectionHeading{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:15px}
+.collectionHeading h2{margin:0;color:var(--ink);font-size:clamp(1.45rem,2.4vw,2.1rem);letter-spacing:-.025em}
+.collectionHeading p{margin:5px 0 0;color:var(--muted);font-size:.88rem}
+.collectionHeading>small{color:var(--muted);font-size:.78rem;white-space:nowrap}
+@media(max-width:640px){.collectionFeature{grid-template-columns:1fr;padding:20px;gap:5px}.collectionArt{min-height:120px;max-height:160px}.collectionArt img{max-width:96px}.collectionFeature h2{font-size:2.1rem}.collectionHeading{align-items:flex-start}.collectionHeading>small{display:none}}
+/* Fit the added notification bell without clipping the profile at intermediate widths. */
+@media(min-width:691px){
+ html[data-theme] body>header{gap:clamp(7px,.8vw,15px)}
+ html[data-theme] body>header nav{gap:clamp(8px,1vw,18px);margin-left:auto}
+ html[data-theme] body>header .search{margin-left:auto;width:clamp(100px,9vw,155px)}
+}
+@media(min-width:691px) and (max-width:1230px){
+ html[data-theme] body>header .search{width:38px;padding:0;justify-content:center}
+ html[data-theme] body>header .search span{display:none}
+ html[data-theme] body>header #member.hasMember{padding:3px}
+ html[data-theme] body>header #member.hasMember>span:not(.avatarFrame){display:none}
+}
+@media(min-width:691px) and (max-width:850px){
+ html[data-theme] body>header .brand span{display:none}
+ html[data-theme] body>header nav button{font-size:.77rem}
+ html[data-theme] body>header nav{gap:8px}
+}

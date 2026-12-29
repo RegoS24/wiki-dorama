@@ -1,5 +1,5 @@
 'use strict';
-const collections=[
+const collectionSeeds=[
  ['winter','Первый снег','Снежные улицы, книжные лавки и тёплые встречи',[1,6,50,5,11,7,2,130,61,86,129,148],'#3A6860'],
  ['magic','Миры фэнтези','Магия, древние кланы и путешествия между мирами',[42,9,3,43,15,39,1,30,61,62,66,68,71,72,73,74,75,111,112,113,114,136],'#654D43'],
  ['twists','До последней улики','Детективы, в которых у каждого есть секрет',[33,35,12,34,60,36,17,18,64,65,67,81,91,92,100,134,135,138,139,140,146,147,148,150,159],'#28594F'],
@@ -19,7 +19,77 @@ const collections=[
  ["city", "Большие амбиции", "Карьера, конкуренция и цена успеха в большом городе", [133, 106, 160, 81, 86, 87, 100, 104, 105, 107, 115, 125, 158, 159, 52, 10], "#67564A"],
  ["music", "Музыка между нами", "Классика, рок-группы и первые концерты", [142, 144, 151, 82, 90, 104, 122, 23], "#3D6356"]
 ].map(([key,title,desc,ids,color])=>({key,title,desc,ids,color}));
-const newTitles={key:'new100',title:'100 новых дорам',desc:'Южная Корея, Китай, Япония, Таиланд и Тайвань',ids:additions.map(row=>row[0])};
+// Collections are rebuilt from the complete catalogue, including editor additions.
+// Keep stable route keys and the original editorial picks, then append relevant discoveries.
+const collectionGenre=(d,...tags)=>tags.some(g=>String(d.genre||'').split(', ').includes(g));
+const collectionWords=(d,re)=>re.test([d.title,d.original,d.alias,d.plot].filter(Boolean).join(' '));
+const collectionRules={
+ winter:d=>collectionWords(d,/зим[ауыоен]|снег|снежн|мороз|рождеств|новогод|winter|snow|christmas/i),
+ magic:d=>collectionGenre(d,'Фэнтези','Уся','Фантастика'),
+ twists:d=>collectionGenre(d,'Детектив','Криминал'),
+ summer:d=>collectionWords(d,/\bлето\b|летни[йее]|каникул|пляж|морско|побережь|summer|beach|seaside/i),
+ romcom:d=>collectionGenre(d,'Романтика')&&(collectionGenre(d,'Бизнес')||collectionWords(d,/офис|начальник|сотрудниц|служебн|компани|office/i)),
+ time:d=>collectionWords(d,/путешеств\S* во времени|прошлое и будущ|переносит\S* в прошл|возвращает\S* в прошл|попадает в прошл|временн\S* петл|time travel|time loop/i),
+ danger:d=>collectionGenre(d,'Триллер','Боевик')&&collectionWords(d,/выжива|выжить|смертельн\S* игр|апокалипсис|зомби|surviv|death game/i),
+ family:d=>collectionGenre(d,'Семейная','Семейный','Повседневность'),
+ school:d=>collectionGenre(d,'Молодёжный')||collectionWords(d,/школьниц|школьник|старшекласс|однокласс|школьны|студенческ|университет/i),
+ history:d=>collectionGenre(d,'Исторический')&&collectionWords(d,/дворец|дворц|император|король|королев|престол|династи|дворян|royal|palace/i),
+ revenge:d=>collectionGenre(d,'Месть')||collectionWords(d,/отомстить|месть|мстит|возмезд|revenge/i),
+ tears:d=>collectionGenre(d,'Мелодрама'),
+ medicine:d=>collectionGenre(d,'Медицина'),
+ arena:d=>collectionGenre(d,'Спорт'),
+ action:d=>collectionGenre(d,'Боевик','Боевые искусства'),
+ dark:d=>collectionGenre(d,'Ужасы','Мистика'),
+ city:d=>collectionGenre(d,'Бизнес','Политика'),
+ music:d=>collectionGenre(d,'Музыка'),
+};
+const additionalCollections=[
+ ['freshyear','Новинки года','Свежие премьеры по году выпуска','recent','#406353',d=>d.year===new Date().getFullYear(),60],
+ ['ongoing','Сейчас в эфире','Онгоинги с новыми сериями','recent','#4D6653',d=>d.air==='live',60],
+ ['shortwatch','За один вечер','Мини-дорамы от одной до восьми серий','recent','#6B5543',d=>d.count>0&&d.count<=8,48],
+ ['longwatch','Большой марафон','Сериалы от 40 серий для долгих вечеров','recent','#735844',d=>d.count>=40,48],
+ ['classics','Золотая классика','Дорамы, вышедшие до 2011 года','recent','#706246',d=>d.year<=2010,48],
+ ['korean','Сеульские истории','Дорамы из Южной Кореи','country','#3F6658',d=>d.country==='Южная Корея',60],
+ ['chinese','Китайские истории','Дорамы из Китая','country','#85533F',d=>d.country==='Китай',60],
+ ['japanese','Японские истории','Дорамы из Японии','country','#5A6D57',d=>d.country==='Япония',60],
+ ['thai','Тайские истории','Дорамы из Таиланда','country','#6B6047',d=>d.country==='Таиланд',60],
+ ['taiwan','Тайваньские истории','Дорамы из Тайваня','country','#3A685B',d=>d.country==='Тайвань',60],
+ ['wuxia','Легенды уся','Боевые искусства, кланы и приключения','genre','#69543E',d=>collectionGenre(d,'Уся'),48],
+ ['courtroom','В зале суда','Адвокаты, законы и сложные дела','genre','#31594B',d=>collectionGenre(d,'Право','Юридический'),48],
+ ['foodie','Вкусные истории','Кулинария, рестораны и любимые блюда','genre','#7A573A',d=>collectionGenre(d,'Кулинария'),48],
+ ['comedy','Побольше улыбок','Комедии для хорошего настроения','genre','#7D5B42',d=>collectionGenre(d,'Комедия')&&!collectionGenre(d,'Ужасы','Триллер'),48],
+ ['calm','Тихий вечер','Повседневные истории без тяжёлого триллера','genre','#3F6553',d=>collectionGenre(d,'Повседневность')&&!collectionGenre(d,'Ужасы','Триллер'),48],
+ ['adventure','Навстречу приключениям','Путешествия и неожиданные открытия','genre','#53664B',d=>collectionGenre(d,'Приключения'),48],
+ ['scifi','За гранью реальности','Научная фантастика и необычные миры','genre','#37584C',d=>collectionGenre(d,'Фантастика'),48],
+ ['investigate','Психологические истории','Дорамы о мотивах, выборе и внутренних конфликтах','genre','#63564B',d=>collectionGenre(d,'Психология'),48],
+];
+function latestCollectionIds(pool,limit=100){return pool.filter(d=>d&&!d.hidden&&Number.isSafeInteger(d.id)).sort((a,b)=>b.id-a.id).slice(0,limit).map(d=>d.id)}
+function buildCollectionIndex(pool){
+ const valid=pool.filter(d=>d&&!d.hidden&&Number.isSafeInteger(d.id)),byId=new Map(valid.map(d=>[d.id,d]));
+ // ID order records when a card was added. Mix recent imports with already-curated favourites.
+ const recent=[...valid].sort((a,b)=>b.id-a.id);
+ const fresh=collectionSeeds.map(s=>{
+  const seed=s.ids.filter(id=>byId.has(id)),seedSet=new Set(seed),matches=recent.filter(d=>!seedSet.has(d.id)&&collectionRules[s.key]?.(d)).slice(0,30).map(d=>d.id);
+  return {...s,group:'editorial',ids:[...matches.slice(0,6),...seed,...matches.slice(6)]};
+ }).filter(c=>c.ids.length);
+ const extra=additionalCollections.map(([key,title,desc,group,color,match,limit])=>({key,title,desc,group,color,ids:recent.filter(match).slice(0,limit).map(d=>d.id)})).filter(c=>c.ids.length);
+ const all=[...fresh,...extra],used=new Set(latestCollectionIds(pool,3));
+ // Keep the three-cover previews diverse across shelves, without changing membership.
+ for(const c of all){const candidates=c.ids.filter(id=>!used.has(id));c.coverIds=[...candidates,...c.ids.filter(id=>!candidates.includes(id))].slice(0,3);c.coverIds.forEach(id=>used.add(id))}
+ return all;
+}
+const collections=buildCollectionIndex(dramas);
+const newTitles={key:'new100',title:'100 новых дорам',desc:'Последние 100 карточек, добавленных в каталог. Не только недавние премьеры: здесь и новые для нас классические сериалы.',color:'#456858',group:'recent',ids:latestCollectionIds(dramas)};
+function refreshRecentCollection(pool){newTitles.ids=latestCollectionIds(pool);newTitles.title=newTitles.ids.length+' новых дорам';}
+function collectionsOverview(){
+ const groups=[['recent','Свежие и по формату','Новинки, короткие и длинные истории'],['genre','По настроению и жанру','Подборки для разных вечеров'],['country','Путешествие по Азии','Выбирай страну и открывай её истории'],['editorial','Любимые подборки','Знакомые подборки с новыми дорамами']];
+ const list=collections;
+ const group=(key,title,desc)=>{const entries=list.filter(c=>c.group===key);return entries.length?'<section class="collectionGroup"><div class="collectionHeading"><div><h2>'+esc(title)+'</h2><p>'+esc(desc)+'</p></div><small>'+entries.length+' подборок</small></div>'+shelves(entries)+'</section>':''};
+ const custom=list.filter(c=>!c.group);
+ const covers=newTitles.ids.slice(0,3).map(id=>{const d=movie(id);return d&&available(d)?'<img alt="" data-poster-id="'+id+'" decoding="async" loading="eager" src="'+esc(art(d))+'">':''}).join('');
+ return '<section class="collectionFeature"><div><span class="collectionEyebrow">ОБНОВЛЯЕТСЯ ВМЕСТЕ С КАТАЛОГОМ</span><h2>'+esc(newTitles.title)+'</h2><p>Все последние пополнения в одном месте, от новых премьер до классики.</p><button class="primary" data-nav="new100">Смотреть подборку ›</button></div><div class="collectionArt" aria-hidden="true">'+covers+'</div></section>'+groups.map(g=>group(...g)).join('')+(custom.length?'<section class="collectionGroup"><div class="collectionHeading"><h2>Подборки редактора</h2></div>'+shelves(custom)+'</section>':'');
+}
+
 const countries=[...new Set(dramas.map(d=>d.country))];
 const genres=[...new Set(dramas.flatMap(d=>d.genre.split(', ')))].sort((a,b)=>a.localeCompare(b,'ru'));
 const emptyFilters=()=>({countries:[],genres:[],exclude:[],air:'',mood:'',from:'',to:'',rating:'',videos:false,liked:false});
@@ -86,7 +156,7 @@ function posters(items){
  return '<div class="grid">'+items.filter(available).map((d,i)=>`<article><button class="poster" data-open="${d.id}"><span><img src="${esc(art(d))}" alt="" data-poster-id="${d.id}" decoding="async" referrerpolicy="no-referrer" loading="${i<6?'eager':'lazy'}" fetchpriority="${i<2?'high':'auto'}">${d.videos?.length?'<em>▶ '+d.videos.length+'</em>':''}${score.has(d.id)?'<i class="catalogRating" aria-label="Рейтинг '+ratingText(score.get(d.id))+'">★ '+score.get(d.id).average.toLocaleString('ru-RU',{maximumFractionDigits:1})+'</i>':''}</span><b>${escapeText(d.title)}</b><small>${d.year} · ${esc(d.genre)}</small></button><button class="like circle" data-like="${d.id}">${icon('heart')}</button></article>`).join('')+'</div>';
 }
 function shelves(list){
- return '<div class="shelves">'+list.map(c=>`<button data-set="${c.key}" class="shelf" style="--shade:${c.color}"><span class="fan">${[1,2,0].map(i=>{const d=movie(c.ids[i%c.ids.length]);return '<img data-poster-id="'+d.id+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="" src="'+esc(art(d))+'">'}).join('')}</span><span class="shelfTitle"><b>${esc(c.title)}</b><small>${labelCount(c.ids.length)}</small></span></button>`).join('')+'</div>';
+ return '<div class="shelves">'+list.map(c=>{const coverIds=(c.coverIds||c.ids).filter(id=>c.ids.includes(id));return `<button data-set="${c.key}" class="shelf" aria-label="${esc(c.title+' · '+labelCount(c.ids.length)+' · '+c.desc)}" style="--shade:${c.color}"><span class="fan">${[1,2,0].map(i=>{const d=movie(coverIds[i%coverIds.length]);if(!available(d))return '';return '<img data-poster-id="'+d.id+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="" src="'+esc(art(d))+'">'}).join('')}</span><span class="shelfTitle"><b>${esc(c.title)}</b><small>${labelCount(c.ids.length)}</small></span></button>`}).join('')+'</div>';
 }
 function badges(f){
  return [...f.countries,...f.genres,...(f.exclude||[]).map(g=>"Без жанра · "+g),...(f.air?[airLabels[f.air]]:[]),...(f.mood?[f.mood]:[]),...(f.from||f.to?[f.from&&f.to&&f.from===f.to?f.from:(f.from?'от '+f.from:'')+(f.to?' до '+f.to:'')]:[]),...(f.rating?['Рейтинг от '+String(f.rating).replace('.',',')]:[]),...(f.videos?['С видео']:[]),...(f.liked?['В избранном']:[])];
@@ -146,7 +216,7 @@ function drawList(){
   area.innerHTML=homeRows();
  }else if(page==="profile"){area.innerHTML=profileView();
  }else if(page==='collections'&&!activeSet){
-  area.innerHTML=clubStrip()+personalSets()+'<button class="link batch" data-nav="new100">'+icon('star')+'100 новых дорам ›</button>'+shelves(collections);
+  area.innerHTML=clubStrip()+personalSets()+collectionsOverview();
  }else{
   const f=searchState(),items=filterTitles(f,sourceTitles(),saved),labels=badges(f);
   if($('.airTabs'))$('.airTabs').innerHTML=airTabs();

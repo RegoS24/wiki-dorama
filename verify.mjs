@@ -44,7 +44,7 @@ const src=readFileSync('public/catalog.js','utf8')+'\n'+readFileSync('public/dis
 const lib=runInNewContext(src+'\n;({collections,newTitles,filterTitles,baseState,rankDramas,countries,genres})',{document:{addEventListener(){}}});
 assert.equal(dramas.length,160);
 assert.equal(lib.countries.length,5);
-assert.equal(lib.collections.length,18);
+assert.ok(lib.collections.length>=18);
 const ids=new Set(dramas.map(d=>d.id));
 assert.deepEqual(new Set(lib.collections.flatMap(c=>c.ids)),ids);
 for(const c of lib.collections)assert.equal(c.ids.length,new Set(c.ids).size);
@@ -60,7 +60,7 @@ assert.equal(search({genres:['Фэнтези','Спорт']})[0].id,136);
 const wins=new Set();
 for(let i=0;i<256;i++)wins.add(lib.rankDramas(i.toString(4).padStart(4,'0').split('').map(Number))[0].id);
 assert.deepEqual(wins,ids);
-console.log('OK: filters, search, 18 collections, 256 quiz paths, 160 distinct recommendations');
+console.log('OK: filters, search, dynamic collections, 256 quiz paths, 160 distinct recommendations');
 const holiday=runInNewContext(src+'\n'+readFileSync('public/holiday.js','utf8')+'\n;({countdown,recommend,reply,winterPicks,cards})',{document:{addEventListener(){}},matchMedia:()=>({matches:false}),saved:new Set()});
 assert.equal(holiday.countdown(new Date(2026,11,31,23,59,59)),'0 д 00:00:01');
 assert.equal(holiday.countdown(new Date(2027,0,1,0,0,0)),'С Новым годом!');
@@ -79,7 +79,7 @@ assert.equal(holiday.reply('Как искать?').action[0],'search');
 assert.equal(holiday.reply('Моя ёлка').action[0],'tree');
 console.log('OK: New Year rollover, carousel, Viki title matching, discovery and continuation');
 
-assert.deepEqual([...lib.newTitles.ids],Array.from({length:100},(_,i)=>61+i));
+assert.deepEqual([...lib.newTitles.ids],Array.from({length:100},(_,i)=>160-i));
 assert.equal(new Set(dramas.map(d=>d.original+'|'+d.year)).size,160);
 assert.equal(new Set(dramas.map(d=>d.title)).size,160);
 assert.equal(new Set(dramas.slice(60).map(d=>readFileSync('public/assets/'+d.id+'.webp','base64'))).size,100);

@@ -46,6 +46,7 @@ function applyData(data){
   dramas[k-1]={profile:'0121',alias:'',...previous,...d,id:+k};
   if(d.plot&&d.plot!==previous?.plot){dramas[k-1].plotAvailable=true;dramas[k-1].plotSource=null;}
  }
+ basicSets=buildCollectionIndex(dramas);refreshRecentCollection(dramas);
  prefs=data.prefs||{heroes:[],sets:[],hiddenSets:[],event:true,name:'',greeting:''};
  popular=data.hits;ratings=data.votes;
  const setDefs=prefs.sets.map((c,i)=>({...c,key:'custom'+i,color:['#6B484A','#80534B','#236770'][i%3]}));

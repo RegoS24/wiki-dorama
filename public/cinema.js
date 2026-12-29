@@ -67,8 +67,8 @@ function homeRows(){
  rail(top,d=>hits.includes(d)?'Открытий за неделю · '+popular.find(h=>h.title===d.id).n:d.country,true)+'</section>'+
  weeklyCalendar(pool)+
  (latest.length?'<section>'+heading('Новые серии')+rail(latest.slice(0,12),d=>episodeLabel(fresh(d))+' · '+fresh(d).voice)+'</section>':'')+
- '<section>'+heading('Недавно добавили','<button class="link" data-nav="new100">Подборка 100 ›</button>')+rail(pool.slice(-10).reverse())+'</section>'+
- '<section>'+heading('Подборки','<button class="link" data-nav="collections">Все подборки ›</button>')+shelves(collections.slice(0,3))+'</section>'+
+ '<section>'+heading('Недавно добавили','<button class="link" data-nav="new100">Последние 100 ›</button>')+rail(pool.slice(-10).reverse())+'</section>'+
+ '<section>'+heading('Подборки','<button class="link" data-nav="collections">Все подборки ›</button>')+shelves([collections.find(c=>c.key==='winter'),collections.find(c=>c.key==='freshyear'),collections.find(c=>c.key==='shortwatch')].filter(Boolean))+'</section>'+
  (festival()?'<section>'+winterHeading()+posters(winterPicks())+'</section>':'')+
  '<section class="homeClub">'+heading('Дорамный клуб')+activities()+clubStrip()+'</section></div>';
 }

@@ -2320,6 +2320,248 @@
       "status": "Завершён",
       "id": 1943,
       "poster": "assets/posters/1943.webp"
+    },
+    {
+      "sourceKey": "mbc:2958229",
+      "title": "Замороженная любовь",
+      "original": "Frozen Love",
+      "alias": "빙구",
+      "native": "빙구",
+      "altTitles": [
+        "Bing Goo",
+        "Binggu",
+        "Ледяная любовь"
+      ],
+      "year": 2017,
+      "count": 2,
+      "country": "Южная Корея",
+      "net": "MBC",
+      "networks": [
+        "MBC"
+      ],
+      "genres": [
+        "Романтика",
+        "Фэнтези",
+        "Драма"
+      ],
+      "plot": "Парень, пролежавший во льду десятилетия, просыпается в совершенно другой Корее. С помощью девушки из большого города он ищет пропавшую возлюбленную, а она начинает иначе смотреть на собственную жизнь.",
+      "cast": [
+        "Ким Джон Хён",
+        "Han Sun Hwa",
+        "Cha Joo Young",
+        "Jung Ga Ram",
+        "Kim Hee Chan",
+        "Ahn Kil Kang"
+      ],
+      "source": "https://content.mbc.co.kr/program/drama/2958229_64285.html",
+      "sources": [
+        "https://content.mbc.co.kr/program/drama/2958229_64284.html"
+      ],
+      "posterSource": "https://content.mbc.co.kr/program/drama/2958229_64285.html",
+      "posterCredit": "MBC Global Media · официальный промопостер",
+      "posterOriginal": "https://content.mbc.co.kr/program/drama/__icsFiles/afieldfile/2017/02/16/main.jpg",
+      "status": "Завершён",
+      "id": 1944,
+      "poster": "assets/posters/1944.webp"
+    },
+    {
+      "sourceKey": "mbc:3303663",
+      "title": "Моя исцеляющая любовь",
+      "original": "My Healing Love",
+      "alias": "내사랑 치유기",
+      "native": "내사랑 치유기",
+      "altTitles": [
+        "Моя любовь исцеляет"
+      ],
+      "year": 2018,
+      "count": 40,
+      "country": "Южная Корея",
+      "net": "MBC",
+      "networks": [
+        "MBC"
+      ],
+      "genres": [
+        "Семейная",
+        "Романтика",
+        "Драма"
+      ],
+      "plot": "Устав от того, что близкие постоянно перекладывают на неё свои проблемы, женщина решает изменить свою жизнь. Ей предстоит неожиданная встреча с родной семьёй и поиск собственного пути к счастью.",
+      "cast": [
+        "So Yoo Jin",
+        "Yeon Jung Hoon",
+        "Yoon Jong Hoon"
+      ],
+      "source": "https://content.mbc.co.kr/program/drama/3303663_64285.html",
+      "sources": [
+        "https://content.mbc.co.kr/program/drama/3303663_64284.html"
+      ],
+      "posterSource": "https://content.mbc.co.kr/program/drama/3303663_64285.html",
+      "posterCredit": "MBC Global Media · официальный промопостер",
+      "posterOriginal": "https://content.mbc.co.kr/program/drama/__icsFiles/afieldfile/2018/10/30/1_2.jpg",
+      "status": "Завершён",
+      "id": 1945,
+      "poster": "assets/posters/1945.webp"
+    },
+    {
+      "sourceKey": "mbc:3029714",
+      "title": "Ты заходишь слишком далеко",
+      "original": "You’re Too Much",
+      "alias": "당신은 너무합니다",
+      "native": "당신은 너무합니다",
+      "altTitles": [
+        "You Are Too Much",
+        "Ты слишком много себе позволяешь"
+      ],
+      "year": 2017,
+      "count": 50,
+      "country": "Южная Корея",
+      "net": "MBC",
+      "networks": [
+        "MBC"
+      ],
+      "genres": [
+        "Мелодрама",
+        "Музыка",
+        "Семейная"
+      ],
+      "plot": "Популярная певица знакомится с артисткой, которая зарабатывает на жизнь исполнением её песен. Соперничество, неожиданная дружба и личные желания заставляют обеих по-новому взглянуть на успех и любовь.",
+      "cast": [
+        "Uhm Jung Hwa",
+        "Jang Hee Jin",
+        "Кан Тэ О",
+        "Jung Gyu Woon",
+        "Gu Hye Seon"
+      ],
+      "source": "https://content.mbc.co.kr/program/drama/3029714_64285.html",
+      "sources": [
+        "https://content.mbc.co.kr/program/drama/3029714_64284.html"
+      ],
+      "posterSource": "https://content.mbc.co.kr/program/drama/3029714_64285.html",
+      "posterCredit": "MBC Global Media · официальный промопостер",
+      "posterOriginal": "https://content.mbc.co.kr/program/drama/__icsFiles/afieldfile/2017/06/16/Untitled-1.jpg",
+      "status": "Завершён",
+      "id": 1946,
+      "poster": "assets/posters/1946.webp"
+    },
+    {
+      "sourceKey": "mbc:2768479",
+      "title": "Счастливый дом",
+      "original": "Bong’s Happy Restaurant",
+      "alias": "가화만사성",
+      "native": "가화만사성",
+      "altTitles": [
+        "Happy Home",
+        "Счастливый ресторан Бона"
+      ],
+      "year": 2016,
+      "count": 51,
+      "country": "Южная Корея",
+      "net": "MBC",
+      "networks": [
+        "MBC"
+      ],
+      "genres": [
+        "Семейная",
+        "Драма"
+      ],
+      "plot": "Владелец большого китайского ресторана переживает череду семейных кризисов. Дети и жена не хотят мириться с привычными порядками, а за общим столом семье предстоит заново научиться понимать друг друга.",
+      "cast": [
+        "Ким Со Ён",
+        "Lee Sang Woo",
+        "Lee Pil Mo",
+        "Kim Yeong Cheol",
+        "Won Mi Kyung",
+        "Jang In Sub"
+      ],
+      "source": "https://content.mbc.co.kr/program/drama/2768479_64285.html",
+      "sources": [
+        "https://content.mbc.co.kr/program/drama/2768479_64284.html"
+      ],
+      "posterSource": "https://content.mbc.co.kr/program/drama/2768479_64285.html",
+      "posterCredit": "MBC Global Media · официальный промопостер",
+      "posterOriginal": "https://content.mbc.co.kr/program/drama/__icsFiles/afieldfile/2016/03/16/300.jpg",
+      "status": "Завершён",
+      "id": 1947,
+      "poster": "assets/posters/1947.webp"
+    },
+    {
+      "sourceKey": "mbc:2823804",
+      "title": "Начать заново",
+      "original": "Begin Again",
+      "alias": "다시 시작해",
+      "native": "다시 시작해",
+      "altTitles": [
+        "Start Again",
+        "Начать сначала (2016)"
+      ],
+      "year": 2016,
+      "count": 121,
+      "country": "Южная Корея",
+      "net": "MBC",
+      "networks": [
+        "MBC"
+      ],
+      "genres": [
+        "Романтика",
+        "Семейная",
+        "Месть"
+      ],
+      "plot": "Молодая выпускница медицинского вуза вынуждена работать продавцом, чтобы помочь семье. В универмаге она встречает наследника компании и вдовца, а их отношения осложняют давние тайны.",
+      "cast": [
+        "Park Min Ji",
+        "Kim Jeong Hoon",
+        "Go Woo Ri",
+        "Park Sun Ho"
+      ],
+      "source": "https://content.mbc.co.kr/program/drama/2823804_64285.html",
+      "sources": [
+        "https://content.mbc.co.kr/program/drama/2823804_64284.html"
+      ],
+      "posterSource": "https://content.mbc.co.kr/program/drama/2823804_64285.html",
+      "posterCredit": "MBC Global Media · официальный промопостер",
+      "posterOriginal": "https://content.mbc.co.kr/program/drama/__icsFiles/afieldfile/2016/06/08/respo1.jpg",
+      "status": "Завершён",
+      "id": 1948,
+      "poster": "assets/posters/1948.webp"
+    },
+    {
+      "sourceKey": "mbc:3278682",
+      "title": "Прятки",
+      "original": "Hide and Seek",
+      "alias": "숨바꼭질",
+      "native": "숨바꼭질",
+      "altTitles": [
+        "Hide and Seek (2018)"
+      ],
+      "year": 2018,
+      "count": 24,
+      "country": "Южная Корея",
+      "net": "MBC",
+      "networks": [
+        "MBC"
+      ],
+      "genres": [
+        "Детектив",
+        "Мелодрама",
+        "Драма"
+      ],
+      "plot": "Приёмная дочь состоятельной семьи заняла место пропавшей наследницы косметической компании. Она добивается признания за собственные заслуги, но появление девушки, напоминающей исчезнувшую наследницу, меняет её планы.",
+      "cast": [
+        "Lee Yoo Ri",
+        "Song Chang Eui",
+        "Uhm Hyun Kyung",
+        "Kim Young Min"
+      ],
+      "source": "https://content.mbc.co.kr/program/drama/3278682_64285.html",
+      "sources": [
+        "https://content.mbc.co.kr/program/drama/3278682_64284.html"
+      ],
+      "posterSource": "https://content.mbc.co.kr/program/drama/3278682_64285.html",
+      "posterCredit": "MBC Global Media · официальный промопостер",
+      "posterOriginal": "https://content.mbc.co.kr/program/drama/__icsFiles/afieldfile/2018/09/14/Untitled-1.jpg",
+      "status": "Завершён",
+      "id": 1949,
+      "poster": "assets/posters/1949.webp"
     }
   ],
   "actors": [
@@ -2422,6 +2664,24 @@
         "https://content.mbc.co.kr/program/drama/2713067_64285.html"
       ],
       "image": "assets/actor-parkgeunhyung-expansion.webp"
+    },
+    {
+      "name": "Song Chang Eui",
+      "english": "Song Chang Eui",
+      "native": "송창의",
+      "birth": "1979-01-24",
+      "birthplace": "Южная Корея",
+      "biography": "Южнокорейский актёр кино, телевидения и музыкального театра. В 2002 году начал выступать в мюзиклах, позже сыграл в сериалах «Жизнь прекрасна», «Струны души» и «Прятки».",
+      "photoSource": "https://commons.wikimedia.org/wiki/File:%EC%94%AC%ED%94%8C%EB%A0%88%EC%9D%B4%EB%B9%8C_7%EC%9B%94%ED%98%B8_%EC%86%A1%EC%B0%BD%EC%9D%98_%ED%99%94%EB%B3%B4%EC%B4%AC%EC%98%81.jpg",
+      "author": "scene PLAYBILL",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "sources": [
+        "https://koreanfilm.or.kr/eng/films/index/peopleView.jsp?peopleCd=10037254",
+        "https://www.viki.com/celebrities/14858pr-song-chang-eui",
+        "https://content.mbc.co.kr/program/drama/3278682_64285.html"
+      ],
+      "image": "assets/actor-songchangeui-expansion.webp"
     }
   ],
   "runs": [
@@ -2661,6 +2921,160 @@
         "archive": "MBC Global Media",
         "years": "2014–2015",
         "next": "Продолжить архив 2015–2018 и проверить отложенные карточки; сверять актуальное количество серий и портреты актёров."
+      }
+    },
+    {
+      "date": "2026-12-29T12:48:28.182Z",
+      "newTitleIds": [
+        1944,
+        1945,
+        1946,
+        1947,
+        1948,
+        1949
+      ],
+      "newActors": [
+        "Song Chang Eui"
+      ],
+      "skipped": [
+        "Парень, который накрывает на стол — ID 1702",
+        "Папа, я о тебе позабочусь — ID 1375",
+        "Сын богатых родителей — ID 1677",
+        "Дуновение ветра — ID 1719",
+        "Красная луна, синее солнце — ID 878",
+        "Королева кольца — ID 470",
+        "Мой муж О Джак-ту — ID 1133",
+        "Оставшееся прощание — ID 1384",
+        "Обещание богу — ID 1681",
+        "Давай возьмёмся за руки и будем смотреть на закат — ID 1814",
+        "Потомки Тэ Джан-гым — ID 1515",
+        "Яркая романтика — ID 1121",
+        "Звезда вселенной — ID 763",
+        "Плавучая больница — ID 754",
+        "Денежный цветок — ID 1026"
+      ],
+      "pending": [
+        {
+          "title": "Заманчивый роман",
+          "reason": "Из предыдущей очереди: нет подтверждённого официального постера",
+          "source": "https://enews.imbc.com/News/RetrieveNewsInfo/529068"
+        },
+        {
+          "title": "Я согласна, я согласен (I Do, I Do)",
+          "reason": "Не найден достоверный портрет с открытой лицензией для Park Gun-hyung (박건형), не путать с Park Geun-hyung.",
+          "source": "https://content.mbc.co.kr/program/drama/2599365_64285.html"
+        },
+        {
+          "title": "Скучаю по тебе (Missing You)",
+          "reason": "Не найден лицензированный портрет Jang Mi-in-ae",
+          "source": "https://content.mbc.co.kr/english/drama/12/2127351_56102.html"
+        },
+        {
+          "title": "Возможно, любовь (Maybe Love)",
+          "reason": "Не все ведущие актёры имеют подтверждённые лицензированные портреты",
+          "source": "https://content.mbc.co.kr/english/drama/12/2115844_56102.html"
+        },
+        {
+          "title": "Моя прекрасная Ким Сам Сун",
+          "source": "https://content.mbc.co.kr/program/drama/2604818_64285.html",
+          "reason": "У найденного промофото нет названия сериала; требуется подтверждённый официальный постер."
+        },
+        {
+          "title": "Все говорят кимчи",
+          "source": "https://content.mbc.co.kr/program/drama/2591225_64284.html",
+          "reason": "Нужно проверить личность Ким Джи Ён и портреты Kim Ho Jin, Cha Hyun Jung и Won Ki Joon."
+        },
+        {
+          "title": "Полуночное солнце Апкучжона",
+          "source": "https://content.mbc.co.kr/program/drama/2591237_64284.html",
+          "reason": "Не подтверждены портреты Baek Ok Dam и Song Won Geun."
+        },
+        {
+          "title": "Исполни желание",
+          "source": "https://content.mbc.co.kr/program/drama/2591099_64284.html",
+          "reason": "Не подтверждён портрет Yoo Ho Rin."
+        },
+        {
+          "title": "Мамин сад",
+          "source": "https://content.mbc.co.kr/program/drama/2591050_64284.html",
+          "reason": "Нет подтверждённого портрета Go Se Won."
+        },
+        {
+          "title": "Сияющий роман",
+          "source": "https://content.mbc.co.kr/program/drama/2591046_64284.html",
+          "reason": "Нет подтверждённых портретов Lee Jin и Kwak Ji Min."
+        },
+        {
+          "title": "Не заставляй её плакать",
+          "source": "https://content.mbc.co.kr/program/drama/2590758_64284.html",
+          "reason": "Портрет Song Chang Eui подтверждён и опубликован; нужен лицензированный портрет Oh Dae Gyu."
+        },
+        {
+          "title": "Дочь, похожая на тебя",
+          "source": "https://content.mbc.co.kr/program/drama/2603484_64284.html",
+          "reason": "Не подтверждён портрет Kang Gyeong Jun и соответствие одноимённых актёров."
+        },
+        {
+          "title": "Моя мама",
+          "source": "https://content.mbc.co.kr/program/drama/2666693_64284.html",
+          "reason": "Нет подтверждённых фото Kim Seok Hun и Choi Ye Seul."
+        },
+        {
+          "title": "Великие жёны",
+          "source": "https://content.mbc.co.kr/program/drama/2623274_64284.html",
+          "reason": "Не подтверждены фото Hwang Dong Joo и точные личности одноимённых актёров."
+        },
+        {
+          "title": "Обратный поток",
+          "source": "https://content.mbc.co.kr/program/drama/3136866_64285.html",
+          "reason": "Не подтверждены лицензированные портреты Lee Jae-hwang и Kim Hae-in."
+        },
+        {
+          "title": "Враги из прошлого",
+          "source": "https://content.mbc.co.kr/program/drama/3137584_64285.html",
+          "reason": "Нужны портреты Gu Won и Koh Na-yeon, уточнить финальное число серий."
+        },
+        {
+          "title": "Золотой мешочек",
+          "source": "https://content.mbc.co.kr/program/drama/2925230_64285.html",
+          "reason": "Не подтверждены точные личности Kim Ji-han, Lee Sun-ho и Sohn Seung-woo."
+        },
+        {
+          "title": "Дарящий счастье",
+          "source": "https://content.mbc.co.kr/program/drama/2919304_64285.html",
+          "reason": "Нужны портреты Ha Yeon-joo и Lee Ha-yul."
+        },
+        {
+          "title": "Тайны и ложь",
+          "source": "https://content.mbc.co.kr/program/drama/3240635_64285.html",
+          "reason": "Не подтверждены портреты Oh Seung-ah, Seo Hae-won и Lee Joong-moon."
+        },
+        {
+          "title": "Все виды невесток",
+          "source": "https://content.mbc.co.kr/program/drama/3024887_64284.html",
+          "reason": "Не подтверждены портреты Kang Gyeong Jun и Cha Do Jin."
+        },
+        {
+          "title": "Самая дорогая",
+          "source": "https://content.mbc.co.kr/program/drama/2701663_64285.html",
+          "reason": "Нужны портреты Kang Min Kyung, Jung Chan и Kwak Hee Sung."
+        },
+        {
+          "title": "Время",
+          "source": "https://content.mbc.co.kr/program/drama/3258213_64285.html",
+          "reason": "Официальный файл постера недоступен через источник. Актёры есть в каталоге."
+        },
+        {
+          "title": "Плохой вор, хороший вор",
+          "source": "https://content.mbc.co.kr/program/drama/3014732_64285.html",
+          "reason": "Официальный файл постера недоступен через источник. Актёры есть в каталоге; проверить официальный буклет."
+        }
+      ],
+      "source": "MBC Global Media: официальные страницы 2016–2018, промопостеры и лицензированный портрет актёра",
+      "cursor": {
+        "archive": "MBC Global Media",
+        "years": "2016–2018",
+        "next": "Продолжить архив 2019–2022, отложенные карточки и новые проверенные актёры."
       }
     }
   ]
