@@ -111,7 +111,7 @@ function boot(){
  saved=decode(JSON.stringify([...saved]));try{saved=decode(localStorage.getItem(localKey))}catch{}
  const winter=local('_winter_'+season(new Date()),{});for(const k of winter.earned||[])earned.add(k);
  loadDevicePerson();startProfile();updateViewer();navigate(typeof pairingCode!=='undefined'&&pairingCode?'profile':location.hash.slice(1)||'home',true);
- if(location.hash==='#album-preview'||location.hash==='#calendar'||/^#dorama-[1-9]\d*$/.test(location.hash)&&available(movie(+location.hash.slice(8)))){deepLink();initialLink=false}
+ if(location.hash==='#calendar'||/^#dorama-[1-9]\d*$/.test(location.hash)&&available(movie(+location.hash.slice(8)))){deepLink();initialLink=false}
  loadCatalog();
  if(!fileEdition&&(!localEdition||vk||location.hostname==='regos24.github.io'))connectProfile().then(()=>{if(typeof handlePairAfterBoot==='function')handlePairAfterBoot()});
  if(!vk) $('footer').insertAdjacentHTML('beforeend','<a href="https://vk.ru/app54996619">Открыть в ВК</a>');
