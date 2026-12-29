@@ -364,3 +364,30 @@ html[data-theme] .identityHero .profileSync{color:var(--media-muted);text-shadow
  html[data-theme] body>header .brand{flex-shrink:0}
  html[data-theme] body>header #member:not(.hasMember){padding-inline:7px;min-width:0;font-size:12px;flex-shrink:0}
 }
+
+/* Collectible ornaments: the tree remains bare until each unique ornament is owned. */
+.treeCollect{margin:18px 0 22px;padding:14px;border:1px solid var(--holiday-border);background:linear-gradient(145deg,var(--holiday-a),var(--holiday-b));border-radius:24px;text-align:left;overflow:hidden}
+.treeCollectHead{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:1px 5px 12px}
+.treeCollectHead small{font-weight:750;color:var(--gold);font-size:.67rem;letter-spacing:.13em}
+.games .treeCollectHead h3{margin:3px 0 0;font-size:1.55rem;letter-spacing:-.04em}
+.treeCollectHead>b{font-variant-numeric:tabular-nums;color:var(--gold);background:var(--wash);padding:8px 13px;border:1px solid var(--holiday-border);border-radius:18px;font-size:.95rem;flex:none}
+.treeStage{position:relative;display:grid;place-items:center;isolation:isolate;border-radius:20px;overflow:hidden;min-height:290px;background:radial-gradient(ellipse at 50% 70%,color-mix(in srgb,var(--gold) 13%,transparent),transparent 72%),var(--wash)}
+.treeAura{position:absolute;inset:15% 11% 22%;background:radial-gradient(ellipse,color-mix(in srgb,var(--gold) 16%,transparent),transparent 65%);z-index:-1;pointer-events:none}
+.treeArtwork{position:relative;width:min(78%,220px);aspect-ratio:3/4;display:grid;place-items:center;margin:14px auto 4px;filter:drop-shadow(0 13px 10px var(--shadow))}
+.treeBare{width:100%;height:100%;object-fit:contain;display:block}
+.treePlacedToy{position:absolute;left:var(--toy-x);top:var(--toy-y);width:var(--toy-width);height:auto;aspect-ratio:1;object-fit:contain;transform:translate(-50%,-50%);filter:drop-shadow(0 2px 3px var(--shadow));pointer-events:none}
+.treeStageNote{padding:9px 10px 13px;text-align:center;color:var(--muted);font-size:.8rem;line-height:1.35}
+.treeCollectProgress{display:flex;align-items:center;gap:12px;padding:13px 2px}
+.treeCollectProgress progress{flex:1;min-width:0;height:6px;accent-color:var(--gold);border-radius:10px}
+.treeCollectProgress small{white-space:nowrap;color:var(--muted);font-size:.72rem}
+.treeStore{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.games .treeToyCard{width:100%;min-height:120px;padding:8px 4px;border:1px solid var(--holiday-border);border-radius:16px;background:var(--panel);display:grid;justify-items:center;align-content:space-between;gap:2px;color:var(--ink);font-size:.8rem;line-height:1.2;overflow:hidden;transition:border-color .25s,transform .25s,box-shadow .25s}
+.games .treeToyCard:not(:disabled):hover{transform:translateY(-2px);border-color:var(--gold);box-shadow:0 6px 16px var(--shadow)}
+.games .treeToyCard:disabled{opacity:1;border-color:var(--success);cursor:default}
+.treeToyArt{display:grid;place-items:center;width:100%;height:55px;pointer-events:none}
+.treeToyArt img{width:60px;height:55px;object-fit:contain;filter:drop-shadow(0 2px 5px var(--shadow))}
+.treeToyCard b{font-size:.73rem;line-height:1.25;font-weight:650;text-align:center;overflow-wrap:anywhere;align-self:start}
+.treeToyCard small{font-size:.82rem;font-weight:750;color:var(--gold);text-align:center}
+.treeToyCard .treeToyOwned{color:var(--success)}.treeToyCard .treeToyShort{color:var(--muted)}
+@media(max-width:400px){.treeCollect{padding:9px;border-radius:20px}.treeCollectHead{padding:3px 4px 10px}.treeCollectHead small{font-size:.6rem}.games .treeCollectHead h3{font-size:1.3rem}.treeStage{min-height:248px}.treeArtwork{width:min(80%,190px)}.treeStore{gap:5px}.games .treeToyCard{min-height:112px;padding:6px 2px;border-radius:12px}.treeToyArt,.treeToyArt img{height:46px}.treeToyArt img{width:50px}.treeToyCard b{font-size:.66rem}.treeToyCard small{font-size:.73rem}.treeCollectProgress small{font-size:.66rem}}
+@media(prefers-reduced-motion:reduce){.games .treeToyCard{transition:none}.games .treeToyCard:not(:disabled):hover{transform:none}}

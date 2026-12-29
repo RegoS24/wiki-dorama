@@ -9,14 +9,14 @@ const context={
  window:{addEventListener(){}},queueMicrotask,message:t=>messages.push(t),structuredClone
 };
 const app=runInNewContext([
- js('cinema'),js('games'),js('frames'),js('club'),
+ js('cinema'),js('album'),js('games'),js('frames'),js('club'),
  'function cache(){'+slice('app','function cache(){','async function loadSaved('),
  'function installProfile('+slice('profile','function installProfile(','async function reloadProfile('),
  `let account=null,stored=null,queued=0,output='',ratings=[],dirty=false,snow,paused;
  const savedStorage={},localStorage={setItem:(k,v)=>savedStorage[k]=v},localKey='guest',page='profile';
  const modal={dataset:{},close(){}},loginBusy=false,vk=false,portraits=['fox'],season=()=>2027;
  let saved=new Set();const earned=new Set();
- const esc=s=>s,icon=s=>s,festival=()=>true,signedIn=()=>false;
+ const personKey=n=>n;const esc=s=>s,icon=s=>s,festival=()=>true,signedIn=()=>false;
  const local=(k,fallback)=>structuredClone(stored||fallback),persist=(k,obj)=>stored=structuredClone(obj);
  function show(t){output=t}function yearRecord(){return {done:[]}}
  function applyLook(){}function emotion(){}function paintMember(){}function queueProfile(){queued++}

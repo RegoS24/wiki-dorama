@@ -29,7 +29,8 @@ function earn(key){
 }
 function updateTree(){
  const el=$('#treeCount');if(!el)return;
- el.textContent=earned.size===quests.length?'Ёлка сияет!':earned.size+' из '+quests.length+' огней';
+ const count=typeof treeOrnaments==='function'&&me?treeOrnaments().length:0;
+ el.textContent=count===6?'Ёлка украшена!':count+' из 6 игрушек';
 }
 function countdown(now){
  const diff=new Date(now.getFullYear()+1,0,1)-now;
@@ -71,7 +72,7 @@ function holidayHome(){
  <div><img src="assets/clock.webp" alt=""><span><b>До Нового года</b><small id="ticks"></small></span></div>
  <button data-present><img src="assets/gift.webp" alt=""><span><b>Подарок дня</b><small>От Вики</small></span></button>
  <button data-globe><img src="assets/globe.webp" alt=""><span><b>Снежный шар</b><small>Предсказание</small></span></button>
- <button data-tree><img src="assets/winter-tree-photo.webp" alt=""><span><b>Моя ёлка</b><small id="treeCount"></small></span></button>
+ <button data-tree><img src="assets/winter-tree-bare.webp" alt=""><span><b>Моя ёлка</b><small id="treeCount"></small></span></button>
  </div>
 `;
 }
@@ -127,12 +128,12 @@ function smallPick(d,fromChat=false){
  return `<div class="suggestion"><button data-open="${d.id}" ${fromChat?"data-from-chat":""}><img data-poster-id="${d.id}" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="${esc(art(d))}" alt=""><span><b>${escapeText(d.title)}</b><small>${d.year} · ${escapeText(d.genre)}</small></span></button><button class="circle" data-like="${d.id}">${icon('heart')}</button></div>`;
 }
 function present(){
- resetDay();if(!me.gifts.includes(today())){me.gifts.push(today());saveMe()}
+ resetDay();let card=null;if(!me.gifts.includes(today())){me.gifts.push(today());card=albumDailyGift();saveMe()}else if(me.albumGift?.date===today())card=me.albumGift.key;
  earn('gift');
  const giftDate=new Date(today()+'T12:00Z'),day=dayNumber();emotion('✦');
  const wishes=['Пусть случайная встреча окажется началом хорошей истории.','Пусть сегодня кто-нибудь скажет именно те слова, которых тебе так хотелось услышать.','Желаю тебе вечера без спешки, с горячим чаем и любимыми героями.','Пусть в новом году будет больше поводов смеяться до слёз.','Пусть твоя мечта сбудется ещё до финальных титров.','Желаю тебе найти своё место силы и людей, с которыми там тепло.','Пусть одна хорошая новость потянет за собой целую гирлянду!'];
  const pick=dayMovie();
- show(`<div class="surprise"><img src="assets/viki-1.webp" alt="Вики с подарком"><h2 id="modal-title" tabindex="-1">Подарок на ${giftDate.toLocaleDateString('ru',{day:'numeric',month:'long'})}</h2><p>${wishes[day%wishes.length]}</p>${smallPick(pick)}<small>Новый подарок откроется в полночь по Москве</small><button class="link" data-tree>К моей ёлке</button></div>`);
+ show(`<div class="surprise"><img src="assets/viki-1.webp" alt="Вики с подарком"><h2 id="modal-title" tabindex="-1">Подарок на ${giftDate.toLocaleDateString('ru',{day:'numeric',month:'long'})}</h2><p>${wishes[day%wishes.length]}</p>${smallPick(pick)}${card?'<div class="giftAlbum">'+albumTile(card,true,true)+'<b>Карточка из подарка дня!</b></div>':''}<small>Новый подарок откроется в полночь по Москве</small><button class="link" data-tree>К моей ёлке</button></div>`);
  refreshHearts();
 }
 const forecasts=[
@@ -152,7 +153,7 @@ function globe(){
 }
 function tree(){
  const full=earned.size===quests.length;
- show(`<div class="surprise"><img class="fir" style="filter:saturate(${.25+earned.size*.25}) brightness(${.68+earned.size*.11})" src="assets/winter-tree-photo.webp" alt="">
+ show(`<div class="surprise"><img class="fir" style="filter:saturate(${.25+earned.size*.25}) brightness(${.68+earned.size*.11})" src="assets/winter-tree-bare.webp" alt="">
  <h2 tabindex="-1" id="modal-title">${full?'Ёлка сияет!':'Зажги огни на ёлке'}</h2><p>${full?'Все задания выполнены. Вики приготовила тебе сюрприз!':'Каждое задание зажигает один огонёк.'}</p>
  ${full?'<button class="primary" data-bonus>Сюрприз от Вики</button>':''}
  <div class="quests">${quests.map(([k,t,attr])=>`<button ${attr} class="${earned.has(k)?'lit':''}">${icon('star')}${t}<span>${earned.has(k)?'✓':'›'}</span></button>`).join('')}</div></div>`);

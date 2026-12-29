@@ -31,7 +31,7 @@ assert.match(css,/prefers-reduced-motion:reduce\)\{html\[data-theme\] body:not\(
 assert.match(css,/header:after\{[^}]*pointer-events:none/);
 assert.ok(fs.readFileSync('ru/index.html','utf8').includes('Новогодняя сказка'));
 console.log('OK: seasonal greeting, festival button, opt-out, static decoration and reduced-motion behavior');
-for(const name of ['winter-fir-photo','winter-lights-photo','winter-crystal-photo','winter-tree-photo']){
+for(const name of ['winter-fir-photo','winter-lights-photo','winter-crystal-photo','winter-tree-bare']){
  const img=fs.readFileSync('public/assets/'+name+'.webp');
  assert.equal(img.toString('ascii',0,4),'RIFF');
  assert.equal(img.toString('ascii',8,12),'WEBP');
@@ -40,8 +40,8 @@ for(const name of ['winter-fir-photo','winter-lights-photo','winter-crystal-phot
 }
 assert.ok(!css.includes('data:image/svg+xml')||!css.includes('--winter-fir:url("data:'),'old vector decoration replaced');
 assert.ok(!css.includes('#main{background-image:var(--winter-snow)'),'no repeating snowflake pattern');
-assert.match(holiday,/assets\/winter-tree-photo\.webp/);
-assert.match(fs.readFileSync('public/games.js','utf8'),/assets\/winter-tree-photo\.webp/);
+assert.match(holiday,/assets\/winter-tree-bare\.webp/);
+assert.match(fs.readFileSync('public/games.js','utf8'),/assets\/winter-tree-bare\.webp/);
 console.log('OK: four compressed transparent raster decorations, original vector pattern removed');
 
 assert.match(css,/html\[data-theme\] \.hero \.tag\{background:transparent;[^}]*border:0;box-shadow:none/);

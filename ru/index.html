@@ -134,6 +134,8 @@ html[data-theme=light] #opening a{background:#AB1232;color:white}
 
 
 
+
+
 <script>
 (()=>{"use strict";let e;var t={};let n="u">typeof window,o=!!(n&&window.AndroidBridge),r=!!(n&&window.webkit?.messageHandlers?.VKWebAppClose),i=!!(n&&window.ReactNativeWebView&&"function"==typeof window.ReactNativeWebView.postMessage),a=n&&!o&&!r,d=a&&/(^\?|&)vk_platform=mobile_web(&|$)/.test(location.search),l=a?"message":"VKWebAppEvent",p=["VKWebAppInit","VKWebAppGetCommunityAuthToken","VKWebAppAddToCommunity","VKWebAppAddToHomeScreenInfo","VKWebAppClose","VKWebAppCopyText","VKWebAppCreateHash","VKWebAppGetUserInfo","VKWebAppSetLocation","VKWebAppSendToClient","VKWebAppGetClientVersion","VKWebAppGetPhoneNumber","VKWebAppGetEmail","VKWebAppGetGroupInfo","VKWebAppGetGeodata","VKWebAppGetCommunityToken","VKWebAppGetConfig","VKWebAppGetLaunchParams","VKWebAppSetTitle","VKWebAppGetAuthToken","VKWebAppCallAPIMethod","VKWebAppJoinGroup","VKWebAppLeaveGroup","VKWebAppAllowMessagesFromGroup","VKWebAppDenyNotifications","VKWebAppAllowNotifications","VKWebAppOpenPayForm","VKWebAppOpenApp","VKWebAppShare","VKWebAppShowWallPostBox","VKWebAppScroll","VKWebAppShowOrderBox","VKWebAppShowLeaderBoardBox","VKWebAppShowInviteBox","VKWebAppShowRequestBox","VKWebAppAddToFavorites","VKWebAppShowStoryBox","VKWebAppStorageGet","VKWebAppStorageGetKeys","VKWebAppStorageSet","VKWebAppFlashGetInfo","VKWebAppSubscribeStoryApp","VKWebAppOpenWallPost","VKWebAppCheckAllowedScopes","VKWebAppCheckBannerAd","VKWebAppHideBannerAd","VKWebAppShowBannerAd","VKWebAppCheckNativeAds","VKWebAppShowNativeAds","VKWebAppRetargetingPixel","VKWebAppConversionHit","VKWebAppShowSubscriptionBox","VKWebAppCheckSurvey","VKWebAppShowSurvey","VKWebAppScrollTop","VKWebAppScrollTopStart","VKWebAppScrollTopStop","VKWebAppShowSlidesSheet","VKWebAppTranslate","VKWebAppRecommend","VKWebAppAddToProfile","VKWebAppGetFriends",...a&&!d?["VKWebAppResizeWindow","VKWebAppAddToMenu","VKWebAppShowInstallPushBox","VKWebAppShowCommunityWidgetPreviewBox","VKWebAppCallStart","VKWebAppCallJoin","VKWebAppCallGetStatus"]:["VKWebAppShowImages"]],s=n?window.AndroidBridge:void 0,c=r?window.webkit.messageHandlers:void 0,u=a?parent:void 0;function m(e){return"u">typeof navigator&&navigator.clipboard?.writeText?navigator.clipboard.writeText(e).catch(()=>f(e)):Promise.resolve(f(e))}function f(e){if("u"<typeof document)return;let t=document.createElement("textarea");t.value=e,t.style.position="fixed",t.style.top="0",t.style.left="0",t.style.opacity="0",document.body.appendChild(t),t.focus(),t.select();try{document.execCommand("copy")}catch{}t.remove()}let b="vk-bridge-log",x=`${b}-style`;function h(e){let t=new Date(e),n=e=>String(e).padStart(2,"0");return`${n(t.getHours())}:${n(t.getMinutes())}:${n(t.getSeconds())}.${String(t.getMilliseconds()).padStart(3,"0")}`}function g(e){return e.method.startsWith("VKWebApp")}function y(e,t){if(e.method.toLowerCase().includes(t))return!0;try{return JSON.stringify(e.data).toLowerCase().includes(t)}catch{return!1}}function w(e,t){let n=t.threshold??0,o=-1,r=0,i=0,a=!1;e.addEventListener("pointerdown",n=>{n.isPrimary&&t.onStart?.(n)!==!1&&(o=n.pointerId,r=n.clientX,i=n.clientY,a=!1,e.setPointerCapture(n.pointerId),n.preventDefault())}),e.addEventListener("pointermove",e=>{if(e.pointerId===o){if(!a){if(Math.abs(e.clientX-r)<n&&Math.abs(e.clientY-i)<n)return;a=!0}t.onMove(e,e.clientX-r,e.clientY-i)}});let d=e=>{if(e.pointerId!==o)return;o=-1;let n=a;a=!1,t.onEnd?.(n)};e.addEventListener("pointerup",d),e.addEventListener("pointercancel",d)}let v=`${b}-exec-methods`,S=function(t){var n,d;let m,f,b,x,h,g=[],y=Math.random().toString(36).substring(2,5);function w(e){g.push(e)}function v(e){return o?!!(s&&"function"==typeof s[e]):r?!!(c?.[e]&&"function"==typeof c[e].postMessage):!!a&&p.includes(e)}function S(){return r||o}function A(){return a&&window.parent!==window}function $(){return S()||A()}function W(e){if(r||o)return[...g].map(t=>t.call(null,e));let t=e?.data;if(!a||!t)return;if(i&&"string"==typeof t)try{t=JSON.parse(t)}catch{}let{type:n,data:d,frameId:l}=t;if(n){if("VKWebAppSettings"===n){m=l;return}[...g].map(e=>e({detail:{type:n,data:d}}))}}i&&/(android)/i.test(navigator.userAgent)?document.addEventListener(l,W):"u">typeof window&&"addEventListener"in window&&window.addEventListener(l,W);let V=(n=function(e,n){s?.[e]?s[e](JSON.stringify(n)):c?.[e]&&"function"==typeof c[e].postMessage?c[e].postMessage?.(n):i?window.ReactNativeWebView.postMessage(JSON.stringify({handler:e,params:n})):u&&"function"==typeof u.postMessage&&u.postMessage({handler:e,params:n,type:"vk-connect",webFrameId:m,connectVersion:t},"*")},d=(e,t)=>{f?.(e,t)},b={current:0,next(){return++this.current}},x={},h={add(e,t){let n=null!=t?t:`${b.next()}_${y}`;return x[n]=e,n},resolve(e,t,n){let o=x[e];o&&(n(t)?o.resolve(t):o.reject(t),x[e]=null)}},w(e=>{if(e.detail?.data&&"object"==typeof e.detail.data&&"request_id"in e.detail.data){let{request_id:t,...n}=e.detail.data;t&&h.resolve(t,n,e=>!("error_type"in e))}}),function(e,t={}){return new Promise((o,r)=>{let i=h.add({resolve:o,reject:r},t.request_id),a={...t,request_id:i};d?.(e,a),n(e,a)})});async function K(t){if(o||r)return v(t);if(e)return e.has(t);try{let t=await V("SetSupportedHandlers");e=new Set(t.supportedHandlers)}catch(t){e=new Set(["VKWebAppInit"])}return e.has(t)}return w(t=>{t.detail&&"SetSupportedHandlers"===t.detail.type&&(e=new Set(t.detail.data.supportedHandlers))}),{send:V,sendPromise:V,subscribe:w,unsubscribe:function(e){let t=g.indexOf(e);t>-1&&g.splice(t,1)},supports:function(e){return console.warn("bridge.supports method is deprecated. Use bridge.supportsAsync instead."),v(e)},supportsAsync:K,isWebView:S,isIframe:A,isEmbedded:$,isStandalone:function(){return!$()},__setOnSend(e){f=e}}}("3.1.0");!function(e){let t,n,o;if(!function(){try{if("u">typeof localStorage&&"1"===localStorage.getItem("vk-bridge-log"))return!0;if("u">typeof location){let e=new URLSearchParams(location.hash.replace(/^#/,""));if("1"===e.get("vk_log"))return!0;let t=new URLSearchParams(location.search);if("1"===t.get("vk_log"))return!0}}catch{}return!1}()||"u"<typeof window)return;let r=(t=[],n=(e,n)=>{t.push({id:0,dir:"out",method:String(e??""),data:n,ts:Date.now(),requestId:n?.request_id})},o=e=>{let n=e?.detail?.data;t.push({id:0,dir:"in",method:String(e?.detail?.type??""),data:n,ts:Date.now(),requestId:function(e){if(e&&"object"==typeof e&&"request_id"in e){let t=e.request_id;return null!=t?t:void 0}}(n)})},e.__setOnSend?.(n),e.subscribe(o),{pending:t,incomingListener:o,onSend:n});!function(e,t){e.__setOnSend?.(void 0),e.unsubscribe?.(t.incomingListener);let n=function(e={}){let t=e.maxSize??500,n=[],o=0,r=new Set;function i(){for(let e of r)try{e()}catch{}}return{maxSize:t,push(e){let r={id:((o+=1)>0x7fffffff&&(o=1),o),...e};n.push(r),n.length>t&&n.splice(0,n.length-t),i()},all:()=>n.slice(),filter(e){let t=e.trim().toLowerCase();return t?n.filter(e=>{if(e.method.toLowerCase().includes(t))return!0;try{return JSON.stringify(e.data).toLowerCase().includes(t)}catch{return!1}}):n.slice()},clear(){n.length=0,i()},getById:e=>n.find(t=>t.id===e)??null,serialize(e){try{return JSON.stringify(e,null,2)}catch{return JSON.stringify(e.map(e=>({...e,data:"[unserializable]"})),null,2)}},onChange:e=>(r.add(e),()=>r.delete(e))}}({maxSize:500});for(let e of t.pending)n.push({dir:e.dir,method:e.method,data:e.data,ts:e.ts,requestId:e.requestId});e.__setOnSend?.((e,t)=>{n.push({dir:"out",method:String(e??""),data:t,ts:Date.now(),requestId:t?.request_id})}),e.subscribe(e=>{let t=e?.detail?.data;n.push({dir:"in",method:String(e?.detail?.type??""),data:t,ts:Date.now(),requestId:function(e){if(e&&"object"==typeof e&&"request_id"in e){let t=e.request_id;return null!=t?t:void 0}}(t)})});let o=null;try{o=function(e,t){let n,o;if("u"<typeof document)return{show(){},hide(){}};!function(){if("u"<typeof document||document.getElementById(x))return;let e=document.createElement("style");e.id=x,e.textContent=`
 .${b}-root{all:initial;position:fixed;z-index:2147483647;right:12px;bottom:12px;
@@ -1651,6 +1653,33 @@ html[data-theme] .identityHero .profileSync{color:var(--media-muted);text-shadow
  html[data-theme] body>header #member:not(.hasMember){padding-inline:7px;min-width:0;font-size:12px;flex-shrink:0}
 }
 
+/* Collectible ornaments: the tree remains bare until each unique ornament is owned. */
+.treeCollect{margin:18px 0 22px;padding:14px;border:1px solid var(--holiday-border);background:linear-gradient(145deg,var(--holiday-a),var(--holiday-b));border-radius:24px;text-align:left;overflow:hidden}
+.treeCollectHead{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:1px 5px 12px}
+.treeCollectHead small{font-weight:750;color:var(--gold);font-size:.67rem;letter-spacing:.13em}
+.games .treeCollectHead h3{margin:3px 0 0;font-size:1.55rem;letter-spacing:-.04em}
+.treeCollectHead>b{font-variant-numeric:tabular-nums;color:var(--gold);background:var(--wash);padding:8px 13px;border:1px solid var(--holiday-border);border-radius:18px;font-size:.95rem;flex:none}
+.treeStage{position:relative;display:grid;place-items:center;isolation:isolate;border-radius:20px;overflow:hidden;min-height:290px;background:radial-gradient(ellipse at 50% 70%,color-mix(in srgb,var(--gold) 13%,transparent),transparent 72%),var(--wash)}
+.treeAura{position:absolute;inset:15% 11% 22%;background:radial-gradient(ellipse,color-mix(in srgb,var(--gold) 16%,transparent),transparent 65%);z-index:-1;pointer-events:none}
+.treeArtwork{position:relative;width:min(78%,220px);aspect-ratio:3/4;display:grid;place-items:center;margin:14px auto 4px;filter:drop-shadow(0 13px 10px var(--shadow))}
+.treeBare{width:100%;height:100%;object-fit:contain;display:block}
+.treePlacedToy{position:absolute;left:var(--toy-x);top:var(--toy-y);width:var(--toy-width);height:auto;aspect-ratio:1;object-fit:contain;transform:translate(-50%,-50%);filter:drop-shadow(0 2px 3px var(--shadow));pointer-events:none}
+.treeStageNote{padding:9px 10px 13px;text-align:center;color:var(--muted);font-size:.8rem;line-height:1.35}
+.treeCollectProgress{display:flex;align-items:center;gap:12px;padding:13px 2px}
+.treeCollectProgress progress{flex:1;min-width:0;height:6px;accent-color:var(--gold);border-radius:10px}
+.treeCollectProgress small{white-space:nowrap;color:var(--muted);font-size:.72rem}
+.treeStore{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.games .treeToyCard{width:100%;min-height:120px;padding:8px 4px;border:1px solid var(--holiday-border);border-radius:16px;background:var(--panel);display:grid;justify-items:center;align-content:space-between;gap:2px;color:var(--ink);font-size:.8rem;line-height:1.2;overflow:hidden;transition:border-color .25s,transform .25s,box-shadow .25s}
+.games .treeToyCard:not(:disabled):hover{transform:translateY(-2px);border-color:var(--gold);box-shadow:0 6px 16px var(--shadow)}
+.games .treeToyCard:disabled{opacity:1;border-color:var(--success);cursor:default}
+.treeToyArt{display:grid;place-items:center;width:100%;height:55px;pointer-events:none}
+.treeToyArt img{width:60px;height:55px;object-fit:contain;filter:drop-shadow(0 2px 5px var(--shadow))}
+.treeToyCard b{font-size:.73rem;line-height:1.25;font-weight:650;text-align:center;overflow-wrap:anywhere;align-self:start}
+.treeToyCard small{font-size:.82rem;font-weight:750;color:var(--gold);text-align:center}
+.treeToyCard .treeToyOwned{color:var(--success)}.treeToyCard .treeToyShort{color:var(--muted)}
+@media(max-width:400px){.treeCollect{padding:9px;border-radius:20px}.treeCollectHead{padding:3px 4px 10px}.treeCollectHead small{font-size:.6rem}.games .treeCollectHead h3{font-size:1.3rem}.treeStage{min-height:248px}.treeArtwork{width:min(80%,190px)}.treeStore{gap:5px}.games .treeToyCard{min-height:112px;padding:6px 2px;border-radius:12px}.treeToyArt,.treeToyArt img{height:46px}.treeToyArt img{width:50px}.treeToyCard b{font-size:.66rem}.treeToyCard small{font-size:.73rem}.treeCollectProgress small{font-size:.66rem}}
+@media(prefers-reduced-motion:reduce){.games .treeToyCard{transition:none}.games .treeToyCard:not(:disabled):hover{transform:none}}
+
 /* Cohesive controls and responsive rhythm across the entire app. */
 html[data-theme]{
  --ui-radius:14px;--ui-gap:clamp(12px,1.4vw,22px);
@@ -2803,6 +2832,15 @@ html[data-theme] #feedback .discussionSend{min-height:42px;padding:9px 15px}
 }
 @media(max-width:340px){html[data-theme] #feedback .discussionComposeFoot{gap:6px;flex-wrap:wrap}html[data-theme] #feedback .discussionSend{flex:1 1 100%;justify-content:center}}
 @media(prefers-reduced-motion:reduce){.wikiSelectTrigger svg{transition:none}}
+
+/* Collectible album: same design tokens in either theme, isolated from the approved frame/avatar galleries. */
+.albumPanel{overflow:hidden}.albumHeader{position:relative;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);align-items:center;gap:20px;padding:24px;border:1px solid var(--stroke);border-radius:20px;background:radial-gradient(ellipse at 92% 18%,#92743b26,transparent 58%),var(--panel)}.albumHeader h2{font-size:clamp(23px,3vw,34px);line-height:1.15;margin:7px 0}.albumHeader>div>small{font-size:.72rem;letter-spacing:.13em;color:var(--gold);font-weight:800}.albumHeader p{max-width:48ch;color:var(--muted);font-size:.94rem;line-height:1.6}.albumMainProgress{display:grid;gap:4px;max-width:400px;margin:16px 0}.albumMainProgress b{font-size:1.85rem;line-height:1.05}.albumMainProgress b span{font-size:1rem;color:var(--muted);font-weight:500}.albumMainProgress small{color:var(--muted)}.albumMainProgress progress,.albumTierStats progress{width:100%;height:6px;accent-color:var(--rank,var(--gold))}.albumHeaderArt{position:relative;height:clamp(140px,18vw,220px);pointer-events:none}.albumHeaderArt img{position:absolute;width:55%;height:100%;object-fit:contain;filter:drop-shadow(0 10px 12px #1117);left:20%;transform:rotate(-15deg) translateX(-37%)}.albumHeaderArt img:nth-child(2){transform:rotate(12deg) translateX(37%)}.albumHeaderArt img:nth-child(3){transform:rotate(0);z-index:2;background:radial-gradient(ellipse,#ad864336,transparent 70%)}.albumActions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;justify-content:center}.albumHeader .albumActions{justify-content:flex-start}.albumActions button{min-height:44px}.albumTierStats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:16px 0}.albumTierStats button{display:grid;gap:6px;min-width:0;padding:13px 10px;border-radius:14px;border:1px solid color-mix(in srgb,var(--rank) 35%,var(--stroke));background:color-mix(in srgb,var(--rank) 8%,var(--panel));color:var(--ink);text-align:left;transition:background .2s,transform .2s}.albumTierStats button:hover,.albumTierStats button[aria-pressed=true]{background:color-mix(in srgb,var(--rank) 19%,var(--panel));border-color:var(--rank)}.albumTierStats span{font-size:1.05rem;font-weight:900;color:var(--rank);text-shadow:0 1px 5px #24272380}.albumTierStats b{font-size:.76rem;overflow-wrap:anywhere}.albumTierStats small{font-size:.8rem;color:var(--muted)}.albumSources{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.albumSources>div{border:1px solid var(--stroke);border-radius:12px;background:var(--panel);padding:12px;display:grid;gap:4px}.albumSources small{color:var(--muted);line-height:1.4}.albumClaims{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}.albumClaims button{font-size:.78rem}.albumTools{display:grid;gap:10px;border-top:1px solid var(--stroke);padding-top:16px;margin:20px 0 15px}.albumFilters{display:flex;gap:6px;flex-wrap:wrap}.albumFilters button{background:var(--panel);border:1px solid var(--stroke);border-radius:999px;padding:8px 13px;color:var(--ink);font-size:.8rem}.albumFilters button[aria-pressed=true]{background:var(--accent-bg);color:var(--accent-ink);border-color:var(--accent-bg)}.albumSearch{display:flex;gap:8px;align-items:stretch}.albumSearch input{flex:1;min-width:0;border:1px solid var(--stroke);border-radius:12px;background:var(--panel);color:var(--ink);padding:10px 12px}.albumGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(138px,1fr));gap:12px}.albumTile{width:100%;min-width:0;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;justify-items:stretch;justify-content:stretch;gap:7px;padding:9px 8px 11px;background:linear-gradient(155deg,color-mix(in srgb,var(--rank) 11%,var(--panel)),var(--panel) 64%);border:1px solid color-mix(in srgb,var(--rank) 43%,var(--stroke));border-radius:16px;color:var(--ink);text-align:center;transition:transform .24s,border-color .24s,box-shadow .24s;overflow:hidden}.albumTile:hover{transform:translateY(-3px);border-color:var(--rank);box-shadow:0 7px 26px color-mix(in srgb,var(--rank) 23%,transparent)}.albumImage{position:relative;display:block;width:100%;min-width:0;justify-self:stretch;aspect-ratio:3/4;isolation:isolate}.albumPhoto,.albumFallback{position:absolute;width:78%;height:76%;left:11%;top:12%;object-fit:cover;border-radius:5px;background:#202820;display:grid;place-items:center;color:#fff}.albumFallback svg{width:35%;height:auto}.albumFrame{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;z-index:2;filter:drop-shadow(0 3px 4px #0005)}.albumRankMark{position:absolute;z-index:3;top:3%;left:4%;font-size:.77rem;font-weight:900;background:#252522dc;color:var(--rank);min-width:22px;border-radius:7px;padding:3px 5px;border:1px solid var(--rank)}.albumLock{position:absolute;z-index:3;top:43%;left:50%;transform:translateX(-50%);background:#172017c9;color:white;padding:10px;border-radius:50%;display:grid;place-items:center}.albumTile.is-locked .albumPhoto{filter:grayscale(.9) brightness(.42)}.albumTile.is-locked .albumFrame{opacity:.64}.albumCaption{display:flex;flex-direction:column;gap:4px;align-items:center;justify-content:center;min-height:66px}.albumCaption small{font-weight:800;font-size:.67rem;color:color-mix(in srgb,var(--rank) 65%,var(--ink))}.albumCaption b{font-size:.83rem;line-height:1.24;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}.albumCaption>span{font-size:.7rem;color:var(--muted);line-height:1.3}.albumTile.rarity-4.is-owned .albumFrame{animation:albumGoldBreath 5s ease-in-out infinite}.albumTile.rarity-4.is-owned .albumImage:after{content:'';position:absolute;top:7%;left:48%;width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 11px 3px #ffe2a2;opacity:0;z-index:4;animation:albumCrystal 5s ease-in-out infinite;pointer-events:none}@keyframes albumGoldBreath{0%,100%{filter:drop-shadow(0 2px 3px #0005)}50%{filter:drop-shadow(0 0 7px #f4d18c88)}}@keyframes albumCrystal{0%,28%,55%,100%{opacity:0;transform:scale(.3)}39%{opacity:.9;transform:scale(1)}}.albumEmpty{grid-column:1/-1;text-align:center;padding:35px 10px;border:1px dashed var(--stroke);border-radius:14px;color:var(--muted)}.albumPages{display:flex;justify-content:center;align-items:center;gap:12px;margin:20px 0 0}.albumPages small{color:var(--muted);text-align:center}.albumTeaser{margin-top:20px;padding:15px;border:1px solid var(--stroke);border-radius:16px;background:var(--panel);display:grid;grid-template-columns:1fr auto;align-items:center;text-align:left;gap:10px}.games .albumTeaser h3{margin:0 0 5px!important}.albumTeaser small{color:var(--muted)}.albumMiniGrid{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.albumCompact .albumCaption{min-height:45px}.albumCompact .albumCaption>span{display:none}.albumGameActions{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:18px 0}.albumDetail{max-width:390px;margin:12px auto;text-align:center;display:grid;gap:10px}.albumDetail .albumTile{max-width:250px;justify-self:center}.albumDetail h3,.albumDetail p{margin:0;color:var(--ink)}.albumRevealMark{font-size:.9rem;font-weight:800;color:color-mix(in srgb,var(--rank) 72%,var(--ink));letter-spacing:.1em}.albumReveal .albumTile{animation:albumOpen .55s cubic-bezier(.15,.75,.3,1) both}@keyframes albumOpen{from{transform:translateY(14px) scale(.91);opacity:0}to{transform:none;opacity:1}}.giftAlbum{width:min(190px,100%);margin:14px auto;display:grid;gap:5px}.giftAlbum>b{font-size:.82rem}.albumWheelView{max-width:520px;margin:auto!important;text-align:center}.albumWheelView h2{margin-bottom:4px}.albumWheelView p{color:var(--muted);max-width:45ch;margin:7px auto 12px!important}.wheelWallet{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--stroke);background:var(--panel);color:var(--ink);border-radius:999px;padding:8px 13px;font-size:.85rem}.wheelWallet svg{width:18px;height:18px;color:var(--gold)}.albumWheelStage{position:relative;width:min(92%,326px);aspect-ratio:1;margin:20px auto 13px;border-radius:50%;padding:5px;background:radial-gradient(ellipse,#8d734d27,transparent 72%);box-shadow:0 8px 30px #24282040}.albumWheelDisc{width:100%;height:100%;display:block;transition:transform 3.35s cubic-bezier(.15,.7,.1,1);filter:drop-shadow(0 5px 8px #0005)}.albumWheelPointer{position:absolute;left:50%;top:-5px;transform:translateX(-50%);width:20px;height:32px;clip-path:polygon(0 0,100% 0,78% 52%,50% 100%,22% 52%);background:linear-gradient(110deg,#fff1bc,#b08035 53%,#ffe8a6);z-index:4;filter:drop-shadow(0 3px 3px #0008)}.albumWheelHub{position:absolute;top:50%;left:50%;display:grid;place-items:center;width:15%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:3px solid #e8ca85;background:radial-gradient(circle at 35% 20%,#fff0bd,#aa7731 60%,#51411e);color:#fff7d7;font-size:1.6rem;box-shadow:0 3px 8px #0008;text-shadow:0 1px 5px #684a13;pointer-events:none}.wheelLegend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;text-align:left;margin:12px 0 16px}.wheelLegend span{display:flex;align-items:center;gap:7px;font-size:.76rem;padding:8px;border:1px solid var(--stroke);border-radius:10px;background:var(--panel);color:var(--ink)}.wheelLegend i{width:9px;height:9px;flex-shrink:0;border-radius:50%;background:var(--rank)}.wheelLegend b{margin-left:auto;white-space:nowrap}.wheelSpin{width:min(100%,290px);min-height:48px}.wheelResult{min-height:1.4em;font-weight:800;color:var(--gold)!important}.albumWheelEmpty{height:100%;display:grid;place-items:center;border:1px solid var(--stroke);border-radius:50%;color:var(--muted)}
+@media(max-width:620px){.albumHeader{padding:16px;grid-template-columns:minmax(0,1fr);gap:0}.albumHeaderArt{display:none}.albumTierStats{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.albumTierStats button:last-child{grid-column:1/-1}.albumSources{grid-template-columns:1fr;gap:6px}.albumSources>div{padding:9px 12px}.albumGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.albumTile{padding:6px 6px 9px;border-radius:12px}.albumCaption b{font-size:.78rem}.albumHeader .albumActions button{flex:1}.albumFilters button{font-size:.72rem;padding:7px 9px}.albumTeaser{grid-template-columns:1fr;text-align:center}.albumMiniGrid{grid-column:1}.albumDetail .albumTile{max-width:min(220px,76vw)}}
+@media(prefers-reduced-motion:reduce){.albumTile,.albumFrame,.albumReveal .albumTile,.albumWheelDisc,.albumTile.rarity-4.is-owned .albumImage:after{animation:none!important;transition:none!important}}
+
+.albumDetail .albumTile{width:min(250px,100%);grid-template-columns:minmax(0,1fr)}
+
+.albumSources .link{margin:0;padding:5px 0;text-align:left;justify-self:start;min-height:28px;font-size:.75rem}
 </style></head>
 <body>
 <div id="opening" role="status"><div><svg viewBox="0 0 64 50" aria-hidden="true"><g transform="rotate(-10 32 25)"><rect x="3" y="6" width="58" height="38" rx="5" fill="#C6193B"/><path fill="#FFDB8B" d="M32 13l4 7.6 8.5 1.4-6.1 6 1.4 8.5-7.8-4-7.8 4 1.4-8.5-6.1-6 8.5-1.4z"/></g></svg><strong>Wiki Dorama</strong><p id="openingLine">Открываем каталог…</p>
@@ -10591,7 +10629,8 @@ function earn(key){
 }
 function updateTree(){
  const el=$('#treeCount');if(!el)return;
- el.textContent=earned.size===quests.length?'Ёлка сияет!':earned.size+' из '+quests.length+' огней';
+ const count=typeof treeOrnaments==='function'&&me?treeOrnaments().length:0;
+ el.textContent=count===6?'Ёлка украшена!':count+' из 6 игрушек';
 }
 function countdown(now){
  const diff=new Date(now.getFullYear()+1,0,1)-now;
@@ -10633,7 +10672,7 @@ function holidayHome(){
  <div><img src="assets/clock.webp" alt=""><span><b>До Нового года</b><small id="ticks"></small></span></div>
  <button data-present><img src="assets/gift.webp" alt=""><span><b>Подарок дня</b><small>От Вики</small></span></button>
  <button data-globe><img src="assets/globe.webp" alt=""><span><b>Снежный шар</b><small>Предсказание</small></span></button>
- <button data-tree><img src="assets/winter-tree-photo.webp" alt=""><span><b>Моя ёлка</b><small id="treeCount"></small></span></button>
+ <button data-tree><img src="assets/winter-tree-bare.webp" alt=""><span><b>Моя ёлка</b><small id="treeCount"></small></span></button>
  </div>
 `;
 }
@@ -10689,12 +10728,12 @@ function smallPick(d,fromChat=false){
  return `<div class="suggestion"><button data-open="${d.id}" ${fromChat?"data-from-chat":""}><img data-poster-id="${d.id}" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="${esc(art(d))}" alt=""><span><b>${escapeText(d.title)}</b><small>${d.year} · ${escapeText(d.genre)}</small></span></button><button class="circle" data-like="${d.id}">${icon('heart')}</button></div>`;
 }
 function present(){
- resetDay();if(!me.gifts.includes(today())){me.gifts.push(today());saveMe()}
+ resetDay();let card=null;if(!me.gifts.includes(today())){me.gifts.push(today());card=albumDailyGift();saveMe()}else if(me.albumGift?.date===today())card=me.albumGift.key;
  earn('gift');
  const giftDate=new Date(today()+'T12:00Z'),day=dayNumber();emotion('✦');
  const wishes=['Пусть случайная встреча окажется началом хорошей истории.','Пусть сегодня кто-нибудь скажет именно те слова, которых тебе так хотелось услышать.','Желаю тебе вечера без спешки, с горячим чаем и любимыми героями.','Пусть в новом году будет больше поводов смеяться до слёз.','Пусть твоя мечта сбудется ещё до финальных титров.','Желаю тебе найти своё место силы и людей, с которыми там тепло.','Пусть одна хорошая новость потянет за собой целую гирлянду!'];
  const pick=dayMovie();
- show(`<div class="surprise"><img src="assets/viki-1.webp" alt="Вики с подарком"><h2 id="modal-title" tabindex="-1">Подарок на ${giftDate.toLocaleDateString('ru',{day:'numeric',month:'long'})}</h2><p>${wishes[day%wishes.length]}</p>${smallPick(pick)}<small>Новый подарок откроется в полночь по Москве</small><button class="link" data-tree>К моей ёлке</button></div>`);
+ show(`<div class="surprise"><img src="assets/viki-1.webp" alt="Вики с подарком"><h2 id="modal-title" tabindex="-1">Подарок на ${giftDate.toLocaleDateString('ru',{day:'numeric',month:'long'})}</h2><p>${wishes[day%wishes.length]}</p>${smallPick(pick)}${card?'<div class="giftAlbum">'+albumTile(card,true,true)+'<b>Карточка из подарка дня!</b></div>':''}<small>Новый подарок откроется в полночь по Москве</small><button class="link" data-tree>К моей ёлке</button></div>`);
  refreshHearts();
 }
 const forecasts=[
@@ -10714,7 +10753,7 @@ function globe(){
 }
 function tree(){
  const full=earned.size===quests.length;
- show(`<div class="surprise"><img class="fir" style="filter:saturate(${.25+earned.size*.25}) brightness(${.68+earned.size*.11})" src="assets/winter-tree-photo.webp" alt="">
+ show(`<div class="surprise"><img class="fir" style="filter:saturate(${.25+earned.size*.25}) brightness(${.68+earned.size*.11})" src="assets/winter-tree-bare.webp" alt="">
  <h2 tabindex="-1" id="modal-title">${full?'Ёлка сияет!':'Зажги огни на ёлке'}</h2><p>${full?'Все задания выполнены. Вики приготовила тебе сюрприз!':'Каждое задание зажигает один огонёк.'}</p>
  ${full?'<button class="primary" data-bonus>Сюрприз от Вики</button>':''}
  <div class="quests">${quests.map(([k,t,attr])=>`<button ${attr} class="${earned.has(k)?'lit':''}">${icon('star')}${t}<span>${earned.has(k)?'✓':'›'}</span></button>`).join('')}</div></div>`);
@@ -11210,6 +11249,108 @@ window.addEventListener('resize',()=>requestAnimationFrame(bindRails));
 </script>
 <script>
 'use strict';
+// Album identities are fixed; catalogue expansion never changes the rank of an existing card.
+const albumRanks=[
+ {name:'Обычная',plural:'Обычные',color:'#a9bac5',weight:55,art:'card-frame-common.webp',mark:'I'},
+ {name:'Эпическая',plural:'Эпические',color:'#b88fee',weight:25,art:'card-frame-epic.webp',mark:'II'},
+ {name:'Легендарная',plural:'Легендарные',color:'#feb85e',weight:12,art:'card-frame-legendary.webp',mark:'III'},
+ {name:'Мифическая',plural:'Мифические',color:'#62d9e8',weight:6,art:'card-frame-mythic.webp',mark:'IV'},
+ {name:'Золотая · GOLD',plural:'Золотые · GOLD',color:'#ffe2a2',weight:2,art:'card-frame-gold.webp',mark:'V'}
+];
+const albumHash=s=>{let h=2166136261;for(const ch of s){h^=ch.codePointAt(0);h=Math.imul(h,16777619)}return h>>>0};
+const albumIdentity=key=>key.startsWith('a:')?'a:'+personKey(key.slice(2)):key;
+function albumDistinct(keys){const seen=new Set();return keys.filter(k=>{const id=albumIdentity(k);if(seen.has(id))return false;seen.add(id);return true})}
+function albumRank(key){const v=albumHash('wiki-card-v1:'+albumIdentity(key))%100;return v<55?0:v<80?1:v<92?2:v<98?3:4}
+function albumKeys(){return albumDistinct([...new Set([...(Array.isArray(me.albumCards)?me.albumCards:[]).filter(k=>typeof k==='string'&&/^[ad]:.+/.test(k)),...(Array.isArray(me.cards)?me.cards:[]).filter(n=>typeof n==='string'&&n).map(n=>'a:'+n)])])}
+const albumName=key=>key.startsWith('a:')?key.slice(2):movie(+key.slice(2))?.title||'Дорама #'+key.slice(2);
+function albumCard(key){
+ const actor=key.startsWith('a:'),id=key.slice(2),d=actor?null:movie(+id),name=actor?id:d?.title||'Дорама #'+id;
+ return {key,actor,id,name,rank:albumRank(key),image:actor?photoFor(id):d?art(d):'',detail:actor?'Актёр':d?d.year+' · '+d.country:'Дорама',available:actor||available(d)};
+}
+function albumPool(){
+ const titles=visible(),names=uniq(titles.flatMap(castOf));
+ // Only real catalogue assets: no fictional likeness or substitute poster.
+ const hasPhoto=n=>{const row=actorIndex.get(n)||[];return !!(row[1]||actorLocalPhotos.has(n)||actorWikiPhotos.has(n)||actorOtherPhotos.has(n)||actorAgencyPhoto.has(n))};
+ return albumDistinct([...titles.filter(d=>d.poster||storedArt(d.id)||publisherPosters[d.id]||d.cover).map(d=>'d:'+d.id),...names.filter(hasPhoto).map(n=>'a:'+n)]);
+}
+function rankWeights(pool){const have=new Set(albumKeys().map(albumIdentity)),counts=albumRanks.map(()=>0);for(const k of pool)if(!have.has(albumIdentity(k)))counts[albumRank(k)]++;return counts}
+function availableRanks(pool,weights=albumRanks.map(x=>x.weight)){const counts=rankWeights(pool);return weights.map((w,i)=>counts[i]?w:0)}
+function chooseRank(weights,random=Math.random){const total=weights.reduce((a,b)=>a+b,0);if(!total)return -1;let r=random()*total;for(let i=0;i<weights.length;i++){r-=weights[i];if(r<0)return i}return weights.findLastIndex(w=>w>0)}
+function takeAlbumCard(rank=-1,pool=albumPool(),random=Math.random){
+ const owned=new Set(albumKeys().map(albumIdentity));const remaining=albumDistinct(pool).filter(k=>!owned.has(albumIdentity(k)));if(!remaining.length)return null;
+ if(rank<0)rank=chooseRank(availableRanks(pool),random);
+ const candidates=remaining.filter(k=>albumRank(k)===rank);if(!candidates.length)return null;
+ const key=candidates[Math.floor(random()*candidates.length)];
+ // Keep existing actor cards as the canonical storage; only drama IDs need new storage.
+ if(key.startsWith('a:'))me.cards=[...new Set([...(Array.isArray(me.cards)?me.cards:[]),key.slice(2)])];
+ else me.albumCards=[...new Set([...(Array.isArray(me.albumCards)?me.albumCards:[]),key])];return key;
+}
+function albumClaimable(){return achievementRows().filter(x=>x.won&&!(me.albumClaimed||[]).includes(x.id))}
+function albumClaimAchievement(id){if(!albumClaimable().some(x=>x.id===id))return null;const key=takeAlbumCard();if(!key)return null;me.albumClaimed=[...new Set([...(me.albumClaimed||[]),id])];saveMe();return key}
+function albumQuestReward(){
+ if(me.albumQuestDate===today()||new Set((me.daily||[]).filter(k=>k!=='gift')).size<3)return null;
+ const key=takeAlbumCard();if(key){me.albumQuestDate=today();me.albumQuestKey=key}return key;
+}
+function albumDailyGift(){
+ if(me.albumGift?.date===today())return me.albumGift.key||null;
+ const key=Math.random()<.35?takeAlbumCard():null;me.albumGift={date:today(),key};return key;
+}
+function albumArt(file){return typeof fileEdition!=='undefined'&&fileEdition?offlineAssets[file]:'assets/'+file}
+function albumTile(key,owned=true,compact=false){
+ const c=albumCard(key),r=albumRanks[c.rank];
+ const photo=c.image?`<img class="albumPhoto" ${c.actor?'data-actor="'+esc(c.id)+'"':'data-poster-id="'+esc(c.id)+'"'} src="${esc(c.image)}" alt="" decoding="async" loading="lazy" referrerpolicy="no-referrer">`:`<span class="albumFallback">${icon(c.actor?'user':'play')}</span>`;
+ return `<button type="button" class="albumTile rarity-${c.rank} ${owned?'is-owned':'is-locked'}${compact?' albumCompact':''}" data-album-key="${esc(key)}" style="--rank:${r.color}" aria-label="${esc(c.name)} · ${r.name}${owned?'':' · не получена'}"><span class="albumImage">${photo}<img class="albumFrame" src="${esc(albumArt(r.art))}" alt="" loading="lazy" decoding="async"><span class="albumRankMark">${r.mark}</span>${owned?'':'<span class="albumLock">'+icon('lock')+'</span>'}</span><span class="albumCaption"><small>${r.name}</small><b>${esc(c.name)}</b><span>${esc(c.detail)}</span></span></button>`;
+}
+let albumType='all',albumRarity='all',albumStatus='owned',albumPage=1,albumSearch='';
+function albumSelectRows(pool,owned){const own=new Set(owned.map(albumIdentity)),q=albumSearch.trim().toLocaleLowerCase('ru');return albumDistinct([...owned,...pool]).filter(k=>(albumStatus==='all'||(albumStatus==='owned'?own.has(albumIdentity(k)):!own.has(albumIdentity(k))))&&(albumType==='all'||k.startsWith(albumType+':'))&&(albumRarity==='all'||albumRank(k)===+albumRarity)&&(!q||albumName(k).toLocaleLowerCase('ru').includes(q))).sort((a,b)=>Number(own.has(albumIdentity(b)))-Number(own.has(albumIdentity(a)))||albumRank(b)-albumRank(a)||albumName(a).localeCompare(albumName(b),'ru'))}
+function albumOverview(){
+ const owned=albumKeys(),pool=albumPool(),all=albumDistinct([...owned,...pool]),ownedSet=new Set(owned.map(albumIdentity)),byRank=albumRanks.map((r,i)=>({r,i,own:owned.filter(k=>albumRank(k)===i).length,total:all.filter(k=>albumRank(k)===i).length}));
+ const rows=albumSelectRows(pool,owned),limit=24,max=Math.max(1,Math.ceil(rows.length/limit));albumPage=Math.min(albumPage,max);const pageRows=rows.slice((albumPage-1)*limit,albumPage*limit);const claim=albumClaimable();
+ const filters=(field,items,selected)=>items.map(([id,label])=>`<button data-album-${field}="${esc(String(id))}" aria-pressed="${String(id)===String(selected)}">${esc(label)}</button>`).join('');
+ return `<section class="rewardPanel albumPanel"><div class="albumHeader"><div><small>WIKI DORAMA · КОЛЛЕКЦИЯ</small><h2>Альбом карточек</h2><p>Собирай настоящих актёров и дорамы. Пять редкостей, одна карточка каждого героя или дорамы, без повторов.</p><div class="albumMainProgress"><b>${owned.length}<span> / ${all.length}</span></b><small>карточек собрано</small><progress max="${Math.max(all.length,1)}" value="${owned.length}"></progress></div><div class="albumActions"><button class="primary" data-card ${me.coins<20||!rankWeights(pool).some(Boolean)?'disabled':''}>Колесо карточек · 20 ${icon('snow')}</button><button class="secondary" data-wheel>Колесо удачи</button></div></div><div class="albumHeaderArt" aria-hidden="true">${[2,3,4].map(i=>`<img src="${esc(albumArt(albumRanks[i].art))}" alt="">`).join('')}</div></div>
+ <div class="albumTierStats">${byRank.map(({r,i,own,total})=>`<button data-album-rarity="${i}" style="--rank:${r.color}" aria-pressed="${albumRarity===String(i)}"><span>${r.mark}</span><b>${r.plural}</b><small>${own} / ${total}</small><progress max="${Math.max(1,total)}" value="${own}"></progress></button>`).join('')}</div>
+ <div class="albumSources"><div><b>Задания</b><small>${me.albumQuestDate===today()?'Карточка за день получена':'Выполни 3 задания сегодня · '+Math.min(3,new Set((me.daily||[]).filter(k=>k!=='gift')).size)+'/3'}</small><button class="link" data-tree>К заданиям ›</button></div><div><b>Достижения</b><small>${claim.length?'Доступно карточек: '+claim.length:'По одной карточке за каждое достижение'}</small></div><div><b>Подарок дня</b><small>${me.gifts?.includes(today())?'Подарок на сегодня открыт':'35% шанс получить карточку'}</small><button class="link" data-present ${me.gifts?.includes(today())?'disabled':''}>Открыть подарок ›</button></div></div>${claim.length?`<div class="albumClaims">${claim.map(x=>`<button class="secondary" data-album-claim="${esc(x.id)}">${icon('star')} ${esc(x.name)} · забрать карточку</button>`).join('')}</div>`:''}
+ <div class="albumTools"><div class="albumFilters" role="group" aria-label="Тип карточки">${filters('type',[['all','Все'],['a','Актёры'],['d','Дорамы']],albumType)}</div><div class="albumFilters" role="group" aria-label="Состояние коллекции">${filters('status',[['owned','Полученные'],['all','Весь альбом'],['locked','Не получены']],albumStatus)}</div><div class="albumFilters" role="group" aria-label="Редкость">${filters('rarity',[['all','Все уровни'],...albumRanks.map((r,i)=>[i,r.plural])],albumRarity)}</div><form class="albumSearch" data-album-search><input name="q" placeholder="Поиск по альбому" aria-label="Поиск карточек" value="${esc(albumSearch)}"><button class="secondary" type="submit">Найти</button></form></div>
+ <div class="albumGrid">${pageRows.map(k=>albumTile(k,ownedSet.has(albumIdentity(k)))).join('')||'<div class="albumEmpty"><b>Здесь пока нет карточек</b><p>Открой колесо или выбери весь альбом.</p></div>'}</div><div class="albumPages"><button class="secondary" data-album-page="${albumPage-1}" ${albumPage<=1?'disabled':''}>Назад</button><small>${albumPage} из ${max} · карточек: ${rows.length}</small><button class="secondary" data-album-page="${albumPage+1}" ${albumPage>=max?'disabled':''}>Далее</button></div></section>`;
+}
+function albumSummary(){const collection=albumKeys();return `<div class="albumTeaser"><div><h3>Коллекционный альбом</h3><small>Карточек: ${collection.length} · 5 уровней редкости</small></div><button class="secondary" data-album-open>Открыть альбом ›</button>${collection.length?'<div class="albumMiniGrid">'+collection.slice(-3).map(k=>albumTile(k,true,true)).join('')+'</div>':''}</div>`}
+function albumDetail(key){const c=albumCard(key),owned=albumKeys().some(k=>albumIdentity(k)===albumIdentity(key)),r=albumRanks[c.rank];show(titleBar(owned?'Карточка коллекции':'Карточка ещё не получена')+`<div class="albumDetail" style="--rank:${r.color}">${albumTile(key,owned)}<h3>${esc(c.name)}</h3><p>${r.name} · ${owned?'В твоём альбоме':'Можно получить за задания, достижения, подарок дня или в колесе'}</p><div class="albumActions">${c.actor?`<button class="primary" data-cast="${esc(c.id)}">Открыть актёра</button>`:c.available?`<button class="primary" data-open="${esc(c.id)}">Открыть дораму</button>`:''}<button class="secondary" data-album-open>К альбому</button></div></div>`)}
+function albumReveal(key,heading='Новая карточка!'){const c=albumCard(key),r=albumRanks[c.rank];show(titleBar(heading)+`<div class="albumDetail albumReveal" style="--rank:${r.color}"><span class="albumRevealMark">✦ ${r.name} ✦</span>${albumTile(key,true)}<h3>${esc(c.name)}</h3><p>Карточка сохранена в твоём альбоме.</p><div class="albumActions"><button class="primary" data-album-open>В альбом</button><button class="secondary" data-card>Колесо карточек</button></div></div>`)}
+function albumOpen(){if(modal.open)modal.close();rewardTab='cards';albumPage=1;navigate('profile-rewards');if(page==='profile'&&profileSection==='rewards')drawList()}
+function albumRefresh(){if(page==='profile'&&profileSection==='rewards'&&rewardTab==='cards'&&!modal.open)drawList()}
+const fortuneSegments=[{label:'5 ❄',coin:5,color:'#245d55'},{label:'Карта',card:true,color:'#645087'},{label:'10 ❄',coin:10,color:'#34796c'},{label:'15 ❄',coin:15,color:'#8b525c'},{label:'Карта',card:true,color:'#645087'},{label:'25 ❄',coin:25,color:'#39726d'},{label:'30 ❄',coin:30,color:'#9b6946'},{label:'50 ❄',coin:50,color:'#856633'}];
+function albumWheelSvg(segments){
+ const total=segments.reduce((n,x)=>n+x.weight,0),point=(a,r)=>[150+Math.sin(a*Math.PI/180)*r,150-Math.cos(a*Math.PI/180)*r];let angle=0;
+ return `<svg class="albumWheelDisc" viewBox="0 0 300 300" aria-hidden="true"><defs><radialGradient id="wheelSheen"><stop stop-color="#ffffff" stop-opacity=".19"/><stop offset="1" stop-color="#000000" stop-opacity=".24"/></radialGradient></defs><circle cx="150" cy="150" r="145" fill="#27342e" stroke="#e1bb73" stroke-width="3"/>${segments.map(s=>{const width=s.weight/total*360,start=angle,end=angle+width;angle=end;const a=point(start,133),b=point(end,133),m=point(start+width/2,93);const path=width>=359.999?`M150 17 A133 133 0 1 1 150 283 A133 133 0 1 1 150 17 Z`:`M150 150 L${a.join(' ')} A133 133 0 ${width>180?1:0} 1 ${b.join(' ')} Z`;return `<path d="${path}" fill="${s.color}" stroke="#f9e2b3" stroke-opacity=".55" stroke-width="1"/>${width>17?`<text x="${m[0]}" y="${m[1]}" text-anchor="middle" dominant-baseline="central" fill="#fff" font-size="${width>65?15:11}" font-weight="700">${s.label}</text>`:''}`}).join('')}<circle cx="150" cy="150" r="133" fill="url(#wheelSheen)" pointer-events="none"/><circle cx="150" cy="150" r="137" fill="none" stroke="#f1d29a" stroke-width="2"/>${Array.from({length:36},(_,i)=>{const a=point(i*10,141);return `<circle cx="${a[0]}" cy="${a[1]}" r="1.7" fill="#f2d9a3"/>`}).join('')}</svg>`;
+}
+function albumWheel(mode='luck'){
+ resetDay();const cardMode=mode==='card',pool=albumPool(),weights=availableRanks(pool),sum=weights.reduce((a,b)=>a+b,0),segments=cardMode?albumRanks.map((r,i)=>({label:r.mark,color:['#637681','#70519a','#94662f','#257d8b','#b48d37'][i],weight:weights[i],rank:i})).filter(s=>s.weight>0):fortuneSegments.map(x=>({...x,weight:1}));
+ const disabled=cardMode?(me.coins<20||!sum):me.spun,title=cardMode?'Колесо карточек':'Колесо удачи',intro=cardMode?'Новая карточка без повторов за 20 снежинок. Выигрыш гарантирован, редкость случайна.':'Одна бесплатная попытка каждый день. Снежинки или новая карточка.';
+ show(`<div class="games albumWheelView">${titleBar(title)}<p>${intro}</p><div class="wheelWallet">${icon('snow')} <b>${me.coins}</b> снежинок</div><div class="albumWheelStage"><div class="albumWheelPointer"></div>${segments.length?albumWheelSvg(segments):'<div class="albumWheelEmpty">Альбом собран!</div>'}<span class="albumWheelHub">✦</span></div><div class="wheelLegend">${cardMode?albumRanks.map((r,i)=>`<span style="--rank:${r.color}"><i></i>${r.name}<b>${sum?(100*weights[i]/sum).toLocaleString('ru-RU',{maximumFractionDigits:1}):0}%</b></span>`).join(''):segments.map(s=>`<span style="--rank:${s.color}"><i></i>${s.card?'Карточка':s.label}<b>12,5%</b></span>`).join('')}</div><button id="album-spin" class="primary wheelSpin" ${disabled?'disabled':''}>${cardMode?(sum?me.coins<20?'Не хватает снежинок':'Крутить · 20 снежинок':'Все карточки получены'):me.spun?esc(me.prize||'Попытка использована'):'Крутить бесплатно'}</button><p class="wheelResult" role="status" aria-live="polite"></p><div class="albumActions"><button class="secondary" data-album-open>Альбом</button><button class="secondary" ${cardMode?'data-wheel':'data-card'}>${cardMode?'Колесо удачи':'Колесо карточек'}</button><button class="link" data-tree>К заданиям</button></div></div>`);
+ const button=$('#album-spin'),disc=$('.albumWheelDisc'),result=$('.wheelResult');if(disabled||!disc)return;
+ button.onclick=()=>{
+  if(button.disabled||cardMode&&me.coins<20||!cardMode&&me.spun)return;button.disabled=true;
+  const chosen=chooseRank(segments.map(s=>s.weight)),s=segments[chosen];if(!s){button.disabled=false;return}
+  let key=null,prize='';if(cardMode){key=takeAlbumCard(s.rank,pool);if(!key){albumWheel(mode);return}me.coins-=20;prize='Новая карточка · '+albumCard(key).name}
+  else{me.spun=true;if(s.card){key=takeAlbumCard();if(key)prize='Новая карточка · '+albumCard(key).name;else{s.coin=25;me.coins+=25;me.xp+=25;prize='+25 снежинок'}}else{me.coins+=s.coin;me.xp+=s.coin;prize='+'+s.coin+' снежинок'}me.prize=prize}
+  saveMe();const total=segments.reduce((n,x)=>n+x.weight,0),center=(segments.slice(0,chosen).reduce((n,x)=>n+x.weight,0)+s.weight/2)/total*360;disc.style.transform='rotate('+(1800-center)+'deg)';button.textContent='Колесо вращается…';
+  setTimeout(()=>{if(!button.isConnected)return;if(key){albumReveal(key);return}button.textContent=prize;result.textContent=prize;$('.wheelWallet b').textContent=me.coins},motion.matches?0:3400);
+ };
+}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset;
+ if(a.albumOpen!==undefined)albumOpen();
+ if(a.albumKey)albumDetail(a.albumKey);
+ if(a.albumClaim){const key=albumClaimAchievement(a.albumClaim);if(key)albumReveal(key,'Карточка за достижение!');else message('Награда уже получена или альбом собран')}
+ if(['all','a','d'].includes(a.albumType)){albumType=a.albumType;albumPage=1;albumRefresh()}
+ if(['all','owned','locked'].includes(a.albumStatus)){albumStatus=a.albumStatus;albumPage=1;albumRefresh()}
+ if(['all','0','1','2','3','4'].includes(a.albumRarity)){albumRarity=a.albumRarity;albumPage=1;albumRefresh()}
+ if(a.albumPage&&+a.albumPage>=1){albumPage=+a.albumPage;albumRefresh();document.querySelector('.albumTools')?.scrollIntoView({block:'nearest'})}
+});
+document.addEventListener('submit',e=>{if(!e.target.matches('[data-album-search]'))return;e.preventDefault();albumSearch=String(new FormData(e.target).get('q')||'');albumPage=1;albumRefresh()});
+
+</script>
+<script>
+'use strict';
 // Gold collection release; verified assets are immutable by their cache version.
 let me,tabState=1,guestSnapshot={};
 function mergeGuest(){
@@ -11217,7 +11358,7 @@ function mergeGuest(){
  const other=local('_cinema',null);if(!other)return;
  for(const [key,value] of Object.entries(other)){
   if(key==='history')continue;
-  if(['unlockedFrames','unlockedAchievements','unlockedAvatars'].includes(key)&&Array.isArray(value)){me[key]=uniq([...(me[key]||[]),...value]);continue}
+  if(['unlockedFrames','unlockedAchievements','unlockedAvatars','albumCards','albumClaimed','cards'].includes(key)&&Array.isArray(value)){me[key]=uniq([...(me[key]||[]),...value]);continue}
   if(JSON.stringify(me[key])===guestSnapshot[key])me[key]=value;
  }
 }
@@ -11247,7 +11388,35 @@ window.addEventListener('storage',e=>{
 });
 const tasks={open:'Открой дораму',like:'Добавь в избранное',chat:'Спроси Вики',quiz:'Пройди дорамометр',gift:'Забери подарок',guess:'Угадай дораму',rate:'Оцени дораму',episode:'Посмотри серию'};
 const looks=['По сезону','Зима','Весна','Лето','Осень'];
-const decor=['⭐','🔔','🎀','🍬','🧸','💎'];
+// Stable ornament IDs preserve the user's existing purchases and the six-ornament achievement.
+const decor=[
+ {name:'Золотая звезда',asset:'star',price:35,x:50,y:8,w:20},
+ {name:'Звонкие колокольчики',asset:'bells',price:10,x:40,y:39,w:19},
+ {name:'Бархатный бант',asset:'ribbon',price:15,x:64,y:43,w:21},
+ {name:'Карамельная конфета',asset:'candy',price:20,x:32,y:66,w:18},
+ {name:'Снежный мишка',asset:'bear',price:30,x:51,y:69,w:22},
+ {name:'Ледяной кристалл',asset:'crystal',price:50,x:71,y:64,w:21}
+];
+function treeOrnaments(){
+ return [...new Set((Array.isArray(me?.toys)?me.toys:[]).filter(i=>Number.isInteger(i)&&i>=0&&i<decor.length))];
+}
+function purchaseToy(i){
+ if(!festival()||!Number.isInteger(i)||!decor[i])return {ok:false,reason:'Эта игрушка недоступна'};
+ const toys=treeOrnaments(),item=decor[i];
+ if(toys.includes(i))return {ok:false,reason:'Игрушка уже на ёлке'};
+ if(me.coins<item.price)return {ok:false,reason:'Нужно ещё '+(item.price-me.coins)+' ❄'};
+ me.coins-=item.price;me.toys=[...toys,i];saveMe();updateTree();
+ return {ok:true,reason:item.name+' — на ёлке!'};
+}
+function winterTreeMarkup(){
+ const owned=treeOrnaments(),total=decor.length;
+ return `<section class="treeCollect"><div class="treeCollectHead"><div><small>ПРАЗДНИЧНАЯ КОЛЛЕКЦИЯ</small><h3>Моя ёлка</h3></div><b aria-label="Собрано игрушек">${owned.length} / ${total}</b></div>
+ <div class="treeStage"><div class="treeAura"></div><div class="treeArtwork"><img class="treeBare" src="assets/winter-tree-bare.webp" alt="Ёлка">${owned.map(i=>{const x=decor[i];return `<img class="treePlacedToy" src="assets/tree-toy-${x.asset}.webp" alt="${esc(x.name)}" style="--toy-x:${x.x}%;--toy-y:${x.y}%;--toy-width:${x.w}%">`}).join('')}</div>
+ <div class="treeStageNote">${owned.length===total?'Все игрушки собраны!':owned.length?'Твои украшения остаются на ёлке':'Укрась ёлку — выбери первую игрушку'}</div></div>
+ <div class="treeCollectProgress"><progress value="${owned.length}" max="${total}" aria-label="Прогресс украшения ёлки"></progress><small>${total-owned.length?'Осталось: '+(total-owned.length):'Коллекция завершена'}</small></div>
+ <div class="treeStore">${decor.map((item,i)=>{const have=owned.includes(i),enough=me.coins>=item.price;return `<button class="treeToyCard" type="button" data-toy="${i}" aria-label="${esc(item.name)}: ${have?'уже куплено':item.price+' снежинок'}" ${have?'disabled':''}><span class="treeToyArt"><img src="assets/tree-toy-${item.asset}.webp" alt="" loading="lazy"></span><b>${esc(item.name)}</b><small class="${have?'treeToyOwned':enough?'':'treeToyShort'}">${have?'✓ На ёлке':item.price+' ❄'}</small></button>`}).join('')}</div>
+ </section>`;
+}
 function startProfile(){
  const starting=!me||loginBusy,mode=window.wikiInitialAppearance?.mode;
  me={history:{},finished:[],seconds:0,auto:true,xp:0,coins:0,daily:[],cards:[],toys:[],gifts:[],look:0,theme:vk?'auto':'dark',...local('_cinema',{})};
@@ -11262,7 +11431,7 @@ function grant(n){me.xp+=n;me.coins+=n;saveMe()}
 function quest(k){
  if(!me||!tasks[k])return;
  resetDay();if(me.daily.includes(k))return;
- me.daily.push(k);grant(k==='gift'?15:5);
+ me.daily.push(k);const card=albumQuestReward();grant(k==='gift'?15:5);if(card)message('Карточка за задания: '+albumName(card));
  document.querySelectorAll('[data-balance]').forEach(x=>x.textContent=me.coins);
 }
 function foxIndex(){
@@ -11283,7 +11452,7 @@ function activities(){
  ${festival()?`<button data-tree>${fox()}<span><small>${esc(prefs.name||'Зимний фестиваль')}</small><b>Игры и подарки ›</b></span></button>`:'<button data-quiz>'+fox()+'Дорамометр ›</button>'}</div>`;
 }
 function album(){
- return me.cards.length?'<div class="bar people">'+me.cards.map(actorChip).join('')+'</div>':'<small>Выиграй карточку в колесе Вики или обменяй 20 снежинок.</small>';
+ return albumSummary();
 }
 // Milestone IDs are permanent so old profiles and switched devices keep their rewards.
 const milestones=[
@@ -11426,7 +11595,7 @@ function profileLibrary(){
 }
 /* Reward hub: earned entries use the existing permanent unlock rules and IDs. */
 let rewardTab='overview',rewardFilter='all';
-const rewardTabs=[['overview','Обзор','home'],['achievements','Достижения','star'],['frames','Рамки аватара','glint'],['avatars','Аватарки','user'],['cards','Карточки актёров','sets']];
+const rewardTabs=[['overview','Обзор','home'],['achievements','Достижения','star'],['frames','Рамки аватара','glint'],['avatars','Аватарки','user'],['cards','Альбом карточек','sets']];
 const rewardProgress=(current,goal)=>Math.max(0,Math.min(goal,Number(current)||0));
 function rewardEntries(){
  const achievement=achievementRows().map(x=>({...x,kind:'achievement',tier:'achievement',available:x.won,art:'badge-'+x.id+'.webp'}));
@@ -11480,7 +11649,7 @@ function rewardHero(rows,stats,daily){
 }
 function rewardNavigation(stats){
  const count={achievements:stats.achievement,frames:stats.frame,avatars:stats.avatar};
- return '<div class="rewardTabs" role="group" aria-label="Категории наград">'+rewardTabs.map(([key,title,ico])=>`<button data-reward-tab="${key}" aria-pressed="${rewardTab===key}">${icon(ico)}<span>${title}</span>${count[key]?'<small>'+count[key].won+'/'+count[key].total+'</small>':key==='cards'?'<small>'+new Set(me.cards||[]).size+'</small>':''}</button>`).join('')+'</div>';
+ return '<div class="rewardTabs" role="group" aria-label="Категории наград">'+rewardTabs.map(([key,title,ico])=>`<button data-reward-tab="${key}" aria-pressed="${rewardTab===key}">${icon(ico)}<span>${title}</span>${count[key]?'<small>'+count[key].won+'/'+count[key].total+'</small>':key==='cards'?'<small>'+albumKeys().length+'</small>':''}</button>`).join('')+'</div>';
 }
 function rewardDaily(daily){
  const done=daily.filter(x=>x.done).length;
@@ -11504,12 +11673,9 @@ function rewardAchievementPanel(rows,stats){
 }
 function rewardAchievementDialog(id){
  const x=rewardEntries().find(v=>v.kind==='achievement'&&v.id===id);if(!x)return;
- show(titleBar('Достижение')+`<div class="rewardDetail"><span class="rewardDetailArt">${rewardArtwork(x)}</span><h3>${esc(x.name)}</h3><span class="${x.available?'rewardDone':'rewardDetailLocked'}">${icon(x.available?'check':'lock')} ${x.available?'Получено':'Ещё не получено'}</span><p>${esc(x.task)}</p>${rewardMeter(x)}<p class="hint">Награда сохраняется в коллекции после выполнения условия.</p><button class="primary" data-close>Готово</button></div>`);
+ show(titleBar('Достижение')+`<div class="rewardDetail"><span class="rewardDetailArt">${rewardArtwork(x)}</span><h3>${esc(x.name)}</h3><span class="${x.available?'rewardDone':'rewardDetailLocked'}">${icon(x.available?'check':'lock')} ${x.available?'Получено':'Ещё не получено'}</span><p>${esc(x.task)}</p>${rewardMeter(x)}<p class="hint">Награда сохраняется в коллекции после выполнения условия.</p>${x.available&&!(me.albumClaimed||[]).includes(x.id)?'<button class="secondary" data-album-claim="'+esc(x.id)+'">Забрать карточку за достижение</button>':''}<button class="primary" data-close>Готово</button></div>`);
 }
-function rewardCardsPanel(){
- const count=new Set(me.cards||[]).size;
- return `<section class="rewardPanel rewardActorCards"><div class="rewardPanelHead"><div><h2>Карточки актёров</h2><p>Пополняй личный альбом фотографиями любимых актёров.</p></div><span class="rewardCount">${count}</span></div><div class="rewardCardsTrade"><img src="assets/badge-collector.webp" alt=""><div><h3>Открой новую карточку</h3><p>Случайная карточка из каталога за 20 снежинок. Дубликатов не будет.</p><button class="primary" data-card ${me.coins<20?'disabled':''}>Открыть · 20 ${icon('snow')}</button>${festival()?'<button class="link" data-wheel>Колесо удачи</button>':''}</div></div><div class="rewardAlbum">${album()}</div></section>`;
-}
+function rewardCardsPanel(){return albumOverview()}
 function profileRewards(){
  const rows=rewardEntries(),stats=rewardStats(rows),daily=rewardDailyTasks(),best=rewardBest(rows);
  let content='';
@@ -11560,33 +11726,13 @@ function gameRoom(){
  const keys={open:'data-lucky',like:'data-lucky',chat:'data-viki',quiz:'data-quiz',gift:'data-present',guess:'data-guess',rate:'data-lucky',episode:'data-nav="catalog"'};
  show(`<div class="games">${titleBar(festival()?prefs.name||'Зимний фестиваль':'Задания Вики')}<p>${esc(prefs.greeting||'Каждое задание приносит 5 снежинок один раз в день. За подарок дня получишь 15!')}</p>
  <div class="bar"><b>❄ <span data-balance>${me.coins}</span></b> · Дружба ур. ${level()}<button data-look class="link">Гардероб</button><button class="link" data-frame-menu>Рамки аватара</button></div>
- ${festival()?`${musicButton()}<div class="firBox"><img src="assets/winter-tree-photo.webp" alt="Моя ёлка">${me.toys.map(i=>`<span style="left:${[50,40,59,32,49,66][i]}%;top:${[14,38,38,64,64,64][i]}%">${decor[i]}</span>`).join('')}</div>
- <small>Укрась ёлку · 10 ❄ за игрушку</small><div class="bar">${decor.map((x,i)=>`<button aria-label="Игрушка ${i+1}" data-toy="${i}" ${me.toys.includes(i)?'disabled':''}>${x}</button>`).join('')}</div>
+ ${festival()?`${musicButton()}${winterTreeMarkup()}
  <h3>Адвент · ${now.toLocaleString('ru',{month:'long'})}</h3><div class="week">${giftDays.map(day=>`<button data-present ${day!==today()||me.gifts.includes(day)?'disabled':''}>${day.slice(8)}<br>${me.gifts.includes(day)?'✓':day===today()?'🎁':day>today()?'◇':'·'}</button>`).join('')}</div>
  <div class="bar"><button class="primary" data-wheel>Колесо удачи</button><button class="secondary" data-guess>Угадай дораму</button></div>`:''}
  ${earned.size>=4?'<button class="link" data-bonus>Тайный кинозал ›</button>':''}<h3>Задания на сегодня</h3><div class="quests">${Object.keys(tasks).filter(k=>(festival()||!['gift','guess'].includes(k))&&(k!=='episode'||visible().some(d=>d.videos?.length))).map(k=>`<button ${keys[k]} class="${me.daily.includes(k)?'lit':''}">${icon('star')}${tasks[k]}<span>${me.daily.includes(k)?'✓':'›'}</span></button>`).join('')}</div>
- <button class="link" data-card>Новая карточка актёра · 20 ❄</button>${album()}<button class="link" data-secret>✦</button></div>`);
+ <div class="albumGameActions"><button class="primary" data-card>Колесо карточек · 20 ❄</button><button class="secondary" data-album-open>Альбом</button></div>${album()}<button class="link" data-secret>✦</button></div>`);
 }
-function drawActor(cost){
- const actors=uniq(visible().flatMap(castOf)).filter(n=>!me.cards.includes(n));
- if(!actors.length)return 'Коллекция полна';
- if(me.coins<cost)return 'Не хватает снежинок';
- const n=sample(actors);me.coins-=cost;me.cards.push(n);saveMe();return 'Новая карточка · '+n;
-}
-function wheel(){
- resetDay();
- const labels=['5 ❄','Актёр','10 ❄','15 ❄','Актёр','25 ❄'];
- show(`<div class="games">${titleBar('Колесо удачи')}<p>Одна попытка в день</p><div class="wheel">${labels.map((n,i)=>`<b style="transform:rotate(${i*60}deg) translateY(-82px)">${n}</b>`).join('')}</div><button class="primary" id="spin" ${me.spun?'disabled':''}>${me.spun?esc(me.prize):'Крутить'}</button><button class="link" data-tree>К заданиям</button></div>`);
- const button=$('#spin'),disc=$('.wheel');
- button.onclick=()=>{
-  if(me.spun)return;
-  me.spun=true;button.disabled=true;
-  const i=Math.floor(Math.random()*6),n=parseInt(labels[i]);
-  me.prize=n?'Выигрыш · '+labels[i]:drawActor(0);grant(n||0);
-  disc.style.transform='rotate('+(1440-i*60)+'deg)';
-  setTimeout(()=>button.textContent=me.prize,motion.matches?0:2650);
- };
-}
+function wheel(){albumWheel('luck')}
 function guess(){
  const pool=visible().filter(d=>d.id<=160),choices=[];
  while(choices.length<Math.min(4,pool.length)){const d=sample(pool);if(!choices.includes(d))choices.push(d)}
@@ -11628,11 +11774,11 @@ document.addEventListener('click',async e=>{
  if('look'in a)costume();
  if(a.costume){me.look=+a.costume;saveMe();applyLook();costume();if(page==='home'||page==='profile')navigate(page,true)}
  if('code'in a)try{await navigator.clipboard.writeText(auth.person);message('Код скопирован')}catch{message(auth.person)}
- if(a.toy&&!me.toys.includes(+a.toy)){
-  if(me.coins<10)return message('Нужно ещё '+(10-me.coins)+' ❄');
-  me.coins-=10;me.toys.push(+a.toy);saveMe();gameRoom();emotion('✦');
+ if('toy'in a){
+  const result=purchaseToy(Number(a.toy));if(!result.ok)return message(result.reason);
+  gameRoom();emotion('✦');message(result.reason);
  }
- if('card'in a){const msg=drawActor(20);if(page==='profile'&&profileSection==='rewards'&&rewardTab==='cards'&&!modal.open)drawList();else gameRoom();message(msg)}
+ if('card'in a)albumWheel('card');
  if('secret'in a&&++taps%3===0){if(!me.secret){me.secret=true;grant(30)}bonus()}
  if('guess'in a)guess();
  if('wheel'in a)wheel();

@@ -20,7 +20,7 @@ const tasks={open:'Открой дораму',like:'Добавь в избран
 
 const frameAvailable=id=>false,framePreview=id=>'<span>frame'+id+'</span>',frameStatus=()=>'<progress/>',wornFrame=()=>0,frameGallery=()=>'<div>Рамки аватара</div>',avatarGallery=()=>'<div>Коллекция аватарок</div>';
 const suggest=()=>films,rail=(list,subtitle)=>list.map(d=>d.title+' '+subtitle(d)).join(' '),posters=list=>list.map(d=>d.title).join(' '),episodeLabel=()=> 'Серия 3',clock=t=>'01:15',actorChip=x=>x;
-const myLists=()=>[],personalSets=()=>'',personalMode=()=>false,album=()=>'<p>Коллекция актёров</p>',awards=()=>'<span>Киноман</span>';
+const albumKeys=()=>me.cards.map(n=>'a:'+n);const myLists=()=>[],personalSets=()=>'',personalMode=()=>false,album=()=>'<p>Коллекция актёров</p>',awards=()=>'<span>Киноман</span>';
 const profileHeader=()=>'<header>Аватар</header>',profileAccess=()=>'<div>Связанные аккаунты</div>',providerButtons=()=>'<button>Войти через Google</button>',festival=()=>true;
 `;
 const api=runInNewContext([fixture,routeSrc,viewSrc,`({render:(part='overview')=>{profileSection=part;return profileView()},routeKey,parseProfileRoute,profileRoute,setPart:p=>profileSection=p,fill:()=>{me.history={1:{state:1,stamp:1,url:'url',time:75},2:{state:3,stamp:2}};me.finished=['1/1/1'];me.seconds=3600;saved.add(1)},setTab:n=>tabState=n,login:()=>account={label:'Синхронизировано'}})`].join('\n'));

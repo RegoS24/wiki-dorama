@@ -6,7 +6,7 @@ function mergeGuest(){
  const other=local('_cinema',null);if(!other)return;
  for(const [key,value] of Object.entries(other)){
   if(key==='history')continue;
-  if(['unlockedFrames','unlockedAchievements','unlockedAvatars'].includes(key)&&Array.isArray(value)){me[key]=uniq([...(me[key]||[]),...value]);continue}
+  if(['unlockedFrames','unlockedAchievements','unlockedAvatars','albumCards','albumClaimed','cards'].includes(key)&&Array.isArray(value)){me[key]=uniq([...(me[key]||[]),...value]);continue}
   if(JSON.stringify(me[key])===guestSnapshot[key])me[key]=value;
  }
 }
@@ -36,7 +36,35 @@ window.addEventListener('storage',e=>{
 });
 const tasks={open:'Открой дораму',like:'Добавь в избранное',chat:'Спроси Вики',quiz:'Пройди дорамометр',gift:'Забери подарок',guess:'Угадай дораму',rate:'Оцени дораму',episode:'Посмотри серию'};
 const looks=['По сезону','Зима','Весна','Лето','Осень'];
-const decor=['⭐','🔔','🎀','🍬','🧸','💎'];
+// Stable ornament IDs preserve the user's existing purchases and the six-ornament achievement.
+const decor=[
+ {name:'Золотая звезда',asset:'star',price:35,x:50,y:8,w:20},
+ {name:'Звонкие колокольчики',asset:'bells',price:10,x:40,y:39,w:19},
+ {name:'Бархатный бант',asset:'ribbon',price:15,x:64,y:43,w:21},
+ {name:'Карамельная конфета',asset:'candy',price:20,x:32,y:66,w:18},
+ {name:'Снежный мишка',asset:'bear',price:30,x:51,y:69,w:22},
+ {name:'Ледяной кристалл',asset:'crystal',price:50,x:71,y:64,w:21}
+];
+function treeOrnaments(){
+ return [...new Set((Array.isArray(me?.toys)?me.toys:[]).filter(i=>Number.isInteger(i)&&i>=0&&i<decor.length))];
+}
+function purchaseToy(i){
+ if(!festival()||!Number.isInteger(i)||!decor[i])return {ok:false,reason:'Эта игрушка недоступна'};
+ const toys=treeOrnaments(),item=decor[i];
+ if(toys.includes(i))return {ok:false,reason:'Игрушка уже на ёлке'};
+ if(me.coins<item.price)return {ok:false,reason:'Нужно ещё '+(item.price-me.coins)+' ❄'};
+ me.coins-=item.price;me.toys=[...toys,i];saveMe();updateTree();
+ return {ok:true,reason:item.name+' — на ёлке!'};
+}
+function winterTreeMarkup(){
+ const owned=treeOrnaments(),total=decor.length;
+ return `<section class="treeCollect"><div class="treeCollectHead"><div><small>ПРАЗДНИЧНАЯ КОЛЛЕКЦИЯ</small><h3>Моя ёлка</h3></div><b aria-label="Собрано игрушек">${owned.length} / ${total}</b></div>
+ <div class="treeStage"><div class="treeAura"></div><div class="treeArtwork"><img class="treeBare" src="assets/winter-tree-bare.webp" alt="Ёлка">${owned.map(i=>{const x=decor[i];return `<img class="treePlacedToy" src="assets/tree-toy-${x.asset}.webp" alt="${esc(x.name)}" style="--toy-x:${x.x}%;--toy-y:${x.y}%;--toy-width:${x.w}%">`}).join('')}</div>
+ <div class="treeStageNote">${owned.length===total?'Все игрушки собраны!':owned.length?'Твои украшения остаются на ёлке':'Укрась ёлку — выбери первую игрушку'}</div></div>
+ <div class="treeCollectProgress"><progress value="${owned.length}" max="${total}" aria-label="Прогресс украшения ёлки"></progress><small>${total-owned.length?'Осталось: '+(total-owned.length):'Коллекция завершена'}</small></div>
+ <div class="treeStore">${decor.map((item,i)=>{const have=owned.includes(i),enough=me.coins>=item.price;return `<button class="treeToyCard" type="button" data-toy="${i}" aria-label="${esc(item.name)}: ${have?'уже куплено':item.price+' снежинок'}" ${have?'disabled':''}><span class="treeToyArt"><img src="assets/tree-toy-${item.asset}.webp" alt="" loading="lazy"></span><b>${esc(item.name)}</b><small class="${have?'treeToyOwned':enough?'':'treeToyShort'}">${have?'✓ На ёлке':item.price+' ❄'}</small></button>`}).join('')}</div>
+ </section>`;
+}
 function startProfile(){
  const starting=!me||loginBusy,mode=window.wikiInitialAppearance?.mode;
  me={history:{},finished:[],seconds:0,auto:true,xp:0,coins:0,daily:[],cards:[],toys:[],gifts:[],look:0,theme:vk?'auto':'dark',...local('_cinema',{})};
@@ -51,7 +79,7 @@ function grant(n){me.xp+=n;me.coins+=n;saveMe()}
 function quest(k){
  if(!me||!tasks[k])return;
  resetDay();if(me.daily.includes(k))return;
- me.daily.push(k);grant(k==='gift'?15:5);
+ me.daily.push(k);const card=albumQuestReward();grant(k==='gift'?15:5);if(card)message('Карточка за задания: '+albumName(card));
  document.querySelectorAll('[data-balance]').forEach(x=>x.textContent=me.coins);
 }
 function foxIndex(){
@@ -72,7 +100,7 @@ function activities(){
  ${festival()?`<button data-tree>${fox()}<span><small>${esc(prefs.name||'Зимний фестиваль')}</small><b>Игры и подарки ›</b></span></button>`:'<button data-quiz>'+fox()+'Дорамометр ›</button>'}</div>`;
 }
 function album(){
- return me.cards.length?'<div class="bar people">'+me.cards.map(actorChip).join('')+'</div>':'<small>Выиграй карточку в колесе Вики или обменяй 20 снежинок.</small>';
+ return albumSummary();
 }
 // Milestone IDs are permanent so old profiles and switched devices keep their rewards.
 const milestones=[
@@ -215,7 +243,7 @@ function profileLibrary(){
 }
 /* Reward hub: earned entries use the existing permanent unlock rules and IDs. */
 let rewardTab='overview',rewardFilter='all';
-const rewardTabs=[['overview','Обзор','home'],['achievements','Достижения','star'],['frames','Рамки аватара','glint'],['avatars','Аватарки','user'],['cards','Карточки актёров','sets']];
+const rewardTabs=[['overview','Обзор','home'],['achievements','Достижения','star'],['frames','Рамки аватара','glint'],['avatars','Аватарки','user'],['cards','Альбом карточек','sets']];
 const rewardProgress=(current,goal)=>Math.max(0,Math.min(goal,Number(current)||0));
 function rewardEntries(){
  const achievement=achievementRows().map(x=>({...x,kind:'achievement',tier:'achievement',available:x.won,art:'badge-'+x.id+'.webp'}));
@@ -269,7 +297,7 @@ function rewardHero(rows,stats,daily){
 }
 function rewardNavigation(stats){
  const count={achievements:stats.achievement,frames:stats.frame,avatars:stats.avatar};
- return '<div class="rewardTabs" role="group" aria-label="Категории наград">'+rewardTabs.map(([key,title,ico])=>`<button data-reward-tab="${key}" aria-pressed="${rewardTab===key}">${icon(ico)}<span>${title}</span>${count[key]?'<small>'+count[key].won+'/'+count[key].total+'</small>':key==='cards'?'<small>'+new Set(me.cards||[]).size+'</small>':''}</button>`).join('')+'</div>';
+ return '<div class="rewardTabs" role="group" aria-label="Категории наград">'+rewardTabs.map(([key,title,ico])=>`<button data-reward-tab="${key}" aria-pressed="${rewardTab===key}">${icon(ico)}<span>${title}</span>${count[key]?'<small>'+count[key].won+'/'+count[key].total+'</small>':key==='cards'?'<small>'+albumKeys().length+'</small>':''}</button>`).join('')+'</div>';
 }
 function rewardDaily(daily){
  const done=daily.filter(x=>x.done).length;
@@ -293,12 +321,9 @@ function rewardAchievementPanel(rows,stats){
 }
 function rewardAchievementDialog(id){
  const x=rewardEntries().find(v=>v.kind==='achievement'&&v.id===id);if(!x)return;
- show(titleBar('Достижение')+`<div class="rewardDetail"><span class="rewardDetailArt">${rewardArtwork(x)}</span><h3>${esc(x.name)}</h3><span class="${x.available?'rewardDone':'rewardDetailLocked'}">${icon(x.available?'check':'lock')} ${x.available?'Получено':'Ещё не получено'}</span><p>${esc(x.task)}</p>${rewardMeter(x)}<p class="hint">Награда сохраняется в коллекции после выполнения условия.</p><button class="primary" data-close>Готово</button></div>`);
+ show(titleBar('Достижение')+`<div class="rewardDetail"><span class="rewardDetailArt">${rewardArtwork(x)}</span><h3>${esc(x.name)}</h3><span class="${x.available?'rewardDone':'rewardDetailLocked'}">${icon(x.available?'check':'lock')} ${x.available?'Получено':'Ещё не получено'}</span><p>${esc(x.task)}</p>${rewardMeter(x)}<p class="hint">Награда сохраняется в коллекции после выполнения условия.</p>${x.available&&!(me.albumClaimed||[]).includes(x.id)?'<button class="secondary" data-album-claim="'+esc(x.id)+'">Забрать карточку за достижение</button>':''}<button class="primary" data-close>Готово</button></div>`);
 }
-function rewardCardsPanel(){
- const count=new Set(me.cards||[]).size;
- return `<section class="rewardPanel rewardActorCards"><div class="rewardPanelHead"><div><h2>Карточки актёров</h2><p>Пополняй личный альбом фотографиями любимых актёров.</p></div><span class="rewardCount">${count}</span></div><div class="rewardCardsTrade"><img src="assets/badge-collector.webp" alt=""><div><h3>Открой новую карточку</h3><p>Случайная карточка из каталога за 20 снежинок. Дубликатов не будет.</p><button class="primary" data-card ${me.coins<20?'disabled':''}>Открыть · 20 ${icon('snow')}</button>${festival()?'<button class="link" data-wheel>Колесо удачи</button>':''}</div></div><div class="rewardAlbum">${album()}</div></section>`;
-}
+function rewardCardsPanel(){return albumOverview()}
 function profileRewards(){
  const rows=rewardEntries(),stats=rewardStats(rows),daily=rewardDailyTasks(),best=rewardBest(rows);
  let content='';
@@ -349,33 +374,13 @@ function gameRoom(){
  const keys={open:'data-lucky',like:'data-lucky',chat:'data-viki',quiz:'data-quiz',gift:'data-present',guess:'data-guess',rate:'data-lucky',episode:'data-nav="catalog"'};
  show(`<div class="games">${titleBar(festival()?prefs.name||'Зимний фестиваль':'Задания Вики')}<p>${esc(prefs.greeting||'Каждое задание приносит 5 снежинок один раз в день. За подарок дня получишь 15!')}</p>
  <div class="bar"><b>❄ <span data-balance>${me.coins}</span></b> · Дружба ур. ${level()}<button data-look class="link">Гардероб</button><button class="link" data-frame-menu>Рамки аватара</button></div>
- ${festival()?`${musicButton()}<div class="firBox"><img src="assets/winter-tree-photo.webp" alt="Моя ёлка">${me.toys.map(i=>`<span style="left:${[50,40,59,32,49,66][i]}%;top:${[14,38,38,64,64,64][i]}%">${decor[i]}</span>`).join('')}</div>
- <small>Укрась ёлку · 10 ❄ за игрушку</small><div class="bar">${decor.map((x,i)=>`<button aria-label="Игрушка ${i+1}" data-toy="${i}" ${me.toys.includes(i)?'disabled':''}>${x}</button>`).join('')}</div>
+ ${festival()?`${musicButton()}${winterTreeMarkup()}
  <h3>Адвент · ${now.toLocaleString('ru',{month:'long'})}</h3><div class="week">${giftDays.map(day=>`<button data-present ${day!==today()||me.gifts.includes(day)?'disabled':''}>${day.slice(8)}<br>${me.gifts.includes(day)?'✓':day===today()?'🎁':day>today()?'◇':'·'}</button>`).join('')}</div>
  <div class="bar"><button class="primary" data-wheel>Колесо удачи</button><button class="secondary" data-guess>Угадай дораму</button></div>`:''}
  ${earned.size>=4?'<button class="link" data-bonus>Тайный кинозал ›</button>':''}<h3>Задания на сегодня</h3><div class="quests">${Object.keys(tasks).filter(k=>(festival()||!['gift','guess'].includes(k))&&(k!=='episode'||visible().some(d=>d.videos?.length))).map(k=>`<button ${keys[k]} class="${me.daily.includes(k)?'lit':''}">${icon('star')}${tasks[k]}<span>${me.daily.includes(k)?'✓':'›'}</span></button>`).join('')}</div>
- <button class="link" data-card>Новая карточка актёра · 20 ❄</button>${album()}<button class="link" data-secret>✦</button></div>`);
+ <div class="albumGameActions"><button class="primary" data-card>Колесо карточек · 20 ❄</button><button class="secondary" data-album-open>Альбом</button></div>${album()}<button class="link" data-secret>✦</button></div>`);
 }
-function drawActor(cost){
- const actors=uniq(visible().flatMap(castOf)).filter(n=>!me.cards.includes(n));
- if(!actors.length)return 'Коллекция полна';
- if(me.coins<cost)return 'Не хватает снежинок';
- const n=sample(actors);me.coins-=cost;me.cards.push(n);saveMe();return 'Новая карточка · '+n;
-}
-function wheel(){
- resetDay();
- const labels=['5 ❄','Актёр','10 ❄','15 ❄','Актёр','25 ❄'];
- show(`<div class="games">${titleBar('Колесо удачи')}<p>Одна попытка в день</p><div class="wheel">${labels.map((n,i)=>`<b style="transform:rotate(${i*60}deg) translateY(-82px)">${n}</b>`).join('')}</div><button class="primary" id="spin" ${me.spun?'disabled':''}>${me.spun?esc(me.prize):'Крутить'}</button><button class="link" data-tree>К заданиям</button></div>`);
- const button=$('#spin'),disc=$('.wheel');
- button.onclick=()=>{
-  if(me.spun)return;
-  me.spun=true;button.disabled=true;
-  const i=Math.floor(Math.random()*6),n=parseInt(labels[i]);
-  me.prize=n?'Выигрыш · '+labels[i]:drawActor(0);grant(n||0);
-  disc.style.transform='rotate('+(1440-i*60)+'deg)';
-  setTimeout(()=>button.textContent=me.prize,motion.matches?0:2650);
- };
-}
+function wheel(){albumWheel('luck')}
 function guess(){
  const pool=visible().filter(d=>d.id<=160),choices=[];
  while(choices.length<Math.min(4,pool.length)){const d=sample(pool);if(!choices.includes(d))choices.push(d)}
@@ -417,11 +422,11 @@ document.addEventListener('click',async e=>{
  if('look'in a)costume();
  if(a.costume){me.look=+a.costume;saveMe();applyLook();costume();if(page==='home'||page==='profile')navigate(page,true)}
  if('code'in a)try{await navigator.clipboard.writeText(auth.person);message('Код скопирован')}catch{message(auth.person)}
- if(a.toy&&!me.toys.includes(+a.toy)){
-  if(me.coins<10)return message('Нужно ещё '+(10-me.coins)+' ❄');
-  me.coins-=10;me.toys.push(+a.toy);saveMe();gameRoom();emotion('✦');
+ if('toy'in a){
+  const result=purchaseToy(Number(a.toy));if(!result.ok)return message(result.reason);
+  gameRoom();emotion('✦');message(result.reason);
  }
- if('card'in a){const msg=drawActor(20);if(page==='profile'&&profileSection==='rewards'&&rewardTab==='cards'&&!modal.open)drawList();else gameRoom();message(msg)}
+ if('card'in a)albumWheel('card');
  if('secret'in a&&++taps%3===0){if(!me.secret){me.secret=true;grant(30)}bonus()}
  if('guess'in a)guess();
  if('wheel'in a)wheel();

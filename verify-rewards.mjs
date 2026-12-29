@@ -11,6 +11,7 @@ const local=()=>({}),level=()=>1+Math.floor(me.xp/50),esc=s=>String(s),icon=k=>'
 const festival=()=>seasonal,visible=()=>[{id:1,videos:[]}],heading=x=>x,titleBar=x=>x,show=x=>out=x,album=()=>me.cards.join(',');
 let out='';
 const unique=a=>[...new Set(a)],message=()=>{},modal={close(){}},queueMicrotask=()=>{};
+const albumKeys=()=>me.cards.map(n=>'a:'+n),albumOverview=()=>'<h2>Альбом карточек</h2><button data-card '+(me.coins<20?'disabled':'')+'>20 снежинок</button>';
 `;
 const api=runInNewContext([fixture,clip(source,'const tasks=','const looks='),clip(source,'const milestones=','function awards('),frameSrc,clip(source,'let rewardTab=','function profileAppearance('),`({rewardEntries,rewardStats,rewardBest,rewardDailyTasks,profileRewards,rewardAchievementDialog,me:()=>me,saved:()=>saved,view(t,f='all'){rewardTab=t;rewardFilter=f;return profileRewards()},out:()=>out,setSeasonal:x=>seasonal=x})`].join('\n'),{document:{addEventListener(){}},window:{addEventListener(){}}});
 let rows=api.rewardEntries(),stats=api.rewardStats(rows);assert.equal(rows.length,28);assert.equal(stats.won,0);assert.equal(stats.achievement.total,12);assert.equal(stats.frame.total,8);assert.equal(stats.avatar.total,8);assert.equal(stats.gold.total,8);
