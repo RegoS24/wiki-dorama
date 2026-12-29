@@ -15,7 +15,7 @@ const avatarFrames=[
  {name:'Корона киномана',goal:5,task:'Отметь 5 дорам как просмотренные',hint:'В карточке каждой дорамы выбери статус «Просмотрено».',
   count:()=>Object.values(me.history||{}).filter(p=>p?.state===3).length},
  {name:'Императорский дракон',premium:true,goal:50,task:'Заверши 50 дорам',hint:'Отметь 50 разных дорам как просмотренные. Эту рамку можно заслужить, а не купить.',count:()=>Object.values(me.history||{}).filter(p=>p?.state===3).length,action:'data-nav="profile-library"',label:'Мои дорамы'},
- {name:'Золотой феникс',premium:true,goal:500,task:'Посмотри 500 серий',hint:'Заверши 500 разных серий. Повторный просмотр одной серии не увеличивает счётчик.',count:()=>new Set(me.finished||[]).size},
+ {name:'Рубиновый феникс',premium:true,goal:500,task:'Посмотри 500 серий',hint:'Заверши 500 разных серий. Повторный просмотр одной серии не увеличивает счётчик.',count:()=>new Set(me.finished||[]).size},
  {name:'Небесная династия',premium:true,goal:25,task:'Достигни 25-го уровня дружбы',hint:'Выполняй задания Вики и повышай уровень дружбы до 25.',count:()=>1+Math.floor((Number(me.xp)||0)/50),action:'data-tree',label:'К заданиям Вики'},
  {name:'Вечное кино',premium:true,goal:150,task:'Набери 150 часов просмотра',hint:'Накопи 150 часов просмотра дорам. Пройденное время сохраняется в профиле.',count:()=>Math.floor((me.seconds||0)/3600),action:'data-nav="profile-library"',label:'Мои дорамы'}
 ];
@@ -72,9 +72,9 @@ function frameGallery(){
    ${framePreview(id)}<b>${f.name}</b><span class="frameTask">${f.task}</span>${frameStatus(id,true)}</button>`;
  }).join('')+'</div><h3 class="baseFrameTitle">Базовые рамки и уровни дружбы</h3><div class="baseFrameGrid">'+avatarFrames.slice(0,4).map((f,id)=>`<button class="baseFrameChoice" data-try-frame="${id}" aria-pressed="${wornFrame()===id}">${framePreview(id)}<span><b>${f.name}</b><small>${wornFrame()===id?'Надета · ✓':frameAvailable(id)?'Доступна': 'Уровень '+level()+' / '+f.level}</small></span></button>`).join('')+'</div>'+premiumFrameGallery();
 }
-const premiumTier=()=>'<span class="premiumTier" aria-label="Золотая премиальная рамка">✦ GOLD</span>';
+const premiumTier=()=>'<span class="premiumTier" aria-label="Премиальная рамка уровня GOLD">✦ GOLD</span>';
 function premiumFrameGallery(){
- return '<section class="premiumFrameSection"><div class="premiumFrameHead"><div><h3>Золотая коллекция</h3><p>Редкие анимированные рамки за выдающиеся достижения.</p></div><span class="premiumTier">✦ PREMIUM</span></div><div class="frameGrid premiumFrameGrid">'+premiumFrameIds.map(id=>{
+ return '<section class="premiumFrameSection"><div class="premiumFrameHead"><div><h3>Премиум-коллекция</h3><p>Редкие анимированные рамки за выдающиеся достижения.</p></div><span class="premiumTier">✦ PREMIUM</span></div><div class="frameGrid premiumFrameGrid">'+premiumFrameIds.map(id=>{
   const f=avatarFrames[id];
   return `<button class="frameCard premiumFrameCard" data-try-frame="${id}" aria-haspopup="dialog" aria-pressed="${wornFrame()===id}">${premiumTier()}${framePreview(id)}<b>${f.name}</b><span class="frameTask">${f.task}</span>${frameStatus(id,true)}</button>`;
  }).join('')+'</div></section>';
@@ -93,7 +93,7 @@ function frameDialog(id){
    <h3>${f.name}</h3>${f.goal?frameStatus(id):''}<p>${desc}</p>${action}
   </div>
   <div class="frameChoices">${rewardIds.map(i=>`<button aria-label="${avatarFrames[i].name}" data-try-frame="${i}" aria-pressed="${id===i}">${framePreview(i)}</button>`).join('')}</div>
-  <h3 class="baseFrameTitle">Золотая коллекция</h3><div class="frameChoices premiumFrameChoices">${premiumFrameIds.map(i=>`<button aria-label="${avatarFrames[i].name}" data-try-frame="${i}" aria-pressed="${id===i}">${framePreview(i)}</button>`).join('')}</div>
+  <h3 class="baseFrameTitle">Премиум-коллекция</h3><div class="frameChoices premiumFrameChoices">${premiumFrameIds.map(i=>`<button aria-label="${avatarFrames[i].name}" data-try-frame="${i}" aria-pressed="${id===i}">${framePreview(i)}</button>`).join('')}</div>
   <div class="filters">${avatarFrames.slice(0,4).map((v,i)=>`<button data-try-frame="${i}" aria-pressed="${i===id}">${v.name}${frameAvailable(i)?'':' · ур. '+v.level}</button>`).join('')}</div>
  </div>`);
 }

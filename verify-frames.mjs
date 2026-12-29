@@ -63,7 +63,7 @@ assert.match(app.framedAvatar('xyz',7),/data-ring="7"/);
 assert.match(app.framedAvatar('xyz',99),/data-ring="0"/);
 assert.doesNotMatch(app.framedAvatar('xyz',7),/data-premium/);
 assert.match(app.framedAvatar('xyz',8),/data-ring="8" data-premium/);
-assert.match(app.frameGallery(),/Золотая коллекция/);
+assert.match(app.frameGallery(),/Премиум-коллекция/);
 app.guest({});
 for(const id of [8,9,10,11,12])assert.equal(app.wearFrame(id),false);
 app.frameDialog(8);assert.match(app.output(),/max="50" value="0"/);assert.doesNotMatch(app.output(),/data-wear-frame/);
@@ -100,13 +100,13 @@ console.log('OK: all seven themed transparent WebP overlays; stable frame IDs an
 
 for(const [offset,name] of ['dragon','phoenix','celestial','cinema'].entries()){
  const id=offset+8;
- assert.ok(frameCss.includes('[data-ring="'+id+'"]{--ring-art:url(assets/frame-premium-'+name+'.webp)'));
- const img=readFileSync('public/assets/frame-premium-'+name+'.webp');
+ assert.ok(frameCss.includes('[data-ring="'+id+'"]{--ring-art:url(assets/frame-royal-'+name+'.webp)'));
+ const img=readFileSync('public/assets/frame-royal-'+name+'.webp');
  assert.equal(img.toString('ascii',8,12),'WEBP');
  assert.ok(img.includes(Buffer.from('ALPH'))||img.includes(Buffer.from('VP8L')));
  assert.ok(img.length<110000);
 }
 assert.match(frameCss,/mask:var\(--ring-art\) center\/contain no-repeat/);
-assert.match(frameCss,/@keyframes premiumGoldSweep/);
+for(const effect of ['premiumGoldSweep','premiumEmberSweep','premiumStarlight','premiumPrismSweep'])assert.ok(frameCss.includes('@keyframes '+effect));
 assert.match(frameCss,/prefers-reduced-motion:reduce\)\{\.framedAvatar\[data-premium\]:before\{display:none/);
 console.log('OK: four generated transparent Gold assets with masked motion and reduced-motion support');
