@@ -56,13 +56,18 @@ function discussionPostText(row){
  const text='<p class="discussionText">'+esc(row.comment||'')+'</p>';
  return row.spoiler?'<details class="discussionSpoiler"><summary>'+discussionIcons.shield()+'<span>Спойлер · показать текст</span></summary>'+text+'</details>':text;
 }
+// Frames are painted outside the circular photo; reserve their complete visual
+// footprint in both the editor and every published comment.
+function discussionAvatar(content,frame){
+ return '<span class="discussionAvatarSlot">'+framedAvatar(content,frame)+'</span>';
+}
 function publication(row,mine=false){
  const author=esc(row.author||'Зритель'),day=discussionPostDate(row.stamp);
  const actions=(!mine&&row.mine&&account?'<button type="button" data-post-action="edit">'+icon('edit')+' Изменить</button>':'')+(row.mine||editor?'<button type="button" class="discussionDanger" data-post-action="remove">Удалить</button>':'');
  const canReply=!mine&&row.visible&&!!account;
  return `<article class="post discussionPost${row.parent?' discussionReply':''}" data-post="${Number(row.id)}">
  ${mine?(row.actorKey?`<button class="discussionMovie" data-cast="${esc(actorNameForKey(row.actorKey))}">${esc(actorNameForKey(row.actorKey))} ${icon('prev')}</button>`:`<button class="discussionMovie" data-open="${Number(row.title)}">${esc(movie(row.title)?.title||'К дораме')} ${icon('prev')}</button>`):''}
- <div class="discussionPostHead"><div class="byline discussionByline">${framedAvatar('<img src="'+esc(portraits[row.portrait]||portraits[0])+'" alt="" loading="lazy">',Number(row.frame)||0)}<div class="discussionAuthor"><div class="discussionAuthorLine">${cardSlug(row.slug)?`<button class="discussionAuthorLink" data-viewer="${esc(row.slug)}">${author}</button>`:`<b>${author}</b>`}${row.mine?'<span class="discussionOwn">Вы</span>':''}</div><div class="discussionMeta"><span>${esc(day)}</span>${row.edited?'<span>Изменено</span>':''}${row.episode?'<span class="discussionEpisode">'+esc(epText(row.episode))+'</span>':''}</div></div></div>
+ <div class="discussionPostHead"><div class="byline discussionByline">${discussionAvatar('<img src="'+esc(portraits[row.portrait]||portraits[0])+'" alt="" loading="lazy">',Number(row.frame)||0)}<div class="discussionAuthor"><div class="discussionAuthorLine">${cardSlug(row.slug)?`<button class="discussionAuthorLink" data-viewer="${esc(row.slug)}">${author}</button>`:`<b>${author}</b>`}${row.mine?'<span class="discussionOwn">Вы</span>':''}</div><div class="discussionMeta"><span>${esc(day)}</span>${row.edited?'<span>Изменено</span>':''}${row.episode?'<span class="discussionEpisode">'+esc(epText(row.episode))+'</span>':''}</div></div></div>
  <div class="discussionHeadActions">${row.stars?'<span class="discussionRating" aria-label="Оценка '+Number(row.stars)+' из 5">★ '+Number(row.stars)+'/5</span>':''}${row.visible?'':'<span class="discussionPending">На проверке</span>'}${actions?'<details class="discussionMenu"><summary aria-label="Действия с публикацией" title="Действия с публикацией">'+discussionIcons.more()+'</summary><div class="discussionMenuPanel">'+actions+'</div></details>':''}</div></div>
  ${row.parent?'<div class="discussionQuote">'+discussionIcons.reply()+'<span>В ответ на <b>'+esc(row.replied||'запись недоступна')+'</b></span></div>':''}
  <div class="discussionContent">${discussionPostText(row)}</div>
@@ -74,7 +79,7 @@ function discussionComposerMarkup({kind,editing,reply,row,author,portrait,frame=
  const current=draft?.body??(editing?row.comment:''),name=author,spoiler=draft?.spoiler??(editing&&row.spoiler);
  return `<form class="form discussionComposer" id="feedback">
  ${editing||reply?`<div class="discussionComposeMode"><span>${editing?icon('edit'):discussionIcons.reply()}${editing?'Редактирование':'Ответ · '+esc(row.author||'Зритель')}</span><button type="button" class="discussionIconBtn" data-cancel-post aria-label="Отменить действие" title="Отмена">${icon('close')}</button></div>`:''}
- <div class="discussionComposeHead">${framedAvatar('<img class="discussionOwnAvatar" src="'+esc(portraits[portrait]||portraits[0])+'" alt="">',frame)}<div><b>${esc(name||'Зритель')}</b><small>${purpose} · из профиля</small></div></div>
+ <div class="discussionComposeHead">${discussionAvatar('<img class="discussionOwnAvatar" src="'+esc(portraits[portrait]||portraits[0])+'" alt="">',frame)}<div><b>${esc(name||'Зритель')}</b><small>${purpose} · из профиля</small></div></div>
  <div class="discussionInput"><textarea name="body" required maxlength="1000" rows="2" aria-label="Текст" placeholder="${reply?'Напиши ответ…':'Напиши комментарий…'}">${esc(current||'')}</textarea>
  <div class="discussionInputMeta"><span class="discussionCount" aria-label="Количество символов">${String(current||'').length}/1000</span></div></div>
  <div class="discussionComposeFoot"><label class="spoilerCheck"><input name="spoiler" type="checkbox" ${spoiler?'checked':''}><span>Спойлер</span></label><button class="discussionSend" type="submit">${discussionIcons.send()}<span>${action}</span></button></div>

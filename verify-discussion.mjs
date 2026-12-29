@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import vm from 'node:vm';
 import assert from 'node:assert/strict';
-const src=fs.readFileSync('public/social.js','utf8'),play=fs.readFileSync('public/play.js','utf8');
+const src=fs.readFileSync('public/social.js','utf8'),play=fs.readFileSync('public/play.js','utf8'),css=fs.readFileSync('public/discussion.css','utf8');
 const fixture=`
 let account={name:'Зритель'};const framedAvatar=(content,id)=>'<i class="framedAvatar" data-ring="'+id+'">'+content+'</i>';const portraits=['assets/viewer.webp'];const editor=false,cardSlug=s=>/^[a-f0-9]{32}$/.test(s||'');
 const esc=s=>String(s).replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
@@ -16,9 +16,15 @@ assert.match(card,/discussionSpoiler/);assert.match(card,/<details class="discus
 assert.doesNotMatch(card,/<script>|<img onerror=/);assert.match(card,/data-react="heart"/);assert.match(card,/aria-pressed="true" data-react="heart"/);assert.match(card,/data-post-action="reply"/);assert.match(card,/5\/5/);
 assert.match(api.publication({...row,mine:true,visible:false}),/На проверке/);assert.doesNotMatch(api.publication({...row,mine:true,visible:false}),/data-react=/);assert.match(api.publication({...row,mine:true}),/data-post-action="edit"/);
 const form=api.discussionComposerMarkup({kind:'comment',editing:false,reply:false,author:'<guest>',portrait:0,draft:{body:'<script>draft</script>',author:'<guest>',spoiler:true}});
-assert.match(form,/&lt;guest&gt;/);assert.doesNotMatch(form,/name="author"/);assert.match(card,/data-ring="2"/);assert.match(card,/\d{2}:\d{2}/);assert.match(form,/maxlength="1000"/);assert.match(form,/&lt;script&gt;draft&lt;\/script&gt;/);assert.match(form,/name="spoiler" type="checkbox" checked/);assert.match(form,/type="submit"/);assert.match(form,/<textarea[\s\S]*?<\/textarea>\s*<div class="discussionInputMeta">[\s\S]*?<\/div><\/div>\s*<div class="discussionComposeFoot">[\s\S]*?name="spoiler"[\s\S]*?type="submit"/);assert.match(form,/Опубликовать/);assert.doesNotMatch(form,/<script>/);
+assert.match(form,/&lt;guest&gt;/);assert.doesNotMatch(form,/name="author"/);assert.match(card,/<span class="discussionAvatarSlot"><i class="framedAvatar" data-ring="2">/);assert.match(form,/<span class="discussionAvatarSlot"><i class="framedAvatar" data-ring="0">/);assert.match(card,/\d{2}:\d{2}/);assert.match(form,/maxlength="1000"/);assert.match(form,/&lt;script&gt;draft&lt;\/script&gt;/);assert.match(form,/name="spoiler" type="checkbox" checked/);assert.match(form,/type="submit"/);assert.match(form,/<textarea[\s\S]*?<\/textarea>\s*<div class="discussionInputMeta">[\s\S]*?<\/div><\/div>\s*<div class="discussionComposeFoot">[\s\S]*?name="spoiler"[\s\S]*?type="submit"/);assert.match(form,/Опубликовать/);assert.doesNotMatch(form,/<script>/);
 assert.match(api.discussionComposerMarkup({kind:'comment',reply:true,editing:false,row,author:'A',portrait:0}),/data-cancel-post/);
 assert.match(api.discussionState('comment','empty'),/Пока нет комментариев/);assert.match(api.discussionState('review','error'),/data-post-retry/);
 assert.match(src,/saveDraft\(\)/);assert.match(src,/loadedCount\+=result.length/);
 api.guest();assert.doesNotMatch(api.publication(row),/data-post-action="reply"/);assert.match(api.publication(row),/disabled/);
+assert.match(api.discussionComposerMarkup({kind:'comment',author:'neMOY',portrait:0,frame:8}),/discussionAvatarSlot"><i class="framedAvatar" data-ring="8">/);
+assert.match(css,/discussionAvatarSlot:has\(>\.framedAvatar\[data-premium\],>\.framedAvatar>\.avatarMotion\)\{--discussion-slot:68px\}/);
+assert.match(css,/--discussion-slot:60px/);
+assert.match(css,/discussionComposeHead\{display:flex;align-items:center;gap:11px/);
+assert.doesNotMatch(css,/discussionComposeHead\{grid-template-columns:32px/);
+console.log('OK: framed avatar slots reserve room for premium overlays on desktop and mobile');
 console.log('OK: compact discussion markup, reply/edit/delete, protected spoilers, safe escaped user text, reaction state, draft and load states');

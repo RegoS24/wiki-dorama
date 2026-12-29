@@ -2984,9 +2984,9 @@ html[data-theme] #threadFilters.discussionFilters{display:flex;align-items:cente
 html[data-theme] #threadFilters.discussionFilters select{width:auto;min-width:0;max-width:100%;flex:0 1 auto;padding:9px 28px 9px 11px;font-size:.77rem;line-height:1.3;min-height:38px;border:1px solid var(--stroke);border-radius:10px;color:var(--muted);background-color:var(--panel)}
 html[data-theme] :is(#reviews,#actorComments) .write{padding:14px;margin:0;border-radius:17px;border:1px solid var(--stroke);background:var(--panel)}
 html[data-theme] #feedback.discussionComposer{display:grid;gap:10px;margin:0;min-width:0}
-.discussionComposeHead{display:grid;grid-template-columns:37px minmax(0,1fr);align-items:center;gap:9px;min-width:0}
+.discussionComposeHead{display:flex;align-items:center;gap:11px;min-width:0}
 .discussionOwnAvatar{width:37px;height:37px;object-fit:contain;background:var(--wash);border:1px solid var(--stroke);border-radius:50%}
-.discussionComposeHead>div{min-width:0;display:grid;gap:2px}.discussionComposeHead b{font-size:.87rem;font-weight:800;line-height:1.2}
+.discussionComposeHead>div{min-width:0;flex:1;display:grid;gap:2px;overflow-wrap:anywhere}.discussionComposeHead b{font-size:.87rem;font-weight:800;line-height:1.2}
 html[data-theme] #feedback .discussionComposeHead small{font-size:.69rem;color:var(--muted);line-height:1.3}
 html[data-theme] #feedback label.discussionName{display:grid;gap:3px;margin:0;min-width:0;color:var(--muted);font-size:.67rem;font-weight:700}
 html[data-theme] #feedback .discussionName input[name=author]{min-width:0;width:100%;margin:0;padding:7px 9px;border-radius:8px;font-size:.81rem;line-height:1.25;color:var(--ink);background:var(--bg);border:1px solid var(--stroke)}
@@ -3013,7 +3013,7 @@ html[data-theme] #feedback .discussionComposeNote small{font-size:.67rem;line-he
 .discussionFeed{display:grid;gap:9px;min-width:0}
 html[data-theme] .discussionPost{display:grid;gap:10px;min-width:0;padding:13px 15px;margin:0;border:1px solid var(--stroke);border-radius:16px;background:var(--panel);color:var(--ink);overflow:visible}
 html[data-theme] .discussionPost.discussionReply{border-left:3px solid var(--control-border);margin-inline-start:13px}
-.discussionPostHead{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-width:0}.discussionByline{display:flex;align-items:center;gap:9px;flex:1;min-width:0}
+.discussionPostHead{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-width:0}.discussionByline{display:flex;align-items:center;gap:11px;flex:1;min-width:0}
 .discussionByline img{width:36px;height:36px;flex:none;object-fit:contain;border:1px solid var(--stroke);border-radius:50%;background:var(--wash)}
 .discussionAuthor{flex:1;min-width:0}.discussionAuthorLine{display:flex;align-items:center;gap:5px;flex-wrap:wrap;line-height:1.25}
 .discussionAuthorLine b,.discussionAuthorLink{font-size:.86rem;font-weight:800;color:var(--ink);text-align:left;overflow-wrap:anywhere}
@@ -3061,7 +3061,7 @@ html[data-theme] .discussionPost .reactions button:disabled{opacity:.6;cursor:de
  html[data-theme] #reviews .feedTabs button{font-size:.82rem;min-height:38px}
  html[data-theme] #threadFilters.discussionFilters{flex:1 1 100%;justify-content:stretch;gap:6px}
  html[data-theme] #threadFilters.discussionFilters select{flex:1;padding-inline:8px 18px;font-size:.74rem}
- .discussionComposeHead{grid-template-columns:32px minmax(0,1fr);gap:7px}.discussionOwnAvatar{width:32px;height:32px}
+ .discussionComposeHead,.discussionByline{gap:9px}.discussionOwnAvatar{width:32px;height:32px}
  .discussionComposeHead b{font-size:.81rem}.discussionComposeHead small{font-size:.65rem!important}
  html[data-theme] #feedback .discussionName input[name=author]{font-size:.8rem;padding:6px}
  html[data-theme] #feedback .discussionInput textarea{font-size:16px}
@@ -3076,7 +3076,7 @@ html[data-theme] .discussionPost .reactions button:disabled{opacity:.6;cursor:de
  .discussionPostFoot{gap:4px}.discussionReplyButton{padding-inline:5px}
  html[data-theme] .discussionPost .reactions button{padding-inline:7px;min-height:34px}
 }
-@media(max-width:350px){.discussionComposeHead{grid-template-columns:32px minmax(0,1fr)}.discussionName{grid-column:1/-1}.discussionComposeFoot{flex-wrap:wrap}.discussionSend{margin-left:auto}}
+@media(max-width:350px){.discussionName{grid-column:1/-1}.discussionComposeFoot{flex-wrap:wrap}.discussionSend{margin-left:auto}}
 @media(prefers-reduced-motion:reduce){.discussionState.is-loading .discussionStateIcon{animation:none}}
 
 /* Shared profile identity, public read-only view and five-point actor ratings. */
@@ -3086,7 +3086,19 @@ html[data-theme] #threadFilters select[hidden]{display:none}
 .discussionLogin{display:grid;grid-template-columns:36px minmax(0,1fr) auto;align-items:center;gap:11px}
 .discussionLogin>svg{width:36px;height:36px;border:1px solid var(--stroke);border-radius:11px;padding:8px;color:var(--lilac);background:var(--wash);box-sizing:border-box}
 .discussionLogin b{font-size:.86rem;color:var(--ink)}.discussionLogin p{font-size:.75rem;line-height:1.45;color:var(--muted);margin:3px 0 0}
-.discussionByline .framedAvatar,.discussionComposeHead .framedAvatar{width:37px;height:37px;flex:none;margin:0}
+/* A fixed-size picture is not the whole avatar. Gold frame overlays reach
+   155% of its diameter (plus glow), so the slot includes their outer edges. */
+.discussionAvatarSlot{
+ --discussion-picture:37px;--discussion-slot:39px;
+ display:inline-grid;place-items:center;flex:0 0 var(--discussion-slot);
+ width:var(--discussion-slot);height:var(--discussion-slot);min-width:var(--discussion-slot);
+ overflow:visible;position:relative
+}
+.discussionAvatarSlot:has(>.framedAvatar:not([data-ring="0"])){--discussion-slot:58px}
+.discussionAvatarSlot:has(>.framedAvatar[data-premium],>.framedAvatar>.avatarMotion){--discussion-slot:68px}
+.discussionByline .discussionAvatarSlot>.framedAvatar,.discussionComposeHead .discussionAvatarSlot>.framedAvatar{
+ width:var(--discussion-picture);height:var(--discussion-picture);flex:none;margin:0
+}
 .discussionByline .framedAvatar img,.discussionComposeHead .framedAvatar img{width:100%;height:100%;object-fit:cover;border-radius:50%}
 .actorDiscussionPanel{display:grid;gap:12px;margin:18px 0;min-width:0}.actorDiscussionPanel h3{margin:4px 0 0}
 .actorDiscussionPanel #actorComments{margin:0}
@@ -3098,7 +3110,7 @@ html[data-theme] #threadFilters select[hidden]{display:none}
 .actorScoreStars button{width:34px;height:34px;border:1px solid var(--stroke);border-radius:9px;color:var(--muted);background:var(--bg);font-size:1.15rem;line-height:1}
 .actorScoreStars button.selected,.actorScoreStars button:hover:not(:disabled){color:var(--gold);border-color:var(--gold);background:var(--wash)}
 .actorScoreStars button:disabled{opacity:.55;cursor:default}
-@media(max-width:540px){.discussionLogin{grid-template-columns:30px minmax(0,1fr) auto;gap:7px}.discussionLogin>svg{width:30px;height:30px;padding:6px}.discussionLogin b{font-size:.8rem}.discussionLogin p{font-size:.7rem}.discussionByline .framedAvatar,.discussionComposeHead .framedAvatar{width:32px;height:32px}.actorScoreStars button{width:33px;height:33px}.actorRatingCard{padding:10px}.actorScoreActions{align-items:flex-start}}
+@media(max-width:540px){.discussionLogin{grid-template-columns:30px minmax(0,1fr) auto;gap:7px}.discussionLogin>svg{width:30px;height:30px;padding:6px}.discussionLogin b{font-size:.8rem}.discussionLogin p{font-size:.7rem}.discussionAvatarSlot{--discussion-picture:32px;--discussion-slot:34px}.discussionAvatarSlot:has(>.framedAvatar:not([data-ring="0"])){--discussion-slot:52px}.discussionAvatarSlot:has(>.framedAvatar[data-premium],>.framedAvatar>.avatarMotion){--discussion-slot:60px}.actorScoreStars button{width:33px;height:33px}.actorRatingCard{padding:10px}.actorScoreActions{align-items:flex-start}}
 /* The login CTA must not inherit the fixed width and font of the star buttons. */
 html[data-theme] #stars button[data-member]{width:auto;min-width:0;min-height:32px;padding:6px 10px;flex:0 0 auto;white-space:nowrap;overflow-wrap:normal;color:var(--lilac);font:800 .78rem/1.35 Manrope,sans-serif;border:1px solid var(--stroke);border-radius:8px}
 html[data-theme] #stars button[data-member]:hover{background:var(--wash);color:var(--ink)}
@@ -10315,13 +10327,18 @@ function discussionPostText(row){
  const text='<p class="discussionText">'+esc(row.comment||'')+'</p>';
  return row.spoiler?'<details class="discussionSpoiler"><summary>'+discussionIcons.shield()+'<span>Спойлер · показать текст</span></summary>'+text+'</details>':text;
 }
+// Frames are painted outside the circular photo; reserve their complete visual
+// footprint in both the editor and every published comment.
+function discussionAvatar(content,frame){
+ return '<span class="discussionAvatarSlot">'+framedAvatar(content,frame)+'</span>';
+}
 function publication(row,mine=false){
  const author=esc(row.author||'Зритель'),day=discussionPostDate(row.stamp);
  const actions=(!mine&&row.mine&&account?'<button type="button" data-post-action="edit">'+icon('edit')+' Изменить</button>':'')+(row.mine||editor?'<button type="button" class="discussionDanger" data-post-action="remove">Удалить</button>':'');
  const canReply=!mine&&row.visible&&!!account;
  return `<article class="post discussionPost${row.parent?' discussionReply':''}" data-post="${Number(row.id)}">
  ${mine?(row.actorKey?`<button class="discussionMovie" data-cast="${esc(actorNameForKey(row.actorKey))}">${esc(actorNameForKey(row.actorKey))} ${icon('prev')}</button>`:`<button class="discussionMovie" data-open="${Number(row.title)}">${esc(movie(row.title)?.title||'К дораме')} ${icon('prev')}</button>`):''}
- <div class="discussionPostHead"><div class="byline discussionByline">${framedAvatar('<img src="'+esc(portraits[row.portrait]||portraits[0])+'" alt="" loading="lazy">',Number(row.frame)||0)}<div class="discussionAuthor"><div class="discussionAuthorLine">${cardSlug(row.slug)?`<button class="discussionAuthorLink" data-viewer="${esc(row.slug)}">${author}</button>`:`<b>${author}</b>`}${row.mine?'<span class="discussionOwn">Вы</span>':''}</div><div class="discussionMeta"><span>${esc(day)}</span>${row.edited?'<span>Изменено</span>':''}${row.episode?'<span class="discussionEpisode">'+esc(epText(row.episode))+'</span>':''}</div></div></div>
+ <div class="discussionPostHead"><div class="byline discussionByline">${discussionAvatar('<img src="'+esc(portraits[row.portrait]||portraits[0])+'" alt="" loading="lazy">',Number(row.frame)||0)}<div class="discussionAuthor"><div class="discussionAuthorLine">${cardSlug(row.slug)?`<button class="discussionAuthorLink" data-viewer="${esc(row.slug)}">${author}</button>`:`<b>${author}</b>`}${row.mine?'<span class="discussionOwn">Вы</span>':''}</div><div class="discussionMeta"><span>${esc(day)}</span>${row.edited?'<span>Изменено</span>':''}${row.episode?'<span class="discussionEpisode">'+esc(epText(row.episode))+'</span>':''}</div></div></div>
  <div class="discussionHeadActions">${row.stars?'<span class="discussionRating" aria-label="Оценка '+Number(row.stars)+' из 5">★ '+Number(row.stars)+'/5</span>':''}${row.visible?'':'<span class="discussionPending">На проверке</span>'}${actions?'<details class="discussionMenu"><summary aria-label="Действия с публикацией" title="Действия с публикацией">'+discussionIcons.more()+'</summary><div class="discussionMenuPanel">'+actions+'</div></details>':''}</div></div>
  ${row.parent?'<div class="discussionQuote">'+discussionIcons.reply()+'<span>В ответ на <b>'+esc(row.replied||'запись недоступна')+'</b></span></div>':''}
  <div class="discussionContent">${discussionPostText(row)}</div>
@@ -10333,7 +10350,7 @@ function discussionComposerMarkup({kind,editing,reply,row,author,portrait,frame=
  const current=draft?.body??(editing?row.comment:''),name=author,spoiler=draft?.spoiler??(editing&&row.spoiler);
  return `<form class="form discussionComposer" id="feedback">
  ${editing||reply?`<div class="discussionComposeMode"><span>${editing?icon('edit'):discussionIcons.reply()}${editing?'Редактирование':'Ответ · '+esc(row.author||'Зритель')}</span><button type="button" class="discussionIconBtn" data-cancel-post aria-label="Отменить действие" title="Отмена">${icon('close')}</button></div>`:''}
- <div class="discussionComposeHead">${framedAvatar('<img class="discussionOwnAvatar" src="'+esc(portraits[portrait]||portraits[0])+'" alt="">',frame)}<div><b>${esc(name||'Зритель')}</b><small>${purpose} · из профиля</small></div></div>
+ <div class="discussionComposeHead">${discussionAvatar('<img class="discussionOwnAvatar" src="'+esc(portraits[portrait]||portraits[0])+'" alt="">',frame)}<div><b>${esc(name||'Зритель')}</b><small>${purpose} · из профиля</small></div></div>
  <div class="discussionInput"><textarea name="body" required maxlength="1000" rows="2" aria-label="Текст" placeholder="${reply?'Напиши ответ…':'Напиши комментарий…'}">${esc(current||'')}</textarea>
  <div class="discussionInputMeta"><span class="discussionCount" aria-label="Количество символов">${String(current||'').length}/1000</span></div></div>
  <div class="discussionComposeFoot"><label class="spoilerCheck"><input name="spoiler" type="checkbox" ${spoiler?'checked':''}><span>Спойлер</span></label><button class="discussionSend" type="submit">${discussionIcons.send()}<span>${action}</span></button></div>
