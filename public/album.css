@@ -151,3 +151,24 @@ dialog:has(.albumDemo){width:min(calc(100% - 34px),1050px);padding:clamp(18px,3v
 /* Retain a perfectly centered lock while leaving longer two-line captions clear. */
 .albumTile.is-locked .albumLock{width:clamp(23px,19%,50px)}
 @media(max-width:620px){.albumTile.is-locked .albumLock{width:clamp(23px,19%,40px)}}
+
+/* Material-bound alpha motion, identical visibility gating to premium avatar
+   frames. Animated reflections follow the dragon, feathers and real jewels. */
+.albumTile .albumFrameMotion{position:absolute;left:-5.814%;top:-8.696%;width:111.628%;height:111.304%;display:block;z-index:6;pointer-events:none;background:transparent;overflow:visible;mix-blend-mode:screen}
+.albumTile .albumFrameMotion[data-motion-visible]{background-image:var(--album-motion);background-position:center;background-size:100% 100%;background-repeat:no-repeat}
+.albumTile.rarity-3.is-owned .albumFrame{animation:none;filter:drop-shadow(0 0 3px #d946395b)}
+.albumTile.rarity-4.is-owned .albumFrame{animation:none;filter:drop-shadow(0 0 5px #f7cc817f) drop-shadow(0 0 2px #fff3d4a0)}
+.albumTile.rarity-4.is-owned .albumImage:after{display:none!important}
+.albumTile .albumShimmer{isolation:auto}
+.albumTile .albumShimmer::before{background:linear-gradient(45deg,transparent 36%,#ffe4a70b 40%,#ffe7b92b 44%,#fff5d35f 48%,#fffbe8b0 50%,#fff1c355 52%,#ffe2a717 56%,transparent 64%);animation-duration:8s;animation-play-state:paused}
+.albumTile .albumShimmer[data-motion-visible]::before{animation-play-state:running}
+.albumTile:not(.albumPhotoReady) .albumFrameMotion{visibility:hidden}
+@media(prefers-reduced-motion:reduce){.albumFrameMotion,.albumShimmer{display:none!important;background-image:none!important}}
+/* The same normal alpha compositing as the premium profile jewels preserves
+   the moving golden/emerald reflection rather than bleaching bright metal. */
+.albumTile .albumFrameMotion{mix-blend-mode:normal}
+.albumTile.rarity-4.is-owned:has(.albumFrameMotion[data-motion-visible]) .albumFrame{animation:albumGoldMist 8s ease-in-out infinite}
+.albumTile.rarity-3.is-owned:has(.albumFrameMotion[data-motion-visible]) .albumFrame{animation:albumRubyMist 8s ease-in-out infinite}
+@keyframes albumGoldMist{0%,100%{filter:drop-shadow(0 0 5px #f7cc817f) drop-shadow(0 0 2px #fff3d4a0)}45%{filter:drop-shadow(0 0 7px #f4c778bc) drop-shadow(0 0 3px #fff5d5c5)}}
+@keyframes albumRubyMist{0%,100%{filter:drop-shadow(0 0 2px #d9463955)}50%{filter:drop-shadow(0 0 4px #f1625477)}}
+@media(prefers-reduced-motion:reduce){.albumTile.rarity-3.is-owned .albumFrame,.albumTile.rarity-4.is-owned .albumFrame{animation:none!important}}

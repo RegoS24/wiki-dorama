@@ -206,8 +206,8 @@ function initPremiumMotion(){
  }
  function scan(node=document.body){
   if(node.nodeType!==1)return;
-  if(node.matches?.('span.premiumMotion,span.avatarMotion'))add(node);
-  node.querySelectorAll?.('span.premiumMotion,span.avatarMotion').forEach(add);
+  if(node.matches?.('span.premiumMotion,span.avatarMotion,span.albumFrameMotion,span.albumShimmer'))add(node);
+  node.querySelectorAll?.('span.premiumMotion,span.avatarMotion,span.albumFrameMotion,span.albumShimmer').forEach(add);
  }
  const refresh=()=>known.forEach(update);
  if(window.MutationObserver){
