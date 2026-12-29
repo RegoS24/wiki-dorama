@@ -1,27 +1,105 @@
-/* Viki assistant — chat, not a catalogue modal with a model download button. */
-html[data-theme] dialog:has(.vikiChatV2){width:min(94%,820px);padding:clamp(14px,2.5vw,25px);max-height:92dvh;border-radius:22px;overflow:auto}
-.vikiChatV2{display:grid;gap:12px;min-width:0}
-.vikiHero{display:grid;grid-template-columns:74px minmax(0,1fr) auto;align-items:center;gap:14px;padding:13px 15px;border-radius:18px;border:1px solid var(--stroke);background:var(--wash);padding-right:34px}
-.vikiHeroFace{display:grid;place-items:center;width:74px;height:74px;background:var(--panel);border-radius:17px;border:1px solid var(--stroke)}
-.vikiHeroFace .mascot{width:62px}.vikiEyebrow{display:block;color:var(--lilac);letter-spacing:.11em;font-size:10px;font-weight:800}.vikiHero h2{margin:2px 0;font-size:30px;line-height:1.04}.vikiHero p{font-size:.77rem;line-height:1.35;color:var(--muted)}
-.vikiHeroTools{display:flex;align-items:flex-end;justify-content:flex-end;gap:4px;flex-wrap:wrap;max-width:180px}.vikiHeroTools .link,.vikiHeroTools .secondary{font-size:.75rem;min-height:32px;padding:5px 8px;white-space:nowrap}.vikiHeroTools .secondary[aria-pressed=true]{background:var(--accent-bg);color:var(--accent-ink);border-color:var(--accent-bg)}
-.vikiLog{height:clamp(220px,48vh,520px);overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:14px;padding:12px 9px;border:1px solid var(--stroke);border-radius:17px;background:var(--panel);scrollbar-width:thin}
-.vikiWelcome{display:grid;justify-items:center;align-content:center;min-height:100%;text-align:center;gap:9px;padding:18px 12px}.vikiWelcome img{width:88px;height:88px;object-fit:contain}.vikiWelcome h3{font-size:clamp(20px,3vw,27px);letter-spacing:-.03em}.vikiWelcome p{color:var(--muted);max-width:48ch;font-size:.88rem;line-height:1.45}
-.vikiQuick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;max-width:510px;margin-top:8px;width:100%}.vikiQuick .secondary{min-height:42px;padding:8px 12px;border-color:var(--stroke);font-size:.83rem;border-radius:11px}
-.vikiMessage{width:min(90%,650px);min-width:0}.vikiMessage p{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6;font-size:.94rem;margin:0}
-html[data-theme] .vikiMine{align-self:flex-end;background:var(--chip);border:1px solid var(--stroke);border-radius:15px 15px 4px 15px;padding:10px 13px;color:var(--ink)}.vikiMine>span{display:block;color:var(--muted);font-size:.68rem;font-weight:750;margin-bottom:3px}
-.vikiAnswer{align-self:flex-start;display:grid;grid-template-columns:36px minmax(0,1fr);gap:8px}.vikiFace{width:36px;height:36px;object-fit:contain;background:var(--wash);border:1px solid var(--stroke);border-radius:12px}.vikiAnswerBody{min-width:0;background:var(--bg);border:1px solid var(--stroke);border-radius:4px 15px 15px 15px;padding:12px;display:grid;gap:10px;color:var(--ink)}
-.vikiMessageMeta{display:flex;justify-content:space-between;align-items:center;gap:9px}.vikiMessageMeta b{font-size:.85rem;color:var(--lilac)}.vikiMessageMeta span{font-size:.66rem;font-weight:700;color:var(--muted);background:var(--wash);padding:4px 7px;border-radius:9px}
-.vikiPicks{display:grid;gap:6px;min-width:0}.vikiPicks .suggestion{margin:0;border:1px solid var(--stroke);border-radius:12px;padding:8px;min-width:0;box-shadow:none}.vikiPicks .suggestion>button:first-child{min-width:0;flex:1}.vikiPicks .suggestion img{width:42px;height:62px;object-fit:cover}.vikiPicks .suggestion b{font-size:.86rem}.vikiPicks .suggestion small{font-size:.72rem;color:var(--muted)}
-.vikiAction{justify-self:start;min-height:38px;padding:7px 12px;border-radius:10px;font-size:.8rem}
-.vikiSuggestions{display:flex;gap:6px;overflow:auto;scrollbar-width:thin}.vikiSuggestions button{white-space:nowrap;flex:none;min-height:36px;padding:6px 10px;font-size:.75rem;border-radius:10px}
-.vikiComposer{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end;margin:0}.vikiComposer textarea{width:100%;margin:0;min-height:58px;max-height:130px;resize:vertical;border:1px solid var(--control-border);border-radius:13px;background:var(--panel);color:var(--ink);font:500 1rem/1.45 Manrope,sans-serif;padding:10px 12px}.vikiComposer textarea::placeholder{color:var(--muted)}
-.vikiComposer .primary{min-height:52px;padding:10px 18px;font-size:.89rem;gap:7px}.vikiComposer .primary svg{transform:rotate(180deg)}.vikiPrivacy{font-size:.72rem;line-height:1.35;color:var(--muted)}
+/* Viki — focused messenger, one scroll region, native theme tokens. */
+html[data-theme] dialog:has(.vikiChatV2){
+ width:min(94vw,700px);height:min(78dvh,700px);max-height:calc(100dvh - 28px);max-width:100%;
+ padding:0;margin:auto;overflow:hidden;border:1px solid var(--stroke);border-radius:24px;
+ background:var(--panel);color:var(--ink);box-shadow:0 24px 80px var(--shadow);
+}
+html[data-theme] dialog:has(.vikiChatV2)>.close{
+ position:absolute;float:none;margin:0;transform:none;top:17px;right:17px;width:36px;height:36px;
+ border:1px solid var(--stroke);border-radius:11px;background:var(--panel);color:var(--ink);z-index:5;
+}
+html[data-theme] dialog:has(.vikiChatV2)>.close:hover{background:var(--wash);color:var(--ink)}
+.vikiChatV2{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto;min-width:0;overflow:hidden}
+.vikiHero{display:flex;align-items:center;gap:12px;padding:13px 64px 13px 19px;border-bottom:1px solid var(--stroke);background:var(--panel);position:relative;z-index:3;min-height:70px}
+.vikiHeroFace{display:grid;place-items:center;flex:0 0 43px;height:43px;border-radius:50%;background:var(--wash);border:1px solid var(--stroke);overflow:hidden}
+.vikiHeroFace .mascot{width:37px;height:37px;object-fit:contain}
+.vikiIdentity{flex:1;min-width:0}
+html[data-theme] .vikiHero h2#modal-title{display:flex;align-items:center;gap:7px;margin:0;padding:0;line-height:1.15;font-size:19px;font-weight:800;letter-spacing:-.03em}
+.vikiHero h2 span{font-size:10px;font-weight:800;color:var(--lilac);background:var(--wash);border:1px solid var(--stroke);border-radius:5px;padding:2px 5px}
+.vikiHero p{font-size:11px;line-height:1.3;color:var(--muted);margin:4px 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vikiHero p:before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--muted);margin:0 6px 1px 0}
+.vikiHero p[data-online=true]:before{background:var(--success)}
+.vikiMenu{margin:0;position:relative;flex:none}
+.vikiMenu summary,.vikiNew{display:grid;place-items:center;width:36px;height:36px;border:1px solid var(--stroke);border-radius:11px;color:var(--muted);background:var(--panel);list-style:none;cursor:pointer}
+.vikiMenu summary::-webkit-details-marker{display:none}
+.vikiMenu summary:hover,.vikiNew:hover,.vikiMenu[open] summary{color:var(--ink);background:var(--wash)}
+.vikiMenu summary svg,.vikiNew svg{width:18px;height:18px}
+.vikiMenuPanel{position:absolute;z-index:6;right:0;top:44px;width:246px;padding:7px;border-radius:14px;border:1px solid var(--stroke);background:var(--panel);box-shadow:0 12px 30px var(--shadow)}
+.vikiMenuPanel button{display:flex;width:100%;justify-content:flex-start;gap:9px;text-align:left;min-height:39px;border-radius:8px;padding:9px;color:var(--ink);font-size:12px;font-weight:700}
+.vikiMenuPanel button:hover{background:var(--wash)}
+.vikiMenuPanel button[aria-pressed=true]{color:var(--lilac)}
+.vikiPrivacy{font-size:10.5px;line-height:1.45;color:var(--muted);padding:10px 8px 5px;border-top:1px solid var(--stroke)}
+.vikiLog{min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;display:flex;flex-direction:column;gap:15px;padding:20px 24px;scrollbar-width:thin;background:var(--bg)}
+.vikiWelcome{display:grid;justify-items:center;align-content:center;min-height:100%;text-align:center;gap:10px;padding:12px 4px;max-width:445px;margin:auto;width:100%}
+.vikiWelcomeFace{width:78px;height:78px;border:1px solid var(--stroke);border-radius:24px;background:var(--wash);display:grid;place-items:center}
+.vikiWelcomeFace img{width:67px;height:67px;object-fit:contain}
+.vikiWelcomeText small{font-size:10px;letter-spacing:.13em;color:var(--lilac);font-weight:800}
+.vikiWelcome h3{font-size:clamp(20px,3vw,26px);font-weight:800;letter-spacing:-.04em;margin:4px 0}
+.vikiWelcome p{color:var(--muted);max-width:40ch;font-size:13px;line-height:1.45;margin:auto}
+.vikiQuick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;width:100%;margin-top:7px}
+.vikiQuick button{width:100%;min-height:45px;border:1px solid var(--stroke);border-radius:11px;background:var(--panel);color:var(--ink);padding:8px 10px;gap:7px;justify-content:flex-start;text-align:left;font-size:12px;font-weight:700;line-height:1.35}
+.vikiQuick button svg:first-child{width:16px;height:16px;color:var(--lilac)}
+.vikiQuick button svg:last-child{width:12px;height:12px;margin-left:auto;transform:rotate(180deg);color:var(--muted)}
+.vikiQuick button:hover{background:var(--wash);border-color:var(--control-border)}
+.vikiMessage{min-width:0}
+html[data-theme] .vikiMine{align-self:flex-end;background:var(--chip);border:1px solid var(--stroke);border-radius:16px 16px 4px 16px;padding:10px 14px;max-width:min(76%,450px);color:var(--ink)}
+.vikiMine p,.vikiText{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.48;font-size:14px;margin:0;letter-spacing:normal}
+.vikiAnswer{align-self:flex-start;display:grid;grid-template-columns:29px minmax(0,1fr);gap:8px;width:fit-content;max-width:min(100%,560px)}
+.vikiFace{width:29px;height:29px;object-fit:contain;background:var(--wash);border:1px solid var(--stroke);border-radius:50%;margin-top:2px}
+.vikiAnswerBody{min-width:0;background:var(--panel);border:1px solid var(--stroke);border-radius:4px 16px 16px 16px;padding:12px 14px;display:grid;gap:9px;color:var(--ink)}
+.vikiMessageMeta{display:flex;justify-content:flex-start;align-items:center;gap:8px;flex-wrap:wrap}
+.vikiMessageMeta b{font-size:12px;font-weight:800;color:var(--ink)}
+.vikiMessageMeta span{font-size:10px;font-weight:700;color:var(--muted);display:inline-flex;align-items:center;gap:5px}
+.vikiMessageMeta span:before{content:'';width:5px;height:5px;border-radius:50%;background:var(--scroll)}
+.vikiMessageMeta span[data-pending=true]:before{background:var(--lilac);animation:vikiPulse 1s ease-in-out infinite alternate}
+@keyframes vikiPulse{to{opacity:.3}}
+.vikiText{white-space:normal;max-width:58ch;display:grid;gap:6px}
+.vikiText p{margin:0}
+.vikiText :is(ol,ul){margin:0;padding-left:1.3em;display:grid;gap:5px}
+.vikiText li::marker{font-weight:800;color:var(--lilac)}
+.vikiText strong{font-weight:800}
+.vikiPicks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;min-width:0}
+html[data-theme] .vikiPicks .suggestion{margin:0;padding:6px;gap:3px;min-width:0;border:1px solid var(--stroke);border-radius:10px;background:var(--bg);color:var(--ink);box-shadow:none}
+.vikiPicks .suggestion>button:first-child{min-width:0;flex:1;gap:7px;justify-content:flex-start}
+.vikiPicks .suggestion img{width:36px;height:50px;flex:none;border-radius:6px;object-fit:cover}
+.vikiPicks .suggestion span{min-width:0;display:grid;gap:3px;text-align:left}
+.vikiPicks .suggestion b{font-size:11.5px;font-weight:800;line-height:1.25;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.vikiPicks .suggestion small{display:block;font-size:10px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html[data-theme] .vikiPicks .suggestion .circle{width:29px;height:29px;min-width:29px;flex:none;background:var(--panel);color:var(--muted);border:0;border-radius:8px;font-size:13px}
+html[data-theme] .vikiPicks .suggestion .circle[aria-pressed=true]{color:var(--berry)}
+.vikiAction{justify-self:start;min-height:35px;padding:6px 12px;border-radius:10px;font-size:12px}
+.vikiBottom{padding:9px 18px 10px;border-top:1px solid var(--stroke);background:var(--panel);display:grid;gap:7px;min-width:0}
+.vikiSuggestions{display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin;min-width:0;padding:0 0 2px}
+.vikiSuggestions button{white-space:nowrap;flex:none;min-height:29px;border:1px solid var(--stroke);background:var(--wash);color:var(--ink);padding:5px 10px;font-size:11px;font-weight:700;border-radius:99px}
+.vikiSuggestions button:hover{border-color:var(--control-border)}
+.vikiComposer{display:flex;gap:8px;align-items:flex-end;margin:0;border:1px solid var(--stroke);border-radius:16px;background:var(--bg);padding:6px 7px 6px 13px;min-width:0}
+.vikiComposer:focus-within{border-color:var(--control-border)}
+.vikiComposer textarea{display:block;flex:1;min-width:0;margin:0;min-height:28px;max-height:106px;resize:none;overflow-y:auto;background:transparent;border:0;color:var(--ink);font:500 14px/1.5 Manrope,sans-serif;padding:4px 0;outline:none!important;align-self:center}
+.vikiComposer textarea::placeholder{color:var(--muted)}
+.vikiSend{display:grid;place-items:center;flex:0 0 36px;height:36px;border-radius:11px;background:var(--accent-bg);color:var(--accent-ink);transition:opacity .15s,background .15s}
+.vikiSend:not(:disabled):hover{background:var(--accent-hover)}
+.vikiSend:disabled{opacity:.38;cursor:default}
+.vikiSend svg{width:19px;height:19px}
+.vikiFooterNote{text-align:center;color:var(--muted);font-size:9.5px;line-height:1.3;margin:0}
+.vikiFooterNote span{padding:0 3px;color:var(--scroll)}
 .vikiChatV2 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media(max-width:540px){
- html[data-theme] dialog:has(.vikiChatV2){width:96%;padding:11px;border-radius:15px;max-height:93dvh}
- .vikiChatV2{gap:8px}.vikiHero{grid-template-columns:48px minmax(0,1fr);gap:8px;padding:10px 34px 10px 10px;border-radius:13px}.vikiHeroFace{width:48px;height:48px;border-radius:11px}.vikiHeroFace .mascot{width:42px}.vikiHero h2{font-size:23px}.vikiHeroTools{grid-column:1/-1;max-width:none;justify-content:flex-start}.vikiHeroTools .link,.vikiHeroTools .secondary{font-size:.72rem;min-height:30px}
- .vikiLog{height:clamp(190px,42vh,420px);padding:8px 5px;gap:9px}.vikiWelcome{padding:10px 7px}.vikiWelcome img{width:64px;height:64px}.vikiWelcome p{font-size:.8rem}.vikiQuick{grid-template-columns:1fr 1fr}.vikiQuick .secondary{min-height:40px;padding:6px;font-size:.72rem}
- .vikiMessage{width:94%}.vikiAnswer{grid-template-columns:29px minmax(0,1fr);gap:5px}.vikiFace{width:29px;height:29px}.vikiAnswerBody{padding:9px;gap:7px}.vikiMessage p{font-size:.85rem}.vikiMessageMeta span{font-size:.62rem}.vikiPicks .suggestion img{width:36px;height:52px}
- .vikiComposer .primary{height:48px;min-height:48px;padding:8px 10px;font-size:.78rem}.vikiComposer .primary svg{display:none}.vikiComposer textarea{font-size:16px;min-height:50px;padding:8px 10px}
+ html[data-theme] dialog:has(.vikiChatV2){width:calc(100vw - 16px);height:min(86dvh,760px);max-height:calc(100dvh - 16px);border-radius:19px}
+ html[data-theme] dialog:has(.vikiChatV2)>.close{top:12px;right:11px;width:34px;height:34px}
+ .vikiHero{min-height:60px;padding:9px 54px 9px 12px;gap:7px}
+ .vikiHeroFace{flex-basis:36px;height:36px}.vikiHeroFace .mascot{width:31px;height:31px}
+ html[data-theme] .vikiHero h2#modal-title{font-size:17px}
+ .vikiMenu summary,.vikiNew{width:34px;height:34px}
+ .vikiLog{padding:14px 11px;gap:12px}
+ .vikiWelcomeFace{width:65px;height:65px;border-radius:20px}.vikiWelcomeFace img{width:56px;height:56px}
+ .vikiWelcome h3{font-size:20px}.vikiWelcome p{font-size:12px}
+ .vikiQuick button{font-size:11px;padding:7px;min-height:43px;gap:5px}.vikiQuick button svg:last-child{display:none}
+ .vikiAnswer{grid-template-columns:23px minmax(0,1fr);gap:5px}.vikiFace{width:23px;height:23px}
+ .vikiAnswerBody{padding:10px;gap:8px}.vikiText,.vikiMine p{font-size:13.5px}
+ .vikiMine{max-width:84%!important}
+ .vikiPicks{grid-template-columns:1fr}.vikiPicks .suggestion b{font-size:12px}.vikiPicks .suggestion img{width:36px;height:48px}
+ .vikiBottom{padding:8px 10px max(9px,env(safe-area-inset-bottom))}
+ .vikiComposer textarea{font-size:16px}.vikiSend{flex-basis:38px;height:38px}
 }
+@media(max-height:520px){html[data-theme] dialog:has(.vikiChatV2){height:calc(100dvh - 12px);max-height:calc(100dvh - 12px)}.vikiWelcome{align-content:start}.vikiWelcomeFace{display:none}.vikiLog{padding-block:10px}}
+@media(prefers-reduced-motion:reduce){.vikiMessageMeta span[data-pending=true]:before{animation:none}}

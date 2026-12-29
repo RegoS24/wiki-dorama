@@ -97,17 +97,30 @@ function vikiAction(action){
  const attr=route==='dates'&&id?'data-dates="'+Number(id)+'"':['calendar','community','quiz','tree','present'].includes(route)?'data-'+route:'data-nav="'+esc(route)+'"';
  return '<button class="secondary vikiAction" '+attr+'>'+esc(label)+'</button>';
 }
+// Format only a small, safe subset of model formatting; never inject model HTML.
+function vikiRichText(value){
+ const inline=text=>esc(text).replace(/\*\*([^*\n]+)\*\*/g,'<strong>$1</strong>').replace(/__([^_\n]+)__/g,'<strong>$1</strong>');
+ const lines=String(value||'').trim().replace(/([^\n])\s+(?=\d{1,2}[.)]\s+(?:\*\*|["«]))/g,'$1\n').split(/\n+/).map(s=>s.trim()).filter(Boolean);
+ let out='',list='';
+ for(const line of lines){
+  const item=line.match(/^(\d{1,2}[.)]|[-•])\s+(.+)/),type=item?( /^\d/.test(item[1])?'ol':'ul'):'';
+  if(list!==type){if(list)out+='</'+list+'>';if(type)out+='<'+type+'>';list=type}
+  out+=item?'<li>'+inline(item[2])+'</li>':'<p>'+inline(line.replace(/^#{1,4}\s+/,''))+'</p>';
+ }
+ if(list)out+='</'+list+'>';
+ return out;
+}
 function vikiBubble(entry,index){
- if(entry.user)return '<div class="vikiMessage vikiMine"><span>Ты</span><p>'+esc(entry.user)+'</p></div>';
+ if(entry.user)return '<div class="vikiMessage vikiMine"><p>'+esc(entry.user)+'</p></div>';
  const ids=(entry.ids||[]).filter(id=>available(movie(id)));
- return '<article class="vikiMessage vikiAnswer" data-viki-message="'+index+'"><img class="vikiFace" src="assets/viki-2.webp" alt=""><div class="vikiAnswerBody"><div class="vikiMessageMeta"><b>Вики</b><span data-viki-source>'+ (entry.cloud?'Облачный ИИ':entry.pending?'Обрабатываю…':'По каталогу')+'</span></div><p data-viki-text>'+esc(entry.line)+'</p>'+vikiAction(entry.action)+(entry.actors?.length?'<div class="people vikiActors">'+entry.actors.map(actorChip).join('')+'</div>':'')+(ids.length?'<div class="vikiPicks">'+ids.map(id=>smallPick(movie(id),true)).join('')+'</div>':'')+'</div></article>';
+ return '<article class="vikiMessage vikiAnswer" data-viki-message="'+index+'"><img class="vikiFace" src="assets/viki-2.webp" alt=""><div class="vikiAnswerBody"><div class="vikiMessageMeta"><b>Вики</b><span data-viki-source data-pending="'+!!entry.pending+'">'+ (entry.cloud?'Облачный ИИ':entry.pending?'Уточняю ответ…':'По каталогу')+'</span></div><div class="vikiText" data-viki-text>'+vikiRichText(entry.line)+'</div>'+vikiAction(entry.action)+(entry.actors?.length?'<div class="people vikiActors">'+entry.actors.map(actorChip).join('')+'</div>':'')+(ids.length?'<div class="vikiPicks">'+ids.map(id=>smallPick(movie(id),true)).join('')+'</div>':'')+'</div></article>';
 }
 const vikiCanCloud=()=>!localEdition&&!fileEdition&&vikiCloud.enabled;
 function vikiMode(){try{return sessionStorage.getItem('wiki_dorama_viki_cloud')!=='off'}catch{return true}}
 function vikiStatusUI(root){
  if(!root?.isConnected)return;const b=root.querySelector('[data-viki-mode]'),status=root.querySelector('[data-viki-status]'),note=root.querySelector('[data-viki-privacy]');
- b.hidden=!vikiCanCloud();b.setAttribute('aria-pressed',String(vikiCanCloud()&&vikiMode()));b.textContent=vikiMode()?'ИИ включён':'Включить ИИ';
- status.textContent=vikiCanCloud()&&vikiMode()?'Облачная модель · без загрузок':vikiCloud.checked?'Помощница по каталогу · без загрузок':'Проверяю доступность ИИ…';
+ b.hidden=!vikiCanCloud();b.setAttribute('aria-pressed',String(vikiCanCloud()&&vikiMode()));b.innerHTML=icon('glint')+(vikiMode()?' Облачный ИИ: вкл.':' Облачный ИИ: выкл.');
+ status.textContent=vikiCanCloud()&&vikiMode()?'ИИ подключён':vikiCloud.checked?'По каталогу':'Подключение…';status.dataset.online=String(vikiCanCloud()&&vikiMode());
  note.textContent=vikiCanCloud()&&vikiMode()?'В облако отправляется вопрос и публичные данные выбранных дорам. Личные данные профиля не отправляю.':'Ответы по каталогу работают даже без облачной модели. Никаких загрузок.';
 }
 async function vikiCheck(root){
@@ -121,24 +134,27 @@ function vikiFacts(entry){
 async function vikiEnhance(question,entry,root,index){
  if(!vikiCanCloud()||!vikiMode()||entry.exact||entry.action||vikiController)return;
  const generation=vikiGeneration,owner=vikiScope,controller=new AbortController();vikiController=controller;entry.pending=true;vikiStatusUI(root);
- const tag=root.querySelector('[data-viki-message="'+index+'"] [data-viki-source]');if(tag)tag.textContent='Обрабатываю…';
+ const locate=()=>{const active=modal.querySelector('.vikiChatV2'),i=vikiConversation.indexOf(entry);return i<0?null:active?.querySelector('[data-viki-message="'+i+'"]')};
+ const tag=locate()?.querySelector('[data-viki-source]');if(tag){tag.textContent='Уточняю ответ…';tag.dataset.pending='true'}
  try{
   const result=await fetch(service+'/api',{method:'POST',credentials:'omit',referrerPolicy:'strict-origin',body:JSON.stringify({op:'viki.ask',key:identity,question:question.slice(0,400),facts:vikiFacts(entry),draft:entry.line.slice(0,500)}),redirect:'error',signal:typeof AbortSignal.any==='function'?AbortSignal.any([controller.signal,requestTimeout(20000)]):requestTimeout(20000)});
   const data=await result.json();if(!result.ok||typeof data.text!=='string'||!data.text.trim())throw Error();
   if(controller.signal.aborted||generation!==vikiGeneration||owner!==vikiScope)return;
   entry.line=data.text.slice(0,900);entry.cloud=true;
-  const node=root.querySelector('[data-viki-message="'+index+'"] [data-viki-text]');if(node)node.textContent=entry.line;
- }catch{}finally{entry.pending=false;if(tag)tag.textContent=entry.cloud?'Облачный ИИ':'По каталогу';if(vikiController===controller)vikiController=null;}
+  const node=locate()?.querySelector('[data-viki-text]');if(node){const log=node.closest('.vikiLog'),atEnd=log.scrollHeight-log.scrollTop-log.clientHeight<48;node.innerHTML=vikiRichText(entry.line);if(atEnd)log.scrollTop=log.scrollHeight}
+ }catch{}finally{entry.pending=false;if(generation===vikiGeneration&&owner===vikiScope){const current=locate()?.querySelector('[data-viki-source]');if(current){current.textContent=entry.cloud?'Облачный ИИ':'По каталогу';current.dataset.pending='false'}}if(vikiController===controller)vikiController=null;}
 }
 function vikiChat(){
  vikiSession();
- show(`<div class="vikiChatV2"><section class="vikiHero"><div class="vikiHeroFace">${fox()}</div><div><span class="vikiEyebrow">WIKI DORAMA · ПОМОЩНИЦА</span><h2 tabindex="-1" id="modal-title">Вики</h2><p data-viki-status>Проверяю доступность ИИ…</p></div><div class="vikiHeroTools"><button class="secondary" data-viki-mode hidden>Включить ИИ</button><button class="link" data-look>Образ</button><button class="link" data-viki-reset>Новый чат</button></div></section>
- <div id="vikiLog" class="vikiLog" role="log" aria-label="Переписка с Вики" aria-live="polite">${vikiConversation.length?vikiConversation.map(vikiBubble).join(''):`<div class="vikiWelcome"><img src="assets/viki-3.webp" alt=""><h3>Привет! Что посмотрим?</h3><p>Спрашивай как друга: подберу истории, найду актёра или расскажу о дораме без спойлеров.</p><div class="vikiQuick">${vikiTips.map(v=>'<button class="secondary" data-viki-ask="'+esc(v)+'">'+esc(v)+'</button>').join('')}</div></div>`}</div>
- <div class="vikiSuggestions" aria-label="Подсказки"></div><form id="vikiAsk" class="vikiComposer"><label class="sr-only" for="vikiQuestion">Вопрос для Вики</label><textarea rows="2" id="vikiQuestion" maxlength="400" placeholder="Например: подбери корейскую романтику без фэнтези…" autocomplete="off"></textarea><button class="primary" type="submit" aria-label="Отправить">Отправить ${icon('prev')}</button></form><small class="vikiPrivacy" data-viki-privacy>Ответы по каталогу работают без скачивания модели.</small></div>`);
+ show(`<div class="vikiChatV2"><section class="vikiHero"><div class="vikiHeroFace">${fox()}</div><div class="vikiIdentity"><h2 tabindex="-1" id="modal-title">Вики <span>AI</span></h2><p data-viki-status>Подключение…</p></div><details class="vikiMenu"><summary aria-label="Настройки Вики" title="Настройки Вики"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg></summary><div class="vikiMenuPanel"><button data-viki-mode hidden>${icon('glint')} Облачный ИИ</button><button data-look>${icon('user')} Образ Вики</button><div class="vikiPrivacy" data-viki-privacy>Ответы по каталогу работают без скачивания модели.</div></div></details><button class="vikiNew" data-viki-reset aria-label="Новый чат" title="Новый чат">${icon('edit')}</button></section>
+ <div id="vikiLog" class="vikiLog" role="log" aria-label="Переписка с Вики" aria-live="polite">${vikiConversation.length?vikiConversation.map(vikiBubble).join(''):`<div class="vikiWelcome"><div class="vikiWelcomeFace"><img src="assets/viki-3.webp" alt=""></div><div class="vikiWelcomeText"><small>ТВОЯ ПОМОЩНИЦА ПО ДОРАМАМ</small><h3>Что посмотрим сегодня?</h3><p>Подберу дораму, найду актёра или расскажу о сюжете без спойлеров.</p></div><div class="vikiQuick">${[['Подбор по вкусу',vikiTips[0],'star'],['На вечер',vikiTips[1],'moon'],['Корея · романтика',vikiTips[2],'heart'],['Новые серии',vikiTips[3],'play']].map(([label,v,i])=>'<button data-viki-ask="'+esc(v)+'">'+icon(i)+'<span>'+esc(label)+'</span>'+icon('prev')+'</button>').join('')}</div></div>`}</div>
+ <div class="vikiBottom"><div class="vikiSuggestions" aria-label="Подсказки" hidden></div><form id="vikiAsk" class="vikiComposer"><label class="sr-only" for="vikiQuestion">Вопрос для Вики</label><textarea rows="1" id="vikiQuestion" maxlength="400" placeholder="Напиши Вики…" autocomplete="off"></textarea><button class="vikiSend" type="submit" aria-label="Отправить" title="Отправить"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button></form><p class="vikiFooterNote">Без скачивания модели <span>•</span> Ответы основаны на каталоге</p></div></div>`);
  const root=modal.querySelector('.vikiChatV2'),log=root.querySelector('#vikiLog'),field=root.querySelector('#vikiQuestion');
- function update(){if(!root.isConnected)return;root.querySelector('.vikiSuggestions').innerHTML=(vikiConversation.at(-1)?.tips||vikiTips).slice(0,4).map(v=>'<button class="chip" data-viki-ask="'+esc(v)+'">'+esc(v)+'</button>').join('');refreshHearts();log.scrollTop=log.scrollHeight;}
+ function resizeField(){field.style.height='auto';field.style.height=Math.min(106,Math.max(28,field.scrollHeight))+'px';root.querySelector('.vikiSend').disabled=!field.value.trim()}
+ function update(){if(!root.isConnected)return;const tips=root.querySelector('.vikiSuggestions'),choices=vikiConversation.length?(vikiConversation.at(-1)?.tips||[]).slice(0,3):[];tips.hidden=!choices.length;tips.innerHTML=choices.map(v=>'<button data-viki-ask="'+esc(v)+'">'+esc(v)+'</button>').join('');refreshHearts();resizeField();log.scrollTop=log.scrollHeight;}
  function ask(text){
-  text=String(text||'').trim().slice(0,400);if(!text||vikiScope!==localKey)return;
+  text=String(text||'').trim().slice(0,400);if(!text||vikiScope!==localKey)return;root.querySelector('.vikiMenu').open=false;
+  if(vikiController){vikiController.abort();vikiController=null;for(const e of vikiConversation)e.pending=false;}
   earn('chat');emotion('✦');const entry=vikiAnswer(text);vikiConversation.push({user:text},entry);
   if(vikiConversation.length>40)vikiConversation.splice(0,2);
   log.innerHTML=vikiConversation.map(vikiBubble).join('');field.value='';update();vikiEnhance(text,entry,root,vikiConversation.length-1)
@@ -149,6 +165,6 @@ function vikiChat(){
   else if('vikiReset'in a){vikiController?.abort();vikiGeneration++;vikiConversation=[];vikiContext={};chat()}
  };
  root.querySelector('#vikiAsk').onsubmit=e=>{e.preventDefault();ask(field.value)};
- field.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();ask(field.value)}};
+ field.oninput=resizeField;field.onkeydown=e=>{if(e.key==='Escape'){root.querySelector('.vikiMenu').open=false}if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();ask(field.value)}};
  update();vikiStatusUI(root);vikiCheck(root);
 }
