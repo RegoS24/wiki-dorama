@@ -1,5 +1,5 @@
 import {strict as assert} from 'node:assert';
-import {createHmac,randomBytes} from 'node:crypto';
+import {createHmac,randomBytes,createHash} from 'node:crypto';
 import {mkdtempSync,rmSync,readFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
@@ -145,7 +145,8 @@ for(const d of images.dramas){
  const path=images.art(d);
  assert.ok(!/^assets\/\d+\.webp$/.test(path),d.title);
  assert.equal(images.coverHero(d),path);
- assert.ok(path.startsWith("https://")||/^assets\/posters\/\d+\.webp$/.test(path)||d.id===7&&path==="assets/posters/7.webp?v=e707a7d4a381",d.title);
+ const versioned=path.match(/^assets\/posters\/(\d+)\.webp\?v=([a-f0-9]{12})$/);
+ assert.ok(path.startsWith("https://")||/^assets\/posters\/\d+\.webp$/.test(path)||versioned&&Number(versioned[1])===d.id&&createHash('sha256').update(readFileSync('public/assets/posters/'+d.id+'.webp')).digest('hex').startsWith(versioned[2]),d.title);
  for(const name of d.cast.split(', '))assert.ok(images.photoFor(name),name);
 }
 assert.equal(Object.keys(images.publisherPosters).length,35);

@@ -4161,7 +4161,7 @@
       ],
       "source": "https://programs.sbs.co.kr/drama/usan/about/53822",
       "posterSource": "https://www.tvmaze.com/shows/11930/shining-inheritance",
-      "posterCredit": "SBS / TVmaze · официальный титульный постер",
+      "posterCredit": "SBS / TVmaze · русская локализация официального постера",
       "posterOriginal": "https://static.tvmaze.com/uploads/images/original_untouched/40/100287.jpg",
       "status": "Завершён",
       "sources": [
@@ -4174,7 +4174,27 @@
         "https://www.tvmaze.com/api"
       ],
       "id": 1989,
-      "poster": "assets/posters/1989.webp"
+      "poster": "assets/posters/1989.webp",
+      "localizedPoster": {
+        "locale": "ru",
+        "method": "localized typography and constrained text-area retouch; source composition and visible cast preserved, non-generative upscale",
+        "nativeSize": [
+          680,
+          1000
+        ],
+        "outputSize": [
+          1360,
+          2000
+        ],
+        "source": "https://static.tvmaze.com/uploads/images/original_untouched/40/100287.jpg",
+        "sourceSha256": "f9ec506366c39a0ffb1aa171cf6ea6bd871809448cc6e3aac953f5667b54f357",
+        "masterSource": "https://static.tvmaze.com/uploads/images/original_untouched/40/100287.jpg",
+        "masterSha256": "f9ec506366c39a0ffb1aa171cf6ea6bd871809448cc6e3aac953f5667b54f357",
+        "pngSha256": "2037b2d642ad39938ebb330878fe5e3d53dfedc3f9ceac528bd9909d8812c501",
+        "sha256": "e563677aae049df50249d0770f921dbc1dd84c9515dfd44d275727c8c83e9046",
+        "previousPackagedSha256": "5266a2a6b8991b92604b33658dc40346b7d70cabd145c14f38e0f43072277ea6",
+        "rights": "Русская текстовая адаптация оригинального промопостера; права на изображение остаются у правообладателей, не объявляется CC-изображением. Исходная версия сохранена в закрытом архиве."
+      }
     },
     {
       "sourceKey": "tvmaze:2834",
@@ -4210,7 +4230,7 @@
       ],
       "source": "https://tv.apple.com/de/show/youre-beautiful/umc.cmc.2gmeb0h3acf6eajbr6dx8hl2?l=en",
       "posterSource": "https://www.tvmaze.com/shows/2834/youre-beautiful",
-      "posterCredit": "SBS / TVmaze · официальный титульный постер",
+      "posterCredit": "SBS / TVmaze · русская локализация официального постера",
       "posterOriginal": "https://static.tvmaze.com/uploads/images/original_untouched/506/1267450.jpg",
       "status": "Завершён",
       "sources": [
@@ -4223,7 +4243,27 @@
         "https://www.tvmaze.com/api"
       ],
       "id": 1990,
-      "poster": "assets/posters/1990.webp"
+      "poster": "assets/posters/1990.webp",
+      "localizedPoster": {
+        "locale": "ru",
+        "method": "localized typography and constrained text-area retouch; source composition and visible cast preserved, non-generative upscale",
+        "nativeSize": [
+          900,
+          1275
+        ],
+        "outputSize": [
+          1800,
+          2550
+        ],
+        "source": "https://static.tvmaze.com/uploads/images/original_untouched/506/1267450.jpg",
+        "sourceSha256": "118a11be06766ca1e1cce84014d6383ef43533c68a5e2ac08fa63f01ccf1bb0d",
+        "masterSource": "https://static.tvmaze.com/uploads/images/original_untouched/506/1267450.jpg",
+        "masterSha256": "118a11be06766ca1e1cce84014d6383ef43533c68a5e2ac08fa63f01ccf1bb0d",
+        "pngSha256": "822cfed0848714515036e225a4e32f9207a0821c66854ac416bfb603a3f07cee",
+        "sha256": "697b6bbe8cf839d8a264fc38951dec3c4829eed6ba8518ed0041f3445127d572",
+        "previousPackagedSha256": "f27d4a371eb25d12c0a80b3ddf472fe40dd37a8f81f64d872ae037a1e26d1c5d",
+        "rights": "Русская текстовая адаптация оригинального промопостера; права на изображение остаются у правообладателей, не объявляется CC-изображением. Исходная версия сохранена в закрытом архиве."
+      }
     },
     {
       "sourceKey": "tvmaze:17318",
@@ -4255,7 +4295,7 @@
       ],
       "source": "https://global.kbsmedia.co.kr/Guide/Data/2015%20KBS%20Program%20Guide_Drama.pdf#page=28",
       "posterSource": "https://www.tvmaze.com/shows/17318/sungkyunkwan-scandal",
-      "posterCredit": "KBS2 / TVmaze · официальный титульный постер",
+      "posterCredit": "KBS2 / TVmaze · русская локализация официального постера",
       "posterOriginal": "https://static.tvmaze.com/uploads/images/original_untouched/582/1456535.jpg",
       "status": "Завершён",
       "sources": [
@@ -4270,7 +4310,27 @@
       ],
       "networkNote": "Official Korean Cine21 and KBS guide identify KBS2; TVmaze network mistakenly KBS1.",
       "id": 1991,
-      "poster": "assets/posters/1991.webp"
+      "poster": "assets/posters/1991.webp",
+      "localizedPoster": {
+        "locale": "ru",
+        "method": "localized typography and constrained text-area retouch; source composition and visible cast preserved, non-generative upscale",
+        "nativeSize": [
+          900,
+          1350
+        ],
+        "outputSize": [
+          1800,
+          2700
+        ],
+        "source": "https://static.tvmaze.com/uploads/images/original_untouched/582/1456535.jpg",
+        "sourceSha256": "ea0e21e5498f8b7f0c90b5e48a3790dbda24197491fabbff703af05b36bea414",
+        "masterSource": "https://static.tvmaze.com/uploads/images/original_untouched/582/1456535.jpg",
+        "masterSha256": "ea0e21e5498f8b7f0c90b5e48a3790dbda24197491fabbff703af05b36bea414",
+        "pngSha256": "d2173790f6dac8d33dfe7c2a8a68ea834547be99a28b482fa4174671b9f06d20",
+        "sha256": "d4ee7dbfb10b9effd8a07a46d4b032100e2c9d0849c6a11f7be04be6e6863107",
+        "previousPackagedSha256": "ce4f3385fc5bd96d29eb288847b8b7513085f98604b87fc8f25521a7ec6b07e4",
+        "rights": "Русская текстовая адаптация оригинального промопостера; права на изображение остаются у правообладателей, не объявляется CC-изображением. Исходная версия сохранена в закрытом архиве."
+      }
     },
     {
       "sourceKey": "tvmaze:8325",
@@ -4304,7 +4364,7 @@
       ],
       "source": "https://www.sbs-int.com/en/scripted-catalog/my-girlfriend-is-a-gumiho",
       "posterSource": "https://www.tvmaze.com/shows/8325/my-girlfriend-is-a-gumiho",
-      "posterCredit": "SBS / TVmaze · официальный титульный постер",
+      "posterCredit": "SBS / TVmaze · русская локализация официального постера",
       "posterOriginal": "https://static.tvmaze.com/uploads/images/original_untouched/582/1455746.jpg",
       "status": "Завершён",
       "sources": [
@@ -4319,7 +4379,27 @@
       ],
       "castNote": "Four leads TVmaze and SBS credits; other supporting characters omitted pending identity/photo verification.",
       "id": 1992,
-      "poster": "assets/posters/1992.webp"
+      "poster": "assets/posters/1992.webp",
+      "localizedPoster": {
+        "locale": "ru",
+        "method": "localized typography and constrained text-area retouch; source composition and visible cast preserved, non-generative upscale",
+        "nativeSize": [
+          800,
+          1100
+        ],
+        "outputSize": [
+          1600,
+          2200
+        ],
+        "source": "https://static.tvmaze.com/uploads/images/original_untouched/582/1455746.jpg",
+        "sourceSha256": "712d5666ad67883b2b13ebf7b636050f314ff3cf759f3f02f702d005331a9068",
+        "masterSource": "https://static.tvmaze.com/uploads/images/original_untouched/582/1455746.jpg",
+        "masterSha256": "712d5666ad67883b2b13ebf7b636050f314ff3cf759f3f02f702d005331a9068",
+        "pngSha256": "a7acccd3b487379b9331440f8bab44f8da42f58515a2935f9c64a4998f454a9c",
+        "sha256": "195096da6ee86a1ba9fea13295ed330a61fdd873212e5800d01672f2395ed064",
+        "previousPackagedSha256": "50e11e15a8a1c32dc4696db72bfd95f137211e75086b26b2d8e0bf5cdaba2a78",
+        "rights": "Русская текстовая адаптация оригинального промопостера; права на изображение остаются у правообладателей, не объявляется CC-изображением. Исходная версия сохранена в закрытом архиве."
+      }
     },
     {
       "sourceKey": "tvmaze:3633:season:1",
@@ -4359,7 +4439,7 @@
       "source": "https://kbsworld.kbs.co.kr/program/view.php?pg_seq=640",
       "posterSource": "https://www.tvmaze.com/seasons/11360/dream-high-season-1",
       "posterOriginal": "https://static.tvmaze.com/uploads/images/original_untouched/49/123555.jpg",
-      "posterCredit": "KBS2 / TVmaze · официальный титульный постер 1-го сезона",
+      "posterCredit": "KBS2 / TVmaze · русская локализация официального постера",
       "status": "Завершён",
       "sources": [
         "https://www.youtube.com/watch?v=0DHvypx4oFM",
@@ -4371,7 +4451,29 @@
       ],
       "seasonNote": "2011 first season only, 16 regular episodes, excludes concert special and sequel. TVmaze show main image is season 2; exact season1 poster used.",
       "id": 1993,
-      "poster": "assets/posters/1993.webp"
+      "poster": "assets/posters/1993.webp",
+      "localizedPoster": {
+        "locale": "ru",
+        "method": "localized typography and constrained text-area retouch; source composition and visible cast preserved, non-generative upscale",
+        "nativeSize": [
+          600,
+          899
+        ],
+        "outputSize": [
+          1500,
+          2248
+        ],
+        "source": "https://static.tvmaze.com/uploads/images/original_untouched/49/123555.jpg",
+        "sourceSha256": "98890b681de4d30724c83c544b03348594f7b509b7beb4d37b94a367f4b539b7",
+        "masterSource": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgDcMtEDTTC9irWQ4svhR4VIqHhT3AY9nPb1TkGGTSremZITLJEyMGuRSL1cSWjtDTwB7W9P8JCXItB4x4CgpanJmBi1jF8h-Qxg4LbabyXjEhFDbxZgBJqqn4EBn0fb-LANAprFJv77ys/s1600/1293674025_dh.jpg",
+        "masterSha256": "c305c42667bffea1684f2cb29d43bc7db4bb1ae742c220c655a93ae9979dc78c",
+        "pngSha256": "cbcaca3509d69b78f013894401e5756bb5e4976903fed9e724a8bc44bd0f3484",
+        "sha256": "e4c6e27cd48e2b0735a419d82d9ee52b6d994f20f31245d2842ef4bb95d8ace3",
+        "previousPackagedSha256": "a5c97a3252f654aedc597b52f81b69c2619cd6b8a790d3e0f80137bc6544e39c",
+        "rights": "Русская текстовая адаптация оригинального промопостера; права на изображение остаются у правообладателей, не объявляется CC-изображением. Исходная версия сохранена в закрытом архиве.",
+        "masterSourcePage": "https://dramaphotos.blogspot.com/2011/04/dream-high-official-poster.html",
+        "seasonSourcePage": "https://www.tvmaze.com/seasons/11360/dream-high-season-1"
+      }
     }
   ],
   "actors": [

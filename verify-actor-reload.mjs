@@ -72,3 +72,12 @@ assert.match(current.photoFor(actor),/\/media\/c{64}\.webp$/);assert.match(curre
 const alias=[...current.actorIndex.keys()].find(n=>n!==actor&&current.personKey(n)===actorId);if(alias)assert.equal(current.photoFor(alias),current.photoFor(actor));
 current.setActorRecords({});assert.equal(current.photoFor(actor),example);
 console.log('OK: independent actor profile override takes precedence for all aliases; canonical identity remains stable');
+
+for(const id of [1989,1990,1991,1992,1993]){
+ const credit=current.privatePosterCredits[id];assert.equal(credit.localized,true);assert.match(credit.rev,/^[a-f0-9]{12}$/);
+ const d=current.movie(id),sources=current.posterSources(d),local=current.storedArt(id);
+ assert.equal(local,'assets/posters/'+id+'.webp?v='+credit.rev);
+ assert.equal(sources[0],service+local);assert(sources.every(url=>url.includes('?v='+credit.rev)));
+ assert.match(current.posterSources({...d,cover:'d'.repeat(64)+'.webp'})[0],/\/media\/d{64}\.webp$/);
+}
+console.log('OK: five Russian poster versions bypass stale foreign-language caches; manual cover still takes precedence');
