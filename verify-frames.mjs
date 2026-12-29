@@ -123,7 +123,7 @@ console.log('OK: motion canvas only on premium frames and motion preferences res
 const animationSource=js('frames').slice(js('frames').indexOf('// Premium motion compositor.'));
 let nextFrame=null,intersection,mutation,reduced=false,hidden=false;
 const listeners={},motionToggles=[],canvases=[];
-const makeCtx=()=>{const ops={lines:0,colors:0,masked:0,clears:0};return {ops,setTransform(){},save(){},restore(){},translate(){},rotate(){},scale(){},clearRect(){ops.clears++},createRadialGradient(){return {addColorStop(){ops.colors++}}},fillRect(){},beginPath(){},moveTo(){},lineTo(){},stroke(){ops.lines++},drawImage(){ops.masked++}}};
+const makeCtx=()=>{const ops={lines:0,colors:0,masked:0,clears:0,clips:0,rotations:0,arcs:0};return {ops,setTransform(){},save(){},restore(){},translate(){},rotate(){ops.rotations++},scale(){},clip(){ops.clips++},closePath(){},arc(){ops.arcs++},clearRect(){ops.clears++},createRadialGradient(){return {addColorStop(){ops.colors++}}},createLinearGradient(){return {addColorStop(){ops.colors++}}},fillRect(){},beginPath(){},moveTo(){},lineTo(){},stroke(){ops.lines++},drawImage(){ops.masked++}}};
 for(let i=8;i<=11;i++){
  const ctx=makeCtx();canvases.push({nodeType:1,isConnected:true,clientWidth:190,width:0,height:0,parentElement:{dataset:{ring:String(i)}},getContext:()=>ctx,ctx});
 }
@@ -140,9 +140,11 @@ for(const ms of [33,67,103,143,183,300,1200,2300,6400,9000]){const now=nextFrame
 for(const c of canvases){
  assert.equal(c.width,380);assert.equal(c.height,380);
  assert.ok(c.ctx.ops.masked>0,'Artwork alpha mask not applied');
- assert.ok(c.ctx.ops.lines>0,'Technique did not draw moving trails');
+ assert.ok(c.ctx.ops.lines>0,'Technique did not draw crystal glints');assert.ok(c.ctx.ops.clips>0,'Crystal facet clipping missing');
  assert.ok(c.ctx.ops.colors>0);
 }
+assert.ok(canvases[3].ctx.ops.arcs>0,'Film reel must rotate inside a circular clip');
+assert.ok(canvases[3].ctx.ops.masked>canvases[0].ctx.ops.masked,'Film reel should redraw actual source pixels');
 reduced=true;motionToggles[0]();assert.equal(nextFrame,null);
 reduced=false;motionToggles[0]();assert.ok(nextFrame);
 hidden=true;listeners.visibilitychange();assert.equal(nextFrame,null);
