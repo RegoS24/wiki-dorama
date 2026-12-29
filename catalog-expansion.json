@@ -1528,6 +1528,437 @@
       "status": "Завершён",
       "id": 1923,
       "poster": "assets/posters/1923.webp"
+    },
+    {
+      "sourceKey": "mbc:2591265",
+      "title": "Гордость и предубеждение",
+      "original": "Pride and Prejudice",
+      "alias": "오만과 편견",
+      "native": "오만과 편견",
+      "altTitles": [],
+      "year": 2014,
+      "count": 21,
+      "country": "Южная Корея",
+      "net": "MBC",
+      "networks": [
+        "MBC"
+      ],
+      "genres": [
+        "Право",
+        "Драма",
+        "Романтика"
+      ],
+      "plot": "Сотрудники прокуратуры Инчхона разбирают дела, в которых влиятельные люди пытаются уйти от ответственности. Опытный прокурор и его новая коллега учатся доверять друг другу, расследуя преступления.",
+      "cast": [
+        "Choi Jin Hyuk",
+        "Baek Jin Hee",
+        "Choi Min Soo",
+        "Son Chang Min",
+        "Lee Tae Hwan"
+      ],
+      "source": "https://content.mbc.co.kr/program/drama/2591265_64285.html",
+      "sources": [
+        "https://content.mbc.co.kr/english/drama/14/2491705_57403.html"
+      ],
+      "posterSource": "https://content.mbc.co.kr/program/drama/2591265_64285.html",
+      "posterCredit": "MBC Global Media · официальный промопостер",
+      "posterOriginal": "https://content.mbc.co.kr/program/drama/__icsFiles/afieldfile/2015/04/30/3x4_19.jpg",
+      "status": "Завершён",
+      "id": 1924,
+      "poster": "assets/posters/1924.webp"
+    },
+    {
+      "sourceKey": "mbc:2602509",
+      "title": "Милый дом (2010)",
+      "original": "Home Sweet Home",
+      "alias": "즐거운 나의 집",
+      "native": "즐거운 나의 집",
+      "altTitles": [
+        "Home of Joy",
+        "Счастливый дом",
+        "Милый дом"
+      ],
+      "year": 2010,
+      "count": 16,
+      "country": "Южная Корея",
+      "net": "MBC",
+      "networks": [
+        "MBC"
+      ],
+      "genres": [
+        "Детектив",
+        "Мелодрама",
+        "Драма"
+      ],
+      "plot": "Две школьные подруги становятся соперницами, когда семейные тайны и подозрительная смерть вновь связывают их судьбы. Психиатру приходится искать правду о собственном браке.",
+      "cast": [
+        "Ким Хе Су",
+        "Hwang Shin Hye",
+        "Shin Sung Woo",
+        "Lee Sang Yoon",
+        "Kim Gab Soo"
+      ],
+      "source": "https://content.mbc.co.kr/program/drama/2602509_64285.html",
+      "sources": [
+        "https://content.mbc.co.kr/english/drama/10/1774792_56089.html"
+      ],
+      "posterSource": "https://content.mbc.co.kr/program/drama/2602509_64285.html",
+      "posterCredit": "MBC Global Media · официальный промопостер",
+      "posterOriginal": "https://content.mbc.co.kr/program/drama/__icsFiles/afieldfile/2015/05/18/300x400_16.jpg",
+      "status": "Завершён",
+      "id": 1925,
+      "poster": "assets/posters/1925.webp"
+    },
+    {
+      "sourceKey": "mbc:2591049",
+      "title": "Хитрая одинокая леди",
+      "original": "Cunning Single Lady",
+      "alias": "앙큼한 돌싱녀",
+      "native": "앙큼한 돌싱녀",
+      "altTitles": [
+        "Sly and Single Again",
+        "Коварная незамужняя женщина"
+      ],
+      "year": 2014,
+      "count": 16,
+      "country": "Южная Корея",
+      "net": "MBC",
+      "networks": [
+        "MBC"
+      ],
+      "genres": [
+        "Комедия",
+        "Романтика"
+      ],
+      "plot": "После развода Э Ра узнаёт, что её бывший муж стал состоятельным предпринимателем. Она пытается вернуть его, но у него свои планы, и их новая встреча заставляет обоих переосмыслить прошлое.",
+      "cast": [
+        "Lee Min Jung",
+        "Joo Sang Wook",
+        "Kim Gyu Ri",
+        "Со Кан Джун"
+      ],
+      "source": "https://content.mbc.co.kr/program/drama/2591049_64285.html",
+      "sources": [
+        "https://content.mbc.co.kr/english/drama/14/2386573_57403.html"
+      ],
+      "posterSource": "https://content.mbc.co.kr/program/drama/2591049_64285.html",
+      "posterCredit": "MBC Global Media · официальный промопостер",
+      "posterOriginal": "https://content.mbc.co.kr/program/drama/__icsFiles/afieldfile/2015/04/30/3x4_2.jpg",
+      "status": "Завершён",
+      "id": 1926,
+      "poster": "assets/posters/1926.webp"
+    },
+    {
+      "sourceKey": "mbc:2591169",
+      "title": "Обречён любить тебя",
+      "original": "You Are My Destiny",
+      "alias": "운명처럼 널 사랑해",
+      "native": "운명처럼 널 사랑해",
+      "altTitles": [
+        "Fated to Love You",
+        "Ты моя судьба",
+        "Обречённая любить тебя"
+      ],
+      "year": 2014,
+      "count": 20,
+      "country": "Южная Корея",
+      "net": "MBC",
+      "networks": [
+        "MBC"
+      ],
+      "genres": [
+        "Романтика",
+        "Комедия",
+        "Мелодрама"
+      ],
+      "plot": "Скромная сотрудница юридической фирмы и наследник семейного бизнеса неожиданно встречаются во время отпуска. Последствия встречи вынуждают их строить отношения, о которых никто из них не мечтал.",
+      "cast": [
+        "Jang Hyuk",
+        "Jang Na Ra",
+        "Choi Jin Hyuk",
+        "Wang Ji Won"
+      ],
+      "source": "https://content.mbc.co.kr/program/drama/2591169_64284.html",
+      "sources": [
+        "https://content.mbc.co.kr/english/drama/14/2454599_57403.html"
+      ],
+      "posterSource": "https://content.mbc.co.kr/program/drama/2591169_64284.html",
+      "posterCredit": "MBC Global Media · официальный промопостер",
+      "posterOriginal": "https://content.mbc.co.kr/program/drama/__icsFiles/afieldfile/2015/08/07/04.jpg",
+      "status": "Завершён",
+      "id": 1927,
+      "poster": "assets/posters/1927.webp"
+    },
+    {
+      "sourceKey": "mbc:2591051",
+      "title": "Король отеля",
+      "original": "Hotel King",
+      "alias": "호텔킹",
+      "native": "호텔킹",
+      "altTitles": [
+        "Отель Кинг"
+      ],
+      "year": 2014,
+      "count": 32,
+      "country": "Южная Корея",
+      "net": "MBC",
+      "networks": [
+        "MBC"
+      ],
+      "genres": [
+        "Романтика",
+        "Мелодрама",
+        "Детектив"
+      ],
+      "plot": "Наследница роскошного отеля пытается уберечь семейное дело после смерти отца. Управляющий помогает ей противостоять соперникам, но его собственное прошлое скрывает опасные секреты.",
+      "cast": [
+        "Lee Da Hae",
+        "Ли Дон Ук",
+        "Wang Ji Hye",
+        "Im Seul Ong"
+      ],
+      "source": "https://content.mbc.co.kr/program/drama/2591051_64284.html",
+      "sources": [
+        "https://content.mbc.co.kr/english/drama/14/2394139_57403.html"
+      ],
+      "posterSource": "https://content.mbc.co.kr/program/drama/2591051_64284.html",
+      "posterCredit": "MBC Global Media · официальный промопостер",
+      "posterOriginal": "https://content.mbc.co.kr/program/drama/__icsFiles/afieldfile/2015/04/30/3x4_4.jpg",
+      "status": "Завершён",
+      "id": 1928,
+      "poster": "assets/posters/1928.webp"
+    },
+    {
+      "sourceKey": "mbc:2591086",
+      "title": "Треугольник",
+      "original": "Triangle",
+      "alias": "트라이앵글",
+      "native": "트라이앵글",
+      "altTitles": [
+        "The Triangle"
+      ],
+      "year": 2014,
+      "count": 26,
+      "country": "Южная Корея",
+      "net": "MBC",
+      "networks": [
+        "MBC"
+      ],
+      "genres": [
+        "Драма",
+        "Криминал",
+        "Романтика"
+      ],
+      "plot": "Трое братьев потеряли друг друга в детстве и спустя два десятилетия встречаются под разными именами. Детектив, игрок и наследник курортного бизнеса оказываются по разные стороны конфликтов, не подозревая о родстве.",
+      "cast": [
+        "Lee Bum Soo",
+        "Oh Yeon Soo",
+        "Kim Jae Joong",
+        "Им Ши Ван",
+        "Baek Jin Hee"
+      ],
+      "source": "https://content.mbc.co.kr/program/drama/2591086_64284.html",
+      "sources": [
+        "https://content.mbc.co.kr/english/drama/14/2432007_57403.html"
+      ],
+      "posterSource": "https://content.mbc.co.kr/program/drama/2591086_64284.html",
+      "posterCredit": "MBC Global Media · официальный промопостер",
+      "posterOriginal": "https://content.mbc.co.kr/program/drama/__icsFiles/afieldfile/2015/04/30/3x4_7.jpg",
+      "status": "Завершён",
+      "id": 1929,
+      "poster": "assets/posters/1929.webp"
+    },
+    {
+      "sourceKey": "mbc:2591258",
+      "title": "Четыре легендарные ведьмы",
+      "original": "4 Legendary Witches",
+      "alias": "전설의 마녀",
+      "native": "전설의 마녀",
+      "altTitles": [
+        "The Legendary Witch",
+        "Легендарная ведьма"
+      ],
+      "year": 2014,
+      "count": 40,
+      "country": "Южная Корея",
+      "net": "MBC",
+      "networks": [
+        "MBC"
+      ],
+      "genres": [
+        "Семейный",
+        "Романтика",
+        "Драма"
+      ],
+      "plot": "Четыре женщины знакомятся в тюрьме, где осваивают пекарское дело. После освобождения они становятся друг для друга семьёй и пытаются начать новую жизнь, противостоя влиятельной корпорации.",
+      "cast": [
+        "Han Ji Hye",
+        "Ha Seok Jin",
+        "Go Doo Shim",
+        "Oh Hyun Kyung",
+        "Ha Yeon Soo"
+      ],
+      "source": "https://content.mbc.co.kr/program/drama/2591258_64284.html",
+      "sources": [],
+      "posterSource": "https://content.mbc.co.kr/program/drama/2591258_64284.html",
+      "posterCredit": "MBC Global Media · официальный промопостер",
+      "posterOriginal": "https://content.mbc.co.kr/program/drama/__icsFiles/afieldfile/2015/04/30/3x4_18.jpg",
+      "status": "Завершён",
+      "id": 1930,
+      "poster": "assets/posters/1930.webp"
+    },
+    {
+      "sourceKey": "mbc:2604530",
+      "title": "Время пса и волка",
+      "original": "Time Between Dog and Wolf",
+      "alias": "개와 늑대의 시간",
+      "native": "개와 늑대의 시간",
+      "altTitles": [
+        "Time of Dog and Wolf",
+        "Время собаки и волка"
+      ],
+      "year": 2007,
+      "count": 16,
+      "country": "Южная Корея",
+      "net": "MBC",
+      "networks": [
+        "MBC"
+      ],
+      "genres": [
+        "Боевик",
+        "Драма",
+        "Триллер"
+      ],
+      "plot": "Агент разведки Су Хён возвращается к событиям своего детства в Таиланде и внедряется в преступную организацию под чужим именем. Его отношения с приёмным братом и дорогой ему девушкой проходят серьёзное испытание.",
+      "cast": [
+        "Ли Джун Ги",
+        "Чон Кён Хо",
+        "Nam Sang Mi"
+      ],
+      "source": "https://content.mbc.co.kr/program/drama/2604530_64285.html",
+      "sources": [
+        "https://content.mbc.co.kr/english/drama/07/1670542_25449.html"
+      ],
+      "posterSource": "https://content.mbc.co.kr/program/drama/2604530_64285.html",
+      "posterCredit": "MBC Global Media · официальный промопостер",
+      "posterOriginal": "https://content.mbc.co.kr/program/drama/__icsFiles/afieldfile/2015/05/21/300x400_1.jpg",
+      "status": "Завершён",
+      "id": 1931,
+      "poster": "assets/posters/1931.webp"
+    },
+    {
+      "sourceKey": "mbc:2600143",
+      "title": "Свет и тень",
+      "original": "Light and Shadow",
+      "alias": "빛과 그림자",
+      "native": "빛과 그림자",
+      "altTitles": [],
+      "year": 2011,
+      "count": 64,
+      "country": "Южная Корея",
+      "net": "MBC",
+      "networks": [
+        "MBC"
+      ],
+      "genres": [
+        "Исторический",
+        "Драма",
+        "Романтика"
+      ],
+      "plot": "На фоне перемен в Южной Корее с 1960-х годов разворачивается история молодого человека, который строит карьеру в мире эстрады. Успех, дружба и любовь переплетаются с соперничеством и переменами в обществе.",
+      "cast": [
+        "Ahn Jae Wook",
+        "Nam Sang Mi",
+        "Lee Pil Mo",
+        "Son Dam Bi"
+      ],
+      "source": "https://content.mbc.co.kr/program/drama/2600143_64285.html",
+      "sources": [
+        "https://content.mbc.co.kr/english/drama/11/index.html"
+      ],
+      "posterSource": "https://content.mbc.co.kr/program/drama/2600143_64285.html",
+      "posterCredit": "MBC Global Media · официальный промопостер",
+      "posterOriginal": "https://content.mbc.co.kr/program/drama/__icsFiles/afieldfile/2015/05/14/300x400_18.jpg",
+      "status": "Завершён",
+      "id": 1932,
+      "poster": "assets/posters/1932.webp"
+    },
+    {
+      "sourceKey": "mbc:2602508",
+      "title": "Королева превратностей",
+      "original": "Queen of Reversal",
+      "alias": "역전의 여왕",
+      "native": "역전의 여왕",
+      "altTitles": [
+        "Королева неудач"
+      ],
+      "year": 2010,
+      "count": 31,
+      "country": "Южная Корея",
+      "net": "MBC",
+      "networks": [
+        "MBC"
+      ],
+      "genres": [
+        "Комедия",
+        "Романтика",
+        "Семейный"
+      ],
+      "plot": "Талантливая сотрудница компании надеется обрести счастье в семейной жизни, но сталкивается с трудностями дома и на работе. Она пытается восстановить карьеру и заново определить, чего хочет от жизни.",
+      "cast": [
+        "Kim Nam Joo",
+        "Jung Joon Ho",
+        "Chae Jung An",
+        "Park Si Hoo"
+      ],
+      "source": "https://content.mbc.co.kr/program/drama/2602508_64284.html",
+      "sources": [
+        "https://content.mbc.co.kr/english/drama/10/1774791_56089.html"
+      ],
+      "posterSource": "https://content.mbc.co.kr/program/drama/2602508_64284.html",
+      "posterCredit": "MBC Global Media · официальный промопостер",
+      "posterOriginal": "https://content.mbc.co.kr/program/drama/__icsFiles/afieldfile/2015/05/18/300x400_15.jpg",
+      "status": "Завершён",
+      "id": 1933,
+      "poster": "assets/posters/1933.webp"
+    },
+    {
+      "sourceKey": "mbc:2591153",
+      "title": "С чистого листа",
+      "original": "A New Leaf",
+      "alias": "개과천선",
+      "native": "개과천선",
+      "altTitles": [
+        "Repentance",
+        "Новая страница"
+      ],
+      "year": 2014,
+      "count": 16,
+      "country": "Южная Корея",
+      "net": "MBC",
+      "networks": [
+        "MBC"
+      ],
+      "genres": [
+        "Право",
+        "Драма",
+        "Романтика"
+      ],
+      "plot": "Беспринципный адвокат крупной юридической фирмы теряет память после несчастного случая. Сохранив профессиональные навыки, он начинает по-другому смотреть на прежнюю жизнь и выступает против бывших работодателей.",
+      "cast": [
+        "Kim Myung Min",
+        "Пак Мин Ён",
+        "Kim Sang Joong",
+        "Chae Jung An"
+      ],
+      "source": "https://content.mbc.co.kr/program/drama/2591153_64284.html",
+      "sources": [],
+      "posterSource": "https://content.mbc.co.kr/program/drama/2591153_64284.html",
+      "posterCredit": "MBC Global Media · официальный промопостер",
+      "posterOriginal": "https://content.mbc.co.kr/program/drama/__icsFiles/afieldfile/2015/04/30/3x4_10.jpg",
+      "status": "Завершён",
+      "id": 1934,
+      "poster": "assets/posters/1934.webp"
     }
   ],
   "actors": [
@@ -1703,6 +2134,57 @@
         "archive": "MBC Global Media",
         "years": "2007–2013",
         "next": "Продолжать архив MBC 2014, 2011–2004, проверяя список уже импортированных broadcaster sourceKey и отложенные карточки"
+      }
+    },
+    {
+      "date": "2026-12-29T10:52:42.034Z",
+      "newTitleIds": [
+        1924,
+        1925,
+        1926,
+        1927,
+        1928,
+        1929,
+        1930,
+        1931,
+        1932,
+        1933,
+        1934
+      ],
+      "newActors": [],
+      "skipped": [],
+      "pending": [
+        {
+          "title": "Заманчивый роман",
+          "reason": "Из предыдущей очереди: нет подтверждённого официального постера",
+          "source": "https://enews.imbc.com/News/RetrieveNewsInfo/529068"
+        },
+        {
+          "title": "Я согласна, я согласен (I Do, I Do)",
+          "reason": "Не найден достоверный портрет с открытой лицензией для Park Gun-hyung (박건형), не путать с Park Geun-hyung.",
+          "source": "https://content.mbc.co.kr/program/drama/2599365_64285.html"
+        },
+        {
+          "title": "Скучаю по тебе (Missing You)",
+          "reason": "Не найден лицензированный портрет Jang Mi-in-ae",
+          "source": "https://content.mbc.co.kr/english/drama/12/2127351_56102.html"
+        },
+        {
+          "title": "Возможно, любовь (Maybe Love)",
+          "reason": "Не все ведущие актёры имеют подтверждённые лицензированные портреты",
+          "source": "https://content.mbc.co.kr/english/drama/12/2115844_56102.html"
+        },
+        {
+          "title": "Моя прекрасная Ким Сам Сун",
+          "source": "https://content.mbc.co.kr/program/drama/2604818_64285.html",
+          "reason": "У найденного промофото нет названия сериала; требуется подтверждённый официальный постер."
+        }
+      ],
+      "source": "MBC Global Media — официальные каталожные промопостеры 300×400, подтверждённые страницами вещателя; главные актёры сопоставлены с существующими профильными записями",
+      "cursor": {
+        "archive": "MBC Global Media",
+        "years": "2007, 2010, 2014",
+        "next": "Продолжить каталоги 2004–2017, в частности 2014 и 2015, проверяя sourceKey и недостающие лицензированные портреты."
       }
     }
   ]
