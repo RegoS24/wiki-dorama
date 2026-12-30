@@ -42,7 +42,13 @@ for(const a of evidence.actorCorrections){
  assert.equal(now.actorIndex.get(a.name)[2],'');assert.equal(now.actorIndex.get(a.name)[1],'');
  assert.ok(now.actorAliases(a.name).includes(a.row[0]));
  assert.deepEqual([...now.actorSources(a.name)],[...old.actorSources(a.name)],a.name+' portrait fallback');
- assert.deepEqual([...now.dramas.filter(t=>t.cast.split(', ').includes(a.name)).map(t=>t.id)],a.credits);
+ const currentCredits=[...now.dramas.filter(t=>t.cast.split(', ').includes(a.name)).map(t=>t.id)];
+ // The v100 evidence covers titles through ID 1993. Preserve every old
+ // credit exactly, while requiring later filmography additions to come
+ // from a separately verified expansion record with the same actor name.
+ assert.deepEqual(currentCredits.filter(id=>id<=1993),a.credits);
+ const newCredits=JSON.parse(fs.readFileSync('catalog-expansion.json','utf8')).titles.filter(t=>t.id>1993&&t.cast.includes(a.name)).map(t=>t.id);
+ assert.deepEqual(currentCredits.filter(id=>id>1993),newCredits);
  const owner={photo:'a'.repeat(64)+'.webp',name:'Owner edit',birth:'2000-01-01'};
  old.setActorRecords({[a.personKey]:owner});now.setActorRecords({[a.personKey]:owner});
  assert.equal(now.actorEditFor(a.name),old.actorEditFor(a.name));assert.equal(now.actorSources(a.name)[0],old.actorSources(a.name)[0]);
