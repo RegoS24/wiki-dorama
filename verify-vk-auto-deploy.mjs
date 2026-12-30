@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import {productionUrls,deploymentOutcome} from './scripts/vk-auto-deploy.mjs';
+const good='https://prod-app54996619-a.pages.vk-apps.com/index.html';
+assert.deepEqual(productionUrls('URLs changed for production:\nweb:\t'+good+'\nURLs changed for dev:\nweb:\thttps://stage-app54996619-a.pages.vk-apps.com/index.html'),[good]);
+assert.equal(deploymentOutcome('URLs changed for dev:\nweb: '+good,0).ok,false);
+assert.equal(deploymentOutcome('URLs changed for production:\nweb: https://prod-app54996618-a.pages.vk-apps.com/index.html',0).ok,false);
+assert.equal(deploymentOutcome('URLs changed for production:\nweb: https://prod-app54996619-a.pages.vk-apps.com.evil.example/index.html',0).ok,false);
+assert.equal(deploymentOutcome('URLs changed for production:\nweb: '+good+'\nDeploy failed, error code: #108',0).ok,false);
+assert.equal(deploymentOutcome('Please, confirm deploy on your phone.',0).ok,false);
+assert.equal(deploymentOutcome('URLs changed for production:\nweb: '+good,1).ok,false);
+assert.equal(deploymentOutcome('URLs changed for production:\nweb: '+good,0).ok,true);
+console.log('OK: only verified app production URL accepted; rejected failure, confirmation, wrong app and dev-only.');

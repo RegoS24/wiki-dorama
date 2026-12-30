@@ -1,0 +1,51 @@
+name: Publish Wiki Dorama to VK Hosting
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'public/**'
+      - 'index.html'
+      - 'poster-worker.js'
+      - 'ru/**'
+      - '*.mjs'
+      - 'catalog-expansion.json'
+      - 'catalog-v100-data-evidence.json'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'vk-hosting-config.json'
+      - 'scripts/vk-auto-deploy.mjs'
+      - '.github/workflows/vk-hosting.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: wiki-dorama-vk-production
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '24'
+      - name: Install pinned publisher without install scripts
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Build and verify public release
+        run: |
+          npm run build
+          npm test
+          node verify-paging.mjs
+          node verify-preview.mjs
+          npm run build:vk
+          node verify-vk-hosting.mjs
+          node verify-vk-auto-deploy.mjs
+          node scripts/vk-auto-deploy.mjs --prepare-only
+      - name: Publish latest tested build (requires VK service token)
+        env:
+          MINI_APPS_ACCESS_TOKEN: ${{ secrets.VK_DEPLOY_TOKEN }}
+        run: node scripts/vk-auto-deploy.mjs

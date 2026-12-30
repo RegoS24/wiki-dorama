@@ -1,0 +1,76 @@
+// CI-only publication. The official VK package receives the app service token
+// through the environment; no token is written to config, artifacts or logs.
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import os from 'node:os';
+import {spawn,execFileSync} from 'node:child_process';
+import {pathToFileURL} from 'node:url';
+import assert from 'node:assert/strict';
+
+const APP='54996619', root=path.resolve(import.meta.dirname,'..');
+export function productionUrls(output){
+ let prod=false;const urls=new Set();
+ for(const row of output.split(/\r?\n/)){
+  const line=row.replace(/\x1b\[[0-9;]*m/g,'').trim();
+  if(line==='URLs changed for production:'){prod=true;continue}
+  if(line==='URLs changed for dev:'||line.startsWith('URL changed for test group')){prod=false;continue}
+  if(!prod)continue;
+  for(const candidate of line.match(/https:\/\/[^\s]+/g)||[]){
+   try{const u=new URL(candidate);if(u.protocol==='https:'&&/^prod-app54996619(?:-[a-zA-Z0-9-]+)?\.pages\.vk-apps\.(?:com|ru)$/.test(u.hostname)&&!u.username&&!u.password&&!u.port&&!u.search&&!u.hash&&/^(?:\/|\/index\.html)$/.test(u.pathname))urls.add(u.href)}catch{}
+  }
+ }
+ return [...urls];
+}
+export function deploymentOutcome(output,code){
+ const clean=output.replace(/\x1b\[[0-9;]*m/g,'');
+ if(/Please, confirm deploy on your phone|Please, enter code from Administration/.test(clean)&&!clean.includes('Deploy confirmed successfully.'))return {ok:false,reason:'VK requires confirmation from the app owner; no automatic retry.'};
+ const error=clean.match(/Deploy failed, error code: #(\d+)/);
+ if(error)return {ok:false,reason:'VK rejected the deploy (code '+error[1]+'); no automatic retry.'};
+ if(code!==0)return {ok:false,reason:'Official publisher failed (exit '+code+'); check token or hosting status.'};
+ const urls=productionUrls(clean);
+ if(!urls.length)return {ok:false,reason:'No verified production URL returned by VK; deployment unconfirmed.'};
+ return {ok:true,urls};
+}
+async function verifyRemote(urls,commit){
+ const expected='<meta name="wiki-dorama-release" content="'+commit+'">';
+ for(const url of urls){
+  let confirmed=false;
+  for(let i=0;i<3;i++){
+   try{const u=new URL(url);u.searchParams.set('verify',commit);const r=await fetch(u,{redirect:'error',headers:{'Cache-Control':'no-cache'},signal:AbortSignal.timeout(20000)});if(r.ok){const html=await r.text();if(html.includes(expected)&&!html.includes('<meta name="local-edition"')){confirmed=true;break}}}catch{}
+   if(i<2)await new Promise(r=>setTimeout(r,5000));
+  }
+  if(!confirmed)throw Error('VK returned a production URL, but the expected release is not yet verified. No retry of upload.');
+ }
+}
+async function main(){
+ const config=JSON.parse(await fs.readFile(path.join(root,'vk-hosting-config.json'),'utf8'));
+ assert.equal(config.app_id,APP);assert.equal(config.static_path,'vk-dist');
+ assert.deepEqual(config.endpoints,{mobile:'index.html',mvk:'index.html',web:'index.html'});
+ const head=execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim();assert.match(head,/^[0-9a-f]{40}$/);
+ const html=await fs.readFile(path.join(root,'vk-dist/index.html'),'utf8');
+ assert.ok(html.includes('<meta name="wiki-dorama-release" content="'+head+'">'),'build must match checked-out commit');
+ assert.ok(!html.includes('<meta name="local-edition"'),'VK requires shared online catalogue');
+ if(process.argv.includes('--prepare-only')){console.log('Verified VK build '+head+'; no upload.');return}
+ const token=process.env.MINI_APPS_ACCESS_TOKEN;
+ if(!token?.trim()){console.log('::notice::VK publication skipped: add repository secret VK_DEPLOY_TOKEN. Build verified.');return}
+ if(process.env.GITHUB_ACTIONS!=='true'||process.env.GITHUB_REF!=='refs/heads/main'||process.env.GITHUB_SHA!==head)throw Error('Production deployment is only allowed from GitHub Actions main.');
+ const current=execFileSync('git',['ls-remote','origin','refs/heads/main'],{cwd:root,encoding:'utf8',timeout:30000}).trim().split(/\s+/)[0];
+ if(current!==head){console.log('::notice::Newer commit exists; old release skipped.');return}
+ const folder=await fs.mkdtemp(path.join(os.tmpdir(),'wiki-vk-release-'));
+ try{
+  await fs.cp(path.join(root,'vk-dist'),path.join(folder,'vk-dist'),{recursive:true});
+  await fs.writeFile(path.join(folder,'vk-hosting-config.json'),JSON.stringify({static_path:'vk-dist',app_id:APP,endpoints:config.endpoints,noprompt:true,update_prod:1,update_dev:1}));
+  const bin=path.join(root,'node_modules/@vkontakte/vk-miniapps-deploy/bin/vk-miniapps-deploy');
+  let out='';const code=await new Promise((resolve,reject)=>{
+   const child=spawn(process.execPath,[bin],{cwd:folder,env:{...process.env,XDG_CONFIG_HOME:folder,MINI_APPS_ACCESS_TOKEN:token,MINI_APPS_APP_ID:APP,MINI_APPS_ENVIRONMENT:'production',CI_URLS:'1',FORCE_COLOR:'0'},stdio:['ignore','pipe','pipe']});
+   const timeout=setTimeout(()=>{child.kill('SIGTERM');reject(Error('VK confirmation or hosting timed out; no automatic retry.'))},480000);
+   const read=data=>{out+=data.toString();if(out.length>262144){child.kill('SIGTERM');reject(Error('Publisher output exceeded safe limit.'))}};
+   child.stdout.on('data',read);child.stderr.on('data',read);child.on('error',()=>{clearTimeout(timeout);reject(Error('Could not launch VK publisher.'))});child.on('close',status=>{clearTimeout(timeout);resolve(status??1)});
+  });
+  const result=deploymentOutcome(out,code);if(!result.ok)throw Error(result.reason);
+  // No raw CLI output, no secrets. Only validated public production URLs.
+  await verifyRemote(result.urls,head);
+  console.log('Verified VK production release '+head);for(const url of result.urls)console.log(url);
+ }finally{await fs.rm(folder,{recursive:true,force:true})}
+}
+if(import.meta.url===pathToFileURL(process.argv[1]).href)main().catch(e=>{console.error('VK publication: '+e.message);process.exitCode=1});
