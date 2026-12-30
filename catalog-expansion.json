@@ -13494,6 +13494,269 @@
       },
       "id": 2126,
       "poster": "assets/posters/2126.webp"
+    },
+    {
+      "sourceKey": "tvmaze:53243",
+      "tvmazeId": 53243,
+      "imdb": "tt1789438",
+      "kp": "",
+      "viki": "",
+      "title": "Влюблённые в Праге",
+      "original": "Lovers in Prague",
+      "alias": "프라하의 연인",
+      "native": "프라하의 연인",
+      "altTitles": [
+        "Любовники в Праге",
+        "Lovers in Prague"
+      ],
+      "year": 2005,
+      "count": 18,
+      "country": "Южная Корея",
+      "language": "Korean",
+      "net": "SBS",
+      "networks": [
+        "SBS"
+      ],
+      "genres": [
+        "Драма",
+        "Романтика"
+      ],
+      "plot": "В Праге дипломат Юн Джэ Хи после неудачного романа знакомится с полицейским Чхве Сан Хёном. Их отношения осложняют прежние возлюбленные, тайна её семьи и разница в общественном положении.",
+      "cast": [
+        "Jeon Do Yeon",
+        "Kim Joo Hyuk",
+        "Kim Min Joon",
+        "Yoon Se Ah"
+      ],
+      "source": "https://programs.sbs.co.kr/drama/prahalover/main",
+      "posterSource": "https://www.tvmaze.com/shows/53243/lovers-in-prague",
+      "posterOriginal": "https://static.tvmaze.com/uploads/images/original_untouched/295/737975.jpg",
+      "posterCredit": "SBS / TVmaze · оригинальный промопостер",
+      "status": "Завершён",
+      "sources": [
+        "https://programs.sbs.co.kr/drama/prahalover/main",
+        "https://api.tvmaze.com/shows/53243",
+        "https://api.tvmaze.com/shows/53243/episodes",
+        "https://api.tvmaze.com/shows/53243/cast",
+        "https://www.tvmaze.com/api"
+      ],
+      "posterEvidence": {
+        "nativeSize": [
+          640,
+          929
+        ],
+        "outputSize": [
+          640,
+          929
+        ],
+        "sourceSha256": "c8f04ae599ca292274a651540d0c3d8df13bba668ee718a67c1c69a341e46117",
+        "sha256": "31a5ce0609aeecb4ae66d6c3ea5b59cc87a791ff4579abba4551cfd2be7ad0e2",
+        "source": "https://static.tvmaze.com/uploads/images/original_untouched/295/737975.jpg",
+        "rights": "TVmaze API public caching terms; original rights remain with publisher. No claim of individual CC license.",
+        "verification": "Visual review of titled original promotional artwork; native dimensions retained; only WebP conversion."
+      },
+      "id": 2127,
+      "poster": "assets/posters/2127.webp"
+    },
+    {
+      "sourceKey": "tvmaze:11176",
+      "tvmazeId": 11176,
+      "imdb": "tt0978061",
+      "kp": "",
+      "viki": "",
+      "title": "Чумон",
+      "original": "Jumong",
+      "alias": "주몽",
+      "native": "주몽",
+      "altTitles": [
+        "Чжумон",
+        "Jumong",
+        "Prince of the Legend"
+      ],
+      "year": 2006,
+      "count": 81,
+      "country": "Южная Корея",
+      "language": "Korean",
+      "net": "MBC",
+      "networks": [
+        "MBC"
+      ],
+      "genres": [
+        "Исторический",
+        "Драма",
+        "Романтика"
+      ],
+      "plot": "Выросший при дворе Пуё принц Чумон узнаёт о происхождении и находит собственное предназначение. Вместе с Со Со Но он стремится создать новое государство, преодолевая придворные интриги, личные потери и соперничество за власть.",
+      "cast": [
+        "Сон Иль Гук",
+        "Han Hye Jin",
+        "Kim Seung Soo",
+        "Huh Joon Ho",
+        "Oh Yeon Soo",
+        "Jun Kwang Ryul"
+      ],
+      "source": "https://content.mbc.co.kr/english/drama/06/1670479_56065.html",
+      "posterSource": "https://www.tvmaze.com/shows/11176/jumong",
+      "posterOriginal": "https://static.tvmaze.com/uploads/images/original_untouched/155/388277.jpg",
+      "posterCredit": "MBC / TVmaze · оригинальный промопостер",
+      "status": "Завершён",
+      "sources": [
+        "https://content.mbc.co.kr/english/drama/06/1670479_56065.html",
+        "https://api.tvmaze.com/shows/11176",
+        "https://api.tvmaze.com/shows/11176/episodes",
+        "https://api.tvmaze.com/shows/11176/cast",
+        "https://www.tvmaze.com/api"
+      ],
+      "posterEvidence": {
+        "nativeSize": [
+          491,
+          700
+        ],
+        "outputSize": [
+          491,
+          700
+        ],
+        "sourceSha256": "cfdf4dffd2513e5fbf0b667b1234e527bdd02b6ecfc76225f98915794f89faed",
+        "sha256": "3317b2b8032a3ec0dff41347b0a8857d1a9cbfc0d9010ef6b729ccbac86bf1fb",
+        "source": "https://static.tvmaze.com/uploads/images/original_untouched/155/388277.jpg",
+        "rights": "TVmaze API public caching terms; original rights remain with publisher. No claim of individual CC license.",
+        "verification": "Visual review of titled original promotional artwork; native dimensions retained; only WebP conversion."
+      },
+      "id": 2128,
+      "poster": "assets/posters/2128.webp"
+    },
+    {
+      "sourceKey": "tvmaze:25658",
+      "tvmazeId": 25658,
+      "imdb": "tt1883877",
+      "kp": "",
+      "viki": "",
+      "title": "Любовный контракт",
+      "original": "Love Contract",
+      "alias": "愛情合約",
+      "native": "愛情合約",
+      "altTitles": [
+        "爱情合约",
+        "Ai Ching Ho Yueh",
+        "Ai Qing He Yue"
+      ],
+      "year": 2004,
+      "count": 20,
+      "country": "Тайвань",
+      "language": "Chinese",
+      "net": "TVBS",
+      "networks": [
+        "TVBS-G"
+      ],
+      "genres": [
+        "Драма",
+        "Романтика"
+      ],
+      "plot": "Капитан студенческого клуба кэндо Сяофэн за напускной суровостью скрывает давнюю душевную рану. Её приятель заключает необычную сделку с капитаном команды пловцов: тот должен ухаживать за девушкой в обмен на помощь с набором спортсменов. Игра в чувства постепенно превращается в настоящее испытание для обоих.",
+      "cast": [
+        "Ariel Lin",
+        "Mike He"
+      ],
+      "source": "https://news.tvbs.com.tw/life/487013",
+      "posterSource": "https://www.tvmaze.com/shows/25658/love-contract",
+      "posterOriginal": "https://static.tvmaze.com/uploads/images/original_untouched/100/250051.jpg",
+      "posterCredit": "TVBS / TVmaze · оригинальный промопостер",
+      "status": "Завершён",
+      "sources": [
+        "https://news.tvbs.com.tw/life/487013",
+        "https://www.yesasia.com/global/love-contract-end-china-version/1003759665-0-0-0-en/info.html",
+        "https://api.tvmaze.com/shows/25658",
+        "https://api.tvmaze.com/shows/25658/episodes",
+        "https://api.tvmaze.com/shows/25658/cast",
+        "https://www.tvmaze.com/api",
+        "https://www.imdb.com/title/tt1883877/"
+      ],
+      "posterEvidence": {
+        "nativeSize": [
+          680,
+          1000
+        ],
+        "outputSize": [
+          680,
+          1000
+        ],
+        "sourceSha256": "75f965fc1ecc5f7e814f0120c5a93da2ba7c27dfa68ee94b954301e8b1328428",
+        "sha256": "68aaa2f53fe703dc686293c172d0170262d0e8a0705cc6555d173913ebb8f944",
+        "source": "https://static.tvmaze.com/uploads/images/original_untouched/100/250051.jpg",
+        "rights": "TVmaze API public caching terms; original rights remain with publisher. No claim of individual CC license.",
+        "verification": "Original native poster shows the title Love Contract / 愛情合約 and both principal actors from the TVBS production; official TVBS report confirms the 20-episode version, unlike alternative DVD/digital cuts."
+      },
+      "id": 2129,
+      "poster": "assets/posters/2129.webp"
+    },
+    {
+      "sourceKey": "tvmaze:91078",
+      "tvmazeId": 91078,
+      "imdb": "tt1508870",
+      "kp": "",
+      "viki": "146c-black-white",
+      "title": "Чёрное и белое",
+      "original": "Black & White",
+      "alias": "痞子英雄",
+      "native": "痞子英雄",
+      "altTitles": [
+        "Black and White",
+        "Pi Zi Ying Xiong",
+        "Черное и белое"
+      ],
+      "year": 2009,
+      "count": 24,
+      "country": "Тайвань",
+      "language": "Chinese",
+      "net": "PTS",
+      "networks": [
+        "PTS",
+        "TVBS-G"
+      ],
+      "genres": [
+        "Детектив",
+        "Боевик",
+        "Драма"
+      ],
+      "plot": "В приморском городе напарниками становятся два детектива с противоположными характерами: легкомысленный Чэнь Цзайтянь и принципиальный У Инсюн. Расследование запутанного преступления знакомит их с дочерью влиятельного человека и выводит на сеть скрытых связей, где грань между законом и преступным миром не так очевидна.",
+      "cast": [
+        "Vic Zhou",
+        "Марк Чао",
+        "Ivy Chen",
+        "Ning Chang"
+      ],
+      "source": "https://www.viki.com/tv/146c-black-white?locale=zt",
+      "posterSource": "https://www.tvmaze.com/shows/91078/black-and-white",
+      "posterOriginal": "https://static.tvmaze.com/uploads/images/original_untouched/619/1549110.jpg",
+      "posterCredit": "PTS / TVmaze · оригинальный промопостер",
+      "status": "Завершён",
+      "sources": [
+        "https://www.viki.com/tv/146c-black-white?locale=zt",
+        "https://www.netflix.com/tw/title/81556755",
+        "https://www.youtube.com/watch?v=yUu9_FUJxGg",
+        "https://api.tvmaze.com/shows/91078",
+        "https://api.tvmaze.com/shows/91078/episodes",
+        "https://api.tvmaze.com/shows/91078/cast",
+        "https://www.tvmaze.com/api",
+        "https://www.imdb.com/title/tt1508870/"
+      ],
+      "posterEvidence": {
+        "nativeSize": [
+          680,
+          1000
+        ],
+        "outputSize": [
+          680,
+          1000
+        ],
+        "sourceSha256": "5e90ca9391b0a5926056a6f119542f83e45a249b70379f907b0f18169634bbe8",
+        "sha256": "903e36d8c98f924156d667cf8b021320200360291f928aa4329da366e8d2f67a",
+        "source": "https://static.tvmaze.com/uploads/images/original_untouched/619/1549110.jpg",
+        "rights": "TVmaze API public caching terms; original rights remain with publisher. No claim of individual CC license.",
+        "verification": "Original title-bearing promotional artwork explicitly displays PTS and TVBS marks, matching the 2009 Taiwanese TV series; licensed Viki 24-episode listing and original PTS cast announcement identify the same edition."
+      },
+      "id": 2130,
+      "poster": "assets/posters/2130.webp"
     }
   ],
   "actors": [
@@ -14616,6 +14879,46 @@
       ],
       "tvmazePersonId": 5621,
       "image": "assets/actor-danielhenney-expansion.webp"
+    },
+    {
+      "name": "Сон Иль Гук",
+      "english": "Song Il Gook",
+      "native": "송일국",
+      "birth": "1971-10-01",
+      "birthplace": "Сеул, Южная Корея",
+      "country": "Южная Корея",
+      "biography": "Южнокорейский актёр театра и телевидения, получивший широкую известность благодаря заглавной роли в историческом сериале MBC «Чумон».",
+      "photoSource": "https://commons.wikimedia.org/wiki/File:%EC%86%A1%EC%9D%BC%EA%B5%AD%2C_%EC%9D%B4%EB%9E%80%EA%B5%AD%EC%98%81%EB%B0%A9%EC%86%A1%EC%97%90%EC%84%9C_%EC%97%B4%EB%A6%B0_%EA%B8%B0%EC%9E%90%EA%B0%84%EB%8B%B4%ED%9A%8C_%EC%B0%B8%EC%84%9D.jpg",
+      "photoOriginal": "https://upload.wikimedia.org/wikipedia/commons/5/5a/%EC%86%A1%EC%9D%BC%EA%B5%AD%2C_%EC%9D%B4%EB%9E%80%EA%B5%AD%EC%98%81%EB%B0%A9%EC%86%A1%EC%97%90%EC%84%9C_%EC%97%B4%EB%A6%B0_%EA%B8%B0%EC%9E%90%EA%B0%84%EB%8B%B4%ED%9A%8C_%EC%B0%B8%EC%84%9D.jpg",
+      "author": "LG전자 (LG Electronics)",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "photoChanges": "Кадрирование портрета из исходного кадра пресс-конференции, уменьшение размера и конвертация в WebP; лицо не ретушировано.",
+      "photoEvidence": {
+        "nativeSize": [
+          1901,
+          2851
+        ],
+        "outputSize": [
+          600,
+          800
+        ],
+        "sourceSha256": "f82c07f13b2ca61fa340e264a26514ea46cfc4113c6bf7c094fd01514b6f52d2",
+        "sha256": "bc445307b110b0f420ebea7d826266a4510569f11ee745998295bf5bfda8b273",
+        "verification": "Commons identifies Song Il-gook at an Iran press conference; explicit CC BY 2.0 license verified. Visual review; crop only."
+      },
+      "aliases": [
+        "Song Il-kook",
+        "Song Il-guk",
+        "Сон Иль Кук"
+      ],
+      "sources": [
+        "https://commons.wikimedia.org/wiki/File:%EC%86%A1%EC%9D%BC%EA%B5%AD%2C_%EC%9D%B4%EB%9E%80%EA%B5%AD%EC%98%81%EB%B0%A9%EC%86%A1%EC%97%90%EC%84%9C_%EC%97%B4%EB%A6%B0_%EA%B8%B0%EC%9E%90%EA%B0%84%EB%8B%B4%ED%9A%8C_%EC%B0%B8%EC%84%9D.jpg",
+        "https://api.tvmaze.com/people/81860",
+        "https://content.mbc.co.kr/english/drama/06/1670479_56065.html"
+      ],
+      "tvmazePersonId": 81860,
+      "image": "assets/actor-songilgook-expansion.webp"
     }
   ],
   "runs": [
@@ -17124,6 +17427,87 @@
       ],
       "source": "TVmaze public metadata/cache terms and licensed original Chinese/Taiwan catalogues; exact poster SHA, visual review, no localization; 2026-12-30 13:45 MSK",
       "cursor": null
+    },
+    {
+      "date": "2026-12-30T11:54:14.394Z",
+      "newTitleIds": [
+        2127,
+        2128
+      ],
+      "newActors": [
+        "Сон Иль Гук"
+      ],
+      "skipped": [],
+      "pending": [
+        {
+          "title": "Lovers (86429)",
+          "reason": "Kim Gyu Ri June 1979 not in atlas; existing MDL 1288 is August 1979 actress (Green Mothers Club); Jung Chan licensed portrait downloaded but title held until second central actor resolved."
+        },
+        {
+          "title": "Rosy Lovers (3233)",
+          "reason": "Han Ji Sang absent, no licensed portrait confirmed."
+        },
+        {
+          "title": "Stairway to Heaven (32401)",
+          "reason": "TVmaze native poster 300x422; official SBS metadata confirmed, need larger original."
+        },
+        {
+          "title": "The Legend (37342)",
+          "reason": "Central Bae Yong Joon missing; Commons photos located were wax figures."
+        },
+        {
+          "title": "The Kingdom of the Winds (15206)",
+          "reason": "Other central actors Choi Jeong Won and Park Keon-Hyeong missing."
+        },
+        {
+          "title": "Beautiful Days (14622)",
+          "reason": "Ryu Shi Won portrait unavailable, identity verification pending."
+        },
+        {
+          "title": "Last Scandal (8305)",
+          "reason": "Choi Jin Sil portrait not verified."
+        },
+        {
+          "title": "Phoenix (51171)",
+          "reason": "Native poster 299x468."
+        },
+        {
+          "title": "Phoenix 2020 (51170)",
+          "reason": "Several central actors absent."
+        },
+        {
+          "title": "Haeundae Lovers (11517)",
+          "reason": "Several central actors absent."
+        },
+        {
+          "title": "TV Novel: Belle (23777)",
+          "reason": "Poster 300x422 and central actors missing."
+        }
+      ],
+      "source": "TVmaze API and official SBS / MBC broadcaster pages; Commons licensed portrait; no poster localization",
+      "cursor": "Korean stream verified 53243,11176; held 86429,3233,32401,37342,15206,14622,8305,51171,51170,11517,23777"
+    },
+    {
+      "date": "2026-12-30T11:54:39.196Z",
+      "newTitleIds": [
+        2129,
+        2130
+      ],
+      "newActors": [],
+      "skipped": [
+        "Noble Aspirations / 23580 is existing ID1154"
+      ],
+      "pending": [
+        "Return of the Condor Heroes (2006) tvmaze:83133 (41 episodes, unique remake with Huang Xiao Ming and Crystal Liu vs 2014 ID2119, but available TVmaze artwork no title and publisher image could not be verified; hold).",
+        "It Started with a Kiss TVmaze:16104: cover combines It Started with a Kiss and They Kiss Again (two different series); hold, Jiro Wang existing actor needs licensed portrait.",
+        "Fated to Love You (2008) TVmaze:13048: Bianca Bai missing verified CC portrait.",
+        "Noble Aspirations TVmaze:23580 already existing 1154, first season edition count conflicts: skip.",
+        "The Hot Spot TVmaze:82089: all four central actors missing profiles/verified portraits.",
+        "The Prince Who Turns Into a Frog TVmaze:41106: lead Ming Dao missing verified portrait.",
+        "Battle of Changsha: Ren Cheng Wei/Zuo Xiao Qing unresolved; Guai Xia Yi Zhi Mei: Xing Yu unresolved; At Dolphin Bay: Ambrose Hsu unresolved; Glamorous Imperial Concubine: Yan Yi Kuan unresolved; Swordsman: Yuan Shan Shan and edition unresolved; Empress of China: Fan Bing Bing portrait unresolved; Palace season-specific count unresolved."
+      ],
+      "source": "Hourly Asia verified originals: original TVBS, licensed Viki/PTS, TVmaze exact IDs",
+      "cursor": "TVmaze exact search 1445 Taiwan classics; new 25658,91078; hold others"
     }
   ]
 }
