@@ -136,9 +136,10 @@ function rankDorometer(source,questions,answers,context={},random=Math.random){
 // Approved original photorealistic cutouts. Four prompt variants per
 // dimension share three images, so all 60 questions are illustrated.
 function dmPhotoVariant(group,variant){const n=variant<3?variant:(group.length+1)%3;return (group==='novel'||group==='watch')&&n===1?2:n}
+const dmPhotoRevisions={"dm-mood-2.webp":"7c8d379595b9","dm-emotion-3.webp":"af9cb0ed15a4","dm-love-2.webp":"8ce9b046bdd1","dm-theme-2.webp":"8901aa4edb9a","dm-watch-1.webp":"0b8a9916b447"};
 function dmPhotoPath(group,variant=0){
  const file='dm-'+group+'-'+(dmPhotoVariant(group,variant)+1)+'.webp';
- return typeof fileEdition!=='undefined'&&fileEdition&&typeof offlineAssets!=='undefined'?offlineAssets[file]:'assets/'+file+(file==='dm-mood-2.webp'?'?v=7c8d379595b9':'');
+ return typeof fileEdition!=='undefined'&&fileEdition&&typeof offlineAssets!=='undefined'?offlineAssets[file]:'assets/'+file+(dmPhotoRevisions[file]?'?v='+dmPhotoRevisions[file]:'');
 }
 // Load only the current scene and two upcoming images; never block answering.
 const dmPreloadedScenes=new Map();
@@ -152,7 +153,7 @@ function preloadDorometerScenes(questions,n){
  }
 }
 // Visible lower edge measured from the original transparent cutouts (alpha > 48).
-const dmFloorOffsets={"country":[0.06811,0.04012,0.07121],"emotion":[0.06811,0.04012,0.07121],"era":[0.06481,0.06173,0.02778],"genre":[0.06481,0.05556,0.04321],"hero":[0.06811,0.04012,0.07121],"length":[0.07121,0.04012,0.07121],"love":[0.06481,0.05556,0.04321],"mood":[0.06481,0.05,0.04321],"mystery":[0.06481,0.06481,0.02778],"novel":[0.06481,0.0679,0.02778],"stakes":[0.06811,0.03704,0.07121],"tempo":[0.06481,0.05556,0.04321],"theme":[0.06481,0.07407,0.02778],"watch":[0.06481,0.0679,0.02778],"world":[0.06481,0.05556,0.04321]};
+const dmFloorOffsets={"country":[0.06811,0.04012,0.07121],"emotion":[0.06811,0.04012,0.05156],"era":[0.06481,0.06173,0.02778],"genre":[0.06481,0.05556,0.04321],"hero":[0.06811,0.04012,0.07121],"length":[0.07121,0.04012,0.07121],"love":[0.06481,0.06563,0.04321],"mood":[0.06481,0.05,0.04321],"mystery":[0.06481,0.06481,0.02778],"novel":[0.06481,0.0679,0.02778],"stakes":[0.06811,0.03704,0.07121],"tempo":[0.06481,0.05556,0.04321],"theme":[0.06481,0.10469,0.02778],"watch":[0.06719,0.0679,0.02778],"world":[0.06481,0.05556,0.04321]};
 function dorometerIllustration(group,variant=0){
  return '<img class="dmArt dmPhoto" style="--dm-floor-gap:'+(dmFloorOffsets[group]?.[dmPhotoVariant(group,variant)]??0)+'" src="'+esc(dmPhotoPath(group,variant))+'" alt="" aria-hidden="true" loading="eager" decoding="async" />';
 }
