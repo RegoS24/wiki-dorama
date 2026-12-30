@@ -59,6 +59,7 @@ async function main(){
  const folder=await fs.mkdtemp(path.join(os.tmpdir(),'wiki-vk-release-'));
  try{
   await fs.cp(path.join(root,'vk-dist'),path.join(folder,'vk-dist'),{recursive:true});
+  await fs.rm(path.join(folder,'vk-dist','.wikidorama-build'),{force:true}); // local build marker is not a hosting asset
   await fs.writeFile(path.join(folder,'vk-hosting-config.json'),JSON.stringify({static_path:'vk-dist',app_id:APP,endpoints:config.endpoints,noprompt:true,update_prod:1,update_dev:1}));
   const bin=path.join(root,'node_modules/@vkontakte/vk-miniapps-deploy/bin/vk-miniapps-deploy');
   let out='';const code=await new Promise((resolve,reject)=>{
