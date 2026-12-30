@@ -8,6 +8,10 @@ import {pathToFileURL} from 'node:url';
 import assert from 'node:assert/strict';
 
 const APP='54996619', root=path.resolve(import.meta.dirname,'..');
+async function summary(status,detail){
+ const file=process.env.GITHUB_STEP_SUMMARY;if(!file)return;
+ try{await fs.appendFile(file,'## VK Hosting — '+status+'\n\n'+detail+'\n')}catch{console.warn('Could not write GitHub job summary.')}
+}
 export function productionUrls(output){
  let prod=false;const urls=new Set();
  for(const row of output.split(/\r?\n/)){
@@ -52,10 +56,10 @@ async function main(){
  assert.ok(!html.includes('<meta name="local-edition"'),'VK requires shared online catalogue');
  if(process.argv.includes('--prepare-only')){console.log('Verified VK build '+head+'; no upload.');return}
  const token=process.env.MINI_APPS_ACCESS_TOKEN;
- if(!token?.trim()){console.log('::notice::VK publication skipped: add repository secret VK_DEPLOY_TOKEN. Build verified.');return}
+ if(!token?.trim()){console.log('::notice::VK publication skipped: add repository secret VK_DEPLOY_TOKEN. Build verified.');await summary('Not published','Build verified; add repository secret VK_DEPLOY_TOKEN.');return}
  if(process.env.GITHUB_ACTIONS!=='true'||process.env.GITHUB_REF!=='refs/heads/main'||process.env.GITHUB_SHA!==head)throw Error('Production deployment is only allowed from GitHub Actions main.');
  const current=execFileSync('git',['ls-remote','origin','refs/heads/main'],{cwd:root,encoding:'utf8',timeout:30000}).trim().split(/\s+/)[0];
- if(current!==head){console.log('::notice::Newer commit exists; old release skipped.');return}
+ if(current!==head){console.log('::notice::Newer commit exists; old release skipped.');await summary('Skipped','A newer commit is available.');return}
  const folder=await fs.mkdtemp(path.join(os.tmpdir(),'wiki-vk-release-'));
  try{
   await fs.cp(path.join(root,'vk-dist'),path.join(folder,'vk-dist'),{recursive:true});
@@ -72,6 +76,7 @@ async function main(){
   // No raw CLI output, no secrets. Only validated public production URLs.
   await verifyRemote(result.urls,head);
   console.log('Verified VK production release '+head);for(const url of result.urls)console.log(url);
+  await summary('Published and verified','Release: '+head+'\n\n'+result.urls.map(u=>'- '+u).join('\n'));
  }finally{await fs.rm(folder,{recursive:true,force:true})}
 }
-if(import.meta.url===pathToFileURL(process.argv[1]).href)main().catch(e=>{console.error('VK publication: '+e.message);process.exitCode=1});
+if(import.meta.url===pathToFileURL(process.argv[1]).href)main().catch(async e=>{console.error('VK publication: '+e.message);await summary('Not verified','The official publisher or release verification failed. See the sanitized job log. Do not retry blindly.');process.exitCode=1});
