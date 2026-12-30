@@ -78,7 +78,7 @@ console.log('OK: both origins, integrity, unavailable asset, failed navigation, 
 const code=fs.readFileSync('public/recovery.js','utf8');
 let attempts=0,mode='network';const timeouts=[];
 const ctx={service,AbortSignal:{timeout:ms=>{timeouts.push(ms);return AbortSignal.timeout(ms)}},setTimeout:fn=>fn(),navigator:{onLine:true},fetch:async(url,params)=>{
- assert.equal(url,service+'/api');assert.equal(params.credentials,'omit');
+ assert.equal(url,service+'/api');assert.equal(params.credentials,'omit');assert.equal(params.priority,'high');assert.equal(params.cache,'no-store');
  attempts++;
  if(attempts===1&&mode==='network')throw Error('disconnected');
  return new Response('{}',{status:attempts===1?mode:200});
@@ -88,10 +88,12 @@ for(mode of ['network',502,503,504,400,403,429]){
  attempts=0;timeouts.length=0;
  const retried=['network',502,503,504].includes(mode);
  assert.equal((await request('load','{}')).status,retried?200:mode);
- assert.equal(attempts,retried?2:1);assert.deepEqual(timeouts,retried?[8500,12000]:[8500]);
+ assert.equal(attempts,retried?2:1);assert.deepEqual(timeouts,retried?[25000,30000]:[25000]);
 }
 for(const op of ['rate','feedback','profile.write','profile.register','revise','remove','react','upload','unknown']){
  attempts=0;mode='network';await assert.rejects(request(op,'{}'),/disconnected/);assert.equal(attempts,1);
 }
 attempts=0;ctx.navigator.onLine=false;await assert.rejects(request('load','{}'));assert.equal(attempts,1);
+let release;const busyCtx={...ctx,navigator:{onLine:true},fetch:async()=>new Promise(r=>release=r)};const busy=runInNewContext(code+'\n;({catalogNetworkBusy,sharedArtworkPending,serviceRequest})',busyCtx);assert.equal(busy.catalogNetworkBusy(),false);
+const pending=busy.serviceRequest('load','{}');assert.equal(busy.catalogNetworkBusy(),true);assert.equal(busy.sharedArtworkPending({src:service+'/media/poster/1'}),true);assert.equal(busy.sharedArtworkPending({src:'https://example.test/cover.webp'}),false);release(Response.json({}));await pending;assert.equal(busy.catalogNetworkBusy(),false);
 console.log('OK: retry reads once, no retry for writes, rejection, rate limiting or offline');

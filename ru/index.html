@@ -10876,24 +10876,36 @@ function requestTimeout(ms){
  setTimeout(()=>controller.abort(),ms);return controller.signal;
 }
 const retryReads=new Set(['load','reviews','actor.rating','myPosts','myCard','showcase','community.list','community.feed','community.state','panel','catalog.history','catalog.backup.status','profile.read','auth.resume','auth.status','kodik','viki.status']);
+// Keep interactive API requests ahead of the image warmup on slow connections.
+// The splash deadline is independent: users can browse the local catalogue
+// while a longer network request is still in flight.
+let catalogNetworkPending=0;
+function catalogNetworkBusy(){
+ return catalogNetworkPending>0||typeof startupHydrating!=='undefined'&&startupHydrating;
+}
+function sharedArtworkPending(img){
+ return catalogNetworkBusy()&&typeof img.src==='string'&&img.src.startsWith(service+'/');
+}
 async function serviceRequest(op,body){
- // The splash already has an independent deadline. Give a slow mobile WebView
- // time to finish the shared catalogue without turning it into an offline edition.
- const read=retryReads.has(op);
- const send=ms=>fetch(service+'/api',{method:'POST',credentials:'omit',referrerPolicy:'strict-origin',body,redirect:'error',signal:requestTimeout(ms)});
- if(!read)return send(op==='upload'?45000:op==='viki.ask'?20000:14000);
+ const read=retryReads.has(op),startup=op==='load'||op.startsWith('profile.')||op.startsWith('auth.');
+ const budget=op==='load'?25000:op==='kodik'?14000:15000;
+ const send=ms=>fetch(service+'/api',{method:'POST',credentials:'omit',referrerPolicy:'strict-origin',body,redirect:'error',cache:'no-store',priority:'high',signal:requestTimeout(ms)});
+ if(startup)catalogNetworkPending++;
  try{
-  const result=await send(op==='kodik'?14000:op==='load'?8500:6500);
-  if(![502,503,504].includes(result.status)||navigator.onLine===false)return result;
- }catch(error){if(navigator.onLine===false)throw error}
- await new Promise(resolve=>setTimeout(resolve,450+Math.random()*450));
- return send(op==='load'?12000:10500);
+  if(!read)return await send(op==='upload'?45000:op==='viki.ask'?20000:25000);
+  try{
+   const result=await send(budget);
+   if(![502,503,504].includes(result.status)||navigator.onLine===false)return result;
+  }catch(error){if(navigator.onLine===false)throw error}
+  await new Promise(resolve=>setTimeout(resolve,450+Math.random()*450));
+  return await send(op==='load'?30000:18000);
+ }finally{if(startup)catalogNetworkPending--}
 }
 let reconnectTimer,reconnectFailures=0;
-function watchCatalog(ok){
+function watchCatalog(ok,status){
  clearTimeout(reconnectTimer);
  if(ok){reconnectFailures=0;return}
- if(document.hidden||navigator.onLine===false)return;
+ if(status===403||status===429||document.hidden||navigator.onLine===false)return;
  const ms=Math.min(120000,5000*2**Math.min(reconnectFailures++,5));
  reconnectTimer=setTimeout(()=>{
   if(document.hidden||navigator.onLine===false||online)return;
@@ -10916,12 +10928,12 @@ function monitorArt(){
   },ms));
  }
  const observer=new IntersectionObserver(items=>{
-  for(const entry of items)if(entry.isIntersecting){if(entry.target.dataset.posterFailed)retryPoster(entry.target);if(entry.target.loading==='lazy'&&!entry.target.closest('.slide[hidden]'))entry.target.loading='eager';arm(entry.target)}else cancel(entry.target);
+  for(const entry of items)if(entry.isIntersecting){if(sharedArtworkPending(entry.target)){entry.target.fetchPriority='low';arm(entry.target);continue}if(entry.target.dataset.posterFailed)retryPoster(entry.target);if(entry.target.loading==='lazy'&&!entry.target.closest('.slide[hidden]'))entry.target.loading='eager';arm(entry.target)}else cancel(entry.target);
  },{rootMargin:'320px'});
  const selector='.poster img,.rail img,.still img,.suggestion img,img[data-actor],.activity [data-open] img,.fan img,img[data-poster-id]';
  function inspect(node,added){
   if(node.nodeType!==1)return;
-  const apply=el=>{if(added){observer.observe(el);if(el.complete&&el.naturalWidth){if(el.dataset.actor)actorPhotoLoaded(el);else posterPhotoLoaded(el);}}else{observer.unobserve(el);cancel(el)}};
+  const apply=el=>{if(added){if(sharedArtworkPending(el))el.fetchPriority='low';observer.observe(el);if(el.complete&&el.naturalWidth){if(el.dataset.actor)actorPhotoLoaded(el);else posterPhotoLoaded(el);}}else{observer.unobserve(el);cancel(el)}};
   if(node.matches(selector))apply(node);
   node.querySelectorAll(selector).forEach(apply);
  }
@@ -10932,7 +10944,7 @@ function monitorArt(){
  document.addEventListener('error',e=>{if(e.target.tagName==='IMG'&&e.target.matches(selector))arm(e.target)},true);
  inspect(document.body,true);
  // A failed visible card can recover without scrolling it out and back in.
- setInterval(()=>{if(!document.hidden&&navigator.onLine!==false)retryPosters()},5000);
+ setInterval(()=>{if(!catalogNetworkBusy()&&!document.hidden&&navigator.onLine!==false)retryPosters()},5000);
 }
 async function guideBackup(path,source){
  if(fileEdition)throw Error('Для обновления расписания нужна сеть.');
@@ -11100,7 +11112,7 @@ async function loadCatalog(quiet=false,bootRequest=false){
   if(ownerSite)fetch('/api/catalog').then(r=>r.json()).then(r=>oldDrafts=r.items||{}).catch(()=>{});
  }catch(error){
   if(!currentRequest())return;
-  online=false;catalogChecked=true;watchCatalog(false);
+  online=false;catalogChecked=true;watchCatalog(false,error?.status);
   if(!quiet){
    const code=Number.isInteger(error?.status)?' (HTTP '+error.status+')':error?.name==='TimeoutError'||error?.name==='AbortError'?' (время ожидания истекло)':' (нет ответа сервера)';
    message('Не удалось синхронизировать каталог'+code+'. Комментарии временно недоступны. Пробуем подключиться снова.');

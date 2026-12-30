@@ -125,7 +125,7 @@ async function loadCatalog(quiet=false,bootRequest=false){
   if(ownerSite)fetch('/api/catalog').then(r=>r.json()).then(r=>oldDrafts=r.items||{}).catch(()=>{});
  }catch(error){
   if(!currentRequest())return;
-  online=false;catalogChecked=true;watchCatalog(false);
+  online=false;catalogChecked=true;watchCatalog(false,error?.status);
   if(!quiet){
    const code=Number.isInteger(error?.status)?' (HTTP '+error.status+')':error?.name==='TimeoutError'||error?.name==='AbortError'?' (время ожидания истекло)':' (нет ответа сервера)';
    message('Не удалось синхронизировать каталог'+code+'. Комментарии временно недоступны. Пробуем подключиться снова.');
