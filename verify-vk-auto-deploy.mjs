@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {productionUrls,deploymentOutcome} from './scripts/vk-auto-deploy.mjs';
+import {productionUrls,deploymentOutcome,diagnosticEvents} from './scripts/vk-auto-deploy.mjs';
 const good='https://prod-app54996619-a.pages.vk-apps.com/index.html';
 assert.deepEqual(productionUrls('URLs changed for production:\nweb:\t'+good+'\nURLs changed for dev:\nweb:\thttps://stage-app54996619-a.pages.vk-apps.com/index.html'),[good]);
 assert.equal(deploymentOutcome('URLs changed for dev:\nweb: '+good,0).ok,false);
@@ -10,4 +10,7 @@ assert.equal(deploymentOutcome('Please, confirm deploy on your phone.',0).ok,fal
 assert.equal(deploymentOutcome('URLs changed for production:\nweb: '+good,1).ok,false);
 assert.equal(deploymentOutcome('URLs changed for production:\nweb: '+good,0).ok,true);
 const ac='https://prod-app54996619-example.pages-ac.vk-apps.ru/index.html';assert.deepEqual(productionUrls('URLs changed for production:\nweb:\t'+ac),[ac]);assert.equal(deploymentOutcome('URLs changed for production:\nweb: '+ac,0).ok,true);
+assert.deepEqual(diagnosticEvents('secret=abc\nUploaded version 12345!\nPlease, confirm deploy on your phone.\nURLs changed for production:\nhttps://prod-app54996619-example.pages-ac.vk-apps.ru/index.html?secret=abc'),['VK acknowledged uploaded version 12345','VK reported production URL update','VK requested owner confirmation']);
+assert.deepEqual(diagnosticEvents('Uploaded version 123'),[]);
+assert.deepEqual(diagnosticEvents('access_token=very-secret\nunknown message'),[]);
 console.log('OK: only verified app production URL accepted; rejected failure, confirmation, wrong app and dev-only.');

@@ -11965,6 +11965,469 @@
       },
       "id": 2103,
       "poster": "assets/posters/2103.webp"
+    },
+    {
+      "sourceKey": "tvmaze:19895",
+      "tvmazeId": 19895,
+      "imdb": "tt2305397",
+      "title": "Король моды",
+      "original": "Fashion King",
+      "alias": "패션왕",
+      "native": "패션왕",
+      "altTitles": [
+        "Fashion King",
+        "Fashion Wang"
+      ],
+      "year": 2012,
+      "count": 20,
+      "country": "Южная Корея",
+      "language": "Korean",
+      "net": "SBS",
+      "networks": [
+        "SBS"
+      ],
+      "genres": [
+        "Драма",
+        "Романтика"
+      ],
+      "plot": "Кан Ён Голь и Ли Га Ён мечтают пробиться из небольших мастерских Сеула в индустрию моды. Их первые успехи сближают их, но соперничество, амбиции и отношения с людьми из крупных компаний меняют цену этой мечты.",
+      "cast": [
+        "Yoo Ah In",
+        "Shin Sae Kyeong",
+        "Ли Джэ Хун",
+        "Kwon Yu Ri"
+      ],
+      "source": "https://programs.sbs.co.kr/drama/fashionking/about/53202?pc_searchclick=all_Pro_cont_00_01",
+      "posterSource": "https://www.tvmaze.com/shows/19895/fashion-king",
+      "posterOriginal": "https://static.tvmaze.com/uploads/images/original_untouched/70/175807.jpg",
+      "posterCredit": "SBS / TVmaze · оригинальный промопостер",
+      "status": "Завершён",
+      "sources": [
+        "https://programs.sbs.co.kr/drama/fashionking/about/53202?pc_searchclick=all_Pro_cont_00_01",
+        "https://api.tvmaze.com/shows/19895",
+        "https://api.tvmaze.com/shows/19895/episodes",
+        "https://api.tvmaze.com/shows/19895/cast",
+        "https://api.tvmaze.com/shows/19895/images",
+        "https://www.imdb.com/title/tt2305397/",
+        "https://www.tvmaze.com/api"
+      ],
+      "posterEvidence": {
+        "nativeSize": [
+          680,
+          1000
+        ],
+        "outputSize": [
+          680,
+          1000
+        ],
+        "sourceSha256": "acb8c481c3ccc15f1ee50ceac1a71f7f8343535ceddb4304b6945dea6bacdb36",
+        "sha256": "cc60253affe19a8cf6a955b01467740f0bdd6d8e2ecb1b0f7bc5affdaec2eeed",
+        "source": "https://static.tvmaze.com/uploads/images/original_untouched/70/175807.jpg",
+        "rights": "TVmaze API public caching terms; original rights remain with publisher. No claim of individual CC license.",
+        "verification": "Visual review of titled key art with broadcaster branding; same composition and dimensions, WebP conversion only."
+      },
+      "id": 2104,
+      "poster": "assets/posters/2104.webp"
+    },
+    {
+      "sourceKey": "tvmaze:14967",
+      "tvmazeId": 14967,
+      "imdb": "tt2363848",
+      "title": "Мужчина, который не может жениться",
+      "original": "The Man Who Can't Get Married",
+      "alias": "결혼 못하는 남자",
+      "native": "결혼 못하는 남자",
+      "altTitles": [
+        "The Man Who Can't Get Married",
+        "He Who Can't Marry",
+        "Мужчина, который не женится"
+      ],
+      "year": 2009,
+      "count": 16,
+      "country": "Южная Корея",
+      "language": "Korean",
+      "net": "KBS2",
+      "networks": [
+        "KBS2"
+      ],
+      "genres": [
+        "Драма",
+        "Романтика",
+        "Комедия"
+      ],
+      "plot": "Архитектор Чо Джэ Хи привык к одиночеству и тщательно охраняет свои привычки. Знакомство с врачом и молодой соседкой ставит перед ним вопросы, которые строгий порядок в его жизни до сих пор позволял обходить.",
+      "cast": [
+        "Ji Jin Hee",
+        "Uhm Jung Hwa",
+        "Kim So Eun",
+        "Yoo Ah In",
+        "Yang Jung Ah"
+      ],
+      "source": "https://kbsworld.kbs.co.kr/program/view.php?pg_seq=1563",
+      "posterSource": "https://www.tvmaze.com/shows/14967/the-man-who-cant-get-married",
+      "posterOriginal": "https://static.tvmaze.com/uploads/images/original_untouched/74/185005.jpg",
+      "posterCredit": "KBS2 / TVmaze · оригинальный промопостер",
+      "status": "Завершён",
+      "sources": [
+        "https://kbsworld.kbs.co.kr/program/view.php?pg_seq=1563",
+        "https://api.tvmaze.com/shows/14967",
+        "https://api.tvmaze.com/shows/14967/episodes",
+        "https://api.tvmaze.com/shows/14967/cast",
+        "https://api.tvmaze.com/shows/14967/images",
+        "https://www.imdb.com/title/tt2363848/",
+        "https://www.tvmaze.com/api"
+      ],
+      "posterEvidence": {
+        "nativeSize": [
+          550,
+          793
+        ],
+        "outputSize": [
+          550,
+          793
+        ],
+        "sourceSha256": "733729db17211a1d5ee5cd8f335ffed7c2838d36760a14e565038004783253b0",
+        "sha256": "880ad5331a650adc10fb5eca24ef285c99fd1a14ecba9dd1592cc8d03a2c94e9",
+        "source": "https://static.tvmaze.com/uploads/images/original_untouched/74/185005.jpg",
+        "rights": "TVmaze API public caching terms; original rights remain with publisher. No claim of individual CC license.",
+        "verification": "Visual review of titled key art with broadcaster branding; same composition and dimensions, WebP conversion only."
+      },
+      "id": 2105,
+      "poster": "assets/posters/2105.webp"
+    },
+    {
+      "sourceKey": "tvmaze:3355",
+      "tvmazeId": 3355,
+      "imdb": "tt5120804",
+      "title": "Ассамблея",
+      "original": "Assembly",
+      "alias": "어셈블리",
+      "native": "어셈블리",
+      "altTitles": [
+        "Assembly",
+        "Eosembeulli"
+      ],
+      "year": 2015,
+      "count": 20,
+      "country": "Южная Корея",
+      "language": "Korean",
+      "net": "KBS2",
+      "networks": [
+        "KBS2"
+      ],
+      "genres": [
+        "Драма",
+        "Политика"
+      ],
+      "plot": "Бывший сварщик Чин Сан Пхиль защищает права коллег и неожиданно получает место в Национальном собрании. В незнакомом мире политики он полагается на опыт советницы Чхве Ин Гён и пытается отстоять свои принципы.",
+      "cast": [
+        "Jung Jae Young",
+        "Song Yoon Ah",
+        "Ok Taec Yeon",
+        "Jang Hyun Sung",
+        "Kim Seo Hyung",
+        "Park Young Gyu"
+      ],
+      "source": "https://kbsworld.kbs.co.kr/program/view.php?pg_seq=939",
+      "posterSource": "https://www.tvmaze.com/shows/3355/assembly",
+      "posterOriginal": "https://static.tvmaze.com/uploads/images/original_untouched/17/44272.jpg",
+      "posterCredit": "KBS2 / TVmaze · оригинальный промопостер",
+      "status": "Завершён",
+      "sources": [
+        "https://kbsworld.kbs.co.kr/program/view.php?pg_seq=939",
+        "https://api.tvmaze.com/shows/3355",
+        "https://api.tvmaze.com/shows/3355/episodes",
+        "https://api.tvmaze.com/shows/3355/cast",
+        "https://api.tvmaze.com/shows/3355/images",
+        "https://www.imdb.com/title/tt5120804/",
+        "https://www.tvmaze.com/api"
+      ],
+      "posterEvidence": {
+        "nativeSize": [
+          680,
+          1000
+        ],
+        "outputSize": [
+          680,
+          1000
+        ],
+        "sourceSha256": "103bccbf3fb3f8ffca4eb70da66df990ebc9a0015152a1f6157323db3ca9d2aa",
+        "sha256": "fb170057d90567e2322ef2ce37f403022315fd70f58414b1dedebfdf71b727bf",
+        "source": "https://static.tvmaze.com/uploads/images/original_untouched/17/44272.jpg",
+        "rights": "TVmaze API public caching terms; original rights remain with publisher. No claim of individual CC license.",
+        "verification": "Visual review of original title-bearing key art with broadcaster credits; same composition and dimensions, WebP conversion only."
+      },
+      "id": 2106,
+      "poster": "assets/posters/2106.webp"
+    },
+    {
+      "sourceKey": "tvmaze:8555",
+      "tvmazeId": 8555,
+      "imdb": "tt3836378",
+      "title": "Стрелок Чосона",
+      "original": "Gunman in Joseon",
+      "alias": "조선총잡이",
+      "native": "조선총잡이",
+      "altTitles": [
+        "Gunman in Joseon",
+        "The Joseon Gunman",
+        "Joseon Gunman"
+      ],
+      "year": 2014,
+      "count": 22,
+      "country": "Южная Корея",
+      "language": "Korean",
+      "net": "KBS2",
+      "networks": [
+        "KBS2"
+      ],
+      "genres": [
+        "Исторический",
+        "Драма",
+        "Романтика",
+        "Боевик"
+      ],
+      "plot": "В конце XIX века Пак Юн Кан переживает гибель близких и отправляется искать виновных. В эпоху больших перемен его путь пересекается с людьми, которые отстаивают новые идеи и пытаются определить будущее Чосона.",
+      "cast": [
+        "Ли Джун Ги",
+        "Nam Sang Mi",
+        "Yoo Oh Sung",
+        "Jeon Hye Bin",
+        "Han Joo Wan"
+      ],
+      "source": "https://kbsworld.kbs.co.kr/program/view.php?pg_seq=827",
+      "posterSource": "https://www.tvmaze.com/shows/8555/gunman-in-joseon",
+      "posterOriginal": "https://static.tvmaze.com/uploads/images/original_untouched/30/76023.jpg",
+      "posterCredit": "KBS2 / TVmaze · оригинальный промопостер",
+      "status": "Завершён",
+      "sources": [
+        "https://kbsworld.kbs.co.kr/program/view.php?pg_seq=827",
+        "https://api.tvmaze.com/shows/8555",
+        "https://api.tvmaze.com/shows/8555/episodes",
+        "https://api.tvmaze.com/shows/8555/cast",
+        "https://api.tvmaze.com/shows/8555/images",
+        "https://www.imdb.com/title/tt3836378/",
+        "https://www.tvmaze.com/api"
+      ],
+      "posterEvidence": {
+        "nativeSize": [
+          1500,
+          2150
+        ],
+        "outputSize": [
+          1500,
+          2150
+        ],
+        "sourceSha256": "05839888f903743443aa53a879f8da5fc74ef9f0970be9a4d9ed02be25e79ba0",
+        "sha256": "49a443759e5a8b045530da33fbd0703cef751af4ed8ea4e6ca7666407299937d",
+        "source": "https://static.tvmaze.com/uploads/images/original_untouched/30/76023.jpg",
+        "rights": "TVmaze API public caching terms; original rights remain with publisher. No claim of individual CC license.",
+        "verification": "Visual review of original title-bearing key art with broadcaster credits; same composition and dimensions, WebP conversion only."
+      },
+      "id": 2107,
+      "poster": "assets/posters/2107.webp"
+    },
+    {
+      "sourceKey": "tvmaze:25662",
+      "tvmazeId": 25662,
+      "imdb": "tt2973902",
+      "title": "Романтическая принцесса",
+      "original": "Romantic Princess",
+      "alias": "公主小妹",
+      "native": "公主小妹",
+      "altTitles": [
+        "Gong Zhu Xiao Mei",
+        "Wo Jia Gong Zhu",
+        "我家公主"
+      ],
+      "year": 2007,
+      "count": 13,
+      "country": "Тайвань",
+      "language": "Chinese",
+      "net": "CTV",
+      "networks": [
+        "CTV",
+        "GTV"
+      ],
+      "genres": [
+        "Драма",
+        "Романтика",
+        "Комедия"
+      ],
+      "plot": "Май Цюсуй живёт в скромной семье и мечтает о собственном доме. Однажды выясняется, что она внучка состоятельного главы влиятельного рода. Девушка переезжает в роскошный особняк, где её ждут новые родственники, правила светской жизни и знакомство с Наньфэн Цзинем. Воплощённая мечта оказывается гораздо сложнее сказки.",
+      "cast": [
+        "Wu Chun",
+        "Angela Chang",
+        "Calvin Chen",
+        "George Hu"
+      ],
+      "source": "https://www.yesasia.com/us/romantic-princess-dvd-end-taiwan-version/1005201521-0-0-0-en/info.html",
+      "posterSource": "https://www.tvmaze.com/shows/25662/romantic-princess",
+      "posterOriginal": "https://static.tvmaze.com/uploads/images/original_untouched/100/250065.jpg",
+      "posterCredit": "CTV / GTV / TVmaze · оригинальный промопостер",
+      "status": "Завершён",
+      "sources": [
+        "https://www.yesasia.com/us/romantic-princess-dvd-end-taiwan-version/1005201521-0-0-0-en/info.html",
+        "https://api.tvmaze.com/shows/25662",
+        "https://api.tvmaze.com/shows/25662/episodes",
+        "https://api.tvmaze.com/shows/25662/cast",
+        "https://www.imdb.com/title/tt2973902/",
+        "https://www.tvmaze.com/api",
+        "https://www.tvmaze.com/shows/25662/romantic-princess",
+        "https://www.thetvdb.com/series/romantic-princess"
+      ],
+      "posterEvidence": {
+        "nativeSize": [
+          680,
+          1000
+        ],
+        "outputSize": [
+          680,
+          1000
+        ],
+        "sourceSha256": "08f8b9d0cae71c7804868104acfd20584e67f3b013a4ec518e7921697d4f17ec",
+        "sha256": "ee9d5c1963a07e2561daf605770e018dcaa730d118458f51fdb9dfaf19ff145f",
+        "source": "https://static.tvmaze.com/uploads/images/original_untouched/100/250065.jpg",
+        "rights": "TVmaze API public caching terms; original rights remain with publisher. No claim of individual CC license.",
+        "verification": "Official title 公主小妹 and original principal cast photograph, verified complete title-bearing 680×1000 native image."
+      },
+      "id": 2108,
+      "poster": "assets/posters/2108.webp"
+    },
+    {
+      "sourceKey": "tvmaze:6872",
+      "tvmazeId": 6872,
+      "imdb": "tt2462468",
+      "title": "Огненный баскетбол",
+      "original": "Hot Shot",
+      "alias": "籃球火",
+      "native": "籃球火",
+      "altTitles": [
+        "Hot Shot",
+        "篮球火",
+        "Lan Qiu Huo",
+        "Lan Chiu Huo"
+      ],
+      "year": 2008,
+      "count": 16,
+      "country": "Тайвань",
+      "language": "Chinese",
+      "net": "CTV",
+      "networks": [
+        "CTV",
+        "GTV"
+      ],
+      "genres": [
+        "Драма",
+        "Спорт",
+        "Романтика",
+        "Комедия"
+      ],
+      "plot": "В школе, где главное место отводится учёбе, Ли Ин решает возродить баскетбольную команду. Её первым игроком становится увлечённый спортом Юань Даин, которому ещё предстоит научиться играть. После перевода знаменитого Дунфан Сяна команда получает шанс на успех, однако соперничество на площадке переплетается с личными чувствами.",
+      "cast": [
+        "Jerry Yan · 317",
+        "Show Luo",
+        "Wu Chun",
+        "George Hu"
+      ],
+      "source": "https://www.yesasia.com/global/hot-shot-dvd-ep-1-16-end-taiwan-version/1020587719-0-0-0-en/info.html",
+      "posterSource": "https://www.tvmaze.com/shows/6872/hot-shot",
+      "posterOriginal": "https://static.tvmaze.com/uploads/images/original_untouched/25/64847.jpg",
+      "posterCredit": "CTV / GTV / TVmaze · оригинальный промопостер",
+      "status": "Завершён",
+      "sources": [
+        "https://www.yesasia.com/global/hot-shot-dvd-ep-1-16-end-taiwan-version/1020587719-0-0-0-en/info.html",
+        "https://api.tvmaze.com/shows/6872",
+        "https://api.tvmaze.com/shows/6872/episodes",
+        "https://api.tvmaze.com/shows/6872/cast",
+        "https://www.imdb.com/title/tt2462468/",
+        "https://www.tvmaze.com/api",
+        "https://www.tvmaze.com/shows/6872/hot-shot",
+        "https://www.imdb.com/title/tt2462468/"
+      ],
+      "posterEvidence": {
+        "nativeSize": [
+          680,
+          1000
+        ],
+        "outputSize": [
+          680,
+          1000
+        ],
+        "sourceSha256": "aef20c1e7e5f8a4848124dd24b5222aa4bb332470c5d2a32c0618dfbeb23b1bf",
+        "sha256": "54d65a25384acca6d03ddce68731804c8bc0f62e1ee3d71fe16a18ef8fc5b1c5",
+        "source": "https://static.tvmaze.com/uploads/images/original_untouched/25/64847.jpg",
+        "rights": "TVmaze API public caching terms; original rights remain with publisher. No claim of individual CC license.",
+        "verification": "Original title-bearing Hot Shot / 籃球火 visual retained entire native 680×1000 frame with lead cast. Licensed Taiwanese DVD explicitly confirms 16 episodes and actor credits; Jerry Yan uniquely mapped to existing canonical 317-yan-jerry (not 15422)."
+      },
+      "id": 2109,
+      "poster": "assets/posters/2109.webp"
+    },
+    {
+      "sourceKey": "tvmaze:19601",
+      "tvmazeId": 19601,
+      "imdb": "tt5156528",
+      "kp": "756611",
+      "title": "Нежная роза",
+      "original": "Miss Rose",
+      "alias": "螺絲小姐要出嫁",
+      "native": "螺絲小姐要出嫁",
+      "altTitles": [
+        "Мисс Роза",
+        "Luo Si Xiao Jie Yao Chu Jia",
+        "螺丝小姐要出嫁"
+      ],
+      "year": 2012,
+      "count": 23,
+      "country": "Тайвань",
+      "language": "Chinese",
+      "net": "TTV",
+      "networks": [
+        "TTV",
+        "SET TV"
+      ],
+      "genres": [
+        "Драма",
+        "Романтика",
+        "Комедия"
+      ],
+      "plot": "Ло Сыи старательно работает в офисе, но никак не может устроить личную жизнь. После визита к гадалке она заключает пари: в течение года ей нужно выйти замуж. В это же время в компании появляется требовательный начальник Гао Чэнкуань, и теперь девушке приходится одновременно справляться с новым руководителем и искать будущего мужа.",
+      "cast": [
+        "Megan Lai",
+        "Roy Chiu",
+        "Puff Kuo"
+      ],
+      "source": "https://www.ccii.com.tw/chhtml/product.asp?outpid=1667&pbid=D14",
+      "posterSource": "https://www.tvmaze.com/shows/19601/miss-rose",
+      "posterOriginal": "https://static.tvmaze.com/uploads/images/original_untouched/69/173158.jpg",
+      "posterCredit": "TTV / SET TV / TVmaze · оригинальный промопостер",
+      "status": "Завершён",
+      "sources": [
+        "https://www.ccii.com.tw/chhtml/product.asp?outpid=1667&pbid=D14",
+        "https://www.yesasia.com/global/miss-rose-dvd-part-ii-end-taiwan-version/1032447714-0-0-0-en/info.html",
+        "https://api.tvmaze.com/shows/19601",
+        "https://api.tvmaze.com/shows/19601/cast",
+        "https://api.tvmaze.com/shows/19601/episodes",
+        "https://www.imdb.com/title/tt5156528/",
+        "https://www.tvmaze.com/api"
+      ],
+      "posterEvidence": {
+        "nativeSize": [
+          680,
+          1000
+        ],
+        "outputSize": [
+          680,
+          1000
+        ],
+        "sourceSha256": "1b84954b66d7f5d1f065e94d0be193794399540e6428616eb46590a25c1b0543",
+        "sha256": "5209db8143c9c527947f7af69adbe08d1c0d64cc2f2277fd50aa4e564a955f87",
+        "source": "https://static.tvmaze.com/uploads/images/original_untouched/69/173158.jpg",
+        "rights": "TVmaze API public caching terms; original rights remain with publisher. No claim of individual CC license.",
+        "verification": "Official Miss Rose / 螺絲小姐要出嫁 title, stars Megan Lai and Roy Chiu, TTV official URL and cast printed on unchanged native image; licensed original DVD publisher confirms complete 23 episodes."
+      },
+      "id": 2110,
+      "poster": "assets/posters/2110.webp"
     }
   ],
   "actors": [
@@ -12700,6 +13163,254 @@
         "https://commons.wikimedia.org/wiki/Category:Cai_Huangru"
       ],
       "image": "assets/actor-minitsai-expansion.webp"
+    },
+    {
+      "name": "Wu Chun",
+      "english": "Wu Chun",
+      "native": "吳尊",
+      "birth": "1979-10-10",
+      "birthplace": "Bandar Seri Begawan",
+      "country": "Бруней",
+      "biography": "Актёр и певец из Брунея, работавший в Тайване и выступавший в группе Fahrenheit. Сыграл Наньфэн Цзиня в «Романтической принцессе» и У Цзизуня в «Огненном баскетболе».",
+      "photoSource": "https://commons.wikimedia.org/wiki/File:Wu_Chun_(Goh_Kiat_Chun),_29_August_2008.jpg",
+      "photoOriginal": "https://upload.wikimedia.org/wikipedia/commons/4/4b/Wu_Chun_%28Goh_Kiat_Chun%29%2C_29_August_2008.jpg",
+      "author": "Csshchoo",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "photoChanges": "WebP conversion from Wikimedia size rendition; proportional resizing, no crop or retouch",
+      "photoEvidence": {
+        "downloadedSource": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Wu_Chun_%28Goh_Kiat_Chun%29%2C_29_August_2008.jpg/960px-Wu_Chun_%28Goh_Kiat_Chun%29%2C_29_August_2008.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "originalSize": [
+          1017,
+          1695
+        ],
+        "downloadSize": [
+          960,
+          1600
+        ],
+        "outputSize": [
+          576,
+          960
+        ],
+        "downloadSha256": "e2c0c1cf3fed1e23c9a668e934df1f8212be1253cb16020563709454cf834117",
+        "sha256": "23c4693244d8fe3f0178c213476f6f3a5e442ae1b30c7f1de7839b8a7cefd0e3",
+        "sourceOriginalSha1": "d9bd75f0454892733e6f93e7e3c8cd198afbf1db",
+        "identityVerified": "Commons description and linked publication/event, visual single-person portrait; no synthetic image"
+      },
+      "aliases": [
+        "У Чунь",
+        "Wu Zun",
+        "Goh Kiat Chun",
+        "吳尊",
+        "吴尊"
+      ],
+      "tvmazePersonId": 94979,
+      "sources": [
+        "https://commons.wikimedia.org/wiki/File:Wu_Chun_(Goh_Kiat_Chun),_29_August_2008.jpg",
+        "https://api.tvmaze.com/people/94979",
+        "https://www.viki.com/celebrities/13237pr-wu-chun?locale=en",
+        "https://api.tvmaze.com/shows/25662/cast",
+        "https://api.tvmaze.com/shows/6872/cast",
+        "https://www.wikidata.org/wiki/Q701041"
+      ],
+      "image": "assets/actor-wuchun-expansion.webp"
+    },
+    {
+      "name": "Angela Chang",
+      "english": "Angela Chang",
+      "native": "張韶涵",
+      "birth": "1982-01-19",
+      "birthplace": "",
+      "country": "Тайвань",
+      "biography": "Тайваньская певица и актриса. В романтической комедии «Романтическая принцесса» сыграла девушку Май Цюсуй, которая неожиданно узнаёт о происхождении из богатой семьи.",
+      "photoSource": "https://commons.wikimedia.org/wiki/File:AngelaChang.jpg",
+      "photoOriginal": "https://upload.wikimedia.org/wikipedia/commons/9/95/AngelaChang.jpg",
+      "author": "Ccm306728",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "photoChanges": "WebP conversion from Wikimedia size rendition; proportional resizing, no crop or retouch",
+      "photoEvidence": {
+        "downloadedSource": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/AngelaChang.jpg/960px-AngelaChang.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "originalSize": [
+          1600,
+          2400
+        ],
+        "downloadSize": [
+          960,
+          1440
+        ],
+        "outputSize": [
+          640,
+          960
+        ],
+        "downloadSha256": "cfac1138c3bc0385b65804e45717b55eec5ca8a590ec18e1c8d263f38157e5b2",
+        "sha256": "0e25d2694f85f2c4b114f51f4e8b39a9fc1103308890de2fa97a0a8bbd7a773d",
+        "sourceOriginalSha1": "9afe2f745f42d46a64a551c2ea35c7ff5bad6aec",
+        "identityVerified": "Commons description and linked publication/event, visual single-person portrait; no synthetic image"
+      },
+      "aliases": [
+        "Анджела Чан",
+        "Angela Zhang",
+        "Zhang Shao Han",
+        "張韶涵",
+        "张韶涵"
+      ],
+      "tvmazePersonId": 165085,
+      "sources": [
+        "https://commons.wikimedia.org/wiki/File:AngelaChang.jpg",
+        "https://api.tvmaze.com/people/165085",
+        "https://www.viki.com/celebrities/16459pr-angela-zhang",
+        "https://api.tvmaze.com/shows/25662/cast"
+      ],
+      "image": "assets/actor-angelachang-expansion.webp"
+    },
+    {
+      "name": "Calvin Chen",
+      "english": "Calvin Chen",
+      "native": "辰亦儒",
+      "birth": "1980-11-10",
+      "birthplace": "",
+      "country": "Тайвань",
+      "biography": "Тайваньский певец, актёр и телеведущий, участник группы Fahrenheit. В «Романтической принцессе» исполнил роль Наньфэн Цая.",
+      "photoSource": "https://commons.wikimedia.org/wiki/File:Calvin_Chen_at_the_Let%27s_Bike_Taiwan_2009_(cropped).jpg",
+      "photoOriginal": "https://upload.wikimedia.org/wikipedia/commons/9/9d/Calvin_Chen_at_the_Let%27s_Bike_Taiwan_2009_%28cropped%29.jpg",
+      "author": "Richard Masoner / Cyclelicious",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "photoChanges": "WebP conversion from Wikimedia size rendition; proportional resizing, no crop or retouch",
+      "photoEvidence": {
+        "downloadedSource": "https://upload.wikimedia.org/wikipedia/commons/9/9d/Calvin_Chen_at_the_Let%27s_Bike_Taiwan_2009_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "originalSize": [
+          795,
+          1229
+        ],
+        "downloadSize": [
+          795,
+          1229
+        ],
+        "outputSize": [
+          621,
+          960
+        ],
+        "downloadSha256": "eab783a8b5e382d218314083419b470325b5cb8a5f5741ed59f01034cbbccfad",
+        "sha256": "70f244f92d5022805e81edb67e17b716bb204d9f551452010d3f364a03426ff6",
+        "sourceOriginalSha1": "15880a30ee37bb89115502516b84573761ed6d62",
+        "identityVerified": "Commons description and linked publication/event, visual single-person portrait; no synthetic image"
+      },
+      "aliases": [
+        "Кэлвин Чэнь",
+        "Chen Yi Ru",
+        "Chen Yi-ru",
+        "辰亦儒"
+      ],
+      "tvmazePersonId": 92252,
+      "sources": [
+        "https://commons.wikimedia.org/wiki/File:Calvin_Chen_at_the_Let%27s_Bike_Taiwan_2009_(cropped).jpg",
+        "https://api.tvmaze.com/people/92252",
+        "https://www.viki.com/celebrities/10028pr-calvin-chen",
+        "https://api.tvmaze.com/shows/25662/cast"
+      ],
+      "image": "assets/actor-calvinchen-expansion.webp"
+    },
+    {
+      "name": "Show Luo",
+      "english": "Show Luo",
+      "native": "羅志祥",
+      "birth": "1979-07-30",
+      "birthplace": "",
+      "country": "Тайвань",
+      "biography": "Тайваньский певец, актёр и телеведущий. Сыграл Юань Даина в баскетбольной дораме «Огненный баскетбол»; также снимался в сериале Hi, My Sweetheart.",
+      "photoSource": "https://commons.wikimedia.org/wiki/File:Show_Lo_(%E7%BD%97%E5%BF%97%E7%A5%A5),_2013_(cropped).jpg",
+      "photoOriginal": "https://upload.wikimedia.org/wikipedia/commons/a/aa/Show_Lo_%28%E7%BD%97%E5%BF%97%E7%A5%A5%29%2C_2013_%28cropped%29.jpg",
+      "author": "Elessarcid",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "photoChanges": "WebP conversion from Wikimedia size rendition; proportional resizing, no crop or retouch",
+      "photoEvidence": {
+        "downloadedSource": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Show_Lo_%28%E7%BD%97%E5%BF%97%E7%A5%A5%29%2C_2013_%28cropped%29.jpg/960px-Show_Lo_%28%E7%BD%97%E5%BF%97%E7%A5%A5%29%2C_2013_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "originalSize": [
+          1161,
+          1643
+        ],
+        "downloadSize": [
+          960,
+          1359
+        ],
+        "outputSize": [
+          678,
+          960
+        ],
+        "downloadSha256": "dac4221bf55829d5319e3749d2e9a20a441350ef08fcace4570427b459a3e350",
+        "sha256": "8e453adb04a69016f9928eaa846283a41916cdde225ffdba962f6effb54e8e7d",
+        "sourceOriginalSha1": "3a49e8acf6e599ba599338588abe12debaa98095",
+        "identityVerified": "Commons description and linked publication/event, visual single-person portrait; no synthetic image"
+      },
+      "aliases": [
+        "Шоу Ло",
+        "Show Lo",
+        "Luo Zhi Xiang",
+        "Alan Luo",
+        "羅志祥",
+        "罗志祥"
+      ],
+      "tvmazePersonId": 94977,
+      "sources": [
+        "https://commons.wikimedia.org/wiki/File:Show_Lo_(%E7%BD%97%E5%BF%97%E7%A5%A5),_2013_(cropped).jpg",
+        "https://api.tvmaze.com/people/94977",
+        "https://www.viki.com/celebrities/10184pr-show-luo?locale=en",
+        "https://api.tvmaze.com/shows/6872/cast"
+      ],
+      "image": "assets/actor-showluo-expansion.webp"
+    },
+    {
+      "name": "Megan Lai",
+      "english": "Megan Lai",
+      "native": "賴雅妍",
+      "birth": "1979-12-05",
+      "birthplace": "",
+      "country": "Тайвань",
+      "biography": "Тайваньская актриса и певица. Сыграла Ло Сыи в романтической комедии «Нежная роза»; также исполнила роль Пи Януо в сериале Bromance.",
+      "photoSource": "https://commons.wikimedia.org/wiki/File:%E8%9E%BA%E7%B5%B2%E5%B0%8F%E5%A7%90%E8%A6%81%E5%87%BA%E5%AB%81%EF%BC%8D%E8%B3%B4%E9%9B%85%E5%A6%8D_%E9%82%B1%E6%BE%A4_Eason%E8%80%81%E5%B8%AB_(cropped).jpg",
+      "photoOriginal": "https://upload.wikimedia.org/wikipedia/commons/c/c0/%E8%9E%BA%E7%B5%B2%E5%B0%8F%E5%A7%90%E8%A6%81%E5%87%BA%E5%AB%81%EF%BC%8D%E8%B3%B4%E9%9B%85%E5%A6%8D_%E9%82%B1%E6%BE%A4_Eason%E8%80%81%E5%B8%AB_%28cropped%29.jpg",
+      "author": "bangdoll",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "photoChanges": "WebP conversion from existing Wikimedia single-person cropped photograph; native dimensions and composition retained, no retouch",
+      "photoEvidence": {
+        "downloadedSource": "https://upload.wikimedia.org/wikipedia/commons/c/c0/%E8%9E%BA%E7%B5%B2%E5%B0%8F%E5%A7%90%E8%A6%81%E5%87%BA%E5%AB%81%EF%BC%8D%E8%B3%B4%E9%9B%85%E5%A6%8D_%E9%82%B1%E6%BE%A4_Eason%E8%80%81%E5%B8%AB_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "originalSize": [
+          619,
+          916
+        ],
+        "downloadSize": [
+          619,
+          916
+        ],
+        "outputSize": [
+          619,
+          916
+        ],
+        "downloadSha256": "215ad3b02885909aa322378f7d9b7da152ea4cdb056b325724e6dc48c143629e",
+        "sha256": "00a284b8f15919a3057c380f1580efcc3bc444f2420851bba54a179676892cee",
+        "sourceOriginalSha1": "5a9983615fd7089916f5da61730e969ea645a3a3",
+        "identityVerified": "Commons cited 2012 Miss Rose event; cropped source visually single female subject, depicting Megan Lai per structured metadata and page use."
+      },
+      "aliases": [
+        "Меган Лай",
+        "Lai Ya Yan",
+        "Lai Ya-yan",
+        "賴雅妍",
+        "赖雅妍"
+      ],
+      "tvmazePersonId": 102056,
+      "sources": [
+        "https://commons.wikimedia.org/wiki/File:%E8%9E%BA%E7%B5%B2%E5%B0%8F%E5%A7%90%E8%A6%81%E5%87%BA%E5%AB%81%EF%BC%8D%E8%B3%B4%E9%9B%85%E5%A6%8D_%E9%82%B1%E6%BE%A4_Eason%E8%80%81%E5%B8%AB_(cropped).jpg",
+        "https://www.viki.com/celebrities/10118pr-megan-lai",
+        "https://api.tvmaze.com/people/102056",
+        "https://api.tvmaze.com/shows/19601/cast",
+        "https://www.yesasia.com/global/miss-rose-dvd-part-ii-end-taiwan-version/1032447714-0-0-0-en/info.html"
+      ],
+      "image": "assets/actor-meganlai-expansion.webp"
     }
   ],
   "runs": [
@@ -14958,6 +15669,72 @@
       "skipped": [],
       "pending": [],
       "source": "Original 21-episode Taiwan DVD plus Netflix licensed catalogue and TVmaze identity; officially title-bearing 2000x3000 poster and actual Commons portrait. Requires preceding Marcus Chang seed.",
+      "cursor": null
+    },
+    {
+      "date": "2026-12-30T08:46:01.337Z",
+      "newTitleIds": [
+        2104,
+        2105,
+        2106,
+        2107,
+        2108,
+        2109
+      ],
+      "newActors": [
+        "Wu Chun",
+        "Angela Chang",
+        "Calvin Chen",
+        "Show Luo"
+      ],
+      "skipped": [],
+      "pending": [
+        "The King's Face only 300×441 TVmaze portrait; held",
+        "Heavens Will: The Fugitive of Joseon (lead child Kim Yoo Bin not existing canonical profile)",
+        "Kings Daughter Soo Baek Hyang (2 main actors Seo Woo and Jun Tae Soo absent)",
+        {
+          "title": "Bromance",
+          "reason": "Megan Lai and Bii licenses/portraits now located; currently only low native 300×450 TVmaze poster; awaiting high-resolution title art"
+        },
+        {
+          "title": "The Prince Who Turns Into A Frog",
+          "reason": "Ming Dao portrait located, but native TVmaze poster 300×422, only 2 principal cast profiles confirmed, Sam Wang/Joyce Chao missing"
+        },
+        {
+          "title": "The Wonder Woman",
+          "reason": "Both major actor profiles still absent"
+        },
+        {
+          "title": "Memory Love",
+          "reason": "Mandy Wei and Chen Yi absent"
+        },
+        {
+          "title": "Smiling Pasta",
+          "reason": "Cyndi Wang and Nicholas Teo still absent"
+        },
+        {
+          "title": "A Thousand Goodnights",
+          "reason": "Nicholas Teo and Cindy Lien absent"
+        },
+        {
+          "title": "Gloomy Salad Days",
+          "reason": "Fang Serena absent"
+        }
+      ],
+      "source": "Official SBS/KBS/TVmaze, verified Taiwan licensed distributor original cover art and individually licensed Wikimedia Commons photographs",
+      "cursor": null
+    },
+    {
+      "date": "2026-12-30T08:46:44.208Z",
+      "newTitleIds": [
+        2110
+      ],
+      "newActors": [
+        "Megan Lai"
+      ],
+      "skipped": [],
+      "pending": [],
+      "source": "Original Taiwan licensed DVD publisher CCII confirms 23 episodes; three exact TVmaze cast links; Commons CC BY-SA2 photographed portrait",
       "cursor": null
     }
   ]

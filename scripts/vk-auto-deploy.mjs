@@ -25,6 +25,23 @@ export function productionUrls(output){
  }
  return [...urls];
 }
+// Parse only fixed, non-secret publisher milestones as output arrives. Never
+// print the original output, even on timeout or a partially written line.
+export function diagnosticEvents(output){
+ const clean=output.replace(/\x1b\[[0-9;]*m/g,'');
+ const events=[];
+ const version=clean.match(/(?:^|\n)Uploaded version (\d{1,12})!/);
+ if(version)events.push('VK acknowledged uploaded version '+version[1]);
+ for(const [literal,event] of [
+  ['Deploy success...','VK reported deployment success'],
+  ['URLs changed for production:','VK reported production URL update'],
+  ['URLs changed for dev:','VK reported development URL update'],
+  ['Please, confirm deploy on your phone.','VK requested owner confirmation'],
+  ['Please, enter code from Administration:','VK requested owner confirmation'],
+  ['Deploy confirmed successfully.','VK reported owner confirmation completed']
+ ])if(clean.includes(literal)&&!events.includes(event))events.push(event);
+ return events;
+}
 export function deploymentOutcome(output,code){
  const clean=output.replace(/\x1b\[[0-9;]*m/g,'');
  if(/Please, confirm deploy on your phone|Please, enter code from Administration/.test(clean)&&!clean.includes('Deploy confirmed successfully.'))return {ok:false,reason:'VK requires confirmation from the app owner; no automatic retry.'};
@@ -66,15 +83,18 @@ async function main(){
   await fs.rm(path.join(folder,'vk-dist','.wikidorama-build'),{force:true}); // local build marker is not a hosting asset
   await fs.writeFile(path.join(folder,'vk-hosting-config.json'),JSON.stringify({static_path:'vk-dist',app_id:APP,endpoints:config.endpoints,noprompt:true,update_prod:1,update_dev:1}));
   const bin=path.join(root,'node_modules/@vkontakte/vk-miniapps-deploy/bin/vk-miniapps-deploy');
-  let out='';const code=await new Promise((resolve,reject)=>{
+  let out='';const reported=new Set();
+  console.log('Official VK publisher started; awaiting upload acknowledgement.');
+  const progress=()=>{for(const event of diagnosticEvents(out))if(!reported.has(event)){reported.add(event);console.log(event)}};
+  const code=await new Promise((resolve,reject)=>{
    const child=spawn(process.execPath,[bin],{cwd:folder,env:{...process.env,XDG_CONFIG_HOME:folder,MINI_APPS_ACCESS_TOKEN:token,MINI_APPS_APP_ID:APP,MINI_APPS_ENVIRONMENT:'production',CI_URLS:'1',FORCE_COLOR:'0'},stdio:['ignore','pipe','pipe']});
-   const timeout=setTimeout(()=>{child.kill('SIGTERM');reject(Error('VK confirmation or hosting timed out; no automatic retry.'))},480000);
-   const read=data=>{out+=data.toString();if(out.length>262144){child.kill('SIGTERM');reject(Error('Publisher output exceeded safe limit.'))}};
+   const timeout=setTimeout(()=>{progress();child.kill('SIGTERM');reject(Error(reported.has('VK requested owner confirmation')&&!reported.has('VK reported owner confirmation completed')?'VK owner confirmation timed out; no automatic retry.':reported.size?'VK hosting timed out after reported milestones; no automatic retry.':'VK publisher timed out before any upload acknowledgement; no automatic retry.'))},480000);
+   const read=data=>{out+=data.toString();if(out.length>262144){child.kill('SIGTERM');reject(Error('Publisher output exceeded safe limit.'));return}progress()};
    child.stdout.on('data',read);child.stderr.on('data',read);child.on('error',()=>{clearTimeout(timeout);reject(Error('Could not launch VK publisher.'))});child.on('close',status=>{clearTimeout(timeout);resolve(status??1)});
   });
   // Safe diagnostic facts; never expose raw publisher output or token-bearing URLs.
   const clean=out.replace(/\x1b\[[0-9;]*m/g,'');
-  const uploadVersion=clean.match(/Uploaded version (\d+)!/);if(uploadVersion)console.log('VK acknowledged uploaded version '+uploadVersion[1]);
+  progress();
   console.log('VK publisher exit '+code+'; production URL event '+(clean.includes('URLs changed for production:')?'present':'absent')+'; deploy success event '+(clean.includes('Deploy success...')?'present':'absent')+'; owner confirmation '+(clean.includes('Please, confirm deploy on your phone.')?'requested':'not reported'));
   const result=deploymentOutcome(out,code);if(!result.ok)throw Error(result.reason);
   // No raw CLI output, no secrets. Only validated public production URLs.
