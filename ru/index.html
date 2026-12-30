@@ -10865,15 +10865,17 @@ function requestTimeout(ms){
 }
 const retryReads=new Set(['load','reviews','actor.rating','myPosts','myCard','showcase','community.list','community.feed','community.state','panel','catalog.history','catalog.backup.status','profile.read','auth.resume','auth.status','kodik','viki.status']);
 async function serviceRequest(op,body){
+ // The splash already has an independent deadline. Give a slow mobile WebView
+ // time to finish the shared catalogue without turning it into an offline edition.
  const read=retryReads.has(op);
  const send=ms=>fetch(service+'/api',{method:'POST',credentials:'omit',referrerPolicy:'strict-origin',body,redirect:'error',signal:requestTimeout(ms)});
  if(!read)return send(op==='upload'?45000:op==='viki.ask'?20000:14000);
  try{
-  const result=await send(op==='kodik'?14000:op==='load'?3400:6500);
+  const result=await send(op==='kodik'?14000:op==='load'?8500:6500);
   if(![502,503,504].includes(result.status)||navigator.onLine===false)return result;
  }catch(error){if(navigator.onLine===false)throw error}
  await new Promise(resolve=>setTimeout(resolve,450+Math.random()*450));
- return send(op==='load'?3100:10500);
+ return send(op==='load'?12000:10500);
 }
 let reconnectTimer,reconnectFailures=0;
 function watchCatalog(ok){
@@ -10993,8 +10995,9 @@ async function rpc(op,fields={}){
   ticket=await r.json();
  }
  const r=await serviceRequest(op,JSON.stringify({op,key:identity,ticket,...fields,profileKey:['load','rate','actor.rating','actor.rate','reviews','feedback','revise','remove','comment.report','myPosts','myCard','react','publishCard','problem','community.list','community.feed','community.state','community.follow'].includes(op)?account?.key:undefined}));
- const result=await r.json();
- if(!r.ok||result.error)throw Error(result.error||'Нет подключения к каталогу');
+ let result;
+ try{result=await r.json()}catch{const e=Error('Некорректный ответ сервиса');e.status=r.status;throw e}
+ if(!r.ok||result.error){const e=Error(result.error||'Нет подключения к каталогу');e.status=r.status;throw e}
  return result;
 }
 const defaultBanners=[130,74,111],coverHero=d=>art(d);
@@ -11083,10 +11086,13 @@ async function loadCatalog(quiet=false,bootRequest=false){
    if(retry)retry.click();
   }
   if(ownerSite)fetch('/api/catalog').then(r=>r.json()).then(r=>oldDrafts=r.items||{}).catch(()=>{});
- }catch{
+ }catch(error){
   if(!currentRequest())return;
   online=false;catalogChecked=true;watchCatalog(false);
-  if(!quiet)message('Каталог работает на устройстве. Общие обсуждения пока недоступны.');
+  if(!quiet){
+   const code=Number.isInteger(error?.status)?' (HTTP '+error.status+')':error?.name==='TimeoutError'||error?.name==='AbortError'?' (время ожидания истекло)':' (нет ответа сервера)';
+   message('Не удалось синхронизировать каталог'+code+'. Комментарии временно недоступны. Пробуем подключиться снова.');
+  }
   if(!startupHydrating&&!account&&modal.open&&modal.querySelector('#reviews')&&!modal.querySelector('#feedback textarea')?.value){
    const currentFilm=movie(+modal.dataset.titleId);
    if(currentFilm){reviews(currentFilm);voteView(currentFilm)}

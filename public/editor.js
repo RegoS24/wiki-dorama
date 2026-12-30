@@ -32,8 +32,9 @@ async function rpc(op,fields={}){
   ticket=await r.json();
  }
  const r=await serviceRequest(op,JSON.stringify({op,key:identity,ticket,...fields,profileKey:['load','rate','actor.rating','actor.rate','reviews','feedback','revise','remove','comment.report','myPosts','myCard','react','publishCard','problem','community.list','community.feed','community.state','community.follow'].includes(op)?account?.key:undefined}));
- const result=await r.json();
- if(!r.ok||result.error)throw Error(result.error||'Нет подключения к каталогу');
+ let result;
+ try{result=await r.json()}catch{const e=Error('Некорректный ответ сервиса');e.status=r.status;throw e}
+ if(!r.ok||result.error){const e=Error(result.error||'Нет подключения к каталогу');e.status=r.status;throw e}
  return result;
 }
 const defaultBanners=[130,74,111],coverHero=d=>art(d);
@@ -122,10 +123,13 @@ async function loadCatalog(quiet=false,bootRequest=false){
    if(retry)retry.click();
   }
   if(ownerSite)fetch('/api/catalog').then(r=>r.json()).then(r=>oldDrafts=r.items||{}).catch(()=>{});
- }catch{
+ }catch(error){
   if(!currentRequest())return;
   online=false;catalogChecked=true;watchCatalog(false);
-  if(!quiet)message('Каталог работает на устройстве. Общие обсуждения пока недоступны.');
+  if(!quiet){
+   const code=Number.isInteger(error?.status)?' (HTTP '+error.status+')':error?.name==='TimeoutError'||error?.name==='AbortError'?' (время ожидания истекло)':' (нет ответа сервера)';
+   message('Не удалось синхронизировать каталог'+code+'. Комментарии временно недоступны. Пробуем подключиться снова.');
+  }
   if(!startupHydrating&&!account&&modal.open&&modal.querySelector('#reviews')&&!modal.querySelector('#feedback textarea')?.value){
    const currentFilm=movie(+modal.dataset.titleId);
    if(currentFilm){reviews(currentFilm);voteView(currentFilm)}

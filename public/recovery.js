@@ -7,15 +7,17 @@ function requestTimeout(ms){
 }
 const retryReads=new Set(['load','reviews','actor.rating','myPosts','myCard','showcase','community.list','community.feed','community.state','panel','catalog.history','catalog.backup.status','profile.read','auth.resume','auth.status','kodik','viki.status']);
 async function serviceRequest(op,body){
+ // The splash already has an independent deadline. Give a slow mobile WebView
+ // time to finish the shared catalogue without turning it into an offline edition.
  const read=retryReads.has(op);
  const send=ms=>fetch(service+'/api',{method:'POST',credentials:'omit',referrerPolicy:'strict-origin',body,redirect:'error',signal:requestTimeout(ms)});
  if(!read)return send(op==='upload'?45000:op==='viki.ask'?20000:14000);
  try{
-  const result=await send(op==='kodik'?14000:op==='load'?3400:6500);
+  const result=await send(op==='kodik'?14000:op==='load'?8500:6500);
   if(![502,503,504].includes(result.status)||navigator.onLine===false)return result;
  }catch(error){if(navigator.onLine===false)throw error}
  await new Promise(resolve=>setTimeout(resolve,450+Math.random()*450));
- return send(op==='load'?3100:10500);
+ return send(op==='load'?12000:10500);
 }
 let reconnectTimer,reconnectFailures=0;
 function watchCatalog(ok){

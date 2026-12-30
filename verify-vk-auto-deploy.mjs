@@ -9,4 +9,5 @@ assert.equal(deploymentOutcome('URLs changed for production:\nweb: '+good+'\nDep
 assert.equal(deploymentOutcome('Please, confirm deploy on your phone.',0).ok,false);
 assert.equal(deploymentOutcome('URLs changed for production:\nweb: '+good,1).ok,false);
 assert.equal(deploymentOutcome('URLs changed for production:\nweb: '+good,0).ok,true);
+const ac='https://prod-app54996619-example.pages-ac.vk-apps.ru/index.html';assert.deepEqual(productionUrls('URLs changed for production:\nweb:\t'+ac),[ac]);assert.equal(deploymentOutcome('URLs changed for production:\nweb: '+ac,0).ok,true);
 console.log('OK: only verified app production URL accepted; rejected failure, confirmation, wrong app and dev-only.');

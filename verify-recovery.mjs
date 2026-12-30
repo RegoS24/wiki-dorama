@@ -76,8 +76,8 @@ for(const base of [primary,mirror]){
 }
 console.log('OK: both origins, integrity, unavailable asset, failed navigation, offline catalogue, scope and VK privacy');
 const code=fs.readFileSync('public/recovery.js','utf8');
-let attempts=0,mode='network';
-const ctx={service,AbortSignal,setTimeout:fn=>fn(),navigator:{onLine:true},fetch:async(url,params)=>{
+let attempts=0,mode='network';const timeouts=[];
+const ctx={service,AbortSignal:{timeout:ms=>{timeouts.push(ms);return AbortSignal.timeout(ms)}},setTimeout:fn=>fn(),navigator:{onLine:true},fetch:async(url,params)=>{
  assert.equal(url,service+'/api');assert.equal(params.credentials,'omit');
  attempts++;
  if(attempts===1&&mode==='network')throw Error('disconnected');
@@ -85,10 +85,10 @@ const ctx={service,AbortSignal,setTimeout:fn=>fn(),navigator:{onLine:true},fetch
 }};
 const request=runInNewContext(code+'\n;serviceRequest',ctx);
 for(mode of ['network',502,503,504,400,403,429]){
- attempts=0;
+ attempts=0;timeouts.length=0;
  const retried=['network',502,503,504].includes(mode);
  assert.equal((await request('load','{}')).status,retried?200:mode);
- assert.equal(attempts,retried?2:1);
+ assert.equal(attempts,retried?2:1);assert.deepEqual(timeouts,retried?[8500,12000]:[8500]);
 }
 for(const op of ['rate','feedback','profile.write','profile.register','revise','remove','react','upload','unknown']){
  attempts=0;mode='network';await assert.rejects(request(op,'{}'),/disconnected/);assert.equal(attempts,1);

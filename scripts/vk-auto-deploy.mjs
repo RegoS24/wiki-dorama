@@ -20,7 +20,7 @@ export function productionUrls(output){
   if(line==='URLs changed for dev:'||line.startsWith('URL changed for test group')){prod=false;continue}
   if(!prod)continue;
   for(const candidate of line.match(/https:\/\/[^\s]+/g)||[]){
-   try{const u=new URL(candidate);if(u.protocol==='https:'&&/^prod-app54996619(?:-[a-zA-Z0-9-]+)?\.pages\.vk-apps\.(?:com|ru)$/.test(u.hostname)&&!u.username&&!u.password&&!u.port&&!u.search&&!u.hash&&/^(?:\/|\/index\.html)$/.test(u.pathname))urls.add(u.href)}catch{}
+   try{const u=new URL(candidate);if(u.protocol==='https:'&&/^prod-app54996619(?:-[a-zA-Z0-9-]+)?\.pages(?:-ac)?\.vk-apps\.(?:com|ru)$/.test(u.hostname)&&!u.username&&!u.password&&!u.port&&!u.search&&!u.hash&&/^(?:\/|\/index\.html)$/.test(u.pathname))urls.add(u.href)}catch{}
   }
  }
  return [...urls];
@@ -72,6 +72,10 @@ async function main(){
    const read=data=>{out+=data.toString();if(out.length>262144){child.kill('SIGTERM');reject(Error('Publisher output exceeded safe limit.'))}};
    child.stdout.on('data',read);child.stderr.on('data',read);child.on('error',()=>{clearTimeout(timeout);reject(Error('Could not launch VK publisher.'))});child.on('close',status=>{clearTimeout(timeout);resolve(status??1)});
   });
+  // Safe diagnostic facts; never expose raw publisher output or token-bearing URLs.
+  const clean=out.replace(/\x1b\[[0-9;]*m/g,'');
+  const uploadVersion=clean.match(/Uploaded version (\d+)!/);if(uploadVersion)console.log('VK acknowledged uploaded version '+uploadVersion[1]);
+  console.log('VK publisher exit '+code+'; production URL event '+(clean.includes('URLs changed for production:')?'present':'absent')+'; deploy success event '+(clean.includes('Deploy success...')?'present':'absent')+'; owner confirmation '+(clean.includes('Please, confirm deploy on your phone.')?'requested':'not reported'));
   const result=deploymentOutcome(out,code);if(!result.ok)throw Error(result.reason);
   // No raw CLI output, no secrets. Only validated public production URLs.
   await verifyRemote(result.urls,head);
