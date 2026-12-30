@@ -136,6 +136,8 @@ html[data-theme=light] #opening a{background:#AB1232;color:white}
 
 
 
+
+
 <script>
 (()=>{"use strict";let e;var t={};let n="u">typeof window,o=!!(n&&window.AndroidBridge),r=!!(n&&window.webkit?.messageHandlers?.VKWebAppClose),i=!!(n&&window.ReactNativeWebView&&"function"==typeof window.ReactNativeWebView.postMessage),a=n&&!o&&!r,d=a&&/(^\?|&)vk_platform=mobile_web(&|$)/.test(location.search),l=a?"message":"VKWebAppEvent",p=["VKWebAppInit","VKWebAppGetCommunityAuthToken","VKWebAppAddToCommunity","VKWebAppAddToHomeScreenInfo","VKWebAppClose","VKWebAppCopyText","VKWebAppCreateHash","VKWebAppGetUserInfo","VKWebAppSetLocation","VKWebAppSendToClient","VKWebAppGetClientVersion","VKWebAppGetPhoneNumber","VKWebAppGetEmail","VKWebAppGetGroupInfo","VKWebAppGetGeodata","VKWebAppGetCommunityToken","VKWebAppGetConfig","VKWebAppGetLaunchParams","VKWebAppSetTitle","VKWebAppGetAuthToken","VKWebAppCallAPIMethod","VKWebAppJoinGroup","VKWebAppLeaveGroup","VKWebAppAllowMessagesFromGroup","VKWebAppDenyNotifications","VKWebAppAllowNotifications","VKWebAppOpenPayForm","VKWebAppOpenApp","VKWebAppShare","VKWebAppShowWallPostBox","VKWebAppScroll","VKWebAppShowOrderBox","VKWebAppShowLeaderBoardBox","VKWebAppShowInviteBox","VKWebAppShowRequestBox","VKWebAppAddToFavorites","VKWebAppShowStoryBox","VKWebAppStorageGet","VKWebAppStorageGetKeys","VKWebAppStorageSet","VKWebAppFlashGetInfo","VKWebAppSubscribeStoryApp","VKWebAppOpenWallPost","VKWebAppCheckAllowedScopes","VKWebAppCheckBannerAd","VKWebAppHideBannerAd","VKWebAppShowBannerAd","VKWebAppCheckNativeAds","VKWebAppShowNativeAds","VKWebAppRetargetingPixel","VKWebAppConversionHit","VKWebAppShowSubscriptionBox","VKWebAppCheckSurvey","VKWebAppShowSurvey","VKWebAppScrollTop","VKWebAppScrollTopStart","VKWebAppScrollTopStop","VKWebAppShowSlidesSheet","VKWebAppTranslate","VKWebAppRecommend","VKWebAppAddToProfile","VKWebAppGetFriends",...a&&!d?["VKWebAppResizeWindow","VKWebAppAddToMenu","VKWebAppShowInstallPushBox","VKWebAppShowCommunityWidgetPreviewBox","VKWebAppCallStart","VKWebAppCallJoin","VKWebAppCallGetStatus"]:["VKWebAppShowImages"]],s=n?window.AndroidBridge:void 0,c=r?window.webkit.messageHandlers:void 0,u=a?parent:void 0;function m(e){return"u">typeof navigator&&navigator.clipboard?.writeText?navigator.clipboard.writeText(e).catch(()=>f(e)):Promise.resolve(f(e))}function f(e){if("u"<typeof document)return;let t=document.createElement("textarea");t.value=e,t.style.position="fixed",t.style.top="0",t.style.left="0",t.style.opacity="0",document.body.appendChild(t),t.focus(),t.select();try{document.execCommand("copy")}catch{}t.remove()}let b="vk-bridge-log",x=`${b}-style`;function h(e){let t=new Date(e),n=e=>String(e).padStart(2,"0");return`${n(t.getHours())}:${n(t.getMinutes())}:${n(t.getSeconds())}.${String(t.getMilliseconds()).padStart(3,"0")}`}function g(e){return e.method.startsWith("VKWebApp")}function y(e,t){if(e.method.toLowerCase().includes(t))return!0;try{return JSON.stringify(e.data).toLowerCase().includes(t)}catch{return!1}}function w(e,t){let n=t.threshold??0,o=-1,r=0,i=0,a=!1;e.addEventListener("pointerdown",n=>{n.isPrimary&&t.onStart?.(n)!==!1&&(o=n.pointerId,r=n.clientX,i=n.clientY,a=!1,e.setPointerCapture(n.pointerId),n.preventDefault())}),e.addEventListener("pointermove",e=>{if(e.pointerId===o){if(!a){if(Math.abs(e.clientX-r)<n&&Math.abs(e.clientY-i)<n)return;a=!0}t.onMove(e,e.clientX-r,e.clientY-i)}});let d=e=>{if(e.pointerId!==o)return;o=-1;let n=a;a=!1,t.onEnd?.(n)};e.addEventListener("pointerup",d),e.addEventListener("pointercancel",d)}let v=`${b}-exec-methods`,S=function(t){var n,d;let m,f,b,x,h,g=[],y=Math.random().toString(36).substring(2,5);function w(e){g.push(e)}function v(e){return o?!!(s&&"function"==typeof s[e]):r?!!(c?.[e]&&"function"==typeof c[e].postMessage):!!a&&p.includes(e)}function S(){return r||o}function A(){return a&&window.parent!==window}function $(){return S()||A()}function W(e){if(r||o)return[...g].map(t=>t.call(null,e));let t=e?.data;if(!a||!t)return;if(i&&"string"==typeof t)try{t=JSON.parse(t)}catch{}let{type:n,data:d,frameId:l}=t;if(n){if("VKWebAppSettings"===n){m=l;return}[...g].map(e=>e({detail:{type:n,data:d}}))}}i&&/(android)/i.test(navigator.userAgent)?document.addEventListener(l,W):"u">typeof window&&"addEventListener"in window&&window.addEventListener(l,W);let V=(n=function(e,n){s?.[e]?s[e](JSON.stringify(n)):c?.[e]&&"function"==typeof c[e].postMessage?c[e].postMessage?.(n):i?window.ReactNativeWebView.postMessage(JSON.stringify({handler:e,params:n})):u&&"function"==typeof u.postMessage&&u.postMessage({handler:e,params:n,type:"vk-connect",webFrameId:m,connectVersion:t},"*")},d=(e,t)=>{f?.(e,t)},b={current:0,next(){return++this.current}},x={},h={add(e,t){let n=null!=t?t:`${b.next()}_${y}`;return x[n]=e,n},resolve(e,t,n){let o=x[e];o&&(n(t)?o.resolve(t):o.reject(t),x[e]=null)}},w(e=>{if(e.detail?.data&&"object"==typeof e.detail.data&&"request_id"in e.detail.data){let{request_id:t,...n}=e.detail.data;t&&h.resolve(t,n,e=>!("error_type"in e))}}),function(e,t={}){return new Promise((o,r)=>{let i=h.add({resolve:o,reject:r},t.request_id),a={...t,request_id:i};d?.(e,a),n(e,a)})});async function K(t){if(o||r)return v(t);if(e)return e.has(t);try{let t=await V("SetSupportedHandlers");e=new Set(t.supportedHandlers)}catch(t){e=new Set(["VKWebAppInit"])}return e.has(t)}return w(t=>{t.detail&&"SetSupportedHandlers"===t.detail.type&&(e=new Set(t.detail.data.supportedHandlers))}),{send:V,sendPromise:V,subscribe:w,unsubscribe:function(e){let t=g.indexOf(e);t>-1&&g.splice(t,1)},supports:function(e){return console.warn("bridge.supports method is deprecated. Use bridge.supportsAsync instead."),v(e)},supportsAsync:K,isWebView:S,isIframe:A,isEmbedded:$,isStandalone:function(){return!$()},__setOnSend(e){f=e}}}("3.1.0");!function(e){let t,n,o;if(!function(){try{if("u">typeof localStorage&&"1"===localStorage.getItem("vk-bridge-log"))return!0;if("u">typeof location){let e=new URLSearchParams(location.hash.replace(/^#/,""));if("1"===e.get("vk_log"))return!0;let t=new URLSearchParams(location.search);if("1"===t.get("vk_log"))return!0}}catch{}return!1}()||"u"<typeof window)return;let r=(t=[],n=(e,n)=>{t.push({id:0,dir:"out",method:String(e??""),data:n,ts:Date.now(),requestId:n?.request_id})},o=e=>{let n=e?.detail?.data;t.push({id:0,dir:"in",method:String(e?.detail?.type??""),data:n,ts:Date.now(),requestId:function(e){if(e&&"object"==typeof e&&"request_id"in e){let t=e.request_id;return null!=t?t:void 0}}(n)})},e.__setOnSend?.(n),e.subscribe(o),{pending:t,incomingListener:o,onSend:n});!function(e,t){e.__setOnSend?.(void 0),e.unsubscribe?.(t.incomingListener);let n=function(e={}){let t=e.maxSize??500,n=[],o=0,r=new Set;function i(){for(let e of r)try{e()}catch{}}return{maxSize:t,push(e){let r={id:((o+=1)>0x7fffffff&&(o=1),o),...e};n.push(r),n.length>t&&n.splice(0,n.length-t),i()},all:()=>n.slice(),filter(e){let t=e.trim().toLowerCase();return t?n.filter(e=>{if(e.method.toLowerCase().includes(t))return!0;try{return JSON.stringify(e.data).toLowerCase().includes(t)}catch{return!1}}):n.slice()},clear(){n.length=0,i()},getById:e=>n.find(t=>t.id===e)??null,serialize(e){try{return JSON.stringify(e,null,2)}catch{return JSON.stringify(e.map(e=>({...e,data:"[unserializable]"})),null,2)}},onChange:e=>(r.add(e),()=>r.delete(e))}}({maxSize:500});for(let e of t.pending)n.push({dir:e.dir,method:e.method,data:e.data,ts:e.ts,requestId:e.requestId});e.__setOnSend?.((e,t)=>{n.push({dir:"out",method:String(e??""),data:t,ts:Date.now(),requestId:t?.request_id})}),e.subscribe(e=>{let t=e?.detail?.data;n.push({dir:"in",method:String(e?.detail?.type??""),data:t,ts:Date.now(),requestId:function(e){if(e&&"object"==typeof e&&"request_id"in e){let t=e.request_id;return null!=t?t:void 0}}(t)})});let o=null;try{o=function(e,t){let n,o;if("u"<typeof document)return{show(){},hide(){}};!function(){if("u"<typeof document||document.getElementById(x))return;let e=document.createElement("style");e.id=x,e.textContent=`
 .${b}-root{all:initial;position:fixed;z-index:2147483647;right:12px;bottom:12px;
@@ -1749,6 +1751,58 @@ html[data-theme] .identityHero .profileSync{color:var(--media-muted);text-shadow
 .treeToyCard .treeToyOwned{color:var(--success)}.treeToyCard .treeToyShort{color:var(--muted)}
 @media(max-width:400px){.treeCollect{padding:9px;border-radius:20px}.treeCollectHead{padding:3px 4px 10px}.treeCollectHead small{font-size:.6rem}.games .treeCollectHead h3{font-size:1.3rem}.treeStage{min-height:248px}.treeArtwork{width:min(80%,190px)}.treeStore{gap:5px}.games .treeToyCard{min-height:112px;padding:6px 2px;border-radius:12px}.treeToyArt,.treeToyArt img{height:46px}.treeToyArt img{width:50px}.treeToyCard b{font-size:.66rem}.treeToyCard small{font-size:.73rem}.treeCollectProgress small{font-size:.66rem}}
 @media(prefers-reduced-motion:reduce){.games .treeToyCard{transition:none}.games .treeToyCard:not(:disabled):hover{transform:none}}
+
+/* Dorameter: editorial cinema styling with transparent vector art. */
+.dmShell{display:grid;gap:18px;padding:8px 0 2px;color:var(--ink);max-width:760px;margin:auto}
+.dmTop{display:flex;align-items:center;justify-content:space-between;margin-right:44px;gap:16px}
+.dmEyebrow,.dmTopic,.dmNumber{font-size:11px;font-weight:800;letter-spacing:.13em;color:var(--accent-ink);text-transform:uppercase}
+.dmNumber{font-variant-numeric:tabular-nums;color:var(--muted)}
+.dmProgress{display:flex;gap:4px;align-items:center}
+.dmProgress i{height:5px;border-radius:4px;background:var(--stroke);flex:1}
+.dmProgress i.done{background:var(--accent-bg)}
+.dmProgress i.current{background:#d1a96a;box-shadow:0 0 10px #d1a96a45}
+.dmQuestion{display:grid;grid-template-columns:clamp(90px,24%,160px) minmax(0,1fr);align-items:center;gap:clamp(14px,4vw,27px);min-height:145px;border:1px solid var(--stroke);padding:16px 21px;border-radius:25px;background:linear-gradient(125deg,var(--wash),var(--panel))}
+.dmQuestion h2{font-size:clamp(21px,4vw,31px);letter-spacing:-.03em;line-height:1.16;margin:9px 0 8px;text-wrap:balance}
+.dmQuestion p{font-size:13px;color:var(--muted);margin:0;line-height:1.55}
+.dmIllustration{height:auto;min-width:0;display:grid;place-items:center}
+.dmArt{width:100%;height:auto;max-height:162px;overflow:visible;filter:drop-shadow(0 10px 12px #05251c25)}
+.dmAnswers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.dmAnswer{display:grid;grid-template-columns:35px minmax(0,1fr) 12px;gap:11px;align-items:center;text-align:left;min-height:91px;padding:13px 15px;border-radius:19px;border:1px solid var(--control-border);background:var(--panel);color:var(--ink);transition:transform .18s,border-color .18s,background .18s}
+.dmAnswer b,.dmPick b{display:block;font-size:15px;line-height:1.35;overflow-wrap:anywhere}
+.dmAnswer small,.dmPick span span{display:block;color:var(--muted);font-size:12px;line-height:1.35;margin-top:5px}
+.dmLetter{font-size:12px;font-weight:800;align-self:start;display:grid;place-items:center;width:34px;height:34px;border-radius:12px;background:var(--wash);color:var(--accent-ink);border:1px solid var(--stroke)}
+.dmChevron{font-size:25px;color:var(--muted);align-self:center}
+.dmAnswer:hover,.dmPick:hover{transform:translateY(-2px);border-color:#d1a96a;background:var(--wash)}
+.dmAnswer:focus-visible,.dmPick:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+.dmFooter{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding:6px 0}
+.dmFooter button{min-height:44px}
+.dmFooter button:disabled{opacity:.35;cursor:default}
+.dmPicks{display:grid;gap:10px}
+.dmPick{min-height:126px;text-align:left;display:grid;grid-template-columns:70px minmax(0,1fr) 15px;gap:14px;align-items:center;padding:11px 15px;background:var(--panel);color:var(--ink);border:1px solid var(--control-border);border-radius:18px}
+.dmPick img{width:70px;aspect-ratio:2/3;object-fit:cover;border-radius:11px;background:var(--wash)}
+.dmPick small{font-size:10px;font-weight:800;color:var(--accent-ink);letter-spacing:.12em}
+.dmPick b{font-size:17px;margin-top:4px}
+.dmPick em{display:block;font-size:11px;line-height:1.44;color:var(--accent-ink);font-weight:650;font-style:normal;margin-top:7px}
+html[data-theme] .hero.heroCinema .slide.dorometerHero{background:radial-gradient(ellipse at 75% 40%,#216b57,#0c493e 45%,#092e28 85%)}
+html[data-theme] .hero.heroCinema .slide.dorometerHero:before{background:linear-gradient(90deg,#081f1cbb,transparent 65%)}
+html[data-theme] .hero.heroCinema .slide.dorometerHero:after{background:none;filter:none}
+html[data-theme] .hero.heroCinema .slide.dorometerHero .keyArt{position:relative;inset:auto;grid-column:2;grid-row:1;z-index:0;display:block;width:clamp(140px,34vw,420px);height:auto;max-height:350px;object-fit:contain;filter:drop-shadow(0 20px 30px #041e18aa);border:0;border-radius:0;box-shadow:none;background:none;justify-self:center}
+@media(max-width:600px){
+ .dmShell{gap:14px}
+ .dmQuestion{grid-template-columns:92px minmax(0,1fr);padding:12px 14px;gap:12px;min-height:120px;border-radius:20px}
+ .dmQuestion h2{font-size:21px}
+ .dmQuestion p{font-size:12px}
+ .dmAnswers{grid-template-columns:1fr;gap:8px}
+ .dmAnswer{min-height:70px;padding:11px 13px;border-radius:15px}
+ .dmPick{min-height:110px;grid-template-columns:57px minmax(0,1fr) 12px;gap:10px;padding:9px 12px}
+ .dmPick img{width:57px}
+ html[data-theme] .hero.heroCinema .slide.dorometerHero .keyArt{width:clamp(90px,31vw,170px);max-height:175px;align-self:center}
+}
+@media(max-width:350px){.dmQuestion{grid-template-columns:64px minmax(0,1fr);gap:10px}.dmQuestion h2{font-size:19px}.dmAnswer b{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.dmAnswer,.dmPick{transition:none}.dmAnswer:hover,.dmPick:hover{transform:none}}
+.dmIllustration .dmPhoto{width:100%;height:auto;max-height:168px;object-fit:contain;filter:drop-shadow(0 8px 12px #06251d18);background:transparent}
+html[data-theme] .hero.heroCinema .slide.dorometerHero .keyArt{width:clamp(170px,37vw,435px);max-height:370px;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 14px 18px #041e18aa)}
+@media(max-width:600px){html[data-theme] .hero.heroCinema .slide.dorometerHero .keyArt{width:clamp(110px,36vw,190px);max-height:180px}}
 
 /* Cohesive controls and responsive rhythm across the entire app. */
 html[data-theme]{
@@ -11065,7 +11119,7 @@ function applyData(data){
  cards.splice(0,cards.length,...list.map(({id,image})=>{
    const d=movie(id);
    return [image?mediaURL(image):coverHero(d),esc(d.title),'',esc([d.year,d.country,d.genre].join(' · ')),d.videos?.length?'Смотреть':'О дораме','data-open="'+id+'"',id];
- }),[festival()?'assets/winter.webp':'assets/feature-1.webp','Дорамометр','','Четыре вопроса для идеального вечера','Пройти тест','data-quiz']);
+ }),[typeof dorometerArtUrl==='function'?dorometerArtUrl():'assets/feature-1.webp','Дорамометр 2.0','','15 вопросов · каждый раз новый подбор','Начать подбор','data-quiz']);
  current%=cards.length;
  document.body.classList.toggle('no-event',!festival());
 }
@@ -11648,8 +11702,175 @@ document.addEventListener('click',e=>{
 </script>
 <script>
 'use strict';
+// Each run chooses one of four distinct prompts from every dimension.
+// Scores are derived from existing programme metadata, never invented reviews.
+const dmOption=(label,detail,test)=>({label,detail,test});
+const dmGenre=(...words)=>d=>words.some(w=>String(d.genre||'').toLowerCase().includes(w))?1:0;
+const dmPlot=(...words)=>d=>words.some(w=>String(d.plot||'').toLowerCase().includes(w))?1:0;
+const dmAny=(...rules)=>(d,c)=>Math.max(...rules.map(f=>f(d,c)));
+const dmCountry=(...words)=>d=>words.some(w=>String(d.country||'').toLowerCase().includes(w))?1:0;
+const dmCount=(lo,hi)=>d=>Number(d.count)>=lo&&Number(d.count)<=hi?1:0;
+const dmYear=(lo,hi)=>d=>Number(d.year)>=lo&&Number(d.year)<=hi?1:0;
+const dmNovel=(d,c)=>c.history?.[d.id]?.state?0:1;
+const dmLoved=(d,c)=>c.saved?.has(d.id)?1:0;
+const dmStarted=(d,c)=>c.history?.[d.id]?.state===1?1:0;
+const dmFinished=(d,c)=>c.history?.[d.id]?.state===3?1:0;
+const dmGenreText=(...words)=>dmAny(dmGenre(...words),dmPlot(...words));
+const dmGroup=(id,tag,weight,art,prompts,options)=>({id,tag,weight,art,prompts,options});
+const dorometerBank=[
+ dmGroup('mood','Настроение',5,'heart',[
+  'Какое чувство хочется унести с собой после титров?','Представь идеальный вечер. Как он должен ощущаться?','Что сейчас больше всего не хватает твоему настроению?','Если бы сегодняшний день был фильмом, какой тон подошёл бы финалу?'],[
+  dmOption('Тепло и бабочки','Лёгкие чувства, любовь',dmGenre('романт','мелодрам')),
+  dmOption('От души посмеяться','Юмор и лёгкость',dmGenre('комед')),
+  dmOption('Глубокие переживания','Сильная человеческая история',dmGenre('драм','мелодрам')),
+  dmOption('Волнение и мурашки','Загадки, опасность, интрига',dmGenre('триллер','детектив','мистик','криминал','ужас'))]),
+ dmGroup('world','Мир истории',4,'world',[
+  'В какой мир хочется ненадолго сбежать?','Выбери место, где мог бы начаться сюжет.','Какую атмосферу хочется увидеть на экране?','Какая дверь в другую реальность выглядит заманчивее?'],[
+  dmOption('Наше время','Город, обычная жизнь',dmGenreText('повседнев','офис','город','современ')),
+  dmOption('Дворец и прошлое','История и костюмы',dmGenre('истор','воен')),
+  dmOption('Магический мир','Необычные способности и легенды',dmGenre('фэнтез','фантаст','мистик')),
+  dmOption('Непростая реальность','Расследования и тайны',dmGenre('детектив','криминал','триллер'))]),
+ dmGroup('tempo','Темп',4,'speed',[
+  'С какой скоростью должен развиваться сюжет?','Ты включаешь первую серию. Какой ритм тебе ближе?','Насколько быстро хочется погрузиться в историю?','Как провести ближайший час перед экраном?'],[
+  dmOption('Без спешки','Уютная повседневность',dmGenre('повседнев','семейн','мелодрам')),
+  dmOption('Легко и смешно','Динамика без лишнего напряжения',dmGenre('комед','молодёж','спорт')),
+  dmOption('На одном дыхании','Триллер и приключения',dmGenre('триллер','боевик','приключен','криминал')),
+  dmOption('С паузами для размышлений','Драма и сложные решения',dmGenre('драм','психолог','истор'))]),
+ dmGroup('genre','Жанр',5,'film',[
+  'Какой жанр выбираешь первым сегодня?','Какой полкой кинотеки ты бы заинтересовался?','Что должно быть в центре сценария?','Какой постер первым привлёк бы твой взгляд?'],[
+  dmOption('Любовь и комедия','Романтические истории',dmGenre('романт','комед')),
+  dmOption('Детектив и триллер','Загадки и расследования',dmGenre('детектив','триллер','криминал')),
+  dmOption('Фэнтези и приключения','Магия и новые миры',dmGenre('фэнтез','приключен','фантаст')),
+  dmOption('Драма и семья','Жизнь, характеры и эмоции',dmGenre('драм','семейн','мелодрам'))]),
+ dmGroup('love','Отношения',3,'ribbon',[
+  'Какую историю отношений тебе было бы интересно смотреть?','Что важнее всего между героями?','Какая эмоциональная связь лучше цепляет?','Выбери, за какой союз героев хочется болеть.'],[
+  dmOption('Любовная линия','Чувства в центре истории',dmGenre('романт','мелодрам')),
+  dmOption('Дружба и команда','Друзья, коллеги, союзники',dmGenreText('друж','команд','спорт','семейн')),
+  dmOption('Семья и близкие','Непростые связи поколений',dmGenre('семейн','драм')),
+  dmOption('Любовь необязательна','Сюжет важнее романа',dmGenre('детектив','триллер','криминал','боевик'))]),
+ dmGroup('stakes','Ставки',3,'key',[
+  'Вокруг какого конфликта должен строиться сюжет?','Какой поворот истории сильнее всего зацепит?','Какое испытание героя заставит досмотреть серию?','Что интереснее всего в сюжете: мечта, риск или тайна?'],[
+  dmOption('Личная мечта','Учёба, карьера, спорт',dmGenreText('спорт','молодёж','музык','карьер','мечт')),
+  dmOption('Большая тайна','Преступление или загадка',dmGenre('детектив','мистик','криминал','триллер')),
+  dmOption('Чувства и выбор','Отношения и жизненные решения',dmGenre('романт','драм','мелодрам')),
+  dmOption('Невероятное событие','Фантастика или приключение',dmGenre('фэнтез','фантаст','приключен'))]),
+ dmGroup('hero','Герои',3,'person',[
+  'За каким главным героем хочется наблюдать?','В чьей истории ты бы провёл вечер?','Какая профессия или роль героя интереснее?','Какой персонаж легче всего удержит твоё внимание?'],[
+  dmOption('Тот, кто строит новую жизнь','Повседневность, молодость',dmGenreText('молодёж','повседнев','школ','студент')),
+  dmOption('Специалист своего дела','Врачи, юристы, спортсмены',dmGenreText('медицин','спорт','врач','адвокат','юрист')),
+  dmOption('Тот, кто раскрывает тайны','Следователь, детектив',dmGenre('детектив','криминал')),
+  dmOption('Герой из другого мира','Магия, история, приключения',dmGenre('фэнтез','истор','фантаст'))]),
+ dmGroup('emotion','Эмоциональная глубина',4,'moon',[
+  'Какую эмоциональную нагрузку ты готов принять?','Много ли драматизма хочется сегодня?','Какие эмоции точно не испортят вечер?','Представь финал серии: что допустимо почувствовать?'],[
+  dmOption('Только лёгкость','Комедия и тёплая повседневность',dmGenre('комед','повседнев')),
+  dmOption('Немного грусти','Мелодрама и романтика',dmGenre('мелодрам','романт')),
+  dmOption('Сильные чувства','Драма, переживания, семья',dmGenre('драм','семейн')),
+  dmOption('Максимум напряжения','Мистика, триллер и детектив',dmGenre('триллер','ужас','детектив','мистик'))]),
+ dmGroup('country','Страна',5,'compass',[
+  'В какую страну отправляемся сегодня?','Чья киноиндустрия ближе твоему настроению?','Какой язык и культурный мир хочется услышать?','Где должен разворачиваться сегодняшний киновечер?'],[
+  dmOption('Южная Корея','K-drama',dmCountry('корея')),
+  dmOption('Китай и Тайвань','C-drama и тайваньские сериалы',dmCountry('китай','тайван')),
+  dmOption('Япония','J-drama',dmCountry('япони')),
+  dmOption('Таиланд и другие страны','Лакорны и другие азиатские истории',dmCountry('таиланд','филиппин','вьетнам','индоне','малайз','сингапур'))]),
+ dmGroup('length','Длительность',4,'clock',[
+  'Сколько серий хочется до финала?','Сколько времени ты готов уделить новой истории?','Ищешь короткий марафон или долгую компанию?','Какой объём сериала лучше впишется в твои планы?'],[
+  dmOption('До 8 серий','Короткая история',dmCount(1,8)),
+  dmOption('9–16 серий','Классический сезон',dmCount(9,16)),
+  dmOption('17–30 серий','Больше времени с героями',dmCount(17,30)),
+  dmOption('Больше 30 серий','Долгий сериал',dmCount(31,9999))]),
+ dmGroup('era','Эпоха выпуска',3,'calendar',[
+  'Дорама какого времени выпуска тебе интересна?','Откроем недавнюю премьеру или проверенную классику?','В какой период кино хочется заглянуть?','Какой год выпуска привлёк бы тебя в каталоге?'],[
+  dmOption('Совсем свежая','2024 и новее',dmYear(2024,2100)),
+  dmOption('Недавние хиты','2019–2023',dmYear(2019,2023)),
+  dmOption('Проверенные временем','2010–2018',dmYear(2010,2018)),
+  dmOption('Настоящая классика','До 2010 года',dmYear(1900,2009))]),
+ dmGroup('theme','Тема истории',3,'book',[
+  'О чём должен быть сюжет, помимо основного жанра?','Какая тема сегодня отзывается больше остальных?','Какой мир повседневных занятий покажется интересным?','Выбери тему, о которой хотелось бы узнать через дораму.'],[
+  dmOption('Школа и молодость','Учёба, взросление',dmGenreText('молодёж','школ','студент','университет')),
+  dmOption('Работа и мечта','Карьера, профессия, творчество',dmGenreText('офис','карьер','музык','медицин','спорт')),
+  dmOption('Дом и близкие','Семейные и бытовые истории',dmGenre('семейн','повседнев')),
+  dmOption('Власть и история','Политика, прошлое и большие события',dmGenreText('истор','политик','дворец','королев','воен'))]),
+ dmGroup('mystery','Необычность сюжета',3,'spark',[
+  'Насколько необычным должен быть мир истории?','Что бы ты добавил в сценарий одним движением?','Какой элемент отличит эту дораму от вчерашней?','Что удивит тебя сильнее всего?'],[
+  dmOption('Реальная жизнь','Без мистики, истории людей',dmGenre('повседнев','семейн','романт','медицин')),
+  dmOption('Магия и легенды','Сверхъестественное и фэнтези',dmGenre('фэнтез','мистик')),
+  dmOption('Технологии и фантастика','Фантастические события',dmGenre('фантаст')),
+  dmOption('Тайны и криминал','Интеллектуальное расследование',dmGenre('детектив','криминал','триллер'))]),
+ dmGroup('novel','Открытия',4,'diamond',[
+  'Хочется открыть новую историю или вернуться к знакомой?','Как использовать твою историю просмотров?','Каких дорам в личной подборке должно быть больше?','Дай Дорамометру подсказку о том, что ты уже смотрел.'],[
+  dmOption('Только незнакомые','Без отмеченных просмотров',dmNovel),
+  dmOption('Из избранного','То, что уже понравилось',dmLoved),
+  dmOption('Продолжить начатое','Найти сериал в процессе',dmStarted),
+  dmOption('Пересмотреть любимое','Уже завершённые истории',dmFinished)]),
+ dmGroup('watch','На сегодня',3,'ticket',[
+  'Что важно при выборе именно сегодня?','Что должно быть удобно в следующем просмотре?','Какой результат хочется получить от Дорамометра?','Что в первую очередь покажем в финальной подборке?'],[
+  dmOption('Серии уже в каталоге','Указанные доступные видео',d=>Array.isArray(d.videos)&&d.videos.length>0?1:0),
+  dmOption('Есть описание сюжета','Можно заранее понять историю',d=>d.plotAvailable!==false&&String(d.plot||'').trim().length>20?1:0),
+  dmOption('Мини-сериал','Меньше времени на просмотр',dmCount(1,10)),
+  dmOption('Новинки каталога','Более свежие дорамы',dmYear(2023,2100))])
+];
+function dmShuffle(items,random=Math.random){
+ const a=[...items];for(let i=a.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a;
+}
+function makeDorometerSession(previous=[],random=Math.random){
+ const seen=new Set(previous);
+ const questions=dorometerBank.map(g=>{
+  const variants=g.prompts.map((prompt,i)=>({id:g.id+'-'+i,prompt,variant:i}));
+  const prior=variants.find(x=>seen.has(x.id));
+  const fresh=variants.filter(x=>!seen.has(x.id)&&(!prior||dmPhotoVariant(g.id,x.variant)!==dmPhotoVariant(g.id,prior.variant)));
+  const q=(fresh.length?fresh:variants)[Math.floor(random()*(fresh.length||variants.length))];
+  return {...g,...q,options:dmShuffle(g.options,random)};
+ });
+ return [questions[0],...dmShuffle(questions.slice(1),random)];
+}
+function rankDorometer(source,questions,answers,context={},random=Math.random){
+ const used=questions.map((q,i)=>({q,o:q.options[answers[i]]})).filter(x=>x.o);
+ const max=used.reduce((s,x)=>s+x.q.weight,0);
+ const unique=[...new Map(source.filter(d=>d&&!d.hidden&&Number(d.id)>0).map(d=>[d.id,d])).values()];
+ const scores=dmShuffle(unique,random).map((d,i)=>{
+  let value=0;const matches=[];
+  for(const {q,o} of used){let match=0;try{match=Number(o.test(d,context))||0}catch{}
+   if(match>0){value+=q.weight*Math.min(1,match);matches.push({label:o.label,tag:q.tag,weight:q.weight})}}
+  return {d,score:max?value/max:0,matches:matches.sort((a,b)=>b.weight-a.weight),tie:i};
+ });
+ scores.sort((a,b)=>b.score-a.score||a.tie-b.tie);
+ return scores.slice(0,6);
+}
+// Approved original photorealistic cutouts. Four prompt variants per
+// dimension share three images, so all 60 questions are illustrated.
+function dmPhotoVariant(group,variant){return variant<3?variant:(group.length+1)%3}
+function dmPhotoPath(group,variant=0){
+ const file='dm-'+group+'-'+(dmPhotoVariant(group,variant)+1)+'.webp';
+ return typeof fileEdition!=='undefined'&&fileEdition&&typeof offlineAssets!=='undefined'?offlineAssets[file]:'assets/'+file;
+}
+function dorometerIllustration(group,variant=0){
+ return '<img class="dmArt dmPhoto" src="'+esc(dmPhotoPath(group,variant))+'" alt="" aria-hidden="true" loading="eager" decoding="async" />';
+}
+function dorometerArtUrl(){return dmPhotoPath('love',0)}
+function dorometerQuestionMarkup(questions,n,answers){
+ const q=questions[n],letters=['01','02','03','04'];
+ return '<section class="dmShell"><div class="dmTop"><span class="dmEyebrow">✦ &nbsp; ДОРАМОМЕТР 2.0</span><span class="dmNumber">'+String(n+1).padStart(2,'0')+' / '+questions.length+'</span></div>'+
+ '<div class="dmProgress" role="progressbar" aria-label="Прогресс" aria-valuenow="'+n+'" aria-valuemax="'+questions.length+'">'+questions.map((_,i)=>'<i class="'+(i<n?'done':i===n?'current':'')+'"></i>').join('')+'</div>'+
+ '<div class="dmQuestion"><div class="dmIllustration">'+dorometerIllustration(q.id.split("-")[0],q.variant)+'</div><div><span class="dmTopic">'+esc(q.tag)+'</span><h2 id="modal-title" tabindex="-1">'+esc(q.prompt)+'</h2><p>Выбери то, что ближе именно сейчас.</p></div></div>'+
+ '<div class="dmAnswers">'+q.options.map((o,i)=>'<button class="dmAnswer" data-dm-answer="'+i+'"><span class="dmLetter">'+letters[i]+'</span><span><b>'+esc(o.label)+'</b><small>'+esc(o.detail)+'</small></span><span class="dmChevron">›</span></button>').join('')+'</div>'+
+ '<div class="dmFooter"><button class="link" data-dm-back '+(n?'':'disabled')+'>‹ Назад</button><button class="link" data-dm-skip>Пропустить ›</button></div></section>';
+}
+function dorometerResultsMarkup(rows,answered,total){
+ const intro=answered?'Подборка по твоим ответам и данным каталога.':'Случайная подборка из доступного каталога. Пройди вопросы, чтобы уточнить рекомендации.';
+ return '<section class="dmShell dmResults"><span class="dmEyebrow">✦ &nbsp; ТВОЙ КИНОВЕЧЕР</span><div class="dmQuestion"><div class="dmIllustration">'+dorometerIllustration('watch',2)+'</div><div><h2 id="modal-title" tabindex="-1">Твои дорамы на сегодня</h2><p>'+intro+' '+answered+' из '+total+' ответов.</p></div></div>'+
+ (rows.length?'<div class="dmPicks">'+rows.map((r,i)=>{
+  const facts=[r.d.country,r.d.year,r.d.count?r.d.count+' сер.':'',r.d.genre].filter(Boolean).join(' · ');
+  const reasons=r.matches.slice(0,3).map(x=>esc(x.label)).join(' · ');
+  return '<button class="dmPick" data-dm-open="'+i+'"><img src="'+esc(art(r.d))+'" data-poster-id="'+r.d.id+'" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span><small>ПОДБОРКА '+(i+1)+'</small><b>'+esc(r.d.title)+'</b><span>'+esc(facts)+'</span><em>'+(reasons||'Случайная рекомендация без точного совпадения')+'</em></span><span class="dmChevron">›</span></button>';
+ }).join('')+'</div>':'<p class="hint">Каталог пока недоступен. Попробуй позже.</p>')+
+ '<div class="dmFooter"><button class="secondary" data-quiz>✦ Новый набор вопросов</button><button class="link" data-close>Закрыть</button></div></section>';
+}
+
+</script>
+<script>
+'use strict';
 const cards=[
- ['winter','Новогодний','дорамометр','Узнай, какая дорама тебе подходит','Пройти тест','data-quiz'],
+ [typeof dorometerArtUrl==='function'?dorometerArtUrl():'assets/feature-1.webp','Дорамометр 2.0','','15 вопросов · новый набор каждый раз','Начать подбор','data-quiz'],
  ['holiday-2','На связи','Вики','Подберу дораму под настроение','Спросить Вики','data-viki'],
  ['holiday-0','Подарок','под ёлкой','Каждый день новая дорама и пожелание','Открыть подарок','data-present'],
  ['holiday-1','Миры','фэнтези','Магия и любовь за стенами дворца','К подборке','data-nav="magic"']
@@ -11700,8 +11921,8 @@ function holidayHome(){
  </aside>`:'';
  return greeting+`<section class="hero heroCinema" aria-roledescription="карусель" aria-label="Рекомендуем">
  ${cards.map(([img,line,accent,desc,action,attr,id],i)=>{
- const d=movie(id),blurb=d?.plotAvailable===false?'Описание сюжета пока отсутствует.':d?.plot||(id?'':'Вики выберет историю под твоё настроение. Ответь на четыре коротких вопроса.');
- return `<div class="slide ${d?'heroPoster':'heroLandscape'}" aria-hidden="${i!==current}" ${i!==current?'inert':''}>
+ const d=movie(id),blurb=d?.plotAvailable===false?'Описание сюжета пока отсутствует.':d?.plot||(id?'':'Вики выберет историю под твоё настроение. Ответь на 15 вопросов из большого меняющегося набора.');
+ return `<div class="slide ${d?'heroPoster':'heroLandscape'} ${attr==='data-quiz'?'dorometerHero':''}" aria-hidden="${i!==current}" ${i!==current?'inert':''}>
  <img class="keyArt" alt="" decoding="async" referrerpolicy="no-referrer" ${d?'data-poster-id="'+d.id+'"':''} fetchpriority="${i===current?'high':'low'}" ${i===current?'src':'data-hero-src'}="${esc(img)}">
  <div class="slideCopy">
  <small class="tag">${icon('glint')}${d?(festival()?'Зимний выбор':'В центре внимания'):'Выбор Вики'}</small>
@@ -11906,7 +12127,7 @@ function reply(text){
  if(/подар/.test(q))return {line:'Под ёлкой каждый день новая дорама с пожеланием. Открываем?',action:['present','Открыть подарок']};
  if(/^(новинки|чтодобавили|100новых|новыедорамы)$/.test(q))return {line:'Собрала все сто новых дорам в одном месте. Выбирай страну и жанр в фильтрах.',action:['new100','Посмотреть все 100']};
  if(/подборк/.test(q))return {line:'Я собрала истории по настроению. Моя любимая подборка — «Первый снег».',action:['collections','Все подборки']};
- if(/тест|дорамометр/.test(q))return {line:'Ответь на четыре вопроса, и дорамометр подберёт варианты на вечер.',action:['quiz','Пройти тест']};
+ if(/тест|дорамометр/.test(q))return {line:'Ответь на 15 разных вопросов, и Дорамометр подберёт дорамы на вечер.',action:['quiz','Пройти тест']};
  if(!/^(еще|ещеварианты|дальше|другие|другойвариант)$/.test(q)){
   matches=recommend(text).filter(d=>!d.hidden);pointer=0;
  }
@@ -12299,7 +12520,7 @@ function movieDetailMarkup(d,result=false){
  ${teaser?'<p class="detailTeaser" aria-hidden="true">'+esc(teaser)+'</p>':''}</div></div>
  <div class="detailActions"><div class="detailPrimary"><button class="primary" data-film-jump="filmEpisodes">${icon('play')}${progress(d).state===1?'Продолжить просмотр':'Серии и перевод'}</button>${statusPicker()}</div>
  <div class="bar movieTools"><button class="secondary" data-list-add="${d.id}">＋ В подборку</button><button class="secondary" data-like="${d.id}"></button><button class="circle" aria-label="Поделиться" data-share="${d.id}">${icon('share')}</button>${editor?'<button class="link" data-edit="'+d.id+'">Изменить</button>':''}</div></div>
- ${result?'<p>'+esc(d.why)+'</p><div class="links"><button class="link" data-quiz>Пройти заново</button><button class="link" data-next>Ещё вариант ›</button></div>':''}
+ ${result?'<p>'+esc(typeof dorometerReason==='function'?dorometerReason(d.id):d.why)+'</p><div class="links"><button class="link" data-dm-results>‹ К подборке</button><button class="link" data-quiz>Новый тест</button><button class="link" data-next>Ещё вариант ›</button></div>':''}
  ${typeof trackingCard==='function'?trackingCard(d):''}
  <div role="navigation" class="detailJump" aria-label="Разделы дорамы">${[['filmStory','Сюжет'],['filmEpisodes','Серии'],['filmCast','Актёры'],['filmRelated','Похожие'],['filmTalk','Комментарии']].map(([id,label])=>`<button data-film-jump="${id}">${label}</button>`).join('')}</div>
  <section class="detailSection detailStory" id="filmStory" tabindex="-1">${plotView(d)}
@@ -12904,7 +13125,7 @@ function profileOverview(){
  <section class="dashPanel dashNextReward">${sectionHead('Ближайшая награда','')}
  ${next?`<div class="dashRewardPreview">${framePreview(nextReward)}<div><b>${next.name}</b><small>${next.task}</small>${frameStatus(nextReward,true)}</div></div><button class="link" data-try-frame="${nextReward}">Посмотреть задание ›</button>`:'<p>Все четыре коллекционные рамки получены!</p>'}
  <button class="link" data-nav="profile-rewards">Все награды ›</button></section></aside>
- </div><section class="dashPanel">${sectionHead('Твой киномир','Персональные инструменты и активности')}<div class="dashShortcuts">${profileCard('Дорамный паспорт','Карта просмотренных стран','data-map','layers')}${profileCard('Мой год в дорамах','Персональная статистика','data-year','star')}${profileCard('Дорамометр','Найди историю на вечер','data-quiz','glint')}${profileCard('Календарь','Премьеры и новые серии','data-calendar','sets')}${profileCard('Уведомления','Отслеживаемые дорамы и новые серии','data-track-inbox','bell')}${profileCard('Для двоих','Совпадение вкусов','data-match','heart')}${profileCard('Колесо судьбы','Случайная дорама','data-fate','glint')}${profileCard('Кто ты в дораме?','Тест на персонажа','data-character','user')}${personalMode()?'':profileCard('Сообщество','Обсуждения и подборки зрителей','data-community','user')}</div></section>`;
+ </div><section class="dashPanel">${sectionHead('Твой киномир','Персональные инструменты и активности')}<div class="dashShortcuts">${profileCard('Дорамный паспорт','Карта просмотренных стран','data-map','layers')}${profileCard('Мой год в дорамах','Персональная статистика','data-year','star')}${profileCard('Дорамометр 2.0','15 вопросов · новый набор','data-quiz','glint')}${profileCard('Календарь','Премьеры и новые серии','data-calendar','sets')}${profileCard('Уведомления','Отслеживаемые дорамы и новые серии','data-track-inbox','bell')}${profileCard('Для двоих','Совпадение вкусов','data-match','heart')}${profileCard('Колесо судьбы','Случайная дорама','data-fate','glint')}${profileCard('Кто ты в дораме?','Тест на персонажа','data-character','user')}${personalMode()?'':profileCard('Сообщество','Обсуждения и подборки зрителей','data-community','user')}</div></section>`;
 }
 function profileLibrary(){
  const counts=[1,2,3,4].map(state=>visible().filter(d=>progress(d).state===state).length);
@@ -15695,6 +15916,7 @@ const key=newVKProfileScope?'wiki_dorama_online_likes_v1':'wiki_dorama_likes_v1'
 const guestKey=key+(vk?'_vk_guest':'_browser');
 let localKey=guestKey;
 let page='home', answers=[], picks=[], resultIndex=0, timer;
+let dmQuestions=[],dmLast=[],dmRows=[];
 function message(s){
  clearTimeout(timer);
  (modal.open?modal:document.body).append(toast);
@@ -15762,18 +15984,28 @@ function show(content){stopVideo();clearPreview();
  if(!modal.open)modal.showModal();
  modal.scrollTop=0;$('#modal-title').focus({preventScroll:true});
 }
+function startDorometer(){
+ let previous=dmLast;
+ try{previous=JSON.parse(localStorage.getItem('wiki_dorama_dm_last_v2')||'[]')}catch{}
+ if(!Array.isArray(previous))previous=[];
+ dmQuestions=makeDorometerSession(previous);
+ dmLast=dmQuestions.map(q=>q.id);
+ try{localStorage.setItem('wiki_dorama_dm_last_v2',JSON.stringify(dmLast))}catch{}
+ answers=[];dmRows=[];picks=[];resultIndex=0;question();
+}
+function showDorometerResults(){show(dorometerResultsMarkup(dmRows,answers.filter(a=>a>=0).length,dmQuestions.length))}
+function dorometerReason(id){
+ const row=dmRows.find(r=>r.d.id===id);
+ return row?.matches.length?'Совпадения с твоими ответами: '+row.matches.slice(0,4).map(x=>x.label).join(' · '):'Рекомендация из каталога.';
+}
 function question(){
+ if(!dmQuestions.length)return startDorometer();
  const n=answers.length;
- if(n===quiz.length){earn("quiz");picks=rankDramas(answers).filter(available).slice(0,3);resultIndex=0;details(picks[0],true);return}
- const [title,...options]=festival()?quiz[n]:[
- ['Чего хочется сегодня?','Романтики','Смеха','Волшебства','Интриги'],
- ['Куда отправимся?','На прогулку','В гости','В другой мир','В большой город'],
- ['Что выберешь?','Любовное письмо','Билет на вечеринку','Ключ от тайной двери','Старую фотографию'],quiz[3]][n];
- show(`<div class="step">${icon('snow')}Вопрос ${n+1} из ${quiz.length}</div>
- <div class="progress">${quiz.map((_,i)=>'<i class="'+(i<=n?'done':'')+'"></i>').join('')}</div>
- <h2 tabindex="-1" id="modal-title">${title}</h2>
- <div>${options.map((o,i)=>'<button class="answer" data-answer="'+i+'">'+o+'</button>').join('')}</div>
- ${n?'<button class="link back" data-back>Назад</button>':''}`);
+ if(n===dmQuestions.length){
+  earn('quiz');dmRows=rankDorometer(dramas,dmQuestions,answers,{history:me.history,saved});
+  picks=dmRows.map(row=>row.d);resultIndex=0;showDorometerResults();return;
+ }
+ show(dorometerQuestionMarkup(dmQuestions,n,answers));
 }
 function details(d,result=false){if(available(d))openMovie(d,result);else message("Дорама недоступна")}
 async function share(d){
@@ -15797,10 +16029,13 @@ document.addEventListener('click',e=>{
   details(dramas[a.open-1]);
   if('fromChat' in a)modal.insertAdjacentHTML('beforeend','<button class="link chatBack" data-viki>'+icon('prev')+'Вернуться к Вики</button>');
  }
- else if('quiz' in a){answers=[];question()}
- else if('answer' in a){answers.push(+a.answer);question()}
- else if('back' in a){answers.pop();question()}
- else if('next' in a){resultIndex=(resultIndex+1)%picks.length;details(picks[resultIndex],true)}
+ else if('quiz' in a){startDorometer()}
+ else if('dmAnswer' in a&&dmQuestions[answers.length]?.options[+a.dmAnswer]){answers.push(+a.dmAnswer);question()}
+ else if('dmSkip' in a&&answers.length<dmQuestions.length){answers.push(-1);question()}
+ else if('dmBack' in a&&answers.length){answers.pop();question()}
+ else if('dmOpen' in a&&picks[+a.dmOpen]){resultIndex=+a.dmOpen;details(picks[resultIndex],true)}
+ else if('dmResults' in a){showDorometerResults()}
+ else if('next' in a&&picks.length){resultIndex=(resultIndex+1)%picks.length;details(picks[resultIndex],true)}
  else if('close' in a)modal.close();
  else if(a.share)share(dramas[a.share-1]);
 });

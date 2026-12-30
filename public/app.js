@@ -35,6 +35,7 @@ const key=newVKProfileScope?'wiki_dorama_online_likes_v1':'wiki_dorama_likes_v1'
 const guestKey=key+(vk?'_vk_guest':'_browser');
 let localKey=guestKey;
 let page='home', answers=[], picks=[], resultIndex=0, timer;
+let dmQuestions=[],dmLast=[],dmRows=[];
 function message(s){
  clearTimeout(timer);
  (modal.open?modal:document.body).append(toast);
@@ -102,18 +103,28 @@ function show(content){stopVideo();clearPreview();
  if(!modal.open)modal.showModal();
  modal.scrollTop=0;$('#modal-title').focus({preventScroll:true});
 }
+function startDorometer(){
+ let previous=dmLast;
+ try{previous=JSON.parse(localStorage.getItem('wiki_dorama_dm_last_v2')||'[]')}catch{}
+ if(!Array.isArray(previous))previous=[];
+ dmQuestions=makeDorometerSession(previous);
+ dmLast=dmQuestions.map(q=>q.id);
+ try{localStorage.setItem('wiki_dorama_dm_last_v2',JSON.stringify(dmLast))}catch{}
+ answers=[];dmRows=[];picks=[];resultIndex=0;question();
+}
+function showDorometerResults(){show(dorometerResultsMarkup(dmRows,answers.filter(a=>a>=0).length,dmQuestions.length))}
+function dorometerReason(id){
+ const row=dmRows.find(r=>r.d.id===id);
+ return row?.matches.length?'Совпадения с твоими ответами: '+row.matches.slice(0,4).map(x=>x.label).join(' · '):'Рекомендация из каталога.';
+}
 function question(){
+ if(!dmQuestions.length)return startDorometer();
  const n=answers.length;
- if(n===quiz.length){earn("quiz");picks=rankDramas(answers).filter(available).slice(0,3);resultIndex=0;details(picks[0],true);return}
- const [title,...options]=festival()?quiz[n]:[
- ['Чего хочется сегодня?','Романтики','Смеха','Волшебства','Интриги'],
- ['Куда отправимся?','На прогулку','В гости','В другой мир','В большой город'],
- ['Что выберешь?','Любовное письмо','Билет на вечеринку','Ключ от тайной двери','Старую фотографию'],quiz[3]][n];
- show(`<div class="step">${icon('snow')}Вопрос ${n+1} из ${quiz.length}</div>
- <div class="progress">${quiz.map((_,i)=>'<i class="'+(i<=n?'done':'')+'"></i>').join('')}</div>
- <h2 tabindex="-1" id="modal-title">${title}</h2>
- <div>${options.map((o,i)=>'<button class="answer" data-answer="'+i+'">'+o+'</button>').join('')}</div>
- ${n?'<button class="link back" data-back>Назад</button>':''}`);
+ if(n===dmQuestions.length){
+  earn('quiz');dmRows=rankDorometer(dramas,dmQuestions,answers,{history:me.history,saved});
+  picks=dmRows.map(row=>row.d);resultIndex=0;showDorometerResults();return;
+ }
+ show(dorometerQuestionMarkup(dmQuestions,n,answers));
 }
 function details(d,result=false){if(available(d))openMovie(d,result);else message("Дорама недоступна")}
 async function share(d){
@@ -137,10 +148,13 @@ document.addEventListener('click',e=>{
   details(dramas[a.open-1]);
   if('fromChat' in a)modal.insertAdjacentHTML('beforeend','<button class="link chatBack" data-viki>'+icon('prev')+'Вернуться к Вики</button>');
  }
- else if('quiz' in a){answers=[];question()}
- else if('answer' in a){answers.push(+a.answer);question()}
- else if('back' in a){answers.pop();question()}
- else if('next' in a){resultIndex=(resultIndex+1)%picks.length;details(picks[resultIndex],true)}
+ else if('quiz' in a){startDorometer()}
+ else if('dmAnswer' in a&&dmQuestions[answers.length]?.options[+a.dmAnswer]){answers.push(+a.dmAnswer);question()}
+ else if('dmSkip' in a&&answers.length<dmQuestions.length){answers.push(-1);question()}
+ else if('dmBack' in a&&answers.length){answers.pop();question()}
+ else if('dmOpen' in a&&picks[+a.dmOpen]){resultIndex=+a.dmOpen;details(picks[resultIndex],true)}
+ else if('dmResults' in a){showDorometerResults()}
+ else if('next' in a&&picks.length){resultIndex=(resultIndex+1)%picks.length;details(picks[resultIndex],true)}
  else if('close' in a)modal.close();
  else if(a.share)share(dramas[a.share-1]);
 });

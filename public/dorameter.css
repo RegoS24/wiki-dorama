@@ -1,0 +1,51 @@
+/* Dorameter: editorial cinema styling with transparent vector art. */
+.dmShell{display:grid;gap:18px;padding:8px 0 2px;color:var(--ink);max-width:760px;margin:auto}
+.dmTop{display:flex;align-items:center;justify-content:space-between;margin-right:44px;gap:16px}
+.dmEyebrow,.dmTopic,.dmNumber{font-size:11px;font-weight:800;letter-spacing:.13em;color:var(--accent-ink);text-transform:uppercase}
+.dmNumber{font-variant-numeric:tabular-nums;color:var(--muted)}
+.dmProgress{display:flex;gap:4px;align-items:center}
+.dmProgress i{height:5px;border-radius:4px;background:var(--stroke);flex:1}
+.dmProgress i.done{background:var(--accent-bg)}
+.dmProgress i.current{background:#d1a96a;box-shadow:0 0 10px #d1a96a45}
+.dmQuestion{display:grid;grid-template-columns:clamp(90px,24%,160px) minmax(0,1fr);align-items:center;gap:clamp(14px,4vw,27px);min-height:145px;border:1px solid var(--stroke);padding:16px 21px;border-radius:25px;background:linear-gradient(125deg,var(--wash),var(--panel))}
+.dmQuestion h2{font-size:clamp(21px,4vw,31px);letter-spacing:-.03em;line-height:1.16;margin:9px 0 8px;text-wrap:balance}
+.dmQuestion p{font-size:13px;color:var(--muted);margin:0;line-height:1.55}
+.dmIllustration{height:auto;min-width:0;display:grid;place-items:center}
+.dmArt{width:100%;height:auto;max-height:162px;overflow:visible;filter:drop-shadow(0 10px 12px #05251c25)}
+.dmAnswers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.dmAnswer{display:grid;grid-template-columns:35px minmax(0,1fr) 12px;gap:11px;align-items:center;text-align:left;min-height:91px;padding:13px 15px;border-radius:19px;border:1px solid var(--control-border);background:var(--panel);color:var(--ink);transition:transform .18s,border-color .18s,background .18s}
+.dmAnswer b,.dmPick b{display:block;font-size:15px;line-height:1.35;overflow-wrap:anywhere}
+.dmAnswer small,.dmPick span span{display:block;color:var(--muted);font-size:12px;line-height:1.35;margin-top:5px}
+.dmLetter{font-size:12px;font-weight:800;align-self:start;display:grid;place-items:center;width:34px;height:34px;border-radius:12px;background:var(--wash);color:var(--accent-ink);border:1px solid var(--stroke)}
+.dmChevron{font-size:25px;color:var(--muted);align-self:center}
+.dmAnswer:hover,.dmPick:hover{transform:translateY(-2px);border-color:#d1a96a;background:var(--wash)}
+.dmAnswer:focus-visible,.dmPick:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+.dmFooter{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding:6px 0}
+.dmFooter button{min-height:44px}
+.dmFooter button:disabled{opacity:.35;cursor:default}
+.dmPicks{display:grid;gap:10px}
+.dmPick{min-height:126px;text-align:left;display:grid;grid-template-columns:70px minmax(0,1fr) 15px;gap:14px;align-items:center;padding:11px 15px;background:var(--panel);color:var(--ink);border:1px solid var(--control-border);border-radius:18px}
+.dmPick img{width:70px;aspect-ratio:2/3;object-fit:cover;border-radius:11px;background:var(--wash)}
+.dmPick small{font-size:10px;font-weight:800;color:var(--accent-ink);letter-spacing:.12em}
+.dmPick b{font-size:17px;margin-top:4px}
+.dmPick em{display:block;font-size:11px;line-height:1.44;color:var(--accent-ink);font-weight:650;font-style:normal;margin-top:7px}
+html[data-theme] .hero.heroCinema .slide.dorometerHero{background:radial-gradient(ellipse at 75% 40%,#216b57,#0c493e 45%,#092e28 85%)}
+html[data-theme] .hero.heroCinema .slide.dorometerHero:before{background:linear-gradient(90deg,#081f1cbb,transparent 65%)}
+html[data-theme] .hero.heroCinema .slide.dorometerHero:after{background:none;filter:none}
+html[data-theme] .hero.heroCinema .slide.dorometerHero .keyArt{position:relative;inset:auto;grid-column:2;grid-row:1;z-index:0;display:block;width:clamp(140px,34vw,420px);height:auto;max-height:350px;object-fit:contain;filter:drop-shadow(0 20px 30px #041e18aa);border:0;border-radius:0;box-shadow:none;background:none;justify-self:center}
+@media(max-width:600px){
+ .dmShell{gap:14px}
+ .dmQuestion{grid-template-columns:92px minmax(0,1fr);padding:12px 14px;gap:12px;min-height:120px;border-radius:20px}
+ .dmQuestion h2{font-size:21px}
+ .dmQuestion p{font-size:12px}
+ .dmAnswers{grid-template-columns:1fr;gap:8px}
+ .dmAnswer{min-height:70px;padding:11px 13px;border-radius:15px}
+ .dmPick{min-height:110px;grid-template-columns:57px minmax(0,1fr) 12px;gap:10px;padding:9px 12px}
+ .dmPick img{width:57px}
+ html[data-theme] .hero.heroCinema .slide.dorometerHero .keyArt{width:clamp(90px,31vw,170px);max-height:175px;align-self:center}
+}
+@media(max-width:350px){.dmQuestion{grid-template-columns:64px minmax(0,1fr);gap:10px}.dmQuestion h2{font-size:19px}.dmAnswer b{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.dmAnswer,.dmPick{transition:none}.dmAnswer:hover,.dmPick:hover{transform:none}}
+.dmIllustration .dmPhoto{width:100%;height:auto;max-height:168px;object-fit:contain;filter:drop-shadow(0 8px 12px #06251d18);background:transparent}
+html[data-theme] .hero.heroCinema .slide.dorometerHero .keyArt{width:clamp(170px,37vw,435px);max-height:370px;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 14px 18px #041e18aa)}
+@media(max-width:600px){html[data-theme] .hero.heroCinema .slide.dorometerHero .keyArt{width:clamp(110px,36vw,190px);max-height:180px}}

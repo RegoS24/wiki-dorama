@@ -364,7 +364,7 @@ function movieDetailMarkup(d,result=false){
  ${teaser?'<p class="detailTeaser" aria-hidden="true">'+esc(teaser)+'</p>':''}</div></div>
  <div class="detailActions"><div class="detailPrimary"><button class="primary" data-film-jump="filmEpisodes">${icon('play')}${progress(d).state===1?'Продолжить просмотр':'Серии и перевод'}</button>${statusPicker()}</div>
  <div class="bar movieTools"><button class="secondary" data-list-add="${d.id}">＋ В подборку</button><button class="secondary" data-like="${d.id}"></button><button class="circle" aria-label="Поделиться" data-share="${d.id}">${icon('share')}</button>${editor?'<button class="link" data-edit="'+d.id+'">Изменить</button>':''}</div></div>
- ${result?'<p>'+esc(d.why)+'</p><div class="links"><button class="link" data-quiz>Пройти заново</button><button class="link" data-next>Ещё вариант ›</button></div>':''}
+ ${result?'<p>'+esc(typeof dorometerReason==='function'?dorometerReason(d.id):d.why)+'</p><div class="links"><button class="link" data-dm-results>‹ К подборке</button><button class="link" data-quiz>Новый тест</button><button class="link" data-next>Ещё вариант ›</button></div>':''}
  ${typeof trackingCard==='function'?trackingCard(d):''}
  <div role="navigation" class="detailJump" aria-label="Разделы дорамы">${[['filmStory','Сюжет'],['filmEpisodes','Серии'],['filmCast','Актёры'],['filmRelated','Похожие'],['filmTalk','Комментарии']].map(([id,label])=>`<button data-film-jump="${id}">${label}</button>`).join('')}</div>
  <section class="detailSection detailStory" id="filmStory" tabindex="-1">${plotView(d)}

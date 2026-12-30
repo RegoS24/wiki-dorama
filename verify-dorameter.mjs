@@ -1,0 +1,41 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+import vm from 'node:vm';
+const src=fs.readFileSync('public/dorameter.js','utf8');
+const x=vm.runInNewContext(src+'\n;({dorometerBank,makeDorometerSession,rankDorometer,dmPhotoPath,dorometerQuestionMarkup,dorometerResultsMarkup})',{esc:v=>String(v),art:d=>'assets/posters/'+d.id+'.webp'});
+assert.equal(x.dorometerBank.length,15);
+assert.equal(x.dorometerBank.flatMap(q=>q.prompts).length,60);
+assert.equal(new Set(x.dorometerBank.flatMap(q=>q.prompts)).size,60);
+let previous=[];
+for(let n=0;n<40;n++){
+ const q=x.makeDorometerSession(previous);
+ assert.equal(q.length,15);assert.equal(new Set(q.map(v=>v.id)).size,15);
+ assert.ok(q.every(v=>!previous.includes(v.id)), 'consecutive sessions must not repeat questions');
+ assert.equal(new Set(q.map(v=>v.id.split('-')[0])).size,15);
+ for(let i=0;i<q.length;i++){
+  const item=q[i],photo=x.dmPhotoPath(item.id.split('-')[0],item.variant);
+  assert.ok(fs.existsSync('public/'+photo));assert.equal(item.options.length,4);
+  const old=previous.find(v=>v.startsWith(item.id.split('-')[0]+'-'));
+  if(old)assert.notEqual(x.dmPhotoPath(old.split('-')[0],+old.split('-')[1]),photo,'consecutive scenes should rotate');
+  const html=x.dorometerQuestionMarkup(q,i,[]);assert.ok(html.includes('data-dm-answer')&&html.includes('data-dm-skip')&&html.includes('data-dm-back')&&html.includes(photo)&&html.includes('modal-title'));
+ }
+ previous=q.map(v=>v.id);
+}
+const q=x.makeDorometerSession([],()=>0.1);
+const country=q.findIndex(v=>v.id.startsWith('country-'));
+const romance=q.findIndex(v=>v.id.startsWith('mood-'));
+const answers=Array(15).fill(-1);
+answers[country]=q[country].options.findIndex(o=>o.label==='Япония');
+answers[romance]=q[romance].options.findIndex(o=>o.label==='Тепло и бабочки');
+const data=[{id:1,title:'Japan Romance',country:'Япония',genre:'Романтика',year:2020,count:12},{id:2,title:'Korea Action',country:'Корея',genre:'Боевик'},{id:3,title:'Hidden',country:'Япония',genre:'Романтика',hidden:true},{id:4,title:'Japan Crime',country:'Япония',genre:'Детектив'}];
+const results=x.rankDorometer(data,q,answers,{},()=>0.1);
+assert.equal(results[0].d.id,1);assert.equal(results[0].score,1);
+assert.ok(results[0].matches.some(m=>m.label==='Япония'));
+assert.ok(!results.some(r=>r.d.hidden));assert.equal(x.rankDorometer([],q,answers).length,0);
+assert.ok(x.dorometerResultsMarkup(results,2,15).includes('Japan Romance'));
+assert.ok(x.dorometerResultsMarkup([],0,15).includes('Каталог пока недоступен'));
+assert.equal(x.rankDorometer(data,q,Array(15).fill(-1)).length,3);
+const files=fs.readdirSync('public/assets').filter(x=>/^dm-.*\.webp$/.test(x));
+assert.equal(files.length,45);
+for(const file of files){const b=fs.readFileSync('public/assets/'+file);assert.equal(b.toString('ascii',8,12),'WEBP');assert.ok(b.includes(Buffer.from('ALPH'))||b.includes(Buffer.from('VP8L')),file+' transparency');}
+console.log('OK: 60 question bank, 15 per session, no immediate repetitions of questions or photos, 45 real transparent cutouts, meaningful result ranking, skip/back, empty catalogue handling.');
