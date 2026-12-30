@@ -1815,6 +1815,89 @@ html[data-theme=light] .dmShell:before{background:radial-gradient(ellipse at 74%
 @media(max-width:350px){.dmQuestion h2{font-size:22px}.dmAnswer b{font-size:14px}}
 @media(prefers-reduced-motion:reduce){.dmAnswer,.dmPick,.dmProgress i{transition:none}.dmAnswer:hover,.dmPick:hover{transform:none}}
 
+/* The approved festive cinema-lounge edition. Only the quiz is affected;
+   body.no-event (the existing Dec 1–Jan 8/user-toggle gate) restores normal styling. */
+html[data-theme] body:not(.no-event) #modal:has(.dmShell){
+ --dm-festive-ink:#fff5e3;--dm-festive-muted:#d1c7b3;--dm-festive-gold:#f0c77e;
+ --dm-festive-line:#bb8e4a;--dm-festive-row:#e6d6a00b;--dm-festive-hover:#e6c57622;
+ --dm-festive-halo:#c9964b2b;
+ background:radial-gradient(ellipse at 79% 38%,#38412a 0%,#1b3026 27%,transparent 60%),linear-gradient(145deg,#10251f,#091b18 62%,#071513);
+ border:1px solid var(--dm-festive-line);box-shadow:0 28px 80px #00130ec4,inset 0 1px 0 #f6c97624;
+ color:var(--dm-festive-ink);padding:clamp(26px,3.8vw,42px);
+}
+html[data-theme=light] body:not(.no-event) #modal:has(.dmShell){
+ --dm-festive-ink:#14362a;--dm-festive-muted:#4f6255;--dm-festive-gold:#805014;
+ --dm-festive-line:#ac8547;--dm-festive-row:#7b65290b;--dm-festive-hover:#bb8a3c20;--dm-festive-halo:#dba85940;
+ background:radial-gradient(ellipse at 80% 34%,#f2dfb6 0%,#ebead6 30%,transparent 64%),linear-gradient(145deg,#fffdf5,#f3f2e8 65%,#e8eee1);
+ box-shadow:0 25px 70px #253c2e55,inset 0 1px 0 #fff;
+}
+html[data-theme] body:not(.no-event) #modal:has(.dmShell)::backdrop{
+ background:url(assets/winter-fir-photo.webp) left top/clamp(105px,19vw,300px) auto no-repeat,radial-gradient(ellipse at 70% 22%,#254b3480,transparent 58%),#03120de8;
+ backdrop-filter:blur(8px);
+}
+html[data-theme] body:not(.no-event) #modal:has(.dmShell)>.close{background:#112e23bb;border-color:#d6b46a66;color:#fff4db;z-index:4;box-shadow:none}
+html[data-theme=light] body:not(.no-event) #modal:has(.dmShell)>.close{background:#fffaf0cc;color:#214c37;border-color:#a47b4077}
+body:not(.no-event) .dmShell{--dm-accent:var(--dm-festive-gold);--ink:var(--dm-festive-ink);--muted:var(--dm-festive-muted);--focus:var(--dm-festive-gold);gap:13px;color:var(--ink)}
+body:not(.no-event) .dmShell:before{
+ inset:-8px -20px auto;height:clamp(320px,47vh,460px);
+ background:radial-gradient(ellipse at 76% 51%,var(--dm-festive-halo),transparent 59%),
+ radial-gradient(circle at 64% 12%,#f5e3c855 0 1px,transparent 2.5px),radial-gradient(circle at 93% 39%,#e9ebd855 0 1.3px,transparent 3px),radial-gradient(circle at 87% 14%,#fff5d755 0 1.2px,transparent 3px),radial-gradient(circle at 57% 63%,#e9ebd844 0 1.2px,transparent 2.5px),radial-gradient(circle at 97% 72%,#fff1d335 0 1px,transparent 2.5px),radial-gradient(circle at 74% 84%,#fff0cf44 0 1px,transparent 2.5px);
+}
+body:not(.no-event) .dmShell:after{content:"";position:absolute;top:-42px;right:-42px;width:clamp(155px,26vw,310px);height:105px;background:var(--winter-fir) left top/100% auto no-repeat;transform:scaleX(-1);opacity:.84;z-index:-1;pointer-events:none;filter:drop-shadow(0 6px 12px #0005)}
+body:not(.no-event) .dmTop{gap:7px}
+body:not(.no-event) .dmTitle,body:not(.no-event) .dmQuestion h2{font-family:Georgia,'Times New Roman',serif;font-weight:600;letter-spacing:-.025em;color:var(--ink);text-shadow:0 2px 18px var(--dm-festive-halo)}
+body:not(.no-event) .dmTitle{font-size:clamp(34px,4.65vw,52px);line-height:1.04}
+body:not(.no-event) .dmEyebrow,body:not(.no-event) .dmTopic,body:not(.no-event) .dmChoose{color:var(--dm-accent);font-size:12px;letter-spacing:.11em}
+body:not(.no-event) .dmStatus{font-size:14px;color:var(--ink);font-weight:600}
+body:not(.no-event) .dmProgress{background:color-mix(in srgb,var(--ink) 18%,transparent)}
+body:not(.no-event) .dmProgress i{background:linear-gradient(90deg,#ba8648,#f5d894,#f7e1b4);box-shadow:0 0 12px #e3b76480}
+body:not(.no-event) .dmQuestion{min-height:clamp(280px,35vh,355px);grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:clamp(12px,2.4vw,27px)}
+body:not(.no-event) .dmQuestion h2{font-size:clamp(29px,3.5vw,43px);line-height:1.12;margin-bottom:12px;overflow-wrap:normal;word-break:normal;text-wrap:pretty}
+body:not(.no-event) .dmQuestion p{font-size:clamp(15px,1.8vw,19px);color:var(--ink);line-height:1.46}
+.dmHint{display:none}
+body:not(.no-event) .dmHint{display:block;color:var(--muted);font-size:14px;margin-top:8px;line-height:1.45}
+body:not(.no-event) .dmIllustration{position:relative;isolation:isolate;align-items:flex-end}
+body:not(.no-event) .dmIllustration:before{content:"";position:absolute;inset:0 -16px 0 -12px;z-index:-1;pointer-events:none;
+ background:radial-gradient(ellipse at 49% 62%,#e0ad553d,transparent 62%),radial-gradient(circle at 13% 64%,#ffd978a6 0 4px,#f6bd6655 7px,transparent 15px),radial-gradient(circle at 25% 35%,#ffd28465 0 6px,transparent 16px),radial-gradient(circle at 81% 31%,#f5c46e86 0 5px,transparent 15px),radial-gradient(circle at 90% 60%,#ffe8a6a0 0 6px,transparent 15px),radial-gradient(circle at 8% 79%,#f4b65d69 0 3px,transparent 11px),radial-gradient(circle at 70% 80%,#fff4c34d 0 4px,transparent 12px);filter:blur(2px);opacity:.83;
+}
+body:not(.no-event) .dmIllustration .dmPhoto{max-height:clamp(270px,37vh,365px);filter:drop-shadow(0 10px 24px #020d08aa) drop-shadow(0 0 9px #f8c56d22);object-position:center bottom;align-self:flex-end}
+body:not(.no-event) .dmAnswers{gap:6px 14px}
+body:not(.no-event) .dmAnswer{border-radius:8px;background:linear-gradient(90deg,var(--dm-festive-row),transparent 95%);min-height:72px;color:var(--ink);border:0;box-shadow:none}
+body:not(.no-event) .dmAnswer:hover,body:not(.no-event) .dmPick:hover{background:linear-gradient(90deg,var(--dm-festive-hover),transparent);transform:translateX(2px)}
+body:not(.no-event) .dmAnswer b,body:not(.no-event) .dmPick b{font-family:Georgia,'Times New Roman',serif;font-size:clamp(18px,1.8vw,22px);font-weight:600;line-height:1.25;color:var(--ink)}
+body:not(.no-event) .dmAnswer small,body:not(.no-event) .dmPick span span{font-size:13px;color:var(--muted)}
+body:not(.no-event) .dmLetter{font-size:13px;color:var(--dm-accent)}
+body:not(.no-event) .dmChevron{color:var(--dm-accent);font-size:24px}
+body:not(.no-event) .dmFooter button[data-dm-skip]{font-family:Georgia,'Times New Roman',serif;color:var(--dm-accent);font-size:20px;font-weight:600}
+body:not(.no-event) .dmFooter button[data-dm-back]{color:var(--muted)}
+body:not(.no-event) .dmNote{color:var(--muted)}
+body:not(.no-event) .dmResults .dmQuestion{min-height:180px}
+body:not(.no-event) .dmResults .dmIllustration .dmPhoto{max-height:230px}
+body:not(.no-event) .dmPick{background:linear-gradient(90deg,var(--dm-festive-row),transparent)}
+@media (max-width:900px) and (min-width:721px){body:not(.no-event) .dmQuestion h2{font-size:32px}}
+@media (max-width:720px){
+ html[data-theme] body:not(.no-event) #modal:has(.dmShell){padding:20px 16px;border-radius:20px}
+ body:not(.no-event) .dmShell{gap:10px}
+ body:not(.no-event) .dmShell:after{top:-20px;right:-16px;width:150px;height:68px;opacity:.72}
+ body:not(.no-event) .dmShell:before{inset:0 -15px auto;height:340px}
+ body:not(.no-event) .dmTitle{font-size:clamp(29px,8vw,40px)}
+ body:not(.no-event) .dmEyebrow,body:not(.no-event) .dmTopic,body:not(.no-event) .dmChoose{font-size:10px}
+ body:not(.no-event) .dmStatus{font-size:12px}
+ body:not(.no-event) .dmQuestion{min-height:0;gap:0;display:flex;flex-direction:column}
+ body:not(.no-event) .dmIllustration{height:clamp(190px,52vw,245px);order:0}
+ body:not(.no-event) .dmIllustration .dmPhoto{max-height:none;width:min(93%,330px);height:100%}
+ body:not(.no-event) .dmQuestion .dmText{padding:9px 0 10px;order:1;text-align:center}
+ body:not(.no-event) .dmQuestion h2{font-size:clamp(24px,6.4vw,33px);line-height:1.14;text-align:center;margin-bottom:7px}
+ body:not(.no-event) .dmQuestion p{font-size:15px;text-align:center}
+ body:not(.no-event) .dmHint{font-size:12px;margin-top:5px;text-align:center}
+ body:not(.no-event) .dmAnswers{gap:5px}
+ body:not(.no-event) .dmAnswer{min-height:63px;padding:8px 10px}
+ body:not(.no-event) .dmAnswer b{font-size:18px}
+ body:not(.no-event) .dmFooter button[data-dm-skip]{font-size:18px}
+ body:not(.no-event) .dmResults .dmIllustration{height:180px}
+}
+@media(prefers-reduced-motion:reduce){body:not(.no-event) .dmAnswer:hover,body:not(.no-event) .dmPick:hover{transform:none}}
+
 /* Cohesive controls and responsive rhythm across the entire app. */
 html[data-theme]{
  --ui-radius:14px;--ui-gap:clamp(12px,1.4vw,22px);
@@ -11864,7 +11947,7 @@ function dorometerQuestionMarkup(questions,n,answers){
  return '<section class="dmShell"><div class="dmTop"><span class="dmEyebrow">WIKI DORAMA</span><strong class="dmTitle">Дорама-метр</strong></div>'+
  '<div class="dmStatus"><span>Вопрос '+(n+1)+' из '+questions.length+'</span><span class="dmTopic">'+esc(q.tag)+'</span></div>'+
  '<div class="dmProgress" role="progressbar" aria-label="Прогресс" aria-valuenow="'+(n+1)+'" aria-valuemax="'+questions.length+'"><i style="width:'+((n+1)/questions.length*100)+'%"></i></div>'+
- '<div class="dmQuestion"><div class="dmIllustration">'+dorometerIllustration(q.id.split("-")[0],q.variant)+'</div><div class="dmText"><h2 id="modal-title" tabindex="-1">'+esc(headline)+'</h2><p>'+esc(subtitle)+'</p></div></div>'+
+ '<div class="dmQuestion"><div class="dmIllustration">'+dorometerIllustration(q.id.split("-")[0],q.variant)+'</div><div class="dmText"><h2 id="modal-title" tabindex="-1">'+esc(headline)+'</h2><p>'+esc(subtitle)+'</p>'+(match?'<small class="dmHint">Выбери то, что ближе сейчас.</small>':'')+'</div></div>'+
  '<span class="dmChoose">Выбери один вариант</span><div class="dmAnswers">'+q.options.map((o,i)=>'<button class="dmAnswer" data-dm-answer="'+i+'"><span class="dmLetter">'+letters[i]+'</span><span><b>'+esc(o.label)+'</b><small>'+esc(o.detail)+'</small></span><span class="dmChevron">›</span></button>').join('')+'</div>'+
  '<div class="dmFooter"><button class="link" data-dm-back '+(n?'':'disabled')+'>‹ Назад</button><button class="link" data-dm-skip>Пропустить ›</button></div><small class="dmNote">Каждый проход — новый набор вопросов</small></section>';
 }

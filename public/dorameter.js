@@ -150,7 +150,7 @@ function dorometerQuestionMarkup(questions,n,answers){
  return '<section class="dmShell"><div class="dmTop"><span class="dmEyebrow">WIKI DORAMA</span><strong class="dmTitle">Дорама-метр</strong></div>'+
  '<div class="dmStatus"><span>Вопрос '+(n+1)+' из '+questions.length+'</span><span class="dmTopic">'+esc(q.tag)+'</span></div>'+
  '<div class="dmProgress" role="progressbar" aria-label="Прогресс" aria-valuenow="'+(n+1)+'" aria-valuemax="'+questions.length+'"><i style="width:'+((n+1)/questions.length*100)+'%"></i></div>'+
- '<div class="dmQuestion"><div class="dmIllustration">'+dorometerIllustration(q.id.split("-")[0],q.variant)+'</div><div class="dmText"><h2 id="modal-title" tabindex="-1">'+esc(headline)+'</h2><p>'+esc(subtitle)+'</p></div></div>'+
+ '<div class="dmQuestion"><div class="dmIllustration">'+dorometerIllustration(q.id.split("-")[0],q.variant)+'</div><div class="dmText"><h2 id="modal-title" tabindex="-1">'+esc(headline)+'</h2><p>'+esc(subtitle)+'</p>'+(match?'<small class="dmHint">Выбери то, что ближе сейчас.</small>':'')+'</div></div>'+
  '<span class="dmChoose">Выбери один вариант</span><div class="dmAnswers">'+q.options.map((o,i)=>'<button class="dmAnswer" data-dm-answer="'+i+'"><span class="dmLetter">'+letters[i]+'</span><span><b>'+esc(o.label)+'</b><small>'+esc(o.detail)+'</small></span><span class="dmChevron">›</span></button>').join('')+'</div>'+
  '<div class="dmFooter"><button class="link" data-dm-back '+(n?'':'disabled')+'>‹ Назад</button><button class="link" data-dm-skip>Пропустить ›</button></div><small class="dmNote">Каждый проход — новый набор вопросов</small></section>';
 }

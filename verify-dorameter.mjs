@@ -41,4 +41,14 @@ assert.notEqual(x.dmPhotoPath('novel',1),'assets/dm-novel-2.webp');assert.notEqu
 assert.match(fs.readFileSync('public/editor.js','utf8'),/festival\(\)\?'assets\/winter\.webp':'assets\/feature-1\.webp','Дорама-метр'/);
 assert.doesNotMatch(fs.readFileSync('public/dorameter.js','utf8'),/ДОРАМОМЕТР 2\.0|Дорамометр 2\.0/);
 for(const file of files){const b=fs.readFileSync('public/assets/'+file);assert.equal(b.toString('ascii',8,12),'WEBP');assert.ok(b.includes(Buffer.from('ALPH'))||b.includes(Buffer.from('VP8L')),file+' transparency');}
+const css=fs.readFileSync('public/dorameter.css','utf8');
+assert.match(css,/body:not\(\.no-event\) #modal:has\(\.dmShell\)/);
+assert.match(css,/html\[data-theme=light\] body:not\(\.no-event\) #modal:has\(\.dmShell\)/);
+assert.match(css,/winter-fir-photo\.webp/);
+assert.match(css,/body:not\(\.no-event\) \.dmTitle,body:not\(\.no-event\) \.dmQuestion h2\{font-family:Georgia/);
+assert.match(css,/\.dmHint\{display:none\}/);
+assert.match(css,/body:not\(\.no-event\) \.dmHint\{display:block/);
+assert.match(css,/width:min\(calc\(100vw - 48px\),1000px\)/);
+const ideal={...x.dorometerBank[0],id:'mood-1',variant:1,prompt:x.dorometerBank[0].prompts[1]};
+assert.match(x.dorometerQuestionMarkup([ideal],0,[]),/dmHint/);
 console.log('OK: 60 question bank, 15 per session, no immediate repetitions of questions or photos, 45 real transparent cutouts, meaningful result ranking, skip/back, empty catalogue handling.');
