@@ -13026,6 +13026,474 @@
       },
       "id": 2119,
       "poster": "assets/posters/2119.webp"
+    },
+    {
+      "sourceKey": "tvmaze:12527",
+      "tvmazeId": 12527,
+      "imdb": "tt0464627",
+      "kp": "",
+      "viki": "",
+      "title": "Аромат лета",
+      "original": "Summer Scent",
+      "alias": "여름향기",
+      "native": "여름향기",
+      "altTitles": [
+        "Scent of Summer",
+        "Summer Fragrance",
+        "Endless Love 3",
+        "Летний аромат",
+        "Запах лета"
+      ],
+      "year": 2003,
+      "count": 20,
+      "country": "Южная Корея",
+      "language": "Korean",
+      "net": "KBS2",
+      "networks": [
+        "KBS2"
+      ],
+      "genres": [
+        "Драма",
+        "Романтика"
+      ],
+      "plot": "После гибели любимой Мин У долго не может начать новую жизнь. Встреча с флористкой Хе Вон пробуждает чувства, которые он считал утраченными. У девушки есть жених, но тайна перенесённой операции необъяснимо связывает её с прошлым Мин У.",
+      "cast": [
+        "Song Seung Heon",
+        "Сон Е Джин",
+        "Ryu Jin",
+        "Han Ji Hye"
+      ],
+      "source": "https://world.kbs.co.kr/service/contents_view.htm?board_seq=271070&id=&lang=e&menu_cate=moviedrama&page=47",
+      "posterSource": "https://www.tvmaze.com/shows/12527/summer-scent",
+      "posterOriginal": "https://static.tvmaze.com/uploads/images/original_untouched/579/1449668.jpg",
+      "posterCredit": "KBS2 / TVmaze · оригинальный промопостер",
+      "status": "Завершён",
+      "sources": [
+        "https://world.kbs.co.kr/service/contents_view.htm?board_seq=271070&id=&lang=e&menu_cate=moviedrama&page=47",
+        "https://global.kbsmedia.co.kr/Guide/Data/guide_drama2019.pdf#page=32",
+        "https://api.tvmaze.com/shows/12527",
+        "https://api.tvmaze.com/shows/12527/episodes",
+        "https://api.tvmaze.com/shows/12527/cast",
+        "https://www.tvmaze.com/api"
+      ],
+      "posterEvidence": {
+        "nativeSize": [
+          460,
+          697
+        ],
+        "outputSize": [
+          460,
+          697
+        ],
+        "sourceSha256": "32f06e4d4e7cea4ebcc7ef565317bafb639040970bd4c63f5fa540700f417ef3",
+        "sha256": "9fc7fc0111f643ef8876d98cda2310f671cb3a92ecc76a8e239bcffe7cfaa06a",
+        "source": "https://static.tvmaze.com/uploads/images/original_untouched/579/1449668.jpg",
+        "rights": "TVmaze API public caching terms; original rights remain with publisher. No claim of individual CC license.",
+        "verification": "Visual review of titled original promotional artwork; native dimensions retained; only WebP conversion."
+      },
+      "id": 2120,
+      "poster": "assets/posters/2120.webp"
+    },
+    {
+      "sourceKey": "tvmaze:12528",
+      "tvmazeId": 12528,
+      "imdb": "tt0294592",
+      "kp": "",
+      "viki": "",
+      "title": "Осень в моём сердце",
+      "original": "Autumn in My Heart",
+      "alias": "가을동화",
+      "native": "가을동화",
+      "altTitles": [
+        "Autumn Tale",
+        "Autumn Fairy Tale",
+        "A Tale of Autumn",
+        "Endless Love 1",
+        "Осенняя сказка"
+      ],
+      "year": 2000,
+      "count": 16,
+      "country": "Южная Корея",
+      "language": "Korean",
+      "net": "KBS2",
+      "networks": [
+        "KBS2"
+      ],
+      "genres": [
+        "Драма",
+        "Романтика"
+      ],
+      "plot": "Двое детей растут как брат и сестра, пока случай не раскрывает подмену младенцев в больнице. Семьи разлучают их, и спустя годы Чун Со возвращается в Корею. Встреча с Ын Со ставит их перед выбором между давними чувствами, новыми отношениями и болью прошлого.",
+      "cast": [
+        "Сон Хе Гё",
+        "Song Seung Heon",
+        "Han Chae Young",
+        "Won Bin"
+      ],
+      "source": "https://world.kbs.co.kr/service/contents_view.htm?board_seq=271129&id=&lang=e&menu_cate=moviedrama&page=47",
+      "posterSource": "https://www.tvmaze.com/shows/12528/autumn-in-my-heart",
+      "posterOriginal": "https://static.tvmaze.com/uploads/images/original_untouched/42/107001.jpg",
+      "posterCredit": "KBS2 / TVmaze · оригинальный титульный постер",
+      "status": "Завершён",
+      "sources": [
+        "https://world.kbs.co.kr/service/contents_view.htm?board_seq=271129&id=&lang=e&menu_cate=moviedrama&page=47",
+        "https://world.kbs.co.kr/service/contents_view.htm?board_seq=271859&id=&lang=e&menu_cate=moviedrama&page=41",
+        "https://kbsworld.kbs.co.kr/program/view.php?pg_seq=1459",
+        "https://api.tvmaze.com/shows/12528",
+        "https://api.tvmaze.com/shows/12528/episodes",
+        "https://api.tvmaze.com/shows/12528/cast",
+        "https://www.tvmaze.com/api"
+      ],
+      "posterEvidence": {
+        "nativeSize": [
+          680,
+          1000
+        ],
+        "outputSize": [
+          680,
+          1000
+        ],
+        "sourceSha256": "b34c5e2f0f9d635c489f22d03acae3f6f8171a18a5ef115c6005af3c68ac3633",
+        "sha256": "ed55c05b0ac9889b08b9ba45cdceda91aa73e8815aac326454e3155760c695ba",
+        "source": "https://static.tvmaze.com/uploads/images/original_untouched/42/107001.jpg",
+        "rights": "TVmaze API public caching terms; original rights remain with publisher. No claim of individual CC license.",
+        "verification": "Titled Korean/English original promotional artwork visually reviewed; native dimensions retained; 16-episode original Korean broadcast confirmed by KBS World and episode list. Won Bin principal role omitted by TVmaze, confirmed by KBS official cast."
+      },
+      "id": 2121,
+      "poster": "assets/posters/2121.webp"
+    },
+    {
+      "sourceKey": "tvmaze:16658",
+      "tvmazeId": 16658,
+      "imdb": "tt0810507",
+      "kp": "",
+      "viki": "",
+      "title": "Весенний вальс",
+      "original": "Spring Waltz",
+      "alias": "봄의 왈츠",
+      "native": "봄의 왈츠",
+      "altTitles": [
+        "Spring Waltz",
+        "Endless Love 4"
+      ],
+      "year": 2006,
+      "count": 20,
+      "country": "Южная Корея",
+      "language": "Korean",
+      "net": "KBS2",
+      "networks": [
+        "KBS2"
+      ],
+      "genres": [
+        "Драма",
+        "Романтика"
+      ],
+      "plot": "В детстве Су Хо и Ын Ён становятся близкими друзьями на отдалённом острове, но беда разлучает их. Спустя много лет Ын Ён знакомится в Австрии с талантливым, замкнутым пианистом Чжэ Ха, который напоминает ей потерянного друга. Новые чувства заставляют обоих вернуться к тайнам детства.",
+      "cast": [
+        "Daniel Henney",
+        "Lee So Yeon",
+        "Seo Do Young",
+        "Хан Хё Джу"
+      ],
+      "source": "https://world.kbs.co.kr/service/contents_view.htm?board_seq=271268&id=&lang=e&menu_cate=moviedrama&page=45",
+      "posterSource": "https://www.tvmaze.com/shows/16658/spring-waltz",
+      "posterOriginal": "https://static.tvmaze.com/uploads/images/original_untouched/55/138939.jpg",
+      "posterCredit": "KBS2 / YA Entertainment / TVmaze · оригинальная титульная DVD-обложка",
+      "status": "Завершён",
+      "sources": [
+        "https://world.kbs.co.kr/service/contents_view.htm?board_seq=271268&id=&lang=e&menu_cate=moviedrama&page=45",
+        "https://global.kbsmedia.co.kr/Guide/Data/guide_drama2019.pdf#page=32",
+        "https://www.yesasia.com/global/spring-waltz-dvd-multi-audio-english-subtitled-kbs-tv-drama-hong-kong/1004928962-0-0-0-en/info.html",
+        "https://api.tvmaze.com/shows/16658",
+        "https://api.tvmaze.com/shows/16658/episodes",
+        "https://api.tvmaze.com/shows/16658/cast",
+        "https://www.tvmaze.com/api"
+      ],
+      "posterEvidence": {
+        "nativeSize": [
+          680,
+          1000
+        ],
+        "outputSize": [
+          680,
+          1000
+        ],
+        "sourceSha256": "2cd4a40daf3d68b109f857db01994dbe7125966906943da596c39268dd00972f",
+        "sha256": "fbae52780e1a5c26ca648ce8054810c1d69144ffa944657d4fb4bb36cc078e97",
+        "source": "https://static.tvmaze.com/uploads/images/original_untouched/55/138939.jpg",
+        "rights": "TVmaze API public caching terms; original rights remain with publisher. No claim of individual CC license.",
+        "verification": "Official titled English-subtitled YA Entertainment DVD package artwork inspected, original 680×1000 native dimensions retained; only WebP conversion. KBS 20 eps and cast confirmed. Existing Han Hyo Joo DOB appears discrepant in old profile but title identity verified by name and official KBS cast; old profile not altered."
+      },
+      "id": 2122,
+      "poster": "assets/posters/2122.webp"
+    },
+    {
+      "sourceKey": "tvmaze:6510",
+      "tvmazeId": 6510,
+      "imdb": "tt5662664",
+      "kp": "840921",
+      "viki": "20346c-perfect-couple",
+      "title": "Идеальная парочка",
+      "original": "Perfect Couple",
+      "alias": "金玉良缘",
+      "native": "金玉良缘",
+      "altTitles": [
+        "金玉良緣",
+        "Jin Yu Liang Yuan",
+        "Сияющая идеальная судьба"
+      ],
+      "year": 2014,
+      "count": 45,
+      "country": "Китай",
+      "language": "Chinese",
+      "net": "Jiangsu TV",
+      "networks": [
+        "Jiangsu TV"
+      ],
+      "genres": [
+        "Исторический",
+        "Романтика",
+        "Комедия"
+      ],
+      "plot": "Юй Цилинь ищет сына своей приёмной матери, который много лет назад исчез. Из-за случайности девушка оказывается на месте другой невесты и выходит замуж за Цзинь Юаньбао. Вынужденный союз заводит их в семейные интриги, где чужие тайны становятся испытанием для зарождающихся чувств.",
+      "cast": [
+        "Tiffany Tang",
+        "Wallace Huo",
+        "Huang You Ming",
+        "Vivian Wu",
+        "Wang Yang"
+      ],
+      "source": "https://www.iqiyi.com/a_19rrgjdll1.html",
+      "posterSource": "https://www.tvmaze.com/shows/6510/perfect-couple",
+      "posterOriginal": "https://static.tvmaze.com/uploads/images/original_untouched/24/61945.jpg",
+      "posterCredit": "Jiangsu TV / TVmaze · оригинальный промопостер",
+      "status": "Завершён",
+      "sources": [
+        "https://www.iqiyi.com/a_19rrgjdll1.html",
+        "https://api.tvmaze.com/shows/6510",
+        "https://api.tvmaze.com/shows/6510/episodes",
+        "https://api.tvmaze.com/shows/6510/cast",
+        "https://www.tvmaze.com/api",
+        "https://www.viki.com/tv/20346c-perfect-couple",
+        "https://www.kinopoisk.ru/series/840921/",
+        "https://wiki.d-addicts.com/Perfect_Couple"
+      ],
+      "posterEvidence": {
+        "nativeSize": [
+          680,
+          1000
+        ],
+        "outputSize": [
+          680,
+          1000
+        ],
+        "sourceSha256": "48e8306e3c36b7940b409bb3801807722ced22a0457f66d83375d1aa50d36b42",
+        "sha256": "b57c6d40a669a8ca47226adfb495b9c000091733a44c65af4b756a7d10a42c18",
+        "source": "https://static.tvmaze.com/uploads/images/original_untouched/24/61945.jpg",
+        "rights": "TVmaze API public caching terms; original rights remain with publisher. No claim of individual CC license.",
+        "verification": "Visual review of titled original promotional artwork, native 680×1000 dimensions retained; only WebP conversion. "
+      },
+      "id": 2123,
+      "poster": "assets/posters/2123.webp"
+    },
+    {
+      "sourceKey": "tvmaze:15801",
+      "tvmazeId": 15801,
+      "imdb": "tt2473914",
+      "kp": "658400",
+      "viki": "",
+      "title": "Солнечное счастье",
+      "original": "Sunny Happiness",
+      "alias": "幸福最晴天",
+      "native": "幸福最晴天",
+      "altTitles": [
+        "Xing Fu Zui Qing Tian",
+        "Happiness is like a Sunny Day",
+        "Sunshine Day",
+        "Счастье как солнечный день"
+      ],
+      "year": 2011,
+      "count": 25,
+      "country": "Тайвань",
+      "language": "Chinese",
+      "net": "CTV",
+      "networks": [
+        "CTV"
+      ],
+      "genres": [
+        "Романтика",
+        "Драма",
+        "Семейный"
+      ],
+      "plot": "Владелец гостиницы Сян Юньцзе узнаёт, что у него есть восьмилетний сын от прежнего брака. Для решения семейных проблем он договаривается о браке с сотрудницей гостиницы Фан Юнъюн. Постепенно сделка меняет жизнь обоих, а привязанность младшего брата Юньцзе к Юнъюн осложняет отношения.",
+      "cast": [
+        "Mike He",
+        "Ning Chang",
+        "Li Yi Feng"
+      ],
+      "source": "https://www.yesasia.com/us/sunny-happiness-dvd-ep-13-25-end-taiwan-version/1053363860-0-0-0-en/info.html",
+      "posterSource": "https://www.tvmaze.com/shows/15801/sunny-happiness",
+      "posterOriginal": "https://static.tvmaze.com/uploads/images/original_untouched/53/133144.jpg",
+      "posterCredit": "CTV / TVmaze · оригинальный промопостер",
+      "status": "Завершён",
+      "sources": [
+        "https://www.yesasia.com/us/sunny-happiness-dvd-ep-13-25-end-taiwan-version/1053363860-0-0-0-en/info.html",
+        "https://api.tvmaze.com/shows/15801",
+        "https://api.tvmaze.com/shows/15801/episodes",
+        "https://api.tvmaze.com/shows/15801/cast",
+        "https://www.tvmaze.com/api",
+        "https://www.yesasia.com/us/sunny-happiness-dvd-end-taiwan-version/1024583203-0-0-0-en/info.html",
+        "https://www.kinopoisk.ru/series/658400/"
+      ],
+      "posterEvidence": {
+        "nativeSize": [
+          680,
+          1000
+        ],
+        "outputSize": [
+          680,
+          1000
+        ],
+        "sourceSha256": "f84923cd084750150b23e5160d2022dd4ba3189b89d58dcc3f6bb55e49881aca",
+        "sha256": "dcf5d182ca12155acd544e0bae4d041930379c768d36b387b5e8343f35b8a566",
+        "source": "https://static.tvmaze.com/uploads/images/original_untouched/53/133144.jpg",
+        "rights": "TVmaze API public caching terms; original rights remain with publisher. No claim of individual CC license.",
+        "verification": "Visual review of titled original promotional artwork, native 680×1000 dimensions retained; only WebP conversion. 25-episode licensed Taiwanese DVD release corroborated; other edits differ."
+      },
+      "id": 2124,
+      "poster": "assets/posters/2124.webp"
+    },
+    {
+      "sourceKey": "tvmaze:23539",
+      "tvmazeId": 23539,
+      "imdb": "",
+      "kp": "1046872",
+      "viki": "",
+      "title": "Лучшее время",
+      "original": "Best Time",
+      "alias": "最美的时光",
+      "native": "最美的时光",
+      "altTitles": [
+        "最美的時光",
+        "Zui Mei De Shi Guang",
+        "Secrets Hidden by Time"
+      ],
+      "year": 2013,
+      "count": 47,
+      "country": "Китай",
+      "language": "Chinese",
+      "net": "Hunan TV",
+      "networks": [
+        "Hunan TV"
+      ],
+      "genres": [
+        "Романтика",
+        "Драма"
+      ],
+      "plot": "Су Мань давно влюблена в Сун И. Когда ей выпадает шанс работать с ним в одной компании, она отказывается от прежней карьеры ради встречи. Однако её новый руководитель Лу Личэн постепенно начинает испытывать к ней чувства, и офисное соперничество становится личным испытанием.",
+      "cast": [
+        "Wallace Chung",
+        "Ning Chang",
+        "Jia Nai Liang",
+        "Ying Er"
+      ],
+      "source": "https://www.iqiyi.com/a_19rrfx51ol.html",
+      "posterSource": "https://www.tvmaze.com/shows/23539/best-time",
+      "posterOriginal": "https://static.tvmaze.com/uploads/images/original_untouched/88/220760.jpg",
+      "posterCredit": "Hunan TV / TVmaze · оригинальный промопостер",
+      "status": "Завершён",
+      "sources": [
+        "https://www.iqiyi.com/a_19rrfx51ol.html",
+        "https://api.tvmaze.com/shows/23539",
+        "https://api.tvmaze.com/shows/23539/episodes",
+        "https://api.tvmaze.com/shows/23539/cast",
+        "https://www.tvmaze.com/api",
+        "https://www.kinopoisk.ru/series/1046872/",
+        "https://www.yesasia.com/global/best-time-2013-dvd-ep-1-40-end-china-version/1035288624-0-0-0-en/info.html"
+      ],
+      "posterEvidence": {
+        "nativeSize": [
+          680,
+          1000
+        ],
+        "outputSize": [
+          680,
+          1000
+        ],
+        "sourceSha256": "4c3d8aa6b62d9b9756dcf0aa1c3a8d249e1b031c1ffdc2513b891b710a8b1918",
+        "sha256": "97409d432aec1733ee0211e6cd8a70317abff96ae1720c83a46716edcffa712a",
+        "source": "https://static.tvmaze.com/uploads/images/original_untouched/88/220760.jpg",
+        "rights": "TVmaze API public caching terms; original rights remain with publisher. No claim of individual CC license.",
+        "verification": "Visual review of titled original promotional artwork, native 680×1000 dimensions retained; only WebP conversion. 47 episodes match licensed iQIYI TV edition and Kinopoisk; 40-episode DVD cut distinct."
+      },
+      "id": 2125,
+      "poster": "assets/posters/2125.webp"
+    },
+    {
+      "sourceKey": "tvmaze:35484",
+      "tvmazeId": 35484,
+      "imdb": "tt13772534",
+      "kp": "",
+      "viki": "",
+      "title": "Любовь никогда не забывается",
+      "original": "Loving, Never Forgetting",
+      "alias": "恋恋不忘",
+      "native": "恋恋不忘",
+      "altTitles": [
+        "戀戀不忘",
+        "Lian Lian Bu Wang",
+        "Unforgettable Love",
+        "Незабываемая любовь"
+      ],
+      "year": 2014,
+      "count": 34,
+      "country": "Китай",
+      "language": "Chinese",
+      "net": "Zhejiang TV",
+      "networks": [
+        "Zhejiang TV"
+      ],
+      "genres": [
+        "Романтика",
+        "Драма"
+      ],
+      "plot": "Влиятельный предприниматель Ли Чжунмоу обнаруживает, что у него подрастает сын, о котором он много лет не знал. Попытка добиться опеки над мальчиком ставит его по разные стороны с У Тун, но забота о ребёнке заставляет обоих заново взглянуть на прошлое и возможности общего будущего.",
+      "cast": [
+        "Jerry Yan · 317",
+        "Tong Li Ya",
+        "Denny Huang"
+      ],
+      "source": "https://www.iqiyi.com/a_19rrgiej0t.html%3Fmsrc%3D6_55_97",
+      "posterSource": "https://www.tvmaze.com/shows/35484/loving-never-forgetting",
+      "posterOriginal": "https://static.tvmaze.com/uploads/images/original_untouched/149/374673.jpg",
+      "posterCredit": "Zhejiang TV / TVmaze · оригинальный промопостер",
+      "status": "Завершён",
+      "sources": [
+        "https://www.iqiyi.com/a_19rrgiej0t.html%3Fmsrc%3D6_55_97",
+        "https://api.tvmaze.com/shows/35484",
+        "https://api.tvmaze.com/shows/35484/episodes",
+        "https://api.tvmaze.com/shows/35484/cast",
+        "https://www.tvmaze.com/api",
+        "https://www.imdb.com/title/tt13772534/",
+        "https://wiki.d-addicts.com/Loving%2C_Never_Forgetting"
+      ],
+      "posterEvidence": {
+        "nativeSize": [
+          680,
+          1000
+        ],
+        "outputSize": [
+          680,
+          1000
+        ],
+        "sourceSha256": "f7af0b873af1289e8fdd3568c735844cfdeca661df7b19e0b51213ef32bf8752",
+        "sha256": "a9002c9ad82b2291a79473fc0294c51b2fe47c07d7109dbce9a4561aec94a732",
+        "source": "https://static.tvmaze.com/uploads/images/original_untouched/149/374673.jpg",
+        "rights": "TVmaze API public caching terms; original rights remain with publisher. No claim of individual CC license.",
+        "verification": "Visual review of titled original promotional artwork, native 680×1000 dimensions retained; only WebP conversion. 34 episodes confirmed by licensed iQIYI TV edition and IMDb canonical series; exact Taiwanese Jerry Yan is actor 317, not same-named unrelated entry."
+      },
+      "id": 2126,
+      "poster": "assets/posters/2126.webp"
     }
   ],
   "actors": [
@@ -14009,6 +14477,145 @@
         "https://www.yesasia.com/global/miss-rose-dvd-part-ii-end-taiwan-version/1032447714-0-0-0-en/info.html"
       ],
       "image": "assets/actor-meganlai-expansion.webp"
+    },
+    {
+      "name": "Ryu Jin",
+      "english": "Ryu Jin",
+      "native": "류진",
+      "birth": "1972-11-16",
+      "birthplace": "",
+      "country": "Южная Корея",
+      "biography": "Южнокорейский актёр, также известен под настоящим именем Лим Ю Джин. Исполнил роль Пак Чон Джэ в «Аромате лета», снимался в сериалах «Снова моя жизнь» и «Моя прекрасная семья».",
+      "photoSource": "https://commons.wikimedia.org/wiki/File:Ryu_Jin_in_September_2020.png",
+      "photoOriginal": "https://upload.wikimedia.org/wikipedia/commons/8/8e/Ryu_Jin_in_September_2020.png",
+      "author": "K-POPIT 케이팝잇",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "photoChanges": "WebP conversion only, native dimensions and composition retained; no retouch",
+      "photoEvidence": {
+        "downloadedSource": "https://upload.wikimedia.org/wikipedia/commons/8/8e/Ryu_Jin_in_September_2020.png",
+        "originalSize": [
+          640,
+          878
+        ],
+        "downloadSize": [
+          640,
+          878
+        ],
+        "outputSize": [
+          640,
+          878
+        ],
+        "downloadSha256": "87d3219f1d0cba85cb112366c47536392dc91a0767be251464e4216b3c45cafe",
+        "sha256": "8c3fa6cea18d32d169fc8c5b7258d13044817d2abe19a693ca754642fa288198",
+        "identityVerified": "Commons file description identifies actual named actor, photo visually checked; credited official programme cast or TVmaze actor with DOB corroboration."
+      },
+      "aliases": [
+        "Рю Джин",
+        "Ryu-jin",
+        "Lim Yu Jin",
+        "임유진"
+      ],
+      "sources": [
+        "https://commons.wikimedia.org/wiki/File:Ryu_Jin_in_September_2020.png",
+        "https://www.tvmaze.com/people/85153/ryu-jin",
+        "https://www.primevideo.com/person/Ryu-Jin/amzn1.dv.gti.e19bcf74-163d-42da-9081-19114354a00a/",
+        "https://api.tvmaze.com/shows/12527/cast"
+      ],
+      "tvmazePersonId": 85153,
+      "image": "assets/actor-ryujin-expansion.webp"
+    },
+    {
+      "name": "Won Bin",
+      "english": "Won Bin",
+      "native": "원빈",
+      "birth": "1977-11-10",
+      "birthplace": "Jeongseon",
+      "country": "Южная Корея",
+      "biography": "Южнокорейский актёр, настоящее имя Ким До Джин. Сыграл Хан Тхэ Сока в сериале «Осень в моём сердце», позднее получил признание за роли в фильмах «Мать» и «Человек из ниоткуда».",
+      "photoSource": "https://commons.wikimedia.org/wiki/File:Won_Bin_LG.jpg",
+      "photoOriginal": "https://upload.wikimedia.org/wikipedia/commons/0/08/Won_Bin_LG.jpg",
+      "author": "LGE",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "photoChanges": "Portrait crop from original LG photo at (480,20,1270,1200), downsample to 600×896, WebP conversion, no retouch.",
+      "photoEvidence": {
+        "downloadedSource": "https://upload.wikimedia.org/wikipedia/commons/0/08/Won_Bin_LG.jpg",
+        "originalSize": [
+          1800,
+          1200
+        ],
+        "downloadSize": [
+          1800,
+          1200
+        ],
+        "outputSize": [
+          600,
+          896
+        ],
+        "downloadSha256": "06c9dbd120348604f893925118c1842ad743c8bc564343ab9666ea445183d116",
+        "sha256": "46bbe2747f32ce592acbe05c22fb18bf21450d0e97600ae421d35c5736534f11",
+        "identityVerified": "Commons file description identifies actual named actor, photo visually checked; credited official programme cast or TVmaze actor with DOB corroboration."
+      },
+      "aliases": [
+        "Вон Бин",
+        "Kim Do Jin",
+        "Kim Do-jin",
+        "김도진"
+      ],
+      "sources": [
+        "https://commons.wikimedia.org/wiki/File:Won_Bin_LG.jpg",
+        "https://koreanfilm.or.kr/eng/films/index/peopleView.jsp?peopleCd=10052465",
+        "https://www.imdb.com/name/nm1047193/bio/",
+        "https://world.kbs.co.kr/service/contents_view.htm?board_seq=271129&id=&lang=e&menu_cate=moviedrama&page=47"
+      ],
+      "image": "assets/actor-wonbin-expansion.webp"
+    },
+    {
+      "name": "Daniel Henney",
+      "english": "Daniel Henney",
+      "native": "다니엘 헤니",
+      "birth": "1979-11-28",
+      "birthplace": "Carson City, Michigan",
+      "country": "США",
+      "biography": "Американский актёр и модель. Сыграл Филлипа в корейской мелодраме «Весенний вальс» и доктора Генри Кима в сериале «Меня зовут Ким Сам Сун»; также работал в американском кино и телевидении.",
+      "photoSource": "https://commons.wikimedia.org/wiki/File:20240514_Daniel_Henney_01.jpg",
+      "photoOriginal": "https://upload.wikimedia.org/wikipedia/commons/c/c7/20240514_Daniel_Henney_01.jpg",
+      "author": "티비텐",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "photoChanges": "WebP conversion only, native dimensions and composition retained; no retouch",
+      "photoEvidence": {
+        "downloadedSource": "https://upload.wikimedia.org/wikipedia/commons/c/c7/20240514_Daniel_Henney_01.jpg",
+        "originalSize": [
+          492,
+          658
+        ],
+        "downloadSize": [
+          492,
+          658
+        ],
+        "outputSize": [
+          492,
+          658
+        ],
+        "downloadSha256": "338350fdbe428804bbd92e9f9218f508a096068e2521bea9a2c7517830cba5c0",
+        "sha256": "a2a914fdb225c5f33d4f056df8e4ae48e501f6cb7eeb8f427ac074e70de7eb33",
+        "identityVerified": "Commons file description identifies actual named actor, photo visually checked; credited official programme cast or TVmaze actor with DOB corroboration."
+      },
+      "aliases": [
+        "Дэниел Хенни",
+        "Daniel Phillip Henney",
+        "대니얼 헤니"
+      ],
+      "sources": [
+        "https://commons.wikimedia.org/wiki/File:20240514_Daniel_Henney_01.jpg",
+        "https://www.imdb.com/name/nm2024644/bio/",
+        "https://world.kbs.co.kr/service/contents_view.htm?board_seq=271268&id=&lang=e&menu_cate=moviedrama&page=45",
+        "https://api.tvmaze.com/shows/16658/cast"
+      ],
+      "tvmazePersonId": 5621,
+      "image": "assets/actor-danielhenney-expansion.webp"
     }
   ],
   "runs": [
@@ -16399,6 +17006,124 @@
       ],
       "source": "Verified Korean KBS and Taiwan/China broadcaster/licensed promotional art; TVmaze metadata and exact existing cast links 2026-12-30 12:45 MSK",
       "cursor": "Next cycle continue Taiwanese and classic mainland source; Commons Lynn Hung 429 do not retry this cycle."
+    },
+    {
+      "date": "2026-12-30T10:54:46.308Z",
+      "newTitleIds": [
+        2120,
+        2121,
+        2122
+      ],
+      "newActors": [
+        "Ryu Jin",
+        "Won Bin",
+        "Daniel Henney"
+      ],
+      "skipped": [
+        "Winter Sonata duplicate IMDb ID5",
+        "Love Scene Number duplicate IMDb ID1452",
+        "Trot Lovers duplicate IMDb ID2033"
+      ],
+      "pending": [
+        "Stairway to Heaven native TVmaze 300×422, held for high quality original",
+        "Existing Han Hyo Joo profile birth 1987-02-11 conflicts with exact TVmaze 1987-02-22; title credit verified, existing profile not overwritten."
+      ],
+      "source": "TVmaze API metadata and exact original poster files; KBS official programmes / cast; verified Commons CC actor photographs (Ryu Jin, Won Bin, Daniel Henney)",
+      "cursor": "Continue remaining Korean classics after checking title, cast and native original."
+    },
+    {
+      "date": "2026-12-30T10:55:13.670Z",
+      "newTitleIds": [
+        2123,
+        2124,
+        2125,
+        2126
+      ],
+      "newActors": [],
+      "skipped": [
+        "The Queen of SOP 15466 The Queen of SOP 2012 CN DUP 2094",
+        "Love Around 28004 Love Around 2013 TW DUP 2008",
+        "Love You 84839 Love For You 2026 CN DUP 716",
+        "In Time with You 16011 In Time with You 2011 TW DUP 2039",
+        "Down with Love 20485 Down with Love 2010 TW DUP 2056",
+        "Hi My Sweetheart 16153 Hi My Sweetheart 2009 TW DUP 2041",
+        "Falling Into You 64429 Falling Into You 2022 CN DUP 824",
+        "ToGetHer 34860 ToGetHer 2009 TW DUP 2042",
+        "Miss No Good 16294 Miss No Good 2008 TW DUP 2040",
+        "Summer's Desire 37942 Summer's Desire 2010 TW DUP 2062",
+        "Just You 11215 Just You 2013 TW DUP 2009",
+        "Refresh Man 14156 Refresh Man 2016 TW DUP 2054",
+        "Marry Me or Not 7672 Marry Me, or Not? 2015 TW DUP 2007",
+        "Love In Time 51150 Love in Time 2020 CN DUP 768",
+        "The Four 30952 The Four 2015 CN DUP 1507",
+        "Sound of the Desert 23997 Sound of the Desert 2014 CN DUP 2073",
+        "Scarlet Heart 15800 Scarlet Heart 2011 CN DUP 2072",
+        "The Virtuous Queen of Han 12355 The Virtuous Queen of Han 2014 CN DUP 2071",
+        "The Journey of Flower 21947 The Journey of Flower 2015 CN DUP 1028",
+        "The Legend of Qin 12381 The Legend of Qin 2015 CN DUP 1755",
+        "The Imperial Doctress 13160 The Imperial Doctress 2016 CN DUP 1355",
+        "The Whirlwind Girl 20072 The Whirlwind Girl 2015 CN DUP 916"
+      ],
+      "pending": [
+        {
+          "title": "Perfect Couple supporting cast",
+          "reason": "Gong Mi profile not in latest catalogue; main leads and three exact supporting credits linked."
+        },
+        {
+          "title": "Sunny Happiness supporting cast",
+          "reason": "Zhou Zi Han profile absent; all three core TVmaze credits linked."
+        },
+        {
+          "title": "Battle of Changsha",
+          "reason": "Confirmed original 680×1000 poster ready, two central actors Ren Cheng Wei and Zuo Xiao Qing still absent; official CCTV 32 episodes verified."
+        },
+        {
+          "title": "Guai Xia Yi Zhi Mei",
+          "reason": "Confirmed 680×1000 poster, fourth member Xing Yu absent."
+        },
+        {
+          "title": "At the Dolphin Bay",
+          "reason": "838×1083 original poster, lead Ambrose Hsu absent."
+        },
+        {
+          "title": "The Glamorous Imperial Concubine",
+          "reason": "680×1000 poster, lead Yan Yi Kuan absent."
+        },
+        {
+          "title": "Swordsman",
+          "reason": "680×1000 poster, lead Yuan Shan Shan absent and exact broadcast edit count to reconcile."
+        },
+        {
+          "title": "The Empress of China",
+          "reason": "680×1000 poster, title heroine Fan Bing Bing absence unresolved."
+        },
+        {
+          "title": "Falling Into You (2020 Taiwan)",
+          "reason": "Lead duo Puff Kuo/Jiro Wang known, two other leads Jessie Chang/Desmond Tan absent."
+        },
+        {
+          "title": "Easy Fortune Happy Life",
+          "reason": "Lead Lan Cheng Long and Jocelyn Wang absent."
+        },
+        {
+          "title": "Love Keeps Going",
+          "reason": "Lead Cyndi Wang absent."
+        },
+        {
+          "title": "Best Time supporting cast",
+          "reason": "Catherine Han / Han Xi Ting profile absent; central triangle and credited supporting Ying Er linked."
+        },
+        {
+          "title": "Loving Never Forgetting supporting cast",
+          "reason": "Further secondary credits not all present; exact two lead actors and third verified IMDb/iQIYI actor Denny Huang linked."
+        },
+        {
+          "title": "Palace (2011)",
+          "reason": "TVmaze combines three seasons as 139 episodes and omits cast. 680×1000 poster ready; needs season-specific licensed edition confirmation."
+        }
+      ],
+      "source": "TVmaze public metadata/cache terms and licensed original Chinese/Taiwan catalogues; exact poster SHA, visual review, no localization; 2026-12-30 13:45 MSK",
+      "cursor": null
     }
   ]
 }
