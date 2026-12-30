@@ -6992,6 +6992,1081 @@
       },
       "id": 2027,
       "poster": "assets/posters/2027.webp"
+    },
+    {
+      "sourceKey": "tvmaze:7367",
+      "tvmazeId": 7367,
+      "imdb": "tt3693414",
+      "title": "Доктор-чужестранец",
+      "original": "Doctor Stranger",
+      "alias": "닥터 이방인",
+      "native": "닥터 이방인",
+      "altTitles": [],
+      "year": 2014,
+      "count": 20,
+      "country": "Южная Корея",
+      "net": "SBS",
+      "networks": [
+        "SBS"
+      ],
+      "genres": [
+        "Драма",
+        "Романтика",
+        "Медицина"
+      ],
+      "plot": "В детстве Пак Хуна увезли в Северную Корею, где он выучился на хирурга. Сбежав на Юг, он устраивается в больницу и пытается разыскать девушку, оставшуюся по другую сторону границы.",
+      "cast": [
+        "Ли Чон Сок",
+        "Jin Se Yeon",
+        "Park Hae Jin",
+        "Kang So Ra"
+      ],
+      "source": "https://programs.sbs.co.kr/drama/doctorstranger/about/53253",
+      "posterSource": "https://www.tvmaze.com/shows/7367/doctor-stranger",
+      "posterCredit": "SBS / TVmaze",
+      "posterOriginal": "https://static.tvmaze.com/uploads/images/original_untouched/27/68060.jpg",
+      "status": "Завершён",
+      "sources": [
+        "https://programs.sbs.co.kr/drama/doctorstranger/about/53253",
+        "https://www.tvmaze.com/shows/7367/doctor-stranger",
+        "https://www.tvmaze.com/shows/7367/doctor-stranger/episodes",
+        "https://www.tvmaze.com/shows/7367/doctor-stranger/cast",
+        "https://api.tvmaze.com/shows/7367/images",
+        "https://www.tvmaze.com/api"
+      ],
+      "posterNativeSize": [
+        1284,
+        1920
+      ],
+      "posterNativeSHA256": "fbef353e9c2fcedd0bcddbe8f95a0df241e67ef3aa4edbdfe50263e59feda954",
+      "posterSHA256": "e3a62544f1a70f5843327161249e19674fa89ef9a0f36b711805269adf41b356",
+      "posterChanges": "WebP encoding at complete native dimensions; no crop, retouch, lettering, upscaling or generative reconstruction",
+      "season": 1,
+      "id": 2028,
+      "poster": "assets/posters/2028.webp"
+    },
+    {
+      "sourceKey": "tvmaze:16007",
+      "tvmazeId": 16007,
+      "imdb": "tt4215538",
+      "title": "Брак без любви",
+      "original": "Marriage, Not Dating",
+      "alias": "연애 말고 결혼",
+      "native": "연애 말고 결혼",
+      "altTitles": [],
+      "year": 2014,
+      "count": 16,
+      "country": "Южная Корея",
+      "net": "tvN",
+      "networks": [
+        "tvN"
+      ],
+      "genres": [
+        "Романтика",
+        "Комедия"
+      ],
+      "plot": "Пластический хирург Кон Ги Тэ не желает жениться, но семья настойчиво подбирает ему невесту. Он предлагает Чу Джан Ми изобразить его возлюбленную, чтобы родные наконец оставили его в покое.",
+      "cast": [
+        "Han Groo",
+        "Jung Jin Woon",
+        "Heo Jung Min",
+        "Yoon So Hui",
+        "Han Sun Hwa",
+        "Yeon Woo Jin"
+      ],
+      "source": "https://tvn.cjenm.com/ko/marry/",
+      "posterSource": "https://www.tvmaze.com/shows/16007/marriage-not-dating",
+      "posterCredit": "tvN / TVmaze",
+      "posterOriginal": "https://static.tvmaze.com/uploads/images/original_untouched/53/134182.jpg",
+      "status": "Завершён",
+      "sources": [
+        "https://tvn.cjenm.com/ko/marry/",
+        "https://www.tvmaze.com/shows/16007/marriage-not-dating",
+        "https://www.tvmaze.com/shows/16007/marriage-not-dating/episodes",
+        "https://www.tvmaze.com/shows/16007/marriage-not-dating/cast",
+        "https://api.tvmaze.com/shows/16007/images",
+        "https://www.tvmaze.com/api"
+      ],
+      "posterNativeSize": [
+        680,
+        1000
+      ],
+      "posterNativeSHA256": "ad338b59e665ffb181f17912bed768aa77f07c0186cb50e0fd2f5ba62774a69e",
+      "posterSHA256": "9bcf7474864cb12a38488cb14b63865f48cc9b2109696a6204cf9601b9ba931a",
+      "posterChanges": "WebP encoding at complete native dimensions; no crop, retouch, lettering, upscaling or generative reconstruction",
+      "season": 1,
+      "id": 2029,
+      "poster": "assets/posters/2029.webp"
+    },
+    {
+      "sourceKey": "tvmaze:3732",
+      "tvmazeId": 3732,
+      "imdb": "tt3530644",
+      "title": "Парочка неотложных врачей",
+      "original": "Emergency Couple",
+      "alias": "응급남녀",
+      "native": "응급남녀",
+      "altTitles": [],
+      "year": 2014,
+      "count": 21,
+      "country": "Южная Корея",
+      "net": "tvN",
+      "networks": [
+        "tvN"
+      ],
+      "genres": [
+        "Романтика",
+        "Комедия",
+        "Медицина"
+      ],
+      "plot": "После неудачного брака Чин Хи и Чан Мин расстаются, однако спустя шесть лет встречаются в приёмном отделении: оба стали интернами одной больницы. Работа бок о бок заставляет их пересмотреть прошлое.",
+      "cast": [
+        "Song Ji Hyo",
+        "Choi Jin Hyuk",
+        "Lee Pil Mo",
+        "Choi Yeo Jin",
+        "Клара Ли"
+      ],
+      "source": "https://tvn.cjenm.com/ko/119couple/",
+      "posterSource": "https://www.tvmaze.com/shows/3732/emergency-couple",
+      "posterCredit": "tvN / TVmaze",
+      "posterOriginal": "https://static.tvmaze.com/uploads/images/original_untouched/19/47630.jpg",
+      "status": "Завершён",
+      "sources": [
+        "https://tvn.cjenm.com/ko/119couple/",
+        "https://www.tvmaze.com/shows/3732/emergency-couple",
+        "https://www.tvmaze.com/shows/3732/emergency-couple/episodes",
+        "https://www.tvmaze.com/shows/3732/emergency-couple/cast",
+        "https://api.tvmaze.com/shows/3732/images",
+        "https://www.tvmaze.com/api",
+        "https://www.viki.com/tv/22330c-emergency-couple-aka-emergency-man-and-woman",
+        "https://www.soompi.com/article/564831wpp/song-ji-hyo-and-choi-jin-hyuks-angry-but-sexy-posters-released-for-drama-emergency-man-and-woman"
+      ],
+      "posterNativeSize": [
+        680,
+        1000
+      ],
+      "posterNativeSHA256": "97383ec581cb53022c192660f951974c0130481e134dc9ecd2178395834ab2d0",
+      "posterSHA256": "1b7a23cf22c1d13ccc4eedebce74f3815951a8a23afb9bf77f6bf916c89a4707",
+      "posterChanges": "WebP encoding at complete native dimensions; no crop, retouch, lettering, upscaling or generative reconstruction",
+      "season": 1,
+      "id": 2030,
+      "poster": "assets/posters/2030.webp"
+    },
+    {
+      "sourceKey": "tvmaze:8296",
+      "tvmazeId": 8296,
+      "imdb": "tt8737876",
+      "title": "Школа 2013",
+      "original": "School 2013",
+      "alias": "학교 2013",
+      "native": "학교 2013",
+      "altTitles": [],
+      "year": 2012,
+      "count": 16,
+      "country": "Южная Корея",
+      "net": "KBS2",
+      "networks": [
+        "KBS2"
+      ],
+      "genres": [
+        "Драма",
+        "Школа",
+        "Повседневность"
+      ],
+      "plot": "Два учителя с разными взглядами делят ответственность за один класс старшей школы. Их ученики, в том числе замкнутый Нам Сун и новенький Хын Су, переживают конфликты, давление успеваемости и испытания дружбы.",
+      "cast": [
+        "Kim Woo Bin",
+        "Park Se Young",
+        "Choi Daniel",
+        "Jang Na Ra",
+        "Ли Чон Сок"
+      ],
+      "source": "https://kbsworld.kbs.co.kr/program/view.php?pg_seq=735",
+      "posterSource": "https://www.tvmaze.com/shows/8296/school-2013",
+      "posterCredit": "KBS2 / TVmaze",
+      "posterOriginal": "https://static.tvmaze.com/uploads/images/original_untouched/585/1464356.jpg",
+      "status": "Завершён",
+      "sources": [
+        "https://kbsworld.kbs.co.kr/program/view.php?pg_seq=735",
+        "https://www.tvmaze.com/shows/8296/school-2013",
+        "https://www.tvmaze.com/shows/8296/school-2013/episodes",
+        "https://www.tvmaze.com/shows/8296/school-2013/cast",
+        "https://api.tvmaze.com/shows/8296/images",
+        "https://www.tvmaze.com/api",
+        "https://global.kbsmedia.co.kr/Guide/Data/2015%20KBS%20Program%20Guide_Drama.pdf#page=23",
+        "https://www.imdb.com/title/tt8737876/fullcredits/",
+        "https://www.kocowa.com/en_us/season/102744/school-2013"
+      ],
+      "posterNativeSize": [
+        553,
+        800
+      ],
+      "posterNativeSHA256": "f721ab64eb29b94e12975e5b485759ba711245b198bff299664a479e5b6456e4",
+      "posterSHA256": "c802847fe95da1eef921000bd9c89a798fd6e84727604bdade1f799730023f15",
+      "posterChanges": "WebP encoding at complete native dimensions; no crop, retouch, lettering, upscaling or generative reconstruction",
+      "season": 1,
+      "id": 2031,
+      "poster": "assets/posters/2031.webp"
+    },
+    {
+      "sourceKey": "tvmaze:24973",
+      "tvmazeId": 24973,
+      "imdb": "tt2700064",
+      "title": "Алиса из Чхондамдона",
+      "original": "Cheongdamdong Alice",
+      "alias": "청담동 앨리스",
+      "native": "청담동 앨리스",
+      "altTitles": [],
+      "year": 2012,
+      "count": 16,
+      "country": "Южная Корея",
+      "net": "SBS",
+      "networks": [
+        "SBS"
+      ],
+      "genres": [
+        "Романтика",
+        "Комедия",
+        "Драма"
+      ],
+      "plot": "Молодая дизайнер Хан Се Гён мечтает вырваться из бедности и попасть в мир дорогой моды. Знакомство с президентом люксовой компании Чха Сын Чжо заставляет её выбирать между выгодным браком и искренними чувствами.",
+      "cast": [
+        "Moon Geun Young",
+        "Park Si Hoo",
+        "So Yi Hyun",
+        "Kim Ji Suk"
+      ],
+      "source": "https://programs.sbs.co.kr/drama/alice/about/52122",
+      "posterSource": "https://www.tvmaze.com/shows/24973/cheongdamdong-alice",
+      "posterCredit": "SBS / TVmaze",
+      "posterOriginal": "https://static.tvmaze.com/uploads/images/original_untouched/585/1464365.jpg",
+      "status": "Завершён",
+      "sources": [
+        "https://programs.sbs.co.kr/drama/alice/about/52122",
+        "https://www.tvmaze.com/shows/24973/cheongdamdong-alice",
+        "https://www.tvmaze.com/shows/24973/cheongdamdong-alice/episodes",
+        "https://www.tvmaze.com/shows/24973/cheongdamdong-alice/cast",
+        "https://api.tvmaze.com/shows/24973/images",
+        "https://www.tvmaze.com/api",
+        "https://www.imdb.com/title/tt2700064/"
+      ],
+      "posterNativeSize": [
+        900,
+        1350
+      ],
+      "posterNativeSHA256": "77b0a2aef5994e89b1d9dcb49e8f4639e29944d8e7c60c21d6547c2a5d74dfa4",
+      "posterSHA256": "19c54504a24c9eead1ad75676245407633872d89ccfdbd064aab0f0dae88eebc",
+      "posterChanges": "WebP encoding at complete native dimensions; no crop, retouch, lettering, upscaling or generative reconstruction",
+      "season": 1,
+      "id": 2032,
+      "poster": "assets/posters/2032.webp"
+    },
+    {
+      "sourceKey": "tvmaze:15716",
+      "tvmazeId": 15716,
+      "imdb": "tt3865702",
+      "title": "Любители трота",
+      "original": "Trot Lovers",
+      "alias": "트로트의 연인",
+      "native": "트로트의 연인",
+      "altTitles": [],
+      "year": 2014,
+      "count": 16,
+      "country": "Южная Корея",
+      "net": "KBS2",
+      "networks": [
+        "KBS2"
+      ],
+      "genres": [
+        "Романтика",
+        "Комедия",
+        "Музыка"
+      ],
+      "plot": "Чхве Чхун Хи любит петь трот, но вынуждена много работать, чтобы содержать семью. Случай сводит её с высокомерным музыкантом, которому ненавистен этот жанр, и они начинают вместе путь к сцене.",
+      "cast": [
+        "Ji Hyun Woo",
+        "Чон Ын Джи",
+        "Shin Sung Rok",
+        "Ли Се Ён"
+      ],
+      "source": "https://kbsworld.kbs.co.kr/program/view.php?pg_seq=828",
+      "posterSource": "https://www.tvmaze.com/shows/15716/trot-lovers",
+      "posterCredit": "KBS2 / TVmaze",
+      "posterOriginal": "https://static.tvmaze.com/uploads/images/original_untouched/464/1162328.jpg",
+      "status": "Завершён",
+      "sources": [
+        "https://kbsworld.kbs.co.kr/program/view.php?pg_seq=828",
+        "https://www.tvmaze.com/shows/15716/trot-lovers",
+        "https://www.tvmaze.com/shows/15716/trot-lovers/episodes",
+        "https://www.tvmaze.com/shows/15716/trot-lovers/cast",
+        "https://api.tvmaze.com/shows/15716/images",
+        "https://www.tvmaze.com/api"
+      ],
+      "posterNativeSize": [
+        500,
+        750
+      ],
+      "posterNativeSHA256": "4cf2a7b899805ff87fcefe4c53d8e80c3f66b1f22d84e7e63a586741d856e11e",
+      "posterSHA256": "ca012b63b3d239f845ca719af59f2a8ccd319222cfad19e751bf4940d9d7decb",
+      "posterChanges": "WebP encoding at complete native dimensions; no crop, retouch, lettering, upscaling or generative reconstruction",
+      "season": 1,
+      "id": 2033,
+      "poster": "assets/posters/2033.webp"
+    },
+    {
+      "sourceKey": "tvmaze:17689",
+      "tvmazeId": 17689,
+      "imdb": "tt5124680",
+      "title": "Чудесные дни",
+      "original": "Wonderful Days",
+      "alias": "참 좋은 시절",
+      "native": "참 좋은 시절",
+      "altTitles": [],
+      "year": 2014,
+      "count": 50,
+      "country": "Южная Корея",
+      "net": "KBS2",
+      "networks": [
+        "KBS2"
+      ],
+      "genres": [
+        "Драма",
+        "Семейный",
+        "Романтика"
+      ],
+      "plot": "Покинув родной город подростком, Кан Дон Сок спустя много лет возвращается успешным прокурором. Встречи с первой любовью и родственниками заставляют его заново оценить своё прошлое и значение семьи.",
+      "cast": [
+        "Lee Seo Jin",
+        "Ok Taec Yeon",
+        "Kim Hee Sun"
+      ],
+      "source": "https://kbsworld.kbs.co.kr/program/view.php?pg_seq=789",
+      "posterSource": "https://www.tvmaze.com/shows/17689/wonderful-days",
+      "posterCredit": "KBS2 / TVmaze",
+      "posterOriginal": "https://static.tvmaze.com/uploads/images/original_untouched/59/148800.jpg",
+      "status": "Завершён",
+      "sources": [
+        "https://kbsworld.kbs.co.kr/program/view.php?pg_seq=789",
+        "https://www.tvmaze.com/shows/17689/wonderful-days",
+        "https://www.tvmaze.com/shows/17689/wonderful-days/episodes",
+        "https://www.tvmaze.com/shows/17689/wonderful-days/cast",
+        "https://api.tvmaze.com/shows/17689/images",
+        "https://www.tvmaze.com/api",
+        "https://www.imdb.com/title/tt5124680/"
+      ],
+      "posterNativeSize": [
+        680,
+        1000
+      ],
+      "posterNativeSHA256": "e9cc58de6a8d803a55b48264ff021336415a47329d41cc505aa992faedb155c6",
+      "posterSHA256": "5402567ccd17b7d24524b817b3542c5fbe55e9a9d26744f5e910d1f26da13cf7",
+      "posterChanges": "WebP encoding at complete native dimensions; no crop, retouch, lettering, upscaling or generative reconstruction",
+      "season": 1,
+      "id": 2034,
+      "poster": "assets/posters/2034.webp"
+    },
+    {
+      "sourceKey": "tvmaze:12394",
+      "tvmazeId": 12394,
+      "imdb": "tt3147968",
+      "title": "Каин и Авель",
+      "original": "Cain and Abel",
+      "alias": "카인과 아벨",
+      "native": "카인과 아벨",
+      "altTitles": [],
+      "year": 2009,
+      "count": 20,
+      "country": "Южная Корея",
+      "net": "SBS",
+      "networks": [
+        "SBS"
+      ],
+      "genres": [
+        "Драма",
+        "Медицина",
+        "Триллер"
+      ],
+      "plot": "Талантливый врач Ли Чхо Ин невольно становится соперником собственного старшего брата. Ревность и борьба за положение в больнице приводят к заговору, который разрушает прежнюю жизнь обоих.",
+      "cast": [
+        "So Ji Sub",
+        "Han Ji Min",
+        "Chae Jung An",
+        "Shin Hyun Joon"
+      ],
+      "source": "https://programs.sbs.co.kr/drama/cainabel/about/53707",
+      "posterSource": "https://www.tvmaze.com/shows/12394/cain-and-abel",
+      "posterCredit": "SBS / TVmaze",
+      "posterOriginal": "https://static.tvmaze.com/uploads/images/original_untouched/582/1456506.jpg",
+      "status": "Завершён",
+      "sources": [
+        "https://programs.sbs.co.kr/drama/cainabel/about/53707",
+        "https://www.tvmaze.com/shows/12394/cain-and-abel",
+        "https://www.tvmaze.com/shows/12394/cain-and-abel/episodes",
+        "https://www.tvmaze.com/shows/12394/cain-and-abel/cast",
+        "https://api.tvmaze.com/shows/12394/images",
+        "https://www.tvmaze.com/api"
+      ],
+      "posterNativeSize": [
+        725,
+        1027
+      ],
+      "posterNativeSHA256": "e684cfa4d41fe0e46c41bf0825f756df2971331eea5175f725b52808d2128d5d",
+      "posterSHA256": "9bd0606635c2772a78946ae48874d0aded88ff8c440a34753bef53421034a235",
+      "posterChanges": "WebP encoding at complete native dimensions; no crop, retouch, lettering, upscaling or generative reconstruction",
+      "season": 1,
+      "id": 2035,
+      "poster": "assets/posters/2035.webp"
+    },
+    {
+      "sourceKey": "tvmaze:23034",
+      "tvmazeId": 23034,
+      "imdb": "tt2185220",
+      "title": "Мужчина королевы Инхён",
+      "original": "Queen In Hyun's Man",
+      "alias": "인현왕후의 남자",
+      "native": "인현왕후의 남자",
+      "altTitles": [],
+      "year": 2012,
+      "count": 16,
+      "country": "Южная Корея",
+      "net": "tvN",
+      "networks": [
+        "tvN"
+      ],
+      "genres": [
+        "Романтика",
+        "Фэнтези",
+        "Исторический"
+      ],
+      "plot": "Учёный эпохи Чосон Ким Бун До пытается вернуть королеву Инхён ко двору. Загадочный талисман переносит его в современный Сеул, где он встречает начинающую актрису, которой предстоит сыграть ту самую королеву.",
+      "cast": [
+        "Ji Hyun Woo",
+        "Yoo In Na"
+      ],
+      "source": "https://tvn.cjenm.com/ko/queenandi/",
+      "posterSource": "https://www.tvmaze.com/shows/23034/queen-in-hyuns-man",
+      "posterCredit": "tvN / TVmaze",
+      "posterOriginal": "https://static.tvmaze.com/uploads/images/original_untouched/85/214200.jpg",
+      "status": "Завершён",
+      "sources": [
+        "https://tvn.cjenm.com/ko/queenandi/",
+        "https://www.tvmaze.com/shows/23034/queen-in-hyuns-man",
+        "https://www.tvmaze.com/shows/23034/queen-in-hyuns-man/episodes",
+        "https://www.tvmaze.com/shows/23034/queen-in-hyuns-man/cast",
+        "https://api.tvmaze.com/shows/23034/images",
+        "https://www.tvmaze.com/api"
+      ],
+      "posterNativeSize": [
+        520,
+        737
+      ],
+      "posterNativeSHA256": "ad27144bb3d9b06d3c50bd0d5ab4f957b8db8532ee0dadb54247e0b27adb0514",
+      "posterSHA256": "51831da0de712b6b51efa04897a13985428ae817337b105e577cd67219fae80a",
+      "posterChanges": "WebP encoding at complete native dimensions; no crop, retouch, lettering, upscaling or generative reconstruction",
+      "season": 1,
+      "id": 2036,
+      "poster": "assets/posters/2036.webp"
+    },
+    {
+      "sourceKey": "tvmaze:3725",
+      "tvmazeId": 3725,
+      "imdb": "tt3362414",
+      "title": "Подозрительная домработница",
+      "original": "The Suspicious Housekeeper",
+      "alias": "수상한 가정부",
+      "native": "수상한 가정부",
+      "altTitles": [],
+      "year": 2013,
+      "count": 20,
+      "country": "Южная Корея",
+      "net": "SBS",
+      "networks": [
+        "SBS"
+      ],
+      "genres": [
+        "Драма",
+        "Семейный",
+        "Детектив"
+      ],
+      "plot": "После смерти матери семья с четырьмя детьми нанимает необычную домработницу Пак Бок Нё. Её странная невозмутимость и готовность исполнять любые поручения постепенно вскрывают конфликты между отцом и детьми.",
+      "cast": [
+        "Чхве Джи У",
+        "Lee Sung Jae",
+        "Wang Ji Hye"
+      ],
+      "source": "https://programs.sbs.co.kr/drama/bocknyeo/about/53765",
+      "posterSource": "https://www.tvmaze.com/shows/3725/the-suspicious-housekeeper",
+      "posterCredit": "SBS / TVmaze",
+      "posterOriginal": "https://static.tvmaze.com/uploads/images/original_untouched/19/47560.jpg",
+      "status": "Завершён",
+      "sources": [
+        "https://programs.sbs.co.kr/drama/bocknyeo/about/53765",
+        "https://www.tvmaze.com/shows/3725/the-suspicious-housekeeper",
+        "https://www.tvmaze.com/shows/3725/the-suspicious-housekeeper/episodes",
+        "https://www.tvmaze.com/shows/3725/the-suspicious-housekeeper/cast",
+        "https://api.tvmaze.com/shows/3725/images",
+        "https://www.tvmaze.com/api"
+      ],
+      "posterNativeSize": [
+        651,
+        860
+      ],
+      "posterNativeSHA256": "3b3b18df0b041c253b9da88e4398358af75bdc93efd782ab29bffd8f3535f7d1",
+      "posterSHA256": "25c66cbce55a6b3ecd2b9f6bb062dd2c2ca9c313148c4b7e3d4eed1c5f96766b",
+      "posterChanges": "WebP encoding at complete native dimensions; no crop, retouch, lettering, upscaling or generative reconstruction",
+      "season": 1,
+      "id": 2037,
+      "poster": "assets/posters/2037.webp"
+    },
+    {
+      "sourceKey": "tvmaze:12543:season:1",
+      "tvmazeId": 12543,
+      "tvmazeSeasonId": 34467,
+      "imdb": "tt2881292",
+      "title": "Марс",
+      "original": "Mars",
+      "alias": "戰神",
+      "native": "戰神",
+      "altTitles": [
+        "Mars",
+        "Zhan Shen"
+      ],
+      "year": 2004,
+      "count": 21,
+      "country": "Тайвань",
+      "language": "Mandarin Chinese",
+      "net": "GTV",
+      "networks": [
+        "GTV"
+      ],
+      "genres": [
+        "Романтика",
+        "Драма"
+      ],
+      "plot": "Замкнутая студентка художественного факультета Ци Ло знакомится с Лином, общительным гонщиком и однокурсником. За их внешней непохожестью скрываются пережитые травмы; постепенно дружба помогает обоим решиться доверять друг другу.",
+      "cast": [
+        "Vic Zhou",
+        "Барби Сюй"
+      ],
+      "source": "https://www.tvmaze.com/shows/12543/mars",
+      "posterSource": "https://www.tvmaze.com/shows/12543/mars",
+      "posterOriginal": "https://static.tvmaze.com/uploads/images/original_untouched/42/107208.jpg",
+      "posterCredit": "GTV / TVmaze · оригинальный промопостер",
+      "status": "Завершён",
+      "sources": [
+        "https://api.tvmaze.com/shows/12543",
+        "https://api.tvmaze.com/shows/12543/seasons",
+        "https://api.tvmaze.com/shows/12543/episodes",
+        "https://api.tvmaze.com/shows/12543/cast",
+        "https://api.tvmaze.com/shows/12543/images",
+        "https://www.tvmaze.com/api"
+      ],
+      "seasonNote": "Первый исходный эфирный сезон; оригинальное титульное промо без изменений композиции, текста, размеров. Указаны уверенно сопоставленные актёры; не весь каст.",
+      "posterEvidence": {
+        "nativeSize": [
+          680,
+          1000
+        ],
+        "outputSize": [
+          680,
+          1000
+        ],
+        "sourceSha256": "468949996119f42c5145f38f403df15b348d6592eb52244b8100de092c5a33f3",
+        "sha256": "292810152c19576d18197dabed56bf4bcdabddeef513f70192e2abd7f65ef9f5",
+        "imageId": 106094,
+        "source": "https://static.tvmaze.com/uploads/images/original_untouched/42/107208.jpg",
+        "rights": "TVmaze API public caching terms; original artwork remains rights holder property, no individual CC assertion",
+        "verification": "Visual review of titled key art; exact season, episode data and cast matched through TVmaze."
+      },
+      "castEvidence": {
+        "Vic Zhou": {
+          "canonicalKey": "316-chou-vic",
+          "person": "Vic Zhou",
+          "newLicensedPhoto": false
+        },
+        "Барби Сюй": {
+          "canonicalKey": "",
+          "person": "Barbie Hsu",
+          "newLicensedPhoto": false
+        }
+      },
+      "id": 2038,
+      "poster": "assets/posters/2038.webp"
+    },
+    {
+      "sourceKey": "tvmaze:16011:season:1",
+      "tvmazeId": 16011,
+      "tvmazeSeasonId": 42455,
+      "imdb": "tt2473942",
+      "title": "Всегда с тобой",
+      "original": "In Time with You",
+      "alias": "我可能不會愛你",
+      "native": "我可能不會愛你",
+      "altTitles": [
+        "In Time with You",
+        "Я, возможно, не смогу любить тебя",
+        "Wo Ke Neng Bu Hui Ai Ni",
+        "Вовремя с тобой"
+      ],
+      "year": 2011,
+      "count": 13,
+      "country": "Тайвань",
+      "language": "Mandarin Chinese",
+      "net": "FTV",
+      "networks": [
+        "FTV"
+      ],
+      "genres": [
+        "Романтика",
+        "Драма"
+      ],
+      "plot": "Чэн Юцин и Ли Дарэнь дружат много лет и спорят, кто первым женится до тридцати пяти. Попытки устроить личную жизнь и встречи с бывшими заставляют их пересмотреть уверенность в том, что дружба никогда не станет любовью.",
+      "cast": [
+        "Ariel Lin",
+        "Sunny Wang",
+        "Chen Bo Lin"
+      ],
+      "source": "https://www.tvmaze.com/shows/16011/in-time-with-you",
+      "posterSource": "https://www.tvmaze.com/shows/16011/in-time-with-you",
+      "posterOriginal": "https://static.tvmaze.com/uploads/images/original_untouched/53/134222.jpg",
+      "posterCredit": "FTV / TVmaze · оригинальный промопостер",
+      "status": "Завершён",
+      "sources": [
+        "https://api.tvmaze.com/shows/16011",
+        "https://api.tvmaze.com/shows/16011/seasons",
+        "https://api.tvmaze.com/shows/16011/episodes",
+        "https://api.tvmaze.com/shows/16011/cast",
+        "https://api.tvmaze.com/shows/16011/images",
+        "https://www.tvmaze.com/api"
+      ],
+      "seasonNote": "Первый исходный эфирный сезон; оригинальное титульное промо без изменений композиции, текста, размеров. Указаны уверенно сопоставленные актёры; не весь каст.",
+      "posterEvidence": {
+        "nativeSize": [
+          680,
+          1000
+        ],
+        "outputSize": [
+          680,
+          1000
+        ],
+        "sourceSha256": "9bdefc797481af2a68b235e4d7cea56bbc1d273933e874c6239e11fea35da2d2",
+        "sha256": "b85cdcd30b56f87e4f7cccda1fb65f073278f569b0b7c4b8b9ee7e5c013786f6",
+        "imageId": 132873,
+        "source": "https://static.tvmaze.com/uploads/images/original_untouched/53/134222.jpg",
+        "rights": "TVmaze API public caching terms; original artwork remains rights holder property, no individual CC assertion",
+        "verification": "Visual review of titled key art; exact season, episode data and cast matched through TVmaze."
+      },
+      "castEvidence": {
+        "Ariel Lin": {
+          "canonicalKey": "359-lin-ariel",
+          "person": "Ariel Lin",
+          "newLicensedPhoto": false
+        },
+        "Sunny Wang": {
+          "canonicalKey": "2166-wang-sunny",
+          "person": "Sunny Wang",
+          "newLicensedPhoto": false
+        },
+        "Chen Bo Lin": {
+          "canonicalKey": "680-chen-bo-lin",
+          "person": "Bolin Chen",
+          "newLicensedPhoto": false
+        }
+      },
+      "id": 2039,
+      "poster": "assets/posters/2039.webp"
+    },
+    {
+      "sourceKey": "tvmaze:16294:season:1",
+      "tvmazeId": 16294,
+      "tvmazeSeasonId": 43217,
+      "imdb": "tt1313168",
+      "title": "Мисс Неудача",
+      "original": "Miss No Good",
+      "alias": "不良笑花",
+      "native": "不良笑花",
+      "altTitles": [
+        "Miss No Good",
+        "Неудачница",
+        "Bu Liang Xiao Hua",
+        "Мисс Нетак"
+      ],
+      "year": 2008,
+      "count": 14,
+      "country": "Тайвань",
+      "language": "Mandarin Chinese",
+      "net": "CTS",
+      "networks": [
+        "CTS"
+      ],
+      "genres": [
+        "Комедия",
+        "Романтика"
+      ],
+      "plot": "Сяохуа ведёт магазин аксессуаров и гордится необычным стилем. Когда давний знакомый возвращается из Японии, девушка обращается к стилисту Тан Мэню за помощью, не подозревая, насколько сильно перемены в её образе изменят отношения с окружающими.",
+      "cast": [
+        "Rainie Yang",
+        "Michelle Chen"
+      ],
+      "source": "https://www.tvmaze.com/shows/16294/miss-no-good",
+      "posterSource": "https://www.tvmaze.com/shows/16294/miss-no-good",
+      "posterOriginal": "https://static.tvmaze.com/uploads/images/original_untouched/54/135923.jpg",
+      "posterCredit": "CTS / TVmaze · оригинальный промопостер",
+      "status": "Завершён",
+      "sources": [
+        "https://api.tvmaze.com/shows/16294",
+        "https://api.tvmaze.com/shows/16294/seasons",
+        "https://api.tvmaze.com/shows/16294/episodes",
+        "https://api.tvmaze.com/shows/16294/cast",
+        "https://api.tvmaze.com/shows/16294/images",
+        "https://www.tvmaze.com/api"
+      ],
+      "seasonNote": "Первый исходный эфирный сезон; оригинальное титульное промо без изменений композиции, текста, размеров. Указаны уверенно сопоставленные актёры; не весь каст.",
+      "posterEvidence": {
+        "nativeSize": [
+          680,
+          1000
+        ],
+        "outputSize": [
+          680,
+          1000
+        ],
+        "sourceSha256": "358e49bbaf2c3e792055fd5297843ed1041d32b081dddff989cc3831b0aa3dd1",
+        "sha256": "345b82fb52b3df39f0164297804cc746cf114a32bd4144714c8ba8a31af34801",
+        "imageId": 134563,
+        "source": "https://static.tvmaze.com/uploads/images/original_untouched/54/135923.jpg",
+        "rights": "TVmaze API public caching terms; original artwork remains rights holder property, no individual CC assertion",
+        "verification": "Visual review of titled key art; exact season, episode data and cast matched through TVmaze."
+      },
+      "castEvidence": {
+        "Rainie Yang": {
+          "canonicalKey": "",
+          "person": "Rainie Yang",
+          "newLicensedPhoto": false
+        },
+        "Michelle Chen": {
+          "canonicalKey": "334-chen-michelle",
+          "person": "Michelle Chen",
+          "newLicensedPhoto": false
+        }
+      },
+      "id": 2040,
+      "poster": "assets/posters/2040.webp"
+    },
+    {
+      "sourceKey": "tvmaze:16153:season:1",
+      "tvmazeId": 16153,
+      "tvmazeSeasonId": 42746,
+      "imdb": "tt1641680",
+      "title": "Привет, моя красавица!",
+      "original": "Hi My Sweetheart",
+      "alias": "海派甜心",
+      "native": "海派甜心",
+      "altTitles": [
+        "Hi My Sweetheart",
+        "Hai Pai Tian Xin",
+        "Привет, моя милая"
+      ],
+      "year": 2009,
+      "count": 14,
+      "country": "Тайвань",
+      "language": "Mandarin Chinese",
+      "net": "CTS",
+      "networks": [
+        "CTS"
+      ],
+      "genres": [
+        "Комедия",
+        "Романтика"
+      ],
+      "plot": "Неуверенный в себе студент Сюэ Хай знакомится с решительной Баочжу, которая защищает его от насмешек. Недоразумение разлучает их, но спустя годы молодой человек возвращается с новым обликом, намереваясь отомстить за мнимое предательство.",
+      "cast": [
+        "Rainie Yang",
+        "Lee Wei"
+      ],
+      "source": "https://www.tvmaze.com/shows/16153/hi-my-sweetheart",
+      "posterSource": "https://www.tvmaze.com/shows/16153/hi-my-sweetheart",
+      "posterOriginal": "https://static.tvmaze.com/uploads/images/original_untouched/54/135072.jpg",
+      "posterCredit": "CTS / TVmaze · оригинальный промопостер",
+      "status": "Завершён",
+      "sources": [
+        "https://api.tvmaze.com/shows/16153",
+        "https://api.tvmaze.com/shows/16153/seasons",
+        "https://api.tvmaze.com/shows/16153/episodes",
+        "https://api.tvmaze.com/shows/16153/cast",
+        "https://api.tvmaze.com/shows/16153/images",
+        "https://www.tvmaze.com/api"
+      ],
+      "seasonNote": "Первый исходный эфирный сезон; оригинальное титульное промо без изменений композиции, текста, размеров. Указаны уверенно сопоставленные актёры; не весь каст.",
+      "posterEvidence": {
+        "nativeSize": [
+          680,
+          1000
+        ],
+        "outputSize": [
+          680,
+          1000
+        ],
+        "sourceSha256": "f057414895489d7de64398da6f4e17ec225e71785b6587c4c3995c0a5370dc86",
+        "sha256": "8336f26b2a5454d1a32a3d863571be5a064013fd1b50bdff4699358d0f7e0a34",
+        "imageId": 133719,
+        "source": "https://static.tvmaze.com/uploads/images/original_untouched/54/135072.jpg",
+        "rights": "TVmaze API public caching terms; original artwork remains rights holder property, no individual CC assertion",
+        "verification": "Visual review of titled key art; exact season, episode data and cast matched through TVmaze."
+      },
+      "castEvidence": {
+        "Rainie Yang": {
+          "canonicalKey": "",
+          "person": "Rainie Yang",
+          "newLicensedPhoto": false
+        },
+        "Lee Wei": {
+          "canonicalKey": "867-lee-wei",
+          "person": "Lee Wei",
+          "newLicensedPhoto": false
+        }
+      },
+      "id": 2041,
+      "poster": "assets/posters/2041.webp"
+    },
+    {
+      "sourceKey": "tvmaze:34860:season:1",
+      "tvmazeId": 34860,
+      "tvmazeSeasonId": 81278,
+      "imdb": "tt1405797",
+      "title": "Любовь под одной крышей",
+      "original": "ToGetHer",
+      "alias": "愛就宅一起",
+      "native": "愛就宅一起",
+      "altTitles": [
+        "ToGetHer",
+        "Superstar Express",
+        "Ai Jiu Zhai Yi Qi",
+        "Вместе"
+      ],
+      "year": 2009,
+      "count": 12,
+      "country": "Тайвань",
+      "language": "Mandarin Chinese",
+      "net": "CTV",
+      "networks": [
+        "CTV"
+      ],
+      "genres": [
+        "Комедия",
+        "Романтика"
+      ],
+      "plot": "После скандалов популярный певец Марс теряет деньги и снимает жильё у тихой домоседки Мо Мо. Неожиданное соседство и дружба с её давним знакомым помогают ему разобраться в собственных ошибках и заново оценить близкие отношения.",
+      "cast": [
+        "Rainie Yang",
+        "George Hu",
+        "Jiro Wang"
+      ],
+      "source": "https://www.tvmaze.com/shows/34860/together",
+      "posterSource": "https://www.tvmaze.com/shows/34860/together",
+      "posterOriginal": "https://static.tvmaze.com/uploads/images/original_untouched/145/364865.jpg",
+      "posterCredit": "CTV / TVmaze · оригинальный промопостер",
+      "status": "Завершён",
+      "sources": [
+        "https://api.tvmaze.com/shows/34860",
+        "https://api.tvmaze.com/shows/34860/seasons",
+        "https://api.tvmaze.com/shows/34860/episodes",
+        "https://api.tvmaze.com/shows/34860/cast",
+        "https://api.tvmaze.com/shows/34860/images",
+        "https://www.tvmaze.com/api"
+      ],
+      "seasonNote": "Первый исходный эфирный сезон; оригинальное титульное промо без изменений композиции, текста, размеров. Указаны уверенно сопоставленные актёры; не весь каст.",
+      "posterEvidence": {
+        "nativeSize": [
+          680,
+          1000
+        ],
+        "outputSize": [
+          680,
+          1000
+        ],
+        "sourceSha256": "e67f343f87fd69402fcd610a3b0a3aae000c8770168b21a2e214ea749b64e4d6",
+        "sha256": "8a3b542d6ebfcfe81ef2ef586e81ba08ee98dd5d634903c819e0dc69bd270544",
+        "imageId": 362314,
+        "source": "https://static.tvmaze.com/uploads/images/original_untouched/145/364865.jpg",
+        "rights": "TVmaze API public caching terms; original artwork remains rights holder property, no individual CC assertion",
+        "verification": "Visual review of titled key art; exact season, episode data and cast matched through TVmaze."
+      },
+      "castEvidence": {
+        "Rainie Yang": {
+          "canonicalKey": "",
+          "person": "Rainie Yang",
+          "newLicensedPhoto": false
+        },
+        "George Hu": {
+          "canonicalKey": "1280-hu-george",
+          "person": "George Hu",
+          "newLicensedPhoto": false
+        },
+        "Jiro Wang": {
+          "canonicalKey": "",
+          "person": "Jiro Wang",
+          "newLicensedPhoto": true
+        }
+      },
+      "id": 2042,
+      "poster": "assets/posters/2042.webp"
+    },
+    {
+      "sourceKey": "tvmaze:51751:season:1",
+      "tvmazeId": 51751,
+      "tvmazeSeasonId": 116341,
+      "imdb": "tt13317376",
+      "title": "Каратель дьявола",
+      "original": "The Devil Punisher",
+      "alias": "天巡者",
+      "native": "天巡者",
+      "altTitles": [
+        "The Devil Punisher",
+        "Tian Xun Zhe",
+        "Истребитель демонов"
+      ],
+      "year": 2020,
+      "count": 20,
+      "country": "Тайвань",
+      "language": "Mandarin Chinese",
+      "net": "TTV",
+      "networks": [
+        "TTV"
+      ],
+      "genres": [
+        "Фэнтези",
+        "Романтика"
+      ],
+      "plot": "Чжун Куй ведёт двойную жизнь: днём он пекарь, ночью охраняет мир людей от нечисти. Встретив возлюбленную, утратившую воспоминания о прошлых жизнях, он пытается вернуть её память и защитить от сверхъестественных угроз.",
+      "cast": [
+        "Mike He",
+        "Ivy Shao"
+      ],
+      "source": "https://www.netflix.com/tw-en/title/81346818",
+      "posterSource": "https://www.tvmaze.com/shows/51751/the-devil-punisher",
+      "posterOriginal": "https://static.tvmaze.com/uploads/images/original_untouched/281/703757.jpg",
+      "posterCredit": "TTV / TVmaze · оригинальный промопостер",
+      "status": "Завершён",
+      "sources": [
+        "https://api.tvmaze.com/shows/51751",
+        "https://api.tvmaze.com/shows/51751/seasons",
+        "https://api.tvmaze.com/shows/51751/episodes",
+        "https://api.tvmaze.com/shows/51751/cast",
+        "https://api.tvmaze.com/shows/51751/images",
+        "https://www.tvmaze.com/api",
+        "https://www.netflix.com/tw-en/title/81346818"
+      ],
+      "seasonNote": "Первый исходный эфирный сезон; оригинальное титульное промо без изменений композиции, текста, размеров. Указаны уверенно сопоставленные актёры; не весь каст.",
+      "posterEvidence": {
+        "nativeSize": [
+          680,
+          1000
+        ],
+        "outputSize": [
+          680,
+          1000
+        ],
+        "sourceSha256": "8edce0a3c2729f0d63edb06dbc222c527a4bb0e5a3a3e3ac338d1dfe1ef56f48",
+        "sha256": "a1b3661659330f576e2efc046015c30779e06bfcefa1d965e341e4d5ea4d662a",
+        "imageId": null,
+        "source": "https://static.tvmaze.com/uploads/images/original_untouched/281/703757.jpg",
+        "rights": "TVmaze API public caching terms; original artwork remains rights holder property, no individual CC assertion",
+        "verification": "Visual review of titled key art; exact season, episode data and cast matched through TVmaze."
+      },
+      "castEvidence": {
+        "Mike He": {
+          "canonicalKey": "330-he-mike",
+          "person": "Mike He",
+          "newLicensedPhoto": false
+        },
+        "Ivy Shao": {
+          "canonicalKey": "3989-shao-ivy",
+          "person": "Ivy Shao",
+          "newLicensedPhoto": false
+        }
+      },
+      "id": 2043,
+      "poster": "assets/posters/2043.webp"
+    },
+    {
+      "sourceKey": "tvmaze:15984:season:1",
+      "tvmazeId": 15984,
+      "tvmazeSeasonId": 42346,
+      "imdb": "tt1848064",
+      "title": "Для тебя во всём цвету",
+      "original": "Hana Kimi",
+      "alias": "花樣少年少女",
+      "native": "花樣少年少女",
+      "altTitles": [
+        "Hana Kimi",
+        "Hanazakarino Kimitachihe",
+        "Hua Yang Shao Nian Shao Nu",
+        "Для тебя во всём цвету (тайваньская версия)"
+      ],
+      "year": 2006,
+      "count": 15,
+      "country": "Тайвань",
+      "language": "Mandarin Chinese",
+      "net": "CTS",
+      "networks": [
+        "CTS"
+      ],
+      "genres": [
+        "Комедия",
+        "Романтика",
+        "Школа"
+      ],
+      "plot": "Увлечённая прыжками в высоту Жуйси решает учиться рядом со своим кумиром и поступает в школу для мальчиков, скрывая свою личность. Новые друзья, тренировки и случайное раскрытие тайны превращают её школьную жизнь в череду комических испытаний.",
+      "cast": [
+        "Danson Tang",
+        "Jiro Wang"
+      ],
+      "source": "https://www.tvmaze.com/shows/15984/hana-kimi",
+      "posterSource": "https://www.tvmaze.com/shows/15984/hana-kimi",
+      "posterOriginal": "https://static.tvmaze.com/uploads/images/original_untouched/53/134057.jpg",
+      "posterCredit": "CTS / TVmaze · оригинальный промопостер",
+      "status": "Завершён",
+      "sources": [
+        "https://api.tvmaze.com/shows/15984",
+        "https://api.tvmaze.com/shows/15984/seasons",
+        "https://api.tvmaze.com/shows/15984/episodes",
+        "https://api.tvmaze.com/shows/15984/cast",
+        "https://api.tvmaze.com/shows/15984/images",
+        "https://www.tvmaze.com/api"
+      ],
+      "seasonNote": "Первый исходный эфирный сезон; оригинальное титульное промо без изменений композиции, текста, размеров. Указаны уверенно сопоставленные актёры; не весь каст.",
+      "posterEvidence": {
+        "nativeSize": [
+          680,
+          1000
+        ],
+        "outputSize": [
+          680,
+          1000
+        ],
+        "sourceSha256": "7c570e5e5917b7f1733b774a4c3fa2595f6bf75ecc59dab79db778e7c4b95d7d",
+        "sha256": "7646dfc894281521d93896c5d989e377be1559eef5bf2f3ccba815d986bc2ba5",
+        "imageId": 132709,
+        "source": "https://static.tvmaze.com/uploads/images/original_untouched/53/134057.jpg",
+        "rights": "TVmaze API public caching terms; original artwork remains rights holder property, no individual CC assertion",
+        "verification": "Visual review of titled key art; exact season, episode data and cast matched through TVmaze."
+      },
+      "castEvidence": {
+        "Danson Tang": {
+          "canonicalKey": "266-tang-danson",
+          "person": "Danson Tang",
+          "newLicensedPhoto": false
+        },
+        "Jiro Wang": {
+          "canonicalKey": "",
+          "person": "Jiro Wang",
+          "newLicensedPhoto": true
+        }
+      },
+      "id": 2044,
+      "poster": "assets/posters/2044.webp"
     }
   ],
   "actors": [
@@ -7448,6 +8523,30 @@
       ],
       "tvmazePersonId": 323387,
       "image": "assets/actor-wukangren-expansion.webp"
+    },
+    {
+      "name": "Jiro Wang",
+      "english": "Jiro Wang",
+      "native": "汪東城",
+      "birth": "1981-08-24",
+      "birthplace": "Taipei",
+      "country": "Тайвань",
+      "biography": "Тайваньский певец и актёр, участник группы Fahrenheit. Сыграл Цзинь Сю И в сериале «Для тебя во всём цвету» и певца Марса в романтической комедии «Любовь под одной крышей».",
+      "photoSource": "https://commons.wikimedia.org/wiki/File:JIROWANG.jpg",
+      "photoOriginal": "https://upload.wikimedia.org/wikipedia/commons/f/f4/JIROWANG.jpg",
+      "author": "Terrilam",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "photoChanges": "Converted to WebP; composition and native dimensions retained",
+      "sources": [
+        "https://commons.wikimedia.org/wiki/File:JIROWANG.jpg",
+        "https://commons.wikimedia.org/wiki/Category:Jiro_Wang",
+        "https://api.tvmaze.com/people/126442",
+        "https://api.tvmaze.com/shows/15984/cast",
+        "https://api.tvmaze.com/shows/34860/cast"
+      ],
+      "tvmazePersonId": 126442,
+      "image": "assets/actor-jirowang-expansion.webp"
     }
   ],
   "runs": [
@@ -9080,6 +10179,88 @@
       ],
       "source": "TVmaze original title-bearing promo art, exact IMDb and distributor/broadcaster or premiere facts, verified known actor identities or new reviewed Commons portraits. No poster retouch or upscaling.",
       "cursor": "Taiwan drama verified against v101 2010 title records, 4373 actor display names. Excluded novel/DVD covers and unverified lead identities."
+    },
+    {
+      "date": "2026-12-30T01:48:52.579Z",
+      "newTitleIds": [
+        2028,
+        2029,
+        2030,
+        2031
+      ],
+      "newActors": [],
+      "skipped": [
+        "Six already existing IDs: Heirs 16, I Hear Your Voice 17, My Love from the Star 61, Healer 64, Pinocchio 65, Good Doctor 84"
+      ],
+      "pending": [
+        "School 2013 supporting Choi Chang Yeop and Kwak Jung Wook await licensed portraits; main cast exact official KOCOWA. TVmaze IMDb points to 1999 franchise; exact season IMDb tt8737876 verified."
+      ],
+      "source": "TVmaze exact show/episode/cast + official SBS, tvN and KBS sources; native unedited title art.",
+      "cursor": "hour0445-korea-first"
+    },
+    {
+      "date": "2026-12-30T01:48:52.673Z",
+      "newTitleIds": [
+        2032,
+        2033,
+        2034,
+        2035,
+        2036,
+        2037
+      ],
+      "newActors": [],
+      "skipped": [
+        "Night Watchman duplicate ID1935; Two Cops duplicate ID818"
+      ],
+      "pending": [
+        "Angel Eyes TVmaze English art not yet traceable to exact distributor, hold; My Lovely Girl two canonical indexes for same Korean actor Kim Myung Soo, hold until explicit canonical mapping."
+      ],
+      "source": "TVmaze exact show/episode/cast + official SBS, tvN and KBS sources; native unedited title art.",
+      "cursor": "hour0445-korea-more"
+    },
+    {
+      "date": "2026-12-30T01:49:14.415Z",
+      "newTitleIds": [
+        2038,
+        2039,
+        2040,
+        2041,
+        2042,
+        2043,
+        2044
+      ],
+      "newActors": [
+        "Jiro Wang"
+      ],
+      "skipped": [],
+      "pending": [
+        {
+          "title": "Silence",
+          "reason": "Only 300×441 verified original; seek larger official image"
+        },
+        {
+          "title": "The Prince Who Turns Into a Frog",
+          "reason": "Only 300×422 verified image"
+        },
+        {
+          "title": "Black and White",
+          "reason": "TVmaze cast missing; seek official credits"
+        },
+        {
+          "title": "Romantic Princess",
+          "reason": "No unambiguously matched existing cast; seek licensed photo"
+        },
+        {
+          "title": "Long Vacation, Beautiful Life, Hero",
+          "reason": "No matched existing principal cast; licensed portraits required"
+        },
+        {
+          "title": "Для тебя во всём цвету",
+          "reason": "Jiro Wang primary ensemble actor verified; Ella Chen and Wu Chun portraits not confirmed; include only if lead ensemble is sufficient, otherwise exclude this title until next run"
+        }
+      ],
+      "source": "TVmaze Taiwanese original series exact season and cast; visually inspected original promo",
+      "cursor": null
     }
   ]
 }
