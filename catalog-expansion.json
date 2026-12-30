@@ -9328,6 +9328,847 @@
       },
       "id": 2062,
       "poster": "assets/posters/2062.webp"
+    },
+    {
+      "sourceKey": "tvmaze:34592",
+      "tvmazeId": 34592,
+      "imdb": "tt2492484",
+      "title": "Да, я согласна!",
+      "original": "I Do, I Do",
+      "alias": "아이두 아이두",
+      "native": "아이두 아이두",
+      "altTitles": [
+        "Love Coolly, Live Straight",
+        "아이두 아이두"
+      ],
+      "year": 2012,
+      "count": 16,
+      "country": "Южная Корея",
+      "language": "Korean",
+      "net": "MBC",
+      "networks": [
+        "MBC"
+      ],
+      "genres": [
+        "Романтика",
+        "Комедия"
+      ],
+      "plot": "Успешная дизайнер обуви, привыкшая жить ради работы, после случайной встречи с молодым сотрудником обнаруживает, что беременна. Ей приходится заново решить, чего она хочет от карьеры, семьи и любви.",
+      "cast": [
+        "Kim Sun Ah",
+        "Lee Jang Woo",
+        "Им Су Хян"
+      ],
+      "source": "https://content.mbc.co.kr/program/drama/2599365_64285.html",
+      "posterSource": "https://www.tvmaze.com/shows/34592/i-do-i-do",
+      "posterOriginal": "https://static.tvmaze.com/uploads/images/original_untouched/462/1157464.jpg",
+      "posterCredit": "MBC / TVmaze · оригинальный промопостер",
+      "status": "Завершён",
+      "sources": [
+        "https://content.mbc.co.kr/program/drama/2599365_64285.html",
+        "https://api.tvmaze.com/shows/34592",
+        "https://api.tvmaze.com/shows/34592/episodes",
+        "https://api.tvmaze.com/shows/34592/cast",
+        "https://api.tvmaze.com/shows/34592/images",
+        "https://www.tvmaze.com/api"
+      ],
+      "posterEvidence": {
+        "nativeSize": [
+          500,
+          746
+        ],
+        "outputSize": [
+          500,
+          746
+        ],
+        "sourceSha256": "9017b4b9809be13d78f636f91300e26f273804d7a8ca66b2014aa88f9c7617ea",
+        "sha256": "fd4dc712af99724a73e2414db0e2c8f4bc60280320cdd166a3ce6ffbf28b523c",
+        "source": "https://static.tvmaze.com/uploads/images/original_untouched/462/1157464.jpg",
+        "rights": "TVmaze API public caching terms; original rights remain with publisher. No claim of individual CC license.",
+        "verification": "Visual review of titled key art; same composition and dimensions, WebP conversion only."
+      },
+      "id": 2063,
+      "poster": "assets/posters/2063.webp"
+    },
+    {
+      "sourceKey": "tvmaze:17368",
+      "tvmazeId": 17368,
+      "imdb": "",
+      "title": "Королева офиса",
+      "original": "The Queen of Office",
+      "alias": "직장의 신",
+      "native": "직장의 신",
+      "altTitles": [
+        "Office God",
+        "God of the Workplace",
+        "Jikjangui Shin",
+        "직장의 신",
+        "Dorawayo Miseukim",
+        "Come Back, Miss Kim",
+        "돌아와요 미스김"
+      ],
+      "year": 2013,
+      "count": 16,
+      "country": "Южная Корея",
+      "language": "Korean",
+      "net": "KBS2",
+      "networks": [
+        "KBS2"
+      ],
+      "genres": [
+        "Романтика",
+        "Комедия"
+      ],
+      "plot": "Временная сотрудница мисс Ким удивляет коллег своей невероятной компетентностью и строгим отношением к рабочему времени. Её независимость сталкивается с привычками начальства и меняет атмосферу в офисе.",
+      "cast": [
+        "Ким Хе Су",
+        "Oh Ji Ho",
+        "Ли Хи Джун",
+        "Jeon Hye Bin",
+        "Jung Yoo Mi"
+      ],
+      "source": "https://kbsworld.kbs.co.kr/program/view.php?pg_seq=637",
+      "posterSource": "https://www.tvmaze.com/shows/17368/the-queen-of-office",
+      "posterOriginal": "https://static.tvmaze.com/uploads/images/original_untouched/58/146476.jpg",
+      "posterCredit": "KBS2 / TVmaze · оригинальный промопостер",
+      "status": "Завершён",
+      "sources": [
+        "https://kbsworld.kbs.co.kr/program/view.php?pg_seq=637",
+        "https://api.tvmaze.com/shows/17368",
+        "https://api.tvmaze.com/shows/17368/episodes",
+        "https://api.tvmaze.com/shows/17368/cast",
+        "https://api.tvmaze.com/shows/17368/images",
+        "https://www.tvmaze.com/api"
+      ],
+      "posterEvidence": {
+        "nativeSize": [
+          680,
+          1000
+        ],
+        "outputSize": [
+          680,
+          1000
+        ],
+        "sourceSha256": "227eda1257d87b64e559eb7d8157a055f4eba3c409b7fe2a9ae9caa41c3a3380",
+        "sha256": "40166a06516607fc22df225e24089ff4ab22e55f35380894ea78edc03b30a4ec",
+        "source": "https://static.tvmaze.com/uploads/images/original_untouched/58/146476.jpg",
+        "rights": "TVmaze API public caching terms; original rights remain with publisher. No claim of individual CC license.",
+        "verification": "Visual review of titled key art; same composition and dimensions, WebP conversion only."
+      },
+      "id": 2064,
+      "poster": "assets/posters/2064.webp"
+    },
+    {
+      "sourceKey": "tvmaze:16782",
+      "tvmazeId": 16782,
+      "imdb": "tt5478360",
+      "title": "Женщина, которая всё ещё хочет выйти замуж",
+      "original": "The Woman Who Still Wants to Marry",
+      "alias": "아직도 결혼하고 싶은 여자",
+      "native": "아직도 결혼하고 싶은 여자",
+      "altTitles": [
+        "아직도 결혼하고 싶은 여자"
+      ],
+      "year": 2010,
+      "count": 16,
+      "country": "Южная Корея",
+      "language": "Korean",
+      "net": "MBC",
+      "networks": [
+        "MBC"
+      ],
+      "genres": [
+        "Романтика",
+        "Комедия"
+      ],
+      "plot": "Три подруги после тридцати пытаются найти равновесие между работой, личными мечтами и любовью. Репортёр Шин Ён неожиданно сближается с музыкантом, который намного моложе неё.",
+      "cast": [
+        "Park Jin Hee",
+        "Kim Bum",
+        "Uhm Ji Won",
+        "Wang Bit Na",
+        "Lee Pil Mo"
+      ],
+      "source": "https://content.mbc.co.kr/program/drama/2602408_64284.html",
+      "posterSource": "https://www.tvmaze.com/shows/16782/the-woman-who-still-wants-to-marry",
+      "posterOriginal": "https://static.tvmaze.com/uploads/images/original_untouched/56/140144.jpg",
+      "posterCredit": "MBC / TVmaze · оригинальный промопостер",
+      "status": "Завершён",
+      "sources": [
+        "https://content.mbc.co.kr/program/drama/2602408_64284.html",
+        "https://api.tvmaze.com/shows/16782",
+        "https://api.tvmaze.com/shows/16782/episodes",
+        "https://api.tvmaze.com/shows/16782/cast",
+        "https://api.tvmaze.com/shows/16782/images",
+        "https://www.tvmaze.com/api"
+      ],
+      "posterEvidence": {
+        "nativeSize": [
+          680,
+          1000
+        ],
+        "outputSize": [
+          680,
+          1000
+        ],
+        "sourceSha256": "b2cccf73fa5d0bc7c2577cf7dae6c49ef6de10e07f1a37e42fab937c2b819ad9",
+        "sha256": "02bf345e761ac79abff383e4377da158da1b065799073f8853b08f755ab098fc",
+        "source": "https://static.tvmaze.com/uploads/images/original_untouched/56/140144.jpg",
+        "rights": "TVmaze API public caching terms; original rights remain with publisher. No claim of individual CC license.",
+        "verification": "Visual review of titled key art; same composition and dimensions, WebP conversion only."
+      },
+      "id": 2065,
+      "poster": "assets/posters/2065.webp"
+    },
+    {
+      "sourceKey": "tvmaze:2927",
+      "tvmazeId": 2927,
+      "imdb": "",
+      "title": "Величайшая свадьба",
+      "original": "The Greatest Marriage",
+      "alias": "최고의 결혼",
+      "native": "최고의 결혼",
+      "altTitles": [
+        "최고의 결혼",
+        "The Greatest Wedding",
+        "Best Wedding",
+        "Greatest Marriage",
+        "Best Marriage",
+        "Choigoui Gyulhon",
+        "Love and Marriage",
+        "Великая свадьба",
+        "Величайшая свадьба",
+        "Великолепный брак",
+        "Лучший брак",
+        "Лучшая свадьба"
+      ],
+      "year": 2014,
+      "count": 16,
+      "country": "Южная Корея",
+      "language": "Korean",
+      "net": "TV Chosun",
+      "networks": [
+        "TV Chosun"
+      ],
+      "genres": [
+        "Романтика",
+        "Мелодрама"
+      ],
+      "plot": "Известная телеведущая Ча Ки Ён решает воспитывать ребёнка без брака. Её выбор вызывает общественное осуждение, осложняет карьеру и заставляет окружающих пересмотреть собственные представления о семье.",
+      "cast": [
+        "Park Shi Yeon",
+        "Bae Soo Bin",
+        "Noh Min Woo",
+        "Uhm Hyun Kyung"
+      ],
+      "source": "https://news.tvchosun.com/site/data/html_dir/2014/12/05/2014120590260.html",
+      "posterSource": "https://www.tvmaze.com/shows/2927/the-greatest-marriage",
+      "posterOriginal": "https://static.tvmaze.com/uploads/images/original_untouched/43/109409.jpg",
+      "posterCredit": "TV Chosun / TVmaze · оригинальный промопостер",
+      "status": "Завершён",
+      "sources": [
+        "https://news.tvchosun.com/site/data/html_dir/2014/12/05/2014120590260.html",
+        "https://api.tvmaze.com/shows/2927",
+        "https://api.tvmaze.com/shows/2927/episodes",
+        "https://api.tvmaze.com/shows/2927/cast",
+        "https://api.tvmaze.com/shows/2927/images",
+        "https://www.tvmaze.com/api"
+      ],
+      "posterEvidence": {
+        "nativeSize": [
+          740,
+          1109
+        ],
+        "outputSize": [
+          740,
+          1109
+        ],
+        "sourceSha256": "75a8e28c4f566044d24b954743e38fbf0012e77f997fe795d1c4105ae269c1f7",
+        "sha256": "55ea3d1a6516179904869c23db8129a8839860445898926adcfb64df1bdf57db",
+        "source": "https://static.tvmaze.com/uploads/images/original_untouched/43/109409.jpg",
+        "rights": "TVmaze API public caching terms; original rights remain with publisher. No claim of individual CC license.",
+        "verification": "Visual review of titled key art; same composition and dimensions, WebP conversion only."
+      },
+      "id": 2066,
+      "poster": "assets/posters/2066.webp"
+    },
+    {
+      "sourceKey": "tvmaze:3960",
+      "tvmazeId": 3960,
+      "imdb": "tt3284102",
+      "title": "Премьер-министр и я",
+      "original": "Prime Minister and I",
+      "alias": "총리와 나",
+      "native": "총리와 나",
+      "altTitles": [
+        "총리와 나",
+        "Chongriwa Na",
+        "The Prime Minister and I"
+      ],
+      "year": 2013,
+      "count": 17,
+      "country": "Южная Корея",
+      "language": "Korean",
+      "net": "KBS2",
+      "networks": [
+        "KBS2"
+      ],
+      "genres": [
+        "Романтика",
+        "Комедия"
+      ],
+      "plot": "Молодая журналистка оказывается в центре скандала с премьер-министром, который один воспитывает троих детей. Чтобы защитить его репутацию, герои заключают фиктивный брак, постепенно становящийся настоящей семьёй.",
+      "cast": [
+        "Lee Bum Soo",
+        "Им Юн А",
+        "Yun Si Yun",
+        "Chae Jung An"
+      ],
+      "source": "https://kbsworld.kbs.co.kr/program/view.php?pg_seq=763",
+      "posterSource": "https://www.tvmaze.com/shows/3960/prime-minister-and-i",
+      "posterOriginal": "https://static.tvmaze.com/uploads/images/original_untouched/19/49076.jpg",
+      "posterCredit": "KBS2 / TVmaze · оригинальный промопостер",
+      "status": "Завершён",
+      "sources": [
+        "https://kbsworld.kbs.co.kr/program/view.php?pg_seq=763",
+        "https://api.tvmaze.com/shows/3960",
+        "https://api.tvmaze.com/shows/3960/episodes",
+        "https://api.tvmaze.com/shows/3960/cast",
+        "https://api.tvmaze.com/shows/3960/images",
+        "https://www.tvmaze.com/api"
+      ],
+      "posterEvidence": {
+        "nativeSize": [
+          1000,
+          1429
+        ],
+        "outputSize": [
+          1000,
+          1429
+        ],
+        "sourceSha256": "c77e4ce1e8cae7bbc751e9403de9f3def43130e16618a5c78b728ecb40db80fc",
+        "sha256": "e294bb830dbaea55386853f6e42cbf2e926ca0f277fbc6978191a2b1ff0d9b6b",
+        "source": "https://static.tvmaze.com/uploads/images/original_untouched/19/49076.jpg",
+        "rights": "TVmaze API public caching terms; original rights remain with publisher. No claim of individual CC license.",
+        "verification": "Visual review of titled key art; same composition and dimensions, WebP conversion only."
+      },
+      "id": 2067,
+      "poster": "assets/posters/2067.webp"
+    },
+    {
+      "sourceKey": "tvmaze:25145",
+      "tvmazeId": 25145,
+      "imdb": "",
+      "title": "Кофейня",
+      "original": "Coffee House",
+      "alias": "커피하우스",
+      "native": "커피하우스",
+      "altTitles": [
+        "커피하우스",
+        "Page One",
+        "페이지 원"
+      ],
+      "year": 2010,
+      "count": 18,
+      "country": "Южная Корея",
+      "language": "Korean",
+      "net": "SBS",
+      "networks": [
+        "SBS"
+      ],
+      "genres": [
+        "Романтика",
+        "Комедия"
+      ],
+      "plot": "Популярный писатель с непростым характером нанимает неопытную помощницу. Рабочие отношения, давняя дружба с директором издательства и неожиданное возвращение её бывшего жениха превращают жизнь героев в череду недоразумений.",
+      "cast": [
+        "Kang Ji Hwan",
+        "Park Shi Yeon",
+        "Ham Eun Jung",
+        "Jung Woong In"
+      ],
+      "source": "https://programs.sbs.co.kr/drama/coffeehouse/about/55962",
+      "posterSource": "https://www.tvmaze.com/shows/25145/coffee-house",
+      "posterOriginal": "https://static.tvmaze.com/uploads/images/original_untouched/97/243175.jpg",
+      "posterCredit": "SBS / TVmaze · оригинальный промопостер",
+      "status": "Завершён",
+      "sources": [
+        "https://programs.sbs.co.kr/drama/coffeehouse/about/55962",
+        "https://api.tvmaze.com/shows/25145",
+        "https://api.tvmaze.com/shows/25145/episodes",
+        "https://api.tvmaze.com/shows/25145/cast",
+        "https://api.tvmaze.com/shows/25145/images",
+        "https://www.tvmaze.com/api"
+      ],
+      "posterEvidence": {
+        "nativeSize": [
+          680,
+          1000
+        ],
+        "outputSize": [
+          680,
+          1000
+        ],
+        "sourceSha256": "81529bbceb2217176ed941cf4e7e63ed4ce3cb56940b81b30ba2893559423665",
+        "sha256": "c614a9ae50c5bf7ed2631f2684853f25bcfc95678a2fc3821b06843d4c8b2166",
+        "source": "https://static.tvmaze.com/uploads/images/original_untouched/97/243175.jpg",
+        "rights": "TVmaze API public caching terms; original rights remain with publisher. No claim of individual CC license.",
+        "verification": "Visual review of titled key art; same composition and dimensions, WebP conversion only."
+      },
+      "id": 2068,
+      "poster": "assets/posters/2068.webp"
+    },
+    {
+      "sourceKey": "tvmaze:4742",
+      "tvmazeId": 4742,
+      "imdb": "tt2398172",
+      "title": "Призрак",
+      "original": "Ghost",
+      "alias": "유령",
+      "native": "유령",
+      "altTitles": [
+        "Phantom",
+        "Yooryung",
+        "유령",
+        "Yoo Ryung"
+      ],
+      "year": 2012,
+      "count": 20,
+      "country": "Южная Корея",
+      "language": "Korean",
+      "net": "SBS",
+      "networks": [
+        "SBS"
+      ],
+      "genres": [
+        "Детектив",
+        "Триллер",
+        "Криминал"
+      ],
+      "plot": "Детектив Ким У Хён работает в отделе киберпреступлений. Расследование загадочной гибели знаменитости приводит его команду к хакеру, а затем к тщательно скрываемым связям между преступлениями и людьми, обладающими властью.",
+      "cast": [
+        "So Ji Sub",
+        "Lee Yun Hee",
+        "Uhm Ki Joon",
+        "Song Ha Yoon"
+      ],
+      "source": "https://programs.sbs.co.kr/drama/phantom/main",
+      "posterSource": "https://www.tvmaze.com/shows/4742/ghost",
+      "posterOriginal": "https://static.tvmaze.com/uploads/images/original_untouched/21/53052.jpg",
+      "posterCredit": "SBS / TVmaze · оригинальный промопостер",
+      "status": "Завершён",
+      "sources": [
+        "https://programs.sbs.co.kr/drama/phantom/main",
+        "https://api.tvmaze.com/shows/4742",
+        "https://api.tvmaze.com/shows/4742/episodes",
+        "https://api.tvmaze.com/shows/4742/cast",
+        "https://api.tvmaze.com/shows/4742/images",
+        "https://www.tvmaze.com/api"
+      ],
+      "posterEvidence": {
+        "nativeSize": [
+          680,
+          1000
+        ],
+        "outputSize": [
+          680,
+          1000
+        ],
+        "sourceSha256": "7b3ca0e130967f176ce5e1b5ed297ea3fb7f7c115ceed6c6c97f69b08e92ef27",
+        "sha256": "1aa851994df45c497f7941bca95ffe0159867e0b1050e4bf8257a457019b2fad",
+        "source": "https://static.tvmaze.com/uploads/images/original_untouched/21/53052.jpg",
+        "rights": "TVmaze API public caching terms; original rights remain with publisher. No claim of individual CC license.",
+        "verification": "Visual review of titled key art; same composition and dimensions, WebP conversion only."
+      },
+      "id": 2069,
+      "poster": "assets/posters/2069.webp"
+    },
+    {
+      "sourceKey": "tvmaze:31536:season:1",
+      "tvmazeId": 31536,
+      "tvmazeSeasonId": 74095,
+      "imdb": "tt7774954",
+      "title": "Внимание, любовь!",
+      "original": "Attention, Love!",
+      "alias": "稍息立正我愛你",
+      "native": "稍息立正我愛你",
+      "altTitles": [
+        "Shao Xi Li Zheng Wo Ai Ni"
+      ],
+      "year": 2017,
+      "count": 15,
+      "country": "Тайвань",
+      "language": "Chinese",
+      "networks": [
+        "CTV"
+      ],
+      "genres": [
+        "Романтика",
+        "Комедия"
+      ],
+      "plot": "Родители обещали поженить Ли Чжэна и Шао Си ещё до их рождения. Когда юноша приезжает на Тайвань и живёт в семье девушки, их противоположные характеры сначала вызывают споры, а затем помогают лучше понять друг друга.",
+      "cast": [
+        "Wang Zi",
+        "Riley Wang"
+      ],
+      "source": "https://www.viki.com/tv/35551c-attention-love",
+      "posterSource": "https://www.tvmaze.com/shows/31536/attention-love",
+      "posterOriginal": "https://static.tvmaze.com/uploads/images/original_untouched/527/1319941.jpg",
+      "posterCredit": "CTV / TVmaze · оригинальный промопостер",
+      "status": "Завершён",
+      "sources": [
+        "https://www.viki.com/tv/35551c-attention-love",
+        "https://api.tvmaze.com/shows/31536/episodes",
+        "https://api.tvmaze.com/shows/31536/seasons",
+        "https://api.tvmaze.com/shows/31536/cast",
+        "https://api.tvmaze.com/shows/31536/images",
+        "https://api.tvmaze.com/shows/31536",
+        "https://www.tvmaze.com/api"
+      ],
+      "seasonNote": "Подтверждён первый эфирный сезон; только проверенные актёры",
+      "posterEvidence": {
+        "nativeSize": [
+          680,
+          1000
+        ],
+        "outputSize": [
+          680,
+          1000
+        ],
+        "sourceSha256": "0d5f955a36ae0352c7e2a7bb0fde442394a56e010ea802f2785f0ac780229025",
+        "sha256": "8844a7b562333226d194d4f5ae93f0687f6ec4a5244403b3d8a477cbb34f1b13",
+        "source": "https://static.tvmaze.com/uploads/images/original_untouched/527/1319941.jpg",
+        "rights": "TVmaze public API image caching; publisher retains rights",
+        "verification": "Visual review: title-bearing promotional art, no crop, retouch or artificial resize; only WebP conversion"
+      },
+      "id": 2070,
+      "poster": "assets/posters/2070.webp"
+    },
+    {
+      "sourceKey": "tvmaze:12355:season:1",
+      "tvmazeId": 12355,
+      "tvmazeSeasonId": 34016,
+      "imdb": "tt7524654",
+      "title": "Добродетельная императрица Хань",
+      "original": "The Virtuous Queen of Han",
+      "alias": "大漢賢后衛子夫",
+      "native": "大漢賢后衛子夫",
+      "altTitles": [
+        "Da Han Xian Hou Wei Zi Fu",
+        "Wei Zi Fu"
+      ],
+      "year": 2014,
+      "count": 47,
+      "country": "Китай",
+      "language": "Chinese",
+      "networks": [
+        "Zhejiang TV"
+      ],
+      "genres": [
+        "Исторический",
+        "Романтика"
+      ],
+      "plot": "Вэй Цзыфу из бедной семьи попадает ко двору принцессы Пинъян в качестве певицы. Император замечает её, и девушке предстоит приспособиться к опасной придворной жизни, сохраняя достоинство и верность своим близким.",
+      "cast": [
+        "Wang Luo Dan",
+        "Niki Chow"
+      ],
+      "source": "https://cdramarights.com/the-virtuous-queen-of-han-2",
+      "posterSource": "https://www.tvmaze.com/shows/12355/the-virtuous-queen-of-han",
+      "posterOriginal": "https://static.tvmaze.com/uploads/images/original_untouched/42/105079.jpg",
+      "posterCredit": "Zhejiang TV / TVmaze · оригинальный промопостер",
+      "status": "Завершён",
+      "sources": [
+        "https://cdramarights.com/the-virtuous-queen-of-han-2",
+        "https://api.tvmaze.com/shows/12355/episodes",
+        "https://api.tvmaze.com/shows/12355/seasons",
+        "https://api.tvmaze.com/shows/12355/cast",
+        "https://api.tvmaze.com/shows/12355/images",
+        "https://api.tvmaze.com/shows/12355",
+        "https://www.tvmaze.com/api"
+      ],
+      "seasonNote": "Подтверждён первый эфирный сезон; только проверенные актёры",
+      "posterEvidence": {
+        "nativeSize": [
+          680,
+          1000
+        ],
+        "outputSize": [
+          680,
+          1000
+        ],
+        "sourceSha256": "96680b1cbbac8d47d18d65828f27ae8331dea90d63f3b8de30642a92a82a5b1e",
+        "sha256": "33d061ef5d2e248d20f0e932a02a2156a250b83df0ed3ba637634e4e30e69e68",
+        "source": "https://static.tvmaze.com/uploads/images/original_untouched/42/105079.jpg",
+        "rights": "TVmaze public API image caching; publisher retains rights",
+        "verification": "Visual review: title-bearing promotional art, no crop, retouch or artificial resize; only WebP conversion"
+      },
+      "id": 2071,
+      "poster": "assets/posters/2071.webp"
+    },
+    {
+      "sourceKey": "tvmaze:15800:season:1",
+      "tvmazeId": 15800,
+      "tvmazeSeasonId": 41844,
+      "imdb": "tt2475848",
+      "title": "Поразительное на каждом шагу",
+      "original": "Scarlet Heart",
+      "alias": "步步惊心",
+      "native": "步步惊心",
+      "altTitles": [
+        "Bu Bu Jing Xin",
+        "Startling by Each Step",
+        "Scarlet Heart"
+      ],
+      "year": 2011,
+      "count": 35,
+      "country": "Китай",
+      "language": "Chinese",
+      "networks": [
+        "Hunan TV"
+      ],
+      "genres": [
+        "Исторический",
+        "Романтика",
+        "Фэнтези"
+      ],
+      "plot": "После несчастного случая современная девушка Чжан Сяо оказывается в эпохе Канси в теле Жоси. Она сближается с несколькими принцами и пытается сохранить свободу выбора, зная о будущей борьбе за императорский престол.",
+      "cast": [
+        "Liu Shi Shi",
+        "Nicky Wu",
+        "Yuan Hong",
+        "Lin Geng Xin",
+        "Han Dong"
+      ],
+      "source": "https://www.viki.com/tv/2978c-startling-by-each-step-bu-bu-jing-xin",
+      "posterSource": "https://www.tvmaze.com/shows/15800/scarlet-heart",
+      "posterOriginal": "https://static.tvmaze.com/uploads/images/original_untouched/53/133111.jpg",
+      "posterCredit": "Hunan TV / TVmaze · оригинальный промопостер",
+      "status": "Завершён",
+      "sources": [
+        "https://www.viki.com/tv/2978c-startling-by-each-step-bu-bu-jing-xin",
+        "https://api.tvmaze.com/shows/15800/episodes",
+        "https://api.tvmaze.com/shows/15800/seasons",
+        "https://api.tvmaze.com/shows/15800/cast",
+        "https://api.tvmaze.com/shows/15800/images",
+        "https://api.tvmaze.com/shows/15800",
+        "https://www.tvmaze.com/api"
+      ],
+      "seasonNote": "35 regular licensed episodes on Viki and WeTV; TVmaze aggregated cut and sequel, cast verified on official WeTV",
+      "posterEvidence": {
+        "nativeSize": [
+          680,
+          1000
+        ],
+        "outputSize": [
+          680,
+          1000
+        ],
+        "sourceSha256": "809b3377ecf733778d2c5cfde9ec7cbb3e278220d6b61fdb2238dfaa8daf66e6",
+        "sha256": "5cf7f797cf61bfa1b8dd537ff40b193ff1f7a171f5a07312474c9867c00cb790",
+        "source": "https://static.tvmaze.com/uploads/images/original_untouched/53/133111.jpg",
+        "rights": "TVmaze public API image caching; publisher retains rights",
+        "verification": "Visual review: title-bearing promotional art, no crop, retouch or artificial resize; only WebP conversion"
+      },
+      "id": 2072,
+      "poster": "assets/posters/2072.webp"
+    },
+    {
+      "sourceKey": "tvmaze:23997:season:1",
+      "tvmazeId": 23997,
+      "tvmazeSeasonId": 59206,
+      "imdb": "tt4303750",
+      "title": "Песнь пустыни",
+      "original": "Sound of the Desert",
+      "alias": "风中奇缘",
+      "native": "风中奇缘",
+      "altTitles": [
+        "Feng Zhong Qi Yuan",
+        "Ballad of the Desert",
+        "Da Mo Yao"
+      ],
+      "year": 2014,
+      "count": 36,
+      "country": "Китай",
+      "language": "Chinese",
+      "networks": [
+        "Hunan TV"
+      ],
+      "genres": [
+        "Исторический",
+        "Романтика"
+      ],
+      "plot": "Выросшая в пустыне Цзинь Юй отправляется в столицу и меняет имя. Её судьба переплетается с жизнями учтивого Мо Сюня и военачальника Вэй Уцзи, когда романтический выбор неожиданно становится частью политических интриг.",
+      "cast": [
+        "Liu Shi Shi",
+        "Ху Гэ",
+        "Han Dong"
+      ],
+      "source": "https://www.iqiyi.com/dianshiju/xycq.html",
+      "posterSource": "https://www.tvmaze.com/shows/23997/sound-of-the-desert",
+      "posterOriginal": "https://static.tvmaze.com/uploads/images/original_untouched/90/227086.jpg",
+      "posterCredit": "Hunan TV / TVmaze · оригинальный промопостер",
+      "status": "Завершён",
+      "sources": [
+        "https://www.iqiyi.com/dianshiju/xycq.html",
+        "https://api.tvmaze.com/shows/23997/episodes",
+        "https://api.tvmaze.com/shows/23997/seasons",
+        "https://api.tvmaze.com/shows/23997/cast",
+        "https://api.tvmaze.com/shows/23997/images",
+        "https://api.tvmaze.com/shows/23997",
+        "https://www.tvmaze.com/api"
+      ],
+      "seasonNote": "Подтверждён первый эфирный сезон; только проверенные актёры",
+      "posterEvidence": {
+        "nativeSize": [
+          680,
+          1000
+        ],
+        "outputSize": [
+          680,
+          1000
+        ],
+        "sourceSha256": "d2a46533bf859ca9f578c69dc6dfff3ee620dce806be26bc220c064a18e37382",
+        "sha256": "9c1c64d73c4c6372e47a8b28ed8c30cff85d1336cb505256ed2186a01872ef6a",
+        "source": "https://static.tvmaze.com/uploads/images/original_untouched/90/227086.jpg",
+        "rights": "TVmaze public API image caching; publisher retains rights",
+        "verification": "Visual review: title-bearing promotional art, no crop, retouch or artificial resize; only WebP conversion"
+      },
+      "id": 2073,
+      "poster": "assets/posters/2073.webp"
+    },
+    {
+      "sourceKey": "tvmaze:8103:season:1",
+      "tvmazeId": 8103,
+      "tvmazeSeasonId": 23844,
+      "imdb": "tt5617626",
+      "title": "Принц Ланьлин",
+      "original": "Prince of Lan Ling",
+      "alias": "蘭陵王",
+      "native": "蘭陵王",
+      "altTitles": [
+        "Lan Ling Wang",
+        "King of Lanling"
+      ],
+      "year": 2013,
+      "count": 46,
+      "country": "Китай",
+      "language": "Chinese",
+      "networks": [
+        "Jiangsu TV"
+      ],
+      "genres": [
+        "Исторический",
+        "Романтика"
+      ],
+      "plot": "Последняя жрица своего рода Ян Сюэу встречает полководца Ланьлина во время войны Северной Ци и Северной Чжоу. Она старается помочь ему победить врагов, хотя предсказание обещает принцу трагическую судьбу.",
+      "cast": [
+        "Feng Shao Feng",
+        "Ariel Lin",
+        "Zhai Tian Lin",
+        "Wei Qian Xiang",
+        "George Hu",
+        "Daniel Chan",
+        "Mao Lin Lin"
+      ],
+      "source": "https://wetv.vip/en/play/pn0zc9mzlqyhj4a-Prince_of_Lan_Ling",
+      "posterSource": "https://www.tvmaze.com/shows/8103/prince-of-lan-ling",
+      "posterOriginal": "https://static.tvmaze.com/uploads/images/original_untouched/148/370723.jpg",
+      "posterCredit": "Jiangsu TV / TVmaze · оригинальный промопостер",
+      "status": "Завершён",
+      "sources": [
+        "https://wetv.vip/en/play/pn0zc9mzlqyhj4a-Prince_of_Lan_Ling",
+        "https://api.tvmaze.com/shows/8103/episodes",
+        "https://api.tvmaze.com/shows/8103/seasons",
+        "https://api.tvmaze.com/shows/8103/cast",
+        "https://api.tvmaze.com/shows/8103/images",
+        "https://api.tvmaze.com/shows/8103",
+        "https://www.tvmaze.com/api"
+      ],
+      "seasonNote": "Подтверждён первый эфирный сезон; только проверенные актёры",
+      "posterEvidence": {
+        "nativeSize": [
+          680,
+          1000
+        ],
+        "outputSize": [
+          680,
+          1000
+        ],
+        "sourceSha256": "09f6edc34d5dfe28c23e42bfe1428abb10297266cb400aaa17df1b03bb0c40ba",
+        "sha256": "38042d3ff6b70a35b612c78cb22cf4a340ea18be6b61a68d40f49f1f2d6830a5",
+        "source": "https://static.tvmaze.com/uploads/images/original_untouched/148/370723.jpg",
+        "rights": "TVmaze public API image caching; publisher retains rights",
+        "verification": "Visual review: title-bearing promotional art, no crop, retouch or artificial resize; only WebP conversion"
+      },
+      "id": 2074,
+      "poster": "assets/posters/2074.webp"
+    },
+    {
+      "sourceKey": "tvmaze:23468:season:1",
+      "tvmazeId": 23468,
+      "tvmazeSeasonId": 58166,
+      "imdb": "",
+      "title": "Вперёд, одинокая леди!",
+      "original": "Go, Single Lady",
+      "alias": "上流俗女",
+      "native": "上流俗女",
+      "altTitles": [
+        "Shang Liu Su Nu",
+        "Go, Single Lady",
+        "真愛遇到他",
+        "My Pig Lady"
+      ],
+      "year": 2014,
+      "count": 27,
+      "country": "Тайвань",
+      "language": "Chinese",
+      "networks": [
+        "Zhejiang TV"
+      ],
+      "genres": [
+        "Романтика",
+        "Комедия"
+      ],
+      "plot": "Дочь разбогатевшего владельца свинофермы мечтает попасть в высшее общество. Она знакомится с молодым человеком из богатой семьи, потерявшим состояние, и они объединяются ради вполне разных целей.",
+      "cast": [
+        "Ady An",
+        "Mike He",
+        "Fu Xin Bo"
+      ],
+      "source": "https://www.tvmaze.com/shows/23468/go-single-lady",
+      "posterSource": "https://www.tvmaze.com/shows/23468/go-single-lady",
+      "posterOriginal": "https://static.tvmaze.com/uploads/images/original_untouched/88/220348.jpg",
+      "posterCredit": "Zhejiang TV / TVmaze · оригинальный промопостер",
+      "status": "Завершён",
+      "sources": [
+        "https://www.tvmaze.com/shows/23468/go-single-lady",
+        "https://api.tvmaze.com/shows/23468/episodes",
+        "https://api.tvmaze.com/shows/23468/seasons",
+        "https://api.tvmaze.com/shows/23468/cast",
+        "https://api.tvmaze.com/shows/23468/images",
+        "https://api.tvmaze.com/shows/23468",
+        "https://www.tvmaze.com/api",
+        "https://www.yesasia.com/us/go-single-lady-dvd-end-taiwan-version/1037940148-0-0-0-en/info.html"
+      ],
+      "seasonNote": "Совместное производство Китая и Тайваня. Первый эфир Zhejiang TV — 27 серий, тайваньская версия CTV — 24; сохранён первый эфирный сезон.",
+      "posterEvidence": {
+        "nativeSize": [
+          680,
+          1000
+        ],
+        "outputSize": [
+          680,
+          1000
+        ],
+        "sourceSha256": "18258720c32d77bc1c5e15d5e94386cd352e048a68b316243c79f1312008b674",
+        "sha256": "7124363c6f22aae57ea54adf045c604240fd5fc28f97cccb0533d6a232c226f5",
+        "source": "https://static.tvmaze.com/uploads/images/original_untouched/88/220348.jpg",
+        "rights": "TVmaze public API image caching; publisher retains rights",
+        "verification": "Visual review: title-bearing promotional art, no crop, retouch or artificial resize; only WebP conversion"
+      },
+      "id": 2075,
+      "poster": "assets/posters/2075.webp"
     }
   ],
   "actors": [
@@ -11607,6 +12448,52 @@
         {
           "title": "Smiling Pasta; The Magician on the Skywalk; The Making of an Ordinary Woman",
           "reason": "no exact lead actor profile; licensed portraits pending"
+        }
+      ],
+      "source": "Verified publisher / broadcaster title metadata and licensed portraits",
+      "cursor": null
+    },
+    {
+      "date": "2026-12-30T03:48:05.840Z",
+      "newTitleIds": [
+        2063,
+        2064,
+        2065,
+        2066,
+        2067,
+        2068,
+        2069
+      ],
+      "newActors": [],
+      "skipped": [],
+      "pending": [
+        "My Lovely Sam Soon / Fugitive Plan B / Prosecutor Princess / The Chaser hold for higher native resolution image; King of Baking holds known Joo Won catalog birthday discrepancy; Sign, Heartless City, 3 Days, Wild Romance are verified candidates for future batch due total mirror size budget."
+      ],
+      "source": "TVmaze contiguous episode and cast data; official broadcaster title and cast pages; unaltered promotional art via TVmaze public cache terms.",
+      "cursor": null
+    },
+    {
+      "date": "2026-12-30T03:49:16.827Z",
+      "newTitleIds": [
+        2070,
+        2071,
+        2072,
+        2073,
+        2074,
+        2075
+      ],
+      "newActors": [],
+      "skipped": [
+        "Just You and Love Around already present; The Perfect Match, Before We Get Married, Someday or One Day excluded by exact title/IMDb"
+      ],
+      "pending": [
+        {
+          "title": "Bromance, Next Stop Happiness",
+          "reason": "300px source art only"
+        },
+        {
+          "title": "Lost Romance, Behind Your Smile, Smiling Pasta, Memory Love",
+          "reason": "missing verified principal actor identities; no generated photos"
         }
       ],
       "source": "Verified publisher / broadcaster title metadata and licensed portraits",
