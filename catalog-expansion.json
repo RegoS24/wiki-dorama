@@ -11181,6 +11181,196 @@
       },
       "id": 2091,
       "poster": "assets/posters/2091.webp"
+    },
+    {
+      "sourceKey": "tvmaze:21718",
+      "tvmazeId": 21718,
+      "imdb": "tt5122716",
+      "title": "Дуэт",
+      "original": "The Duo",
+      "alias": "짝패",
+      "native": "짝패",
+      "altTitles": [
+        "The Duo",
+        "Jjak Pae"
+      ],
+      "year": 2011,
+      "count": 32,
+      "country": "Южная Корея",
+      "language": "Korean",
+      "net": "MBC",
+      "networks": [
+        "MBC"
+      ],
+      "genres": [
+        "Исторический",
+        "Драма",
+        "Романтика"
+      ],
+      "plot": "В эпоху Чосон судьбы двух мальчиков меняются, когда их подменяют в младенчестве. Чхон Дун вырастает среди бедняков и выступает против угнетателей, а Кви Дон становится полицейским из знатной семьи. Их пути пересекаются в борьбе за справедливость.",
+      "cast": [
+        "Chun Jung Myung",
+        "Lee Sang Yoon",
+        "Han Ji Hye",
+        "Seo Hyun Jin"
+      ],
+      "source": "https://content.mbc.co.kr/program/drama/2600018_64285.html",
+      "posterSource": "https://www.tvmaze.com/shows/21718/the-duo",
+      "posterOriginal": "https://static.tvmaze.com/uploads/images/original_untouched/78/195212.jpg",
+      "posterCredit": "MBC / TVmaze · оригинальный промопостер",
+      "status": "Завершён",
+      "sources": [
+        "https://content.mbc.co.kr/program/drama/2600018_64285.html",
+        "https://api.tvmaze.com/shows/21718",
+        "https://api.tvmaze.com/shows/21718/episodes",
+        "https://api.tvmaze.com/shows/21718/cast",
+        "https://www.imdb.com/title/tt5122716/",
+        "https://www.tvmaze.com/api"
+      ],
+      "posterEvidence": {
+        "nativeSize": [
+          680,
+          1000
+        ],
+        "outputSize": [
+          680,
+          1000
+        ],
+        "sourceSha256": "f51113d707196c8d2ad7e0ac61c7c3e51fd6aae3bb8598a790d841a57a46fdea",
+        "sha256": "c08a4a0e5badf98521f5db2dd421bfacfa8b32479adc0771620f0bde7b0aee2c",
+        "source": "https://static.tvmaze.com/uploads/images/original_untouched/78/195212.jpg",
+        "rights": "TVmaze API public caching terms; original rights remain with publisher. No claim of individual CC license.",
+        "verification": "Visual review of titled key art with MBC branding; same composition and dimensions, WebP conversion only."
+      },
+      "id": 2092,
+      "poster": "assets/posters/2092.webp"
+    },
+    {
+      "sourceKey": "tvmaze:17366",
+      "tvmazeId": 17366,
+      "imdb": "tt6399528",
+      "title": "Чинбирок",
+      "original": "The Jingbirok: A Memoir of Imjin War",
+      "alias": "징비록",
+      "native": "징비록",
+      "altTitles": [
+        "The Jingbirok: A Memoir of Imjin War",
+        "Jingbirok",
+        "Чжинбирок"
+      ],
+      "year": 2015,
+      "count": 50,
+      "country": "Южная Корея",
+      "language": "Korean",
+      "net": "KBS1",
+      "networks": [
+        "KBS1"
+      ],
+      "genres": [
+        "Исторический",
+        "Драма",
+        "Военный"
+      ],
+      "plot": "На рубеже XVI века сановник Рю Сон Рён сталкивается с дворцовыми разногласиями и угрозой вторжения в Чосон. История по его мемуарам показывает, как король и советники пытаются принимать решения в годы Имджинской войны.",
+      "cast": [
+        "Kim Sang Joong",
+        "Kim Tae Woo"
+      ],
+      "source": "https://kbsworld.kbs.co.kr/program/view.php?pg_seq=910",
+      "posterSource": "https://www.tvmaze.com/shows/17366/the-jingbirok-a-memoir-of-imjin-war",
+      "posterOriginal": "https://static.tvmaze.com/uploads/images/original_untouched/58/146456.jpg",
+      "posterCredit": "KBS1 / TVmaze · оригинальный промопостер",
+      "status": "Завершён",
+      "sources": [
+        "https://kbsworld.kbs.co.kr/program/view.php?pg_seq=910",
+        "https://api.tvmaze.com/shows/17366",
+        "https://api.tvmaze.com/shows/17366/episodes",
+        "https://api.tvmaze.com/shows/17366/cast",
+        "https://www.imdb.com/title/tt6399528/",
+        "https://www.tvmaze.com/api"
+      ],
+      "posterEvidence": {
+        "nativeSize": [
+          680,
+          1000
+        ],
+        "outputSize": [
+          680,
+          1000
+        ],
+        "sourceSha256": "6976c6d905eea110cc153f09378ed2e9d00e5155dca15261e002882c71ad73db",
+        "sha256": "0637eb594e986c7f414323d2a90e0cd646f81a38376c21657acddf74518b913c",
+        "source": "https://static.tvmaze.com/uploads/images/original_untouched/58/146456.jpg",
+        "rights": "TVmaze API public caching terms; original rights remain with publisher. No claim of individual CC license.",
+        "verification": "Visual review of titled key art with broadcaster branding; same composition and dimensions, WebP conversion only."
+      },
+      "id": 2093,
+      "poster": "assets/posters/2093.webp"
+    },
+    {
+      "sourceKey": "tvmaze:15466",
+      "tvmazeId": 15466,
+      "imdb": "tt2640464",
+      "title": "Королева SOP",
+      "original": "The Queen of SOP",
+      "alias": "胜女的代价",
+      "native": "胜女的代价",
+      "altTitles": [
+        "SOP女王",
+        "Sheng Nu De Dai Jia",
+        "SOP Queen",
+        "The Price of Being a Leftover Lady"
+      ],
+      "year": 2012,
+      "count": 33,
+      "country": "Китай",
+      "language": "Chinese",
+      "net": "Hunan TV",
+      "networks": [
+        "Hunan TV",
+        "FTV",
+        "GTV"
+      ],
+      "genres": [
+        "Драма",
+        "Романтика"
+      ],
+      "plot": "Линь Сяоцзе строит карьеру в универмаге и готовится к свадьбе с начальником, пока не выясняется, что он скрывал другую любовь. После разрыва девушка начинает собственное дело. В трудный момент ей помогает знакомый по интернету Том, однако и он скрывает от неё своё настоящее имя и положение.",
+      "cast": [
+        "Zhang Han",
+        "Joe Chen",
+        "Godfrey Gao"
+      ],
+      "source": "https://www.iqiyi.com/a_19rrk8pi0l.html",
+      "posterSource": "https://www.tvmaze.com/shows/15466/the-queen-of-sop",
+      "posterOriginal": "https://static.tvmaze.com/uploads/images/original_untouched/52/131185.jpg",
+      "posterCredit": "GTV / FTV / TVmaze · оригинальный промопостер для тайваньского показа",
+      "status": "Завершён",
+      "sources": [
+        "https://www.iqiyi.com/a_19rrk8pi0l.html",
+        "https://api.tvmaze.com/shows/15466",
+        "https://api.tvmaze.com/shows/15466/episodes",
+        "https://api.tvmaze.com/shows/15466/cast",
+        "https://www.imdb.com/title/tt2640464/",
+        "https://www.tvmaze.com/api"
+      ],
+      "posterEvidence": {
+        "nativeSize": [
+          680,
+          1000
+        ],
+        "outputSize": [
+          680,
+          1000
+        ],
+        "sourceSha256": "41e4c1d6b12a3a9cfb25233b8b0fadaebf85ea4bd270e5beed279089c8096a34",
+        "sha256": "c0a3455d54dd2e6596d5b3a0306dbce4ad4672912bdba8f4eb81e7cbc6cf1831",
+        "source": "https://static.tvmaze.com/uploads/images/original_untouched/52/131185.jpg",
+        "rights": "TVmaze API public caching terms; original rights remain with publisher. No claim of individual CC license.",
+        "verification": "Visual inspection: title SOP女王, FTV/GTV station marks and scheduled first-air dates, four cast photographs retained, only WebP conversion."
+      },
+      "id": 2094,
+      "poster": "assets/posters/2094.webp"
     }
   ],
   "actors": [
@@ -13694,6 +13884,110 @@
         "The Great Seer (one missing principal actor, 159058 bytes; reserve due budget)"
       ],
       "source": "Official SBS and TVmaze",
+      "cursor": null
+    },
+    {
+      "date": "2026-12-30T06:50:58.879Z",
+      "newTitleIds": [
+        2092
+      ],
+      "newActors": [],
+      "skipped": [
+        "Chuno duplicate ID 2002",
+        "The Princess Man duplicate ID 1998",
+        "Cain and Abel duplicate ID 2035"
+      ],
+      "pending": [
+        "Return of Iljimae: TVmaze main portrait is dubious DVD cover, no alternative portrait there; wait exact official poster",
+        "The Fugitive: Plan B: Daniel Henney missing principal profile",
+        "The Iron Empress: main profiles missing"
+      ],
+      "source": "Official MBC and TVmaze",
+      "cursor": null
+    },
+    {
+      "date": "2026-12-30T06:51:55.562Z",
+      "newTitleIds": [
+        2093
+      ],
+      "newActors": [],
+      "skipped": [],
+      "pending": [
+        "The King and I: official available original only 400×595; held for higher native resolution."
+      ],
+      "source": "Official SBS and KBS World and TVmaze",
+      "cursor": null
+    },
+    {
+      "date": "2026-12-30T06:52:39.987Z",
+      "newTitleIds": [
+        2094
+      ],
+      "newActors": [],
+      "skipped": [
+        "The Imperial Doctress",
+        "Cruel Romance",
+        "The Cage of Love"
+      ],
+      "pending": [
+        {
+          "title": "Memory Love",
+          "reason": "Missing principal actor profiles for Mandy Wei and Chen Yi"
+        },
+        {
+          "title": "Behind Your Smile",
+          "reason": "Marcus Chang and Eugenie Liu profiles absent; candidate Commons files located but not independently downloaded/reviewed"
+        },
+        {
+          "title": "The Way We Love",
+          "reason": "TVmaze cast endpoint empty"
+        },
+        {
+          "title": "The Wonder Woman",
+          "reason": "Both principal actor profiles absent"
+        },
+        {
+          "title": "Murphy's Law of Love",
+          "reason": "Ivelyn Li and Jolin Chien profiles absent"
+        },
+        {
+          "title": "The Masked Lover",
+          "reason": "Missing principal actor profiles"
+        },
+        {
+          "title": "Smiling Pasta",
+          "reason": "Cyndi Wang and Nicholas Teo profiles absent; no exact TVmaze IMDb"
+        },
+        {
+          "title": "A Thousand Goodnights",
+          "reason": "Nicholas Teo and Cindy Lien profiles absent"
+        },
+        {
+          "title": "The King of Romance",
+          "reason": "Lee Lego and Cindy Lien profiles absent"
+        },
+        {
+          "title": "Gloomy Salad Days",
+          "reason": "Fang Serena profile absent"
+        },
+        {
+          "title": "Destined to Love You",
+          "reason": "Bosco Wong profile absent; candidate Commons CC0 file located but not yet independently reviewed; edition count discrepancy 44 TVmaze versus 40 other listings"
+        },
+        {
+          "title": "The Myth",
+          "reason": "TVmaze IMDb absent and cast endpoint empty"
+        },
+        {
+          "title": "The Princess Weiyoung",
+          "reason": "Missing supporting and principal cast mappings; TVmaze IMDb absent"
+        },
+        {
+          "title": "Next Stop, Happiness",
+          "reason": "TVmaze images API has only 300×441 poster; original 21 episode vs edited 34 episode ambiguity persists"
+        }
+      ],
+      "source": "TVmaze plus official iQiyi licensed catalogue, verified native GTV title poster and three TVmaze main cast credits; additional published cast entries without profiles held for subsequent actor work",
       "cursor": null
     }
   ]
