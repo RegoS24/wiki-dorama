@@ -8067,6 +8067,1267 @@
       },
       "id": 2044,
       "poster": "assets/posters/2044.webp"
+    },
+    {
+      "sourceKey": "tvmaze:2826",
+      "tvmazeId": 2826,
+      "imdb": "tt3215892",
+      "title": "Секрет",
+      "original": "Secret Love",
+      "alias": "비밀",
+      "native": "비밀",
+      "altTitles": [
+        "Тайна",
+        "Тайная любовь",
+        "Secret Love",
+        "Secret"
+      ],
+      "year": 2013,
+      "count": 16,
+      "country": "Южная Корея",
+      "language": "Korean",
+      "net": "KBS2",
+      "networks": [
+        "KBS2"
+      ],
+      "genres": [
+        "Мелодрама",
+        "Романтика",
+        "Драма"
+      ],
+      "plot": "Юджон принимает на себя вину за поступок любимого человека и оказывается в тюрьме. Минхёк, потерявший дорогого ему человека, ищет виновных, но сближение с Юджон заставляет его усомниться в своей мести.",
+      "cast": [
+        "Bae Soo Bin",
+        "Hwang Jung Eum",
+        "Lee Da Hee",
+        "Ji Sung"
+      ],
+      "source": "https://kbsworld.kbs.co.kr/program/view.php?pg_seq=692",
+      "posterSource": "https://www.tvmaze.com/shows/2826/secret-love",
+      "posterOriginal": "https://static.tvmaze.com/uploads/images/original_untouched/529/1323603.jpg",
+      "posterCredit": "KBS2 / TVmaze · оригинальный промопостер",
+      "status": "Завершён",
+      "sources": [
+        "https://kbsworld.kbs.co.kr/program/view.php?pg_seq=692",
+        "https://api.tvmaze.com/shows/2826",
+        "https://api.tvmaze.com/shows/2826/episodes",
+        "https://api.tvmaze.com/shows/2826/cast",
+        "https://www.tvmaze.com/api"
+      ],
+      "posterEvidence": {
+        "nativeSize": [
+          680,
+          1000
+        ],
+        "outputSize": [
+          680,
+          1000
+        ],
+        "sourceSha256": "b3ac990c1579282f084b01358d6b49321ea0528e1c1d46b4007e1acab99db03e",
+        "sha256": "d993c26a0aab9389614d08581c7bc9422c85145412af4cd6ce3a2e02a11e14d2",
+        "source": "https://static.tvmaze.com/uploads/images/original_untouched/529/1323603.jpg",
+        "rights": "TVmaze API image caching permitted; copyright belongs to respective rightsholders",
+        "verification": "Visual title-bearing Korean broadcaster promotional key art; original dimensions/composition retained, WebP conversion only"
+      },
+      "castEvidence": {
+        "Bae Soo Bin": {
+          "canonicalKey": "398-bae-soo-bin"
+        },
+        "Hwang Jung Eum": {
+          "canonicalKey": "669-hwang-jung-eum"
+        },
+        "Lee Da Hee": {
+          "canonicalKey": "1736-lee-da-hee"
+        },
+        "Ji Sung": {
+          "canonicalKey": "469-ji-sung"
+        }
+      },
+      "id": 2045,
+      "poster": "assets/posters/2045.webp"
+    },
+    {
+      "sourceKey": "tvmaze:29139",
+      "tvmazeId": 29139,
+      "imdb": "tt5309758",
+      "title": "Тайный роман",
+      "original": "Secret Love Affair",
+      "alias": "밀회",
+      "native": "밀회",
+      "altTitles": [
+        "Secret Love Affair",
+        "Secret Affair",
+        "Тайная связь"
+      ],
+      "year": 2014,
+      "count": 16,
+      "country": "Южная Корея",
+      "language": "Korean",
+      "net": "JTBC",
+      "networks": [
+        "JTBC"
+      ],
+      "genres": [
+        "Романтика",
+        "Драма",
+        "Психология"
+      ],
+      "plot": "Успешная сотрудница культурного фонда знакомится с юным пианистом, который ещё не понимает силы собственного дарования. Музыка сближает их, но неравное положение и сложные отношения с окружающими ставят любовь под угрозу.",
+      "cast": [
+        "Kim Hee Ae",
+        "Yoo Ah In",
+        "Park Hyuk Kwon"
+      ],
+      "source": "https://tv.jtbc.co.kr/secret",
+      "posterSource": "https://www.tvmaze.com/shows/29139/secret-love-affair",
+      "posterOriginal": "https://static.tvmaze.com/uploads/images/original_untouched/464/1162321.jpg",
+      "posterCredit": "JTBC / TVmaze · оригинальный промопостер",
+      "status": "Завершён",
+      "sources": [
+        "https://tv.jtbc.co.kr/secret",
+        "https://api.tvmaze.com/shows/29139",
+        "https://api.tvmaze.com/shows/29139/episodes",
+        "https://api.tvmaze.com/shows/29139/cast",
+        "https://www.tvmaze.com/api"
+      ],
+      "posterEvidence": {
+        "nativeSize": [
+          970,
+          1367
+        ],
+        "outputSize": [
+          970,
+          1367
+        ],
+        "sourceSha256": "deac3750cf68369c1ff0a5da62e328af8fce26dd6e9ec91959f1d2c15bf9d485",
+        "sha256": "ac8d77ac31dcea380ee5b55bd1ffa47891999a58674ac8bbaf8dde8c09df25f7",
+        "source": "https://static.tvmaze.com/uploads/images/original_untouched/464/1162321.jpg",
+        "rights": "TVmaze API image caching permitted; copyright belongs to respective rightsholders",
+        "verification": "Visual title-bearing Korean broadcaster promotional key art; original dimensions/composition retained, WebP conversion only"
+      },
+      "castEvidence": {
+        "Kim Hee Ae": {
+          "canonicalKey": "1278-kim-hee-ae"
+        },
+        "Yoo Ah In": {
+          "canonicalKey": "432-yoo-ah-in"
+        },
+        "Park Hyuk Kwon": {
+          "canonicalKey": "2616-park-hyeok-kwon"
+        }
+      },
+      "id": 2046,
+      "poster": "assets/posters/2046.webp"
+    },
+    {
+      "sourceKey": "tvmaze:14648",
+      "tvmazeId": 14648,
+      "imdb": "tt3726584",
+      "title": "Невеста века",
+      "original": "Bride of the Century",
+      "alias": "백년의 신부",
+      "native": "백년의 신부",
+      "altTitles": [
+        "Bride of the Century",
+        "Hundred Year Bride"
+      ],
+      "year": 2014,
+      "count": 16,
+      "country": "Южная Корея",
+      "language": "Korean",
+      "net": "TV Chosun",
+      "networks": [
+        "TV Chosun"
+      ],
+      "genres": [
+        "Романтика",
+        "Фэнтези",
+        "Мелодрама"
+      ],
+      "plot": "Состоятельная семья живёт в страхе перед проклятием, которое якобы губит первых жён наследника. Простая девушка заменяет исчезнувшую невесту и неожиданно оказывается в центре семейных интриг и настоящих чувств.",
+      "cast": [
+        "Yang Jin Sung",
+        "Lee Hong Gi",
+        "Kim Seo Ra",
+        "Shin Eun Jung"
+      ],
+      "source": "https://news.tvchosun.com/site/data/html_dir/2014/02/06/2014020690171.html",
+      "posterSource": "https://www.tvmaze.com/shows/14648/bride-of-the-century",
+      "posterOriginal": "https://static.tvmaze.com/uploads/images/original_untouched/559/1399234.jpg",
+      "posterCredit": "TV Chosun / TVmaze · оригинальный промопостер",
+      "status": "Завершён",
+      "sources": [
+        "https://news.tvchosun.com/site/data/html_dir/2014/02/06/2014020690171.html",
+        "https://api.tvmaze.com/shows/14648",
+        "https://api.tvmaze.com/shows/14648/episodes",
+        "https://api.tvmaze.com/shows/14648/cast",
+        "https://www.tvmaze.com/api"
+      ],
+      "posterEvidence": {
+        "nativeSize": [
+          500,
+          728
+        ],
+        "outputSize": [
+          500,
+          728
+        ],
+        "sourceSha256": "8d7b6b11e238f494a480cc44aa5135a31c4f4259cd8c6e6bac006b4bf7619541",
+        "sha256": "fc3c8f68cbfff80306a4ee879d8c75d74a7162452afe087ff031b7f8a87a4c38",
+        "source": "https://static.tvmaze.com/uploads/images/original_untouched/559/1399234.jpg",
+        "rights": "TVmaze API image caching permitted; copyright belongs to respective rightsholders",
+        "verification": "Visual title-bearing Korean broadcaster promotional key art; original dimensions/composition retained, WebP conversion only"
+      },
+      "castEvidence": {
+        "Yang Jin Sung": {
+          "canonicalKey": "2790-yang-jin-sung"
+        },
+        "Lee Hong Gi": {
+          "canonicalKey": "211-lee-hong-ki"
+        },
+        "Kim Seo Ra": {
+          "canonicalKey": "2803-kim-seo-ra"
+        },
+        "Shin Eun Jung": {
+          "canonicalKey": "3527-shin-eun-jung"
+        }
+      },
+      "id": 2047,
+      "poster": "assets/posters/2047.webp"
+    },
+    {
+      "sourceKey": "tvmaze:25139",
+      "tvmazeId": 25139,
+      "imdb": "",
+      "title": "Мэрия",
+      "original": "City Hall",
+      "alias": "시티홀",
+      "native": "시티홀",
+      "altTitles": [
+        "City Hall",
+        "Городской совет"
+      ],
+      "year": 2009,
+      "count": 20,
+      "country": "Южная Корея",
+      "language": "Korean",
+      "net": "SBS",
+      "networks": [
+        "SBS"
+      ],
+      "genres": [
+        "Комедия",
+        "Романтика",
+        "Драма"
+      ],
+      "plot": "Скромная муниципальная служащая оказывается участницей политической борьбы и со временем добирается до кресла мэра. Её путь пересекается с амбициозным заместителем мэра, чьи собственные планы неожиданно меняются.",
+      "cast": [
+        "Cha Seung Won",
+        "Kim Sun Ah"
+      ],
+      "source": "https://programs.sbs.co.kr/drama/cityhall/main",
+      "posterSource": "https://www.tvmaze.com/shows/25139/city-hall",
+      "posterOriginal": "https://static.tvmaze.com/uploads/images/original_untouched/97/243131.jpg",
+      "posterCredit": "SBS / TVmaze · оригинальный промопостер",
+      "status": "Завершён",
+      "sources": [
+        "https://programs.sbs.co.kr/drama/cityhall/main",
+        "https://api.tvmaze.com/shows/25139",
+        "https://api.tvmaze.com/shows/25139/episodes",
+        "https://api.tvmaze.com/shows/25139/cast",
+        "https://www.tvmaze.com/api"
+      ],
+      "posterEvidence": {
+        "nativeSize": [
+          680,
+          1000
+        ],
+        "outputSize": [
+          680,
+          1000
+        ],
+        "sourceSha256": "d3f9485fbb1c7448141fba01a8473b052920e1a602d10dd8a021a9cee5bf3d90",
+        "sha256": "6212c4d34770803329522379c20568d69edc2454d45b9c1b07c2261a5b58e6b0",
+        "source": "https://static.tvmaze.com/uploads/images/original_untouched/97/243131.jpg",
+        "rights": "TVmaze API image caching permitted; copyright belongs to respective rightsholders",
+        "verification": "Visual title-bearing Korean broadcaster promotional key art; original dimensions/composition retained, WebP conversion only"
+      },
+      "castEvidence": {
+        "Cha Seung Won": {
+          "canonicalKey": "488-cha-seung-won"
+        },
+        "Kim Sun Ah": {
+          "canonicalKey": "487-kim-sun-ah"
+        }
+      },
+      "id": 2048,
+      "poster": "assets/posters/2048.webp"
+    },
+    {
+      "sourceKey": "tvmaze:31705",
+      "tvmazeId": 31705,
+      "imdb": "tt4016396",
+      "title": "Русалочка",
+      "original": "Surplus Princess",
+      "alias": "잉여공주",
+      "native": "잉여공주",
+      "altTitles": [
+        "Surplus Princess",
+        "The Mermaid",
+        "Принцесса-русалка"
+      ],
+      "year": 2014,
+      "count": 10,
+      "country": "Южная Корея",
+      "language": "Korean",
+      "net": "tvN",
+      "networks": [
+        "tvN"
+      ],
+      "genres": [
+        "Фэнтези",
+        "Романтика",
+        "Комедия"
+      ],
+      "plot": "Русалка, мечтающая о человеческой любви, обретает ноги и переселяется в дом молодых соискателей работы. За сто дней ей предстоит найти настоящие чувства, иначе человеческий облик исчезнет навсегда.",
+      "cast": [
+        "Чо Бо А",
+        "Song Jae Rim",
+        "Ohn Joo Wan",
+        "Kim Seul Ki",
+        "Нам Джу Хёк",
+        "Kim Min Kyo"
+      ],
+      "source": "https://tvn.cjenm.com/ko/princess/",
+      "posterSource": "https://www.tvmaze.com/shows/31705/surplus-princess",
+      "posterOriginal": "https://static.tvmaze.com/uploads/images/original_untouched/126/317281.jpg",
+      "posterCredit": "tvN / TVmaze · оригинальный промопостер",
+      "status": "Завершён",
+      "sources": [
+        "https://tvn.cjenm.com/ko/princess/",
+        "https://api.tvmaze.com/shows/31705",
+        "https://api.tvmaze.com/shows/31705/episodes",
+        "https://api.tvmaze.com/shows/31705/cast",
+        "https://www.tvmaze.com/api"
+      ],
+      "posterEvidence": {
+        "nativeSize": [
+          500,
+          707
+        ],
+        "outputSize": [
+          500,
+          707
+        ],
+        "sourceSha256": "a1b85862a7ea437173d5105d6d9fe3751f989b0fd84afc38710343bdaa362d14",
+        "sha256": "dd860071f9343f880f6abf31336cb4d829e8ab8b47e2c81d4ac26746b8cdc88e",
+        "source": "https://static.tvmaze.com/uploads/images/original_untouched/126/317281.jpg",
+        "rights": "TVmaze API image caching permitted; copyright belongs to respective rightsholders",
+        "verification": "Visual title-bearing Korean broadcaster promotional key art; original dimensions/composition retained, WebP conversion only"
+      },
+      "castEvidence": {
+        "Чо Бо А": {
+          "canonicalKey": "2213-jo-bo-ah"
+        },
+        "Song Jae Rim": {
+          "canonicalKey": "1892-song-jae-rim"
+        },
+        "Ohn Joo Wan": {
+          "canonicalKey": "925-ohn-joo-wan"
+        },
+        "Kim Seul Ki": {
+          "canonicalKey": "4837-kim-seul-gi"
+        },
+        "Нам Джу Хёк": {
+          "canonicalKey": "7714-nam-joo-hyuk"
+        },
+        "Kim Min Kyo": {
+          "canonicalKey": "6082-kim-min-kyo"
+        }
+      },
+      "id": 2049,
+      "poster": "assets/posters/2049.webp"
+    },
+    {
+      "sourceKey": "tvmaze:6143:season:1",
+      "tvmazeId": 6143,
+      "tvmazeSeasonId": 18423,
+      "imdb": "tt3346046",
+      "title": "Любовный буфет",
+      "original": "Love Buffet",
+      "alias": "愛似百匯",
+      "native": "愛似百匯",
+      "altTitles": [
+        "Parfait Tic",
+        "Ai Si Bai Hui"
+      ],
+      "year": 2010,
+      "count": 13,
+      "country": "Тайвань",
+      "language": "Mandarin Chinese",
+      "net": "GTV",
+      "networks": [
+        "GTV"
+      ],
+      "genres": [
+        "Романтика",
+        "Школа",
+        "Комедия"
+      ],
+      "plot": "Первокурсница Сяофэн знакомится с двумя новыми соседями, которые учатся в её колледже. Добродушный, но ветреный Дае и замкнутый Ичэн вызывают у девушки противоречивые чувства, и она пытается разобраться в них, не потеряв себя.",
+      "cast": [
+        "Aaron Yan"
+      ],
+      "source": "https://www.tvmaze.com/shows/6143/love-buffet",
+      "posterSource": "https://www.tvmaze.com/shows/6143/love-buffet",
+      "posterOriginal": "https://static.tvmaze.com/uploads/images/original_untouched/23/59530.jpg",
+      "posterCredit": "GTV / TVmaze · оригинальный промопостер",
+      "status": "Завершён",
+      "sources": [
+        "https://api.tvmaze.com/shows/6143/episodes",
+        "https://api.tvmaze.com/shows/6143/seasons",
+        "https://api.tvmaze.com/shows/6143/cast",
+        "https://api.tvmaze.com/shows/6143/images",
+        "https://api.tvmaze.com/shows/6143",
+        "https://www.tvmaze.com/api"
+      ],
+      "seasonNote": "Первый эфирный сезон; подтверждены указанные актёры. Остальные роли ожидают надёжных портретов и сопоставления личности.",
+      "posterEvidence": {
+        "nativeSize": [
+          680,
+          1000
+        ],
+        "outputSize": [
+          680,
+          1000
+        ],
+        "sourceSha256": "bb9cf6cd9e7b230b12caefdcfb122aa403c2eb37d13f68dde135dbdf0a27abd8",
+        "sha256": "a5afbaa77839623b623497a393e36919ec7b874e881fddcf8559aec590113793",
+        "imageId": 58931,
+        "source": "https://static.tvmaze.com/uploads/images/original_untouched/23/59530.jpg",
+        "rights": "TVmaze API public caching terms; original rights remain with publisher. No claim of individual CC license.",
+        "verification": "Visual review of titled key art; same composition and dimensions, WebP conversion only."
+      },
+      "id": 2050,
+      "poster": "assets/posters/2050.webp"
+    },
+    {
+      "sourceKey": "tvmaze:27924:season:1",
+      "tvmazeId": 27924,
+      "tvmazeSeasonId": 67434,
+      "imdb": "tt1943326",
+      "title": "Идеальный парень (2012)",
+      "original": "Absolute Boyfriend",
+      "alias": "絕對達令",
+      "native": "絕對達令",
+      "altTitles": [
+        "Absolute Darling",
+        "Jue Dui Darling"
+      ],
+      "year": 2012,
+      "count": 13,
+      "country": "Тайвань",
+      "language": "Mandarin Chinese",
+      "net": "GTV",
+      "networks": [
+        "GTV"
+      ],
+      "genres": [
+        "Романтика",
+        "Фантастика",
+        "Комедия"
+      ],
+      "plot": "После очередного разочарования в любви Сяофэй случайно заказывает человекоподобного робота. Не успев вернуть его по истечении пробного срока, она вынуждена скрывать необычного спутника и искать способ расплатиться за покупку.",
+      "cast": [
+        "Jiro Wang"
+      ],
+      "source": "https://www.tvmaze.com/shows/27924/absolute-boyfriend",
+      "posterSource": "https://www.tvmaze.com/shows/27924/absolute-boyfriend",
+      "posterOriginal": "https://static.tvmaze.com/uploads/images/original_untouched/110/276313.jpg",
+      "posterCredit": "GTV / TVmaze · оригинальный промопостер",
+      "status": "Завершён",
+      "sources": [
+        "https://api.tvmaze.com/shows/27924/episodes",
+        "https://api.tvmaze.com/shows/27924/seasons",
+        "https://api.tvmaze.com/shows/27924/cast",
+        "https://api.tvmaze.com/shows/27924/images",
+        "https://api.tvmaze.com/shows/27924",
+        "https://www.tvmaze.com/api"
+      ],
+      "seasonNote": "Первый эфирный сезон; подтверждены указанные актёры. Остальные роли ожидают надёжных портретов и сопоставления личности.",
+      "posterEvidence": {
+        "nativeSize": [
+          684,
+          856
+        ],
+        "outputSize": [
+          684,
+          856
+        ],
+        "sourceSha256": "09859b1859d116453c877c4217096424d5153c0d594ca82b052ebe4784232e5c",
+        "sha256": "011e8648dc303ef991a89db2dfb5fddf6a9e22fc94786cf3019dcdbd24e6026c",
+        "imageId": 274181,
+        "source": "https://static.tvmaze.com/uploads/images/original_untouched/110/276313.jpg",
+        "rights": "TVmaze API public caching terms; original rights remain with publisher. No claim of individual CC license.",
+        "verification": "Visual review of titled key art; same composition and dimensions, WebP conversion only."
+      },
+      "id": 2051,
+      "poster": "assets/posters/2051.webp"
+    },
+    {
+      "sourceKey": "tvmaze:6826:season:1",
+      "tvmazeId": 6826,
+      "tvmazeSeasonId": 20497,
+      "imdb": "tt2379009",
+      "title": "Не сдавайся!",
+      "original": "Hua Li De Tiao Zhan",
+      "alias": "華麗的挑戰",
+      "native": "華麗的挑戰",
+      "altTitles": [
+        "Skip Beat!",
+        "Hua Li De Tiao Zhan"
+      ],
+      "year": 2011,
+      "count": 15,
+      "country": "Тайвань",
+      "language": "Mandarin Chinese",
+      "net": "FTV",
+      "networks": [
+        "FTV"
+      ],
+      "genres": [
+        "Романтика",
+        "Комедия",
+        "Драма"
+      ],
+      "plot": "Гунси помогает другу детства начать карьеру певца, но обнаруживает, что он использовал её. Она решает сама стать звездой, приходит в агентство талантов и сталкивается с известным актёром, который поначалу не воспринимает её всерьёз.",
+      "cast": [
+        "Ivy Chen",
+        "Choi Si Won",
+        "Lee Dong Hae"
+      ],
+      "source": "https://www.tvmaze.com/shows/6826/hua-li-de-tiao-zhan",
+      "posterSource": "https://www.tvmaze.com/shows/6826/hua-li-de-tiao-zhan",
+      "posterOriginal": "https://static.tvmaze.com/uploads/images/original_untouched/25/64570.jpg",
+      "posterCredit": "FTV / TVmaze · оригинальный промопостер",
+      "status": "Завершён",
+      "sources": [
+        "https://api.tvmaze.com/shows/6826/episodes",
+        "https://api.tvmaze.com/shows/6826/seasons",
+        "https://api.tvmaze.com/shows/6826/cast",
+        "https://api.tvmaze.com/shows/6826/images",
+        "https://api.tvmaze.com/shows/6826",
+        "https://www.tvmaze.com/api"
+      ],
+      "seasonNote": "Первый эфирный сезон; подтверждены указанные актёры. Остальные роли ожидают надёжных портретов и сопоставления личности.",
+      "posterEvidence": {
+        "nativeSize": [
+          680,
+          1000
+        ],
+        "outputSize": [
+          680,
+          1000
+        ],
+        "sourceSha256": "4ee3ccc8fe4fb92389f9fb18c566227020b2ccc4321a5d9c8a652f74d8c9b0ef",
+        "sha256": "c926af83fe83b5d1f9bc29404d9b4f17cf3a1a28d1e0783307e6a2a6b08d3a99",
+        "imageId": 63881,
+        "source": "https://static.tvmaze.com/uploads/images/original_untouched/25/64570.jpg",
+        "rights": "TVmaze API public caching terms; original rights remain with publisher. No claim of individual CC license.",
+        "verification": "Visual review of titled key art; same composition and dimensions, WebP conversion only."
+      },
+      "id": 2052,
+      "poster": "assets/posters/2052.webp"
+    },
+    {
+      "sourceKey": "tvmaze:27507:season:1",
+      "tvmazeId": 27507,
+      "tvmazeSeasonId": 66423,
+      "imdb": "",
+      "title": "Слышать счастье",
+      "original": "Someone Like You",
+      "alias": "聽見幸福",
+      "native": "聽見幸福",
+      "altTitles": [
+        "Someone Like You",
+        "Ting Jian Xing Fu"
+      ],
+      "year": 2015,
+      "count": 20,
+      "country": "Тайвань",
+      "language": "Mandarin Chinese",
+      "net": "TTV",
+      "networks": [
+        "TTV"
+      ],
+      "genres": [
+        "Романтика",
+        "Мелодрама"
+      ],
+      "plot": "После аварии Чжаньчэн теряет невесту и зрение. Спустя время в его жизнь входят две женщины: одна почти неотличима внешне от погибшей любимой, а другая получила её сердце при пересадке. Герою предстоит научиться жить дальше.",
+      "cast": [
+        "Kingone Wang"
+      ],
+      "source": "https://www.ttv.com.tw/drama15/someonelikeyou/index.htm",
+      "posterSource": "https://www.tvmaze.com/shows/27507/someone-like-you",
+      "posterOriginal": "https://static.tvmaze.com/uploads/images/original_untouched/108/271397.jpg",
+      "posterCredit": "TTV / TVmaze · оригинальный промопостер",
+      "status": "Завершён",
+      "sources": [
+        "https://api.tvmaze.com/shows/27507/episodes",
+        "https://api.tvmaze.com/shows/27507/seasons",
+        "https://api.tvmaze.com/shows/27507/cast",
+        "https://api.tvmaze.com/shows/27507/images",
+        "https://api.tvmaze.com/shows/27507",
+        "https://www.tvmaze.com/api",
+        "https://www.ttv.com.tw/drama15/someonelikeyou/video.asp",
+        "https://www.ttv.com.tw/drama15/someonelikeyou/people.htm"
+      ],
+      "seasonNote": "Первый эфирный сезон; подтверждены указанные актёры. Остальные роли ожидают надёжных портретов и сопоставления личности.",
+      "posterEvidence": {
+        "nativeSize": [
+          640,
+          900
+        ],
+        "outputSize": [
+          640,
+          900
+        ],
+        "sourceSha256": "f1a24fb45d75a24e17887dd57e950a73400324482d16370616a69f8f7e9aa89e",
+        "sha256": "78e07e958a16424b878c95cf34bb994404b60a7b766fa564028d9eda43150b2b",
+        "imageId": 269283,
+        "source": "https://static.tvmaze.com/uploads/images/original_untouched/108/271397.jpg",
+        "rights": "TVmaze API public caching terms; original rights remain with publisher. No claim of individual CC license.",
+        "verification": "Visual review of titled key art; same composition and dimensions, WebP conversion only."
+      },
+      "id": 2053,
+      "poster": "assets/posters/2053.webp"
+    },
+    {
+      "sourceKey": "tvmaze:14156:season:1",
+      "tvmazeId": 14156,
+      "tvmazeSeasonId": 38156,
+      "imdb": "",
+      "title": "Обновлённый мужчина",
+      "original": "Refresh Man",
+      "alias": "後菜鳥的燦爛時代",
+      "native": "後菜鳥的燦爛時代",
+      "altTitles": [
+        "Refresh Man",
+        "Hou Cai Niao De Can Lan Shi Dai"
+      ],
+      "year": 2016,
+      "count": 17,
+      "country": "Тайвань",
+      "language": "Mandarin Chinese",
+      "net": "SET TV",
+      "networks": [
+        "SET TV"
+      ],
+      "genres": [
+        "Романтика",
+        "Комедия",
+        "Драма"
+      ],
+      "plot": "Юйтан, в школе всегда превосходившая своего соседа Вэнькая, становится сотрудницей косметической компании. Внезапно выясняется, что новый руководитель — тот самый одноклассник, теперь готовый бросить вызов её профессиональным привычкам.",
+      "cast": [
+        "Aaron Yan"
+      ],
+      "source": "https://www.ttv.com.tw/drama16/RefreshMan/index.asp?page=2",
+      "posterSource": "https://www.tvmaze.com/shows/14156/refresh-man",
+      "posterOriginal": "https://static.tvmaze.com/uploads/images/original_untouched/48/120838.jpg",
+      "posterCredit": "SET TV / TVmaze · оригинальный промопостер",
+      "status": "Завершён",
+      "sources": [
+        "https://api.tvmaze.com/shows/14156/episodes",
+        "https://api.tvmaze.com/shows/14156/seasons",
+        "https://api.tvmaze.com/shows/14156/cast",
+        "https://api.tvmaze.com/shows/14156/images",
+        "https://api.tvmaze.com/shows/14156",
+        "https://www.tvmaze.com/api",
+        "https://www.ccii.com.tw/chhtml/product.asp?outpid=2182&pbid=D14",
+        "https://www.viki.com/tv/30799c-refresh-man"
+      ],
+      "seasonNote": "Первый эфирный сезон; подтверждены указанные актёры. Остальные роли ожидают надёжных портретов и сопоставления личности. 17 серий подтверждены официальным лицензированным изданием CCII и Viki; TVmaze имеет ошибочный 20-серийный список.",
+      "posterEvidence": {
+        "nativeSize": [
+          680,
+          1000
+        ],
+        "outputSize": [
+          680,
+          1000
+        ],
+        "sourceSha256": "c01294ddfeb5bb4ca674b6b2e4ed587a3b4db34d02f748a32413633db28f9aa1",
+        "sha256": "324ab2d7250021e5a0e3926b090a7e7553bd7752dfb0d52cfb46a73d46b47b7c",
+        "imageId": 119606,
+        "source": "https://static.tvmaze.com/uploads/images/original_untouched/48/120838.jpg",
+        "rights": "TVmaze API public caching terms; original rights remain with publisher. No claim of individual CC license.",
+        "verification": "Visual review of titled key art; same composition and dimensions, WebP conversion only."
+      },
+      "id": 2054,
+      "poster": "assets/posters/2054.webp"
+    },
+    {
+      "sourceKey": "tvmaze:43535:season:1",
+      "tvmazeId": 43535,
+      "tvmazeSeasonId": 99593,
+      "imdb": "tt4344826",
+      "title": "Моя королева",
+      "original": "My Queen",
+      "alias": "敗犬女王",
+      "native": "敗犬女王",
+      "altTitles": [
+        "My Queen",
+        "Bai Quan Nu Wang",
+        "Defeated Queen"
+      ],
+      "year": 2009,
+      "count": 21,
+      "country": "Тайвань",
+      "language": "Mandarin Chinese",
+      "net": "TTV",
+      "networks": [
+        "TTV"
+      ],
+      "genres": [
+        "Романтика",
+        "Комедия",
+        "Драма"
+      ],
+      "plot": "Успешная редактор журнала Ушуан привыкла решать проблемы в одиночку. Знакомство с молодым Лукасом разрушает её привычный порядок и заставляет иначе взглянуть на возраст, карьеру и возможность начать отношения.",
+      "cast": [
+        "Ethan Juan",
+        "Шерил Ян"
+      ],
+      "source": "https://www.ttv.com.tw/drama08/myqueen/plot.asp?unit=1",
+      "posterSource": "https://www.tvmaze.com/shows/43535/my-queen",
+      "posterOriginal": "https://static.tvmaze.com/uploads/images/original_untouched/209/522810.jpg",
+      "posterCredit": "TTV / TVmaze · оригинальный промопостер",
+      "status": "Завершён",
+      "sources": [
+        "https://api.tvmaze.com/shows/43535/episodes",
+        "https://api.tvmaze.com/shows/43535/seasons",
+        "https://api.tvmaze.com/shows/43535/cast",
+        "https://api.tvmaze.com/shows/43535/images",
+        "https://api.tvmaze.com/shows/43535",
+        "https://www.tvmaze.com/api",
+        "https://wiki.d-addicts.com/My_Queen",
+        "https://api.tvmaze.com/shows/43535/seasons"
+      ],
+      "seasonNote": "Первый эфирный сезон; подтверждены указанные актёры. Остальные роли ожидают надёжных портретов и сопоставления личности. 21 серия согласно заказу сезона TVmaze и исходному эфирному расписанию; расширенный список TVmaze из 34 записей не используется.",
+      "posterEvidence": {
+        "nativeSize": [
+          680,
+          1000
+        ],
+        "outputSize": [
+          680,
+          1000
+        ],
+        "sourceSha256": "5738b90dc8e8f22c03427c3392364c286a5faf5d2dff52403c7b0de761e0099e",
+        "sha256": "3385b1575a89a77227e96062774769d3988ca7583e9591c5842c993afd873d51",
+        "imageId": 519383,
+        "source": "https://static.tvmaze.com/uploads/images/original_untouched/209/522810.jpg",
+        "rights": "TVmaze API public caching terms; original rights remain with publisher. No claim of individual CC license.",
+        "verification": "Visual review of titled key art; same composition and dimensions, WebP conversion only."
+      },
+      "id": 2055,
+      "poster": "assets/posters/2055.webp"
+    },
+    {
+      "sourceKey": "tvmaze:20485:season:1",
+      "tvmazeId": 20485,
+      "tvmazeSeasonId": 52179,
+      "imdb": "tt5852764",
+      "title": "Долой любовь",
+      "original": "Down with Love",
+      "alias": "就想賴著妳",
+      "native": "就想賴著妳",
+      "altTitles": [
+        "Down with Love",
+        "Jiu Xiang Lai Zhe Ni"
+      ],
+      "year": 2010,
+      "count": 16,
+      "country": "Тайвань",
+      "language": "Mandarin Chinese",
+      "net": "CTV",
+      "networks": [
+        "CTV"
+      ],
+      "genres": [
+        "Романтика",
+        "Комедия"
+      ],
+      "plot": "Холодный адвокат Юйпин ищет няню для племянников. Секретарша рекомендует родную сестру Ян Го и уверяет работодателя, что та не интересуется мужчинами. Домашние хлопоты и неожиданные чувства быстро рушат этот расчёт.",
+      "cast": [
+        "Джерри Янь"
+      ],
+      "source": "https://www.tvmaze.com/shows/20485/down-with-love",
+      "posterSource": "https://www.tvmaze.com/shows/20485/down-with-love",
+      "posterOriginal": "https://static.tvmaze.com/uploads/images/original_untouched/72/181041.jpg",
+      "posterCredit": "CTV / TVmaze · оригинальный промопостер",
+      "status": "Завершён",
+      "sources": [
+        "https://api.tvmaze.com/shows/20485/episodes",
+        "https://api.tvmaze.com/shows/20485/seasons",
+        "https://api.tvmaze.com/shows/20485/cast",
+        "https://api.tvmaze.com/shows/20485/images",
+        "https://api.tvmaze.com/shows/20485",
+        "https://www.tvmaze.com/api"
+      ],
+      "seasonNote": "Первый эфирный сезон; подтверждены указанные актёры. Остальные роли ожидают надёжных портретов и сопоставления личности.",
+      "posterEvidence": {
+        "nativeSize": [
+          680,
+          1000
+        ],
+        "outputSize": [
+          680,
+          1000
+        ],
+        "sourceSha256": "d7851015ff9eea3e1d4424261d0880a53ed7880f6b4607b511a654c144a81356",
+        "sha256": "af4176c9719a2274dc4f0230bf4369aad0b77b26b23a941ec665d01976e317f7",
+        "imageId": 179374,
+        "source": "https://static.tvmaze.com/uploads/images/original_untouched/72/181041.jpg",
+        "rights": "TVmaze API public caching terms; original rights remain with publisher. No claim of individual CC license.",
+        "verification": "Visual review of titled key art; same composition and dimensions, WebP conversion only."
+      },
+      "id": 2056,
+      "poster": "assets/posters/2056.webp"
+    },
+    {
+      "sourceKey": "tvmaze:14329",
+      "tvmazeId": 14329,
+      "imdb": "tt2373743",
+      "title": "Солги мне",
+      "original": "Lie to Me",
+      "alias": "내게 거짓말을 해봐",
+      "native": "내게 거짓말을 해봐",
+      "altTitles": [
+        "Lie to Me",
+        "Попробуй обмануть меня"
+      ],
+      "year": 2011,
+      "count": 16,
+      "country": "Южная Корея",
+      "language": "Korean",
+      "net": "SBS",
+      "networks": [
+        "SBS"
+      ],
+      "genres": [
+        "Комедия",
+        "Романтика"
+      ],
+      "plot": "Государственная служащая, желая произвести впечатление на знакомых, выдаёт влиятельного владельца отеля за своего мужа. Случайная ложь заставляет их изображать пару, пока в их отношения не вмешивается его бывшая невеста.",
+      "cast": [
+        "Sung Jun",
+        "Jo Yoon Hee",
+        "Yoon Eun Hye",
+        "Kang Ji Hwan"
+      ],
+      "source": "https://programs.sbs.co.kr/drama/lie/about/53506",
+      "posterSource": "https://www.tvmaze.com/shows/14329/lie-to-me",
+      "posterOriginal": "https://static.tvmaze.com/uploads/images/original_untouched/196/490160.jpg",
+      "posterCredit": "SBS / TVmaze · оригинальный промопостер",
+      "status": "Завершён",
+      "sources": [
+        "https://programs.sbs.co.kr/drama/lie/about/53506",
+        "https://api.tvmaze.com/shows/14329",
+        "https://api.tvmaze.com/shows/14329/episodes",
+        "https://api.tvmaze.com/shows/14329/cast",
+        "https://www.tvmaze.com/api"
+      ],
+      "posterEvidence": {
+        "nativeSize": [
+          500,
+          708
+        ],
+        "outputSize": [
+          500,
+          708
+        ],
+        "sourceSha256": "f52670947f57a51ffb94dffc8ca3e33ed949efea2796d4504c7d3eb49fcbeb3e",
+        "sha256": "3f2fd4449c1195bdde140de05d3c8380f2500e2e131d1e070cdf73d61254f967",
+        "source": "https://static.tvmaze.com/uploads/images/original_untouched/196/490160.jpg",
+        "rights": "TVmaze API image caching permitted; copyright belongs to respective rightsholders",
+        "verification": "Visual title-bearing Korean broadcaster promotional key art; original dimensions/composition retained, WebP conversion only"
+      },
+      "castEvidence": {
+        "Sung Jun": {
+          "canonicalKey": "1137-sung-joon"
+        },
+        "Jo Yoon Hee": {
+          "canonicalKey": "1138-jo-yoon-hee"
+        },
+        "Yoon Eun Hye": {
+          "canonicalKey": "250-yoon-eun-hye"
+        },
+        "Kang Ji Hwan": {
+          "canonicalKey": "252-kang-ji-hwan"
+        }
+      },
+      "id": 2057,
+      "poster": "assets/posters/2057.webp"
+    },
+    {
+      "sourceKey": "tvmaze:20502",
+      "tvmazeId": 20502,
+      "imdb": "tt3184724",
+      "title": "Запах женщины",
+      "original": "Scent of a Woman",
+      "alias": "여인의 향기",
+      "native": "여인의 향기",
+      "altTitles": [
+        "Scent of a Woman",
+        "Аромат женщины"
+      ],
+      "year": 2011,
+      "count": 16,
+      "country": "Южная Корея",
+      "language": "Korean",
+      "net": "SBS",
+      "networks": [
+        "SBS"
+      ],
+      "genres": [
+        "Романтика",
+        "Мелодрама",
+        "Драма"
+      ],
+      "plot": "Узнав о тяжёлом диагнозе, сотрудница туристической компании увольняется и начинает осуществлять свои мечты. Путешествия и знакомство с состоятельным мужчиной помогают ей увидеть ценность каждого оставшегося дня.",
+      "cast": [
+        "Kim Sun Ah",
+        "Ли Дон Ук",
+        "Uhm Ki Joon",
+        "Seo Hyo Rim"
+      ],
+      "source": "https://programs.sbs.co.kr/drama/scent/about/51527",
+      "posterSource": "https://www.tvmaze.com/shows/20502/scent-of-a-woman",
+      "posterOriginal": "https://static.tvmaze.com/uploads/images/original_untouched/72/181102.jpg",
+      "posterCredit": "SBS / TVmaze · оригинальный промопостер",
+      "status": "Завершён",
+      "sources": [
+        "https://programs.sbs.co.kr/drama/scent/about/51527",
+        "https://api.tvmaze.com/shows/20502",
+        "https://api.tvmaze.com/shows/20502/episodes",
+        "https://api.tvmaze.com/shows/20502/cast",
+        "https://www.tvmaze.com/api"
+      ],
+      "posterEvidence": {
+        "nativeSize": [
+          680,
+          1000
+        ],
+        "outputSize": [
+          680,
+          1000
+        ],
+        "sourceSha256": "f21040daef3754b96ceef1d9c0a5e267e50c516e3d16126426f4a1a9d0c609c5",
+        "sha256": "e31a9bdad305824442be1edb0389ff402476be1ee9a48f1ff792f6b35461b1f0",
+        "source": "https://static.tvmaze.com/uploads/images/original_untouched/72/181102.jpg",
+        "rights": "TVmaze API image caching permitted; copyright belongs to respective rightsholders",
+        "verification": "Visual title-bearing Korean broadcaster promotional key art; original dimensions/composition retained, WebP conversion only"
+      },
+      "castEvidence": {
+        "Kim Sun Ah": {
+          "canonicalKey": "487-kim-sun-ah"
+        },
+        "Ли Дон Ук": {
+          "canonicalKey": "274-lee-dong-wook"
+        },
+        "Uhm Ki Joon": {
+          "canonicalKey": "1255-uhm-ki-joon"
+        },
+        "Seo Hyo Rim": {
+          "canonicalKey": "684-seo-hyo-rim"
+        }
+      },
+      "id": 2058,
+      "poster": "assets/posters/2058.webp"
+    },
+    {
+      "sourceKey": "tvmaze:22484",
+      "tvmazeId": 22484,
+      "imdb": "tt2953920",
+      "title": "Защитить босса",
+      "original": "Protect the Boss",
+      "alias": "보스를 지켜라",
+      "native": "보스를 지켜라",
+      "altTitles": [
+        "Protect the Boss",
+        "Защитите босса"
+      ],
+      "year": 2011,
+      "count": 18,
+      "country": "Южная Корея",
+      "language": "Korean",
+      "net": "SBS",
+      "networks": [
+        "SBS"
+      ],
+      "genres": [
+        "Романтика",
+        "Комедия"
+      ],
+      "plot": "После долгих поисков работы Ынсоль становится секретарём капризного наследника корпорации. Пытаясь справиться с его необязательностью, она попадает в семейное соперничество и постепенно привязывается к своему начальнику.",
+      "cast": [
+        "Choi Kang Hee",
+        "Ji Sung",
+        "Kim Jae Joong",
+        "Wang Ji Hye"
+      ],
+      "source": "https://programs.sbs.co.kr/drama/boss2011/main",
+      "posterSource": "https://www.tvmaze.com/shows/22484/protect-the-boss",
+      "posterOriginal": "https://static.tvmaze.com/uploads/images/original_untouched/459/1149926.jpg",
+      "posterCredit": "SBS / TVmaze · оригинальный промопостер",
+      "status": "Завершён",
+      "sources": [
+        "https://programs.sbs.co.kr/drama/boss2011/main",
+        "https://api.tvmaze.com/shows/22484",
+        "https://api.tvmaze.com/shows/22484/episodes",
+        "https://api.tvmaze.com/shows/22484/cast",
+        "https://www.tvmaze.com/api"
+      ],
+      "posterEvidence": {
+        "nativeSize": [
+          502,
+          746
+        ],
+        "outputSize": [
+          502,
+          746
+        ],
+        "sourceSha256": "ef2742a98550b4e861e7cca97c1062c352040414e5fd3256094b5014a797ce8b",
+        "sha256": "c6448655e1559009dcdc31a0afbd13ccbaa3a0a72961508ded3b27758fe31ff6",
+        "source": "https://static.tvmaze.com/uploads/images/original_untouched/459/1149926.jpg",
+        "rights": "TVmaze API image caching permitted; copyright belongs to respective rightsholders",
+        "verification": "Visual title-bearing Korean broadcaster promotional key art; original dimensions/composition retained, WebP conversion only"
+      },
+      "castEvidence": {
+        "Choi Kang Hee": {
+          "canonicalKey": "1142-choi-kang-hee"
+        },
+        "Ji Sung": {
+          "canonicalKey": "469-ji-sung"
+        },
+        "Kim Jae Joong": {
+          "canonicalKey": "500-kim-jae-joong"
+        },
+        "Wang Ji Hye": {
+          "canonicalKey": "195-wang-ji-hye"
+        }
+      },
+      "id": 2059,
+      "poster": "assets/posters/2059.webp"
+    },
+    {
+      "sourceKey": "tvmaze:34120",
+      "tvmazeId": 34120,
+      "imdb": "tt2509300",
+      "title": "История зарплатного работника",
+      "original": "History of the Salaryman",
+      "alias": "샐러리맨 초한지",
+      "native": "샐러리맨 초한지",
+      "altTitles": [
+        "History of the Salaryman",
+        "История офисного работника"
+      ],
+      "year": 2012,
+      "count": 22,
+      "country": "Южная Корея",
+      "language": "Korean",
+      "net": "SBS",
+      "networks": [
+        "SBS"
+      ],
+      "genres": [
+        "Комедия",
+        "Драма",
+        "Детектив"
+      ],
+      "plot": "Двое сотрудников фармацевтической корпорации оказываются подозреваемыми после гибели руководителя. События предыдущих месяцев показывают, как борьба за формулу нового препарата переплела судьбы конкурентов и коллег.",
+      "cast": [
+        "Lee Bum Soo",
+        "Jung Ryeo Won",
+        "Jung Gyu Woon",
+        "Hong Soo Hyun"
+      ],
+      "source": "https://programs.sbs.co.kr/drama/chohanji/about/53232",
+      "posterSource": "https://www.tvmaze.com/shows/34120/history-of-the-salaryman",
+      "posterOriginal": "https://static.tvmaze.com/uploads/images/original_untouched/140/350423.jpg",
+      "posterCredit": "SBS / TVmaze · оригинальный промопостер",
+      "status": "Завершён",
+      "sources": [
+        "https://programs.sbs.co.kr/drama/chohanji/about/53232",
+        "https://api.tvmaze.com/shows/34120",
+        "https://api.tvmaze.com/shows/34120/episodes",
+        "https://api.tvmaze.com/shows/34120/cast",
+        "https://www.tvmaze.com/api"
+      ],
+      "posterEvidence": {
+        "nativeSize": [
+          600,
+          853
+        ],
+        "outputSize": [
+          600,
+          853
+        ],
+        "sourceSha256": "5c5074ab0e2ec5eef514448c17f4d6f5b7df2d152441059dfe10619d7e40cc9c",
+        "sha256": "0637311735468bff2a0d510cf0ec7125933d76fb34a5e01684a2e8041c518223",
+        "source": "https://static.tvmaze.com/uploads/images/original_untouched/140/350423.jpg",
+        "rights": "TVmaze API image caching permitted; copyright belongs to respective rightsholders",
+        "verification": "Visual title-bearing Korean broadcaster promotional key art; original dimensions/composition retained, WebP conversion only"
+      },
+      "castEvidence": {
+        "Lee Bum Soo": {
+          "canonicalKey": "319-lee-bum-soo"
+        },
+        "Jung Ryeo Won": {
+          "canonicalKey": "989-jung-ryeo-won"
+        },
+        "Jung Gyu Woon": {
+          "canonicalKey": "542-jung-gyu-woon"
+        },
+        "Hong Soo Hyun": {
+          "canonicalKey": "1139-hong-soo-hyun"
+        }
+      },
+      "id": 2060,
+      "poster": "assets/posters/2060.webp"
+    },
+    {
+      "sourceKey": "tvmaze:29301:season:1",
+      "tvmazeId": 29301,
+      "tvmazeSeasonId": 70150,
+      "imdb": "",
+      "title": "Ты прекрасен (2013)",
+      "original": "Fabulous Boys",
+      "alias": "原來是美男",
+      "native": "原來是美男",
+      "altTitles": [
+        "Fabulous Boys",
+        "You’re Beautiful Taiwan Version",
+        "Yuan Lai Shi Mei Nan"
+      ],
+      "year": 2013,
+      "count": 13,
+      "country": "Тайвань",
+      "language": "Mandarin Chinese",
+      "net": "FTV",
+      "networks": [
+        "FTV"
+      ],
+      "genres": [
+        "Романтика",
+        "Комедия",
+        "Музыка"
+      ],
+      "plot": "Послушница Мэйню вынуждена временно занять место брата-близнеца в популярной мужской группе. Ей приходится скрывать свою личность от коллег, привыкать к сцене и справляться с неожиданными чувствами.",
+      "cast": [
+        "Jiro Wang"
+      ],
+      "source": "https://tv.apple.com/us/show/fabulous-boys/umc.cmc.1t125128vlal9it7xpc2snh2b",
+      "posterSource": "https://www.tvmaze.com/shows/29301/fabulous-boys",
+      "posterOriginal": "https://static.tvmaze.com/uploads/images/original_untouched/116/292190.jpg",
+      "posterCredit": "FTV / TVmaze · оригинальный промопостер",
+      "status": "Завершён",
+      "sources": [
+        "https://api.tvmaze.com/shows/29301/episodes",
+        "https://api.tvmaze.com/shows/29301/seasons",
+        "https://api.tvmaze.com/shows/29301/cast",
+        "https://api.tvmaze.com/shows/29301/images",
+        "https://api.tvmaze.com/shows/29301",
+        "https://www.tvmaze.com/api",
+        "https://www.viki.com/tv/25709c",
+        "https://pohkimvideo.com/shop/taiwanese-drama/fabulous-boys-taiwanese-drama/"
+      ],
+      "seasonNote": "Первый эфирный сезон, не формат сокращённых международных серий; подтверждены только указанные актёры.",
+      "posterEvidence": {
+        "nativeSize": [
+          680,
+          1000
+        ],
+        "outputSize": [
+          680,
+          1000
+        ],
+        "sourceSha256": "4845ae2de6e9b8a159b6a9300ca7679905901feae718d958e2607390af10914c",
+        "sha256": "e853c54eccc7be34517d1659fb46efa4e5cc236dfcbee108abb4f3d148f1edfc",
+        "imageId": 290005,
+        "source": "https://static.tvmaze.com/uploads/images/original_untouched/116/292190.jpg",
+        "rights": "TVmaze API public caching terms; original rights remain with publisher. No claim of individual CC license.",
+        "verification": "Visual review of titled key art; same composition and dimensions, WebP conversion only."
+      },
+      "id": 2061,
+      "poster": "assets/posters/2061.webp"
+    },
+    {
+      "sourceKey": "tvmaze:37942:season:1",
+      "tvmazeId": 37942,
+      "tvmazeSeasonId": 87406,
+      "imdb": "tt4374254",
+      "title": "Летнее желание (2010)",
+      "original": "Summer's Desire",
+      "alias": "泡沫之夏",
+      "native": "泡沫之夏",
+      "altTitles": [
+        "Summer’s Desire",
+        "Pao Mo Zhi Xia"
+      ],
+      "year": 2010,
+      "count": 14,
+      "country": "Тайвань",
+      "language": "Mandarin Chinese",
+      "net": "FTV",
+      "networks": [
+        "FTV"
+      ],
+      "genres": [
+        "Романтика",
+        "Мелодрама"
+      ],
+      "plot": "Двое воспитанных в одной семье сирот Сямо и Лоси оказываются разлучены из-за ревности богатого Оучэня. Спустя годы Лоси возвращается известным артистом, а Оучэнь, переживший потерю памяти, пытается вернуть прежнюю любовь.",
+      "cast": [
+        "Барби Сюй",
+        "Peter Ho",
+        "Huang Xiao Ming"
+      ],
+      "source": "https://www.tvmaze.com/shows/37942/summers-desire",
+      "posterSource": "https://www.tvmaze.com/shows/37942/summers-desire",
+      "posterOriginal": "https://static.tvmaze.com/uploads/images/original_untouched/162/406523.jpg",
+      "posterCredit": "FTV / TVmaze · оригинальный промопостер",
+      "status": "Завершён",
+      "sources": [
+        "https://api.tvmaze.com/shows/37942/episodes",
+        "https://api.tvmaze.com/shows/37942/seasons",
+        "https://api.tvmaze.com/shows/37942/cast",
+        "https://api.tvmaze.com/shows/37942/images",
+        "https://api.tvmaze.com/shows/37942",
+        "https://www.tvmaze.com/api"
+      ],
+      "seasonNote": "Первый эфирный сезон, не формат сокращённых международных серий; подтверждены только указанные актёры.",
+      "posterEvidence": {
+        "nativeSize": [
+          680,
+          1000
+        ],
+        "outputSize": [
+          680,
+          1000
+        ],
+        "sourceSha256": "5049277a285614e515ba298f404736d2cf7290ef0ecc429bd78a70445cbd4829",
+        "sha256": "b35d4c69e59777a16f8687be2270ec745489430f71d99d15393049815e4434fb",
+        "imageId": 403683,
+        "source": "https://static.tvmaze.com/uploads/images/original_untouched/162/406523.jpg",
+        "rights": "TVmaze API public caching terms; original rights remain with publisher. No claim of individual CC license.",
+        "verification": "Visual review of titled key art; same composition and dimensions, WebP conversion only."
+      },
+      "id": 2062,
+      "poster": "assets/posters/2062.webp"
     }
   ],
   "actors": [
@@ -10260,6 +11521,95 @@
         }
       ],
       "source": "TVmaze Taiwanese original series exact season and cast; visually inspected original promo",
+      "cursor": null
+    },
+    {
+      "date": "2026-12-30T02:45:37.438Z",
+      "newTitleIds": [
+        2045,
+        2046,
+        2047,
+        2048,
+        2049
+      ],
+      "newActors": [],
+      "skipped": [
+        "Previously existing titles The Greatest Love, Shining Inheritance, Can You Hear My Heart excluded before import.",
+        "Обречён любить тебя"
+      ],
+      "pending": [
+        "A Thousand Days Promise and Flower Boy Ramen Shop hold for larger authentic title art, My Lovely Girl holds ambiguous Kim Myung Soo mapping, Angel Eyes hold distributor art."
+      ],
+      "source": "Verified publisher / broadcaster title metadata and licensed portraits",
+      "cursor": null
+    },
+    {
+      "date": "2026-12-30T02:46:31.667Z",
+      "newTitleIds": [
+        2050,
+        2051,
+        2052,
+        2053,
+        2054,
+        2055,
+        2056
+      ],
+      "newActors": [],
+      "skipped": [
+        "Fated to Love You (2008) already exists ID158"
+      ],
+      "pending": [
+        {
+          "title": "Bromance; Next Stop, Happiness",
+          "reason": "300px original art only; seek genuine higher-resolution poster"
+        },
+        {
+          "title": "Fall in Love with Me",
+          "reason": "Single character image not confirmed as title poster; hold until official title art"
+        }
+      ],
+      "source": "Verified publisher / broadcaster title metadata and licensed portraits",
+      "cursor": null
+    },
+    {
+      "date": "2026-12-30T02:46:34.677Z",
+      "newTitleIds": [
+        2057,
+        2058,
+        2059,
+        2060
+      ],
+      "newActors": [],
+      "skipped": [
+        "Additional duplicates excluded: The King 2 Hearts, Flower Boy Next Door, Dream High, My Girl, Personal Taste, May Queen, Moon Embracing the Sun, Princess’s Man and Chuno."
+      ],
+      "pending": [
+        "Iljimae (443px) and Jumong (491px) await larger verified poster art; TVmaze cast birthday discrepancy Han Hyo Joo requires separate canonical evidence."
+      ],
+      "source": "Verified publisher / broadcaster title metadata and licensed portraits",
+      "cursor": null
+    },
+    {
+      "date": "2026-12-30T02:46:56.913Z",
+      "newTitleIds": [
+        2061,
+        2062
+      ],
+      "newActors": [],
+      "skipped": [
+        "It Started with a Kiss (2005) already ID156"
+      ],
+      "pending": [
+        {
+          "title": "The Teenage Psychic",
+          "reason": "native poster 300×422 and cast profiles missing"
+        },
+        {
+          "title": "Smiling Pasta; The Magician on the Skywalk; The Making of an Ordinary Woman",
+          "reason": "no exact lead actor profile; licensed portraits pending"
+        }
+      ],
+      "source": "Verified publisher / broadcaster title metadata and licensed portraits",
       "cursor": null
     }
   ]
