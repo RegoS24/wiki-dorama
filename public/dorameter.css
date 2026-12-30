@@ -159,7 +159,7 @@ body:not(.no-event) .dmShell:not(.dmResults) .dmQuestion{
  --dm-scene-height:clamp(280px,35vh,355px);
 }
 .dmShell:not(.dmResults) .dmIllustration{
- position:relative;height:100%;min-height:0;min-width:0;
+ position:relative;height:100%;min-height:0;min-width:0;container-type:size;overflow:clip;
 }
 .dmShell:not(.dmResults) .dmIllustration .dmPhoto{
  position:absolute;bottom:0;left:50%;width:100%;height:100%;
@@ -175,6 +175,7 @@ body:not(.no-event) .dmShell:not(.dmResults) .dmQuestion{
 .dmShell:not(.dmResults) .dmIllustration .dmPhoto,
 body:not(.no-event) .dmShell:not(.dmResults) .dmIllustration .dmPhoto{
  transform:translateX(-50%);filter:none;mask-image:none;
+ bottom:calc(-1 * var(--dm-floor-gap,0) * min(100cqw,100cqh));
 }
 body:not(.no-event) .dmShell:not(.dmResults) .dmIllustration:before{
  mask-image:linear-gradient(to bottom,#000 0 55%,transparent 100%);
@@ -191,9 +192,9 @@ body:not(.no-event) .dmShell:not(.dmResults) .dmIllustration:before{
  body:not(.no-event) .dmShell:not(.dmResults) .dmIllustration{
   flex-basis:clamp(190px,52vw,245px);height:clamp(190px,52vw,245px);
  }
- .dmShell:not(.dmResults) .dmIllustration .dmPhoto{width:min(86%,330px)}
+ .dmShell:not(.dmResults) .dmIllustration .dmPhoto{width:min(86%,330px);bottom:calc(-1 * var(--dm-floor-gap,0) * min(86cqw,100cqh,330px))}
  body:not(.no-event) .dmShell:not(.dmResults) .dmIllustration .dmPhoto{
-  width:min(93%,330px);transform:translateX(-50%);
+  width:min(93%,330px);transform:translateX(-50%);bottom:calc(-1 * var(--dm-floor-gap,0) * min(93cqw,100cqh,330px));
  }
  .dmShell:not(.dmResults) .dmQuestion:after{content:none}
  .dmShell:not(.dmResults) .dmIllustration:after{

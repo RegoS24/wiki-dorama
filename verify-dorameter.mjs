@@ -17,7 +17,7 @@ for(let n=0;n<40;n++){
   assert.ok(fs.existsSync('public/'+photo));assert.equal(item.options.length,4);
   const old=previous.find(v=>v.startsWith(item.id.split('-')[0]+'-'));
   if(old)assert.notEqual(x.dmPhotoPath(old.split('-')[0],+old.split('-')[1]),photo,'consecutive scenes should rotate');
-  const html=x.dorometerQuestionMarkup(q,i,[]);assert.ok(html.includes('data-dm-answer')&&html.includes('data-dm-skip')&&html.includes('data-dm-back')&&html.includes(photo)&&html.includes('modal-title'));
+  const html=x.dorometerQuestionMarkup(q,i,[]);assert.ok(html.includes('data-dm-answer')&&html.includes('data-dm-skip')&&html.includes('data-dm-back')&&html.includes(photo)&&html.includes('modal-title')&&html.includes('--dm-floor-gap:'));
  }
  previous=q.map(v=>v.id);
 }
@@ -59,6 +59,7 @@ assert.match(fs.readFileSync('public/app.js','utf8'),/preloadDorometerScenes\(dm
 assert.match(css,/\.dmQuestion:after\{\s*content:"";position:absolute;z-index:2;pointer-events:none;\s*left:0;right:0;bottom:0;height:1px;\s*background:linear-gradient\(90deg,transparent 0%,[^;]+transparent 100%\)/);
 assert.match(css,/transform:translateX\(-50%\);filter:none;mask-image:none/);
 assert.match(css,/\.dmIllustration:after\{\s*content:"";position:absolute;z-index:2;pointer-events:none/);
+assert.match(css,/bottom:calc\(-1 \* var\(--dm-floor-gap,0\) \* min\(100cqw,100cqh\)\)/);
 const loaded=[];
 class MockImage{set src(s){loaded.push(s)}}
 const preload=vm.runInNewContext(src+'\n;({preloadDorometerScenes,makeDorometerSession})',{Image:MockImage,esc:v=>String(v)});
