@@ -12428,6 +12428,604 @@
       },
       "id": 2110,
       "poster": "assets/posters/2110.webp"
+    },
+    {
+      "sourceKey": "tvmaze:16849",
+      "tvmazeId": 16849,
+      "imdb": "tt2389644",
+      "title": "Снежная королева",
+      "original": "The Snow Queen",
+      "alias": "눈의 여왕",
+      "native": "눈의 여왕",
+      "altTitles": [
+        "Снежная королева (2006)",
+        "Noon Eui Yeo Wang"
+      ],
+      "year": 2006,
+      "count": 16,
+      "country": "Южная Корея",
+      "language": "Korean",
+      "net": "KBS2",
+      "networks": [
+        "KBS2"
+      ],
+      "genres": [
+        "Драма",
+        "Романтика"
+      ],
+      "plot": "После трагедии талантливый математик Тхэ Ун отказывается от прежней жизни и занимается боксом. Спустя восемь лет он вновь встречает Бо Ра, с которой когда-то провёл незабываемый вечер. Их сближение помогает обоим противостоять тяжёлым обстоятельствам и обрести надежду.",
+      "cast": [
+        "Хён Бин",
+        "Sung Yu Ri",
+        "Im Joo Hwan",
+        "Yoo In Young"
+      ],
+      "source": "https://world.kbs.co.kr/service/contents_view.htm?board_code=movie&board_seq=272390&id=&lang=r&menu_cate=moviedrama&page=84",
+      "posterSource": "https://www.tvmaze.com/shows/16849/the-snow-queen",
+      "posterOriginal": "https://static.tvmaze.com/uploads/images/original_untouched/56/141109.jpg",
+      "posterCredit": "KBS2 / TVmaze · оригинальный промопостер",
+      "status": "Завершён",
+      "sources": [
+        "https://world.kbs.co.kr/service/contents_view.htm?board_code=movie&board_seq=272390&id=&lang=r&menu_cate=moviedrama&page=84",
+        "https://api.tvmaze.com/shows/16849",
+        "https://api.tvmaze.com/shows/16849/episodes",
+        "https://api.tvmaze.com/shows/16849/cast",
+        "https://api.tvmaze.com/shows/16849/images",
+        "https://www.imdb.com/title/tt2389644/",
+        "https://www.tvmaze.com/api"
+      ],
+      "posterEvidence": {
+        "nativeSize": [
+          680,
+          1000
+        ],
+        "outputSize": [
+          680,
+          1000
+        ],
+        "sourceSha256": "28433ffcfc7e8bd78efae2d732a651106da1ed63644ec0daec4f8c984b25af6d",
+        "sha256": "6846e450e3a2c42d26645f6b41a4be14e948fed29ac1b592e01f669b2658842a",
+        "source": "https://static.tvmaze.com/uploads/images/original_untouched/56/141109.jpg",
+        "rights": "TVmaze API public caching terms; original rights remain with publisher. No claim of individual CC license.",
+        "verification": "Korean original title 눈의 여왕 and two principal cast portraits; official 16 episodes and four main credits from KBS Russian."
+      },
+      "id": 2111,
+      "poster": "assets/posters/2111.webp"
+    },
+    {
+      "sourceKey": "tvmaze:15775",
+      "tvmazeId": 15775,
+      "imdb": "tt0983981",
+      "title": "Винодел",
+      "original": "The Vineyard Man",
+      "alias": "포도밭 그 사나이",
+      "native": "포도밭 그 사나이",
+      "altTitles": [
+        "The Man of the Vineyard",
+        "Парень из виноградника"
+      ],
+      "year": 2006,
+      "count": 16,
+      "country": "Южная Корея",
+      "language": "Korean",
+      "net": "KBS2",
+      "networks": [
+        "KBS2"
+      ],
+      "genres": [
+        "Драма",
+        "Романтика",
+        "Комедия"
+      ],
+      "plot": "Ли Чи Хён мечтает о собственном ателье, но теряет работу. Родственник обещает оставить ей виноградник, если она проведёт год в деревне за сельскохозяйственным трудом. Там девушка знакомится с Тхэк Ки, а городские привычки и мечты постепенно уступают место новым привязанностям.",
+      "cast": [
+        "Yoon Eun Hye",
+        "Oh Man Seok · 1179",
+        "Kim Ji Suk",
+        "Lee Soon Jae",
+        "Kim Chang Wan"
+      ],
+      "source": "https://world.kbs.co.kr/service/contents_view.htm?board_seq=272469&id=&lang=r&menu_cate=moviedrama&page=76",
+      "posterSource": "https://www.tvmaze.com/shows/15775/the-vineyard-man",
+      "posterOriginal": "https://static.tvmaze.com/uploads/images/original_untouched/53/132946.jpg",
+      "posterCredit": "KBS2 / TVmaze · оригинальный промопостер",
+      "status": "Завершён",
+      "sources": [
+        "https://world.kbs.co.kr/service/contents_view.htm?board_seq=272469&id=&lang=r&menu_cate=moviedrama&page=76",
+        "https://www.yesasia.com/global/the-vineyard-man-dvd-end-kbs-tv-drama-limited-edition-korea-version/1004901565-0-0-0-en/info.html",
+        "https://www.imdb.com/name/nm2536476/",
+        "https://pro.imdb.com/title/tt0983981/",
+        "https://api.tvmaze.com/shows/15775",
+        "https://api.tvmaze.com/shows/15775/episodes",
+        "https://api.tvmaze.com/shows/15775/cast",
+        "https://api.tvmaze.com/shows/15775/images",
+        "https://www.imdb.com/title/tt0983981/",
+        "https://www.tvmaze.com/api"
+      ],
+      "posterEvidence": {
+        "nativeSize": [
+          680,
+          1000
+        ],
+        "outputSize": [
+          680,
+          1000
+        ],
+        "sourceSha256": "95262c22f67ce47dc2ffad28a9daac411a75e5b7dbc0666687a8df0688f6c8d4",
+        "sha256": "f36c8325a4d73a4df3cbdbec6af4b89f1c59f3d21ba916f88a477f827a3f2255",
+        "source": "https://static.tvmaze.com/uploads/images/original_untouched/53/132946.jpg",
+        "rights": "TVmaze API public caching terms; original rights remain with publisher. No claim of individual CC license.",
+        "verification": "Native 680×1000 international promotional title The Vineyard Man and exact principal portraits, licensed DVD and official KBS identity verified."
+      },
+      "id": 2112,
+      "poster": "assets/posters/2112.webp"
+    },
+    {
+      "sourceKey": "tvmaze:4675",
+      "tvmazeId": 4675,
+      "imdb": "tt0499280",
+      "title": "Любовь убивает",
+      "original": "A Love to Kill",
+      "alias": "이 죽일 놈의 사랑",
+      "native": "이 죽일 놈의 사랑",
+      "altTitles": [
+        "A Love To Kill",
+        "Любовь, которая убивает"
+      ],
+      "year": 2005,
+      "count": 16,
+      "country": "Южная Корея",
+      "language": "Korean",
+      "net": "KBS2",
+      "networks": [
+        "KBS2"
+      ],
+      "genres": [
+        "Драма",
+        "Романтика"
+      ],
+      "plot": "Кан Бок Ку собирается отомстить актрисе Чха Ын Сок, которую обвиняет в несчастье брата. Он становится её телохранителем и постепенно узнаёт другую сторону её жизни. Чувства к девушке разрушают его первоначальный план, заставляя выбирать между местью и любовью.",
+      "cast": [
+        "Rain",
+        "Син Мин А",
+        "Kim Sa Rang",
+        "Lee Ki Woo"
+      ],
+      "source": "https://world.kbs.co.kr/service/contents_view.htm?board_code=movie&board_seq=272833&id=&lang=r&menu_cate=moviedrama&page=70",
+      "posterSource": "https://www.tvmaze.com/shows/4675/a-love-to-kill",
+      "posterOriginal": "https://static.tvmaze.com/uploads/images/original_untouched/21/52789.jpg",
+      "posterCredit": "KBS2 / TVmaze · оригинальный промопостер",
+      "status": "Завершён",
+      "sources": [
+        "https://world.kbs.co.kr/service/contents_view.htm?board_code=movie&board_seq=272833&id=&lang=r&menu_cate=moviedrama&page=70",
+        "https://world.kbs.co.kr/service/contents_view.htm?board_seq=271079&id=&lang=e&menu_cate=moviedrama&page=44",
+        "https://api.tvmaze.com/shows/4675",
+        "https://api.tvmaze.com/shows/4675/episodes",
+        "https://api.tvmaze.com/shows/4675/cast",
+        "https://api.tvmaze.com/shows/4675/images",
+        "https://www.imdb.com/title/tt0499280/",
+        "https://www.tvmaze.com/api"
+      ],
+      "posterEvidence": {
+        "nativeSize": [
+          680,
+          1000
+        ],
+        "outputSize": [
+          680,
+          1000
+        ],
+        "sourceSha256": "fd69528022b997932e548b8786fea8a2e204e3f46f050d37102258729a61fded",
+        "sha256": "b2a46e016a5d161214af39867dd798478d11d4ce72afa2eb28773140490352ab",
+        "source": "https://static.tvmaze.com/uploads/images/original_untouched/21/52789.jpg",
+        "rights": "TVmaze API public caching terms; original rights remain with publisher. No claim of individual CC license.",
+        "verification": "Official Korean KBS title and broadcaster branding on native artwork; higher 1200×1800 English retitle not proven official, so retained official Korean original."
+      },
+      "id": 2113,
+      "poster": "assets/posters/2113.webp"
+    },
+    {
+      "sourceKey": "tvmaze:12533",
+      "tvmazeId": 12533,
+      "imdb": "tt3364858",
+      "title": "Неправильная любовь",
+      "original": "Bad Love",
+      "alias": "못된 사랑",
+      "native": "못된 사랑",
+      "altTitles": [
+        "Bad Love",
+        "Cruel Love",
+        "Жестокая любовь"
+      ],
+      "year": 2007,
+      "count": 20,
+      "country": "Южная Корея",
+      "language": "Korean",
+      "net": "KBS2",
+      "networks": [
+        "KBS2"
+      ],
+      "genres": [
+        "Драма",
+        "Романтика"
+      ],
+      "plot": "После болезненного разрыва художник Кан Ён Ги избегает близости. Он знакомится с На Ин Чжон, чьи собственные отношения с женатым бизнесменом Су Хваном принесли ей немало страданий. Их неожиданное притяжение осложняется семейными связями и нерешёнными чувствами.",
+      "cast": [
+        "Kwon Sang Woo",
+        "Lee Yo Won",
+        "Kim Sung Soo",
+        "Cha Ye Ryun",
+        "Kim Chang Wan",
+        "Song Ok Sook",
+        "Park Geun Hyung",
+        "Bang Eun Hee"
+      ],
+      "source": "https://world.kbs.co.kr/service/contents_view.htm?board_seq=272383&id=&lang=r&menu_cate=moviedrama&page=74",
+      "posterSource": "https://www.tvmaze.com/shows/12533/bad-love",
+      "posterOriginal": "https://static.tvmaze.com/uploads/images/original_untouched/621/1553370.jpg",
+      "posterCredit": "KBS2 / TVmaze · оригинальный промопостер",
+      "status": "Завершён",
+      "sources": [
+        "https://world.kbs.co.kr/service/contents_view.htm?board_seq=272383&id=&lang=r&menu_cate=moviedrama&page=74",
+        "https://world.kbs.co.kr/service/contents_view.htm?board_seq=165875&id=&lang=e&menu_cate=enternews&page=63",
+        "https://www.imdb.com/title/tt3364858/fullcredits/",
+        "https://api.tvmaze.com/shows/12533",
+        "https://api.tvmaze.com/shows/12533/episodes",
+        "https://api.tvmaze.com/shows/12533/cast",
+        "https://api.tvmaze.com/shows/12533/images",
+        "https://www.imdb.com/title/tt3364858/",
+        "https://www.tvmaze.com/api"
+      ],
+      "posterEvidence": {
+        "nativeSize": [
+          838,
+          1200
+        ],
+        "outputSize": [
+          838,
+          1200
+        ],
+        "sourceSha256": "3fe1b284f167f26ae7485aea23eee5331168a0d97dacf8494c76e6c552fe8a1c",
+        "sha256": "94a7763287daaecdf6f0290ed4347a2cc29b1c0957d3a9c06cd320bf4d6e53d2",
+        "source": "https://static.tvmaze.com/uploads/images/original_untouched/621/1553370.jpg",
+        "rights": "TVmaze API public caching terms; original rights remain with publisher. No claim of individual CC license.",
+        "verification": "KBS original title 못된 사랑 and original broadcaster branding, 838×1200. TVmaze IMDb link erroneous; exact 2007 series independently verified by IMDb tt3364858."
+      },
+      "id": 2114,
+      "poster": "assets/posters/2114.webp"
+    },
+    {
+      "sourceKey": "tvmaze:16585",
+      "tvmazeId": 16585,
+      "imdb": "tt2659290",
+      "title": "Три папы и одна мама",
+      "original": "One Mom and Three Dads",
+      "alias": "아빠 셋 엄마 하나",
+      "native": "아빠 셋 엄마 하나",
+      "altTitles": [
+        "One Mom and Three Dads",
+        "Three Daddies with One Mommy",
+        "Трое пап и одна мама"
+      ],
+      "year": 2008,
+      "count": 16,
+      "country": "Южная Корея",
+      "language": "Korean",
+      "net": "KBS2",
+      "networks": [
+        "KBS2"
+      ],
+      "genres": [
+        "Драма",
+        "Романтика",
+        "Комедия"
+      ],
+      "plot": "Молодая мама На Ён после потери мужа остаётся с маленькой дочерью. Трое его друзей, прежде беззаботные холостяки, берутся помочь ей с ребёнком. Новые обязанности меняют их привычки, а семейные хлопоты постепенно соединяют совершенно разных людей.",
+      "cast": [
+        "Eugene",
+        "Jo Hyun Jae",
+        "Jae Hee",
+        "Shin Sung Rok",
+        "Joo Sang Wook"
+      ],
+      "source": "https://vod.kbs.co.kr/index.html?broadcast_complete_yn=Y&local_station_code=00&program_code=T2008-0142&program_id=PS-0000775359-01-000&sname=vod&source=episode&stype=vod",
+      "posterSource": "https://www.tvmaze.com/shows/16585/one-mom-and-three-dads",
+      "posterOriginal": "https://static.tvmaze.com/uploads/images/original_untouched/55/138236.jpg",
+      "posterCredit": "KBS2 / TVmaze · оригинальный промопостер",
+      "status": "Завершён",
+      "sources": [
+        "https://vod.kbs.co.kr/index.html?broadcast_complete_yn=Y&local_station_code=00&program_code=T2008-0142&program_id=PS-0000775359-01-000&sname=vod&source=episode&stype=vod",
+        "https://vod.kbs.co.kr/index.html?broadcast_complete_yn=Y&local_station_code=00&program_code=T2008-0142&program_id=PS-0001048922-01-000&sname=vod&source=episode&stype=vod",
+        "https://api.tvmaze.com/shows/16585",
+        "https://api.tvmaze.com/shows/16585/episodes",
+        "https://api.tvmaze.com/shows/16585/cast",
+        "https://api.tvmaze.com/shows/16585/images",
+        "https://www.imdb.com/title/tt2659290/",
+        "https://www.tvmaze.com/api"
+      ],
+      "posterEvidence": {
+        "nativeSize": [
+          680,
+          1000
+        ],
+        "outputSize": [
+          680,
+          1000
+        ],
+        "sourceSha256": "0801ab809cc4ebc34672c83106a73185236009ed571ceb7fac50075fa84d26e8",
+        "sha256": "f008e61c69de62c7ef6e4af6e6c4fdfd1dbf698c88a386ed06a8afa5b0e092bc",
+        "source": "https://static.tvmaze.com/uploads/images/original_untouched/55/138236.jpg",
+        "rights": "TVmaze API public caching terms; original rights remain with publisher. No claim of individual CC license.",
+        "verification": "KBS WORLD broadcaster branding and original international title Three Daddies with One Mommy; 680×1000 native, unchanged."
+      },
+      "id": 2115,
+      "poster": "assets/posters/2115.webp"
+    },
+    {
+      "sourceKey": "tvmaze:16775",
+      "tvmazeId": 16775,
+      "imdb": "tt1436119",
+      "kp": "467996",
+      "viki": "",
+      "title": "Токийская Джульетта",
+      "original": "Tokyo Juliet",
+      "alias": "東方茱麗葉",
+      "native": "東方茱麗葉",
+      "altTitles": [
+        "东方茱丽叶",
+        "Tung Fang Chu Li Yeh",
+        "Dong Fang Zhu Li Ye"
+      ],
+      "year": 2006,
+      "count": 17,
+      "country": "Тайвань",
+      "language": "Chinese",
+      "net": "GTV",
+      "networks": [
+        "GTV"
+      ],
+      "genres": [
+        "Романтика",
+        "Драма"
+      ],
+      "plot": "Линь Лайсуй мечтает стать дизайнером и доказать своё мастерство человеку, который когда-то присвоил её детский рисунок. В училище она встречает талантливого Цзи Фэнляна, а начинающееся между ними чувство осложняет неожиданная правда о его семье.",
+      "cast": [
+        "Ariel Lin",
+        "Wu Chun",
+        "Simon Yam"
+      ],
+      "source": "https://www.yesasia.com/global/tokyo-juliet-ep-1-17-end-taiwan-version/1004610003-0-0-0-en/info.html",
+      "posterSource": "https://www.tvmaze.com/shows/16775/tokyo-juliet",
+      "posterOriginal": "https://static.tvmaze.com/uploads/images/original_untouched/56/140083.jpg",
+      "posterCredit": "GTV / TVmaze · оригинальный промопостер",
+      "status": "Завершён",
+      "sources": [
+        "https://www.yesasia.com/global/tokyo-juliet-ep-1-17-end-taiwan-version/1004610003-0-0-0-en/info.html",
+        "https://api.tvmaze.com/shows/16775",
+        "https://api.tvmaze.com/shows/16775/episodes",
+        "https://api.tvmaze.com/shows/16775/cast",
+        "https://www.tvmaze.com/api",
+        "https://www.kinopoisk.ru/series/467996/"
+      ],
+      "posterEvidence": {
+        "nativeSize": [
+          680,
+          1000
+        ],
+        "outputSize": [
+          680,
+          1000
+        ],
+        "sourceSha256": "613b47cb6ee7527d4d5f3e40490ffcc680e465590b723e5d2c285666ff319edc",
+        "sha256": "851db4770e897d4ec3779e85f940bbe8f436963ad9e372941296440e9f13e0ec",
+        "source": "https://static.tvmaze.com/uploads/images/original_untouched/56/140083.jpg",
+        "rights": "TVmaze API public caching terms; original rights remain with publisher. No claim of individual CC license.",
+        "verification": "Visual review of titled original promotional artwork, native 680×1000 dimensions retained; only WebP conversion."
+      },
+      "id": 2116,
+      "poster": "assets/posters/2116.webp"
+    },
+    {
+      "sourceKey": "tvmaze:11928",
+      "tvmazeId": 11928,
+      "imdb": "tt1311356",
+      "kp": "",
+      "viki": "",
+      "title": "Дьявол рядом с тобой",
+      "original": "Devil Beside You",
+      "alias": "惡魔在身邊",
+      "native": "惡魔在身邊",
+      "altTitles": [
+        "恶魔在身边",
+        "Devil Does Exist",
+        "E Mo Zai Shen Bian"
+      ],
+      "year": 2005,
+      "count": 20,
+      "country": "Тайвань",
+      "language": "Chinese",
+      "net": "CTV",
+      "networks": [
+        "CTV"
+      ],
+      "genres": [
+        "Романтика",
+        "Комедия",
+        "Драма"
+      ],
+      "plot": "Ци Юэ собирается признаться в любви капитану баскетбольной команды, но её письмо случайно оказывается у своенравного Цзян Мэна. Когда непростое знакомство перерастает в симпатию, молодые люди узнают, что их родители собираются пожениться.",
+      "cast": [
+        "Rainie Yang",
+        "Mike He",
+        "Kingone Wang"
+      ],
+      "source": "https://www.yesasia.com/global/devil-beside-you-ep-1-20-end-taiwan-version/1004069274-0-0-0-en/info.html",
+      "posterSource": "https://www.tvmaze.com/shows/11928/devil-beside-you",
+      "posterOriginal": "https://static.tvmaze.com/uploads/images/original_untouched/40/100269.jpg",
+      "posterCredit": "CTV / TVmaze · оригинальный промопостер",
+      "status": "Завершён",
+      "sources": [
+        "https://www.yesasia.com/global/devil-beside-you-ep-1-20-end-taiwan-version/1004069274-0-0-0-en/info.html",
+        "https://api.tvmaze.com/shows/11928",
+        "https://api.tvmaze.com/shows/11928/episodes",
+        "https://api.tvmaze.com/shows/11928/cast",
+        "https://www.tvmaze.com/api"
+      ],
+      "posterEvidence": {
+        "nativeSize": [
+          680,
+          1000
+        ],
+        "outputSize": [
+          680,
+          1000
+        ],
+        "sourceSha256": "9fb3a924095391c64a1ebc0bb7e7745e8189de01ad4ba30fd9f543bff6a4cb25",
+        "sha256": "2558388a1798473fd741ea146f85e465ad008f0e8d911b0cf4516641513f37c0",
+        "source": "https://static.tvmaze.com/uploads/images/original_untouched/40/100269.jpg",
+        "rights": "TVmaze API public caching terms; original rights remain with publisher. No claim of individual CC license.",
+        "verification": "Visual review of titled original promotional artwork, native 680×1000 dimensions retained; only WebP conversion."
+      },
+      "id": 2117,
+      "poster": "assets/posters/2117.webp"
+    },
+    {
+      "sourceKey": "tvmaze:74974",
+      "tvmazeId": 74974,
+      "imdb": "tt5850976",
+      "kp": "648828",
+      "viki": "",
+      "title": "А любовь где-то рядом…",
+      "original": "Corner with Love",
+      "alias": "轉角遇到愛",
+      "native": "轉角遇到愛",
+      "altTitles": [
+        "转角遇到爱",
+        "轉角＊遇到愛",
+        "Zhuan Jiao Yu Dao Ai",
+        "За поворотом любовь"
+      ],
+      "year": 2007,
+      "count": 16,
+      "country": "Тайвань",
+      "language": "Chinese",
+      "net": "CTV",
+      "networks": [
+        "CTV"
+      ],
+      "genres": [
+        "Романтика",
+        "Комедия"
+      ],
+      "plot": "После случайной встречи на улице богатая Юй Синьлэй и начинающий художник Цинь Лан снова сталкиваются в ресторане. Когда семья девушки разоряется, она приезжает на Тайвань и обнаруживает, что в её доме давно поселилась семья Цинь Лана. Теперь им предстоит научиться жить рядом.",
+      "cast": [
+        "Барби Сюй",
+        "Show Luo",
+        "Fang Fang"
+      ],
+      "source": "https://www.yesasia.com/global/corner-with-love-dvd-end-taiwan-version/1004708884-0-0-0-en/info.html",
+      "posterSource": "https://www.tvmaze.com/shows/74974/corner-with-love",
+      "posterOriginal": "https://static.tvmaze.com/uploads/images/original_untouched/506/1265289.jpg",
+      "posterCredit": "CTV / TVmaze · оригинальный промопостер",
+      "status": "Завершён",
+      "sources": [
+        "https://www.yesasia.com/global/corner-with-love-dvd-end-taiwan-version/1004708884-0-0-0-en/info.html",
+        "https://api.tvmaze.com/shows/74974",
+        "https://api.tvmaze.com/shows/74974/episodes",
+        "https://api.tvmaze.com/shows/74974/cast",
+        "https://www.tvmaze.com/api",
+        "https://www.imdb.com/title/tt5850976/fullcredits/",
+        "https://www.kinopoisk.ru/series/648828/",
+        "https://thetvdb.com/series/corner-with-love"
+      ],
+      "posterEvidence": {
+        "nativeSize": [
+          680,
+          1000
+        ],
+        "outputSize": [
+          680,
+          1000
+        ],
+        "sourceSha256": "2fc18c45531a0e03c738b9023f37bfebec285a6d5f3da724e85070a73ac6474f",
+        "sha256": "bf823d641f69f12211aebcd9265cd756882c7bc4640b50e5b99c0229e3ebab2f",
+        "source": "https://static.tvmaze.com/uploads/images/original_untouched/506/1265289.jpg",
+        "rights": "TVmaze API public caching terms; original rights remain with publisher. No claim of individual CC license.",
+        "verification": "Visual review of titled original promotional artwork, native 680×1000 dimensions retained; only WebP conversion. 16-episode Taiwanese broadcast confirmed by TVmaze, IMDb and TVDB; 23-episode Malaysian edit differs."
+      },
+      "id": 2118,
+      "poster": "assets/posters/2118.webp"
+    },
+    {
+      "sourceKey": "tvmaze:70944",
+      "tvmazeId": 70944,
+      "imdb": "tt12485864",
+      "kp": "",
+      "viki": "",
+      "title": "Возвращение героев Кондора",
+      "original": "The Romance of the Condor Heroes",
+      "alias": "神雕侠侣",
+      "native": "神雕侠侣",
+      "altTitles": [
+        "神鵰俠侶",
+        "Shen Diao Xia Lv",
+        "Return of the Condor Heroes",
+        "Роман о героях Кондора"
+      ],
+      "year": 2014,
+      "count": 54,
+      "country": "Китай",
+      "language": "Chinese",
+      "net": "Hunan TV",
+      "networks": [
+        "Hunan TV"
+      ],
+      "genres": [
+        "Исторический",
+        "Романтика",
+        "Приключения"
+      ],
+      "plot": "Осиротевший Ян Го становится учеником отшельницы Сяолуннюй. Путь обучения боевому искусству сближает их, но любовь наставницы и ученика противоречит обычаям мира боевых школ. В странствиях им приходится защищать друг друга, бороться с врагами и переживать разлуку на фоне событий поздней династии Сун.",
+      "cast": [
+        "Чэнь Сяо",
+        "Michelle Chen",
+        "Zhang Xin Yu",
+        "Yang Rong",
+        "Chen Xiang",
+        "Mao Xiao Tong"
+      ],
+      "source": "https://www.iqiyi.com/v_19rrn7jq00.html",
+      "posterSource": "https://www.tvmaze.com/shows/70944/the-romance-of-the-condor-heroes",
+      "posterOriginal": "https://static.tvmaze.com/uploads/images/original_untouched/474/1187456.jpg",
+      "posterCredit": "Hunan TV / TVmaze · оригинальный промопостер",
+      "status": "Завершён",
+      "sources": [
+        "https://www.iqiyi.com/v_19rrn7jq00.html",
+        "https://api.tvmaze.com/shows/70944",
+        "https://api.tvmaze.com/shows/70944/episodes",
+        "https://api.tvmaze.com/shows/70944/cast",
+        "https://www.tvmaze.com/api",
+        "https://www.iqiyi.com/v_1c7e291toao.html",
+        "https://www.mgtv.com/about/market/article/20140728/1438338580.html",
+        "https://www.imdb.com/title/tt12485864/fullcredits/"
+      ],
+      "posterEvidence": {
+        "nativeSize": [
+          680,
+          1000
+        ],
+        "outputSize": [
+          680,
+          1000
+        ],
+        "sourceSha256": "e9c6001621ad6bed48a54d07c8386d2ab4c06be127c7dc3d350027be1e472f93",
+        "sha256": "90e1159a133b961e75cc170a2673ceda73c809c0e6103732882263c93ad8f97a",
+        "source": "https://static.tvmaze.com/uploads/images/original_untouched/474/1187456.jpg",
+        "rights": "TVmaze API public caching terms; original rights remain with publisher. No claim of individual CC license.",
+        "verification": "Visual review of titled original promotional artwork, native 680×1000 dimensions retained; only WebP conversion. 54-episode broadcast edition confirmed by licensed iQIYI; separate 52-episode cut differs."
+      },
+      "id": 2119,
+      "poster": "assets/posters/2119.webp"
     }
   ],
   "actors": [
@@ -15736,6 +16334,71 @@
       "pending": [],
       "source": "Original Taiwan licensed DVD publisher CCII confirms 23 episodes; three exact TVmaze cast links; Commons CC BY-SA2 photographed portrait",
       "cursor": null
+    },
+    {
+      "date": "2026-12-30T09:51:55.552Z",
+      "newTitleIds": [
+        2111,
+        2112,
+        2113,
+        2114,
+        2115,
+        2116,
+        2117,
+        2118,
+        2119
+      ],
+      "newActors": [],
+      "skipped": [
+        "The Princess' Man duplicate ID1998",
+        "Fated to Love You (2008): existing IMDb ID 158",
+        "It Started with a Kiss (2005): existing IMDb ID 156",
+        "Investiture of the Gods (2019): existing title ID 1722"
+      ],
+      "pending": [
+        "Spring Waltz Daniel Henney absent; licensed photo source located",
+        "9 End 2 Outs Soo Ae and Hwang Ji Hyun profiles absent",
+        "Mr Goodbye Jo Dong Hyuk absent; TVmaze IMDb suspect",
+        "Queen of the Game Choi Jun Yong absent",
+        "Green Rose only TVmaze 300×422",
+        "Kim Bin Woo secondary profile for One Mom and Three Dads not added; verified central cast linked",
+        "Vineyard Man supporting Jung So Young and Song Eun Chae absent",
+        "Bad Love primary lead cast plus five credits; Kim Ga Yeon absent, no fabricated profile",
+        {
+          "title": "Next Stop, Happiness",
+          "reason": "300×441 TVmaze original; higher original needed"
+        },
+        {
+          "title": "Silence",
+          "reason": "300×441 TVmaze original; higher original needed"
+        },
+        {
+          "title": "The Myth",
+          "reason": "250×375 source poster; cast missing from TVmaze"
+        },
+        {
+          "title": "Sparrow",
+          "reason": "300×422 source poster; higher original needed"
+        },
+        {
+          "title": "The Legend of Flying Daggers",
+          "reason": "300×422 source poster; higher original needed"
+        },
+        {
+          "title": "Material Queen",
+          "reason": "Native official 680×1000 candidate but Lynn Hung portrait direct Commons 429; hold and respect limit"
+        },
+        {
+          "title": "P.S. Man",
+          "reason": "Native official 680×1000 candidate but lead profiles Blue Lan and Sonia Sui missing"
+        },
+        {
+          "title": "The Princess Weiyoung",
+          "reason": "Native official 680×1000 candidate but main credit Li Xin Ai missing; resolve verified photo first"
+        }
+      ],
+      "source": "Verified Korean KBS and Taiwan/China broadcaster/licensed promotional art; TVmaze metadata and exact existing cast links 2026-12-30 12:45 MSK",
+      "cursor": "Next cycle continue Taiwanese and classic mainland source; Commons Lynn Hung 429 do not retry this cycle."
     }
   ]
 }
