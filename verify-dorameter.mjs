@@ -14,7 +14,7 @@ for(let n=0;n<40;n++){
  assert.equal(new Set(q.map(v=>v.id.split('-')[0])).size,15);
  for(let i=0;i<q.length;i++){
   const item=q[i],photo=x.dmPhotoPath(item.id.split('-')[0],item.variant);
-  assert.ok(fs.existsSync('public/'+photo));assert.equal(item.options.length,4);
+  assert.ok(fs.existsSync('public/'+photo.split('?')[0]));assert.equal(item.options.length,4);
   const old=previous.find(v=>v.startsWith(item.id.split('-')[0]+'-'));
   if(old)assert.notEqual(x.dmPhotoPath(old.split('-')[0],+old.split('-')[1]),photo,'consecutive scenes should rotate');
   const html=x.dorometerQuestionMarkup(q,i,[]);assert.ok(html.includes('data-dm-answer')&&html.includes('data-dm-skip')&&html.includes('data-dm-back')&&html.includes(photo)&&html.includes('modal-title')&&html.includes('--dm-floor-gap:'));
