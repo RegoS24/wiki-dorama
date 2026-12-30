@@ -1920,8 +1920,18 @@ body:not(.no-event) .dmShell:not(.dmResults) .dmQuestion{
  max-height:none;object-fit:contain;object-position:center bottom;
  transform:translateX(-50%);
 }
+/* The cutout stands on the divider; no glow or fade underneath it. */
+.dmShell:not(.dmResults) .dmQuestion:after{
+ content:"";position:absolute;z-index:2;pointer-events:none;
+ left:0;right:0;bottom:0;height:1px;
+ background:linear-gradient(90deg,transparent 0%,#b58a4c88 17%,#eacb8b 50%,#b58a4c88 83%,transparent 100%);
+}
+.dmShell:not(.dmResults) .dmIllustration .dmPhoto,
 body:not(.no-event) .dmShell:not(.dmResults) .dmIllustration .dmPhoto{
- transform:translate(-50%,12px);
+ transform:translateX(-50%);filter:none;mask-image:none;
+}
+body:not(.no-event) .dmShell:not(.dmResults) .dmIllustration:before{
+ mask-image:linear-gradient(to bottom,#000 0 55%,transparent 100%);
 }
 .dmShell:not(.dmResults) .dmAnswers{grid-auto-rows:minmax(72px,auto)}
 @media(max-width:720px){
@@ -1937,7 +1947,13 @@ body:not(.no-event) .dmShell:not(.dmResults) .dmIllustration .dmPhoto{
  }
  .dmShell:not(.dmResults) .dmIllustration .dmPhoto{width:min(86%,330px)}
  body:not(.no-event) .dmShell:not(.dmResults) .dmIllustration .dmPhoto{
-  width:min(93%,330px);transform:translate(-50%,8px);
+  width:min(93%,330px);transform:translateX(-50%);
+ }
+ .dmShell:not(.dmResults) .dmQuestion:after{content:none}
+ .dmShell:not(.dmResults) .dmIllustration:after{
+  content:"";position:absolute;z-index:2;pointer-events:none;
+  left:0;right:0;bottom:0;height:1px;
+  background:linear-gradient(90deg,transparent 0%,#b58a4c88 17%,#eacb8b 50%,#b58a4c88 83%,transparent 100%);
  }
  .dmShell:not(.dmResults) .dmText{min-height:140px;display:flex;flex-direction:column;justify-content:center}
  .dmShell:not(.dmResults) .dmAnswers{grid-auto-rows:minmax(64px,auto)}

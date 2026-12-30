@@ -56,6 +56,9 @@ assert.match(css,/\.dmShell:not\(\.dmResults\) \.dmIllustration \.dmPhoto\{\s*po
 assert.match(css,/flex:0 0 clamp\(180px,53vw,250px\)/);
 assert.match(css,/scrollbar-gutter:stable;overflow-anchor:none/);
 assert.match(fs.readFileSync('public/app.js','utf8'),/preloadDorometerScenes\(dmQuestions,n\);\s*show\(dorometerQuestionMarkup/);
+assert.match(css,/\.dmQuestion:after\{\s*content:"";position:absolute;z-index:2;pointer-events:none;\s*left:0;right:0;bottom:0;height:1px;\s*background:linear-gradient\(90deg,transparent 0%,[^;]+transparent 100%\)/);
+assert.match(css,/transform:translateX\(-50%\);filter:none;mask-image:none/);
+assert.match(css,/\.dmIllustration:after\{\s*content:"";position:absolute;z-index:2;pointer-events:none/);
 const loaded=[];
 class MockImage{set src(s){loaded.push(s)}}
 const preload=vm.runInNewContext(src+'\n;({preloadDorometerScenes,makeDorometerSession})',{Image:MockImage,esc:v=>String(v)});
