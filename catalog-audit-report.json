@@ -1,12 +1,12 @@
 {
   "scope": "Static repository inventory, not live HTTP or private R2 validation. Sources overlap; credited does not prove availability. A 0 episode count means unverified, not zero aired episodes.",
   "totals": {
-    "titles": 2075,
-    "atlasRows": 2075,
+    "titles": 2082,
+    "atlasRows": 2082,
     "actorIndexRows": 4379,
     "canonicalActorKeys": 4367,
     "distinctCastNames": 4372,
-    "plots": 2075
+    "plots": 2082
   },
   "duplicates": {
     "atlasIds": [],
@@ -1518,16 +1518,16 @@
   },
   "media": {
     "posters": {
-      "bundled": 444,
-      "privateCredited": 367,
+      "bundled": 451,
+      "privateCredited": 375,
       "publisher": 35,
       "mdl": 1849,
-      "imdb": 1878,
+      "imdb": 1885,
       "noKnownSource": []
     },
     "actors": {
       "bundled": 28,
-      "privateCredited": 660,
+      "privateCredited": 674,
       "commons": 755,
       "officialExternal": 10,
       "mdl": 4291,

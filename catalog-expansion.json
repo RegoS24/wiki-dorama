@@ -10169,6 +10169,449 @@
       },
       "id": 2075,
       "poster": "assets/posters/2075.webp"
+    },
+    {
+      "sourceKey": "tvmaze:4682",
+      "tvmazeId": 4682,
+      "imdb": "tt2937202",
+      "title": "Подпись",
+      "original": "Sign",
+      "alias": "싸인",
+      "native": "싸인",
+      "altTitles": [
+        "Sign",
+        "Знак",
+        "Сигнал (2011)"
+      ],
+      "year": 2011,
+      "count": 20,
+      "country": "Южная Корея",
+      "language": "Korean",
+      "net": "SBS",
+      "networks": [
+        "SBS"
+      ],
+      "genres": [
+        "Медицина",
+        "Детектив",
+        "Триллер"
+      ],
+      "plot": "К молодому судмедэксперту Ко Да Гён приставляют требовательного коллегу Юн Чжи Хуна. Разные взгляды на работу мешают им договориться, но расследования заставляют обоих полагаться на научные доказательства и противостоять влиятельным людям.",
+      "cast": [
+        "Park Shin Yang",
+        "Kim Ah Joong",
+        "Jun Kwang Ryul",
+        "Uhm Ji Won",
+        "Jung Gyu Woon"
+      ],
+      "source": "https://programs.sbs.co.kr/special/sbscontentshub/about/61493",
+      "posterSource": "https://www.tvmaze.com/shows/4682/sign",
+      "posterOriginal": "https://static.tvmaze.com/uploads/images/original_untouched/21/52823.jpg",
+      "posterCredit": "SBS / TVmaze · оригинальный промопостер",
+      "status": "Завершён",
+      "sources": [
+        "https://programs.sbs.co.kr/special/sbscontentshub/about/61493",
+        "https://api.tvmaze.com/shows/4682",
+        "https://api.tvmaze.com/shows/4682/episodes",
+        "https://api.tvmaze.com/shows/4682/cast",
+        "https://www.tvmaze.com/api"
+      ],
+      "posterEvidence": {
+        "nativeSize": [
+          680,
+          1000
+        ],
+        "outputSize": [
+          680,
+          1000
+        ],
+        "sourceSha256": "cf3c6442da197a74baf72a1b539e6969708cb5a9784b27433dcca59c73381c2b",
+        "sha256": "6a20f1e58eb56234e8cd952e4dfdbe23b6c39683170f907758fb603137c36053",
+        "source": "https://static.tvmaze.com/uploads/images/original_untouched/21/52823.jpg",
+        "rights": "TVmaze API public caching terms; original rights remain with publisher. No claim of individual CC license.",
+        "verification": "Visual review of titled key art; same composition and dimensions, WebP conversion only."
+      },
+      "id": 2076,
+      "poster": "assets/posters/2076.webp"
+    },
+    {
+      "sourceKey": "tvmaze:2825",
+      "tvmazeId": 2825,
+      "imdb": "tt3089614",
+      "title": "Жестокий город",
+      "original": "Heartless City",
+      "alias": "무정도시",
+      "native": "무정도시",
+      "altTitles": [
+        "Cruel City",
+        "Heartless City",
+        "Бессердечный город"
+      ],
+      "year": 2013,
+      "count": 20,
+      "country": "Южная Корея",
+      "language": "Korean",
+      "net": "JTBC",
+      "networks": [
+        "JTBC"
+      ],
+      "genres": [
+        "Криминал",
+        "Триллер",
+        "Романтика"
+      ],
+      "plot": "Сотрудники полиции пытаются внедриться в наркокартель, имеющий связи в преступном мире. Молодая Хан Су Мин берётся за опасное задание, чтобы раскрыть гибель близкого человека, и сближается с Чон Си Хёном, чью подлинную роль ей ещё предстоит понять.",
+      "cast": [
+        "Чон Кён Хо",
+        "Nam Gyu Ri",
+        "Lee Jae Yoon",
+        "Son Chang Min",
+        "Kim Yoo Mi"
+      ],
+      "source": "https://tv.jtbc.co.kr/replay/pr10010206/pm10017971",
+      "posterSource": "https://www.tvmaze.com/shows/2825/heartless-city",
+      "posterOriginal": "https://static.tvmaze.com/uploads/images/original_untouched/15/38403.jpg",
+      "posterCredit": "JTBC / TVmaze · оригинальный промопостер",
+      "status": "Завершён",
+      "sources": [
+        "https://tv.jtbc.co.kr/replay/pr10010206/pm10017971",
+        "https://api.tvmaze.com/shows/2825",
+        "https://api.tvmaze.com/shows/2825/episodes",
+        "https://api.tvmaze.com/shows/2825/cast",
+        "https://www.tvmaze.com/api"
+      ],
+      "posterEvidence": {
+        "nativeSize": [
+          680,
+          1000
+        ],
+        "outputSize": [
+          680,
+          1000
+        ],
+        "sourceSha256": "f770a64b22160e516ed208ec36788b12640a0292743fdd8d2ea4d06e38ac485a",
+        "sha256": "e5eb29fc2aee8ca04d2cd6b68e5d015eed3130892f19d1411e5b84a4245dc5b9",
+        "source": "https://static.tvmaze.com/uploads/images/original_untouched/15/38403.jpg",
+        "rights": "TVmaze API public caching terms; original rights remain with publisher. No claim of individual CC license.",
+        "verification": "Visual review of titled key art; same composition and dimensions, WebP conversion only."
+      },
+      "id": 2077,
+      "poster": "assets/posters/2077.webp"
+    },
+    {
+      "sourceKey": "tvmaze:2056",
+      "tvmazeId": 2056,
+      "imdb": "tt3580142",
+      "title": "Три дня",
+      "original": "3 Days",
+      "alias": "쓰리데이즈",
+      "native": "쓰리데이즈",
+      "altTitles": [
+        "Three Days",
+        "3 Days"
+      ],
+      "year": 2014,
+      "count": 16,
+      "country": "Южная Корея",
+      "language": "Korean",
+      "net": "SBS",
+      "networks": [
+        "SBS"
+      ],
+      "genres": [
+        "Триллер",
+        "Детектив",
+        "Политика"
+      ],
+      "plot": "Президент Южной Кореи бесследно исчезает во время отдыха за городом. Его охранник Хан Тхэ Гён ищет главу государства, постепенно сталкиваясь с противоречивыми уликами, подозрениями в предательстве и тайной, которая может изменить судьбу страны.",
+      "cast": [
+        "Park Yoo Chun",
+        "Park Ha Sun",
+        "So Yi Hyun",
+        "Son Hyun Joo",
+        "Jang Hyun Sung",
+        "Yoon Je Moon"
+      ],
+      "source": "https://programs.sbs.co.kr/drama/3days/main",
+      "posterSource": "https://www.tvmaze.com/shows/2056/3-days",
+      "posterOriginal": "https://static.tvmaze.com/uploads/images/original_untouched/63/158846.jpg",
+      "posterCredit": "SBS / TVmaze · оригинальный промопостер",
+      "status": "Завершён",
+      "sources": [
+        "https://programs.sbs.co.kr/drama/3days/main",
+        "https://api.tvmaze.com/shows/2056",
+        "https://api.tvmaze.com/shows/2056/episodes",
+        "https://api.tvmaze.com/shows/2056/cast",
+        "https://www.tvmaze.com/api"
+      ],
+      "posterEvidence": {
+        "nativeSize": [
+          680,
+          1000
+        ],
+        "outputSize": [
+          680,
+          1000
+        ],
+        "sourceSha256": "ea9e7b903febcb931e9bb447416e4d62753cfceff872ed4500588fe331d0bd02",
+        "sha256": "d92ac448a532e590ef57b0cefdd08abf6385066ad76d52c27b26f00c7b441a5d",
+        "source": "https://static.tvmaze.com/uploads/images/original_untouched/63/158846.jpg",
+        "rights": "TVmaze API public caching terms; original rights remain with publisher. No claim of individual CC license.",
+        "verification": "Visual review of titled key art; same composition and dimensions, WebP conversion only."
+      },
+      "id": 2078,
+      "poster": "assets/posters/2078.webp"
+    },
+    {
+      "sourceKey": "tvmaze:11557",
+      "tvmazeId": 11557,
+      "imdb": "tt2265089",
+      "title": "Дикий роман",
+      "original": "Wild Romance",
+      "alias": "난폭한 로맨스",
+      "native": "난폭한 로맨스",
+      "altTitles": [
+        "Wild Romance",
+        "Безумный роман"
+      ],
+      "year": 2012,
+      "count": 16,
+      "country": "Южная Корея",
+      "language": "Korean",
+      "net": "KBS2",
+      "networks": [
+        "KBS2"
+      ],
+      "genres": [
+        "Романтика",
+        "Комедия",
+        "Спорт"
+      ],
+      "plot": "Ю Ын Джэ, бывшая дзюдоистка и ярая болельщица бейсбола, устраивается телохранителем звезды команды-соперника. Начав с недоверия и постоянных споров, они учатся работать вместе и обнаруживают, что первое впечатление о другом было обманчивым.",
+      "cast": [
+        "Ли Дон Ук",
+        "Lee Si Young"
+      ],
+      "source": "https://global.kbsmedia.co.kr/Guide/Data/2015%20KBS%20Program%20Guide_Drama.pdf#page=25",
+      "posterSource": "https://www.tvmaze.com/shows/11557/wild-romance",
+      "posterOriginal": "https://static.tvmaze.com/uploads/images/original_untouched/39/97682.jpg",
+      "posterCredit": "KBS2 / TVmaze · оригинальный промопостер",
+      "status": "Завершён",
+      "sources": [
+        "https://global.kbsmedia.co.kr/Guide/Data/2015%20KBS%20Program%20Guide_Drama.pdf#page=25",
+        "https://api.tvmaze.com/shows/11557",
+        "https://api.tvmaze.com/shows/11557/episodes",
+        "https://api.tvmaze.com/shows/11557/cast",
+        "https://www.tvmaze.com/api"
+      ],
+      "posterEvidence": {
+        "nativeSize": [
+          680,
+          1000
+        ],
+        "outputSize": [
+          680,
+          1000
+        ],
+        "sourceSha256": "cb3656bd5a4ff3860216e1504ffdd58d1d90dd3dfed95257f8e04932af9e69e0",
+        "sha256": "e3e44a1c4122604e01d537acdf0b53b25cf1770e0b4b5f0a7d9f6ac1729b849a",
+        "source": "https://static.tvmaze.com/uploads/images/original_untouched/39/97682.jpg",
+        "rights": "TVmaze API public caching terms; original rights remain with publisher. No claim of individual CC license.",
+        "verification": "Visual review of titled key art; same composition and dimensions, WebP conversion only."
+      },
+      "id": 2079,
+      "poster": "assets/posters/2079.webp"
+    },
+    {
+      "sourceKey": "tvmaze:19214",
+      "tvmazeId": 19214,
+      "imdb": "tt2856882",
+      "title": "Королева амбиций",
+      "original": "Queen of Ambition",
+      "alias": "야왕",
+      "native": "야왕",
+      "altTitles": [
+        "Queen of Ambition",
+        "Yawang",
+        "King of Ambition"
+      ],
+      "year": 2013,
+      "count": 24,
+      "country": "Южная Корея",
+      "language": "Korean",
+      "net": "SBS",
+      "networks": [
+        "SBS"
+      ],
+      "genres": [
+        "Драма",
+        "Романтика",
+        "Мелодрама"
+      ],
+      "plot": "Чжу Да Хэ мечтает вырваться из нищеты и занять высокое положение в обществе. Ха Рю помогает ей во всём, но когда стремление к власти становится важнее любви, предательство превращает бывших близких в противников.",
+      "cast": [
+        "Park Soo Ae",
+        "Kwon Sang Woo",
+        "Kim Sung Ryung"
+      ],
+      "source": "https://programs.sbs.co.kr/drama/yawang/about/52336",
+      "posterSource": "https://www.tvmaze.com/shows/19214/queen-of-ambition",
+      "posterOriginal": "https://static.tvmaze.com/uploads/images/original_untouched/585/1464418.jpg",
+      "posterCredit": "SBS / TVmaze · оригинальный промопостер",
+      "status": "Завершён",
+      "sources": [
+        "https://programs.sbs.co.kr/drama/yawang/about/52336",
+        "https://api.tvmaze.com/shows/19214",
+        "https://api.tvmaze.com/shows/19214/episodes",
+        "https://api.tvmaze.com/shows/19214/cast",
+        "https://www.imdb.com/title/tt2856882/",
+        "https://www.tvmaze.com/api"
+      ],
+      "posterEvidence": {
+        "nativeSize": [
+          500,
+          746
+        ],
+        "outputSize": [
+          500,
+          746
+        ],
+        "sourceSha256": "cc33c852f5b8e3b436809202939aa4e64e219386ce4c7b3ade1d2aae251dc82b",
+        "sha256": "5e478aa2775d1ca330c329b980121f7d0cb29da7f4a901dda1216592be554486",
+        "source": "https://static.tvmaze.com/uploads/images/original_untouched/585/1464418.jpg",
+        "rights": "TVmaze API public caching terms; original rights remain with publisher. No claim of individual CC license.",
+        "verification": "Visual review of titled key art; same composition and dimensions, WebP conversion only."
+      },
+      "id": 2080,
+      "poster": "assets/posters/2080.webp"
+    },
+    {
+      "sourceKey": "tvmaze:8303",
+      "tvmazeId": 8303,
+      "imdb": "tt3715044",
+      "title": "Большой человек",
+      "original": "Big Man",
+      "alias": "빅맨",
+      "native": "빅맨",
+      "altTitles": [
+        "Big Man",
+        "Большой человек (2014)"
+      ],
+      "year": 2014,
+      "count": 16,
+      "country": "Южная Корея",
+      "language": "Korean",
+      "net": "KBS2",
+      "networks": [
+        "KBS2"
+      ],
+      "genres": [
+        "Драма",
+        "Романтика"
+      ],
+      "plot": "Сирота Ким Чжи Хёк годами мечтает открыть собственный ресторан, пока неожиданно не узнаёт, что якобы принадлежит к семье владельцев крупнейшей корпорации. За радушным приёмом обнаруживается расчёт, и ему предстоит защитить себя и тех, кто действительно дорог.",
+      "cast": [
+        "Kang Ji Hwan",
+        "Lee Da Hee",
+        "Choi Daniel",
+        "Чон Со Мин"
+      ],
+      "source": "https://world.kbs.co.kr/service/contents_view.htm?board_seq=273086&id=&lang=r&menu_cate=moviedrama&page=56",
+      "posterSource": "https://www.tvmaze.com/shows/8303/big-man",
+      "posterOriginal": "https://static.tvmaze.com/uploads/images/original_untouched/29/74747.jpg",
+      "posterCredit": "KBS2 / TVmaze · оригинальный промопостер",
+      "status": "Завершён",
+      "sources": [
+        "https://world.kbs.co.kr/service/contents_view.htm?board_seq=273086&id=&lang=r&menu_cate=moviedrama&page=56",
+        "https://api.tvmaze.com/shows/8303",
+        "https://api.tvmaze.com/shows/8303/episodes",
+        "https://api.tvmaze.com/shows/8303/cast",
+        "https://www.imdb.com/title/tt3715044/",
+        "https://www.tvmaze.com/api"
+      ],
+      "posterEvidence": {
+        "nativeSize": [
+          680,
+          1000
+        ],
+        "outputSize": [
+          680,
+          1000
+        ],
+        "sourceSha256": "88cca1a660e0daf58c353c7bcbe5c52b5c5c2adaee3ab05950b523176cf0b146",
+        "sha256": "813d31d715676c212b50b91790e0f9205e9df815df0ae904c327fe5a3105d159",
+        "source": "https://static.tvmaze.com/uploads/images/original_untouched/29/74747.jpg",
+        "rights": "TVmaze API public caching terms; original rights remain with publisher. No claim of individual CC license.",
+        "verification": "Visual review of titled key art; same composition and dimensions, WebP conversion only."
+      },
+      "id": 2081,
+      "poster": "assets/posters/2081.webp"
+    },
+    {
+      "sourceKey": "tvmaze:30858",
+      "tvmazeId": 30858,
+      "imdb": "tt2693442",
+      "title": "Гигант",
+      "original": "Giant",
+      "alias": "자이언트",
+      "native": "자이언트",
+      "altTitles": [
+        "Giant",
+        "Giant (2010)"
+      ],
+      "year": 2010,
+      "count": 60,
+      "country": "Южная Корея",
+      "language": "Korean",
+      "net": "SBS",
+      "networks": [
+        "SBS"
+      ],
+      "genres": [
+        "Драма",
+        "Исторический",
+        "Романтика"
+      ],
+      "plot": "Троих детей разлучает трагическая гибель родителей. Спустя годы на фоне стремительного развития Сеула в 1970–1980-х они пытаются воссоединиться и добиться справедливости, столкнувшись с коррупцией, борьбой за власть и семейными тайнами.",
+      "cast": [
+        "Lee Bum Soo",
+        "Park Sang Min",
+        "Hwang Jung Eum",
+        "Park Jin Hee",
+        "Lee Deok Hwa",
+        "Kim Seo Hyung",
+        "Joo Sang Wook"
+      ],
+      "source": "https://programs.sbs.co.kr/drama/giant/about/55972",
+      "posterSource": "https://www.tvmaze.com/shows/30858/giant",
+      "posterOriginal": "https://static.tvmaze.com/uploads/images/original_untouched/122/306664.jpg",
+      "posterCredit": "SBS / TVmaze · оригинальный промопостер",
+      "status": "Завершён",
+      "sources": [
+        "https://programs.sbs.co.kr/drama/giant/about/55972",
+        "https://api.tvmaze.com/shows/30858",
+        "https://api.tvmaze.com/shows/30858/episodes",
+        "https://api.tvmaze.com/shows/30858/cast",
+        "https://www.imdb.com/title/tt2693442/",
+        "https://www.tvmaze.com/api"
+      ],
+      "posterEvidence": {
+        "nativeSize": [
+          500,
+          728
+        ],
+        "outputSize": [
+          500,
+          728
+        ],
+        "sourceSha256": "846a7cf5d58fb6d85df17997159516475ad231647de4ff4a7e237bb18a4ded31",
+        "sha256": "861c2623f19807485f763f9ac2a15b6c98d12b9158e9e551397490242a9a3ca0",
+        "source": "https://static.tvmaze.com/uploads/images/original_untouched/122/306664.jpg",
+        "rights": "TVmaze API public caching terms; original rights remain with publisher. No claim of individual CC license.",
+        "verification": "Visual review of titled key art; same composition and dimensions, WebP conversion only."
+      },
+      "id": 2082,
+      "poster": "assets/posters/2082.webp"
     }
   ],
   "actors": [
@@ -12497,6 +12940,88 @@
         }
       ],
       "source": "Verified publisher / broadcaster title metadata and licensed portraits",
+      "cursor": null
+    },
+    {
+      "date": "2026-12-30T04:47:52.784Z",
+      "newTitleIds": [
+        2076,
+        2077,
+        2078
+      ],
+      "newActors": [],
+      "skipped": [],
+      "pending": [
+        "Wild Romance verified 16 episodes and native poster but held for byte budget. Choi Won Young excluded from 3 Days cast due TVmaze vs catalog birthday discrepancy."
+      ],
+      "source": "TVmaze contiguous episode and cast data; official SBS/JTBC/KBS broadcaster sources; unaltered promotional art via TVmaze public cache terms.",
+      "cursor": null
+    },
+    {
+      "date": "2026-12-30T04:47:52.884Z",
+      "newTitleIds": [
+        2079
+      ],
+      "newActors": [],
+      "skipped": [],
+      "pending": [],
+      "source": "TVmaze contiguous episode and cast data; official SBS/JTBC/KBS broadcaster sources; unaltered promotional art via TVmaze public cache terms.",
+      "cursor": null
+    },
+    {
+      "date": "2026-12-30T04:50:58.199Z",
+      "newTitleIds": [],
+      "newActors": [],
+      "skipped": [
+        "Nirvana in Fire (2015) duplicate ID117 IMDb tt5141800",
+        "Fated to Love You (2008) duplicate ID158"
+      ],
+      "pending": [
+        {
+          "title": "Devil Beside You",
+          "reason": "TVmaze 680×1000 art is series tie-in novel cover, not official television poster"
+        },
+        {
+          "title": "Pleasantly Surprised",
+          "reason": "Only 680×1000 TV tie-in novel cover; 448×666 series art bears Baidu watermark. Viki 22 episodes, verified leads Puff Kuo/Jasper Liu/Lene Lai, awaiting official poster."
+        },
+        {
+          "title": "Bull Fighting",
+          "reason": "No TVmaze poster ≥500 px"
+        },
+        {
+          "title": "Love Keeps Going, Mei Le Go",
+          "reason": "Official 680×1000 image but Cyndi Wang/Eli Shi exact actor profiles unavailable"
+        },
+        {
+          "title": "Fall in Love with Me",
+          "reason": "Tia Li principal actor profile missing"
+        },
+        {
+          "title": "When I See You Again",
+          "reason": "Mandy Wei principal actor profile missing"
+        },
+        {
+          "title": "Meet Me @1006",
+          "reason": "Principal actors absent; episode metadata discrepancy 24 official order vs 26 listed"
+        }
+      ],
+      "source": "Verified TVmaze, Viki and YesAsia; no unverified entries.",
+      "cursor": null
+    },
+    {
+      "date": "2026-12-30T04:51:10.948Z",
+      "newTitleIds": [
+        2080,
+        2081,
+        2082
+      ],
+      "newActors": [],
+      "skipped": [],
+      "pending": [
+        "Fashion King initial artwork is landscape format; seek verified vertical title-bearing official poster."
+      ],
+      "source": "TVmaze contiguous episode and cast data; official SBS/KBS broadcaster sources; unaltered promotional art via TVmaze public cache terms.",
       "cursor": null
     }
   ]
