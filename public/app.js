@@ -31,7 +31,7 @@ const params=new URLSearchParams(location.search);
 const appId=params.get('vk_app_id');
 const vk=appId==='54996619'&&window.vkBridge?.isEmbedded?.()?window.vkBridge:null;
 const init=vk?window.wikiVKReady||bridgeRequest('VKWebAppInit').then(()=>true).catch(()=>false):Promise.resolve(false);
-const key='wiki_dorama_likes_v1';
+const key=newVKProfileScope?'wiki_dorama_online_likes_v1':'wiki_dorama_likes_v1';
 const guestKey=key+(vk?'_vk_guest':'_browser');
 let localKey=guestKey;
 let page='home', answers=[], picks=[], resultIndex=0, timer;

@@ -1,5 +1,7 @@
 'use strict';
-const profileSlot='wiki_dorama_profile_v1',vkEntry='https://vk.ru/app54996619#profile';
+// Новый российский сервис имеет отдельную БД. Не читаем и не перезаписываем прежний VK-код.
+const newVKProfileScope=typeof location!=='undefined'&&/^(?:prod|stage)-app54996619(?:-[a-z0-9-]+)?[.]pages(?:-ac)?[.]vk-apps[.](?:com|ru)$/.test(location.hostname);
+const profileSlot=newVKProfileScope?'wiki_dorama_profile_online_v1':'wiki_dorama_profile_v1',vkEntry='https://vk.ru/app54996619#profile';
 const portraits=Array.from({length:4},(_,i)=>'assets/season-'+i+'.webp').concat(['assets/viki-1.webp','assets/viki-3.webp','assets/avatar-base-sakura.webp','assets/avatar-base-cafe.webp','assets/avatar-base-city.webp','assets/avatar-base-rain.webp','assets/avatar-quest-snow.webp','assets/avatar-quest-jade.webp','assets/avatar-quest-lantern.webp','assets/avatar-quest-moon.webp','assets/avatar-gold-dragon.webp','assets/avatar-gold-phoenix.webp','assets/avatar-gold-dynasty.webp','assets/avatar-gold-cinema.webp']);
 const profileEncoder=new TextEncoder();
 const asHex=bytes=>Array.from(new Uint8Array(bytes),n=>n.toString(16).padStart(2,'0')).join('');
@@ -40,8 +42,8 @@ async function profileRequest(acc,op,data={}){
 }
 let account=null,vkViewer=null,loginBusy=false,sessionMessage='',profileTimer,profileFlight;
 let devicePerson=null;
-let googleViewer=null;
-const connection=()=>vkViewer||googleViewer;
+let googleViewer=null,vkWebViewer=null;
+const connection=()=>vkViewer||googleViewer||vkWebViewer;
 const profileName=()=>account?.name||devicePerson?.name||connection()?.first_name||'Гость';
 const photoUrl=()=>{const id=(account||devicePerson)?.portrait;return (portraitAvailable(id)?portraits[id]:null)||connection()?.photo_100||portraits[0]};
 const rememberKey=()=>localKey+'_access';
@@ -61,7 +63,7 @@ function syncLabel(value){
 }
 // A queued cloud write is also an encrypted, account-scoped recovery draft.
 // A different device's revision is never overwritten automatically.
-const profileDraftKey=acc=>'wiki_dorama_pending_v1:'+acc.draftId;
+const profileDraftKey=acc=>(newVKProfileScope?'wiki_dorama_online_pending_v1:':'wiki_dorama_pending_v1:')+acc.draftId;
 function readProfileDraft(acc){
  try{const d=JSON.parse(localStorage.getItem(profileDraftKey(acc)));return d&&Number.isInteger(d.version)&&typeof d.payload==='string'?d:null}catch{return null}
 }
@@ -159,7 +161,9 @@ async function rememberAccount(acc,remember){
  if(!remember)return;
  try{
   if(vk&&vkViewer){
-   await bridgeRequest('VKWebAppStorageSet',{key:profileSlot,value:acc.code});acc.linked=true;
+   const existing=await bridgeRequest('VKWebAppStorageGet',{keys:[profileSlot]});
+   if(!Array.isArray(existing.keys)||existing.keys.some(k=>k.key===profileSlot&&k.value&&k.value!==acc.code))throw Error('Другой профиль уже привязан. Код ВК оставлен прежним.');
+   if(typeof confirmedVKStorage==='function')await confirmedVKStorage(acc.code);else await bridgeRequest('VKWebAppStorageSet',{key:profileSlot,value:acc.code});acc.linked=true;
   }else if(!vk&&!googleViewer)localStorage.setItem(rememberKey(),acc.code);
   else throw Error();
  }catch{sessionMessage='Автовход недоступен. Сохрани личный код.'}
@@ -201,8 +205,8 @@ async function connectProfile(tryVK=false){
 function logoutProfile(deleted=false){
  clearTimeout(profileTimer);profileTimer=null;
  try{localStorage.removeItem(rememberKey())}catch{}
- if(googleViewer){window.google?.accounts?.id?.disableAutoSelect();if(typeof clearSocialSession==='function')clearSocialSession()}
- account=null;vkViewer=null;googleViewer=null;sessionMessage='';
+ if(googleViewer||vkWebViewer){if(googleViewer)window.google?.accounts?.id?.disableAutoSelect();if(typeof clearSocialSession==='function')clearSocialSession()}
+ account=null;vkViewer=null;googleViewer=null;vkWebViewer=null;sessionMessage='';
  if(typeof resetTracking==='function')resetTracking();
  switchStorage(guestKey);
  if(vk)persist('_signedOut',true);

@@ -1,9 +1,9 @@
 'use strict';
 // A social sign-in can open the same encrypted cloud profile across providers.
 const signedIn=()=>!!(account||connection()||devicePerson);
-const providerName=()=>account?.socialLinks?.google&&account?.socialLinks?.vk?'Google + ВКонтакте':googleViewer?'Google':vkViewer?'ВКонтакте':account?'Wiki Dorama':devicePerson?'На устройстве':'Без входа';
+const providerName=()=>account?.socialLinks?.google&&account?.socialLinks?.vk?'Google + ВКонтакте':googleViewer?'Google':vkViewer||vkWebViewer?'ВКонтакте':account?'Wiki Dorama':devicePerson?'На устройстве':'Без входа';
 const validClient=()=>/^[0-9]+-[A-Za-z0-9_-]+\.apps\.googleusercontent\.com$/.test(googleWebClientId);
-const googleSite='https://regos24.github.io/wiki-dorama/ru/#profile';
+const googleSite=(typeof newVKProfileScope!=='undefined'&&newVKProfileScope||location.hostname==='wikidorama.online')?'https://wikidorama.online/#profile':'https://regos24.github.io/wiki-dorama/ru/#profile';
 function providerPhoto(value,google){
  try{
   const url=new URL(value);
@@ -51,8 +51,9 @@ function activateViewer(provider,user){
  if(provider==='vk'){
   persist('_signedOut',false);vkViewer=user;
  }else if(provider==='google')googleViewer=user;
+ else if(provider==='vk-web')vkWebViewer=user;
  else throw Error('Неизвестный способ входа.');
- switchStorage(key+'_'+(provider==='vk'?user.id:'google_'+user.id));
+ switchStorage(key+'_'+(provider==='vk'?user.id:provider==='vk-web'?'vk_web_'+user.id:'google_'+user.id));
 }
 function paintMember(){
  const btn=$('#member');if(!btn)return;
@@ -105,7 +106,7 @@ function googleLibrary(){
  });
 }
 async function signGoogle(pair=''){
- if(fileEdition||vk||window.self!==window.top||!['regos24.github.io','localhost','127.0.0.1'].includes(location.hostname)||!validClient()){
+ if(fileEdition||vk||window.self!==window.top||!['regos24.github.io','wikidorama.online','localhost','127.0.0.1'].includes(location.hostname)||!validClient()){
   accountDialog('Вход через Google',`<div class="authFlow authGoogle"><p class="authLead">${!validClient()?'Вход через Google ещё не подключён. Пока можно войти через ВК или создать профиль на этом устройстве.':'Для входа через Google открой Wiki Dorama в обычном браузере.'}</p>
    ${validClient()?`<a class="provider" href="${googleSite}" target="_blank" rel="noopener noreferrer">Открыть сайт в браузере ↗</a>`:providerButtons(false)}
    <button class="secondary authBack" data-member="signin">Другой способ входа</button></div>`);
@@ -136,8 +137,8 @@ function providerButtons(google=true){
  if(fileEdition)return '';
  const brand=$('footer a svg').outerHTML+'Войти через ВК';
  return `<div class="providers">
- ${vk?`<button class="provider vkLogin" data-account="retry" ${loginBusy?'disabled':''}>${brand}</button>`:`<a class="provider vkLogin" href="${vkEntry}" rel="noreferrer">${brand}</a>`}
- ${google?`<button class="provider google" data-member="google">${googleMark}Войти через Google${!validClient()?'<small>Пока недоступно</small>':''}</button>`:''}</div>`;
+ ${vk?`<button class="provider vkLogin" data-account="retry" ${loginBusy?'disabled':''}>${brand}</button>`:location.hostname==='wikidorama.online'?`<button class="provider vkLogin" data-member="vk-web">${brand}</button>`:`<a class="provider vkLogin" href="${vkEntry}" rel="noreferrer">${brand}</a>`}
+ ${google&&!vk?`<button class="provider google" data-member="google">${googleMark}Войти через Google${!validClient()?'<small>Пока недоступно</small>':''}</button>`:''}</div>`;
 }
 function cloudActions(){
  if(account)return `<div class="accountLinks"><button class="link" data-account="sync">Синхронизация</button><button class="link" data-account="code">Личный код</button><button class="link" data-account="delete">Удалить профиль</button></div><small id="syncState">${esc(account.label)}</small>`;
@@ -149,7 +150,7 @@ function signInChoices(){
  if(loginBusy)return message('Проверяем профиль…');
  accountDialog('Вход в Wiki Dorama',`<div class="authFlow" data-signin><p class="authLead">${vk?'Выбери удобный способ входа, чтобы настроить личный профиль.':'Сохраняй любимые дорамы, историю и настройки в своём профиле.'}</p>
  ${providerButtons()}<div class="authDivider"><span>или</span></div><button class="secondary deviceChoice" data-account="device">${icon('user')}${devicePerson?'Настроить профиль':'Создать профиль на устройстве'}</button>
- ${cloudActions()}${!vk&&typeof googleOrigin==='function'&&googleOrigin()?'<button class="secondary authBack" data-member="google-code">У меня есть код привязки</button>':''}${page!=='profile'?'<button class="link guestContinue" data-member="library">Открыть мой профиль</button>':''}<p class="authNote">${vk?'Вход через ВК использует имя и фото аккаунта.':'Вход через ВК откроет мини-приложение. Google и гостевой профиль доступны в браузере.'}</p></div>`);
+ ${cloudActions()}${!vk&&typeof googleOrigin==='function'&&googleOrigin()?'<button class="secondary authBack" data-member="google-code">У меня есть код привязки</button>':''}${page!=='profile'?'<button class="link guestContinue" data-member="library">Открыть мой профиль</button>':''}<p class="authNote">${vk?'Вход через ВК использует имя и фото аккаунта.'+(typeof newVKProfileScope!=='undefined'&&newVKProfileScope?' Прежняя библиотека сохранена отдельно. Создай новый облачный профиль или привяжи профиль с wikidorama.online в настройках.':''):location.hostname==='wikidorama.online'?'Вход через VK ID вернёт тебя на этот сайт. Google и гостевой профиль также доступны в браузере.':'Вход через ВК откроет новую версию мини-приложения с отдельной базой. Твой профиль этой версии сайта остаётся здесь.'}</p></div>`);
 }
 function guestLibrary(){
  if(localKey===guestKey||account||!connection()||me.guestCopied)return null;
@@ -267,6 +268,8 @@ document.addEventListener('click',e=>{
  if(action==='open')return signedIn()?navigate('profile'):signInChoices();
  if(action==='library'){modal.close();navigate('profile');return}
  if(action==='google')return signGoogle();
+ if(action==='vk-web')return signVKWeb();
+ if(action==='link-vk-web')return signVKWeb(true);
  if(action==='signin')return signInChoices();
  if(action==='import')return offerImport();
  if(action==='copy')return copyGuestLibrary();

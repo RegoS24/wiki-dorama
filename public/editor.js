@@ -7,7 +7,7 @@ const copyData=value=>typeof structuredClone==='function'?structuredClone(value)
 let editor=false, draft=false;
 function escapeText(v){return String(v).replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]))}
 
-const esc=escapeText,service='https://wiki-dorama-cinema.buddingpanel17.chatgpt.site';
+const esc=escapeText,service=(location.hostname==='wikidorama.online'||/^(?:prod|stage)-app54996619(?:-[a-z0-9-]+)?[.]pages(?:-ac)?[.]vk-apps[.](?:com|ru)$/.test(location.hostname))?'https://wikidorama.online':'https://wiki-dorama-cinema.buddingpanel17.chatgpt.site';
 const ownerSite=location.hostname==='wiki-dorama-snow.buddingpanel17.chatgpt.site';
 const mediaURL=name=>service+'/media/'+name;
 // Real, source-checked thumbnails served from this application's own origin.

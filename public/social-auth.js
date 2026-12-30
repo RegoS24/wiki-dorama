@@ -2,7 +2,7 @@
 // Provider access to one encrypted cloud profile. Google tokens are never stored.
 const socialSessionSlot='wiki_dorama_google_session_v2';
 const pairPattern=/^[a-f0-9]{64}$/;
-const googleOrigin=()=>location.hostname==='regos24.github.io'&&!vk&&window.self===window.top;
+const googleOrigin=()=>['regos24.github.io','wikidorama.online'].includes(location.hostname)&&!vk&&window.self===window.top;
 const pendingPair=()=>location.hash.match(/^#link-([a-f0-9]{64})$/)?.[1]||'';
 let pairingCode=pendingPair();
 const socialSession=()=>{try{return localStorage.getItem(socialSessionSlot)||''}catch{return ''}};
@@ -11,7 +11,7 @@ function keepSocialSession(token){
  try{localStorage.setItem(socialSessionSlot,token);return localStorage.getItem(socialSessionSlot)===token}catch{return false}
 }
 function clearSocialSession(){
- const session=socialSession();try{localStorage.removeItem(socialSessionSlot)}catch{}
+ const session=socialSession();try{localStorage.removeItem(socialSessionSlot)}catch{};clearVKWebSession()
  if(pairPattern.test(session))socialRequest('auth.logout',{session}).catch(()=>{});
 }
 async function socialRequest(op,fields={}){
@@ -21,6 +21,8 @@ async function socialRequest(op,fields={}){
 }
 async function confirmedVKStorage(code){
  if(!vkViewer||!trustedVKFrame())throw Error('Подтверди вход в мини-приложении ВК.');
+ const before=await bridgeRequest('VKWebAppStorageGet',{keys:[profileSlot]});
+ if(!Array.isArray(before.keys)||before.keys.some(k=>k.key===profileSlot&&k.value&&k.value!==code))throw Error('Другой профиль уже привязан. Код ВК оставлен прежним.');
  await bridgeRequest('VKWebAppStorageSet',{key:profileSlot,value:code});
  const r=await bridgeRequest('VKWebAppStorageGet',{keys:[profileSlot]});
  if(r.keys?.find(k=>k.key===profileSlot)?.value!==code)throw Error('ВК не подтвердил сохранение. Попробуй снова.');
@@ -36,6 +38,7 @@ async function socialLoad(data,provider){
  await installRecoveredProfile(acc,record,data.version,data.payload);
 }
 async function resumeGoogle(){
+ if(await resumeVKWeb())return true;
  const session=socialSession();if(!googleOrigin()||!pairPattern.test(session))return false;
  const previous=localKey;
  try{
@@ -107,16 +110,19 @@ function connectionsPanel(){
  const l=account?.socialLinks||{},google=!!googleViewer||!!l.google,vkLinked=!!vkViewer&&!!account?.linked||!!l.vk;
  accountDialog('Связанные аккаунты',`<div class="authFlow"><p class="authLead">Два способа входа, одна библиотека. Избранное, история просмотра и настройки хранятся в общем профиле.</p>
  <div class="authConnection"><span><b>Google</b><small>${google?'Подключён':'Не подключён'}</small></span>${google?'<span class="authConnected">✓</span>':vkViewer?'<button class="secondary" data-member="pair-google">Привязать</button>':'<small>Открой ВК</small>'}</div>
- <div class="authConnection"><span><b>ВКонтакте</b><small>${vkLinked?'Подключённое хранилище ВК':vkViewer?'Вход выполнен, облако не настроено':'Не подключён'}</small></span>${vkLinked?'<span class="authConnected">✓</span>':googleViewer||account&&!vkViewer?'<button class="secondary" data-member="pair-vk">Привязать</button>':vkViewer?'<button class="secondary" data-member="vk-cloud">Подключить облако</button>':''}</div>
+ <div class="authConnection"><span><b>ВКонтакте</b><small>${vkLinked?'Подключённое хранилище ВК':vkViewer?'Вход выполнен, облако не настроено':'Не подключён'}</small></span>${vkLinked?'<span class="authConnected">✓</span>':googleViewer||account&&!vkViewer?(location.hostname==='wikidorama.online'?'<button class="secondary" data-member="pair-vk">Привязать</button>':'<small>Новая база ВК доступна на wikidorama.online</small>'):vkViewer?'<button class="secondary" data-member="vk-cloud">Подключить облако</button>':''}</div>
+ ${!vk&&location.hostname==='wikidorama.online'&&account&&!l.vkWeb?'<button class="secondary" data-member="link-vk-web">Привязать VK ID на сайте</button>':''}
+ ${vkViewer&&typeof newVKProfileScope!=='undefined'&&newVKProfileScope?'<p class="authNote">Старое хранилище ВК не изменялось. Привязка доступна только к профилю новой базы на wikidorama.online.</p>':''}
  ${vkViewer&&!account?'<button class="secondary authBack" data-member="vk-code">У меня есть код привязки</button>':''}
  <p class="authNote">Google запоминает вход на 30 дней с последнего открытия. ВК сохраняет личный код в хранилище своего аккаунта. Код привязки действует 10 минут; не передавай его другим.</p><button class="secondary authBack" data-member="connections-back">К настройкам профиля</button></div>`);
 }
 async function showConnections(){await refreshSocialLinks();connectionsPanel()}
 async function startPair(target){
+ if(target==='vk'&&location.hostname!=='wikidorama.online')throw Error('Теперь мини-приложение использует новую базу. Прежний профиль останется на этом сайте. Связать аккаунт с ВК можно на wikidorama.online.');
  if(target==='google')await ensureVKCloud();
  if(!account)throw Error('Сначала войди в облачный профиль.');
  const {pair}=await socialRequest('auth.pair',{code:account.code,target});
- const url=(target==='google'?'https://regos24.github.io/wiki-dorama/':'https://vk.ru/app54996619')+'#link-'+pair;
+ const url=(target==='google'?(typeof newVKProfileScope!=='undefined'&&newVKProfileScope?'https://wikidorama.online/':'https://regos24.github.io/wiki-dorama/'):'https://vk.ru/app54996619')+'#link-'+pair;
  accountDialog(target==='google'?'Привязать Google':'Привязать ВКонтакте',`<div class="authFlow"><p class="authLead">${target==='google'?'Открой ссылку в обычном браузере и подтверди свой Google-аккаунт.':'Открой мини-приложение ВК под нужным аккаунтом и подтверди привязку.'}</p><a class="provider" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${target==='google'?'Открыть Google-вход':'Открыть Wiki Dorama в ВК'}</a><button class="secondary" id="copyPair">Скопировать одноразовый код</button><p class="authNote">Код действует 10 минут. Если ссылка не передала код, вставь его в разделе «Связанные аккаунты». Не отправляй код другим людям.</p><button class="secondary authBack" data-member="connections">Назад к аккаунтам</button></div>`);
  $('#copyPair').onclick=async()=>{try{await navigator.clipboard.writeText(pair);message('Код скопирован')}catch{accountDialog('Одноразовый код',`<p>Скопируй этот код вручную. Он действителен 10 минут.</p><div class="secretBox"><code>${esc(pair)}</code></div><button class="secondary" data-member="connections">Назад</button>`)}};
 }
@@ -133,7 +139,7 @@ function googlePairDialog(pair){
 function vkPairDialog(pair=''){
  if(!vkViewer||!trustedVKFrame())return message('Открой Wiki Dorama внутри ВК.');
  if(account)return accountDialog('Привязать ВК',`<p>У ВК уже есть облачный профиль. Чтобы не перезаписать данные, привязка другого профиля заблокирована. Открой настройки связанного профиля.</p><button class="secondary" data-member="connections">К аккаунтам</button>`);
- accountDialog('Привязать ВКонтакте',`<form class="form authFlow" id="vkPairForm"><p class="authLead">Вставь одноразовый код, полученный в настройках Google-профиля Wiki Dorama.</p><label>Код привязки<input name="pair" autocomplete="off" spellcheck="false" maxlength="64" value="${esc(pair)}" required></label><p class="authNote">После подтверждения ВК откроет тот же облачный профиль. Локальные избранное и история будут добавлены без замены уже сохранённых данных.</p><button class="primary">Привязать аккаунт</button></form>`);
+ accountDialog('Привязать ВКонтакте',`<form class="form authFlow" id="vkPairForm"><p class="authLead">Вставь одноразовый код, полученный в настройках профиля на wikidorama.online.</p><label>Код привязки<input name="pair" autocomplete="off" spellcheck="false" maxlength="64" value="${esc(pair)}" required></label><p class="authNote">После подтверждения ВК откроет тот же облачный профиль. Локальные избранное и история будут добавлены без замены уже сохранённых данных.</p><button class="primary">Привязать аккаунт</button></form>`);
  $('#vkPairForm').onsubmit=e=>{e.preventDefault();const p=String(new FormData(e.target).get('pair')||'').trim();guarded(async()=>{
   if(!pairPattern.test(p))throw Error('Проверь одноразовый код.');
   const stored=await bridgeRequest('VKWebAppStorageGet',{keys:[profileSlot]});
@@ -150,7 +156,7 @@ function vkPairDialog(pair=''){
  })};
 }
 function handlePairAfterBoot(){if(!pairingCode)return;if(vkViewer)vkPairDialog(pairingCode);else if(googleOrigin())googlePairDialog(pairingCode)}
-const retrySocialSession=()=>{if(!account&&!connection()&&socialSession()&&googleOrigin()&&!loginBusy&&!modal.open)connectProfile().catch(()=>{})};
+const retrySocialSession=()=>{if(!account&&!connection()&&(socialSession()||vkWebSession())&&googleOrigin()&&!loginBusy&&!modal.open)connectProfile().catch(()=>{})};
 window.addEventListener('online',retrySocialSession);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)retrySocialSession()});
 document.addEventListener('click',e=>{
@@ -163,3 +169,48 @@ document.addEventListener('click',e=>{
  if(a==='google-code')return googleCodeDialog();
  if(a==='vk-cloud')return guarded(async()=>{await ensureVKCloud();connectionsPanel()});
 });
+
+// Browser-only VK ID login returns to Wiki Dorama, never to the Mini App.
+const vkWebSessionSlot='wiki_dorama_vk_web_session_v1',vkWebAttemptSlot='wiki_dorama_vk_web_attempt_v1',vkWebCallbackSlot='wiki_dorama_vk_web_callback_v1';
+const vkWebEnabled=()=>location.hostname==='wikidorama.online'&&!vk&&window.self===window.top;
+const vkWebSession=()=>{try{return localStorage.getItem(vkWebSessionSlot)||''}catch{return ''}};
+function clearVKWebSession(){
+ const session=vkWebSession();try{localStorage.removeItem(vkWebSessionSlot)}catch{};if(pairPattern.test(session))socialRequest('auth.vkweb.logout',{session}).catch(()=>{});
+}
+async function signVKWeb(link=false){
+ if(!vkWebEnabled())return message('Вход VK ID доступен на wikidorama.online. В этом приложении используй личный код.');
+ try{
+  if(account&&!link)return message('Сначала выйди из текущего профиля.');
+  if(link&&(!account||!confirm('Привязать этот аккаунт ВК к текущему профилю Wiki Dorama?')))return;
+  const r=await socialRequest('auth.vkweb.begin',{linkCode:link?account.code:undefined});
+  const u=new URL(r.url);if(u.origin!=='https://id.vk.ru'||u.pathname!=='/authorize'||!pairPattern.test(r.state)||!pairPattern.test(r.client)||u.searchParams.get('state')!==r.state)throw Error('Не удалось начать вход VK ID.');
+  sessionStorage.setItem(vkWebAttemptSlot,JSON.stringify({state:r.state,client:r.client}));
+  location.assign(u.href);
+ }catch(e){message(e.message||'Вход ВК недоступен.')}
+}
+async function resumeVKWeb(){
+ if(!vkWebEnabled())return false;
+ let callback=null,attempt=null;try{callback=JSON.parse(sessionStorage.getItem(vkWebCallbackSlot)||'null');attempt=JSON.parse(sessionStorage.getItem(vkWebAttemptSlot)||'null');sessionStorage.removeItem(vkWebCallbackSlot)}catch{}
+ const previous=localKey;
+ try{
+  if(callback){
+   sessionStorage.removeItem(vkWebAttemptSlot);
+   if(callback.error||!attempt||callback.state!==attempt.state||!pairPattern.test(attempt.client))throw Error('Вход ВК отменён или не подтверждён.');
+   const code=newProfileCode(),keys=await accountKeys(code),payload=await sealProfile(keys,googleLocalCandidate({id:'vk-web-'+attempt.state,first_name:'Зритель'}));
+   const data=await socialRequest('auth.vkweb.complete',{state:attempt.state,client:attempt.client,credential:callback.code,device:callback.device_id,code,payload});
+   if(!pairPattern.test(data.session))throw Error('Сервер не подтвердил сессию VK ID.');
+   localStorage.setItem(vkWebSessionSlot,data.session);if(vkWebSession()!==data.session)throw Error('Браузер запрещает хранение входа.');
+   const restored=await socialRequest('auth.vkweb.resume',{session:data.session});if(restored.code!==data.code)throw Error('Вход VK ID не восстановлен.');
+   const user=restored.viewer;if(!user||!pairPattern.test(user.id)||!viewerName(user.first_name))throw Error('Некорректный профиль VK ID.');
+   activateViewer('vk-web',{id:user.id,first_name:viewerName(user.first_name),photo_100:providerPhoto(user.photo_100,false)});
+   await socialLoad(restored,'vk-web');
+   if(data.created&&account?.name==='Зритель'){account.name=viewerName(user.first_name)||'Зритель';queueProfile();updateViewer()}
+   sessionMessage='Вход ВК сохранён и проверен.';return true;
+  }
+  const session=vkWebSession();if(!pairPattern.test(session))return false;
+  const r=await socialRequest('auth.vkweb.resume',{session}),u=r.viewer;
+  if(!u||!pairPattern.test(u.id)||!viewerName(u.first_name))throw Error('Некорректный профиль VK ID.');
+  activateViewer('vk-web',{id:u.id,first_name:viewerName(u.first_name),photo_100:providerPhoto(u.photo_100,false)});await socialLoad(r,'vk-web');
+  sessionMessage='Автовход VK ID восстановлен.';return true;
+ }catch(e){if(!account&&vkWebViewer){vkWebViewer=null;switchStorage(previous)}if(e.status===401||e.status===404||callback)clearVKWebSession();sessionMessage=e.message||'Не удалось восстановить вход ВК.';return false}
+}
