@@ -1,6 +1,6 @@
 'use strict';
 const cards=[
- [typeof dorometerArtUrl==='function'?dorometerArtUrl():'assets/feature-1.webp','Дорамометр 2.0','','15 вопросов · новый набор каждый раз','Начать подбор','data-quiz'],
+ ['assets/winter.webp','Дорама-метр','','15 вопросов · новый набор каждый раз','Начать подбор','data-quiz'],
  ['holiday-2','На связи','Вики','Подберу дораму под настроение','Спросить Вики','data-viki'],
  ['holiday-0','Подарок','под ёлкой','Каждый день новая дорама и пожелание','Открыть подарок','data-present'],
  ['holiday-1','Миры','фэнтези','Магия и любовь за стенами дворца','К подборке','data-nav="magic"']
@@ -52,7 +52,7 @@ function holidayHome(){
  return greeting+`<section class="hero heroCinema" aria-roledescription="карусель" aria-label="Рекомендуем">
  ${cards.map(([img,line,accent,desc,action,attr,id],i)=>{
  const d=movie(id),blurb=d?.plotAvailable===false?'Описание сюжета пока отсутствует.':d?.plot||(id?'':'Вики выберет историю под твоё настроение. Ответь на 15 вопросов из большого меняющегося набора.');
- return `<div class="slide ${d?'heroPoster':'heroLandscape'} ${attr==='data-quiz'?'dorometerHero':''}" aria-hidden="${i!==current}" ${i!==current?'inert':''}>
+ return `<div class="slide ${d?'heroPoster':'heroLandscape'}" aria-hidden="${i!==current}" ${i!==current?'inert':''}>
  <img class="keyArt" alt="" decoding="async" referrerpolicy="no-referrer" ${d?'data-poster-id="'+d.id+'"':''} fetchpriority="${i===current?'high':'low'}" ${i===current?'src':'data-hero-src'}="${esc(img)}">
  <div class="slideCopy">
  <small class="tag">${icon('glint')}${d?(festival()?'Зимний выбор':'В центре внимания'):'Выбор Вики'}</small>
@@ -252,12 +252,12 @@ function reply(text){
   return {line:'Открой дораму и раздел «Серии и перевод». Если серия доступна, выбирай озвучку или субтитры, затем студию. Серии из VK Видео и Kodik появляются только при наличии ссылок.',ids:videos.slice(0,3).map(d=>d.id)};
  }
  if(/фильтр|какискать|гдепоиск|какнайти/.test(q))return {line:'В каталоге нажми «Фильтры» и выбери страну, жанры и годы. Название или имя актёра введи в строку поиска.',action:['search','К поиску']};
- if(typeof festival==='function'&&!festival()&&/елк|огоньк|подар/.test(q))return {line:'Праздничные игры доступны с 1 декабря по 8 января. А пока подберём дораму?',action:['quiz','Дорамометр']};
+ if(typeof festival==='function'&&!festival()&&/елк|огоньк|подар/.test(q))return {line:'Праздничные игры доступны с 1 декабря по 8 января. А пока подберём дораму?',action:['quiz','Дорама-метр']};
  if(/елк|огоньк|задани/.test(q))return {line:'Открой подарок, задай мне вопрос, сохрани дораму и пройди тест. За все четыре огонька откроется тайный кинозал.',action:['tree','Моя ёлка']};
  if(/подар/.test(q))return {line:'Под ёлкой каждый день новая дорама с пожеланием. Открываем?',action:['present','Открыть подарок']};
  if(/^(новинки|чтодобавили|100новых|новыедорамы)$/.test(q))return {line:'Собрала все сто новых дорам в одном месте. Выбирай страну и жанр в фильтрах.',action:['new100','Посмотреть все 100']};
  if(/подборк/.test(q))return {line:'Я собрала истории по настроению. Моя любимая подборка — «Первый снег».',action:['collections','Все подборки']};
- if(/тест|дорамометр/.test(q))return {line:'Ответь на 15 разных вопросов, и Дорамометр подберёт дорамы на вечер.',action:['quiz','Пройти тест']};
+ if(/тест|дорамометр/.test(q))return {line:'Ответь на 15 разных вопросов, и Дорама-метр подберёт дорамы на вечер.',action:['quiz','Пройти тест']};
  if(!/^(еще|ещеварианты|дальше|другие|другойвариант)$/.test(q)){
   matches=recommend(text).filter(d=>!d.hidden);pointer=0;
  }

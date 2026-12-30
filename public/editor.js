@@ -59,7 +59,7 @@ function applyData(data){
  cards.splice(0,cards.length,...list.map(({id,image})=>{
    const d=movie(id);
    return [image?mediaURL(image):coverHero(d),esc(d.title),'',esc([d.year,d.country,d.genre].join(' · ')),d.videos?.length?'Смотреть':'О дораме','data-open="'+id+'"',id];
- }),[typeof dorometerArtUrl==='function'?dorometerArtUrl():'assets/feature-1.webp','Дорамометр 2.0','','15 вопросов · каждый раз новый подбор','Начать подбор','data-quiz']);
+ }),[festival()?'assets/winter.webp':'assets/feature-1.webp','Дорама-метр','','15 вопросов · каждый раз новый подбор','Начать подбор','data-quiz']);
  current%=cards.length;
  document.body.classList.toggle('no-event',!festival());
 }

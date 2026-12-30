@@ -104,7 +104,7 @@ function applyLook(){
 function activities(){
  const d=dayMovie();
  return `<div class="activity"><button data-open="${d.id}"><img data-poster-id="${d.id}" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="${esc(art(d))}" alt=""><span><small>Дорама дня</small><b>${esc(d.title)}</b></span></button>
- ${festival()?`<button data-tree>${fox()}<span><small>${esc(prefs.name||'Зимний фестиваль')}</small><b>Игры и подарки ›</b></span></button>`:'<button data-quiz>'+fox()+'Дорамометр ›</button>'}</div>`;
+ ${festival()?`<button data-tree>${fox()}<span><small>${esc(prefs.name||'Зимний фестиваль')}</small><b>Игры и подарки ›</b></span></button>`:'<button data-quiz>'+fox()+'Дорама-метр ›</button>'}</div>`;
 }
 function album(){
  return albumSummary();
@@ -233,7 +233,7 @@ function profileOverview(){
  <section class="dashPanel dashNextReward">${sectionHead('Ближайшая награда','')}
  ${next?`<div class="dashRewardPreview">${framePreview(nextReward)}<div><b>${next.name}</b><small>${next.task}</small>${frameStatus(nextReward,true)}</div></div><button class="link" data-try-frame="${nextReward}">Посмотреть задание ›</button>`:'<p>Все четыре коллекционные рамки получены!</p>'}
  <button class="link" data-nav="profile-rewards">Все награды ›</button></section></aside>
- </div><section class="dashPanel">${sectionHead('Твой киномир','Персональные инструменты и активности')}<div class="dashShortcuts">${profileCard('Дорамный паспорт','Карта просмотренных стран','data-map','layers')}${profileCard('Мой год в дорамах','Персональная статистика','data-year','star')}${profileCard('Дорамометр 2.0','15 вопросов · новый набор','data-quiz','glint')}${profileCard('Календарь','Премьеры и новые серии','data-calendar','sets')}${profileCard('Уведомления','Отслеживаемые дорамы и новые серии','data-track-inbox','bell')}${profileCard('Для двоих','Совпадение вкусов','data-match','heart')}${profileCard('Колесо судьбы','Случайная дорама','data-fate','glint')}${profileCard('Кто ты в дораме?','Тест на персонажа','data-character','user')}${personalMode()?'':profileCard('Сообщество','Обсуждения и подборки зрителей','data-community','user')}</div></section>`;
+ </div><section class="dashPanel">${sectionHead('Твой киномир','Персональные инструменты и активности')}<div class="dashShortcuts">${profileCard('Дорамный паспорт','Карта просмотренных стран','data-map','layers')}${profileCard('Мой год в дорамах','Персональная статистика','data-year','star')}${profileCard('Дорама-метр','15 вопросов · новый набор','data-quiz','glint')}${profileCard('Календарь','Премьеры и новые серии','data-calendar','sets')}${profileCard('Уведомления','Отслеживаемые дорамы и новые серии','data-track-inbox','bell')}${profileCard('Для двоих','Совпадение вкусов','data-match','heart')}${profileCard('Колесо судьбы','Случайная дорама','data-fate','glint')}${profileCard('Кто ты в дораме?','Тест на персонажа','data-character','user')}${personalMode()?'':profileCard('Сообщество','Обсуждения и подборки зрителей','data-community','user')}</div></section>`;
 }
 function profileLibrary(){
  const counts=[1,2,3,4].map(state=>visible().filter(d=>progress(d).state===state).length);

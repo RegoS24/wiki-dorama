@@ -17,10 +17,10 @@ const dmGroup=(id,tag,weight,art,prompts,options)=>({id,tag,weight,art,prompts,o
 const dorometerBank=[
  dmGroup('mood','Настроение',5,'heart',[
   'Какое чувство хочется унести с собой после титров?','Представь идеальный вечер. Как он должен ощущаться?','Что сейчас больше всего не хватает твоему настроению?','Если бы сегодняшний день был фильмом, какой тон подошёл бы финалу?'],[
-  dmOption('Тепло и бабочки','Лёгкие чувства, любовь',dmGenre('романт','мелодрам')),
-  dmOption('От души посмеяться','Юмор и лёгкость',dmGenre('комед')),
-  dmOption('Глубокие переживания','Сильная человеческая история',dmGenre('драм','мелодрам')),
-  dmOption('Волнение и мурашки','Загадки, опасность, интрига',dmGenre('триллер','детектив','мистик','криминал','ужас'))]),
+  dmOption('Романтика','Тепло и бабочки',dmGenre('романт','мелодрам')),
+  dmOption('Комедия','От души посмеяться',dmGenre('комед')),
+  dmOption('Драма','Сильные чувства',dmGenre('драм','мелодрам')),
+  dmOption('Триллер','Загадки и напряжение',dmGenre('триллер','детектив','мистик','криминал','ужас'))]),
  dmGroup('world','Мир истории',4,'world',[
   'В какой мир хочется ненадолго сбежать?','Выбери место, где мог бы начаться сюжет.','Какую атмосферу хочется увидеть на экране?','Какая дверь в другую реальность выглядит заманчивее?'],[
   dmOption('Наше время','Город, обычная жизнь',dmGenreText('повседнев','офис','город','современ')),
@@ -135,7 +135,7 @@ function rankDorometer(source,questions,answers,context={},random=Math.random){
 }
 // Approved original photorealistic cutouts. Four prompt variants per
 // dimension share three images, so all 60 questions are illustrated.
-function dmPhotoVariant(group,variant){return variant<3?variant:(group.length+1)%3}
+function dmPhotoVariant(group,variant){const n=variant<3?variant:(group.length+1)%3;return (group==='novel'||group==='watch')&&n===1?2:n}
 function dmPhotoPath(group,variant=0){
  const file='dm-'+group+'-'+(dmPhotoVariant(group,variant)+1)+'.webp';
  return typeof fileEdition!=='undefined'&&fileEdition&&typeof offlineAssets!=='undefined'?offlineAssets[file]:'assets/'+file;
@@ -143,14 +143,16 @@ function dmPhotoPath(group,variant=0){
 function dorometerIllustration(group,variant=0){
  return '<img class="dmArt dmPhoto" src="'+esc(dmPhotoPath(group,variant))+'" alt="" aria-hidden="true" loading="eager" decoding="async" />';
 }
-function dorometerArtUrl(){return dmPhotoPath('love',0)}
 function dorometerQuestionMarkup(questions,n,answers){
  const q=questions[n],letters=['01','02','03','04'];
- return '<section class="dmShell"><div class="dmTop"><span class="dmEyebrow">✦ &nbsp; ДОРАМОМЕТР 2.0</span><span class="dmNumber">'+String(n+1).padStart(2,'0')+' / '+questions.length+'</span></div>'+
- '<div class="dmProgress" role="progressbar" aria-label="Прогресс" aria-valuenow="'+n+'" aria-valuemax="'+questions.length+'">'+questions.map((_,i)=>'<i class="'+(i<n?'done':i===n?'current':'')+'"></i>').join('')+'</div>'+
- '<div class="dmQuestion"><div class="dmIllustration">'+dorometerIllustration(q.id.split("-")[0],q.variant)+'</div><div><span class="dmTopic">'+esc(q.tag)+'</span><h2 id="modal-title" tabindex="-1">'+esc(q.prompt)+'</h2><p>Выбери то, что ближе именно сейчас.</p></div></div>'+
- '<div class="dmAnswers">'+q.options.map((o,i)=>'<button class="dmAnswer" data-dm-answer="'+i+'"><span class="dmLetter">'+letters[i]+'</span><span><b>'+esc(o.label)+'</b><small>'+esc(o.detail)+'</small></span><span class="dmChevron">›</span></button>').join('')+'</div>'+
- '<div class="dmFooter"><button class="link" data-dm-back '+(n?'':'disabled')+'>‹ Назад</button><button class="link" data-dm-skip>Пропустить ›</button></div></section>';
+ const match=q.prompt.match(/^(.+?[.!])\s+(.+)$/);
+ const headline=match?match[1]:q.prompt,subtitle=match?match[2]:'Выбери то, что ближе именно сейчас.';
+ return '<section class="dmShell"><div class="dmTop"><span class="dmEyebrow">WIKI DORAMA</span><strong class="dmTitle">Дорама-метр</strong></div>'+
+ '<div class="dmStatus"><span>Вопрос '+(n+1)+' из '+questions.length+'</span><span class="dmTopic">'+esc(q.tag)+'</span></div>'+
+ '<div class="dmProgress" role="progressbar" aria-label="Прогресс" aria-valuenow="'+(n+1)+'" aria-valuemax="'+questions.length+'"><i style="width:'+((n+1)/questions.length*100)+'%"></i></div>'+
+ '<div class="dmQuestion"><div class="dmIllustration">'+dorometerIllustration(q.id.split("-")[0],q.variant)+'</div><div class="dmText"><h2 id="modal-title" tabindex="-1">'+esc(headline)+'</h2><p>'+esc(subtitle)+'</p></div></div>'+
+ '<span class="dmChoose">Выбери один вариант</span><div class="dmAnswers">'+q.options.map((o,i)=>'<button class="dmAnswer" data-dm-answer="'+i+'"><span class="dmLetter">'+letters[i]+'</span><span><b>'+esc(o.label)+'</b><small>'+esc(o.detail)+'</small></span><span class="dmChevron">›</span></button>').join('')+'</div>'+
+ '<div class="dmFooter"><button class="link" data-dm-back '+(n?'':'disabled')+'>‹ Назад</button><button class="link" data-dm-skip>Пропустить ›</button></div><small class="dmNote">Каждый проход — новый набор вопросов</small></section>';
 }
 function dorometerResultsMarkup(rows,answered,total){
  const intro=answered?'Подборка по твоим ответам и данным каталога.':'Случайная подборка из доступного каталога. Пройди вопросы, чтобы уточнить рекомендации.';

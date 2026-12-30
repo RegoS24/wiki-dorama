@@ -26,7 +26,7 @@ const country=q.findIndex(v=>v.id.startsWith('country-'));
 const romance=q.findIndex(v=>v.id.startsWith('mood-'));
 const answers=Array(15).fill(-1);
 answers[country]=q[country].options.findIndex(o=>o.label==='Япония');
-answers[romance]=q[romance].options.findIndex(o=>o.label==='Тепло и бабочки');
+answers[romance]=q[romance].options.findIndex(o=>o.label==='Романтика');
 const data=[{id:1,title:'Japan Romance',country:'Япония',genre:'Романтика',year:2020,count:12},{id:2,title:'Korea Action',country:'Корея',genre:'Боевик'},{id:3,title:'Hidden',country:'Япония',genre:'Романтика',hidden:true},{id:4,title:'Japan Crime',country:'Япония',genre:'Детектив'}];
 const results=x.rankDorometer(data,q,answers,{},()=>0.1);
 assert.equal(results[0].d.id,1);assert.equal(results[0].score,1);
@@ -37,5 +37,8 @@ assert.ok(x.dorometerResultsMarkup([],0,15).includes('Каталог пока н
 assert.equal(x.rankDorometer(data,q,Array(15).fill(-1)).length,3);
 const files=fs.readdirSync('public/assets').filter(x=>/^dm-.*\.webp$/.test(x));
 assert.equal(files.length,45);
+assert.notEqual(x.dmPhotoPath('novel',1),'assets/dm-novel-2.webp');assert.notEqual(x.dmPhotoPath('watch',1),'assets/dm-watch-2.webp');
+assert.match(fs.readFileSync('public/editor.js','utf8'),/festival\(\)\?'assets\/winter\.webp':'assets\/feature-1\.webp','Дорама-метр'/);
+assert.doesNotMatch(fs.readFileSync('public/dorameter.js','utf8'),/ДОРАМОМЕТР 2\.0|Дорамометр 2\.0/);
 for(const file of files){const b=fs.readFileSync('public/assets/'+file);assert.equal(b.toString('ascii',8,12),'WEBP');assert.ok(b.includes(Buffer.from('ALPH'))||b.includes(Buffer.from('VP8L')),file+' transparency');}
 console.log('OK: 60 question bank, 15 per session, no immediate repetitions of questions or photos, 45 real transparent cutouts, meaningful result ranking, skip/back, empty catalogue handling.');
