@@ -13,4 +13,7 @@ const ac='https://prod-app54996619-example.pages-ac.vk-apps.ru/index.html';asser
 assert.deepEqual(diagnosticEvents('secret=abc\nUploaded version 12345!\nPlease, confirm deploy on your phone.\nURLs changed for production:\nhttps://prod-app54996619-example.pages-ac.vk-apps.ru/index.html?secret=abc'),['VK acknowledged uploaded version 12345','VK reported production URL update','VK requested owner confirmation']);
 assert.deepEqual(diagnosticEvents('Uploaded version 123'),[]);
 assert.deepEqual(diagnosticEvents('access_token=very-secret\nunknown message'),[]);
+assert.deepEqual(diagnosticEvents('Error: 5: private token=DO_NOT_LOG'),['VK API returned error code 5']);
+assert.deepEqual(diagnosticEvents('FetchError: URL with token rejected: ECONNRESET'),['VK publisher network error ECONNRESET']);
+assert.deepEqual(diagnosticEvents('some secret number: 123'),[]);
 console.log('OK: only verified app production URL accepted; rejected failure, confirmation, wrong app and dev-only.');

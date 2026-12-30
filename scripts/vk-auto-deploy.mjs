@@ -30,6 +30,12 @@ export function productionUrls(output){
 export function diagnosticEvents(output){
  const clean=output.replace(/\x1b\[[0-9;]*m/g,'');
  const events=[];
+ // Official API errors have a numeric code; expose only that code, not the
+ // raw message, request URL or token. Networking codes are fixed allowlist.
+ const apiError=clean.match(/(?:^|\n)\s*(?:Error:\s*)?(\d{1,5}):\s/);
+ if(apiError)events.push('VK API returned error code '+apiError[1]);
+ const net=clean.match(/\b(ENOTFOUND|EAI_AGAIN|ECONNRESET|ECONNREFUSED|ETIMEDOUT|UND_ERR_CONNECT_TIMEOUT|CERT_HAS_EXPIRED|UNABLE_TO_VERIFY_LEAF_SIGNATURE)\b/);
+ if(net)events.push('VK publisher network error '+net[1]);
  const version=clean.match(/(?:^|\n)Uploaded version (\d{1,12})!/);
  if(version)events.push('VK acknowledged uploaded version '+version[1]);
  for(const [literal,event] of [
