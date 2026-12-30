@@ -11371,6 +11371,600 @@
       },
       "id": 2094,
       "poster": "assets/posters/2094.webp"
+    },
+    {
+      "sourceKey": "tvmaze:20234",
+      "tvmazeId": 20234,
+      "imdb": "tt2375000",
+      "title": "Мисс Рипли",
+      "original": "Miss Ripley",
+      "alias": "미스 리플리",
+      "native": "미스 리플리",
+      "altTitles": [
+        "Miss Ripley",
+        "Goodbye Miss Ripley"
+      ],
+      "year": 2011,
+      "count": 16,
+      "country": "Южная Корея",
+      "language": "Korean",
+      "net": "MBC",
+      "networks": [
+        "MBC"
+      ],
+      "genres": [
+        "Драма",
+        "Романтика",
+        "Криминал"
+      ],
+      "plot": "Чан Ми Ри приезжает из Японии в Корею с надеждой начать жизнь заново. Подделав сведения о своём образовании, она устраивается в гостиницу и сближается с двумя влиятельными мужчинами. Цепочка обманов ставит под угрозу всё, чего она добилась.",
+      "cast": [
+        "Lee Da Hae",
+        "Kim Seung Woo",
+        "Park Yoo Chun",
+        "Kang Hye Jung"
+      ],
+      "source": "https://content.mbc.co.kr/program/drama/2600101_64285.html",
+      "posterSource": "https://www.tvmaze.com/shows/20234/miss-ripley",
+      "posterOriginal": "https://static.tvmaze.com/uploads/images/original_untouched/71/179155.jpg",
+      "posterCredit": "MBC / TVmaze · оригинальный промопостер",
+      "status": "Завершён",
+      "sources": [
+        "https://content.mbc.co.kr/program/drama/2600101_64285.html",
+        "https://api.tvmaze.com/shows/20234",
+        "https://api.tvmaze.com/shows/20234/episodes",
+        "https://api.tvmaze.com/shows/20234/cast",
+        "https://www.imdb.com/title/tt2375000/",
+        "https://www.tvmaze.com/api"
+      ],
+      "posterEvidence": {
+        "nativeSize": [
+          680,
+          1000
+        ],
+        "outputSize": [
+          680,
+          1000
+        ],
+        "sourceSha256": "549b9f41d1e2b69e33d9cafe25bf96a48089eeff9a2e760b1f68230a5e3a281d",
+        "sha256": "101ba4f37f27ec479cf45022175daa2830fdb319c3079329e565f039302eea10",
+        "source": "https://static.tvmaze.com/uploads/images/original_untouched/71/179155.jpg",
+        "rights": "TVmaze API public caching terms; original rights remain with publisher. No claim of individual CC license.",
+        "verification": "Visual review of titled key art with broadcaster branding; same composition and dimensions, WebP conversion only."
+      },
+      "id": 2095,
+      "poster": "assets/posters/2095.webp"
+    },
+    {
+      "sourceKey": "tvmaze:38755",
+      "tvmazeId": 38755,
+      "imdb": "tt6201056",
+      "title": "Король и я",
+      "original": "The King and I",
+      "alias": "왕과 나",
+      "native": "왕과 나",
+      "altTitles": [
+        "The King and Me",
+        "Wanggwa Na"
+      ],
+      "year": 2007,
+      "count": 63,
+      "country": "Южная Корея",
+      "language": "Korean",
+      "net": "SBS",
+      "networks": [
+        "SBS"
+      ],
+      "genres": [
+        "Исторический",
+        "Драма",
+        "Романтика"
+      ],
+      "plot": "Ким Чхосон поступает на службу во дворец Чосона, чтобы быть ближе к подруге детства. Став евнухом, он наблюдает за соперничеством придворных и вынужден выбирать между личными чувствами и верностью государю.",
+      "cast": [
+        "Oh Man Seok · 1179",
+        "Gu Hye Seon",
+        "Go Joo Won",
+        "Jun Kwang Ryul"
+      ],
+      "source": "https://programs.sbs.co.kr/drama/eunuch/about/53775",
+      "posterSource": "https://www.tvmaze.com/shows/38755/the-king-and-i",
+      "posterOriginal": "https://static.tvmaze.com/uploads/images/original_untouched/168/420372.jpg",
+      "posterCredit": "SBS / TVmaze · оригинальный промопостер",
+      "status": "Завершён",
+      "sources": [
+        "https://programs.sbs.co.kr/drama/eunuch/about/53775",
+        "https://api.tvmaze.com/shows/38755/images",
+        "https://api.tvmaze.com/shows/38755",
+        "https://api.tvmaze.com/shows/38755/episodes",
+        "https://api.tvmaze.com/shows/38755/cast",
+        "https://www.imdb.com/title/tt6201056/",
+        "https://www.tvmaze.com/api"
+      ],
+      "posterEvidence": {
+        "nativeSize": [
+          498,
+          748
+        ],
+        "outputSize": [
+          498,
+          748
+        ],
+        "sourceSha256": "3f01fc967fb822a32022dc9809cd09e279edcf5dba688a2ceffc919a6d9cc2bb",
+        "sha256": "1e36b823a5724a0c78057077319262270c2ed1a4f678161381db277e16fba96d",
+        "source": "https://static.tvmaze.com/uploads/images/original_untouched/168/420372.jpg",
+        "rights": "TVmaze API public caching terms; original rights remain with publisher. No claim of individual CC license.",
+        "verification": "Visual review of titled key art with broadcaster branding; same composition and dimensions, WebP conversion only."
+      },
+      "id": 2096,
+      "poster": "assets/posters/2096.webp"
+    },
+    {
+      "sourceKey": "tvmaze:7270",
+      "tvmazeId": 7270,
+      "imdb": "tt2262521",
+      "title": "Обещание в тысячу дней",
+      "original": "A Thousand Days' Promise",
+      "alias": "천일의 약속",
+      "native": "천일의 약속",
+      "altTitles": [
+        "A Thousand Days' Promise",
+        "A Promise of a Thousand Days",
+        "1000 Day Promise",
+        "Тысяча дней обещания"
+      ],
+      "year": 2011,
+      "count": 20,
+      "country": "Южная Корея",
+      "language": "Korean",
+      "net": "SBS",
+      "networks": [
+        "SBS"
+      ],
+      "genres": [
+        "Драма",
+        "Романтика"
+      ],
+      "plot": "У Ли Со Юн обнаруживают заболевание, из-за которого она постепенно утрачивает воспоминания. Пак Чи Хён решает быть рядом, несмотря на неодобрение близких и собственные обязательства. Им предстоит вместе встретить трудности, с которыми меняется их представление о любви.",
+      "cast": [
+        "Kim Rae Won",
+        "Park Soo Ae",
+        "Lee Sang Woo",
+        "Jung Yoo Mi"
+      ],
+      "source": "https://programs.sbs.co.kr/drama/1000day/main",
+      "posterSource": "https://www.tvmaze.com/shows/7270/a-thousand-days-promise",
+      "posterOriginal": "https://static.tvmaze.com/uploads/images/original_untouched/202/505203.jpg",
+      "posterCredit": "SBS / TVmaze · оригинальный промопостер",
+      "status": "Завершён",
+      "sources": [
+        "https://programs.sbs.co.kr/drama/1000day/main",
+        "https://api.tvmaze.com/shows/7270/images",
+        "https://api.tvmaze.com/shows/7270",
+        "https://api.tvmaze.com/shows/7270/episodes",
+        "https://api.tvmaze.com/shows/7270/cast",
+        "https://www.imdb.com/title/tt2262521/",
+        "https://www.tvmaze.com/api"
+      ],
+      "posterEvidence": {
+        "nativeSize": [
+          680,
+          1000
+        ],
+        "outputSize": [
+          680,
+          1000
+        ],
+        "sourceSha256": "c8928d6ce910cbaf7e408ac154a0ad4ad17b0794206ecae726f221316cf06b2b",
+        "sha256": "28a0c4dfdf1d573c550caee98dc328728dbcb0d21515091e06088eb29710262e",
+        "source": "https://static.tvmaze.com/uploads/images/original_untouched/202/505203.jpg",
+        "rights": "TVmaze API public caching terms; original rights remain with publisher. No claim of individual CC license.",
+        "verification": "Visual review of titled key art with broadcaster branding; same composition and dimensions, WebP conversion only."
+      },
+      "id": 2097,
+      "poster": "assets/posters/2097.webp"
+    },
+    {
+      "sourceKey": "tvmaze:48988",
+      "tvmazeId": 48988,
+      "imdb": "tt12495978",
+      "kp": "1412438",
+      "viki": "37191c-lost-romance",
+      "title": "Потерянный роман",
+      "original": "Lost Romance",
+      "alias": "浪漫輸給你",
+      "native": "浪漫輸給你",
+      "altTitles": [
+        "Потерянная романтика",
+        "Lang Man Shu Gei Ni",
+        "浪漫输给你",
+        "Romance Loses To You"
+      ],
+      "year": 2020,
+      "count": 20,
+      "country": "Тайвань",
+      "language": "Chinese",
+      "net": "SET TV",
+      "networks": [
+        "SET TV"
+      ],
+      "genres": [
+        "Драма",
+        "Романтика",
+        "Комедия",
+        "Фэнтези"
+      ],
+      "plot": "Чжэн Сяоэнь редактирует любовные романы и втайне мечтает о руководителе фирмы из соседнего здания. Оказавшись в мире одной из книг, она встречает мужчину, похожего на её избранника, но обнаруживает, что сама играет роль соперницы главной героини. Чтобы изменить финал, Сяоэнь придётся научиться действовать не по привычным сюжетным шаблонам.",
+      "cast": [
+        "Marcus Chang",
+        "Vivian Sung"
+      ],
+      "source": "https://www.viki.com/tv/37191c-lost-romance",
+      "posterSource": "https://www.tvmaze.com/shows/48988/lost-romance",
+      "posterOriginal": "https://static.tvmaze.com/uploads/images/original_untouched/263/658582.jpg",
+      "posterCredit": "TTV / SET TV / TVmaze · оригинальный промопостер",
+      "status": "Завершён",
+      "sources": [
+        "https://www.viki.com/tv/37191c-lost-romance",
+        "https://api.tvmaze.com/shows/48988",
+        "https://api.tvmaze.com/shows/48988/episodes",
+        "https://api.tvmaze.com/shows/48988/cast",
+        "https://www.imdb.com/title/tt12495978/",
+        "https://www.tvmaze.com/api",
+        "https://www.ttv.com.tw/drama20/LostRomance/default.asp",
+        "https://www.netflix.com/tw-en/title/81324298",
+        "https://okko.tv/serial/lang-man-shu-gei-ni"
+      ],
+      "posterEvidence": {
+        "nativeSize": [
+          900,
+          1195
+        ],
+        "outputSize": [
+          900,
+          1195
+        ],
+        "sourceSha256": "d79d0100f5187c727ac9630cb7e98d3b198adac3d85be85cbf1dd0b710eb4115",
+        "sha256": "c3065e7b76a119572d566c993a38550b96a308ece34cdf189848d33310103b90",
+        "source": "https://static.tvmaze.com/uploads/images/original_untouched/263/658582.jpg",
+        "rights": "TVmaze API public caching terms; original rights remain with publisher. No claim of individual CC license.",
+        "verification": "Official title 浪漫輸給你 and mirrored ensemble promotional composition; retained exact native 900×1195 frame."
+      },
+      "id": 2098,
+      "poster": "assets/posters/2098.webp"
+    },
+    {
+      "sourceKey": "tvmaze:23061",
+      "tvmazeId": 23061,
+      "imdb": "tt6352762",
+      "kp": "1046877",
+      "viki": "33590c-behind-your-smile",
+      "title": "За твоей улыбкой",
+      "original": "Behind Your Smile",
+      "alias": "浮士德的微笑",
+      "native": "浮士德的微笑",
+      "altTitles": [
+        "Улыбка Фауста",
+        "Fu Shi De Wei Xiao",
+        "Fu Shih De Wei Hsiao"
+      ],
+      "year": 2016,
+      "count": 19,
+      "country": "Тайвань",
+      "language": "Chinese",
+      "net": "SET TV",
+      "networks": [
+        "SET TV"
+      ],
+      "genres": [
+        "Драма",
+        "Романтика"
+      ],
+      "plot": "Чжао Итин превратился в расчётливого предпринимателя, который привык использовать чужую слабость. Его жизнь меняет знакомство с Лэй Синьюй, дочерью разбогатевшей когда-то семьи, переживающей финансовый крах. Постепенно встреча с девушкой заставляет Итина задуматься, чего он хочет добиться на самом деле.",
+      "cast": [
+        "Marcus Chang",
+        "Eugenie Liu"
+      ],
+      "source": "https://www.viki.com/tv/33590c-behind-your-smile",
+      "posterSource": "https://www.tvmaze.com/shows/23061/behind-your-smile",
+      "posterOriginal": "https://static.tvmaze.com/uploads/images/original_untouched/85/214659.jpg",
+      "posterCredit": "SET TV / TVmaze · оригинальный промопостер",
+      "status": "Завершён",
+      "sources": [
+        "https://www.viki.com/tv/33590c-behind-your-smile",
+        "https://api.tvmaze.com/shows/23061",
+        "https://api.tvmaze.com/shows/23061/episodes",
+        "https://api.tvmaze.com/shows/23061/cast",
+        "https://www.imdb.com/title/tt6352762/",
+        "https://www.tvmaze.com/api",
+        "https://www.viki.com/tv/33590c-behind-your-smile?locale=en",
+        "https://www.kinopoisk.ru/series/1046877/"
+      ],
+      "posterEvidence": {
+        "nativeSize": [
+          680,
+          1000
+        ],
+        "outputSize": [
+          680,
+          1000
+        ],
+        "sourceSha256": "8c602a05d70630bdbfef252085f97d6f0297000eb96d72a2d953590092ee8a05",
+        "sha256": "de4102ae3b4202519023a67acaab5ce99b5c24a9affd142fc00f419d927adb1f",
+        "source": "https://static.tvmaze.com/uploads/images/original_untouched/85/214659.jpg",
+        "rights": "TVmaze API public caching terms; original rights remain with publisher. No claim of individual CC license.",
+        "verification": "Official title 浮士德的微笑 and close-up of both leads; retained exact native 680×1000 frame."
+      },
+      "id": 2099,
+      "poster": "assets/posters/2099.webp"
+    },
+    {
+      "sourceKey": "tvmaze:40130",
+      "tvmazeId": 40130,
+      "imdb": "tt5870910",
+      "kp": "6037808",
+      "viki": "",
+      "title": "Суждено любить тебя",
+      "original": "Destined to Love You",
+      "alias": "偏偏喜欢你",
+      "native": "偏偏喜欢你",
+      "altTitles": [
+        "Pian Pian Xi Huan Ni",
+        "偏偏喜歡你"
+      ],
+      "year": 2015,
+      "count": 44,
+      "country": "Китай",
+      "language": "Chinese",
+      "net": "Hunan TV",
+      "networks": [
+        "Hunan TV"
+      ],
+      "genres": [
+        "Драма",
+        "Романтика",
+        "Исторический",
+        "Комедия"
+      ],
+      "plot": "В 1916 году Цянь Баобао ищет средства на лечение тяжело больной матери. После железнодорожной катастрофы она выдаёт себя за преподавательницу военного училища. Скрывая свою личность среди курсантов и преподавателей, девушка сближается с двумя офицерами, и неожиданное возвращение человека из прошлого ставит её обман под угрозу.",
+      "cast": [
+        "Joe Chen",
+        "Jia Nai Liang",
+        "Bosco Wong",
+        "Zhang Yun Long",
+        "Gao Wei Guang",
+        "Li Zi Feng",
+        "Shaun Tam"
+      ],
+      "source": "https://www.iq.com/album/%E5%81%8F%E5%81%8F%E5%96%9C%E6%AC%A2%E4%BD%A0-2015-19rrhaxnc1?lang=zh_cn",
+      "posterSource": "https://www.tvmaze.com/shows/40130/destined-to-love-you",
+      "posterOriginal": "https://static.tvmaze.com/uploads/images/original_untouched/177/444616.jpg",
+      "posterCredit": "Hunan TV / TVmaze · оригинальный промопостер",
+      "status": "Завершён",
+      "sources": [
+        "https://www.iq.com/album/%E5%81%8F%E5%81%8F%E5%96%9C%E6%AC%A2%E4%BD%A0-2015-19rrhaxnc1?lang=zh_cn",
+        "https://api.tvmaze.com/shows/40130",
+        "https://api.tvmaze.com/shows/40130/episodes",
+        "https://api.tvmaze.com/shows/40130/cast",
+        "https://www.imdb.com/title/tt5870910/",
+        "https://www.tvmaze.com/api",
+        "https://www.iq.com/play/%E5%81%8F%E5%81%8F%E5%96%9C%E6%AC%A2%E4%BD%A0-%E7%AC%AC44%E9%9B%86-19rron1vq0?lang=zh_cn",
+        "https://www.shawbrothers.hk/en/artists/show/bosco-wong"
+      ],
+      "posterEvidence": {
+        "nativeSize": [
+          680,
+          1000
+        ],
+        "outputSize": [
+          680,
+          1000
+        ],
+        "sourceSha256": "a02e49afaadbd1bd37344dd67019111745aa7f8d3295a790d8af4777ef91ea46",
+        "sha256": "9e00a31a1130552f54c3dc48f389c517c7b8469fd99907a06ec9c409c623ce9e",
+        "source": "https://static.tvmaze.com/uploads/images/original_untouched/177/444616.jpg",
+        "rights": "TVmaze API public caching terms; original rights remain with publisher. No claim of individual CC license.",
+        "verification": "Official title 偏偏喜欢你 and the three leads on native 680×1000 poster; 44 episodes in licensed iQIYI edition match TVmaze. Other edited versions documented separately."
+      },
+      "id": 2100,
+      "poster": "assets/posters/2100.webp"
+    },
+    {
+      "sourceKey": "tvmaze:15526",
+      "tvmazeId": 15526,
+      "imdb": "tt3143308",
+      "title": "Чан Ок Чон: Жизнь в любви",
+      "original": "Jang Ok Jung",
+      "alias": "장옥정, 사랑에 살다",
+      "native": "장옥정, 사랑에 살다",
+      "altTitles": [
+        "Jang Ok-jung, Living by Love",
+        "Jang Ok Jung",
+        "Jang Ok-jung, Lives in Love"
+      ],
+      "year": 2013,
+      "count": 24,
+      "country": "Южная Корея",
+      "language": "Korean",
+      "net": "SBS",
+      "networks": [
+        "SBS"
+      ],
+      "genres": [
+        "Исторический",
+        "Драма",
+        "Романтика"
+      ],
+      "plot": "Талантливая мастерица Чан Ок Чон мечтает подняться над обстоятельствами своего рождения и находит путь ко двору Чосона. Её отношения с будущим королём Сукчоном переплетаются с борьбой придворных за влияние.",
+      "cast": [
+        "Kim Tae Hee",
+        "Yoo Ah In",
+        "Hong Soo Hyun",
+        "Jae Hee",
+        "Lee Sang Yeob",
+        "Han Seung Yeon"
+      ],
+      "source": "https://programs.sbs.co.kr/drama/jangokjeong/about/52013?m_searchclick=all_Pro_title_00_00",
+      "posterSource": "https://www.tvmaze.com/shows/15526/jang-ok-jung",
+      "posterOriginal": "https://static.tvmaze.com/uploads/images/original_untouched/52/131724.jpg",
+      "posterCredit": "SBS / TVmaze · оригинальный промопостер",
+      "status": "Завершён",
+      "sources": [
+        "https://programs.sbs.co.kr/drama/jangokjeong/about/52013?m_searchclick=all_Pro_title_00_00",
+        "https://api.tvmaze.com/shows/15526",
+        "https://api.tvmaze.com/shows/15526/episodes",
+        "https://api.tvmaze.com/shows/15526/cast",
+        "https://www.imdb.com/title/tt3143308/",
+        "https://www.tvmaze.com/api"
+      ],
+      "posterEvidence": {
+        "nativeSize": [
+          680,
+          1000
+        ],
+        "outputSize": [
+          680,
+          1000
+        ],
+        "sourceSha256": "16a10a04c8e3cf8477ef940de392a31b6aa7b0c7bad41f2039eac0fc2032b995",
+        "sha256": "a4d1eeb2b3179c195790e21ce3795288938d1275e9041c4234560d9a5cc70d74",
+        "source": "https://static.tvmaze.com/uploads/images/original_untouched/52/131724.jpg",
+        "rights": "TVmaze API public caching terms; original rights remain with publisher. No claim of individual CC license.",
+        "verification": "Visual review of original title-bearing key art; same composition and dimensions, WebP conversion only."
+      },
+      "id": 2101,
+      "poster": "assets/posters/2101.webp"
+    },
+    {
+      "sourceKey": "tvmaze:20214",
+      "tvmazeId": 20214,
+      "imdb": "tt3247224",
+      "title": "Сможем ли мы пожениться?",
+      "original": "Can We Get Married?",
+      "alias": "우리가 결혼할 수 있을까",
+      "native": "우리가 결혼할 수 있을까",
+      "altTitles": [
+        "Can We Get Married?",
+        "Can We Marry?",
+        "Можем ли мы пожениться?"
+      ],
+      "year": 2012,
+      "count": 20,
+      "country": "Южная Корея",
+      "language": "Korean",
+      "net": "jTBC",
+      "networks": [
+        "jTBC"
+      ],
+      "genres": [
+        "Романтика",
+        "Семейный",
+        "Комедия"
+      ],
+      "plot": "Хе Юн и Чон Хун собираются пожениться, но подготовка к свадьбе превращается в череду споров между их семьями. Пара пытается сохранить доверие друг к другу, пока родители обсуждают деньги, статус и будущее молодожёнов.",
+      "cast": [
+        "Чон Со Мин",
+        "Sung Jun",
+        "Lee Mi Sook",
+        "Han Groo",
+        "Kim Young Kwang"
+      ],
+      "source": "https://tv.jtbc.co.kr/replay/pr10010132/pm10015447/ep10014401/view",
+      "posterSource": "https://www.tvmaze.com/shows/20214/can-we-get-married",
+      "posterOriginal": "https://static.tvmaze.com/uploads/images/original_untouched/464/1162292.jpg",
+      "posterCredit": "jTBC / TVmaze · оригинальный промопостер",
+      "status": "Завершён",
+      "sources": [
+        "https://tv.jtbc.co.kr/replay/pr10010132/pm10015447/ep10014401/view",
+        "https://api.tvmaze.com/shows/20214",
+        "https://api.tvmaze.com/shows/20214/episodes",
+        "https://api.tvmaze.com/shows/20214/cast",
+        "https://www.imdb.com/title/tt3247224/",
+        "https://www.tvmaze.com/api"
+      ],
+      "posterEvidence": {
+        "nativeSize": [
+          500,
+          720
+        ],
+        "outputSize": [
+          500,
+          720
+        ],
+        "sourceSha256": "79f9ea2516e428d75aaef7119972e28f6c4ea744ec6a1949f1f8423929f8382d",
+        "sha256": "b19c50fc5e16e469d5ca997a35f53c5e57c82685e251a19d57d41cc0c1ee8445",
+        "source": "https://static.tvmaze.com/uploads/images/original_untouched/464/1162292.jpg",
+        "rights": "TVmaze API public caching terms; original rights remain with publisher. No claim of individual CC license.",
+        "verification": "Visual review of original title-bearing key art; same composition and dimensions, WebP conversion only."
+      },
+      "id": 2102,
+      "poster": "assets/posters/2102.webp"
+    },
+    {
+      "sourceKey": "tvmaze:26044",
+      "tvmazeId": 26044,
+      "imdb": "tt6273088",
+      "title": "Назад в 1989",
+      "original": "Back to 1989",
+      "alias": "1989一念間",
+      "native": "1989一念間",
+      "altTitles": [
+        "Back to 1989",
+        "Yi Jiu Ba Jiu Yi Nian Jian",
+        "Назад в 1989 год",
+        "1989一念间"
+      ],
+      "year": 2016,
+      "count": 21,
+      "country": "Тайвань",
+      "language": "Chinese",
+      "net": "SET TV",
+      "networks": [
+        "SET TV"
+      ],
+      "genres": [
+        "Драма",
+        "Романтика",
+        "Комедия",
+        "Фэнтези"
+      ],
+      "plot": "Чэнь Чэ вырос с матерью и ничего не знает о своём отце. После несчастного случая он неожиданно оказывается в 1989 году, незадолго до собственного рождения. Находясь в прошлом, молодой человек знакомится с подругой своей матери Е Чжэньчжэнь и пытается узнать, как сложилась судьба его семьи, не нарушив ход времени.",
+      "cast": [
+        "Marcus Chang",
+        "Ivy Shao",
+        "Mini Tsai"
+      ],
+      "source": "https://www.netflix.com/tw-en/title/80134109",
+      "posterSource": "https://www.tvmaze.com/shows/26044/back-to-1989",
+      "posterOriginal": "https://static.tvmaze.com/uploads/images/original_untouched/606/1515664.jpg",
+      "posterCredit": "SET TV / TVmaze · оригинальный промопостер",
+      "status": "Завершён",
+      "sources": [
+        "https://www.netflix.com/tw-en/title/80134109",
+        "https://www.yesasia.com/global/back-to-1989-dvd-ep-1-21-end-taiwan-version/1052800251-0-0-0-en/info.html",
+        "https://api.tvmaze.com/shows/26044",
+        "https://api.tvmaze.com/shows/26044/cast",
+        "https://api.tvmaze.com/shows/26044/episodes",
+        "https://www.imdb.com/title/tt6273088/",
+        "https://www.tvmaze.com/api"
+      ],
+      "posterEvidence": {
+        "nativeSize": [
+          2000,
+          3000
+        ],
+        "outputSize": [
+          2000,
+          3000
+        ],
+        "sourceSha256": "c7adf3d902d12a878a4d2f9e2b009c7d5eca9d8addcd80c6c0696fc7d289f145",
+        "sha256": "1ac87a9e326dd508c0c971f8e6dd2c622d63b72e09ee7873cd84429f14f5b790",
+        "source": "https://static.tvmaze.com/uploads/images/original_untouched/606/1515664.jpg",
+        "rights": "TVmaze API public caching terms; original rights remain with publisher. No claim of individual CC license.",
+        "verification": "Official title typography 1989一念間 and all original credited ensemble; exact composition and native resolution 2000×3000, WebP q90 under existing import 1.1 MB ceiling. Original Taiwanese licensed DVD explicitly 21 episodes; no edited streaming episode counts."
+      },
+      "id": 2103,
+      "poster": "assets/posters/2103.webp"
     }
   ],
   "actors": [
@@ -11851,6 +12445,261 @@
       ],
       "tvmazePersonId": 126442,
       "image": "assets/actor-jirowang-expansion.webp"
+    },
+    {
+      "name": "Marcus Chang",
+      "english": "Marcus Chang",
+      "native": "張立昂",
+      "birth": "1983-05-28",
+      "birthplace": "Taipei",
+      "country": "Тайвань",
+      "biography": "Тайваньский актёр и певец. Исполнил роль Чжао Итина в «За твоей улыбкой» и две роли в сериале «Потерянный роман».",
+      "photoSource": "https://commons.wikimedia.org/wiki/File:Marcus_Chang_at_the_2025_Busan_International_Film_Festival_01.jpg",
+      "photoOriginal": "https://upload.wikimedia.org/wikipedia/commons/7/7e/Marcus_Chang_at_the_2025_Busan_International_Film_Festival_01.jpg",
+      "author": "Jennifer 8. Lee",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "photoChanges": "WebP conversion from Wikimedia size rendition; proportional resizing, no crop or retouch",
+      "photoEvidence": {
+        "downloadedSource": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Marcus_Chang_at_the_2025_Busan_International_Film_Festival_01.jpg/960px-Marcus_Chang_at_the_2025_Busan_International_Film_Festival_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "originalSize": [
+          3648,
+          5472
+        ],
+        "downloadSize": [
+          960,
+          1440
+        ],
+        "outputSize": [
+          640,
+          960
+        ],
+        "downloadSha256": "06be66c851e2ff7b7e412cfb531c222b360c29383f111dcc6a48fe2d5fa3adb2",
+        "sha256": "98a19d29d90b538995c7c5a3540965ee370d242d5adeb05b05eff1ef7ceb3e4d",
+        "sourceOriginalSha1": "f68d43d3e13f8846d8ff4c268795a9713fd68471",
+        "identityVerified": "Commons description and linked publication/event, visual single-person portrait; no synthetic image"
+      },
+      "aliases": [
+        "Маркус Чан",
+        "Zhang Li Ang",
+        "Chang Li Ang",
+        "張立昂",
+        "张立昂"
+      ],
+      "tvmazePersonId": 154039,
+      "sources": [
+        "https://commons.wikimedia.org/wiki/File:Marcus_Chang_at_the_2025_Busan_International_Film_Festival_01.jpg",
+        "https://api.tvmaze.com/people/154039",
+        "https://www.viki.com/celebrities/20827pr-marcus-chang",
+        "https://api.tvmaze.com/shows/48988/cast",
+        "https://api.tvmaze.com/shows/23061/cast",
+        "https://www.wikidata.org/wiki/Q18653252"
+      ],
+      "image": "assets/actor-marcuschang-expansion.webp"
+    },
+    {
+      "name": "Vivian Sung",
+      "english": "Vivian Sung",
+      "native": "宋芸樺",
+      "birth": "1992-10-21",
+      "birthplace": "Taipei",
+      "country": "Тайвань",
+      "biography": "Тайваньская актриса. Сыграла Чжэн Сяоэнь в «Потерянном романе» и снималась в кино, включая романтический фильм «Наше время».",
+      "photoSource": "https://commons.wikimedia.org/wiki/File:Vivian_Sung_at_the_2026_Toronto_International_Film_Festival_2_(cropped).jpg",
+      "photoOriginal": "https://upload.wikimedia.org/wikipedia/commons/4/46/Vivian_Sung_at_the_2026_Toronto_International_Film_Festival_2_%28cropped%29.jpg",
+      "author": "Kacy Bao",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "photoChanges": "WebP conversion from Wikimedia size rendition; proportional resizing, no crop or retouch",
+      "photoEvidence": {
+        "downloadedSource": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Vivian_Sung_at_the_2026_Toronto_International_Film_Festival_2_%28cropped%29.jpg/960px-Vivian_Sung_at_the_2026_Toronto_International_Film_Festival_2_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "originalSize": [
+          1447,
+          1826
+        ],
+        "downloadSize": [
+          960,
+          1211
+        ],
+        "outputSize": [
+          720,
+          908
+        ],
+        "downloadSha256": "955399597e05687771de6d8cdabe41d4cbc18a4d8de2fe15b762d7cc1e2c65cc",
+        "sha256": "981a19ba51fa9b0493ed4c37e10b0020ee1bec7dc207763cb84632b568e36f35",
+        "sourceOriginalSha1": "946c5c863e34b5c81376404989a96f015a63727c",
+        "identityVerified": "Commons description and linked publication/event, visual single-person portrait; no synthetic image"
+      },
+      "aliases": [
+        "Вивиан Сун",
+        "Song Yun Hua",
+        "Sung Yun-hua",
+        "宋芸樺",
+        "宋芸桦"
+      ],
+      "tvmazePersonId": 148242,
+      "sources": [
+        "https://commons.wikimedia.org/wiki/File:Vivian_Sung_at_the_2026_Toronto_International_Film_Festival_2_(cropped).jpg",
+        "https://api.tvmaze.com/people/148242",
+        "https://www.viki.com/celebrities/20833pr-vivian-sung",
+        "https://api.tvmaze.com/shows/48988/cast",
+        "https://www.imdb.com/name/nm6718764/",
+        "https://www.wikidata.org/wiki/Q18111515"
+      ],
+      "image": "assets/actor-viviansung-expansion.webp"
+    },
+    {
+      "name": "Eugenie Liu",
+      "english": "Eugenie Liu",
+      "native": "劉奕兒",
+      "birth": "1990-11-12",
+      "birthplace": "",
+      "country": "Тайвань",
+      "biography": "Тайваньская актриса. Известна ролью Лэй Синьюй в «За твоей улыбкой». Исполнила роль дочери главной героини в фильме «Дочь дочери», который был представлен на Токийском кинофестивале в 2024 году.",
+      "photoSource": "https://commons.wikimedia.org/wiki/File:Eugenie_Liu_from_%22Daughter%27s_Daughter%22_at_Red_Carpet_of_the_Tokyo_International_Film_Festival_2024_(54577973601).jpg",
+      "photoOriginal": "https://upload.wikimedia.org/wikipedia/commons/5/59/Eugenie_Liu_from_%22Daughter%27s_Daughter%22_at_Red_Carpet_of_the_Tokyo_International_Film_Festival_2024_%2854577973601%29.jpg",
+      "author": "Dick Thomas Johnson",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "photoChanges": "WebP conversion from Wikimedia size rendition; proportional resizing, no crop or retouch",
+      "photoEvidence": {
+        "downloadedSource": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Eugenie_Liu_from_%22Daughter%27s_Daughter%22_at_Red_Carpet_of_the_Tokyo_International_Film_Festival_2024_%2854577973601%29.jpg/960px-Eugenie_Liu_from_%22Daughter%27s_Daughter%22_at_Red_Carpet_of_the_Tokyo_International_Film_Festival_2024_%2854577973601%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "originalSize": [
+          5464,
+          8192
+        ],
+        "downloadSize": [
+          960,
+          1439
+        ],
+        "outputSize": [
+          640,
+          960
+        ],
+        "downloadSha256": "5fd0a31cddca677f689d0b8436c193f378331164d71e03f583f34a052953bffb",
+        "sha256": "eafba1bc31279f722d1aa10a84be9de3e7c0da9fad18b24e23c5d2ea7e3c912a",
+        "sourceOriginalSha1": "b2e4198d1f20b1b628d696de0429a08c93a821c1",
+        "identityVerified": "Commons description and linked publication/event, visual single-person portrait; no synthetic image"
+      },
+      "aliases": [
+        "Юджини Лю",
+        "Liu Yi Er",
+        "Liu Si Ting",
+        "劉奕兒",
+        "刘奕儿",
+        "劉思廷"
+      ],
+      "tvmazePersonId": 154040,
+      "sources": [
+        "https://commons.wikimedia.org/wiki/File:Eugenie_Liu_from_%22Daughter%27s_Daughter%22_at_Red_Carpet_of_the_Tokyo_International_Film_Festival_2024_(54577973601).jpg",
+        "https://api.tvmaze.com/people/154040",
+        "https://www.viki.com/celebrities/21240pr-eugenie-liu",
+        "https://api.tvmaze.com/shows/23061/cast",
+        "https://2024.tiff-jp.net/news/en/?p=19372"
+      ],
+      "image": "assets/actor-eugenieliu-expansion.webp"
+    },
+    {
+      "name": "Bosco Wong",
+      "english": "Bosco Wong",
+      "native": "黃宗澤",
+      "birth": "1980-12-13",
+      "birthplace": "Hong Kong",
+      "country": "Гонконг",
+      "biography": "Гонконгский актёр и певец. В 2000-х снимался в сериалах TVB, а в 2015 году сыграл Шэнь Вэньтао в дораме «Суждено любить тебя».",
+      "photoSource": "https://commons.wikimedia.org/wiki/File:Bosco_Wong_20251116.jpg",
+      "photoOriginal": "https://upload.wikimedia.org/wikipedia/commons/4/44/Bosco_Wong_20251116.jpg",
+      "author": "Will629",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "photoChanges": "Converted to WebP; native dimensions and composition retained",
+      "photoEvidence": {
+        "downloadedSource": "https://upload.wikimedia.org/wikipedia/commons/4/44/Bosco_Wong_20251116.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "originalSize": [
+          303,
+          353
+        ],
+        "downloadSize": [
+          303,
+          353
+        ],
+        "outputSize": [
+          303,
+          353
+        ],
+        "downloadSha256": "115144f9d8de38f9c4b46e2d13b6a0c92a436dc89da0ff03ec63456ba1332d00",
+        "sha256": "20f260197ca015145b127c989aa47de4d7b2dcab5c242c526d543880012baf55",
+        "sourceOriginalSha1": "9ab28c47d9bbae6bb99c09b3459439d3daf7b52c",
+        "identityVerified": "Commons description and linked publication/event, visual single-person portrait; no synthetic image"
+      },
+      "aliases": [
+        "Боско Вонг",
+        "Bosco Huang",
+        "Wong Chung Chak",
+        "Huang Zong Ze",
+        "黃宗澤",
+        "黄宗泽"
+      ],
+      "tvmazePersonId": 160462,
+      "sources": [
+        "https://commons.wikimedia.org/wiki/File:Bosco_Wong_20251116.jpg",
+        "https://api.tvmaze.com/people/160462",
+        "https://www.shawbrothers.hk/en/artists/show/bosco-wong",
+        "https://www.viu.com/ott/celebrity/13028/%E9%BB%83%E5%AE%97%E6%BE%A4",
+        "https://api.tvmaze.com/shows/40130/cast",
+        "https://www.wikidata.org/wiki/Q707241"
+      ],
+      "image": "assets/actor-boscowong-expansion.webp"
+    },
+    {
+      "name": "Mini Tsai",
+      "english": "Mini Tsai",
+      "native": "蔡黃汝",
+      "birth": "1987-11-15",
+      "birthplace": "",
+      "country": "Тайвань",
+      "biography": "Тайваньская актриса и певица. Сыграла Чэнь Яцзюань в фантастической романтической дораме «Назад в 1989».",
+      "photoSource": "https://commons.wikimedia.org/wiki/File:Mini_Tsai_(2011,_cropped).jpg",
+      "photoOriginal": "https://upload.wikimedia.org/wikipedia/commons/4/4b/Mini_Tsai_%282011%2C_cropped%29.jpg",
+      "author": "Onlymyself65536",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "photoChanges": "WebP conversion from Wikimedia cropped portrait, proportional resize; no retouch",
+      "photoEvidence": {
+        "downloadedSource": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Mini_Tsai_%282011%2C_cropped%29.jpg/960px-Mini_Tsai_%282011%2C_cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "originalSize": [
+          1010,
+          1428
+        ],
+        "downloadSize": [
+          960,
+          1357
+        ],
+        "outputSize": [
+          679,
+          960
+        ],
+        "downloadSha256": "e4618fbd02d79e8dbc1a41c9903d34a2fed29bd04179a13073e3dc848200dd40",
+        "sha256": "f3f46ed71a5c6575d6955d09c28e7ea57840bc9d34001024ca571d76e03a6fcf",
+        "sourceOriginalSha1": "43a8f876c93b8f4b873bf326faf833d68f5bcbcd",
+        "identityVerified": "Commons cited 2011 appearance; clear single-person portrait; actor TVmaze role and DVD credits verified."
+      },
+      "aliases": [
+        "Мини Цай",
+        "Cai Huang Ru",
+        "Tsai Huang Ru",
+        "蔡黃汝",
+        "蔡黄汝"
+      ],
+      "tvmazePersonId": 167138,
+      "sources": [
+        "https://commons.wikimedia.org/wiki/File:Mini_Tsai_(2011,_cropped).jpg",
+        "https://api.tvmaze.com/people/167138",
+        "https://api.tvmaze.com/shows/26044/cast",
+        "https://www.netflix.com/tw-en/title/80134109",
+        "https://commons.wikimedia.org/wiki/Category:Cai_Huangru"
+      ],
+      "image": "assets/actor-minitsai-expansion.webp"
     }
   ],
   "runs": [
@@ -13988,6 +14837,127 @@
         }
       ],
       "source": "TVmaze plus official iQiyi licensed catalogue, verified native GTV title poster and three TVmaze main cast credits; additional published cast entries without profiles held for subsequent actor work",
+      "cursor": null
+    },
+    {
+      "date": "2026-12-30T07:42:52.404Z",
+      "newTitleIds": [
+        2095
+      ],
+      "newActors": [],
+      "skipped": [
+        "Queen of Reversals duplicate ID1933",
+        "Lights and Shadows duplicate ID1932",
+        "The Night Watchman duplicate ID1935",
+        "The Legendary Witch duplicate ID1930"
+      ],
+      "pending": [],
+      "source": "Official MBC and TVmaze",
+      "cursor": null
+    },
+    {
+      "date": "2026-12-30T07:43:37.207Z",
+      "newTitleIds": [
+        2096,
+        2097
+      ],
+      "newActors": [],
+      "skipped": [],
+      "pending": [],
+      "source": "Official SBS and TVmaze",
+      "cursor": null
+    },
+    {
+      "date": "2026-12-30T07:43:58.144Z",
+      "newTitleIds": [
+        2098,
+        2099,
+        2100
+      ],
+      "newActors": [
+        "Marcus Chang",
+        "Vivian Sung",
+        "Eugenie Liu",
+        "Bosco Wong"
+      ],
+      "skipped": [],
+      "pending": [
+        {
+          "title": "The Wonder Woman",
+          "reason": "Both major actor profiles still absent"
+        },
+        {
+          "title": "Memory Love",
+          "reason": "Mandy Wei and Chen Yi absent"
+        },
+        {
+          "title": "Smiling Pasta",
+          "reason": "Cyndi Wang and Nicholas Teo still absent"
+        },
+        {
+          "title": "A Thousand Goodnights",
+          "reason": "Nicholas Teo and Cindy Lien absent"
+        },
+        {
+          "title": "Gloomy Salad Days",
+          "reason": "Fang Serena absent"
+        },
+        {
+          "title": "Bromance",
+          "reason": "Megan Lai absent"
+        },
+        {
+          "title": "The Prince Who Turns Into a Frog",
+          "reason": "Ming Dao absent"
+        },
+        {
+          "title": "Romantic Princess",
+          "reason": "Wu Chun, Angela Chang absent"
+        },
+        {
+          "title": "Hot Shot",
+          "reason": "Wu Chun and Show Luo absent"
+        },
+        {
+          "title": "Lost Romance / Behind Your Smile further supporting credits",
+          "reason": "Verified main romantic leads now imported; several supporting roles still lack licensed portraits and profiles"
+        }
+      ],
+      "source": "Viki, iQIYI licensed catalogues, TVmaze exact 20/19/44 episode counts and cast; 4 verified Commons CC portrait licenses, visual inspection, source attribution and exact digests",
+      "cursor": null
+    },
+    {
+      "date": "2026-12-30T07:45:23.159Z",
+      "newTitleIds": [
+        2101,
+        2102
+      ],
+      "newActors": [],
+      "skipped": [
+        "My Spring Days duplicate ID1938"
+      ],
+      "pending": [
+        "Return of Iljimae: only dubious DVD cover in TVmaze",
+        "Prosecutor Princess: Han Jung Soo absent",
+        "A Hundred Years Inheritance: Yoon Ah Jung absent",
+        "Swallow the Sun: Lee Wan absent",
+        "Can We Get Married secondary profiles Jung Ae Yun and Kim Sung Min absent; 5 central cast linked",
+        "Merchant: held for Kim Min Jung source-backed DOB correction and Han Chae Ah verified photo; official poster 904×1280 ready."
+      ],
+      "source": "Official SBS, KBS World, JTBC and TVmaze",
+      "cursor": null
+    },
+    {
+      "date": "2026-12-30T07:45:50.535Z",
+      "newTitleIds": [
+        2103
+      ],
+      "newActors": [
+        "Mini Tsai"
+      ],
+      "skipped": [],
+      "pending": [],
+      "source": "Original 21-episode Taiwan DVD plus Netflix licensed catalogue and TVmaze identity; officially title-bearing 2000x3000 poster and actual Commons portrait. Requires preceding Marcus Chang seed.",
       "cursor": null
     }
   ]
