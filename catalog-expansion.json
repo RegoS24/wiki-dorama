@@ -10612,6 +10612,575 @@
       },
       "id": 2082,
       "poster": "assets/posters/2082.webp"
+    },
+    {
+      "sourceKey": "tvmaze:21837",
+      "tvmazeId": 21837,
+      "imdb": "tt2426396",
+      "title": "Доктор Джин",
+      "original": "Time Slip Dr. Jin",
+      "alias": "닥터 진",
+      "native": "닥터 진",
+      "altTitles": [
+        "Dr. Jin",
+        "Time Slip Dr. Jin"
+      ],
+      "year": 2012,
+      "count": 22,
+      "country": "Южная Корея",
+      "language": "Korean",
+      "net": "MBC",
+      "networks": [
+        "MBC"
+      ],
+      "genres": [
+        "Исторический",
+        "Медицина",
+        "Фантастика"
+      ],
+      "plot": "Талантливый нейрохирург Чжин Хёк необъяснимым образом оказывается в эпохе Чосон. Современные знания помогают ему спасать людей, но без привычных инструментов и лекарств он вынужден искать новые решения и учится иначе смотреть на врачебный долг.",
+      "cast": [
+        "Song Seung Heon",
+        "Пак Мин Ён",
+        "Lee Bum Soo",
+        "Kim Jae Joong",
+        "Lee So Yeon"
+      ],
+      "source": "https://content.mbc.co.kr/english/drama/12/2021733_56102.html",
+      "posterSource": "https://www.tvmaze.com/shows/21837/time-slip-dr-jin",
+      "posterOriginal": "https://static.tvmaze.com/uploads/images/original_untouched/78/196759.jpg",
+      "posterCredit": "MBC / TVmaze · оригинальный промопостер",
+      "status": "Завершён",
+      "sources": [
+        "https://content.mbc.co.kr/english/drama/12/2021733_56102.html",
+        "https://api.tvmaze.com/shows/21837",
+        "https://api.tvmaze.com/shows/21837/episodes",
+        "https://api.tvmaze.com/shows/21837/cast",
+        "https://www.tvmaze.com/api"
+      ],
+      "posterEvidence": {
+        "nativeSize": [
+          680,
+          1000
+        ],
+        "outputSize": [
+          680,
+          1000
+        ],
+        "sourceSha256": "96be92a89d05bce7e952b999034a595a509b4e9cf230b8caf9ae0e7e621defa8",
+        "sha256": "8bc47e1d03d4400a5fff92a7a6bc0eb7215493a8e75c0ef4f708ef965264df55",
+        "source": "https://static.tvmaze.com/uploads/images/original_untouched/78/196759.jpg",
+        "rights": "TVmaze API public caching terms; original rights remain with publisher. No claim of individual CC license.",
+        "verification": "Visual review of titled key art; same composition and dimensions, WebP conversion only."
+      },
+      "id": 2083,
+      "poster": "assets/posters/2083.webp"
+    },
+    {
+      "sourceKey": "tvmaze:21984",
+      "tvmazeId": 21984,
+      "imdb": "tt2373094",
+      "title": "Вера",
+      "original": "Faith",
+      "alias": "신의",
+      "native": "신의",
+      "altTitles": [
+        "Great Doctor",
+        "The Great Doctor",
+        "Великий доктор"
+      ],
+      "year": 2012,
+      "count": 24,
+      "country": "Южная Корея",
+      "language": "Korean",
+      "net": "SBS",
+      "networks": [
+        "SBS"
+      ],
+      "genres": [
+        "Исторический",
+        "Фэнтези",
+        "Романтика"
+      ],
+      "plot": "Современный пластический хирург Ю Ын Су оказывается в эпохе Корё после того, как воин Чхве Ён разыскивает лекаря для королевы. Вдали от своего времени она помогает ему противостоять придворным интригам и ищет путь домой.",
+      "cast": [
+        "Ли Мин Хо",
+        "Kim Hee Sun",
+        "Yoo Oh Sung"
+      ],
+      "source": "https://programs.sbs.co.kr/drama/greatdoctor/about/53208",
+      "posterSource": "https://www.tvmaze.com/shows/21984/faith",
+      "posterOriginal": "https://static.tvmaze.com/uploads/images/original_untouched/79/199257.jpg",
+      "posterCredit": "SBS / TVmaze · оригинальный промопостер",
+      "status": "Завершён",
+      "sources": [
+        "https://programs.sbs.co.kr/drama/greatdoctor/about/53208",
+        "https://api.tvmaze.com/shows/21984",
+        "https://api.tvmaze.com/shows/21984/episodes",
+        "https://api.tvmaze.com/shows/21984/cast",
+        "https://www.imdb.com/title/tt2373094/",
+        "https://www.tvmaze.com/api"
+      ],
+      "posterEvidence": {
+        "nativeSize": [
+          680,
+          1000
+        ],
+        "outputSize": [
+          680,
+          1000
+        ],
+        "sourceSha256": "43124cdd9318ddb8cb250aacf74cffbfffd40287ccd54b5e76d685e8347c7d0b",
+        "sha256": "848f74af0b1c77f3398340b43f5eedbe392c4c731159eb7e9112db733feeba57",
+        "source": "https://static.tvmaze.com/uploads/images/original_untouched/79/199257.jpg",
+        "rights": "TVmaze API public caching terms; original rights remain with publisher. No claim of individual CC license.",
+        "verification": "Visual review of titled key art; same composition and dimensions, WebP conversion only."
+      },
+      "id": 2084,
+      "poster": "assets/posters/2084.webp"
+    },
+    {
+      "sourceKey": "tvmaze:20776",
+      "tvmazeId": 20776,
+      "imdb": "tt3180386",
+      "title": "Богиня огня Чон И",
+      "original": "Goddess of Fire",
+      "alias": "불의 여신 정이",
+      "native": "불의 여신 정이",
+      "altTitles": [
+        "Goddess of Fire",
+        "Jung Yi, the Goddess of Fire",
+        "Богиня огня"
+      ],
+      "year": 2013,
+      "count": 32,
+      "country": "Южная Корея",
+      "language": "Korean",
+      "net": "MBC",
+      "networks": [
+        "MBC"
+      ],
+      "genres": [
+        "Исторический",
+        "Драма",
+        "Романтика"
+      ],
+      "plot": "В эпоху Чосон девушка Чон И мечтает стать мастером керамики, несмотря на ограничения для женщин. Упорство помогает ей обрести ремесло, а встреча с принцем Кванхэ ставит героев перед непростым выбором.",
+      "cast": [
+        "Moon Geun Young",
+        "Lee Sang Yoon",
+        "Kim Bum",
+        "Seo Hyun Jin",
+        "Jun Kwang Ryul"
+      ],
+      "source": "https://content.mbc.co.kr/program/drama/2598956_64285.html",
+      "posterSource": "https://www.tvmaze.com/shows/20776/goddess-of-fire",
+      "posterOriginal": "https://static.tvmaze.com/uploads/images/original_untouched/73/183731.jpg",
+      "posterCredit": "MBC / TVmaze · оригинальный промопостер",
+      "status": "Завершён",
+      "sources": [
+        "https://content.mbc.co.kr/program/drama/2598956_64285.html",
+        "https://api.tvmaze.com/shows/20776",
+        "https://api.tvmaze.com/shows/20776/episodes",
+        "https://api.tvmaze.com/shows/20776/cast",
+        "https://www.imdb.com/title/tt3180386/",
+        "https://www.tvmaze.com/api"
+      ],
+      "posterEvidence": {
+        "nativeSize": [
+          680,
+          1000
+        ],
+        "outputSize": [
+          680,
+          1000
+        ],
+        "sourceSha256": "318805cdd1273f7885bb7d41785ff4222871a04f25c8952ebc400ee5d8d010a5",
+        "sha256": "454c37642df7b0e11978bb6648a7ca2532fcdad0ed21e36cbafe72c724a44210",
+        "source": "https://static.tvmaze.com/uploads/images/original_untouched/73/183731.jpg",
+        "rights": "TVmaze API public caching terms; original rights remain with publisher. No claim of individual CC license.",
+        "verification": "Visual review of titled key art; same composition and dimensions, WebP conversion only."
+      },
+      "id": 2085,
+      "poster": "assets/posters/2085.webp"
+    },
+    {
+      "sourceKey": "tvmaze:36740",
+      "tvmazeId": 36740,
+      "imdb": "tt3032596",
+      "title": "Преследователь",
+      "original": "The Chaser",
+      "alias": "추적자 THE CHASER",
+      "native": "추적자 THE CHASER",
+      "altTitles": [
+        "The Chaser",
+        "추적자"
+      ],
+      "year": 2012,
+      "count": 16,
+      "country": "Южная Корея",
+      "language": "Korean",
+      "net": "SBS",
+      "networks": [
+        "SBS"
+      ],
+      "genres": [
+        "Драма",
+        "Триллер",
+        "Криминал"
+      ],
+      "plot": "Детектив расследует обстоятельства гибели своей дочери и обнаруживает связь трагедии с влиятельным политиком. Поиск истины становится борьбой против системы, способной скрывать преступления и подделывать улики.",
+      "cast": [
+        "Son Hyun Joo",
+        "Kim Sang Joong"
+      ],
+      "source": "https://programs.sbs.co.kr/drama/thechaser/about/54065",
+      "posterSource": "https://www.tvmaze.com/shows/36740/the-chaser",
+      "posterOriginal": "https://static.tvmaze.com/uploads/images/original_untouched/155/389275.jpg",
+      "posterCredit": "SBS / TVmaze · оригинальный промопостер",
+      "status": "Завершён",
+      "sources": [
+        "https://programs.sbs.co.kr/drama/thechaser/about/54065",
+        "https://api.tvmaze.com/shows/36740",
+        "https://api.tvmaze.com/shows/36740/episodes",
+        "https://api.tvmaze.com/shows/36740/cast",
+        "https://www.imdb.com/title/tt3032596/",
+        "https://www.tvmaze.com/api"
+      ],
+      "posterEvidence": {
+        "nativeSize": [
+          366,
+          547
+        ],
+        "outputSize": [
+          366,
+          547
+        ],
+        "sourceSha256": "a10f951588e04e624fe909d5701e1abdd00b6b194cde6181ae0fbbf2b3009d99",
+        "sha256": "4e15ed025d7b8ab0354ad4739416be0d27fe6185f88d23dca8356e8fed50dc63",
+        "source": "https://static.tvmaze.com/uploads/images/original_untouched/155/389275.jpg",
+        "rights": "TVmaze API public caching terms; original rights remain with publisher. No claim of individual CC license.",
+        "verification": "Visual review of titled key art; same composition and dimensions, WebP conversion only."
+      },
+      "id": 2086,
+      "poster": "assets/posters/2086.webp"
+    },
+    {
+      "sourceKey": "tvmaze:46807",
+      "tvmazeId": 46807,
+      "imdb": "tt6176636",
+      "viki": "25705c-legend-of-lu-zhen",
+      "title": "Легенда о Лу Чжэнь",
+      "original": "Legend of Lu Zhen",
+      "alias": "陆贞传奇",
+      "native": "陆贞传奇",
+      "altTitles": [
+        "Female Prime Minister",
+        "女相",
+        "Lu Zhen Chuan Qi",
+        "Лу Чжэнь: Женщина-министр"
+      ],
+      "year": 2013,
+      "count": 59,
+      "country": "Китай",
+      "language": "Chinese",
+      "net": "Hunan TV",
+      "networks": [
+        "Hunan TV"
+      ],
+      "genres": [
+        "Исторический",
+        "Драма",
+        "Романтика"
+      ],
+      "plot": "Лу Чжэнь бежит от жестокой мачехи и становится служительницей императорского дворца. Её способности помогают ей подняться по служебной лестнице, но любовь к наследному принцу Гао Чжаню и интриги придворных ставят под угрозу её будущее. Лу Чжэнь выбирает собственный путь на государственной службе.",
+      "cast": [
+        "Чэнь Сяо",
+        "Zhao Li Ying"
+      ],
+      "source": "https://www.viki.com/tv/25705c-legend-of-lu-zhen",
+      "posterSource": "https://www.tvmaze.com/shows/46807/legend-of-lu-zhen",
+      "posterOriginal": "https://static.tvmaze.com/uploads/images/original_untouched/247/617843.jpg",
+      "posterCredit": "Hunan TV / TVmaze · оригинальный промопостер",
+      "status": "Завершён",
+      "sources": [
+        "https://www.viki.com/tv/25705c-legend-of-lu-zhen",
+        "https://api.tvmaze.com/shows/46807",
+        "https://api.tvmaze.com/shows/46807/episodes",
+        "https://api.tvmaze.com/shows/46807/cast",
+        "https://www.imdb.com/title/tt6176636/",
+        "https://www.tvmaze.com/api"
+      ],
+      "posterEvidence": {
+        "nativeSize": [
+          680,
+          1000
+        ],
+        "outputSize": [
+          680,
+          1000
+        ],
+        "sourceSha256": "7f047cd07f9fc6b3d4988de2d2a51cbedd110b3f84326a8e3423f3a5370a68bf",
+        "sha256": "30f059b0d7d016720edf0d5127dd39715a6e7f61c266bc12705dd40cb1b6784a",
+        "source": "https://static.tvmaze.com/uploads/images/original_untouched/247/617843.jpg",
+        "rights": "TVmaze API public caching terms; original rights remain with publisher. No claim of individual CC license.",
+        "verification": "Visual review of titled official key art 女相 Female Prime Minister; original dimensions and composition retained, WebP conversion only."
+      },
+      "id": 2087,
+      "poster": "assets/posters/2087.webp"
+    },
+    {
+      "sourceKey": "tvmaze:35497",
+      "tvmazeId": 35497,
+      "imdb": "tt7804134",
+      "title": "Мой дорогой мальчик",
+      "original": "My Dear Boy",
+      "alias": "我的男孩",
+      "native": "我的男孩",
+      "altTitles": [
+        "Wo De Nan Hai"
+      ],
+      "year": 2017,
+      "count": 20,
+      "country": "Тайвань",
+      "language": "Chinese",
+      "net": "TTV",
+      "networks": [
+        "TTV",
+        "GTV"
+      ],
+      "genres": [
+        "Драма",
+        "Романтика"
+      ],
+      "plot": "Режиссёр рекламных роликов Ло Сяофэй уже много лет работает вместе со своим возлюбленным, владельцем агентства. Отношения стали привычными, но она боится перемен. Знакомство с молодым выпускником факультета дизайна Ань Цинхуэем заставляет её переосмыслить и работу, и личную жизнь.",
+      "cast": [
+        "Ruby Lin",
+        "Derek Chang",
+        "Archie Kao"
+      ],
+      "source": "https://www.netflix.com/title/81072807",
+      "posterSource": "https://www.tvmaze.com/shows/35497/my-dear-boy",
+      "posterOriginal": "https://static.tvmaze.com/uploads/images/original_untouched/149/374687.jpg",
+      "posterCredit": "TTV / GTV / TVmaze · оригинальный промопостер",
+      "status": "Завершён",
+      "sources": [
+        "https://www.netflix.com/title/81072807",
+        "https://api.tvmaze.com/shows/35497",
+        "https://api.tvmaze.com/shows/35497/episodes",
+        "https://api.tvmaze.com/shows/35497/cast",
+        "https://www.imdb.com/title/tt7804134/",
+        "https://www.tvmaze.com/api",
+        "https://www.youtube.com/watch?v=1Vvk9tFhwdM"
+      ],
+      "posterEvidence": {
+        "nativeSize": [
+          680,
+          1000
+        ],
+        "outputSize": [
+          680,
+          1000
+        ],
+        "sourceSha256": "616e4727e5630a44aa4f00e669fabba7ffa174c71dc0a463f97475393eec6a33",
+        "sha256": "5158c351c04c52dbc5196b833a6899fdd633885832b6e93376b87e4c612a9827",
+        "source": "https://static.tvmaze.com/uploads/images/original_untouched/149/374687.jpg",
+        "rights": "TVmaze API public caching terms; original rights remain with publisher. No claim of individual CC license.",
+        "verification": "Visual review of titled official key art 我的男孩 My Dear Boy with both lead actors and publisher credits; original dimensions and composition retained, WebP conversion only."
+      },
+      "id": 2088,
+      "poster": "assets/posters/2088.webp"
+    },
+    {
+      "sourceKey": "tvmaze:34109",
+      "tvmazeId": 34109,
+      "imdb": "tt4141426",
+      "title": "Тайная дверь",
+      "original": "Secret Door",
+      "alias": "비밀의 문",
+      "native": "비밀의 문",
+      "altTitles": [
+        "Secret Door"
+      ],
+      "year": 2014,
+      "count": 24,
+      "country": "Южная Корея",
+      "language": "Korean",
+      "net": "SBS",
+      "networks": [
+        "SBS"
+      ],
+      "genres": [
+        "Исторический",
+        "Драма",
+        "Детектив"
+      ],
+      "plot": "В эпоху Чосон наследный принц Садо пытается раскрыть загадочные убийства, связанные с придворными тайнами. Его представления о справедливости расходятся с политикой отца, короля Ёнджо, и борьба за правду приводит к трагическому противостоянию.",
+      "cast": [
+        "Ли Джэ Хун",
+        "Ким Ю Джон",
+        "Хан Сок Кю",
+        "Пак Ын Бин",
+        "Kim Chang Wan",
+        "Lee Won Jong"
+      ],
+      "source": "https://programs.sbs.co.kr/drama/secretdoor/about/53779",
+      "posterSource": "https://www.tvmaze.com/shows/34109/secret-door",
+      "posterOriginal": "https://static.tvmaze.com/uploads/images/original_untouched/140/350018.jpg",
+      "posterCredit": "SBS / TVmaze · оригинальный промопостер",
+      "status": "Завершён",
+      "sources": [
+        "https://programs.sbs.co.kr/drama/secretdoor/about/53779",
+        "https://api.tvmaze.com/shows/34109",
+        "https://api.tvmaze.com/shows/34109/episodes",
+        "https://api.tvmaze.com/shows/34109/cast",
+        "https://www.imdb.com/title/tt4141426/",
+        "https://www.tvmaze.com/api"
+      ],
+      "posterEvidence": {
+        "nativeSize": [
+          580,
+          866
+        ],
+        "outputSize": [
+          580,
+          866
+        ],
+        "sourceSha256": "3a89661fb0d3e7ac3b111c7a375be43db5eae17e8a9d314ebf37be6d90422901",
+        "sha256": "2ec02a773bb166d1022677b00829cdf179ae94424721a565db0e407a4efdcb7b",
+        "source": "https://static.tvmaze.com/uploads/images/original_untouched/140/350018.jpg",
+        "rights": "TVmaze API public caching terms; original rights remain with publisher. No claim of individual CC license.",
+        "verification": "Visual review of titled key art; same composition and dimensions, WebP conversion only."
+      },
+      "id": 2089,
+      "poster": "assets/posters/2089.webp"
+    },
+    {
+      "sourceKey": "tvmaze:34868",
+      "tvmazeId": 34868,
+      "imdb": "tt1622764",
+      "title": "Иль Чжи Мэ",
+      "original": "Iljimae",
+      "alias": "일지매",
+      "native": "일지매",
+      "altTitles": [
+        "Iljimae",
+        "Il Ji Mae",
+        "IL JI-MAE: The Phantom Thief"
+      ],
+      "year": 2008,
+      "count": 20,
+      "country": "Южная Корея",
+      "language": "Korean",
+      "net": "SBS",
+      "networks": [
+        "SBS"
+      ],
+      "genres": [
+        "Исторический",
+        "Драма",
+        "Романтика"
+      ],
+      "plot": "Юноша Ён помнит, что его семья погибла при загадочных обстоятельствах. Вернувшись к поискам виновных, он становится таинственным вором Иль Чжи Мэ, который противостоит несправедливости и помогает простым людям.",
+      "cast": [
+        "Ли Джун Ги",
+        "Хан Хё Джу",
+        "Park Si Hoo"
+      ],
+      "source": "https://programs.sbs.co.kr/special/sbscontentshub/about/67033",
+      "posterSource": "https://www.tvmaze.com/shows/34868/iljimae",
+      "posterOriginal": "https://static.tvmaze.com/uploads/images/original_untouched/146/365024.jpg",
+      "posterCredit": "SBS / TVmaze · оригинальный промопостер",
+      "status": "Завершён",
+      "sources": [
+        "https://programs.sbs.co.kr/special/sbscontentshub/about/67033",
+        "https://api.tvmaze.com/shows/34868",
+        "https://api.tvmaze.com/shows/34868/episodes",
+        "https://api.tvmaze.com/shows/34868/cast",
+        "https://www.imdb.com/title/tt1622764/",
+        "https://www.tvmaze.com/api"
+      ],
+      "posterEvidence": {
+        "nativeSize": [
+          443,
+          656
+        ],
+        "outputSize": [
+          443,
+          656
+        ],
+        "sourceSha256": "63c3ddc9331fdbdbee04f8ea9b20fcd05b4ffca7c70fdaefde7d5d6d371055f5",
+        "sha256": "02890de91672e580fc03981df2cad685b68019b023b8790a12a905dc5a80a859",
+        "source": "https://static.tvmaze.com/uploads/images/original_untouched/146/365024.jpg",
+        "rights": "TVmaze API public caching terms; original rights remain with publisher. No claim of individual CC license.",
+        "verification": "Visual review of titled key art; same composition and dimensions, WebP conversion only."
+      },
+      "id": 2090,
+      "poster": "assets/posters/2090.webp"
+    },
+    {
+      "sourceKey": "tvmaze:1427",
+      "tvmazeId": 1427,
+      "imdb": "tt1942171",
+      "title": "Афина: Богиня войны",
+      "original": "Athena: Goddess of War",
+      "alias": "아테나: 전쟁의 여신",
+      "native": "아테나: 전쟁의 여신",
+      "altTitles": [
+        "Athena: Goddess of War",
+        "Athena Goddess of War"
+      ],
+      "year": 2010,
+      "count": 20,
+      "country": "Южная Корея",
+      "language": "Korean",
+      "net": "SBS",
+      "networks": [
+        "SBS"
+      ],
+      "genres": [
+        "Драма",
+        "Боевик",
+        "Триллер"
+      ],
+      "plot": "Агенты южнокорейской разведки оказываются вовлечены в международное противостояние вокруг тайной организации «Афина». Испытания и соперничество ставят под угрозу их миссию, доверие и отношения.",
+      "cast": [
+        "Jung Woo Sung",
+        "Cha Seung Won",
+        "Park Soo Ae",
+        "Choi Si Won",
+        "Ли Джи А"
+      ],
+      "source": "https://programs.sbs.co.kr/drama/athena/about/53742",
+      "posterSource": "https://www.tvmaze.com/shows/1427/athena-goddess-of-war",
+      "posterOriginal": "https://static.tvmaze.com/uploads/images/original_untouched/632/1582280.jpg",
+      "posterCredit": "SBS / TVmaze · оригинальный промопостер",
+      "status": "Завершён",
+      "sources": [
+        "https://programs.sbs.co.kr/drama/athena/about/53742",
+        "https://api.tvmaze.com/shows/1427",
+        "https://api.tvmaze.com/shows/1427/episodes",
+        "https://api.tvmaze.com/shows/1427/cast",
+        "https://www.imdb.com/title/tt1942171/",
+        "https://www.tvmaze.com/api"
+      ],
+      "posterEvidence": {
+        "nativeSize": [
+          1000,
+          1500
+        ],
+        "outputSize": [
+          1000,
+          1500
+        ],
+        "sourceSha256": "aaf2f0a030eaa5e7ead9b15348c667f5a097178b436119966817e818aa10ed4b",
+        "sha256": "c204370ff705e4b5f55af8ab2f83d1de9de61d070ab85476c9d00d4cbe4a9211",
+        "source": "https://static.tvmaze.com/uploads/images/original_untouched/632/1582280.jpg",
+        "rights": "TVmaze API public caching terms; original rights remain with publisher. No claim of individual CC license.",
+        "verification": "Visual review of titled key art; same composition and dimensions, WebP conversion only."
+      },
+      "id": 2091,
+      "poster": "assets/posters/2091.webp"
     }
   ],
   "actors": [
@@ -13022,6 +13591,109 @@
         "Fashion King initial artwork is landscape format; seek verified vertical title-bearing official poster."
       ],
       "source": "TVmaze contiguous episode and cast data; official SBS/KBS broadcaster sources; unaltered promotional art via TVmaze public cache terms.",
+      "cursor": null
+    },
+    {
+      "date": "2026-12-30T05:42:55.932Z",
+      "newTitleIds": [
+        2083
+      ],
+      "newActors": [],
+      "skipped": [],
+      "pending": [],
+      "source": "Official MBC distributor title, TVmaze contiguous episode and cast data; original key art.",
+      "cursor": null
+    },
+    {
+      "date": "2026-12-30T05:44:41.212Z",
+      "newTitleIds": [
+        2084,
+        2085,
+        2086
+      ],
+      "newActors": [],
+      "skipped": [
+        "Two Weeks ID1962",
+        "The King of Dramas ID2020",
+        "The Queen of Office ID2064",
+        "Golden Time ID1911"
+      ],
+      "pending": [
+        "The Equator Man optional (confirm lead Im Jung Eun; absent profile)",
+        "The Virus (IMDb absent; artwork title tiny)"
+      ],
+      "source": "Official SBS/MBC and TVmaze",
+      "cursor": null
+    },
+    {
+      "date": "2026-12-30T05:44:41.360Z",
+      "newTitleIds": [
+        2087
+      ],
+      "newActors": [],
+      "skipped": [
+        "Love Me If You Dare ID461",
+        "The Mystic Nine ID1189",
+        "The Disguiser ID1587"
+      ],
+      "pending": [],
+      "source": "Verified publisher / broadcaster title metadata and licensed portraits",
+      "cursor": null
+    },
+    {
+      "date": "2026-12-30T05:45:31.824Z",
+      "newTitleIds": [
+        2088
+      ],
+      "newActors": [],
+      "skipped": [],
+      "pending": [
+        {
+          "title": "Next Stop, Happiness (Autumn’s Concerto)",
+          "reason": "Original TV premiere 21 episodes; licensed Viki 34 edited episodes. Both leads verified, TVmaze original only 300×441. Held for higher-resolution native title-bearing official poster."
+        },
+        {
+          "title": "Lost Romance",
+          "reason": "Both lead actor records Marcus Chang and Vivian Sung absent; licensed portraits needed."
+        },
+        {
+          "title": "Hot Shot",
+          "reason": "Show Luo and Wu Chun lead profiles absent; ambiguous Jerry Yan aliases."
+        },
+        {
+          "title": "Black and White",
+          "reason": "TVmaze cast endpoint empty; principal actor records need verification."
+        },
+        {
+          "title": "The Prince Who Turns Into a Frog",
+          "reason": "Ming Dao lead profile absent."
+        },
+        {
+          "title": "Romantic Princess",
+          "reason": "Wu Chun and Angela Chang lead profiles absent."
+        },
+        {
+          "title": "Bromance",
+          "reason": "Megan Lai lead profile absent."
+        }
+      ],
+      "source": "Verified publisher / broadcaster title metadata and licensed portraits",
+      "cursor": null
+    },
+    {
+      "date": "2026-12-30T05:45:55.092Z",
+      "newTitleIds": [
+        2089,
+        2090,
+        2091
+      ],
+      "newActors": [],
+      "skipped": [],
+      "pending": [
+        "The Kingdom of the Winds (lead Song Il Gook not found in current actor catalog)",
+        "The Great Seer (one missing principal actor, 159058 bytes; reserve due budget)"
+      ],
+      "source": "Official SBS and TVmaze",
       "cursor": null
     }
   ]
