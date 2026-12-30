@@ -140,6 +140,17 @@ function dmPhotoPath(group,variant=0){
  const file='dm-'+group+'-'+(dmPhotoVariant(group,variant)+1)+'.webp';
  return typeof fileEdition!=='undefined'&&fileEdition&&typeof offlineAssets!=='undefined'?offlineAssets[file]:'assets/'+file;
 }
+// Load only the current scene and two upcoming images; never block answering.
+const dmPreloadedScenes=new Map();
+function preloadDorometerScenes(questions,n){
+ if(typeof Image==='undefined')return;
+ const upcoming=questions.slice(n,n+3).map(q=>dmPhotoPath(q.id.split('-')[0],q.variant));
+ for(const path of dmPreloadedScenes.keys())if(!upcoming.includes(path))dmPreloadedScenes.delete(path);
+ for(const path of upcoming){
+  if(!path||dmPreloadedScenes.has(path))continue;
+  const image=new Image();image.decoding='async';image.src=path;dmPreloadedScenes.set(path,image);
+ }
+}
 function dorometerIllustration(group,variant=0){
  return '<img class="dmArt dmPhoto" src="'+esc(dmPhotoPath(group,variant))+'" alt="" aria-hidden="true" loading="eager" decoding="async" />';
 }

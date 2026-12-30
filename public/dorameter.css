@@ -143,3 +143,48 @@ body:not(.no-event) .dmPick{background:linear-gradient(90deg,var(--dm-festive-ro
  body:not(.no-event) .dmResults .dmIllustration{height:180px}
 }
 @media(prefers-reduced-motion:reduce){body:not(.no-event) .dmAnswer:hover,body:not(.no-event) .dmPick:hover{transform:none}}
+
+/* Reserve the complete quiz geometry before images decode. Keep the approved
+   festive styling; only question pages (not results or other dialogs) are fixed. */
+html[data-theme] #modal:has(.dmShell:not(.dmResults)){
+ box-sizing:border-box;height:min(850px,calc(100dvh - 40px));
+ overflow-y:auto;scrollbar-gutter:stable;overflow-anchor:none;
+}
+.dmShell:not(.dmResults) .dmQuestion{
+ --dm-scene-height:clamp(250px,33vh,330px);
+ height:var(--dm-scene-height);min-height:var(--dm-scene-height);
+ grid-template-rows:minmax(0,1fr);
+}
+body:not(.no-event) .dmShell:not(.dmResults) .dmQuestion{
+ --dm-scene-height:clamp(280px,35vh,355px);
+}
+.dmShell:not(.dmResults) .dmIllustration{
+ position:relative;height:100%;min-height:0;min-width:0;
+}
+.dmShell:not(.dmResults) .dmIllustration .dmPhoto{
+ position:absolute;bottom:0;left:50%;width:100%;height:100%;
+ max-height:none;object-fit:contain;object-position:center bottom;
+ transform:translateX(-50%);
+}
+body:not(.no-event) .dmShell:not(.dmResults) .dmIllustration .dmPhoto{
+ transform:translate(-50%,12px);
+}
+.dmShell:not(.dmResults) .dmAnswers{grid-auto-rows:minmax(72px,auto)}
+@media(max-width:720px){
+ html[data-theme] #modal:has(.dmShell:not(.dmResults)){
+  height:calc(100dvh - 24px);
+ }
+ .dmShell:not(.dmResults) .dmQuestion{height:auto;min-height:0}
+ .dmShell:not(.dmResults) .dmIllustration{
+  flex:0 0 clamp(180px,53vw,250px);height:clamp(180px,53vw,250px);
+ }
+ body:not(.no-event) .dmShell:not(.dmResults) .dmIllustration{
+  flex-basis:clamp(190px,52vw,245px);height:clamp(190px,52vw,245px);
+ }
+ .dmShell:not(.dmResults) .dmIllustration .dmPhoto{width:min(86%,330px)}
+ body:not(.no-event) .dmShell:not(.dmResults) .dmIllustration .dmPhoto{
+  width:min(93%,330px);transform:translate(-50%,8px);
+ }
+ .dmShell:not(.dmResults) .dmText{min-height:140px;display:flex;flex-direction:column;justify-content:center}
+ .dmShell:not(.dmResults) .dmAnswers{grid-auto-rows:minmax(64px,auto)}
+}

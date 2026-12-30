@@ -124,6 +124,7 @@ function question(){
   earn('quiz');dmRows=rankDorometer(dramas,dmQuestions,answers,{history:me.history,saved});
   picks=dmRows.map(row=>row.d);resultIndex=0;showDorometerResults();return;
  }
+ preloadDorometerScenes(dmQuestions,n);
  show(dorometerQuestionMarkup(dmQuestions,n,answers));
 }
 function details(d,result=false){if(available(d))openMovie(d,result);else message("Дорама недоступна")}
