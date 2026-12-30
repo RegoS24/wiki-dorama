@@ -1,10 +1,9 @@
 /* Wiki Dorama · общие компоненты клуба */
 .clubStrip,.profileClub{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:16px 0 24px}
-.clubStrip button,.chip,.reactions button,.games [data-music]{border:1px solid var(--stroke);border-radius:24px;padding:10px 16px;min-height:42px;font-size:.92rem;font-weight:700;color:var(--ink);background:var(--panel);gap:8px;transition:background .2s,border-color .2s}
+.clubStrip button,.chip,.reactions button{border:1px solid var(--stroke);border-radius:24px;padding:10px 16px;min-height:42px;font-size:.92rem;font-weight:700;color:var(--ink);background:var(--panel);gap:8px;transition:background .2s,border-color .2s}
 .clubStrip button svg{width:19px;height:19px;color:var(--lilac)}
-.clubStrip [data-music]{margin-left:auto}
 .clubStrip button:hover,.chip:hover,.reactions button:hover{border-color:var(--lilac)}
-html[data-theme] :is(.chip,.clubStrip button,.games [data-music],.reactions button)[aria-pressed=true]{color:var(--accent-ink);background:var(--accent-bg);border-color:var(--accent-bg)}
+html[data-theme] :is(.chip,.clubStrip button,.reactions button)[aria-pressed=true]{color:var(--accent-ink);background:var(--accent-bg);border-color:var(--accent-bg)}
 .airTabs{margin:13px 0;gap:7px}.airTabs .link{margin-left:auto}
 .profileClub{justify-content:space-between}.profileClub .bar{margin:0}
 .myCover{background-size:cover;background-position:60% 36%;height:clamp(110px,16vw,216px);border-radius:15px;margin-bottom:-32px}
@@ -89,7 +88,6 @@ body:is([data-fox=left],[data-fox=right]) header .fox .mascot{width:63px}
  html[data-theme] nav button[aria-current]{background:color-mix(in srgb,var(--lilac) 14%,transparent);border-radius:14px;color:var(--lilac)}
  .clubStrip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:10px 0 18px}
  .clubStrip button{font-size:.84rem;padding:9px 7px;gap:6px;white-space:normal;border-radius:14px}
- .clubStrip [data-music]{grid-column:span 2;margin:auto;background:transparent;border:none;min-height:32px;color:var(--lilac)}
  .clubStrip button svg{flex:none;width:16px;height:16px}
  .airTabs{gap:6px}.airTabs button{font-size:.84rem;padding:7px 10px;min-height:37px}
  .airTabs .link{margin-left:0}

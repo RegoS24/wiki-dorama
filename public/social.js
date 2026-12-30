@@ -35,7 +35,6 @@ function watchAppearance(){
   holiday=isHoliday();applyLook();document.body.classList.toggle('no-event',!festival());
   cards.at(-1)[0]=festival()?'assets/winter.webp':'assets/feature-1.webp';
   if(page==='home')navigate('home',true);
-  if(!festival())stopMusic();
   if(!festival()&&modal.querySelector('.games,.surprise'))modal.close();
  };
  setInterval(refresh,15000);document.addEventListener('visibilitychange',refresh);

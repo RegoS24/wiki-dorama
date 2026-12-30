@@ -18,7 +18,7 @@ function clubStrip(){
  <button data-match>${icon('heart')}Для двоих</button>
  <button data-fate>${icon('glint')}Колесо судьбы</button>
  <button data-character>${icon('user')}Кто ты в дораме?</button>
- ${festival()?musicButton():''}</div>`;
+ </div>`;
 }
 function clubProfile(){
  return `<section class="profileClub">
@@ -444,22 +444,6 @@ function closeTitle(d,q){
  if(!cached||cached.epoch!==epoch){cached={epoch,names:[...titleSearchFields(d),...castOf(d).flatMap(n=>fuzzyNamesForActor(n,epoch)),...d.title.split(' ').map(norm)]};namesForSearch.set(d,cached)}
  return cached.names.some(x=>nearWord(q,x));
 }
-let trackMusic;
-function musicButton(){
- return `<button data-music aria-pressed="${!!trackMusic&&!trackMusic.paused}">♫ ${trackMusic&&!trackMusic.paused?'Выключить музыку':'Зимняя музыка'}</button>`;
-}
-function updateMusic(){
- document.querySelectorAll('[data-music]').forEach(x=>x.outerHTML=musicButton());
-}
-function stopMusic(){trackMusic?.pause();updateMusic()}
-async function musicToggle(){
- if(!festival()||playing)return;
- if(trackMusic&&!trackMusic.paused)return stopMusic();
- trackMusic??=new Audio('assets/winter-night.mp3');
- trackMusic.loop=true;trackMusic.volume=.28;
- try{await trackMusic.play();updateMusic()}catch{message('Не удалось запустить музыку')}
-}
-document.addEventListener('visibilitychange',()=>{if(document.hidden)stopMusic()});
 function positionFox(){
  $('.fox').hidden=me.foxPlace==='hidden';document.body.dataset.fox=me.foxPlace||'top';
 }
@@ -598,7 +582,6 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
  const a=b.dataset;
  if('place'in a){me.foxPlace=a.place;saveMe();positionFox();costume()}
- if('music'in a)musicToggle();
  if('favActor'in a){const n=a.favActor;me.stars=me.stars?.includes(n)?me.stars.filter(x=>x!==n):[...me.stars||[],n];saveMe();b.textContent=actorLike(n);emotion('♥')}
  if('custom'in a)customList(+a.custom);
  if(a.listAdd)addToSet(+a.listAdd);

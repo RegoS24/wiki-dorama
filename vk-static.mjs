@@ -27,5 +27,5 @@ if(html.includes(marker)||!html.includes('<base href="./public/">'))throw Error(
 fs.writeFileSync(temp,html);
 fs.copyFileSync('public/icon.svg',root+'/public/icon.svg');
 fs.copyFileSync('public/winter-icon.svg',root+'/public/winter-icon.svg');
-fs.cpSync('public/assets',root+'/public/assets',{recursive:true,filter:f=>fs.statSync(f).isDirectory()||/\.(webp|woff2|mp3|txt)$/.test(f)&&!/^public\/assets\/\d+\.webp$/.test(f)});
+fs.cpSync('public/assets',root+'/public/assets',{recursive:true,filter:f=>fs.statSync(f).isDirectory()||/\.(webp|woff2|txt)$/.test(f)&&!/^public\/assets\/\d+\.webp$/.test(f)});
 console.log('VK Mini Apps 54996619 · '+fs.readdirSync(root,{recursive:true}).length+' public build entries');

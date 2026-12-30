@@ -33,7 +33,7 @@ const app=runInNewContext([js('provider-config'),js('frames'),js('profile'),js('
  const dramas=Array.from({length:100},(_,i)=>({id:i+1})),movie=id=>dramas[id-1];
  let localKey=guestKey,me={},snow,paused,conversation=[],pointer=0,matches=[],ratings=[],tabState=1;
  function $(){return null}
- function stopVideo(){}function stopMusic(){}function setIdentity(){}function message(){}function refreshHearts(){}
+ function stopVideo(){}function setIdentity(){}function message(){}function refreshHearts(){}
  function loadCatalog(){}function drawList(){}function writeVKLiked(){}function startProfile(){me={history:{},...local('_cinema',{})}}
  function saveMe(){persist('_cinema',me)}
  ;({checkGoogleToken,readVKViewer,activateViewer,logoutProfile,profileName,guestLibrary,copyGuestLibrary,

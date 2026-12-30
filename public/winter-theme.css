@@ -59,13 +59,13 @@ html[data-theme] :is(.note,.hint,.badge,.surprise small,.rail small,.poster smal
 html[data-theme] :is(.link,.row button,.refs a,.trail,summary){color:var(--lilac)}
 html[data-theme] .primary,html[data-theme] #up{background:var(--accent-bg);color:var(--accent-ink);border-color:transparent}
 html[data-theme] .primary:hover,html[data-theme] #up:hover{background:var(--accent-hover);color:var(--accent-ink)}
-html[data-theme] :is(.secondary,.answer,.filters button,.field,.sort,.sort select,.ai,.chip,.clubStrip button,.games [data-music],.reactions button,.people button,.stateChoice,.entry,.watch,.circle:not(.like,.close),.deviceChoice,.guestContinue):not([aria-pressed=true]),html[data-theme] #filtersButton:not([aria-pressed=true]),html[data-theme] #chosen button:not([aria-pressed=true]){
+html[data-theme] :is(.secondary,.answer,.filters button,.field,.sort,.sort select,.ai,.chip,.clubStrip button,.reactions button,.people button,.stateChoice,.entry,.watch,.circle:not(.like,.close),.deviceChoice,.guestContinue):not([aria-pressed=true]),html[data-theme] #filtersButton:not([aria-pressed=true]),html[data-theme] #chosen button:not([aria-pressed=true]){
  background:var(--panel);color:var(--ink);border-color:var(--control-border)
 }
 html[data-theme] :is(.secondary,.answer,.filters button,.field,.clubStrip button,.chip,.people button,.stateChoice,.entry,.watch,.circle:not(.like,.close),.deviceChoice):not([aria-pressed=true]):hover,html[data-theme] #filtersButton:not([aria-pressed=true]):hover,html[data-theme] #chosen button:not([aria-pressed=true]):hover{
  background:var(--wash);color:var(--ink);border-color:var(--lilac)
 }
-html[data-theme] :is(.filters button,.secondary,.chip,.clubStrip button,.games [data-music],.reactions button,.answer,.outfits button)[aria-pressed=true],
+html[data-theme] :is(.filters button,.secondary,.chip,.clubStrip button,.reactions button,.answer,.outfits button)[aria-pressed=true],
 html[data-theme] #list .filters button[aria-pressed=true],html[data-theme] #reviews .feedTabs button[aria-pressed=true]{
  background:var(--accent-bg);color:var(--accent-ink);border-color:var(--accent-bg)
 }

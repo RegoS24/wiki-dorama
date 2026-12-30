@@ -211,7 +211,6 @@ function videoAPI(){
 async function playVideo(d,v){
  stopVideo();
  const start=resumeAt(d,v),src=videoSource(v.url);
- stopMusic();
  const host=$('#screen');
  host.innerHTML=`<iframe allowfullscreen allow="autoplay; encrypted-media; fullscreen; picture-in-picture" title="VK Видео"></iframe><div class="bar"><a class="link" target="_blank" rel="noopener" href="${src.link}">Открыть в VK Видео ↗</a><button class="link" id="done">Серия просмотрена ✓</button></div><small id="playInfo"></small>`;
  const frame=host.querySelector('iframe'),session=playing={frame};

@@ -147,8 +147,6 @@ html[data-theme] .dashToggle{display:flex;align-items:center;justify-content:spa
 .dashGenreList{display:flex;flex-wrap:wrap;gap:8px}
 html[data-theme] .dashGenreList button{padding:9px 13px;min-height:40px;border-radius:20px;background:var(--wash);color:var(--ink);border:1px solid var(--stroke);font-size:13px;font-weight:650}
 html[data-theme] .dashGenreList button[aria-pressed=true]{background:var(--accent-bg);color:var(--accent-ink);border-color:var(--accent-bg)}
-.dashMusic{display:grid;align-items:center;padding:0 12px;border:1px solid var(--stroke);border-radius:14px;background:var(--wash)}
-.dashMusic button{min-height:56px;color:var(--ink)}
 
 /* Private cover and achievement progress. Keep the existing theme tokens in both palettes. */
 html[data-theme] .customCoverPanel{display:grid;grid-template-columns:minmax(140px,1fr) minmax(0,1.4fr);gap:20px;align-items:center;margin-top:18px;padding:14px;border:1px solid var(--stroke);border-radius:16px;background:var(--wash);color:var(--ink)}

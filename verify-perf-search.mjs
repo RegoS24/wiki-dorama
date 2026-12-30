@@ -5,7 +5,7 @@ const source=fs.readFileSync('public/discover.js','utf8'),club=fs.readFileSync('
 const dramas=[{id:1,title:'Первая дорама',original:'First drama',alias:'',year:2024,country:'Корея',genre:'Романтика',cast:'Актёр',plot:'История любви'},{id:2,title:'Другая',original:'Other',alias:'',year:2023,country:'Китай',genre:'Драма',cast:'Другой',plot:'Детектив'}];
 const ids=x=>Array.from(x,d=>d.id);
 const c={document:{addEventListener(){}},window:{addEventListener(){}},dramas,saved:new Set(),available:d=>!!d&&!d.hidden,art:d=>'assets/posters/'+d.id+'.webp',esc:String,escapeText:String,icon:()=>'',ratingIndex:()=>new Map(),actorIndex:new Map(),castOf:d=>d.cast.split(', ').filter(Boolean)};
-const r=vm.runInNewContext(source+'\n'+club.slice(club.indexOf('function nearWord('),club.indexOf('let trackMusic;'))+`
+const r=vm.runInNewContext(source+'\n'+club.slice(club.indexOf('function nearWord('),club.indexOf('function positionFox()'))+`
  let actorRecords={Актёр:{name:'ПервыйПсевдоним'}};
  function actorAliases(n){return actorRecords[n]?.name||n}
  function actorDisplayName(n){return actorRecords[n]?.name||n}

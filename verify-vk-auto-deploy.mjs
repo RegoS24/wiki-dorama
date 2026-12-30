@@ -16,4 +16,5 @@ assert.deepEqual(diagnosticEvents('access_token=very-secret\nunknown message'),[
 assert.deepEqual(diagnosticEvents('Error: 5: private token=DO_NOT_LOG'),['VK API returned error code 5']);
 assert.deepEqual(diagnosticEvents('FetchError: URL with token rejected: ECONNRESET'),['VK publisher network error ECONNRESET']);
 assert.deepEqual(diagnosticEvents('some secret number: 123'),[]);
+assert.deepEqual(diagnosticEvents('Error: 22: wrong_arch_mp3_file secret=DO_NOT_LOG'),['VK API returned error code 22','VK archive detail wrong_arch_mp3_file']);
 console.log('OK: only verified app production URL accepted; rejected failure, confirmation, wrong app and dev-only.');

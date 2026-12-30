@@ -866,11 +866,10 @@ html[data-theme=dark] #reviews .feedTabs [aria-pressed=true]{background:var(--li
 
 /* Wiki Dorama · общие компоненты клуба */
 .clubStrip,.profileClub{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:16px 0 24px}
-.clubStrip button,.chip,.reactions button,.games [data-music]{border:1px solid var(--stroke);border-radius:24px;padding:10px 16px;min-height:42px;font-size:.92rem;font-weight:700;color:var(--ink);background:var(--panel);gap:8px;transition:background .2s,border-color .2s}
+.clubStrip button,.chip,.reactions button{border:1px solid var(--stroke);border-radius:24px;padding:10px 16px;min-height:42px;font-size:.92rem;font-weight:700;color:var(--ink);background:var(--panel);gap:8px;transition:background .2s,border-color .2s}
 .clubStrip button svg{width:19px;height:19px;color:var(--lilac)}
-.clubStrip [data-music]{margin-left:auto}
 .clubStrip button:hover,.chip:hover,.reactions button:hover{border-color:var(--lilac)}
-html[data-theme] :is(.chip,.clubStrip button,.games [data-music],.reactions button)[aria-pressed=true]{color:var(--accent-ink);background:var(--accent-bg);border-color:var(--accent-bg)}
+html[data-theme] :is(.chip,.clubStrip button,.reactions button)[aria-pressed=true]{color:var(--accent-ink);background:var(--accent-bg);border-color:var(--accent-bg)}
 .airTabs{margin:13px 0;gap:7px}.airTabs .link{margin-left:auto}
 .profileClub{justify-content:space-between}.profileClub .bar{margin:0}
 .myCover{background-size:cover;background-position:60% 36%;height:clamp(110px,16vw,216px);border-radius:15px;margin-bottom:-32px}
@@ -955,7 +954,6 @@ body:is([data-fox=left],[data-fox=right]) header .fox .mascot{width:63px}
  html[data-theme] nav button[aria-current]{background:color-mix(in srgb,var(--lilac) 14%,transparent);border-radius:14px;color:var(--lilac)}
  .clubStrip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:10px 0 18px}
  .clubStrip button{font-size:.84rem;padding:9px 7px;gap:6px;white-space:normal;border-radius:14px}
- .clubStrip [data-music]{grid-column:span 2;margin:auto;background:transparent;border:none;min-height:32px;color:var(--lilac)}
  .clubStrip button svg{flex:none;width:16px;height:16px}
  .airTabs{gap:6px}.airTabs button{font-size:.84rem;padding:7px 10px;min-height:37px}
  .airTabs .link{margin-left:0}
@@ -1419,13 +1417,13 @@ html[data-theme] :is(.note,.hint,.badge,.surprise small,.rail small,.poster smal
 html[data-theme] :is(.link,.row button,.refs a,.trail,summary){color:var(--lilac)}
 html[data-theme] .primary,html[data-theme] #up{background:var(--accent-bg);color:var(--accent-ink);border-color:transparent}
 html[data-theme] .primary:hover,html[data-theme] #up:hover{background:var(--accent-hover);color:var(--accent-ink)}
-html[data-theme] :is(.secondary,.answer,.filters button,.field,.sort,.sort select,.ai,.chip,.clubStrip button,.games [data-music],.reactions button,.people button,.stateChoice,.entry,.watch,.circle:not(.like,.close),.deviceChoice,.guestContinue):not([aria-pressed=true]),html[data-theme] #filtersButton:not([aria-pressed=true]),html[data-theme] #chosen button:not([aria-pressed=true]){
+html[data-theme] :is(.secondary,.answer,.filters button,.field,.sort,.sort select,.ai,.chip,.clubStrip button,.reactions button,.people button,.stateChoice,.entry,.watch,.circle:not(.like,.close),.deviceChoice,.guestContinue):not([aria-pressed=true]),html[data-theme] #filtersButton:not([aria-pressed=true]),html[data-theme] #chosen button:not([aria-pressed=true]){
  background:var(--panel);color:var(--ink);border-color:var(--control-border)
 }
 html[data-theme] :is(.secondary,.answer,.filters button,.field,.clubStrip button,.chip,.people button,.stateChoice,.entry,.watch,.circle:not(.like,.close),.deviceChoice):not([aria-pressed=true]):hover,html[data-theme] #filtersButton:not([aria-pressed=true]):hover,html[data-theme] #chosen button:not([aria-pressed=true]):hover{
  background:var(--wash);color:var(--ink);border-color:var(--lilac)
 }
-html[data-theme] :is(.filters button,.secondary,.chip,.clubStrip button,.games [data-music],.reactions button,.answer,.outfits button)[aria-pressed=true],
+html[data-theme] :is(.filters button,.secondary,.chip,.clubStrip button,.reactions button,.answer,.outfits button)[aria-pressed=true],
 html[data-theme] #list .filters button[aria-pressed=true],html[data-theme] #reviews .feedTabs button[aria-pressed=true]{
  background:var(--accent-bg);color:var(--accent-ink);border-color:var(--accent-bg)
 }
@@ -2183,8 +2181,6 @@ html[data-theme] .dashToggle{display:flex;align-items:center;justify-content:spa
 .dashGenreList{display:flex;flex-wrap:wrap;gap:8px}
 html[data-theme] .dashGenreList button{padding:9px 13px;min-height:40px;border-radius:20px;background:var(--wash);color:var(--ink);border:1px solid var(--stroke);font-size:13px;font-weight:650}
 html[data-theme] .dashGenreList button[aria-pressed=true]{background:var(--accent-bg);color:var(--accent-ink);border-color:var(--accent-bg)}
-.dashMusic{display:grid;align-items:center;padding:0 12px;border:1px solid var(--stroke);border-radius:14px;background:var(--wash)}
-.dashMusic button{min-height:56px;color:var(--ink)}
 
 /* Private cover and achievement progress. Keep the existing theme tokens in both palettes. */
 html[data-theme] .customCoverPanel{display:grid;grid-template-columns:minmax(140px,1fr) minmax(0,1.4fr);gap:20px;align-items:center;margin-top:18px;padding:14px;border:1px solid var(--stroke);border-radius:16px;background:var(--wash);color:var(--ink)}
@@ -10568,7 +10564,6 @@ function watchAppearance(){
   holiday=isHoliday();applyLook();document.body.classList.toggle('no-event',!festival());
   cards.at(-1)[0]=festival()?'assets/winter.webp':'assets/feature-1.webp';
   if(page==='home')navigate('home',true);
-  if(!festival())stopMusic();
   if(!festival()&&modal.querySelector('.games,.surprise'))modal.close();
  };
  setInterval(refresh,15000);document.addEventListener('visibilitychange',refresh);
@@ -12151,7 +12146,6 @@ function videoAPI(){
 async function playVideo(d,v){
  stopVideo();
  const start=resumeAt(d,v),src=videoSource(v.url);
- stopMusic();
  const host=$('#screen');
  host.innerHTML=`<iframe allowfullscreen allow="autoplay; encrypted-media; fullscreen; picture-in-picture" title="VK Видео"></iframe><div class="bar"><a class="link" target="_blank" rel="noopener" href="${src.link}">Открыть в VK Видео ↗</a><button class="link" id="done">Серия просмотрена ✓</button></div><small id="playInfo"></small>`;
  const frame=host.querySelector('iframe'),session=playing={frame};
@@ -12910,7 +12904,7 @@ function profileOverview(){
  <section class="dashPanel dashNextReward">${sectionHead('Ближайшая награда','')}
  ${next?`<div class="dashRewardPreview">${framePreview(nextReward)}<div><b>${next.name}</b><small>${next.task}</small>${frameStatus(nextReward,true)}</div></div><button class="link" data-try-frame="${nextReward}">Посмотреть задание ›</button>`:'<p>Все четыре коллекционные рамки получены!</p>'}
  <button class="link" data-nav="profile-rewards">Все награды ›</button></section></aside>
- </div><section class="dashPanel">${sectionHead('Твой киномир','Персональные инструменты и активности')}<div class="dashShortcuts">${profileCard('Дорамный паспорт','Карта просмотренных стран','data-map','layers')}${profileCard('Мой год в дорамах','Персональная статистика','data-year','star')}${profileCard('Дорамометр','Найди историю на вечер','data-quiz','glint')}${profileCard('Календарь','Премьеры и новые серии','data-calendar','sets')}${profileCard('Уведомления','Отслеживаемые дорамы и новые серии','data-track-inbox','bell')}${profileCard('Для двоих','Совпадение вкусов','data-match','heart')}${profileCard('Колесо судьбы','Случайная дорама','data-fate','glint')}${profileCard('Кто ты в дораме?','Тест на персонажа','data-character','user')}${personalMode()?'':profileCard('Сообщество','Обсуждения и подборки зрителей','data-community','user')}${festival()?'<div class="dashMusic">'+musicButton()+'</div>':''}</div></section>`;
+ </div><section class="dashPanel">${sectionHead('Твой киномир','Персональные инструменты и активности')}<div class="dashShortcuts">${profileCard('Дорамный паспорт','Карта просмотренных стран','data-map','layers')}${profileCard('Мой год в дорамах','Персональная статистика','data-year','star')}${profileCard('Дорамометр','Найди историю на вечер','data-quiz','glint')}${profileCard('Календарь','Премьеры и новые серии','data-calendar','sets')}${profileCard('Уведомления','Отслеживаемые дорамы и новые серии','data-track-inbox','bell')}${profileCard('Для двоих','Совпадение вкусов','data-match','heart')}${profileCard('Колесо судьбы','Случайная дорама','data-fate','glint')}${profileCard('Кто ты в дораме?','Тест на персонажа','data-character','user')}${personalMode()?'':profileCard('Сообщество','Обсуждения и подборки зрителей','data-community','user')}</div></section>`;
 }
 function profileLibrary(){
  const counts=[1,2,3,4].map(state=>visible().filter(d=>progress(d).state===state).length);
@@ -13058,7 +13052,7 @@ function gameRoom(){
  const keys={open:'data-lucky',like:'data-lucky',chat:'data-viki',quiz:'data-quiz',gift:'data-present',guess:'data-guess',rate:'data-lucky',episode:'data-nav="catalog"'};
  show(`<div class="games">${titleBar(festival()?prefs.name||'Зимний фестиваль':'Задания Вики')}<p>${esc(prefs.greeting||'Каждое задание приносит 5 снежинок один раз в день. За подарок дня получишь 15!')}</p>
  <div class="bar"><b>❄ <span data-balance>${me.coins}</span></b> · Дружба ур. ${level()}<button data-look class="link">Гардероб</button><button class="link" data-frame-menu>Рамки аватара</button></div>
- ${festival()?`${musicButton()}${winterTreeMarkup()}
+ ${festival()?`${winterTreeMarkup()}
  <h3>Адвент · ${now.toLocaleString('ru',{month:'long'})}</h3><div class="week">${giftDays.map(day=>`<button data-present ${day!==today()||!albumGiftCanOpen()?'disabled':''}>${day.slice(8)}<br>${me.gifts.includes(day)?'✓':day===today()?'🎁':day>today()?'◇':'·'}</button>`).join('')}</div>
  <div class="bar"><button class="primary" data-wheel>Колесо удачи</button><button class="secondary" data-guess>Угадай дораму</button></div>`:''}
  ${earned.size>=4?'<button class="link" data-bonus>Тайный кинозал ›</button>':''}<h3>Задания на сегодня</h3><div class="quests">${Object.keys(tasks).filter(k=>(festival()||!['gift','guess'].includes(k))&&(k!=='episode'||visible().some(d=>d.videos?.length))).map(k=>`<button ${keys[k]} class="${me.daily.includes(k)?'lit':''}">${icon('star')}${tasks[k]}<span>${me.daily.includes(k)?'✓':'›'}</span></button>`).join('')}</div>
@@ -13967,7 +13961,7 @@ function clubStrip(){
  <button data-match>${icon('heart')}Для двоих</button>
  <button data-fate>${icon('glint')}Колесо судьбы</button>
  <button data-character>${icon('user')}Кто ты в дораме?</button>
- ${festival()?musicButton():''}</div>`;
+ </div>`;
 }
 function clubProfile(){
  return `<section class="profileClub">
@@ -14393,22 +14387,6 @@ function closeTitle(d,q){
  if(!cached||cached.epoch!==epoch){cached={epoch,names:[...titleSearchFields(d),...castOf(d).flatMap(n=>fuzzyNamesForActor(n,epoch)),...d.title.split(' ').map(norm)]};namesForSearch.set(d,cached)}
  return cached.names.some(x=>nearWord(q,x));
 }
-let trackMusic;
-function musicButton(){
- return `<button data-music aria-pressed="${!!trackMusic&&!trackMusic.paused}">♫ ${trackMusic&&!trackMusic.paused?'Выключить музыку':'Зимняя музыка'}</button>`;
-}
-function updateMusic(){
- document.querySelectorAll('[data-music]').forEach(x=>x.outerHTML=musicButton());
-}
-function stopMusic(){trackMusic?.pause();updateMusic()}
-async function musicToggle(){
- if(!festival()||playing)return;
- if(trackMusic&&!trackMusic.paused)return stopMusic();
- trackMusic??=new Audio('assets/winter-night.mp3');
- trackMusic.loop=true;trackMusic.volume=.28;
- try{await trackMusic.play();updateMusic()}catch{message('Не удалось запустить музыку')}
-}
-document.addEventListener('visibilitychange',()=>{if(document.hidden)stopMusic()});
 function positionFox(){
  $('.fox').hidden=me.foxPlace==='hidden';document.body.dataset.fox=me.foxPlace||'top';
 }
@@ -14547,7 +14525,6 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
  const a=b.dataset;
  if('place'in a){me.foxPlace=a.place;saveMe();positionFox();costume()}
- if('music'in a)musicToggle();
  if('favActor'in a){const n=a.favActor;me.stars=me.stars?.includes(n)?me.stars.filter(x=>x!==n):[...me.stars||[],n];saveMe();b.textContent=actorLike(n);emotion('♥')}
  if('custom'in a)customList(+a.custom);
  if(a.listAdd)addToSet(+a.listAdd);
@@ -15026,7 +15003,7 @@ function readVKViewer(user){
  return {id,first_name,photo_100:providerPhoto(user.photo_200||user.photo_100,false)};
 }
 function switchStorage(scope){
- stopVideo();stopMusic();
+ stopVideo();
  localKey=scope;dirty=false;tabState=1;
  ratings=ratings.map(r=>({...r,mine:0}));
  saved=decode(JSON.stringify(local('',[])));

@@ -30,7 +30,7 @@ function readVKViewer(user){
  return {id,first_name,photo_100:providerPhoto(user.photo_200||user.photo_100,false)};
 }
 function switchStorage(scope){
- stopVideo();stopMusic();
+ stopVideo();
  localKey=scope;dirty=false;tabState=1;
  ratings=ratings.map(r=>({...r,mine:0}));
  saved=decode(JSON.stringify(local('',[])));
