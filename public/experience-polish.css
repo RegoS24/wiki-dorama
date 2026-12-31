@@ -52,17 +52,17 @@ html[data-theme] .hero .primary,html[data-theme] #member,html[data-theme] .movie
  html[data-theme] .row h2{overflow-wrap:anywhere}
 }
 
-/* VK Android/iOS webview draws its own menu + close in the top-right and
-   may draw a floating control at the bottom-right. They are outside our DOM,
-   so reserve a control-free top row and a right-hand nav gutter. The bar
-   itself stays flush to the bottom, respecting only real bottom insets. */
+/* VK Android/iOS webview draws its own menu + close in the top-right.
+   Reserve a control-free top row. Bottom navigation stays full-width and
+   flush to the bottom with only actual safe-area / Bridge insets. */
 @media(max-width:690px){
  html[data-theme][data-vk-shell]{
   --vkShellTop:max(env(safe-area-inset-top,0px),var(--vkTop,0px));
   --vkShellBottom:max(env(safe-area-inset-bottom,0px),var(--vkBottom,0px));
   --vkShellLeft:max(10px,env(safe-area-inset-left,0px),var(--vkLeft,0px));
   --vkShellRight:max(10px,env(safe-area-inset-right,0px),var(--vkRight,0px));
-  --vkNavRight:max(56px,calc(var(--vkShellRight) + 44px));
+  --vkNavLeft:max(env(safe-area-inset-left,0px),var(--vkLeft,0px));
+  --vkNavRight:max(env(safe-area-inset-right,0px),var(--vkRight,0px));
   --vkHeaderCircle:44px;
   scroll-padding-top:calc(126px + var(--vkShellTop));
   scroll-padding-bottom:calc(83px + var(--vkShellBottom));
@@ -93,8 +93,7 @@ html[data-theme] .hero .primary,html[data-theme] #member,html[data-theme] .movie
  html[data-theme][data-vk-shell] body>header #member>span{display:none}
  html[data-theme][data-vk-shell] body:not([data-fox=left],[data-fox=right])>header .fox{font-size:0}
  html[data-theme][data-vk-shell] body:not([data-fox=left],[data-fox=right])>header .fox> :is(.mascot,img){width:38px;height:38px}
- html[data-theme][data-vk-shell] body>header nav{position:fixed;left:0;right:0;bottom:0;padding:7px var(--vkNavRight) calc(7px + var(--vkShellBottom)) var(--vkShellLeft);gap:3px;box-sizing:border-box;width:100%;margin:0;justify-self:stretch}
- html[data-theme][data-vk-shell] body>header nav button{font-size:clamp(9px,2.7vw,12px);letter-spacing:-.03em}
+ html[data-theme][data-vk-shell] body>header nav{position:fixed;left:0;right:0;bottom:0;padding:7px var(--vkNavRight) calc(7px + var(--vkShellBottom)) var(--vkNavLeft);gap:3px;box-sizing:border-box;width:100%;margin:0;justify-self:stretch}
  html[data-theme][data-vk-shell] #up{bottom:calc(87px + var(--vkShellBottom));right:var(--vkShellRight)}
  html[data-theme][data-vk-shell] #toast{bottom:calc(84px + var(--vkShellBottom))}
  html[data-theme][data-vk-shell] body:is([data-fox=left],[data-fox=right]) header .fox{bottom:calc(80px + var(--vkShellBottom))}
