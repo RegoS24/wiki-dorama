@@ -51,6 +51,41 @@ html[data-theme] .hero .primary,html[data-theme] #member,html[data-theme] .movie
  html[data-theme] body>header nav button{font-size:10px}
  html[data-theme] .row h2{overflow-wrap:anywhere}
 }
+
+/* VK Android/iOS webview draws its own menu + close in the top-right and
+   may draw a floating control at the bottom-right. They are outside our DOM,
+   so reserve a real control-free row/strip even when Bridge reports no insets. */
+@media(max-width:690px){
+ html[data-theme][data-vk-shell]{
+  --vkShellTop:max(env(safe-area-inset-top,0px),var(--vkTop,0px));
+  --vkShellBottom:max(52px,env(safe-area-inset-bottom,0px),var(--vkBottom,0px));
+  --vkShellLeft:max(10px,env(safe-area-inset-left,0px),var(--vkLeft,0px));
+  --vkShellRight:max(10px,env(safe-area-inset-right,0px),var(--vkRight,0px));
+  scroll-padding-top:calc(126px + var(--vkShellTop));
+  scroll-padding-bottom:calc(83px + var(--vkShellBottom));
+ }
+ html[data-theme][data-vk-shell] body{padding-top:var(--vkShellTop);padding-bottom:calc(78px + var(--vkShellBottom))}
+ html[data-theme][data-vk-shell] body>header{
+  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:48px 45px;
+  height:auto;gap:0;align-items:center;justify-items:center;top:var(--vkShellTop);
+  padding:0 var(--vkShellRight) 4px var(--vkShellLeft);box-shadow:0 calc(-1 * var(--vkShellTop)) 0 var(--bg);
+ }
+ html[data-theme][data-vk-shell] body:not(.no-event)>header{padding-bottom:23px}
+ html[data-theme][data-vk-shell] body>header .brand{grid-column:1/-1;grid-row:1;justify-self:start;max-width:calc(100% - 108px);min-width:0;overflow:hidden}
+ html[data-theme][data-vk-shell] body>header .brand span{display:inline;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ html[data-theme][data-vk-shell] body>header .search{grid-column:1;grid-row:2;margin:0;width:40px;height:40px}
+ html[data-theme][data-vk-shell] body>header .trackBell{grid-column:2;grid-row:2}
+ html[data-theme][data-vk-shell] body>header .themeBtn{grid-column:3;grid-row:2}
+ html[data-theme][data-vk-shell] body>header .fox{grid-column:4;grid-row:2}
+ html[data-theme][data-vk-shell] body>header #member{grid-column:5;grid-row:2;max-width:100%;margin:0}
+ html[data-theme][data-vk-shell] body>header nav{position:fixed;left:0;right:0;bottom:0;padding:7px var(--vkShellRight) calc(7px + var(--vkShellBottom)) var(--vkShellLeft);gap:3px;box-sizing:border-box;width:100%;margin:0;justify-self:stretch}
+ html[data-theme][data-vk-shell] #up{bottom:calc(87px + var(--vkShellBottom));right:var(--vkShellRight)}
+ html[data-theme][data-vk-shell] #toast{bottom:calc(84px + var(--vkShellBottom))}
+ html[data-theme][data-vk-shell] body:is([data-fox=left],[data-fox=right]) header .fox{bottom:calc(80px + var(--vkShellBottom))}
+ html[data-theme][data-vk-shell] dialog{max-height:calc(100dvh - max(52px,var(--vkShellTop)) - var(--vkShellBottom) - 16px);margin-top:max(52px,var(--vkShellTop));margin-bottom:var(--vkShellBottom)}
+ html[data-theme][data-vk-shell] #screen.isMini iframe{bottom:calc(15px + var(--vkShellBottom))}
+ html[data-theme][data-vk-shell] #screen.isMini #miniPlayer{bottom:calc(min(calc(43.875vw + 20px),234px) + var(--vkShellBottom))}
+}
 @media(prefers-reduced-motion:reduce){
  html[data-theme] :is(.poster,.rail button,.primary,.secondary,.dashShortcut):is(:hover,:active){transform:none}
 }

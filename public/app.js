@@ -30,6 +30,9 @@ document.querySelectorAll('[data-icon]').forEach(el=>el.insertAdjacentHTML('afte
 const params=new URLSearchParams(location.search);
 const appId=params.get('vk_app_id');
 const vk=appId==='54996619'&&window.vkBridge?.isEmbedded?.()?window.vkBridge:null;
+// Only the embedded VK client owns native chrome over our viewport. Ordinary
+// site visitors (including narrow browsers) retain the existing header/nav.
+if(vk)document.documentElement.dataset.vkShell='1';
 const init=vk?window.wikiVKReady||bridgeRequest('VKWebAppInit').then(()=>true).catch(()=>false):Promise.resolve(false);
 const key=newVKProfileScope?'wiki_dorama_online_likes_v1':'wiki_dorama_likes_v1';
 const guestKey=key+(vk?'_vk_guest':'_browser');

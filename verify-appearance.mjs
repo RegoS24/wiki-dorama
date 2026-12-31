@@ -20,4 +20,11 @@ const b=boot();const controls={};const context={...b.context,matchMedia:()=>({ma
 assert.equal(b.meta.content,colors.dark);
 runInNewContext('me.theme="light";paintTheme();',context);
 assert.equal(b.meta.content,colors.light);assert.equal(b.store.get(mode),'light');assert.equal(b.root.dataset.theme,'light');assert.equal(boot({[mode]:b.store.get(mode)},true).root.dataset.theme,'light');
+const social=readFileSync('public/social.js','utf8'),insetFn=social.slice(social.indexOf('function applyVKInsets('),social.indexOf('const discussionSVG'));
+const insets={},apply=runInNewContext(insetFn+'\napplyVKInsets',{document:{documentElement:{style:{setProperty:(name,value)=>insets[name]=value}}}});
+apply({top:24,bottom:12,left:0,right:16});assert.deepEqual(insets,{'--vkTop':'24px','--vkBottom':'12px','--vkLeft':'0px','--vkRight':'16px'});
+apply({top:null,bottom:-2,left:'100px',right:999});assert.deepEqual(insets,{'--vkTop':'24px','--vkBottom':'12px','--vkLeft':'0px','--vkRight':'16px'});
+const mobile=readFileSync('public/experience-polish.css','utf8');
+assert.match(mobile,/--vkShellBottom:max\(52px/);assert.match(mobile,/grid-template-rows:48px 45px/);assert.match(mobile,/\.brand\{grid-column:1\/-1;grid-row:1/);assert.match(mobile,/#member\{grid-column:5;grid-row:2/);assert.match(mobile,/nav\{position:fixed;left:0;right:0;bottom:0;padding:7px var\(--vkShellRight\) calc\(7px \+ var\(--vkShellBottom\)\)/);
+assert.match(readFileSync('public/app.js','utf8'),/if\(vk\)document\.documentElement\.dataset\.vkShell='1'/);
 console.log('OK: pre-paint dark/light/auto, system mismatch, VK appearance, existing Google session, persisted mode after theme switch');

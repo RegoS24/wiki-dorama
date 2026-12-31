@@ -15,6 +15,7 @@ function watchAppearance(){
  const apply=data=>{
   const mode=data?.appearance||data?.scheme;
   if(mode)vkTheme=/dark|space_gray/i.test(mode)?'dark':'light';
+  if(vk)applyVKInsets(data?.insets);
   if(me)paintTheme();
  };
  if(vk){
@@ -22,8 +23,6 @@ function watchAppearance(){
   vk.subscribe(({detail})=>{
    if(detail?.type==='VKWebAppUpdateConfig'){
     apply(detail.data);
-    const top=Number(detail.data?.insets?.top);
-    if(top>=0&&top<=160)document.documentElement.style.setProperty('--vkTop',top+'px');
    }
   });
   init.then(ready=>ready&&bridgeRequest('VKWebAppGetConfig').then(apply).catch(()=>{}));
@@ -38,6 +37,13 @@ function watchAppearance(){
   if(!festival()&&modal.querySelector('.games,.surprise'))modal.close();
  };
  setInterval(refresh,15000);document.addEventListener('visibilitychange',refresh);
+}
+function applyVKInsets(insets){
+ if(!insets||typeof insets!=='object')return;
+ for(const side of ['top','right','bottom','left']){
+  const value=insets[side];
+  if(typeof value==='number'&&Number.isFinite(value)&&value>=0&&value<=160)document.documentElement.style.setProperty('--vk'+side[0].toUpperCase()+side.slice(1),value+'px');
+ }
 }
 const discussionSVG=path=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+path+'</svg>';
 const discussionIcons={
