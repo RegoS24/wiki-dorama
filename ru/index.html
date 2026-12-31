@@ -15413,20 +15413,52 @@ function providerPhoto(value,google){
 function vkPhotoCandidates(user){
  return [...new Set([user?.photo_200,user?.photo_100,user?.photo_50,user?.photo_max_orig,user?.photo_max].map(x=>providerPhoto(x,false)).filter(Boolean))];
 }
+function vkPhotoAvailability(user){
+ const values=[user?.photo_200,user?.photo_100,user?.photo_50,user?.photo_max_orig,user?.photo_max].filter(value=>typeof value==='string'&&value.trim());
+ return {received:values.length,accepted:vkPhotoCandidates(user).length};
+}
+function mergeVKPhotos(current,fresh){
+ if(!current||vkViewer!==current||fresh.id!==current.id)return false;
+ current.photo_status=fresh.photo_status;
+ const merged=[...new Set([...fresh.photo_candidates,...(current.photo_candidates||[]),current.photo_100].filter(Boolean))];
+ const changed=merged[0]!==current.photo_100||merged.length!==(current.photo_candidates||[]).length;
+ current.photo_candidates=merged;current.photo_100=merged[0]||'';
+ if(changed)updateViewer();
+ return !!current.photo_100;
+}
 let vkAvatarRefresh=null;
 function refreshVKAvatar(){
  const current=vkViewer;
  if(!current||vkAvatarRefresh===current||!trustedVKFrame())return;
  vkAvatarRefresh=current;
  // One fresh official response per sign-in, no access tokens or user data logs.
- Promise.resolve(bridgeRequest('VKWebAppGetUserInfo')).then(raw=>{
+ Promise.resolve().then(()=>bridgeRequest('VKWebAppGetUserInfo')).then(raw=>{
   if(vkViewer!==current)return;
-  const fresh=readVKViewer(raw);if(fresh.id!==current.id)return;
-  const old=new Set(current.photo_candidates||[current.photo_100]);
-  const next=fresh.photo_candidates.filter(url=>!old.has(url));
-  if(!next.length)return;current.photo_candidates=[...next,...old].filter(Boolean);current.photo_100=next[0];
-  updateViewer();
+  mergeVKPhotos(current,readVKViewer(raw));
  }).catch(()=>{});
+}
+// Only an explicit click may request the minimal VK API token. It is never
+// persisted, logged, or passed to our server; the official bridge uses it
+// for the signed-in user's own photo fields only.
+async function requestVKPhoto(){
+ const current=vkViewer;
+ if(!current||!trustedVKFrame())throw Error('Открой профиль внутри ВК.');
+ const fresh=readVKViewer(await bridgeRequest('VKWebAppGetUserInfo'));
+ if(vkViewer!==current||fresh.id!==current.id)throw Error('Профиль изменился.');
+ if(mergeVKPhotos(current,fresh))return true;
+ const auth=await bridgeRequest('VKWebAppGetAuthToken',{app_id:54996619,scope:''});
+ if(vkViewer!==current)throw Error('Профиль изменился.');
+ if(typeof auth?.access_token!=='string'||!auth.access_token)throw Error('ВК не предоставил доступ к фото.');
+ const result=await bridgeRequest('VKWebAppCallAPIMethod',{method:'users.get',params:{user_ids:current.id,fields:'photo_50,photo_100,photo_200,photo_max_orig,photo_max',v:'5.199',access_token:auth.access_token}});
+ const data=Array.isArray(result?.response)?result.response[0]:null;
+ if(vkViewer!==current||String(data?.id)!==current.id)throw Error('ВК не подтвердил профиль.');
+ return mergeVKPhotos(current,readVKViewer(data));
+}
+function vkPhotoStatus(){
+ const status=vkViewer?.photo_status;
+ if(vkViewer?.photo_100)return 'Фото ВК получено.';
+ if(status?.received)return 'ВК передал фото, но адрес не прошёл проверку.';
+ return 'ВК пока не передал фото.';
 }
 function viewerName(value){
  return String(value||'').replace(/[<>\u0000-\u001f]/g,'').trim().slice(0,32);
@@ -15444,7 +15476,7 @@ function readVKViewer(user){
  const id=String(user?.id||''),first_name=viewerName(user?.first_name);
  if(!trustedVKFrame()||!first_name||!/^[1-9]\d{0,15}$/.test(id)||params.has('vk_user_id')&&id!==params.get('vk_user_id'))throw Error('Подтверди вход в приложении ВК.');
  const photo_candidates=vkPhotoCandidates(user);
- return {id,first_name,photo_100:photo_candidates[0]||'',photo_candidates};
+ return {id,first_name,photo_100:photo_candidates[0]||'',photo_candidates,photo_status:vkPhotoAvailability(user)};
 }
 function switchStorage(scope){
  stopVideo();
@@ -15471,6 +15503,7 @@ function activateViewer(provider,user){
  else if(provider==='vk-web')vkWebViewer=user;
  else throw Error('Неизвестный способ входа.');
  switchStorage(key+'_'+(provider==='vk'?user.id:provider==='vk-web'?'vk_web_'+user.id:'google_'+user.id));
+ if(provider==='vk'&&!user.photo_100)refreshVKAvatar();
 }
 function paintMember(){
  const btn=$('#member');if(!btn)return;
@@ -15630,6 +15663,7 @@ function viewerSettings(part=0,preferred=null){
  <section>
  <div class="miniBanner">${personalCoverView(me)}${framedAvatar(avatarChoiceImg(face,images.find(([,i])=>i===face)[0],'facePreview'))}</div>
  <fieldset class="faces"><legend>Аватар</legend>${images.map(([url,i])=>`<label><input type="radio" name="face" value="${i}" ${face===i?'checked':''} aria-label="${portraitLabel(i)}">${avatarChoiceImg(i,url)}</label>`).join('')}</fieldset>
+ ${vkViewer&&!vkViewer.photo_100?`<button type="button" class="secondary" id="vkPhotoRetry">Загрузить фото из ВК</button><small id="vkPhotoStatus" role="status">${esc(vkPhotoStatus())}</small>`:''}
  <label class="editText">Имя или ник<input required autocomplete="nickname" name="nick" placeholder="Например, Сора" maxlength="32" value="${esc(signedIn()?profileName():'')}"></label>
  ${connection()||account?'<button type="button" class="secondary authSettingsLink" data-member="connections">Связанные аккаунты · Google и ВК</button>':''}
  <label class="editText">О себе<textarea rows="2" name="bio" maxlength="120" placeholder="Что тебе нравится смотреть?">${esc(me.bio||'')}</textarea></label>
@@ -15647,6 +15681,20 @@ function viewerSettings(part=0,preferred=null){
  <div class="saveBar"><button type="button" class="link" data-close>Отмена</button><button class="primary">Сохранить</button></div>
  </form>`);
  const form=$('#memberForm'),tabs=form.querySelectorAll('[data-part]');
+ const retry=form.querySelector('#vkPhotoRetry');
+ if(retry)retry.onclick=async()=>{
+  const status=form.querySelector('#vkPhotoStatus'),current=vkViewer;retry.disabled=true;status.textContent='Запрашиваем фотографию…';
+  try{
+   const ok=await requestVKPhoto();if(!form.isConnected||vkViewer!==current)return;
+   if(!ok){status.textContent=vkPhotoStatus();return}
+   if(!images.some(([,id])=>id===-1)){
+    images.unshift([current.photo_100,-1]);
+    form.querySelector('fieldset.faces').querySelector('label').insertAdjacentHTML('beforebegin',`<label><input type="radio" name="face" value="-1" aria-label="Фото ВКонтакте">${avatarChoiceImg(-1,current.photo_100)}</label>`);
+   }
+   status.textContent='Фото ВК получено. Выбери его и сохрани профиль.';retry.hidden=true;
+  }catch{if(form.isConnected)status.textContent=vkPhotoStatus()+' Повторить можно позже.'}
+  finally{if(form.isConnected)retry.disabled=false}
+ };
  const select=i=>{
   tabs.forEach((b,k)=>b.setAttribute('aria-pressed',String(i===k)));
   Array.from($('.memberParts').children).forEach((el,k)=>el.hidden=i!==k);
