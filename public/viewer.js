@@ -12,6 +12,26 @@ function providerPhoto(value,google){
   return domain.test(url.hostname)?url.href:'';
  }catch{return ''}
 }
+// Keep all sizes returned by the official Bridge. A missing/invalid 200px
+// image must not suppress the usable 100px avatar.
+function vkPhotoCandidates(user){
+ return [...new Set([user?.photo_200,user?.photo_100,user?.photo_50,user?.photo_max_orig,user?.photo_max].map(x=>providerPhoto(x,false)).filter(Boolean))];
+}
+let vkAvatarRefresh=null;
+function refreshVKAvatar(){
+ const current=vkViewer;
+ if(!current||vkAvatarRefresh===current||!trustedVKFrame())return;
+ vkAvatarRefresh=current;
+ // One fresh official response per sign-in, no access tokens or user data logs.
+ Promise.resolve(bridgeRequest('VKWebAppGetUserInfo')).then(raw=>{
+  if(vkViewer!==current)return;
+  const fresh=readVKViewer(raw);if(fresh.id!==current.id)return;
+  const old=new Set(current.photo_candidates||[current.photo_100]);
+  const next=fresh.photo_candidates.filter(url=>!old.has(url));
+  if(!next.length)return;current.photo_candidates=[...next,...old].filter(Boolean);current.photo_100=next[0];
+  updateViewer();
+ }).catch(()=>{});
+}
 function viewerName(value){
  return String(value||'').replace(/[<>\u0000-\u001f]/g,'').trim().slice(0,32);
 }
@@ -27,7 +47,8 @@ function trustedVKFrame(){
 function readVKViewer(user){
  const id=String(user?.id||''),first_name=viewerName(user?.first_name);
  if(!trustedVKFrame()||!first_name||!/^[1-9]\d{0,15}$/.test(id)||params.has('vk_user_id')&&id!==params.get('vk_user_id'))throw Error('Подтверди вход в приложении ВК.');
- return {id,first_name,photo_100:providerPhoto(user.photo_200||user.photo_100,false)};
+ const photo_candidates=vkPhotoCandidates(user);
+ return {id,first_name,photo_100:photo_candidates[0]||'',photo_candidates};
 }
 function switchStorage(scope){
  stopVideo();
@@ -60,7 +81,7 @@ function paintMember(){
  btn.disabled=loginBusy;
  btn.classList.toggle('hasMember',signedIn());
  btn.title=signedIn()?profileName()+' · Мой профиль':'Войти в Wiki Dorama';
- btn.innerHTML=signedIn()?`${framedAvatar(`<img referrerpolicy="no-referrer" alt="" src="${esc(photoUrl())}">`)}<span>${esc(profileName())}</span>`:icon('user')+(loginBusy?'Входим…':'Войти');
+ btn.innerHTML=signedIn()?`${framedAvatar(profileAvatarImg())}<span>${esc(profileName())}</span>`:icon('user')+(loginBusy?'Входим…':'Войти');
 }
 function jwtBytes(chunk){
  if(!/^[A-Za-z0-9_-]+$/.test(chunk))throw Error('Неверный формат ответа Google.');
@@ -181,7 +202,7 @@ function profileHeader(){
  const cover=me.cover==null&&festival()?{...me,cover:3}:me;
  return `<div class="identityHero ${active?'identified':''}">
  ${personalCoverView(cover)}<div class="personLine">
- ${framedAvatar(active?`<img class="avatar" referrerpolicy="no-referrer" alt="" src="${esc(photoUrl())}">`:fox())}
+ ${framedAvatar(active?profileAvatarImg('avatar'):fox())}
  <div><small class="profileType">${esc(badge)}</small><h2>${esc(title)}</h2>${bio?'<p>'+esc(bio)+'</p>':''}</div></div>
  <div class="welcomeActions">
  ${loginBusy?'<span>Проверяем вход…</span>':!active?providerButtons():''}
@@ -211,8 +232,8 @@ function viewerSettings(part=0,preferred=null){
  <div class="sectionTabs">${['Профиль','Интересы','Просмотр'].map((t,i)=>`<button type="button" aria-pressed="${i===0}" data-part="${i}">${t}</button>`).join('')}</div>
  <div class="memberParts">
  <section>
- <div class="miniBanner">${personalCoverView(me)}${framedAvatar(`<img referrerpolicy="no-referrer" alt="" id="facePreview" src="${esc(images.find(([,i])=>i===face)[0])}">`)}</div>
- <fieldset class="faces"><legend>Аватар</legend>${images.map(([url,i])=>`<label><input type="radio" name="face" value="${i}" ${face===i?'checked':''} aria-label="${portraitLabel(i)}"><img alt="" referrerpolicy="no-referrer" src="${esc(url)}"></label>`).join('')}</fieldset>
+ <div class="miniBanner">${personalCoverView(me)}${framedAvatar(avatarChoiceImg(face,images.find(([,i])=>i===face)[0],'facePreview'))}</div>
+ <fieldset class="faces"><legend>Аватар</legend>${images.map(([url,i])=>`<label><input type="radio" name="face" value="${i}" ${face===i?'checked':''} aria-label="${portraitLabel(i)}">${avatarChoiceImg(i,url)}</label>`).join('')}</fieldset>
  <label class="editText">Имя или ник<input required autocomplete="nickname" name="nick" placeholder="Например, Сора" maxlength="32" value="${esc(signedIn()?profileName():'')}"></label>
  ${connection()||account?'<button type="button" class="secondary authSettingsLink" data-member="connections">Связанные аккаунты · Google и ВК</button>':''}
  <label class="editText">О себе<textarea rows="2" name="bio" maxlength="120" placeholder="Что тебе нравится смотреть?">${esc(me.bio||'')}</textarea></label>
@@ -239,7 +260,7 @@ function viewerSettings(part=0,preferred=null){
  select([0,1,2].includes(part)?part:0);
  form.onchange=e=>{
   const field=e.target;
-  if(field.name==='face'){const image=$('#facePreview');image.src=field.nextElementSibling.src;image.parentElement.querySelector('.avatarMotion')?.remove();image.insertAdjacentHTML('afterend',avatarMotionMarkup(Number(field.value)))}
+  if(field.name==='face'){const image=$('#facePreview'),idx=Number(field.value),url=images.find(([,i])=>i===idx)?.[0];if(!url)return;image.parentElement.querySelector('.avatarMotion')?.remove();image.outerHTML=avatarChoiceImg(idx,url,'facePreview');$('#facePreview').insertAdjacentHTML('afterend',avatarMotionMarkup(idx))}
   if(field.name==='cover')$('.miniBanner .myCover').style.backgroundImage='url("'+field.nextElementSibling.src+'")';
  };
  form.onsubmit=e=>{

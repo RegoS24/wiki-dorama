@@ -37,6 +37,7 @@ const app=runInNewContext([js('provider-config'),js('frames'),js('profile'),js('
  function loadCatalog(){}function drawList(){}function writeVKLiked(){}function startProfile(){me={history:{},...local('_cinema',{})}}
  function saveMe(){persist('_cinema',me)}
  ;({checkGoogleToken,readVKViewer,activateViewer,logoutProfile,profileName,guestLibrary,copyGuestLibrary,
+   profileAvatarSources,nextProfileAvatar,
    state:()=>({name:profileName(),likes:[...saved].join(),scope:localKey,history:Object.keys(me.history).join()}),
    setNick(name){devicePerson={name,portrait:1};persist('_person',devicePerson)}})`].join('\n'),ctx);
 const check=t=>app.checkGoogleToken(t,nonce,client);
@@ -51,9 +52,21 @@ await assert.rejects(check('bad response'));
 assert.equal((await check(await fixture({picture:'https://example.com/avatar'}))).photo_100,'');
 const info={id:931,first_name:'Аня',photo_100:'https://sun.userapi.com/test'};
 const vk=app.readVKViewer(info);
-assert.equal(vk.photo_100,info.photo_100);assert.throws(()=>app.readVKViewer({...info,id:932}));
+assert.equal(vk.photo_100,info.photo_100);
+const bigger='https://sun9-12.userapi.com/test200',smaller='https://sun9-12.userapi.com/test50';
+const fallback=app.readVKViewer({...info,photo_200:'https://invalid.example/photo',photo_50:smaller});
+assert.equal(fallback.photo_100,info.photo_100);assert.deepEqual([...fallback.photo_candidates],[info.photo_100,smaller]);
+const both=app.readVKViewer({...info,photo_200:bigger,photo_50:smaller});assert.deepEqual([...both.photo_candidates],[bigger,info.photo_100,smaller]);
+assert.throws(()=>app.readVKViewer({...info,id:932}));
 ctx.document.referrer='https://example.com/';assert.throws(()=>app.readVKViewer(info));
-app.activateViewer('vk',vk);assert.equal(app.state().scope,'likes_931');assert.equal(app.state().likes,'5');
+app.activateViewer('vk',both);assert.equal(app.state().scope,'likes_931');
+assert.deepEqual([...app.profileAvatarSources()],[bigger,info.photo_100,smaller,'assets/season-0.webp']);
+const img={tagName:'IMG',dataset:{wikiAvatar:JSON.stringify([...app.profileAvatarSources()]),avatarIndex:'0'},src:bigger};
+assert(app.nextProfileAvatar(img));assert.equal(img.src,info.photo_100);
+assert(app.nextProfileAvatar(img));assert.equal(img.src,smaller);
+assert(app.nextProfileAvatar(img));assert.equal(img.src,'assets/season-0.webp');
+assert.equal(app.nextProfileAvatar(img),false);
+assert.equal(app.state().likes,'5');
 assert.throws(()=>app.activateViewer('google',google));app.setNick('Вика');
 app.logoutProfile();assert.equal(app.state().likes,'88');assert.equal(app.profileName(),'Гость');
 app.activateViewer('google',google);assert.equal(app.state().likes,'');assert.equal(app.state().history,'');

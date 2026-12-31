@@ -57,8 +57,8 @@ function framedAvatar(content,id=wornFrame()){
  return `<i class="framedAvatar" data-ring="${ring}"${premium?' data-premium':''}>${content}${avatarMotionForContent(content)}${glints}</i>`;
 }
 function framePreview(id){
- const src=signedIn()?photoUrl():portraits[foxIndex()];
- return framedAvatar(`<img alt="" referrerpolicy="no-referrer" src="${esc(src)}">`,id);
+ const src=portraits[foxIndex()];
+ return framedAvatar(signedIn()?profileAvatarImg():`<img alt="" referrerpolicy="no-referrer" src="${esc(src)}">`,id);
 }
 function frameStatus(id,compact=false){
  const f=avatarFrames[id];
