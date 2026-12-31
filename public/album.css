@@ -135,9 +135,15 @@
 @media(max-width:620px){.albumTile .albumCaptionRank .albumRankEmblem{width:1.25em;height:1.15em}.albumTile.rarity-4.is-owned .albumFrame{filter:drop-shadow(0 0 4px #ffdfa177)}}
 @media(prefers-reduced-motion:reduce){.albumTile.rarity-3.is-owned .albumFrame,.albumTile.rarity-4.is-owned .albumFrame{animation:none!important}.albumShimmer::before{animation:none;opacity:0}.albumTile.rarity-4.is-owned .albumImage:after{animation:none!important;opacity:0}}
 
-/* Retain a perfectly centered lock while leaving longer two-line captions clear. */
-.albumTile.is-locked .albumLock{width:clamp(23px,19%,50px)}
-@media(max-width:620px){.albumTile.is-locked .albumLock{width:clamp(23px,19%,40px)}}
+/* Center the lock within the open artwork area, above the rarity, title and metadata. */
+.albumTile.is-locked .albumLock{top:30%;width:clamp(23px,19%,50px)}
+@media(max-width:620px){.albumTile.is-locked .albumLock{top:33%;width:clamp(23px,19%,40px)}}
+/* Keep the short loading/failure label above the lock instead of layering both. */
+.albumTile.is-locked:not(.albumPhotoReady) .albumPhotoStatus{inset:7% 11% auto;height:auto;gap:0;justify-content:start}
+.albumTile.is-locked:not(.albumPhotoReady) .albumPhotoStatus i{display:none}
+.albumTile.is-locked:not(.albumPhotoReady) .albumPhotoStatus b{line-height:1.12;font-size:.62rem}
+.albumTile.is-locked.albumPhotoFailed .albumPhotoStatus b{font-size:0}
+.albumTile.is-locked.albumPhotoFailed .albumPhotoStatus b::after{font-size:.62rem}
 
 /* Material-bound alpha motion, identical visibility gating to premium avatar
    frames. Animated reflections follow the dragon, feathers and real jewels. */
