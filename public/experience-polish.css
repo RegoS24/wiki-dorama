@@ -97,7 +97,9 @@ html[data-theme] .hero .primary,html[data-theme] #member,html[data-theme] .movie
  html[data-theme][data-vk-shell] #up{bottom:calc(87px + var(--vkShellBottom));right:var(--vkShellRight)}
  html[data-theme][data-vk-shell] #toast{bottom:calc(84px + var(--vkShellBottom))}
  html[data-theme][data-vk-shell] body:is([data-fox=left],[data-fox=right]) header .fox{bottom:calc(80px + var(--vkShellBottom))}
- html[data-theme][data-vk-shell] dialog{max-height:calc(100dvh - max(52px,var(--vkShellTop)) - var(--vkShellBottom) - 16px);margin-top:max(52px,var(--vkShellTop));margin-bottom:var(--vkShellBottom)}
+ /* ID specificity is intentional: the quiz's own #modal max-height would otherwise
+    leave its bottom outside the webview after adding the native top/bottom margins. */
+ html[data-theme][data-vk-shell] body>#modal{max-height:calc(100dvh - max(52px,var(--vkShellTop)) - var(--vkShellBottom) - 16px);margin-top:max(52px,var(--vkShellTop));margin-bottom:var(--vkShellBottom)}
  html[data-theme][data-vk-shell] #screen.isMini iframe{bottom:calc(15px + var(--vkShellBottom))}
  html[data-theme][data-vk-shell] #screen.isMini #miniPlayer{bottom:calc(min(calc(43.875vw + 20px),234px) + var(--vkShellBottom))}
 }

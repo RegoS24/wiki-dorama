@@ -86,9 +86,22 @@ async function guideBackup(path,source){
  return source();
 }
 
-// Check the active worker, not a leftover cache from an earlier version.
+// The single-HTML production bundle uses the release marker added by
+// vk-static.mjs (also on the public VPS). It intentionally ships no Pages
+// worker or its versioned script/style manifest. Do not fetch a missing
+// worker or claim an offline navigation cache on this edition.
+function packagedProductionShell(){return !!document.querySelector('meta[name="wiki-dorama-release"]')}
 let offlineRegistrationError='';
+function registerCatalogueWorker(){
+ if(!staticCatalog||localEdition||packagedProductionShell()||!('serviceWorker'in navigator)||!(location.hostname==='regos24.github.io'||location.origin===service))return;
+ return navigator.serviceWorker.register(new URL('../poster-worker.js',document.baseURI),{updateViaCache:'none'}).catch(error=>{
+  offlineRegistrationError=error.name;
+  console.warn('Wiki Dorama: offline registration failed',error.name);
+ });
+}
+// Check the active worker, not a leftover cache from an earlier version.
 async function offlineStatus(){
+ if(packagedProductionShell())return 'автономное открытие не предусмотрено в этой версии';
  if(!('serviceWorker'in navigator))return 'не поддерживается в этом браузере';
  try{
   const registration=await navigator.serviceWorker.getRegistration(new URL('../',document.baseURI).href);

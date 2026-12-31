@@ -38,5 +38,26 @@ assert.match(mobile,/\.trackBell\{grid-column:2;grid-row:2;width:var\(--vkHeader
 assert.match(mobile,/#member\{grid-column:5;grid-row:2;font-size:0/);
 assert.match(mobile,/#member>svg\{display:block;width:21px;height:21px/);
 assert.match(mobile,/nav\{position:fixed;left:0;right:0;bottom:0;padding:7px var\(--vkNavRight\) calc\(7px \+ var\(--vkShellBottom\)\) var\(--vkNavLeft\)/);
+// The VK dialog needs an ID-specific bound: on a 740px webview with 24px
+// bottom inset the ordinary quiz max-height is 716px, plus >=52px margin;
+// the old lower-specificity dialog rule lost to #modal:has(.dmShell).
+assert.match(mobile,/html\[data-theme\]\[data-vk-shell\] body>#modal\{max-height:calc\(100dvh - max\(52px,var\(--vkShellTop\)\) - var\(--vkShellBottom\) - 16px\);margin-top:max\(52px,var\(--vkShellTop\)\);margin-bottom:var\(--vkShellBottom\)/);
+const quizCSS=readFileSync('public/dorameter.css','utf8');
+assert.match(quizCSS,/#modal:has\(\.dmShell\)\{[^}]*max-height:calc\(100dvh - 24px\)/);
+for(const [h,t,b] of [[740,0,24],[667,24,0],[915,70,34]]){
+ const safeTop=Math.max(52,t),height=h-safeTop-b-16;
+ assert.ok(height+safeTop+b<=h,'quiz footer must stay inside the safe viewport');
+}
+const viewer=readFileSync('public/viewer.js','utf8');
+const memberFn=viewer.slice(viewer.indexOf('function paintMember()'),viewer.indexOf('function jwtBytes('));
+const memberAttributes={},memberButton={classList:{toggle(){}},setAttribute:(name,value)=>memberAttributes[name]=value};
+const memberContext={$:()=>memberButton,icon:()=>'<svg aria-hidden="true"></svg>',esc:String,framedAvatar:s=>s,profileAvatarImg:()=>'<img alt="А">',profileName:()=>'Аня',signedIn:()=>memberContext.logged,logged:false,loginBusy:false};
+runInNewContext(memberFn+'\npaintMember();',memberContext);
+assert.equal(memberAttributes['aria-label'],'Войти в Wiki Dorama');
+memberContext.logged=true;runInNewContext('paintMember()',memberContext);
+assert.equal(memberAttributes['aria-label'],'Аня · Мой профиль');
+memberContext.logged=false;memberContext.loginBusy=true;runInNewContext('paintMember()',memberContext);
+assert.equal(memberAttributes['aria-label'],'Вход выполняется');
+assert.equal(memberButton.disabled,true);
 assert.match(readFileSync('public/app.js','utf8'),/if\(vk\)document\.documentElement\.dataset\.vkShell='1'/);
 console.log('OK: pre-paint dark/light/auto, system mismatch, VK appearance, existing Google session, persisted mode after theme switch');

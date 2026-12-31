@@ -111,10 +111,14 @@ function activateViewer(provider,user){
 }
 function paintMember(){
  const btn=$('#member');if(!btn)return;
+ const logged=signedIn();
  btn.disabled=loginBusy;
- btn.classList.toggle('hasMember',signedIn());
- btn.title=signedIn()?profileName()+' · Мой профиль':'Войти в Wiki Dorama';
- btn.innerHTML=signedIn()?`${framedAvatar(profileAvatarImg())}<span>${esc(profileName())}</span>`:icon('user')+(loginBusy?'Входим…':'Войти');
+ btn.classList.toggle('hasMember',logged);
+ btn.title=logged?profileName()+' · Мой профиль':loginBusy?'Вход выполняется':'Войти в Wiki Dorama';
+ // The compact VK button hides its visible user name. Don't let an avatar's
+ // one-letter alt text become the only accessible name of the profile action.
+ btn.setAttribute('aria-label',btn.title);
+ btn.innerHTML=logged?`${framedAvatar(profileAvatarImg())}<span>${esc(profileName())}</span>`:icon('user')+(loginBusy?'Входим…':'Войти');
 }
 function jwtBytes(chunk){
  if(!/^[A-Za-z0-9_-]+$/.test(chunk))throw Error('Неверный формат ответа Google.');

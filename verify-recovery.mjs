@@ -97,3 +97,38 @@ attempts=0;ctx.navigator.onLine=false;await assert.rejects(request('load','{}'))
 let release;const busyCtx={...ctx,navigator:{onLine:true},fetch:async()=>new Promise(r=>release=r)};const busy=runInNewContext(code+'\n;({catalogNetworkBusy,sharedArtworkPending,serviceRequest})',busyCtx);assert.equal(busy.catalogNetworkBusy(),false);
 const pending=busy.serviceRequest('load','{}');assert.equal(busy.catalogNetworkBusy(),true);assert.equal(busy.sharedArtworkPending({src:service+'/media/poster/1'}),true);assert.equal(busy.sharedArtworkPending({src:'https://example.test/cover.webp'}),false);release(Response.json({}));await pending;assert.equal(busy.catalogNetworkBusy(),false);
 console.log('OK: retry reads once, no retry for writes, rejection, rate limiting or offline');
+
+// Regression: the real portable production shell has the release marker but
+// no matching worker. Pages and its static mirror must still register theirs.
+const appCode=fs.readFileSync('public/app.js','utf8');
+assert.match(appCode,/registerCatalogueWorker\(\);/);
+assert.doesNotMatch(html,/<meta name="wiki-dorama-release"/);
+assert.match(fs.readFileSync('ru/index.html','utf8'),/<meta name="local-edition" content="1">/);
+for(const [origin,base,packaged,localEdition,staticCatalog,expected] of [
+ ['https://wikidorama.online','https://wikidorama.online/public/',true,false,true,0],
+ ['https://prod-app54996619-example.pages.vk-apps.com','https://prod-app54996619-example.pages.vk-apps.com/public/',true,false,true,0],
+ ['https://regos24.github.io',primary+'public/',false,false,true,1],
+ [service,mirror+'public/',false,false,true,1],
+ ['https://regos24.github.io',primary+'public/',false,true,true,0],
+ [service,mirror+'public/',false,false,false,0]
+]){
+ const registration=[],diagnosticCalls=[],warnings=[];
+ const currentService=origin==='https://wikidorama.online'||packaged?'https://wikidorama.online':service;
+ const fixture={URL,staticCatalog,localEdition,service:currentService,location:{origin,hostname:new URL(origin).hostname},document:{baseURI:base,querySelector:s=>s==='meta[name="wiki-dorama-release"]'&&packaged?{}:null},
+  navigator:{serviceWorker:{register:async(u,opts)=>registration.push([u.href,opts.updateViaCache]),getRegistration:async scope=>{diagnosticCalls.push(scope);return null}}},console:{warn:(...args)=>warnings.push(args)}};
+ const sw=runInNewContext(code+'\n;({registerCatalogueWorker,offlineStatus})',fixture);
+ await sw.registerCatalogueWorker();
+ assert.equal(registration.length,expected);
+ if(expected)assert.deepEqual(registration[0],[new URL('../poster-worker.js',base).href,'none']);
+ if(packaged){
+  assert.match(await sw.offlineStatus(),/автономное открытие не предусмотрено/);
+  assert.equal(diagnosticCalls.length,0);assert.equal(warnings.length,0);
+ }else if(expected){
+  assert.equal(await sw.offlineStatus(),'копия пока не сохранена');
+  assert.equal(diagnosticCalls[0],new URL('../',base).href);
+  fixture.navigator.serviceWorker.register=async()=>{throw new TypeError('test registration failure')};
+  await sw.registerCatalogueWorker();
+  assert.equal(warnings.length,1);assert.equal(await sw.offlineStatus(),'браузер не смог включить автономный режим');
+ }
+}
+console.log('OK: marked portable production skips missing worker and reports no offline navigation; Pages/mirror still register and diagnose installation errors.');

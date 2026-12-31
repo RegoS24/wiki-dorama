@@ -195,12 +195,7 @@ const goUp=$('#up');
 window.addEventListener('scroll',()=>goUp.hidden=window.scrollY<650,{passive:true});
 goUp.onclick=()=>window.scrollTo(0,0);
 
-if(staticCatalog&&!localEdition&&'serviceWorker'in navigator&&(location.hostname==='regos24.github.io'||location.origin===service)){
- navigator.serviceWorker.register(new URL('../poster-worker.js',document.baseURI),{updateViaCache:'none'}).catch(error=>{
-  offlineRegistrationError=error.name;
-  console.warn('Wiki Dorama: offline registration failed',error.name);
- });
-}
+registerCatalogueWorker();
 'use strict';
 // Keep the native select as the form's source of truth. Render an accessible,
 // theme-aware menu instead of delegating the picker to Android/other OS UI.
