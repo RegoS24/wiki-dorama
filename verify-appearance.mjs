@@ -25,6 +25,16 @@ const insets={},apply=runInNewContext(insetFn+'\napplyVKInsets',{document:{docum
 apply({top:24,bottom:12,left:0,right:16});assert.deepEqual(insets,{'--vkTop':'24px','--vkBottom':'12px','--vkLeft':'0px','--vkRight':'16px'});
 apply({top:null,bottom:-2,left:'100px',right:999});assert.deepEqual(insets,{'--vkTop':'24px','--vkBottom':'12px','--vkLeft':'0px','--vkRight':'16px'});
 const mobile=readFileSync('public/experience-polish.css','utf8');
-assert.match(mobile,/--vkShellBottom:max\(52px/);assert.match(mobile,/grid-template-rows:48px 45px/);assert.match(mobile,/\.brand\{grid-column:1\/-1;grid-row:1/);assert.match(mobile,/#member\{grid-column:5;grid-row:2/);assert.match(mobile,/nav\{position:fixed;left:0;right:0;bottom:0;padding:7px var\(--vkShellRight\) calc\(7px \+ var\(--vkShellBottom\)\)/);
+assert.match(mobile,/--vkShellBottom:max\(env\(safe-area-inset-bottom,0px\),var\(--vkBottom,0px\)\)/);
+assert.doesNotMatch(mobile,/--vkShellBottom:max\(\d+px/);
+assert.match(mobile,/--vkNavRight:max\(56px,calc\(var\(--vkShellRight\) \+ 44px\)\)/);
+assert.match(mobile,/--vkHeaderCircle:44px/);
+assert.match(mobile,/grid-template-rows:48px 45px/);assert.match(mobile,/\.brand\{grid-column:1\/-1;grid-row:1/);
+assert.match(mobile,/\.brand\{[^}]*max-width:calc\(100% - 108px\)/);
+assert.match(mobile,/:is\(\.search,\.trackBell,\.themeBtn,#member\),\s*html\[data-theme\]\[data-vk-shell\] body:not\(\[data-fox=left\],\[data-fox=right\]\)>header \.fox\{\s*width:var\(--vkHeaderCircle\);height:var\(--vkHeaderCircle\);[^}]*aspect-ratio:1;border-radius:50%/);
+assert.match(mobile,/\.trackBell\{grid-column:2;grid-row:2;width:var\(--vkHeaderCircle\)!important/);
+assert.match(mobile,/#member\{grid-column:5;grid-row:2;font-size:0/);
+assert.match(mobile,/#member>svg\{display:block;width:21px;height:21px/);
+assert.match(mobile,/nav\{position:fixed;left:0;right:0;bottom:0;padding:7px var\(--vkNavRight\) calc\(7px \+ var\(--vkShellBottom\)\)/);
 assert.match(readFileSync('public/app.js','utf8'),/if\(vk\)document\.documentElement\.dataset\.vkShell='1'/);
 console.log('OK: pre-paint dark/light/auto, system mismatch, VK appearance, existing Google session, persisted mode after theme switch');
