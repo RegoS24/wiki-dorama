@@ -37,7 +37,7 @@ assert.ok(x.dorometerResultsMarkup([],0,15).includes('Каталог пока н
 assert.equal(x.rankDorometer(data,q,Array(15).fill(-1)).length,3);
 const files=fs.readdirSync('public/assets').filter(x=>/^dm-.*\.webp$/.test(x));
 assert.equal(files.length,45);
-assert.notEqual(x.dmPhotoPath('novel',1),'assets/dm-novel-2.webp');assert.notEqual(x.dmPhotoPath('watch',1),'assets/dm-watch-2.webp');
+assert.match(x.dmPhotoPath('novel',1),/^assets\/dm-novel-2\.webp\?v=[a-f0-9]{12}$/);assert.match(x.dmPhotoPath('watch',1),/^assets\/dm-watch-2\.webp\?v=[a-f0-9]{12}$/);
 assert.match(fs.readFileSync('public/editor.js','utf8'),/festival\(\)\?'assets\/winter\.webp':'assets\/feature-1\.webp','Дорама-метр'/);
 assert.doesNotMatch(fs.readFileSync('public/dorameter.js','utf8'),/ДОРАМОМЕТР 2\.0|Дорамометр 2\.0/);
 for(const file of files){const b=fs.readFileSync('public/assets/'+file);assert.equal(b.toString('ascii',8,12),'WEBP');assert.ok(b.includes(Buffer.from('ALPH'))||b.includes(Buffer.from('VP8L')),file+' transparency');}
