@@ -137,7 +137,7 @@ function continueWatching(list){
   const playable=episodes(d).length>0;
   const percent=d.count?Math.min(100,seen/d.count*100):0;
   const track=p.episode?episodeLabel({season:p.season||1,episode:p.episode}):'Отмечено «Смотрю»';
-  return `<button class="continueCard" data-resume-title="${d.id}"><img data-poster-id="${d.id}" loading="lazy" decoding="async" referrerpolicy="no-referrer" src="${esc(art(d))}" alt=""><span class="continueCopy"><b>${esc(d.title)}</b><small>${esc(track)}${p.time?' · '+clock(p.time):''}</small>${d.count?`<span class="continueTrack" role="progressbar" aria-label="Просмотрено серий" aria-valuenow="${Math.min(seen,d.count)}" aria-valuemin="0" aria-valuemax="${d.count}"><i style="width:${percent}%"></i></span><small>${seen} из ${d.count} серий</small>`:''}<span class="continueAction">${icon(playable?'play':'info')}${playable?'Продолжить':'К дораме'}</span></span></button>`;
+  return `<button class="continueCard" data-resume-title="${d.id}"><img data-poster-id="${d.id}" loading="lazy" decoding="async" referrerpolicy="no-referrer" src="${esc(art(d))}"${typeof cardThumbAttrs==='function'?cardThumbAttrs(art(d)): ''} alt=""><span class="continueCopy"><b>${esc(d.title)}</b><small>${esc(track)}${p.time?' · '+clock(p.time):''}</small>${d.count?`<span class="continueTrack" role="progressbar" aria-label="Просмотрено серий" aria-valuenow="${Math.min(seen,d.count)}" aria-valuemin="0" aria-valuemax="${d.count}"><i style="width:${percent}%"></i></span><small>${seen} из ${d.count} серий</small>`:''}<span class="continueAction">${icon(playable?'play':'info')}${playable?'Продолжить':'К дораме'}</span></span></button>`;
  }).join('')+'</div>';
 }
 function weeklyCalendar(pool){
@@ -397,7 +397,7 @@ function photoFor(n){return actorSources(n)[0]||'';}
 function actorChip(n){
  const pic=photoFor(n);
  const label=actorDisplayName(n);
- return `<button data-cast="${esc(n)}">${pic?'<img data-actor="'+esc(n)+'" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" src="'+esc(pic)+'">':'<i>'+esc(label[0])+'</i>'}${esc(label)}</button>`;
+ return `<button data-cast="${esc(n)}">${pic?'<img data-actor="'+esc(n)+'" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" src="'+esc(pic)+'"'+(typeof cardThumbAttrs==='function'?cardThumbAttrs(pic):'')+'>':'<i>'+esc(label[0])+'</i>'}${esc(label)}</button>`;
 }
 async function actorRating(n,root){
  if(!root)return;

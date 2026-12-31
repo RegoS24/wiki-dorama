@@ -174,7 +174,7 @@ function dorometerResultsMarkup(rows,answered,total){
  (rows.length?'<div class="dmPicks">'+rows.map((r,i)=>{
   const facts=[r.d.country,r.d.year,r.d.count?r.d.count+' сер.':'',r.d.genre].filter(Boolean).join(' · ');
   const reasons=r.matches.slice(0,3).map(x=>esc(x.label)).join(' · ');
-  return '<button class="dmPick" data-dm-open="'+i+'"><img src="'+esc(art(r.d))+'" data-poster-id="'+r.d.id+'" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span><small>ПОДБОРКА '+(i+1)+'</small><b>'+esc(r.d.title)+'</b><span>'+esc(facts)+'</span><em>'+(reasons||'Случайная рекомендация без точного совпадения')+'</em></span><span class="dmChevron">›</span></button>';
+  return '<button class="dmPick" data-dm-open="'+i+'"><img src="'+esc(art(r.d))+'"'+(typeof cardThumbAttrs==='function'?cardThumbAttrs(art(r.d)):'')+' data-poster-id="'+r.d.id+'" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span><small>ПОДБОРКА '+(i+1)+'</small><b>'+esc(r.d.title)+'</b><span>'+esc(facts)+'</span><em>'+(reasons||'Случайная рекомендация без точного совпадения')+'</em></span><span class="dmChevron">›</span></button>';
  }).join('')+'</div>':'<p class="hint">Каталог пока недоступен. Попробуй позже.</p>')+
  '<div class="dmFooter"><button class="secondary" data-quiz>✦ Новый набор вопросов</button><button class="link" data-close>Закрыть</button></div></section>';
 }

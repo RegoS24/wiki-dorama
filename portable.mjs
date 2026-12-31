@@ -20,7 +20,7 @@ function asData(path){
 function assets(){
  const files={};
  for(const name of readdirSync('public/assets',{recursive:true})){
-  if(/\.(webp|mp3|woff2)$/.test(name)&&!/^\d+\.webp$/.test(name))files[name]=asData('assets/'+name);
+  if(/\.(webp|mp3|woff2)$/.test(name)&&!/^\d+\.webp$/.test(name)&&!/^thumbs\//.test(name))files[name]=asData('assets/'+name);
  }
  if(!files['posters/191.webp']||!files['posters/1894.webp'])throw Error('Missing offline images');
  return inline('const offlineAssets='+JSON.stringify(files)+';\n'+String.raw`

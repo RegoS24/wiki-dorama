@@ -188,6 +188,8 @@ function retryPoster(img){
 }
 function retryPosters(){for(const img of document.querySelectorAll('img[data-poster-failed]'))retryPoster(img)}
 function imageFallback({target:el}){
+ // A failed thumbnail must retry the exact original before alternate sources.
+ if(el.dataset?.cardThumb==='1'){delete el.dataset.cardThumb;el.removeAttribute('srcset');return}
  if(el.classList?.contains('albumPhoto')&&typeof albumImageFailure==='function'){albumImageFailure(el);return}
  if(el.tagName!=='IMG'||el.src.startsWith('data:'))return;
  if(el.matches?.('#member img,.identityHero .avatar,.miniBanner img,.faces img')&&el.src.startsWith('https://')&&new URL(el.src).origin!==location.origin){el.src=portraits[0];return;}

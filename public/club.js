@@ -268,7 +268,7 @@ function calendarRows(pool=visible()){
 function calendarPoster(r){
  const d=r.id&&movie(r.id),g=calendarGuide[r.guide],src=d&&available(d)?art(d):'';
  // Keep authentic catalogue artwork and source-checked programme posters only.
- if(src&&!/(?:^|\/)icon\.svg(?:$|[?#])/i.test(src)&&!/^data:image\/svg\+xml/i.test(src))return '<img src="'+esc(src)+'" data-poster-id="'+d.id+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="">';
+ if(src&&!/(?:^|\/)icon\.svg(?:$|[?#])/i.test(src)&&!/^data:image\/svg\+xml/i.test(src))return '<img src="'+esc(src)+'"'+(typeof cardThumbAttrs==='function'?cardThumbAttrs(src):'')+' data-poster-id="'+d.id+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="">';
  if(g)return '<img src="'+esc(typeof offlineAssets!=='undefined'&&fileEdition?offlineAssets['calendar-'+r.guide+'.webp']:'assets/calendar-'+r.guide+'.webp')+'" loading="lazy" decoding="async" alt="">';
  return '<span class="calArtMissing">'+icon('sets')+'<small>Нет официальной обложки</small></span>';
 }
