@@ -90,6 +90,12 @@ function buildCollectionIndex(pool){
  return all;
 }
 const collections=buildCollectionIndex(dramas);
+// A new year or hidden collection must not leave the featured home row sparse.
+function homeCollectionPicks(source=collections,limit=3){
+ const preferred=['winter','freshyear','shortwatch','ongoing','magic','comedy'];
+ const index=new Map(source.filter(c=>c?.ids?.length).map(c=>[c.key,c]));
+ return [...new Set([...preferred,...index.keys()])].map(key=>index.get(key)).filter(Boolean).slice(0,limit);
+}
 const newTitles={key:'new100',title:'100 новых дорам',desc:'Последние 100 карточек, добавленных в каталог. Не только недавние премьеры: здесь и новые для нас классические сериалы.',color:'#456858',group:'recent',ids:latestCollectionIds(dramas)};
 function refreshRecentCollection(pool){newTitles.ids=latestCollectionIds(pool);newTitles.title=newTitles.ids.length+' новых дорам';}
 function collectionsOverview(){

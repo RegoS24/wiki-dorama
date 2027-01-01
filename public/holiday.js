@@ -6,7 +6,12 @@ const cards=[
  ['holiday-1','Миры','фэнтези','Магия и любовь за стенами дворца','К подборке','data-nav="magic"']
 ];
 const winterIds=[1,2,6,11,50,5,7,130,61,86,129,148];
-function winterPicks(){return winterIds.slice(0,5).map(i=>dramas[i-1])}
+function winterPicks(){
+ const byId=new Map(dramas.filter(d=>d&&!d.hidden).map(d=>[d.id,d]));
+ const winter=collections.find(c=>c.key==='winter');
+ const ordered=[...new Set([...winterIds,...(winter?.ids||[])])];
+ return ordered.map(id=>byId.get(id)).filter(Boolean).slice(0,6);
+}
 const motion=matchMedia('(prefers-reduced-motion: reduce)');
 let current=0,paused=motion.matches,snow=!motion.matches,autoTimer,clockTimer,heroWarmTimer;
 const earned=new Set();

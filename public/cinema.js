@@ -161,8 +161,8 @@ function homeRows(){
  weeklyCalendar(pool)+
  (latest.length?'<section>'+heading('Новые серии')+rail(latest.slice(0,12),d=>episodeLabel(fresh(d))+' · '+fresh(d).voice)+'</section>':'')+
  '<section>'+heading('Недавно добавили','<button class="link" data-nav="new100">Последние 100 ›</button>')+rail(pool.slice(-10).reverse())+'</section>'+
- '<section>'+heading('Подборки','<button class="link" data-nav="collections">Все подборки ›</button>')+shelves([collections.find(c=>c.key==='winter'),collections.find(c=>c.key==='freshyear'),collections.find(c=>c.key==='shortwatch')].filter(Boolean))+'</section>'+
- (festival()?'<section>'+winterHeading()+posters(winterPicks())+'</section>':'')+
+ '<section class="homeCollections">'+heading('Подборки','<button class="link" data-nav="collections">Все подборки ›</button>')+shelves(homeCollectionPicks())+'</section>'+
+ (festival()?'<section class="homeWinter">'+winterHeading()+posters(winterPicks())+'</section>':'')+
  '<section class="homeClub">'+heading('Дорамный клуб')+activities()+clubStrip()+'</section></div>';
 }
 let playing,apiLoader;

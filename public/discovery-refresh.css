@@ -356,3 +356,9 @@ html[data-theme] .cinemaDetail #screen .playerMeta{margin:8px 0 2px}
 @media(max-width:600px){html[data-theme] .cinemaDetail .cinemaCompact{gap:6px;align-items:stretch}
 html[data-theme] .cinemaDetail .cinemaCompact .wikiSelect{min-width:0;flex:1 1 43%}html[data-theme] .cinemaDetail .cinemaCompact #watch{flex:1 1 100%;min-height:44px}
 html[data-theme] .cinemaDetail .cinemaPending{min-height:205px;border-radius:11px}html[data-theme] .cinemaDetail .cinemaPendingToolbar{padding:9px 9px 17px;gap:5px}html[data-theme] .cinemaDetail .cinemaPendingTransport{padding:15px 8px 7px}html[data-theme] .cinemaDetail .cinemaPendingControl{min-width:26px;height:28px;padding:3px 4px}html[data-theme] .cinemaDetail .cinemaPendingPick{min-width:82px;padding-inline:8px}html[data-theme] .cinemaDetail .cinemaPendingPlay{width:45px;height:45px}html[data-theme] .cinemaDetail .cinemaPendingPlay svg{width:21px;height:21px}html[data-theme] .cinemaDetail .cinemaPendingCenter{padding:42px 10px 49px;gap:5px}html[data-theme] .cinemaDetail .cinemaPendingCenter small{font-size:.72rem}html[data-theme] .cinemaDetail .cinemaPendingClock{font-size:.66rem}html[data-theme] .cinemaDetail .cinemaPendingRow{gap:2px}}
+
+/* Featured rows use complete rows on desktop, tablet and phone. Full lists
+   remain accessible via their existing “all” destinations. */
+@media (min-width:541px) and (max-width:1050px){.homeCollections>.shelves>.shelf:nth-child(n+3){display:none}}
+@media (min-width:911px) and (max-width:1160px){.homeWinter>.dramaGrid>.dramaCard:nth-child(n+6){display:none}}
+@media (min-width:691px) and (max-width:910px){.homeWinter>.dramaGrid>.dramaCard:nth-child(n+5){display:none}}
