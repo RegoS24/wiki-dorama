@@ -48,7 +48,7 @@ function setupPlayerTools(d,v,src,session,start){
  const frame=session.frame,box=frame.parentElement;
  const episode=epKey(v);
  box.insertAdjacentHTML('beforeend',`<div class="bar playerActions">
- ${v.intro?'<button id="skipSong" class="secondary">Пропустить заставку ›</button>':''}
+ ${v.intro&&!src.kodik?'<button id="skipSong" class="secondary">Пропустить заставку ›</button>':''}
  <button class="link" id="miniPlayer" aria-pressed="false">Мини-плеер</button>
  <button class="link" id="talkEpisode">Обсудить серию</button></div>
  <details><summary>Сохранить время вручную</summary><form class="bar"><input aria-label="Минуты и секунды" placeholder="ММ:СС" value="${clock(start)}" maxlength="7" required><button class="secondary">Запомнить</button></form></details>
@@ -70,7 +70,7 @@ function setupPlayerTools(d,v,src,session,start){
   const sec=60*Number(m[1])+Number(m[2]);if(!sec&&me.marks)delete me.marks[d.id+'-'+episode];mark(d,1,v,sec);
   $('#watch').textContent='▶ С '+clock(sec);message('Позиция сохранена · '+clock(sec));
  };
- if(v.intro){
+ if(v.intro&&!src.kodik){
   introAt(start,v);
   $('#skipSong').onclick=()=>{
    if(src.kodik)frame.src=src.embed+'?start_from='+v.intro;
@@ -80,21 +80,45 @@ function setupPlayerTools(d,v,src,session,start){
   };
  }
  if(!src.kodik)return;
- let last=null,stamp=0;
+ let last=null,stamp=0,started=false,ended=false,paused=true,duration=0,identityLost=false;
  const origin=new URL(src.embed).origin;
+ let active=v;
+ const begin=()=>{
+  if(started)return;started=true;mark(d,1,active,resumeAt(d,active));rpc('visit',{id:d.id,kind:'play'}).catch(()=>{});
+ };
  const receive=e=>{
   if(playing!==session||e.source!==frame.contentWindow||e.origin!==origin)return;
   let m=e.data;if(typeof m==='string'){try{m=JSON.parse(m)}catch{return}}
   if(!m||typeof m!=='object')return;
-  if(['kodik_player_video_ended','kodik_player_ended','kodik_player_end'].includes(m.key))return finish(d,v,true);
-  if(m.key!=='kodik_player_time_update')return;
+  if(m.key==='kodik_player_current_episode'){
+   const season=Number(m.value?.season),episode=Number(m.value?.episode);
+   if(!Number.isInteger(season)||!Number.isInteger(episode)||season<1||episode<1)return;
+   const title=m.value?.translation?.title;
+   const candidates=episodes(d).filter(x=>x.season===season&&x.episode===episode&&videoSource(x.url).kodik);
+   const matched=candidates.find(x=>x.voice===title)||candidates.find(x=>x.url===active.url)||null;
+   if(!matched){paused=true;identityLost=true;return}
+   identityLost=false;
+   if(matched.url!==active.url){active=matched;started=false;ended=false;last=null;duration=0;preferVoice(d,active)}
+   return;
+  }
+  if(identityLost)return;
+  if(m.key==='kodik_player_video_started'||m.key==='kodik_player_play'){if(ended)return;paused=false;begin();last=null;return}
+  if(m.key==='kodik_player_pause'){paused=true;last=null;return}
+  if(m.key==='kodik_player_duration_update'){const n=Number(m.value);if(Number.isFinite(n)&&n>0&&n<=86400)duration=n;return}
+  if(m.key==='kodik_player_video_ended'){
+   if(!started||ended)return;ended=true;finish(d,active,true);return;
+  }
+  if(m.key!=='kodik_player_time_update'&&m.key!=='kodik_player_seek')return;
   const time=Number(m.value?.time??m.value);
-  if(!Number.isFinite(time)||time<=0||time>86400)return;
+  if(!Number.isFinite(time)||time<0||time>86400||(duration&&time>duration+2)||ended)return;
+  if(!started&&m.key==='kodik_player_time_update'&&time>0)begin();
+  if(!started)return;
   const now=performance.now(),delta=time-last;
-  if(last!==null&&delta>0&&delta<6)watchSeconds(Math.min(delta,(now-stamp)/1000));
-  stamp=now;last=time;introAt(time,v);
-  if(Math.floor(progress(d).time)!==Math.floor(time))mark(d,1,v,time);
-  $('#playInfo').textContent='Просмотр · '+clock(time)+' · позиция сохраняется';
+  if(!paused&&m.key==='kodik_player_time_update'&&last!==null&&delta>0&&delta<6)watchSeconds(Math.min(delta,(now-stamp)/1000));
+  stamp=now;last=m.key==='kodik_player_seek'?null:time;
+  if(time===0&&me.marks)delete me.marks[d.id+'-'+epKey(active)];
+  if(Math.floor(progress(d).time)!==Math.floor(time)||progress(d).url!==active.url)mark(d,1,active,time);
+  const info=$('#playInfo');if(info)info.textContent='Просмотр · '+clock(time)+' · позиция сохраняется';
  };
  window.addEventListener('message',receive);
  session.off=()=>window.removeEventListener('message',receive);

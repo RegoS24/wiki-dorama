@@ -2987,6 +2987,25 @@ html[data-theme] .actorDetail .actorDiscussionPanel{display:grid;gap:12px}
  html[data-theme] #modal .premiumDetail .movieTools .secondary{overflow-wrap:normal;min-height:44px}
 }
 
+/* Universal cinema shell. Native player retains its own advertising, controls and permissions. */
+html[data-theme] .cinemaDetail .cinemaCompact{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:9px 0 12px;min-width:0}
+html[data-theme] .cinemaDetail .cinemaCompact select[hidden]{display:none!important}
+html[data-theme] .cinemaDetail .cinemaCompact .wikiSelect{flex:1 1 120px;min-width:110px;max-width:100%}
+html[data-theme] .cinemaDetail .cinemaCompact .wikiSelectTrigger{width:100%;min-height:44px;border:0;border-radius:10px;background:var(--wash);color:var(--ink);font-weight:650;-webkit-tap-highlight-color:transparent}
+html[data-theme] .cinemaDetail .cinemaCompact .wikiSelectTrigger:hover,html[data-theme] .cinemaDetail .cinemaCompact .wikiSelectTrigger[aria-expanded=true]{background:var(--chip,var(--wash))}
+html[data-theme] .cinemaDetail .cinemaCompact .wikiSelectTrigger:focus:not(:focus-visible){outline:none;box-shadow:none}
+html[data-theme] .cinemaDetail .cinemaCompact #watch{flex:0 0 auto;min-height:44px;font-size:.9rem;white-space:nowrap}
+html[data-theme] .cinemaDetail .cinemaPending{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;min-height:150px;aspect-ratio:16/6;border-radius:16px;background:linear-gradient(145deg,var(--wash),var(--panel));color:var(--muted);text-align:center;padding:20px;margin-block:12px}
+html[data-theme] .cinemaDetail .cinemaPendingIcon{color:var(--lilac);opacity:.65}
+html[data-theme] .cinemaDetail .cinemaPendingIcon svg{width:35px;height:35px}
+html[data-theme] .cinemaDetail .cinemaPending b{color:var(--ink);font-size:1rem}
+html[data-theme] .cinemaDetail .cinemaPending small{max-width:34ch;line-height:1.5}
+html[data-theme] .cinemaDetail #screen iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:14px;background:#050b08}
+html[data-theme] .cinemaDetail #screen .playerMeta{margin:8px 0 2px}
+@media(max-width:600px){html[data-theme] .cinemaDetail .cinemaCompact{gap:6px;align-items:stretch}
+html[data-theme] .cinemaDetail .cinemaCompact .wikiSelect{min-width:0;flex:1 1 43%}html[data-theme] .cinemaDetail .cinemaCompact #watch{flex:1 1 100%;min-height:44px}
+html[data-theme] .cinemaDetail .cinemaPending{min-height:130px}}
+
 /* Wiki Dorama · community. Uses theme tokens; no global overrides. */
 .communityHub{display:grid;gap:14px;min-width:0}
 .communityHero{display:grid;align-items:start;gap:10px;padding:20px;border:1px solid var(--stroke);border-radius:18px;background:linear-gradient(120deg,var(--wash),var(--panel));color:var(--ink)}
@@ -12620,7 +12639,7 @@ function finish(d,v,auto){
  me.finished=uniq([...me.finished,d.id+'/'+v.season+'/'+v.episode]);
  quest('episode');mark(d,next||d.count>v.episode?1:3,next||v,0);
  stopVideo();renderEpisodes(d,next||v);
- if(next&&auto&&me.auto&&typeOfVideo(next)===typeOfVideo(v)&&
+ if(next&&auto&&(me.auto||videoSource(v.url).kodik)&&typeOfVideo(next)===typeOfVideo(v)&&
    (next.season===v.season?next.episode===v.episode+1:next.season===v.season+1&&next.episode===1))playVideo(d,next);
  else message(next?'Следующая серия готова':'Все доступные серии просмотрены');
 }
@@ -12634,17 +12653,17 @@ async function playVideo(d,v){
  stopVideo();
  const start=resumeAt(d,v),src=videoSource(v.url);
  const host=$('#screen');
- host.innerHTML=`<iframe allowfullscreen allow="autoplay; encrypted-media; fullscreen; picture-in-picture" title="VK Видео"></iframe><div class="bar"><a class="link" target="_blank" rel="noopener" href="${src.link}">Открыть в VK Видео ↗</a><button class="link" id="done">Серия просмотрена ✓</button></div><small id="playInfo"></small>`;
+ host.innerHTML=`<iframe allowfullscreen allow="autoplay; encrypted-media; fullscreen; picture-in-picture" title="VK Видео"></iframe><div class="bar playerMeta"><a class="link" target="_blank" rel="noopener" href="${src.link}">Открыть в VK Видео ↗</a>${src.kodik?'':'<button class="link" id="done">Серия просмотрена ✓</button>'}</div><small id="playInfo"></small>`;
  const frame=host.querySelector('iframe'),session=playing={frame};
  setupPlayerTools(d,v,src,session,start);
- $('#done').onclick=()=>finish(d,v,false);
+ if($('#done'))$('#done').onclick=()=>finish(d,v,false);
  host.scrollIntoView({block:'nearest'});
  if(src.kodik){
   frame.title='Kodik · '+d.title;
   frame.setAttribute('sandbox','allow-scripts allow-same-origin allow-forms allow-presentation');
   host.querySelector('a').textContent='Открыть в Kodik ↗';
-  $('#playInfo').textContent='После просмотра отметь серию, чтобы перейти к следующей.';
-  frame.src=src.embed+'?start_from='+start;mark(d,1,v,start);rpc('visit',{id:d.id,kind:'play'}).catch(()=>{});
+  $('#playInfo').textContent='Плеер Kodik · позиция сохраняется во время просмотра.';
+  frame.src=src.embed+'?start_from='+start;
   return;
  }
  const api=videoAPI();
@@ -12692,42 +12711,27 @@ function episodeGrid(d,seasons,v){
 }
 function renderEpisodes(d,selected){
  updateTopics(d);const list=episodes(d),host=$('#series');
- if(!list.length){host.innerHTML='<p class="hint">Для просмотра в приложении пока нет доступных серий.</p>';return}
+ if(!list.length){host.innerHTML='<div class="cinemaPending" role="status"><span class="cinemaPendingIcon" aria-hidden="true">'+icon('play')+'</span><b>Серии пока недоступны</b><small>Плеер появится здесь, когда будут доступны разрешённые серии.</small></div>';return}
  const p=progress(d),first=list.filter(x=>x.season===list[0].season&&x.episode===list[0].episode);
  const pref=me.voiceById?.[d.id],pool=list.filter(x=>x.season===p.season&&x.episode===p.episode);
  const match=pool.length?pool:first;
  const v=selected||match.find(x=>x.voice===pref?.voice&&typeOfVideo(x)===pref.track)||match.find(x=>x.url===p.url)||match.find(x=>typeOfVideo(x)===me.track)||match[0];
  const seasons=list.filter(x=>x.season===v.season),versions=seasons.filter(x=>x.episode===v.episode),track=typeOfVideo(v);
- const voices=versions.filter(x=>typeOfVideo(x)===track),kodik=videoSource(v.url).kodik;
+ const seasonNumbers=uniq(list.map(x=>x.season)),viewed=new Set(me.finished||[]);
  host.dataset.selected=v.url;
- host.innerHTML=`<p class="hint">Доступно серий · ${uniq(list.map(x=>x.season+'/'+x.episode)).length}</p><div class="bar"><select aria-label="Сезон">${uniq(list.map(x=>x.season)).map(n=>opt(n,v.season,'Сезон '+n)).join('')}</select><select aria-label="Серия">${uniq(seasons.map(x=>x.episode)).map(n=>opt(n,v.episode,'Серия '+n)).join('')}</select></div>
- ${episodeGrid(d,seasons,v)}
- <div class="filters tracks">${Object.entries(trackNames).filter(([k])=>k!=='original'||versions.some(x=>typeOfVideo(x)===k)).map(([k,t])=>`<button data-mode="${k}" aria-pressed="${k===track}" ${versions.some(x=>typeOfVideo(x)===k)?'':'disabled'}>${t}</button>`).join('')}</div>
- ${me.track&&me.track!==track?'<small>Предпочитаемый перевод для этой серии недоступен.</small>':''}
- <div class="bar"><select aria-label="Студия перевода">${voices.map(x=>opt(x.url,v.url,x.voice+' · '+(videoSource(x.url).kodik?'Kodik':'VK Видео'))).join('')}</select>
- <button class="primary" id="watch">▶ ${resumeAt(d,v)?'С '+clock(resumeAt(d,v)):esc(v.name)}</button><label><input id="auto" type="checkbox" ${me.auto?'checked':''}> Автопереход</label></div>${issueBox(d,v)}<div id="screen"></div>`;
- const [s,e,a]=host.querySelectorAll('select');
+ host.innerHTML=`<p class="hint">Доступно серий · ${uniq(list.map(x=>x.season+'/'+x.episode)).length}</p><div class="cinemaCompact"><select class="cinemaSeason" aria-label="Сезон" ${seasonNumbers.length<2?'hidden':''}>${seasonNumbers.map(n=>opt(n,v.season,'Сезон '+n)).join('')}</select><select aria-label="Серия">${uniq(seasons.map(x=>x.episode)).map(n=>opt(n,v.episode,'Серия '+n+(viewed.has(d.id+'/'+v.season+'/'+n)?' ✓':''))).join('')}</select><select aria-label="Студия перевода">${versions.map(x=>opt(x.url,v.url,(trackNames[typeOfVideo(x)]||'Перевод')+' · '+x.voice)).join('')}</select><button class="primary" id="watch">▶ ${resumeAt(d,v)?'С '+clock(resumeAt(d,v)):esc(v.name)}</button></div><div id="screen"></div>${issueBox(d,v)}`;
+ const [s,e,a]=host.querySelector('.cinemaCompact').querySelectorAll('select');
  s.onchange=e.onchange=a.onchange=ev=>{
   let pool=list.filter(x=>x.season==s.value&&(ev.target===s||x.episode==e.value));
+  if(!pool.length)return;
   pool=pool.filter(x=>x.episode===pool[0].episode);
   const preferred=pool.filter(x=>typeOfVideo(x)===(me.track||track));
-  const next=ev.target===a?voices.find(x=>x.url===a.value):preferred.find(x=>x.voice===v.voice)||preferred[0]||pool[0];
-  stopVideo();preferVoice(d,next);renderEpisodes(d,next);
+  const next=ev.target===a?versions.find(x=>x.url===a.value):preferred.find(x=>x.voice===v.voice)||preferred[0]||pool[0];
+  if(!next)return;
+  const wasPlaying=!!playing;stopVideo();preferVoice(d,next);renderEpisodes(d,next);
+  if(wasPlaying)playVideo(d,next);
  };
- for(const btn of host.querySelectorAll('[data-episode-number]'))btn.onclick=()=>{
-  const number=Number(btn.dataset.episodeNumber);
-  if(number===v.episode)return;
-  const variants=seasons.filter(x=>x.episode===number);
-  const preferred=variants.filter(x=>typeOfVideo(x)===(me.track||track));
-  const next=preferred.find(x=>x.voice===v.voice)||preferred[0]||variants[0];
-  if(next){stopVideo();preferVoice(d,next);renderEpisodes(d,next);host.querySelector(`[data-episode-number="${number}"]`)?.focus({preventScroll:true})}
- };
- for(const btn of host.querySelectorAll('[data-mode]'))btn.onclick=()=>{
-  me.track=btn.dataset.mode;saveMe();
-  if(me.track===track)return;
-  const next=versions.find(x=>typeOfVideo(x)===me.track);stopVideo();preferVoice(d,next);renderEpisodes(d,next);
- };
- if($('#auto'))$('#auto').onchange=ev=>{me.auto=ev.target.checked;saveMe()};
+ if(typeof enhanceWikiSelect==='function'){enhanceWikiSelect(s);enhanceWikiSelect(e);enhanceWikiSelect(a)}
  $('#watch').onclick=()=>{preferVoice(d,v);playVideo(d,v)};
 }
 function voteView(d){
@@ -15115,7 +15119,7 @@ function setupPlayerTools(d,v,src,session,start){
  const frame=session.frame,box=frame.parentElement;
  const episode=epKey(v);
  box.insertAdjacentHTML('beforeend',`<div class="bar playerActions">
- ${v.intro?'<button id="skipSong" class="secondary">Пропустить заставку ›</button>':''}
+ ${v.intro&&!src.kodik?'<button id="skipSong" class="secondary">Пропустить заставку ›</button>':''}
  <button class="link" id="miniPlayer" aria-pressed="false">Мини-плеер</button>
  <button class="link" id="talkEpisode">Обсудить серию</button></div>
  <details><summary>Сохранить время вручную</summary><form class="bar"><input aria-label="Минуты и секунды" placeholder="ММ:СС" value="${clock(start)}" maxlength="7" required><button class="secondary">Запомнить</button></form></details>
@@ -15137,7 +15141,7 @@ function setupPlayerTools(d,v,src,session,start){
   const sec=60*Number(m[1])+Number(m[2]);if(!sec&&me.marks)delete me.marks[d.id+'-'+episode];mark(d,1,v,sec);
   $('#watch').textContent='▶ С '+clock(sec);message('Позиция сохранена · '+clock(sec));
  };
- if(v.intro){
+ if(v.intro&&!src.kodik){
   introAt(start,v);
   $('#skipSong').onclick=()=>{
    if(src.kodik)frame.src=src.embed+'?start_from='+v.intro;
@@ -15147,21 +15151,45 @@ function setupPlayerTools(d,v,src,session,start){
   };
  }
  if(!src.kodik)return;
- let last=null,stamp=0;
+ let last=null,stamp=0,started=false,ended=false,paused=true,duration=0,identityLost=false;
  const origin=new URL(src.embed).origin;
+ let active=v;
+ const begin=()=>{
+  if(started)return;started=true;mark(d,1,active,resumeAt(d,active));rpc('visit',{id:d.id,kind:'play'}).catch(()=>{});
+ };
  const receive=e=>{
   if(playing!==session||e.source!==frame.contentWindow||e.origin!==origin)return;
   let m=e.data;if(typeof m==='string'){try{m=JSON.parse(m)}catch{return}}
   if(!m||typeof m!=='object')return;
-  if(['kodik_player_video_ended','kodik_player_ended','kodik_player_end'].includes(m.key))return finish(d,v,true);
-  if(m.key!=='kodik_player_time_update')return;
+  if(m.key==='kodik_player_current_episode'){
+   const season=Number(m.value?.season),episode=Number(m.value?.episode);
+   if(!Number.isInteger(season)||!Number.isInteger(episode)||season<1||episode<1)return;
+   const title=m.value?.translation?.title;
+   const candidates=episodes(d).filter(x=>x.season===season&&x.episode===episode&&videoSource(x.url).kodik);
+   const matched=candidates.find(x=>x.voice===title)||candidates.find(x=>x.url===active.url)||null;
+   if(!matched){paused=true;identityLost=true;return}
+   identityLost=false;
+   if(matched.url!==active.url){active=matched;started=false;ended=false;last=null;duration=0;preferVoice(d,active)}
+   return;
+  }
+  if(identityLost)return;
+  if(m.key==='kodik_player_video_started'||m.key==='kodik_player_play'){if(ended)return;paused=false;begin();last=null;return}
+  if(m.key==='kodik_player_pause'){paused=true;last=null;return}
+  if(m.key==='kodik_player_duration_update'){const n=Number(m.value);if(Number.isFinite(n)&&n>0&&n<=86400)duration=n;return}
+  if(m.key==='kodik_player_video_ended'){
+   if(!started||ended)return;ended=true;finish(d,active,true);return;
+  }
+  if(m.key!=='kodik_player_time_update'&&m.key!=='kodik_player_seek')return;
   const time=Number(m.value?.time??m.value);
-  if(!Number.isFinite(time)||time<=0||time>86400)return;
+  if(!Number.isFinite(time)||time<0||time>86400||(duration&&time>duration+2)||ended)return;
+  if(!started&&m.key==='kodik_player_time_update'&&time>0)begin();
+  if(!started)return;
   const now=performance.now(),delta=time-last;
-  if(last!==null&&delta>0&&delta<6)watchSeconds(Math.min(delta,(now-stamp)/1000));
-  stamp=now;last=time;introAt(time,v);
-  if(Math.floor(progress(d).time)!==Math.floor(time))mark(d,1,v,time);
-  $('#playInfo').textContent='Просмотр · '+clock(time)+' · позиция сохраняется';
+  if(!paused&&m.key==='kodik_player_time_update'&&last!==null&&delta>0&&delta<6)watchSeconds(Math.min(delta,(now-stamp)/1000));
+  stamp=now;last=m.key==='kodik_player_seek'?null:time;
+  if(time===0&&me.marks)delete me.marks[d.id+'-'+epKey(active)];
+  if(Math.floor(progress(d).time)!==Math.floor(time)||progress(d).url!==active.url)mark(d,1,active,time);
+  const info=$('#playInfo');if(info)info.textContent='Просмотр · '+clock(time)+' · позиция сохраняется';
  };
  window.addEventListener('message',receive);
  session.off=()=>window.removeEventListener('message',receive);
