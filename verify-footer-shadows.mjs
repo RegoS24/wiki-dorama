@@ -13,8 +13,13 @@ for(const file of sheets){
  }
 }
 assert.ok(count>=3);
+for(const file of ['screen.css','winter-theme.css']){
+ const css=read('public/'+file,'utf8');
+ assert.doesNotMatch(css,/box-shadow:0 -8px 26px var\(--shadow\)/);
+ assert.match(css,/nav\{[^}]*box-shadow:none\}/);
+}
 const theme=read('public/winter-theme.css','utf8');
 assert.match(theme,/:is\(\.bottom,\.saveBar,#editForm \.actions\)\{[^}]*box-shadow:none\}/);
 assert.ok(sheets.indexOf('winter-theme.css')>sheets.indexOf('theatre.css'),'theme must be checked after base styles');
 assert.match(read('public/theatre.css','utf8'),/#memberForm \.saveBar\{box-shadow:none/);
-console.log('OK: all dialog action-footer rules across loaded stylesheets are shadow-free, including the later theme override.');
+console.log('OK: all dialog action-footer rules across loaded stylesheets are shadow-free, including mobile bottom nav and the later theme override.');
