@@ -354,9 +354,9 @@ function safePlotSource(value){
 function plotView(d){
  const available=d.plotAvailable!==false&&String(d.plot||'').trim();
  const source=d.plotSource;
- const safe=source&&available&&safePlotSource(source.url);
+ const safe=source?.license&&available&&safePlotSource(source.url);
  const credit=safe?`<small class="plotCredit">${source.manual?'По материалам':'Источник'}: <a class="link" href="${esc(source.url)}" target="_blank" rel="noopener noreferrer">${esc(source.name)}</a>${source.license?' · '+(source.translated?'автоматический перевод и сокращение':'сокращённое описание')+' · <a class="link" href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>':''}</small>`:'';
- return `<section class="plotSection"><h3>Сюжет</h3>${available?'<p>'+esc(d.plot)+'</p>'+credit:'<p class="hint">Описание сюжета пока отсутствует.</p>'+(d.plot?'<p class="hint">Сведения о дораме: '+esc(d.plot)+'</p>':'')}</section>`;
+ return `<section class="plotSection"><h3>Сюжет</h3>${available?'<p>'+esc(d.plot)+'</p>'+(credit?'<details class="detailCredits"><summary>Источник и лицензия</summary>'+credit+'</details>':''):'<p class="hint">Описание сюжета пока отсутствует.</p>'+(d.plot?'<p class="hint">Сведения о дораме: '+esc(d.plot)+'</p>':'')}</section>`;
 }
 function movieJump(target){
  const el=modal.querySelector('#'+target);
@@ -388,9 +388,9 @@ function movieDetailMarkup(d,result=false){
  ${typeof trackingCard==='function'?trackingCard(d):''}
  <div role="navigation" class="detailJump" aria-label="Разделы дорамы">${[['filmStory','Сюжет'],['filmEpisodes','Серии'],['filmCast','Актёры'],['filmRelated','Похожие'],['filmTalk','Комментарии']].map(([id,label])=>`<button data-film-jump="${id}">${label}</button>`).join('')}</div>
  <section class="detailSection detailStory" id="filmStory" tabindex="-1">${plotView(d)}
- <aside class="detailStorySide"><div class="detailVote"><h3>Твоя оценка</h3><div class="bar" id="stars"></div></div><div class="bar refs">${officialLinks(d)}</div></aside></section>
+ <aside class="detailStorySide"><div class="detailVote"><h3>Твоя оценка</h3><div class="bar" id="stars"></div></div>${officialLinks(d)?'<details class="detailCredits"><summary>Авторство материалов</summary><div class="bar refs">'+officialLinks(d)+'</div></details>':''}</aside></section>
  <div class="playerBox detailSection" id="filmEpisodes" tabindex="-1"><h3>Серии и перевод</h3>${d.count?'<small>Серий по каталогу · '+d.count+'</small>':''}<section id="series"></section>
- ${d.viki?'<small>На Viki доступность и языки зависят от региона.</small>':''}</div>
+ </div>
  <section class="detailSection" id="filmCast" tabindex="-1"><h3>В ролях <span>${actors.length||''}</span></h3>${actors.length?'<div class="detailCast">'+actors.map(actorChip).join('')+'</div>':'<p class="hint">Актёрский состав пока не добавлен.</p>'}</section>
  <section class="detailSection" id="filmRelated" tabindex="-1"><h3>Похожие дорамы</h3><p class="hint">По жанрам, стране и актёрскому составу.</p>${related.length?rail(related):'<p class="hint">Похожих дорам пока нет.</p>'}</section>
  <section class="detailSection" id="filmTalk" tabindex="-1"><h3>Комментарии</h3><section id="reviews">Загрузка…</section></section></div>`;
@@ -453,7 +453,7 @@ function actorDetailMarkup(n,list,pic,birth,localName,place,name,slug){
  <div class="actorCopy"><small class="actorKicker">WIKI DORAMA · АКТЁР</small>${titleBar(label)}${intro?'<p class="actorOriginal">'+esc(intro)+'</p>':''}</div>
  <dl class="actorFacts">${facts.map(([label,value])=>'<div><dt>'+esc(label)+'</dt><dd>'+esc(value)+'</dd></div>').join('')}</dl>
  <div class="actorActions"><button class="secondary actorFavorite" data-fav-actor="${esc(n)}">${actorLike(n)}</button>${typeof editor!=='undefined'&&editor?'<button type="button" class="secondary actorFavorite" data-edit-actor="'+esc(n)+'">Редактировать актёра</button>':''}</div></div>
- <div class="actorBio"><h3>Биография</h3><p class="bio">${bio||'Подтверждённая биография пока не добавлена.'}</p>${slug?'<a class="link" target="_blank" rel="noopener noreferrer" href="https://mydramalist.com/people/'+esc(slug)+'">Профиль на MyDramaList ↗</a>':''}</div></section>
+ <div class="actorBio"><h3>Биография</h3><p class="bio">${bio||'Подтверждённая биография пока не добавлена.'}</p></div></section>
  <section class="actorRatingArea"><div id="actorRating" class="actorRatingCard" aria-live="polite">Загрузка оценок…</div></section>
  <section class="actorWorks"><div class="actorSectionHead"><h3>Фильмография <span>${list.length}</span></h3><small>Сначала новые работы</small></div>
  ${ordered.length?'<div class="grid dramaGrid actorFilmGrid">'+ordered.map((d,i)=>dramaCard(d,{score,eager:i<4})).join('')+'</div>':'<p class="hint">В каталоге пока нет работ этого актёра.</p>'}</section>

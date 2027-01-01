@@ -406,3 +406,6 @@ html[data-theme] .cinemaDetail .cinemaSourceToolbar>span{font-size:.82rem;font-w
 html[data-theme] .cinemaDetail .kodikFrame{width:100%;min-width:0;margin:13px 0 0;padding:3px;border:1px solid var(--stroke);border-radius:16px;background:var(--panel);overflow:hidden;box-shadow:none}
 html[data-theme] .cinemaDetail .kodikFrame iframe{display:block;width:100%;height:auto;aspect-ratio:16/9;border:0;border-radius:12px;background:#050b08}
 @media(max-width:600px){html[data-theme] .cinemaDetail .kodikFrame{padding:2px;border-radius:12px;margin-top:10px}html[data-theme] .cinemaDetail .kodikFrame iframe{border-radius:9px}}
+html[data-theme] .cinemaDetail .detailCredits{margin-top:8px;font-size:.78rem;color:var(--muted)}
+html[data-theme] .cinemaDetail .detailCredits summary{cursor:pointer;color:var(--muted);font-weight:600}
+html[data-theme] .cinemaDetail .detailCredits .refs{font-size:.77rem;gap:8px}

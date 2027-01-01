@@ -3135,6 +3135,9 @@ html[data-theme] .cinemaDetail .cinemaSourceToolbar>span{font-size:.82rem;font-w
 html[data-theme] .cinemaDetail .kodikFrame{width:100%;min-width:0;margin:13px 0 0;padding:3px;border:1px solid var(--stroke);border-radius:16px;background:var(--panel);overflow:hidden;box-shadow:none}
 html[data-theme] .cinemaDetail .kodikFrame iframe{display:block;width:100%;height:auto;aspect-ratio:16/9;border:0;border-radius:12px;background:#050b08}
 @media(max-width:600px){html[data-theme] .cinemaDetail .kodikFrame{padding:2px;border-radius:12px;margin-top:10px}html[data-theme] .cinemaDetail .kodikFrame iframe{border-radius:9px}}
+html[data-theme] .cinemaDetail .detailCredits{margin-top:8px;font-size:.78rem;color:var(--muted)}
+html[data-theme] .cinemaDetail .detailCredits summary{cursor:pointer;color:var(--muted);font-weight:600}
+html[data-theme] .cinemaDetail .detailCredits .refs{font-size:.77rem;gap:8px}
 
 /* Wiki Dorama · community. Uses theme tokens; no global overrides. */
 .communityHub{display:grid;gap:14px;min-width:0}
@@ -10736,12 +10739,8 @@ const privatePosterCredits={"162":{"link":"https://www.tvmaze.com/shows/32272/im
 const correctedLocalPosters={7:{url:'https://static.tvmaze.com/uploads/images/original_untouched/431/1078810.jpg',link:'https://www.tvmaze.com/shows/64293/first-love',label:'Постер · Netflix / TVmaze',privatePending:true}};
 const sharedPosterCredits={"2462":{"cover":"c8728214e15bebf866f2a857b554fec96dc86e665564a93df71918efdd0120b0.webp","link":"https://www.tvmaze.com/shows/67622/gold-leaf","label":"Постер · TVmaze"},"2465":{"cover":"97829e312c4e7eb2fe57e00b5a8d6c79f75ea88619a3ae06a2803b9e1c99f1ec.webp","link":"https://www.tvmaze.com/shows/60102/the-making-of-an-ordinary-woman","label":"Постер · TVmaze"},"2466":{"cover":"85cc52776e96f4e46cc82284ae1dd18cab8a553b0436b05f19d18cb3bf465062.webp","link":"https://www.tvmaze.com/shows/36359/a-boy-named-flora-a","label":"Постер · TVmaze"},"2467":{"cover":"9ee957f980e86c0eef2c01cc353abc99e830fe162d2e9ebc379a6633eda8223a.webp","link":"https://www.tvmaze.com/shows/62115/the-fearless","label":"Постер · TVmaze"},"2471":{"cover":"773f2003dba3f873bc771c4509e4d03f6360ebfe186d3ea5d0e30efc6b4f236f.webp","link":"https://www.tvmaze.com/shows/81716/a-taiwanese-tale-of-two-cities","label":"Постер · TVmaze"},"2464":{"cover":"42c256c014cf08fc651622b5cc7e312e22f12f9771fa5c8488326d10ebaeca37.webp","link":"https://www.tvmaze.com/shows/58425/rainless-love-in-a-godless-land","label":"Постер · TVmaze"},"2469":{"cover":"7db762244ddcbd7ee232a6ad9edb97bd1d6e66278fcaf6ab8d40a22dc81f461f.webp","link":"https://www.tvmaze.com/shows/74430/the-accidental-influencer","label":"Постер · TVmaze"},"2470":{"cover":"44434f6a8d3d3c21b124d232f513bc07f41a861e2618f8834bc0c8c979bd5557.webp","link":"https://www.tvmaze.com/shows/52799/futmallscom","label":"Постер · TVmaze"},"2477":{"cover":"98e2f510e80b7b28ed4f0d3a669837f1e85d69f8b315f5cdc702c6a56ba3e8bb.webp","link":"https://www.tvmaze.com/shows/8018/ti-amo-chocolate","label":"Постер · TVmaze"},"2479":{"cover":"4961d72a60bfe17703830b1614c4bd3866be5b062d518144d3e2454e36300a1f.webp","link":"https://www.tvmaze.com/shows/11216/fall-in-love-with-me","label":"Постер · TVmaze"},"2489":{"cover":"6ef79a911bec5560f195f60e9d29d764020006b267ae7a164f19253f1a79b42d.webp","link":"https://www.tvmaze.com/shows/96618/here-we-belong","label":"Постер · TVmaze"},"2492":{"cover":"d5ab92c9906a2d523b74b98681bf6964ef0713ec2eb7db551c9bd21058c6743b.webp","link":"https://www.tvmaze.com/shows/90445/reboot","label":"Постер · TVmaze"},"2494":{"cover":"3aae7250fc81525df130f250128b373870a7047bbfdec8735976ef781e1ff18e.webp","link":"https://www.tvmaze.com/shows/94134/extraordinary-attorney-minami","label":"Постер · TVmaze"},"2496":{"cover":"b5ba996b1ed7a4b88ef5f490ebb30e32389ee8d62a99d25666443ffde8d060c3.webp","link":"https://www.tvmaze.com/shows/73035/gekokujo-kyuji","label":"Постер · TVmaze"},"2497":{"cover":"ea755c31ce575c41e692da38e66538f684a03ca6a26c943a23393f2fc3896a71.webp","link":"https://www.tvmaze.com/shows/61516/tokyo-mer-hashiru-kinkyuukyuumeishitsu","label":"Постер · TVmaze"},"2498":{"cover":"1566afe39cde38fdb80f85d0c1d9f2533db0e80458a67c38d56cfb0ae34fd50f.webp","link":"https://www.tvmaze.com/shows/2849/the-emperors-cook","label":"Постер · TVmaze"},"2499":{"cover":"05febce082e946bf72afa2018ea7f52cca34dd14a5f5ea0febcbb7ca06b5fcc7.webp","link":"https://www.tvmaze.com/shows/61551/papadol","label":"Постер · TVmaze"},"2501":{"cover":"3de378ad9f0936f2961a7c8e854066091600afa923b9ffff58b38e766c9205c7.webp","link":"https://www.tvmaze.com/shows/61227/ore-no-ie-no-hanashi","label":"Постер · TVmaze"},"2503":{"cover":"c8bc9041d7931abcbece952b8d046e7af25f4565cef9081ef30bc8cc54d5c0c1.webp","link":"https://www.tvmaze.com/shows/71243/my-second-aoharu","label":"Постер · TVmaze"},"2504":{"cover":"512653327cf1e1c78328cdd705e607951b4f03671f7eaf4d1a57fcf863f51c6d.webp","link":"https://www.tvmaze.com/shows/6895/ryusei-no-kizuna","label":"Постер · TVmaze"},"2505":{"cover":"f5ec883575dd85327242a802687b9de277e331bbd4bbe8be793a08ff35a7fc58.webp","link":"https://www.tvmaze.com/shows/57503/promise-cinderella","label":"Постер · TVmaze"},"2506":{"cover":"4c17e0bee9fa9f5f981eb5d14898e3548e5a02f35e8010ff26cb00a37138229d.webp","link":"https://www.tvmaze.com/shows/74237/eye-love-you","label":"Постер · TVmaze"},"2507":{"cover":"a8d9a72bba4d8eca359653dcb471e6ec3a26d8fc2254c4e47d8e50362c2feed5.webp","link":"https://www.tvmaze.com/shows/38009/stepmother-and-daughters-blues","label":"Постер · TVmaze"}};
 const sharedPosterCredit=d=>sharedPosterCredits[d.id]?.cover===d.cover?sharedPosterCredits[d.id]:null;
+// Only provenance / licensing credits; never link viewers to competing catalogues.
 const officialLinks=d=>[
- d.viki&&['Viki','https://www.viki.com/tv/'+d.viki],
- d.kp&&['Кинопоиск','https://www.kinopoisk.ru/series/'+d.kp+'/'],
- d.slug&&['MyDramaList','https://mydramalist.com/'+d.slug],
- d.imdb&&['IMDb','https://www.imdb.com/title/'+d.imdb+'/'],
- d.sourceUrl&&['Источник дорамы',d.sourceUrl],
  privatePosterCredits[d.id]&&[privatePosterCredits[d.id].label,privatePosterCredits[d.id].link],
  correctedLocalPosters[d.id]&&[correctedLocalPosters[d.id].label,correctedLocalPosters[d.id].link],
  sharedPosterCredit(d)&&[sharedPosterCredit(d).label,sharedPosterCredit(d).link],
@@ -11022,19 +11021,15 @@ async function moreAbout(n,credits,node,photo,birth){
   if(!person)return;
   const verified=rememberWikiActor(n,wikiPhoto(person.thumbnail?.source));
   if(!node.isConnected)return;
-  const link='https://en.wikipedia.org/?curid='+Number(person.pageid);
   if(verified){
    const current=node.querySelector('.portrait img');
    if(!current)node.querySelector('.portrait').innerHTML=`<img data-actor="${esc(n)}" src="${esc(verified.url)}" alt="${esc(n)}" decoding="async" referrerpolicy="no-referrer"><a class="link" data-wiki-photo-credit href="${esc(verified.link)}" target="_blank" rel="noopener noreferrer">Фото и авторство ↗</a>`;
    else showRecoveredPortrait(n,current,verified);
    for(const img of document.querySelectorAll('img[data-actor][data-poster-failed]'))showRecoveredPortrait(n,img,verified);
   }
-  const russian=person.langlinks?.[0]?.['*'];
-  const url=russian?'https://ru.wikipedia.org/wiki/'+encodeURIComponent(russian):link;
   const born=person.extract?.match(/\bborn (?:on )?(\d{1,2} [A-Z][a-z]+ \d{4}|[A-Z][a-z]+ \d{1,2}, \d{4})/i)?.[1];
   const info=node.querySelector('.bio');
   if(born&&!birth&&Number.isFinite(Date.parse(born)))info.insertAdjacentHTML('beforebegin','<p>Дата рождения · '+new Date(born).toLocaleDateString('ru-RU',{dateStyle:'long'})+'</p>');
-  info.parentNode.insertAdjacentHTML('beforeend',`<p><a class="link" href="${esc(url)}" target="_blank" rel="noopener noreferrer">Биография · Википедия ${russian?'':'(EN)'} ↗</a></p>`);
  }catch{}
 }
 
@@ -13188,9 +13183,9 @@ function safePlotSource(value){
 function plotView(d){
  const available=d.plotAvailable!==false&&String(d.plot||'').trim();
  const source=d.plotSource;
- const safe=source&&available&&safePlotSource(source.url);
+ const safe=source?.license&&available&&safePlotSource(source.url);
  const credit=safe?`<small class="plotCredit">${source.manual?'По материалам':'Источник'}: <a class="link" href="${esc(source.url)}" target="_blank" rel="noopener noreferrer">${esc(source.name)}</a>${source.license?' · '+(source.translated?'автоматический перевод и сокращение':'сокращённое описание')+' · <a class="link" href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>':''}</small>`:'';
- return `<section class="plotSection"><h3>Сюжет</h3>${available?'<p>'+esc(d.plot)+'</p>'+credit:'<p class="hint">Описание сюжета пока отсутствует.</p>'+(d.plot?'<p class="hint">Сведения о дораме: '+esc(d.plot)+'</p>':'')}</section>`;
+ return `<section class="plotSection"><h3>Сюжет</h3>${available?'<p>'+esc(d.plot)+'</p>'+(credit?'<details class="detailCredits"><summary>Источник и лицензия</summary>'+credit+'</details>':''):'<p class="hint">Описание сюжета пока отсутствует.</p>'+(d.plot?'<p class="hint">Сведения о дораме: '+esc(d.plot)+'</p>':'')}</section>`;
 }
 function movieJump(target){
  const el=modal.querySelector('#'+target);
@@ -13222,9 +13217,9 @@ function movieDetailMarkup(d,result=false){
  ${typeof trackingCard==='function'?trackingCard(d):''}
  <div role="navigation" class="detailJump" aria-label="Разделы дорамы">${[['filmStory','Сюжет'],['filmEpisodes','Серии'],['filmCast','Актёры'],['filmRelated','Похожие'],['filmTalk','Комментарии']].map(([id,label])=>`<button data-film-jump="${id}">${label}</button>`).join('')}</div>
  <section class="detailSection detailStory" id="filmStory" tabindex="-1">${plotView(d)}
- <aside class="detailStorySide"><div class="detailVote"><h3>Твоя оценка</h3><div class="bar" id="stars"></div></div><div class="bar refs">${officialLinks(d)}</div></aside></section>
+ <aside class="detailStorySide"><div class="detailVote"><h3>Твоя оценка</h3><div class="bar" id="stars"></div></div>${officialLinks(d)?'<details class="detailCredits"><summary>Авторство материалов</summary><div class="bar refs">'+officialLinks(d)+'</div></details>':''}</aside></section>
  <div class="playerBox detailSection" id="filmEpisodes" tabindex="-1"><h3>Серии и перевод</h3>${d.count?'<small>Серий по каталогу · '+d.count+'</small>':''}<section id="series"></section>
- ${d.viki?'<small>На Viki доступность и языки зависят от региона.</small>':''}</div>
+ </div>
  <section class="detailSection" id="filmCast" tabindex="-1"><h3>В ролях <span>${actors.length||''}</span></h3>${actors.length?'<div class="detailCast">'+actors.map(actorChip).join('')+'</div>':'<p class="hint">Актёрский состав пока не добавлен.</p>'}</section>
  <section class="detailSection" id="filmRelated" tabindex="-1"><h3>Похожие дорамы</h3><p class="hint">По жанрам, стране и актёрскому составу.</p>${related.length?rail(related):'<p class="hint">Похожих дорам пока нет.</p>'}</section>
  <section class="detailSection" id="filmTalk" tabindex="-1"><h3>Комментарии</h3><section id="reviews">Загрузка…</section></section></div>`;
@@ -13287,7 +13282,7 @@ function actorDetailMarkup(n,list,pic,birth,localName,place,name,slug){
  <div class="actorCopy"><small class="actorKicker">WIKI DORAMA · АКТЁР</small>${titleBar(label)}${intro?'<p class="actorOriginal">'+esc(intro)+'</p>':''}</div>
  <dl class="actorFacts">${facts.map(([label,value])=>'<div><dt>'+esc(label)+'</dt><dd>'+esc(value)+'</dd></div>').join('')}</dl>
  <div class="actorActions"><button class="secondary actorFavorite" data-fav-actor="${esc(n)}">${actorLike(n)}</button>${typeof editor!=='undefined'&&editor?'<button type="button" class="secondary actorFavorite" data-edit-actor="'+esc(n)+'">Редактировать актёра</button>':''}</div></div>
- <div class="actorBio"><h3>Биография</h3><p class="bio">${bio||'Подтверждённая биография пока не добавлена.'}</p>${slug?'<a class="link" target="_blank" rel="noopener noreferrer" href="https://mydramalist.com/people/'+esc(slug)+'">Профиль на MyDramaList ↗</a>':''}</div></section>
+ <div class="actorBio"><h3>Биография</h3><p class="bio">${bio||'Подтверждённая биография пока не добавлена.'}</p></div></section>
  <section class="actorRatingArea"><div id="actorRating" class="actorRatingCard" aria-live="polite">Загрузка оценок…</div></section>
  <section class="actorWorks"><div class="actorSectionHead"><h3>Фильмография <span>${list.length}</span></h3><small>Сначала новые работы</small></div>
  ${ordered.length?'<div class="grid dramaGrid actorFilmGrid">'+ordered.map((d,i)=>dramaCard(d,{score,eager:i<4})).join('')+'</div>':'<p class="hint">В каталоге пока нет работ этого актёра.</p>'}</section>

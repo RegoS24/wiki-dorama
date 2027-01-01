@@ -52,3 +52,7 @@ console.log('OK: real poster and optional verified banner, protected film contro
 assert.match(actor,/data-edit-actor="Хикари"/);context.actorEditFor=()=>({name:'Новая подпись',birth:'1990-01-02',original:'原名',place:'Токио',bio:'Новая биография'});context.actorDisplayName=()=> 'Новая подпись';
 const changed=api.actorDetailMarkup('Хикари',[d,other],'https://media.example.test/actor/7','1985-11-30','満島','Япония','Hikari','hikari');assert.match(changed,/Новая подпись/);assert.match(changed,/Новая биография/);assert.match(changed,/1990/);assert.match(changed,/Токио/);assert.match(changed,/data-fav-actor="Хикари"/);
 context.editor=false;assert.doesNotMatch(api.actorDetailMarkup('Хикари',[d,other],'','1985-11-30','満島','Япония','Hikari','hikari'),/data-edit-actor/);
+
+assert.doesNotMatch(actor,/Профиль на MyDramaList|mydramalist\.com\/people/);
+const links=fs.readFileSync('public/library.js','utf8').match(/const officialLinks=d=>\[[\s\S]*?\].filter\(Boolean\)/)[0];assert.doesNotMatch(links,/\['(?:Viki|Кинопоиск|MyDramaList|IMDb|Источник дорамы)'/);assert.doesNotMatch(fs.readFileSync('public/library.js','utf8'),/Биография · Википедия/);assert.match(markup,/Авторство материалов/);
+console.log('OK: no outbound catalogue/profile navigation, attribution and licensing credits retained.');
