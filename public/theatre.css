@@ -347,3 +347,23 @@ html[data-theme] .identityHero .providers .provider{min-height:50px;border-radiu
 .authConnection span:first-child{display:grid;gap:3px;min-width:0}.authConnection b{font-size:15px}.authConnection small{color:var(--muted);font-size:12px}.authConnection .authConnected{color:#69bd88;font-weight:800}.authConnection button.secondary{min-height:44px;padding:10px 12px}.authSettingsLink{width:100%;margin:8px 0 16px;min-height:44px}.authFlow .provider:not(.vkLogin):not(.google){color:var(--ink);background:var(--wash);border-color:var(--stroke)}
 
 .catalogPagination{display:grid;justify-items:center;gap:8px;margin:20px auto 28px}.catalogPagination .hint{margin:0}.catalogPagination .more{margin:0;min-height:44px;padding:10px 24px}
+
+/* Member settings share one sticky action bar across all three tabs. */
+html[data-theme] #memberForm .saveBar{box-shadow:none;background:var(--panel);border-top:1px solid var(--stroke)}
+#memberForm .memberFrameChoices{border:0;padding:0;margin:18px 0 20px;min-width:0}
+#memberForm .memberFrameChoices legend{font-weight:700;color:var(--ink);font-size:14px;margin-bottom:10px}
+#memberForm .memberFrameChoices>small{display:block;color:var(--muted);font-size:12px;margin-top:8px}
+.memberFrameGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.memberFrameChoice{position:relative;min-width:0;cursor:pointer}
+.memberFrameChoice>input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;margin:0;z-index:3}
+.memberFrameTile{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:3px;min-height:91px;padding:8px 3px;border:1px solid transparent;border-radius:12px;text-align:center;background:var(--wash);color:var(--ink)}
+.memberFrameTile b{font-size:11px;line-height:1.2;font-weight:650;overflow-wrap:anywhere}
+.memberFrameTile small{font-size:10px;color:var(--muted)}
+.memberFrameArt{display:grid;place-items:center;width:100%;height:53px;overflow:visible}
+.memberFrameArt .framedAvatar{width:37px;height:37px;aspect-ratio:1}
+.memberFrameArt .framedAvatar>img{width:100%;height:100%}
+.memberFrameChoice input:checked+.memberFrameTile{border-color:var(--nav-accent,var(--lilac));background:var(--chip)}
+.memberFrameChoice input:focus-visible+.memberFrameTile{outline:2px solid var(--nav-accent,var(--lilac));outline-offset:2px}
+.memberFrameChoice input:disabled{cursor:not-allowed}
+.memberFrameChoice input:disabled+.memberFrameTile{opacity:.55}
+@media(max-width:420px){.memberFrameGrid{gap:4px}.memberFrameTile{padding:7px 2px;min-height:88px}.memberFrameArt .framedAvatar{width:33px;height:33px}.memberFrameTile b{font-size:10px}}

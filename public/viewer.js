@@ -284,6 +284,7 @@ function viewerSettings(part=0,preferred=null){
  const images=availablePortraitChoices();
  if(connection()?.photo_100)images.unshift([connection().photo_100,-1]);
  const face=images.some(([,i])=>preferred===i)?preferred:images.some(([,i])=>person?.portrait===i)?person.portrait:images[0][1];
+ const frameChoices=()=>avatarFrames.map((f,id)=>{const available=frameAvailable(id);return '<label class="memberFrameChoice"><input type="radio" name="frame" value="'+id+'" '+(wornFrame()===id?'checked':'')+' '+(available?'':'disabled')+' aria-label="'+esc(f.name+(available?'':', закрыта'))+'"><span class="memberFrameTile"><span class="memberFrameArt">'+framedAvatar(avatarChoiceImg(face,images.find(([,i])=>i===face)[0]),id)+'</span><b>'+esc(f.name)+'</b>'+(available?'':'<small>Закрыта</small>')+'</span></label>';}).join('');
  const prefsToggle=(name,text,check)=>`<label class="prefToggle">${text}<input type="checkbox" name="${name}" ${check?'checked':''}></label>`;
  accountDialog(signedIn()?'Настройки профиля':'Новый профиль',`<form id="memberForm" novalidate>
  <div class="sectionTabs">${['Профиль','Интересы','Просмотр'].map((t,i)=>`<button type="button" aria-pressed="${i===0}" data-part="${i}">${t}</button>`).join('')}</div>
@@ -291,6 +292,7 @@ function viewerSettings(part=0,preferred=null){
  <section>
  <div class="miniBanner">${personalCoverView(me)}${framedAvatar(avatarChoiceImg(face,images.find(([,i])=>i===face)[0],'facePreview'))}</div>
  <fieldset class="faces"><legend>Аватар</legend>${images.map(([url,i])=>`<label><input type="radio" name="face" value="${i}" ${face===i?'checked':''} aria-label="${portraitLabel(i)}">${avatarChoiceImg(i,url)}</label>`).join('')}</fieldset>
+ <fieldset class="memberFrameChoices"><legend>Рамка аватара</legend><div class="memberFrameGrid">${frameChoices()}</div><small>Выбери открытую рамку. Она применится после сохранения.</small></fieldset>
  ${vkViewer&&!vkViewer.photo_100?`<button type="button" class="secondary" id="vkPhotoRetry">Загрузить фото из ВК</button><small id="vkPhotoStatus" role="status">${esc(vkPhotoStatus())}</small>`:''}
  <label class="editText">Имя или ник<input required autocomplete="nickname" name="nick" placeholder="Например, Сора" maxlength="32" value="${esc(signedIn()?profileName():'')}"></label>
  ${connection()||account?'<button type="button" class="secondary authSettingsLink" data-member="connections">Связанные аккаунты · Google и ВК</button>':''}
@@ -332,7 +334,13 @@ function viewerSettings(part=0,preferred=null){
  select([0,1,2].includes(part)?part:0);
  form.onchange=e=>{
   const field=e.target;
-  if(field.name==='face'){const image=$('#facePreview'),idx=Number(field.value),url=images.find(([,i])=>i===idx)?.[0];if(!url)return;image.parentElement.querySelector('.avatarMotion')?.remove();image.outerHTML=avatarChoiceImg(idx,url,'facePreview');$('#facePreview').insertAdjacentHTML('afterend',avatarMotionMarkup(idx))}
+  if(field.name==='face'||field.name==='frame'){
+   const idx=Number(form.querySelector('input[name="face"]:checked')?.value),url=images.find(([,i])=>i===idx)?.[0],ring=Number(form.querySelector('input[name="frame"]:checked')?.value);
+   if(!url||!frameAvailable(ring))return;
+   const preview=form.querySelector('.miniBanner .framedAvatar');
+   if(preview)preview.outerHTML=framedAvatar(avatarChoiceImg(idx,url,'facePreview'),ring);
+   if(field.name==='face')for(const art of form.querySelectorAll('.memberFrameArt')){const id=Number(art.closest('label').querySelector('input').value);art.innerHTML=framedAvatar(avatarChoiceImg(idx,url),id)}
+  }
   if(field.name==='cover')$('.miniBanner .myCover').style.backgroundImage='url("'+field.nextElementSibling.src+'")';
  };
  form.onsubmit=e=>{
@@ -341,13 +349,15 @@ function viewerSettings(part=0,preferred=null){
   if(!name||name!==viewerName(name)||bio.length>120||/[<>]/.test(bio)||!images.some(([,i])=>i===portrait)){
    select(0);form.elements.nick.focus();$('#accountError').textContent='Укажи имя до 32 символов. Убери угловые скобки из имени и описания.';return;
   }
+  const selectedFrame=data.get('frame'),frame=selectedFrame===null?wornFrame():Number(selectedFrame);
+  if(!frameAvailable(frame)){select(0);$('#accountError').textContent='Эта рамка пока закрыта.';return}
   if(account){
    Object.assign(account,{name,portrait});
   }else{
    if(!persist('_person',{name,portrait})){$('#accountError').textContent='Не удалось сохранить профиль в браузере.';return}
    devicePerson={name,portrait};
   }
-  Object.assign(me,{bio,genres:data.getAll('genres').filter(x=>genres.includes(x)),theme:data.get('theme'),auto:data.has('auto')});
+  Object.assign(me,{bio,frame,genres:data.getAll('genres').filter(x=>genres.includes(x)),theme:data.get('theme'),auto:data.has('auto')});
   if(data.get('cover')!=='custom'&&covers[Number(data.get('cover'))]){me.cover=Number(data.get('cover'));me.customCover=''}
   if(festival())snow=data.has('snow');
   paused=!data.has('rotate');
