@@ -278,7 +278,7 @@ function cinemaPendingMarkup(d){
  '<div class="cinemaPendingToolbar">'+disabled('Выбор серии','Серия <span>⌄</span>','cinemaPendingPick')+disabled('Выбор озвучки','Озвучка <span>⌄</span>','cinemaPendingPick')+'</div>'+
  '<div class="cinemaPendingCenter" role="status">'+disabled('Воспроизвести',icon('play'),'cinemaPendingPlay')+'<b>Серии пока недоступны</b><small>Просмотр откроется после подключения серий.</small></div>'+
  '<div class="cinemaPendingTransport">'+
- '<input class="cinemaPendingSeek" type="range" min="0" max="100" value="0" disabled aria-label="Позиция просмотра">'+
+ '<div class="cinemaPendingSeek" role="slider" aria-label="Позиция просмотра" aria-disabled="true" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>'+
  '<div class="cinemaPendingRow">'+disabled('Воспроизвести',icon('play'))+disabled('Громкость',glyph('volume'))+'<span class="cinemaPendingClock">00:00 / —:—</span><span class="cinemaPendingSpacer"></span>'+disabled('Качество видео','HD','cinemaPendingQuality')+disabled('Скорость воспроизведения',icon('tune'))+disabled('Полноэкранный режим',glyph('full'))+'</div></div></div>';
 }
 function renderEpisodes(d,selected){
