@@ -47,7 +47,7 @@ def main():
     if os.geteuid()!=0: raise RuntimeError("Run as server administrator")
     if base not in (web/"index.html").read_text(): raise RuntimeError("Unexpected live release; no changes")
     if not db.is_file() or db.is_symlink(): raise RuntimeError("Expected database not found")
-    if subprocess.check_output(["systemctl","show",unit,"-p","WorkingDirectory","--value"],text=True).strip()!=str(api): raise RuntimeError("Unexpected service directory")
+    if subprocess.check_output(["systemctl","show",unit,"-p","WorkingDirectory","--value"]).decode().strip()!=str(api): raise RuntimeError("Unexpected service directory")
     run("systemctl","is-active","--quiet",unit)
     if shutil.disk_usage("/root").free<400*1024*1024: raise RuntimeError("Not enough disk space for safe backup")
     if "batch" not in (api/"storage.mjs").read_text(): raise RuntimeError("Adapter does not support batch")
@@ -64,7 +64,7 @@ def main():
       candidate=stage/"candidate.mjs"
       run("node",str(stage/"backend/integrate-club-feed.mjs"),str(worker),str(candidate))
       run("node","--check",str(candidate))
-      run("node","backend/verify-club-feed.mjs",cwd=stage)
+      run("node","backend/verify-club-feed.mjs",cwd=str(stage))
       with sqlite3.connect("file:"+str(db)+"?mode=ro",uri=True) as ro:
         need={"catalog","profiles","roles","feedback"}
         if not need.issubset(tables(ro)): raise RuntimeError("Unexpected DB schema")
@@ -115,14 +115,14 @@ console.log('WIKI_REAL_WORKER_FIXTURE_OK');
          if dest.exists():
             b=backup/name;b.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(dest,b);restore_mode(dest,b);present.add(name)
       # Consistent SQLite backup. Keep it private; do not copy it over live data on rollback.
-      with sqlite3.connect("file:"+str(db)+"?mode=ro",uri=True) as ro, sqlite3.connect(backup/"catalog.sqlite") as saved:
-        ro.backup(saved)
+      run("node","--input-type=module","-e","import {DatabaseSync,backup} from \"node:sqlite\";const src=new DatabaseSync(process.argv[1],{readOnly:true});await backup(src,process.argv[2]);src.close();",str(db),str(backup/"catalog.sqlite"))
+      with sqlite3.connect(str(backup/"catalog.sqlite")) as saved:
         if saved.execute("PRAGMA quick_check").fetchone()[0]!="ok": raise RuntimeError("Backup integrity failed")
       os.chmod(backup/"catalog.sqlite",0o600)
       print("WIKI_BACKUP_OK",backup,flush=True)
       if hashlib.sha256(worker.read_bytes()).digest()!=original or base not in (web/"index.html").read_text(): raise RuntimeError("Source changed during preparation")
       migration=(stage/"backend/club-feed.sql").read_text()
-      with sqlite3.connect(db,timeout=20) as live:
+      with sqlite3.connect(str(db),timeout=20) as live:
         live.execute("PRAGMA foreign_keys=ON")
         live.executescript("BEGIN IMMEDIATE;\n"+migration+"\nCOMMIT;")
         if not {"club_posts","club_comments","club_awards","club_weekly_winners"}.issubset(tables(live)): raise RuntimeError("Migration failed")
