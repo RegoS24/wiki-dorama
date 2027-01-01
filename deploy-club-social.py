@@ -10,6 +10,7 @@ manifest={
   "public/editor.js": "4dd1e0326582f20c7a652cdbffe09151a05b59b2",
   "public/recovery.js": "94b9adb0b9466a20b31b361ee1ae9044b643af7f",
   "ru/index.html": "d4a995b8bc0b6a554742bbd3cdf599af3575844b",
+  "public/assets/avatar-base-sakura.webp": "f7f03f968fce0fceff58684a0755e70bbc0f078d",
   "backend/club-feed.mjs": "53be577b102d2d29fba19b1d91aafc07786121f3",
   "backend/club-feed.sql": "dde0e34ef1418784cd4effeb235fd25229c7d804",
   "backend/integrate-club-feed.mjs": "bb89c42b861540eafe7d0f23055dd162290fcb92",
