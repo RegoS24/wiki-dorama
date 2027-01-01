@@ -7,6 +7,7 @@ function mergeGuest(){
  for(const [key,value] of Object.entries(other)){
   if(key==='history')continue;
   if(key==='rewardNotifications'){me[key]=mergeRewardNotifications(me[key],value);continue}
+  if(key==='notificationActions'){me[key]=mergeNoticeActions(me[key],value);continue}
   if(['unlockedFrames','unlockedAchievements','unlockedAvatars','albumCards','albumClaimed','cards'].includes(key)&&Array.isArray(value)){me[key]=uniq([...(me[key]||[]),...value]);continue}
   if(JSON.stringify(me[key])===guestSnapshot[key])me[key]=value;
  }
@@ -50,18 +51,44 @@ function rememberRewardReads(rows){
  if(changed)try{const key=rewardReadKey();if(key)localStorage.setItem(key,JSON.stringify([...reads].sort((a,b)=>b[1]-a[1]).slice(0,2000)))}catch{}
  return reads;
 }
+// A deleted notification is a durable tombstone, not a deleted reward.
+function mergeNoticeActions(...lists){
+ const rows=new Map();
+ for(const list of lists)for(const r of Array.isArray(list)?list:[]){
+  if(!Array.isArray(r)||typeof r[0]!=='string'||r[0].length>120||!Number.isFinite(r[1]))continue;
+  const old=rows.get(r[0]);rows.set(r[0],[r[0],Math.max(r[1],old?.[1]||0),!!r[2]||!!old?.[2]]);
+ }
+ return [...rows.values()].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).slice(0,600);
+}
+function noticeActions(){
+ let local=[];try{const key=rewardReadKey();if(key)local=JSON.parse(localStorage.getItem(key+'_actions')||'[]')}catch{}
+ return mergeNoticeActions(me?.notificationActions,local);
+}
+function noticeActionMap(){return new Map(noticeActions().map(r=>[r[0],r]))}
+function visibleRewardNotifications(){
+ const actions=noticeActionMap();return rewardNotificationRows().filter(e=>!actions.get(e.id)?.[2]);
+}
+function commitNoticeAction(id,deleted){
+ if(!me||typeof id!=='string'||id.length>120)return;
+ const rows=mergeNoticeActions(noticeActions(),[[id,Date.now(),!!deleted]]);
+ me.notificationActions=rows;
+ try{const key=rewardReadKey();if(key)localStorage.setItem(key+'_actions',JSON.stringify(rows))}catch{}
+ me.rewardNotifications=rewardNotificationRows();saveMe();
+}
 function rewardNotificationRows(){
- const rows=mergeRewardNotifications(me?.rewardNotifications),reads=rememberRewardReads(rows);
- return rows.map(e=>reads.has(e.id)&&!e.seen?{...e,seen:true}:e);
+ const rows=mergeRewardNotifications(me?.rewardNotifications),reads=rememberRewardReads(rows),actions=noticeActionMap();
+ return rows.map(e=>(reads.has(e.id)||actions.has(e.id))&&!e.seen?{...e,seen:true}:e);
 }
 function reconcileRewardReads(){
  if(!me)return false;
  const rows=rewardNotificationRows(),old=mergeRewardNotifications(me.rewardNotifications),changed=rows.some((e,i)=>e.seen&&!old[i]?.seen);
  if(changed)me.rewardNotifications=rows;
- return changed;
+ const actions=noticeActions(),actionChanged=JSON.stringify(actions)!==JSON.stringify(me.notificationActions||[]);
+ if(actionChanged)me.notificationActions=actions;
+ return changed||actionChanged;
 }
 function recordRewardNotification(id,kind,title,detail,cardKey){
- if(!me||rewardNotificationRows().some(e=>e.id===id)||rewardReadReceipts().has(id))return false;
+ if(!me||rewardNotificationRows().some(e=>e.id===id)||rewardReadReceipts().has(id)||noticeActionMap().has(id))return false;
  me.rewardNotifications=mergeRewardNotifications(me.rewardNotifications,[{id,kind,title,detail,cardKey,stamp:Date.now(),seen:false}]);return true;
 }
 function readRewardNotifications(){

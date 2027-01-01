@@ -23,6 +23,7 @@ const icons={
  star:'<path stroke="none" fill="currentColor" d="M12 0C14.3 9 15 9.7 24 12c-9 2.3-9.7 3-12 12C9.7 15 9 14.3 0 12 9 9.7 9.7 9 12 0"/>',
  glint:'<g fill="currentColor" stroke="none"><path d="m8 4 .65 8 5-3.8-4 5L17 14l-7.35.8 4 5-5-3.8L8 24l-.7-8-5 3.8 4-5L0 14l6.3-.8-4-5 5 3.8Z"/><path d="M20 0c.6 3.2 1 3.6 4 4.4-3 .5-3.4 1-4 4.4-.7-3.4-1-3.9-4-4.4 3-.8 3.3-1.2 4-4.4"/></g>',
  close:'<path d="m6 6 12 12M6 18 18 6"/>',
+ trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5m4-5v5"/>',
  share:'<circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><circle cx="5" cy="12" r="3"/><path d="M8 11 15 6M8 13l7 5"/>'
 };
 function icon(key){return '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9">'+icons[key]+'</svg>'}
@@ -377,8 +378,8 @@ function resetTracking(){
 function episodeReadReceipt(e){return 'episode:'+e.id+':'+e.episode+':'+e.kind+':'+e.date}
 function trackingVisibleState(state){
  if(!state||!Array.isArray(state.notifications)||typeof rewardReadReceipts!=='function')return state;
- const receipts=rewardReadReceipts();let removed=0;
- const notifications=state.notifications.map(e=>{if(!e.seen&&receipts.has(episodeReadReceipt(e))){removed++;return {...e,seen:true}}return e});
+ const receipts=rewardReadReceipts(),actions=typeof noticeActionMap==='function'?noticeActionMap():new Map();let removed=0;
+ const notifications=state.notifications.map(e=>{const key=episodeReadReceipt(e);if(!e.seen&&(receipts.has(key)||actions.has(key))){removed++;return {...e,seen:true}}return e}).filter(e=>!actions.get(episodeReadReceipt(e))?.[2]);
  return {...state,notifications,unread:Math.max(0,(state.unread||0)-removed)};
 }
 function rememberEpisodeReads(state){
@@ -392,14 +393,13 @@ function updateTrackingUI(){
   const on=enabled.has(+b.dataset.trackToggle);
   b.setAttribute('aria-pressed',String(on));b.innerHTML=icon(on?'check':'bell')+'<span>'+(on?'Отслеживаю':'Отслеживать')+'</span>';
  }
- const recent=typeof rewardNotificationRows==='function'?rewardNotificationRows():[];
+ const recent=typeof visibleRewardNotifications==='function'?visibleRewardNotifications():[];
  const n=(trackingVisibleState(active)?.unread||0)+recent.filter(e=>!e.seen).length;
  for(const badge of document.querySelectorAll('[data-track-badge]')){badge.hidden=!n;badge.textContent=n>99?'99+':n||''}
  for(const bell of document.querySelectorAll('[data-track-inbox].trackBell'))bell.setAttribute('aria-label',n?'Уведомления · '+n+' новых':'Уведомления');
- const rewardsBox=modal.querySelector('#rewardInboxBody');if(rewardsBox)renderRewardInbox(rewardsBox);
+ const rewardsBox=modal.querySelector('#notificationInboxBody');if(rewardsBox)renderNotificationInbox(rewardsBox);
  const settings=document.querySelector('[data-tracking-settings]');if(settings&&active)settings.innerHTML=trackingChannels(active);
- const box=modal.querySelector('#trackInboxBody');
- if(box&&active)renderTrackingInbox(box,active);
+
 }
 async function refreshTracking(force=false){
  if(!account||fileEdition){resetTracking();return null}
@@ -418,15 +418,7 @@ async function refreshTracking(force=false){
  trackingFlight=(async()=>{const result=await trackCall('track.status');if(serial===trackingSerial&&account===acc){trackingCache=result;trackingLast=Date.now();updateTrackingUI()}return result})().finally(()=>{if(serial===trackingSerial)trackingFlight=null});
  return trackingFlight;
 }
-function renderTrackingInbox(box,state){
- if(!box.isConnected)return;
- state=trackingVisibleState(state);
- const rows=state.following,events=state.notifications;
- box.innerHTML=`<section class="trackInboxSection"><div class="trackSectionHead"><h3>Новые серии <span>${state.unread||0}</span></h3>${state.unread?'<button class="link" data-track-read>Прочитать все</button>':''}</div>
- ${events.length?'<div class="trackList">'+events.map(e=>{const d=movie(e.id);return `<button class="trackEvent ${e.seen?'':'trackUnread'}" data-open="${e.id}">${d?'<img alt="" src="'+esc(art(d))+'">':'<span class="trackEmblem">'+icon('bell')+'</span>'}<span><b>${esc(d?.title||'Дорама')}</b><small>${e.kind==='available'?'Серия добавлена в каталог':'Эфир по расписанию'} · ${esc(epText(e.episode))}</small><small>${esc(displayDate(e.date))}</small></span>${e.seen?'':'<i aria-label="Новое"></i>'}</button>`}).join('')+'</div>':'<div class="trackEmpty"><span class="trackEmblem">'+icon('bell')+'</span><b>Пока нет новых уведомлений</b><p>Здесь появятся напоминания о сериях выбранных дорам.</p></div>'}</section>
- <section class="trackInboxSection"><div class="trackSectionHead"><h3>Отслеживаемые <span>${rows.length}</span></h3><button class="link" data-nav="catalog" data-track-catalog>Найти онгоинги ›</button></div>
- ${rows.length?'<div class="trackList">'+rows.map(s=>{const d=movie(s.id);return `<div class="trackFollow"><button class="trackEvent" data-open="${s.id}">${d?'<img alt="" src="'+esc(art(d))+'">':''}<span><b>${esc(s.title)}</b><small>${s.ended?'Показ завершён':s.next?esc(epText(s.next.key))+' · '+esc(displayDate(s.next.date)):'Дата следующей серии уточняется'}</small></span></button><button class="secondary" data-track-remove="${s.id}" aria-label="Отключить уведомления: ${esc(s.title)}">Отключить</button></div>`}).join('')+'</div>':'<p class="hint">Открой онгоинг в каталоге и нажми «Отслеживать».</p>'}</section><section class="trackInboxSection"><h3>Способы доставки</h3>${trackingChannels(state)}</section>`;
-}
+function renderTrackingInbox(box,state){renderNotificationInbox(box,state)}
 function rewardNoticeVisual(e){
  const [kind,id,task]=e.id.split(':');
  if(e.kind==='achievement'&&kind==='achievement'&&typeof milestones!=='undefined'){
@@ -443,32 +435,47 @@ function rewardNoticeVisual(e){
  }
  return {name:e.detail,detail:'',art:'<span class="trackEmblem">'+icon(({quest:'check',achievement:'star',frame:'glint',avatar:'user',card:'sets'})[e.kind]||'bell')+'</span>'};
 }
-function renderRewardInbox(box){
+function notificationRows(state=trackingOwner===account?.key?trackingCache:null){
+ const rewards=typeof visibleRewardNotifications==='function'?visibleRewardNotifications():[];
+ const rows=rewards.map(e=>{const v=rewardNoticeVisual(e);return {id:e.id,kind:e.kind,seen:e.seen,stamp:e.stamp,name:v.name||e.title,label:e.title,art:v.art}});
+ for(const e of trackingVisibleState(state)?.notifications||[]){
+  const d=movie(e.id),name=d?.title||'Дорама',stamp=Number.isFinite(e.stamp)?e.stamp:Date.parse(e.date);
+  rows.push({id:episodeReadReceipt(e),kind:'episode',seen:!!e.seen,stamp:Number.isFinite(stamp)?stamp:0,name:name+' · '+epText(e.episode),label:e.kind==='available'?'Серия добавлена в каталог':'Эфир по расписанию',art:d?'<img class="rewardNoticePoster" alt="" src="'+esc(art(d))+'">':'<span class="trackEmblem">'+icon('bell')+'</span>'});
+ }
+ return rows.sort((a,b)=>b.stamp-a.stamp||a.id.localeCompare(b.id));
+}
+function renderNotificationInbox(box,state){
  if(!box?.isConnected)return;
- const recent=typeof rewardNotificationRows==='function'?rewardNotificationRows():[],unread=recent.filter(e=>!e.seen).length;
- box.innerHTML='<section class="trackInboxSection"><div class="trackSectionHead"><h3>Достижения и задания <span>'+unread+'</span></h3>'+(unread?'<button class="link" data-reward-read>Прочитать все</button>':'')+'</div>'+
- (recent.length?'<div class="trackList">'+recent.map(e=>{const v=rewardNoticeVisual(e);return '<div class="trackEvent rewardNotice '+(e.seen?'':'trackUnread')+'"><div class="rewardNoticeArt" data-kind="'+e.kind+'">'+v.art+'</div><span class="rewardNoticeCopy"><small class="rewardNoticeLabel">'+esc(e.title)+'</small><b>'+esc(v.name)+'</b>'+(v.detail&&v.detail!==v.name?'<small>'+esc(v.detail)+'</small>':'')+'<small>'+esc(new Date(e.stamp).toLocaleString('ru-RU',{dateStyle:'medium',timeStyle:'short'}))+'</small></span>'+(e.seen?'':'<i aria-label="Новое"></i>')+'</div>'}).join('')+'</div>':'<div class="trackEmpty"><span class="trackEmblem">'+icon('star')+'</span><b>Пока нет уведомлений о наградах</b><p>Новые достижения и выполненные задания появятся здесь.</p></div>')+'</section>';
+ const rows=notificationRows(state);
+ box.innerHTML=rows.length?'<div class="noticeList">'+rows.map(e=>'<article class="noticeRow rewardNotice '+(e.seen?'noticeSeen':'noticeNew')+'"><div class="rewardNoticeArt" data-kind="'+e.kind+'">'+e.art+'</div><div class="noticeCopy"><b>'+esc(e.name)+'</b><small>'+esc(e.label)+(e.stamp?' · '+esc(new Date(e.stamp).toLocaleString('ru-RU',{dateStyle:'medium',timeStyle:'short'})):'')+'</small></div><div class="noticeActions"><button type="button" class="noticeRead" data-notice-read="'+esc(e.id)+'" '+(e.seen?'disabled':'')+' aria-label="'+esc('Просмотрено: '+e.name)+'">'+icon('check')+'<span>Просмотрено</span></button><button type="button" class="noticeDelete" data-notice-delete="'+esc(e.id)+'" aria-label="'+esc('Удалить: '+e.name)+'">'+icon('trash')+'<span>Удалить</span></button></div></article>').join('')+'</div>':'<div class="noticeEmpty">'+icon('bell')+'<p>Нет уведомлений</p></div>';
+}
+async function applyNotificationAction(id,deleted){
+ const row=notificationRows().find(e=>e.id===id);if(!row||(!deleted&&row.seen))return;
+ commitNoticeAction(id,deleted);updateTrackingUI();
+ // The server exposes a batch acknowledgement, not a per-event delete.
+ // Acknowledge only when every unread item in that exact batch was handled.
+ const state=trackingOwner===account?.key?trackingCache:null;
+ if(account&&state?.unread&&Number.isFinite(state.through)&&Array.isArray(state.notifications)&&state.notifications.filter(e=>!e.seen).length===state.unread&&!trackingVisibleState(state).unread){
+  try{await trackCall('track.read',{through:state.through});await refreshTracking(true)}catch{/* The encrypted profile and local receipt retain the action. */}
+ }
 }
 async function openTrackingInbox(){
- show(titleBar('Уведомления')+'<div class="trackInbox"><section class="trackIntro"><span class="trackEmblem">'+icon('bell')+'</span><div><h3>Твои уведомления</h3><p>Достижения, задания, награды и новые серии любимых дорам.</p></div></section><div id="rewardInboxBody" aria-live="polite"></div><div id="trackInboxBody" aria-live="polite"></div></div>');
- renderRewardInbox($('#rewardInboxBody'));
- if(typeof rewardNotificationRows==='function'&&typeof readRewardNotifications==='function'&&rewardNotificationRows().some(e=>!e.seen)){readRewardNotifications();updateTrackingUI()}
- const box=$('#trackInboxBody');if(!account){box.innerHTML='<section class="trackInboxSection"><h3>Новые серии</h3><p class="hint">Для синхронизации подписок нужен общий облачный профиль. Награды на этом устройстве доступны выше.</p><button class="secondary" data-member="cloud-gate">Подключить профиль</button></section>'+trackingChannels();return}
- box.textContent='Загружаю уведомления…';
- try{const acc=account;if(trackingCache&&trackingOwner===acc.key)renderTrackingInbox(box,trackingCache);const state=await refreshTracking(true);if(box.isConnected&&account===acc&&state?.unread&&Number.isFinite(state.through)){rememberEpisodeReads(state);updateTrackingUI();try{await trackCall('track.read',{through:state.through});await refreshTracking(true)}catch{/* Read receipts remain visible on this device and will be synced when the inbox is opened again. */}}}catch(e){if(box.isConnected)box.innerHTML='<p class="hint">'+esc(e.message)+'</p><button class="secondary" data-track-inbox>Повторить</button>'}
+ show(titleBar('Уведомления')+'<div class="trackInbox noticeInbox"><div id="notificationInboxBody" aria-live="polite"></div></div>');
+ const box=$('#notificationInboxBody');renderNotificationInbox(box);
+ if(!account)return;
+ try{await refreshTracking(true);if(box.isConnected)renderNotificationInbox(box)}catch{/* Keep existing notifications visible even offline. */}
 }
 function initTracking(){
  document.addEventListener('click',async e=>{
-  const b=e.target.closest('[data-track-inbox],[data-track-toggle],[data-track-remove],[data-track-read],[data-reward-read],[data-track-channel-on],[data-track-channel-off]');
+  const b=e.target.closest('[data-track-inbox],[data-track-toggle],[data-track-remove],[data-notice-read],[data-notice-delete],[data-track-channel-on],[data-track-channel-off]');
   if(!b)return;
   if('trackInbox'in b.dataset){openTrackingInbox();return}
-  if('rewardRead'in b.dataset){if(typeof readRewardNotifications==='function')readRewardNotifications();updateTrackingUI();return}
+  if('noticeRead'in b.dataset||'noticeDelete'in b.dataset){await applyNotificationAction(b.dataset.noticeRead||b.dataset.noticeDelete,'noticeDelete'in b.dataset);return}
   if(!account){if(typeof openCloudGate==='function')openCloudGate();else message('Подключи общий профиль, чтобы получать уведомления.');return}
   if(b.disabled)return;b.disabled=true;
   try{
    if(b.dataset.trackChannelOn){if(b.dataset.trackChannelOn==='gmail')await connectTrackingGmail();else await connectTrackingVK();return}
    if(b.dataset.trackChannelOff){await trackCall('track.channel.disable',{channel:b.dataset.trackChannelOff});await refreshTracking(true);message('Канал отключён');return}
-   if('trackRead'in b.dataset){rememberEpisodeReads(trackingCache);updateTrackingUI();await trackCall('track.read',{through:trackingCache?.through});await refreshTracking(true);return}
    const id=+(b.dataset.trackToggle||b.dataset.trackRemove),enabled='trackToggle'in b.dataset&&b.getAttribute('aria-pressed')!=='true';
    await trackCall('track.set',{id,enabled});trackingLast=0;
    // Fetch the definitive state rather than relying on an optimistic local toggle.

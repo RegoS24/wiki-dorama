@@ -410,3 +410,22 @@ html[data-theme] body>header .trackBell{display:grid;visibility:visible;opacity:
 .rewardNotice .rewardNoticeLabel{color:var(--gold);font-weight:650}
 .rewardNotice .rewardNoticeCopy{gap:4px;min-width:0;flex:1}
 @media(max-width:400px){.rewardNotice .rewardNoticeArt{width:48px;height:48px;flex-basis:48px}.rewardNotice .rewardNoticeArt .framedAvatar{width:38px;height:38px}}
+
+/* One quiet notification list, matching the site's shared emerald/gold theme. */
+.noticeInbox{padding:4px 0 16px}
+.noticeList{display:grid;gap:8px}
+.noticeRow{display:grid;grid-template-columns:64px minmax(0,1fr) auto;align-items:center;gap:14px;padding:12px 14px;border:1px solid var(--stroke);border-radius:14px;background:var(--panel);color:var(--ink);box-shadow:none}
+.noticeNew{border-color:var(--gold);background:var(--wash)}
+.noticeCopy{display:grid;gap:5px;min-width:0}
+.noticeCopy b{font-size:.98rem;line-height:1.35;overflow-wrap:anywhere}
+.noticeCopy small{color:var(--muted);font-size:.78rem;line-height:1.3}
+.noticeActions{display:flex;flex-direction:column;align-items:stretch;gap:4px}
+.noticeActions button{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:32px;padding:5px 9px;border:0;border-radius:8px;background:transparent;color:var(--muted);font-size:.78rem;white-space:nowrap;box-shadow:none}
+.noticeActions button svg{width:15px;height:15px}
+.noticeActions .noticeRead:not(:disabled){color:var(--gold)}
+.noticeActions .noticeRead:disabled{color:var(--success);opacity:1;cursor:default}
+.noticeActions .noticeDelete:hover,.noticeActions .noticeRead:not(:disabled):hover{background:var(--chip);color:var(--ink)}
+.noticeEmpty{display:grid;justify-items:center;gap:10px;padding:36px 12px;color:var(--muted)}
+.noticeEmpty svg{width:34px;height:34px;color:var(--gold)}
+.noticeEmpty p{margin:0}
+@media(max-width:540px){.noticeRow{grid-template-columns:48px minmax(0,1fr);gap:8px 10px;padding:10px}.noticeRow .rewardNoticeArt{width:48px;height:48px}.noticeActions{grid-column:2;flex-direction:row;justify-content:flex-start;gap:8px}.noticeActions button{min-height:36px;padding:5px 8px}.noticeCopy b{font-size:.94rem}}
