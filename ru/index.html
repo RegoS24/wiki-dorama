@@ -2072,6 +2072,19 @@ html[data-theme] .hero .primary,html[data-theme] #member,html[data-theme] .movie
 /* Route navigation alone animates; replacing results never flashes the catalogue. */
 html[data-theme] #main>section{animation:none}
 
+
+/* Pull-to-refresh on touch screens; no page reload or movement of content. */
+@media(max-width:900px),(pointer:coarse){
+ html[data-theme][data-pull-refresh="1"],html[data-theme][data-pull-refresh="1"] body{overscroll-behavior-y:contain}
+}
+html[data-theme] .pullRefreshIndicator{position:fixed;z-index:1400;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);transform:translate(-50%,calc(var(--pull-offset,0px) - 70px));display:flex;align-items:center;gap:8px;max-width:calc(100vw - 24px);white-space:nowrap;pointer-events:none;border-radius:28px;padding:10px 15px;background:var(--panel);color:var(--ink);box-shadow:0 6px 25px var(--shadow);border:1px solid var(--stroke);font-weight:650;font-size:.81rem;transition:transform .18s ease,opacity .18s ease}
+html[data-theme][data-vk-shell] .pullRefreshIndicator{top:max(10px,var(--vkShellTop,0px))}
+html[data-theme] .pullRefreshIndicator i{width:16px;height:16px;flex-shrink:0;border:2px solid var(--stroke);border-top-color:var(--gold,#C7A65A);border-radius:50%}
+html[data-theme] .pullRefreshIndicator[data-state=loading] i{animation:wikiPullSpin .85s linear infinite}
+html[data-theme] .pullRefreshIndicator[data-state=result] i{border-color:var(--accent,#318060)}
+@keyframes wikiPullSpin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){html[data-theme] .pullRefreshIndicator{transition:none}html[data-theme] .pullRefreshIndicator[data-state=loading] i{animation:none}}
+
 /* Generated, separately packed transparent artwork. Stable data-ring IDs preserve earned rewards. */
 .framedAvatar{position:relative;display:inline-grid;flex:none;border-radius:50%;isolation:isolate;font-style:normal;overflow:visible}
 .framedAvatar>img{display:block;object-fit:cover;border-radius:50%}
@@ -11324,6 +11337,73 @@ async function checkSecondAddress(){
  return res.ok&&res.headers.get('Content-Type')?.includes('text/html');
 }
 
+
+// Refresh published content-addressed artwork in place, including the open detail.
+// Do not clear the account, search, scroll position, playback or comment drafts.
+function refreshSharedImages(root=document){
+ if(typeof root?.querySelectorAll!=='function')return;
+ const update=(img,url)=>{
+  if(!url||!img||new URL(url,document.baseURI).href===img.src&&!img.dataset.posterFailed)return;
+  const wasThumb=img.dataset.cardThumb==='1'||img.matches('.poster img,.rail img,.actorFilmGrid img');
+  img.removeAttribute('srcset');delete img.dataset.cardThumb;delete img.dataset.posterFailed;delete img.dataset.posterRetried;
+  if(typeof posterAttempts!=='undefined')posterAttempts.delete(img);
+  if(typeof actorAttempts!=='undefined')actorAttempts.delete(img);
+  if(wasThumb&&typeof cardThumbUrl==='function'){const thumb=cardThumbUrl(url);if(thumb){img.srcset=thumb;img.dataset.cardThumb='1'}}
+  img.src=url;
+ };
+ for(const img of root.querySelectorAll('img[data-poster-id]')){const d=movie(+img.dataset.posterId);if(d?.cover)update(img,mediaURL(d.cover))}
+ for(const img of root.querySelectorAll('img[data-actor]')){const url=editedActorPhoto(img.dataset.actor);if(url)update(img,url)}
+ if(modal?.open&&modal.dataset?.titleId&&typeof modal.querySelector==='function'){const d=movie(+modal.dataset.titleId),hero=modal.querySelector('.premiumFilmHero');if(d&&hero){const backdrop=filmBackdrop(d);hero.style.setProperty('--still','url('+JSON.stringify(backdrop.source)+')');hero.classList.toggle('hasWideArt',backdrop.wide);hero.classList.toggle('hasPosterAtmosphere',!backdrop.wide)}}
+}
+const pullRefreshThreshold=72;
+function pullRefreshStep(dx,dy,top){
+ if(!top||dy<-10||Math.abs(dx)>Math.max(14,dy*.8))return {cancel:true,distance:0,ready:false};
+ return {cancel:false,distance:Math.min(104,Math.max(0,dy*.6)),ready:dy*.6>=pullRefreshThreshold};
+}
+function installPullRefresh(){
+ if(localEdition||fileEdition||document.documentElement.dataset.pullRefresh==='1')return;
+ document.documentElement.dataset.pullRefresh='1';
+ let drag=null,busy=false,pill=null,hideTimer=null;
+ const root=document.scrollingElement||document.documentElement;
+ const topOf=scope=>(scope===root?Math.max(0,window.scrollY||0):scope.scrollTop)<=1;
+ const pickScope=target=>{
+  if(!target||target.closest('input,textarea,select,[contenteditable=true],video,iframe,.wikiSelectMenu,.vikiLog,.rail,.shelfRail,.hero'))return null;
+  const scope=modal.open?(modal.contains(target)?modal:null):root;
+  if(!scope||!topOf(scope))return null;
+  for(let n=target;n&&n!==scope&&n!==document.body;n=n.parentElement){const css=getComputedStyle(n);if(/auto|scroll/.test(css.overflowY)&&n.scrollHeight>n.clientHeight+2)return null}
+  return scope;
+ };
+ const clear=()=>{clearTimeout(hideTimer);if(pill){pill.remove();pill=null}};
+ const paint=(scope,text,state,distance)=>{
+  if(!pill){pill=document.createElement('div');pill.className='pullRefreshIndicator';pill.setAttribute('role','status');pill.setAttribute('aria-live','polite');pill.innerHTML='<i aria-hidden="true"></i><span></span>';(scope===root?document.body:scope).append(pill)}
+  pill.dataset.state=state;
+  pill.style.setProperty('--pull-offset',distance+'px');pill.querySelector('span').textContent=text;
+ };
+ const finish=async scope=>{
+  busy=true;drag=null;paint(scope,'Обновляем…','loading',pullRefreshThreshold);
+  let ok=false;
+  try{ok=await loadCatalog(true)===true;if(ok){refreshSharedImages();retryPosters()}}catch{}
+  paint(scope,ok?'Обновлено':'Не удалось обновить','result',pullRefreshThreshold);
+  busy=false;hideTimer=setTimeout(clear,750);
+ };
+ document.addEventListener('touchstart',ev=>{
+  if(busy||startupHydrating||ev.touches.length!==1||typeof playing!=='undefined'&&playing)return;
+  const scope=pickScope(ev.target);if(!scope)return;
+  clear();const t=ev.touches[0];drag={scope,x:t.clientX,y:t.clientY,ready:false,active:false};
+ },{passive:true});
+ document.addEventListener('touchmove',ev=>{
+  if(!drag)return;
+  if(ev.touches.length!==1){drag=null;clear();return}
+  const t=ev.touches[0],step=pullRefreshStep(t.clientX-drag.x,t.clientY-drag.y,topOf(drag.scope));
+  if(step.cancel){drag=null;clear();return}
+  if(step.distance<5&&!drag.active)return;
+  drag.active=true;drag.ready=step.ready;if(ev.cancelable)ev.preventDefault();
+  paint(drag.scope,step.ready?'Отпустите для обновления':'Потяните вниз','pull',step.distance);
+ },{passive:false});
+ document.addEventListener('touchend',()=>{if(!drag)return;const {scope,ready,active}=drag;drag=null;if(!ready||!active){clear();return}finish(scope)},{passive:true});
+ document.addEventListener('touchcancel',()=>{if(!busy){drag=null;clear()}},{passive:true});
+}
+
 </script>
 <script>
 'use strict';
@@ -11442,16 +11522,16 @@ function catalogDeepLink(final=false){
  }else if(final||modal.open||!match)initialLink=false;
 }
 async function loadCatalog(quiet=false,bootRequest=false){
- if(localEdition){catalogChecked=true;return}
+ if(localEdition){catalogChecked=true;return false}
  // Auth/profile callbacks during startup all converge on the final scoped read.
- if(startupHydrating&&!bootRequest)return;
+ if(startupHydrating&&!bootRequest)return false;
  const caller=account,scope=localKey,device=identity,version=++loadGeneration,recovered=!online&&!initialLink;
  const wasOnline=online,wasEditor=editor,wasChecked=catalogChecked;
  const currentRequest=()=>caller===account&&scope===localKey&&device===identity&&loadGeneration===version;
  let changed=false,heroChanged=false;
  try{
   const data=await rpc('load');
-  if(!currentRequest())return;
+  if(!currentRequest())return false;
   if(!data.person)throw Error();
   auth=data;editor=data.editor;online=true;catalogChecked=true;
   const {items,actors,prefs,hits,votes}=data;
@@ -11467,7 +11547,7 @@ async function loadCatalog(quiet=false,bootRequest=false){
   }
   if(ownerSite)fetch('/api/catalog').then(r=>r.json()).then(r=>oldDrafts=r.items||{}).catch(()=>{});
  }catch(error){
-  if(!currentRequest())return;
+  if(!currentRequest())return false;
   online=false;catalogChecked=true;watchCatalog(false,error?.status);
   if(!quiet){
    const code=Number.isInteger(error?.status)?' (HTTP '+error.status+')':error?.name==='TimeoutError'||error?.name==='AbortError'?' (время ожидания истекло)':' (нет ответа сервера)';
@@ -11477,13 +11557,15 @@ async function loadCatalog(quiet=false,bootRequest=false){
    const currentFilm=movie(+modal.dataset.titleId);
    if(currentFilm){reviews(currentFilm);voteView(currentFilm)}
   }
-  if(quiet&&recovered)return;
+  if(quiet&&recovered)return false;
  }
  const modeChanged=wasOnline!==online||wasEditor!==editor||wasChecked!==catalogChecked;
  if(changed||modeChanged){
   if(!deferStartupRender(heroChanged))refreshCatalogView(heroChanged);
  }
  if(!startupHydrating)catalogDeepLink(true);
+ if(changed&&!startupHydrating&&typeof refreshSharedImages==='function')refreshSharedImages();
+ return online;
 }
 function setIdentity(){
  identity=local('_identity',null)||Array.from(crypto.getRandomValues(new Uint8Array(32)),x=>x.toString(16).padStart(2,'0')).join('');
@@ -11495,7 +11577,7 @@ function boot(){
  document.addEventListener('error',imageFallback,true);monitorArt();
  window.addEventListener('online',()=>{retryPosters();loadCatalog(true);if(account?.pending&&!account.conflict)flushProfile().catch(()=>{})});
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)retryPosters()});
- watchAppearance();setIdentity();
+ watchAppearance();setIdentity();if(typeof installPullRefresh==='function')installPullRefresh();
  const initial=emptyCatalogue();
  catalogChecked=localEdition;
  try{applyCatalogSnapshot(localEdition?initial:local('_catalog',initial))}catch{applyCatalogSnapshot(initial)}
@@ -11513,7 +11595,7 @@ function boot(){
   startupDirty=false;startupHomeDirty=false;
  };
  if(!vk) $('footer').insertAdjacentHTML('beforeend','<a href="https://vk.ru/app54996619">Открыть в ВК</a>');
- document.addEventListener('visibilitychange',()=>{if(!document.hidden&&(!modal.open||!online))loadCatalog(true)});
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&(!modal.open||!online||typeof newVKProfileScope!=='undefined'&&newVKProfileScope))loadCatalog(true)});
  // Bound the splash: an offline or slow network must never stop the site opening.
  let remembered=false;try{remembered=!!localStorage.getItem(rememberKey())}catch{}
  const hasSession=!!(vk||typeof socialSession==='function'&&socialSession()||remembered);

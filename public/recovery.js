@@ -125,3 +125,70 @@ async function checkSecondAddress(){
  const res=await fetch(target+'index.html',{method:'HEAD',credentials:'omit',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer',signal:requestTimeout(6500)});
  return res.ok&&res.headers.get('Content-Type')?.includes('text/html');
 }
+
+
+// Refresh published content-addressed artwork in place, including the open detail.
+// Do not clear the account, search, scroll position, playback or comment drafts.
+function refreshSharedImages(root=document){
+ if(typeof root?.querySelectorAll!=='function')return;
+ const update=(img,url)=>{
+  if(!url||!img||new URL(url,document.baseURI).href===img.src&&!img.dataset.posterFailed)return;
+  const wasThumb=img.dataset.cardThumb==='1'||img.matches('.poster img,.rail img,.actorFilmGrid img');
+  img.removeAttribute('srcset');delete img.dataset.cardThumb;delete img.dataset.posterFailed;delete img.dataset.posterRetried;
+  if(typeof posterAttempts!=='undefined')posterAttempts.delete(img);
+  if(typeof actorAttempts!=='undefined')actorAttempts.delete(img);
+  if(wasThumb&&typeof cardThumbUrl==='function'){const thumb=cardThumbUrl(url);if(thumb){img.srcset=thumb;img.dataset.cardThumb='1'}}
+  img.src=url;
+ };
+ for(const img of root.querySelectorAll('img[data-poster-id]')){const d=movie(+img.dataset.posterId);if(d?.cover)update(img,mediaURL(d.cover))}
+ for(const img of root.querySelectorAll('img[data-actor]')){const url=editedActorPhoto(img.dataset.actor);if(url)update(img,url)}
+ if(modal?.open&&modal.dataset?.titleId&&typeof modal.querySelector==='function'){const d=movie(+modal.dataset.titleId),hero=modal.querySelector('.premiumFilmHero');if(d&&hero){const backdrop=filmBackdrop(d);hero.style.setProperty('--still','url('+JSON.stringify(backdrop.source)+')');hero.classList.toggle('hasWideArt',backdrop.wide);hero.classList.toggle('hasPosterAtmosphere',!backdrop.wide)}}
+}
+const pullRefreshThreshold=72;
+function pullRefreshStep(dx,dy,top){
+ if(!top||dy<-10||Math.abs(dx)>Math.max(14,dy*.8))return {cancel:true,distance:0,ready:false};
+ return {cancel:false,distance:Math.min(104,Math.max(0,dy*.6)),ready:dy*.6>=pullRefreshThreshold};
+}
+function installPullRefresh(){
+ if(localEdition||fileEdition||document.documentElement.dataset.pullRefresh==='1')return;
+ document.documentElement.dataset.pullRefresh='1';
+ let drag=null,busy=false,pill=null,hideTimer=null;
+ const root=document.scrollingElement||document.documentElement;
+ const topOf=scope=>(scope===root?Math.max(0,window.scrollY||0):scope.scrollTop)<=1;
+ const pickScope=target=>{
+  if(!target||target.closest('input,textarea,select,[contenteditable=true],video,iframe,.wikiSelectMenu,.vikiLog,.rail,.shelfRail,.hero'))return null;
+  const scope=modal.open?(modal.contains(target)?modal:null):root;
+  if(!scope||!topOf(scope))return null;
+  for(let n=target;n&&n!==scope&&n!==document.body;n=n.parentElement){const css=getComputedStyle(n);if(/auto|scroll/.test(css.overflowY)&&n.scrollHeight>n.clientHeight+2)return null}
+  return scope;
+ };
+ const clear=()=>{clearTimeout(hideTimer);if(pill){pill.remove();pill=null}};
+ const paint=(scope,text,state,distance)=>{
+  if(!pill){pill=document.createElement('div');pill.className='pullRefreshIndicator';pill.setAttribute('role','status');pill.setAttribute('aria-live','polite');pill.innerHTML='<i aria-hidden="true"></i><span></span>';(scope===root?document.body:scope).append(pill)}
+  pill.dataset.state=state;
+  pill.style.setProperty('--pull-offset',distance+'px');pill.querySelector('span').textContent=text;
+ };
+ const finish=async scope=>{
+  busy=true;drag=null;paint(scope,'Обновляем…','loading',pullRefreshThreshold);
+  let ok=false;
+  try{ok=await loadCatalog(true)===true;if(ok){refreshSharedImages();retryPosters()}}catch{}
+  paint(scope,ok?'Обновлено':'Не удалось обновить','result',pullRefreshThreshold);
+  busy=false;hideTimer=setTimeout(clear,750);
+ };
+ document.addEventListener('touchstart',ev=>{
+  if(busy||startupHydrating||ev.touches.length!==1||typeof playing!=='undefined'&&playing)return;
+  const scope=pickScope(ev.target);if(!scope)return;
+  clear();const t=ev.touches[0];drag={scope,x:t.clientX,y:t.clientY,ready:false,active:false};
+ },{passive:true});
+ document.addEventListener('touchmove',ev=>{
+  if(!drag)return;
+  if(ev.touches.length!==1){drag=null;clear();return}
+  const t=ev.touches[0],step=pullRefreshStep(t.clientX-drag.x,t.clientY-drag.y,topOf(drag.scope));
+  if(step.cancel){drag=null;clear();return}
+  if(step.distance<5&&!drag.active)return;
+  drag.active=true;drag.ready=step.ready;if(ev.cancelable)ev.preventDefault();
+  paint(drag.scope,step.ready?'Отпустите для обновления':'Потяните вниз','pull',step.distance);
+ },{passive:false});
+ document.addEventListener('touchend',()=>{if(!drag)return;const {scope,ready,active}=drag;drag=null;if(!ready||!active){clear();return}finish(scope)},{passive:true});
+ document.addEventListener('touchcancel',()=>{if(!busy){drag=null;clear()}},{passive:true});
+}

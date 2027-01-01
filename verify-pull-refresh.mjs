@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';import fs from 'node:fs';import vm from 'node:vm';
+const js=fs.readFileSync('public/recovery.js','utf8'),code=js.slice(js.indexOf('function refreshSharedImages'));
+const listeners={},root={scrollTop:0},modal={open:false,dataset:{}},body={append(){}},doc={documentElement:{dataset:{}},scrollingElement:root,body,baseURI:'https://wikidorama.online/public/',querySelectorAll:()=>[],addEventListener:(k,fn)=>listeners[k]=fn,createElement:()=>({dataset:{},style:{setProperty(){}},querySelector:()=>({textContent:''}),setAttribute(){},remove(){}})};
+let reads=0,photos=0;const ctx={document:doc,window:{scrollY:0},modal,localEdition:false,fileEdition:false,startupHydrating:false,playing:null,clearTimeout(){},setTimeout(){},getComputedStyle:()=>({overflowY:'visible'}),loadCatalog:async()=>{reads++;return true},retryPosters:()=>photos++,URL};
+const e=vm.runInNewContext(code+'\n;({installPullRefresh,pullRefreshStep,refreshSharedImages})',ctx);
+assert.equal(e.pullRefreshStep(0,120,true).ready,true);assert.equal(e.pullRefreshStep(0,60,true).ready,false);assert.equal(e.pullRefreshStep(150,90,true).cancel,true);assert.equal(e.pullRefreshStep(0,120,false).cancel,true);
+e.installPullRefresh();assert.equal(doc.documentElement.dataset.pullRefresh,'1');const target={closest:()=>null,parentElement:doc.body};
+const touch=(x,y)=>({touches:[{clientX:x,clientY:y}],target,cancelable:true,preventDefault(){}});
+listeners.touchstart(touch(10,30));listeners.touchmove(touch(10,70));listeners.touchend();assert.equal(reads,0);
+ctx.window.scrollY=16;listeners.touchstart(touch(10,30));listeners.touchmove(touch(10,200));listeners.touchend();assert.equal(reads,0);ctx.window.scrollY=0;
+listeners.touchstart(touch(10,30));listeners.touchmove(touch(190,100));listeners.touchend();assert.equal(reads,0);
+listeners.touchstart(touch(10,30));listeners.touchmove(touch(10,190));listeners.touchend();assert.equal(reads,1);listeners.touchstart(touch(10,30));listeners.touchmove(touch(10,190));listeners.touchend();assert.equal(reads,1);await new Promise(r=>setImmediate(r));assert.equal(photos,1);
+ctx.playing={};listeners.touchstart(touch(10,30));listeners.touchmove(touch(10,190));listeners.touchend();assert.equal(reads,1);
+console.log('OK: deliberate pull at top, no horizontal gesture or scroll conflict, duplicate suppression, playback preserved, no page reload');

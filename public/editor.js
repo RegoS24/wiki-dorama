@@ -114,16 +114,16 @@ function catalogDeepLink(final=false){
  }else if(final||modal.open||!match)initialLink=false;
 }
 async function loadCatalog(quiet=false,bootRequest=false){
- if(localEdition){catalogChecked=true;return}
+ if(localEdition){catalogChecked=true;return false}
  // Auth/profile callbacks during startup all converge on the final scoped read.
- if(startupHydrating&&!bootRequest)return;
+ if(startupHydrating&&!bootRequest)return false;
  const caller=account,scope=localKey,device=identity,version=++loadGeneration,recovered=!online&&!initialLink;
  const wasOnline=online,wasEditor=editor,wasChecked=catalogChecked;
  const currentRequest=()=>caller===account&&scope===localKey&&device===identity&&loadGeneration===version;
  let changed=false,heroChanged=false;
  try{
   const data=await rpc('load');
-  if(!currentRequest())return;
+  if(!currentRequest())return false;
   if(!data.person)throw Error();
   auth=data;editor=data.editor;online=true;catalogChecked=true;
   const {items,actors,prefs,hits,votes}=data;
@@ -139,7 +139,7 @@ async function loadCatalog(quiet=false,bootRequest=false){
   }
   if(ownerSite)fetch('/api/catalog').then(r=>r.json()).then(r=>oldDrafts=r.items||{}).catch(()=>{});
  }catch(error){
-  if(!currentRequest())return;
+  if(!currentRequest())return false;
   online=false;catalogChecked=true;watchCatalog(false,error?.status);
   if(!quiet){
    const code=Number.isInteger(error?.status)?' (HTTP '+error.status+')':error?.name==='TimeoutError'||error?.name==='AbortError'?' (время ожидания истекло)':' (нет ответа сервера)';
@@ -149,13 +149,15 @@ async function loadCatalog(quiet=false,bootRequest=false){
    const currentFilm=movie(+modal.dataset.titleId);
    if(currentFilm){reviews(currentFilm);voteView(currentFilm)}
   }
-  if(quiet&&recovered)return;
+  if(quiet&&recovered)return false;
  }
  const modeChanged=wasOnline!==online||wasEditor!==editor||wasChecked!==catalogChecked;
  if(changed||modeChanged){
   if(!deferStartupRender(heroChanged))refreshCatalogView(heroChanged);
  }
  if(!startupHydrating)catalogDeepLink(true);
+ if(changed&&!startupHydrating&&typeof refreshSharedImages==='function')refreshSharedImages();
+ return online;
 }
 function setIdentity(){
  identity=local('_identity',null)||Array.from(crypto.getRandomValues(new Uint8Array(32)),x=>x.toString(16).padStart(2,'0')).join('');
@@ -167,7 +169,7 @@ function boot(){
  document.addEventListener('error',imageFallback,true);monitorArt();
  window.addEventListener('online',()=>{retryPosters();loadCatalog(true);if(account?.pending&&!account.conflict)flushProfile().catch(()=>{})});
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)retryPosters()});
- watchAppearance();setIdentity();
+ watchAppearance();setIdentity();if(typeof installPullRefresh==='function')installPullRefresh();
  const initial=emptyCatalogue();
  catalogChecked=localEdition;
  try{applyCatalogSnapshot(localEdition?initial:local('_catalog',initial))}catch{applyCatalogSnapshot(initial)}
@@ -185,7 +187,7 @@ function boot(){
   startupDirty=false;startupHomeDirty=false;
  };
  if(!vk) $('footer').insertAdjacentHTML('beforeend','<a href="https://vk.ru/app54996619">Открыть в ВК</a>');
- document.addEventListener('visibilitychange',()=>{if(!document.hidden&&(!modal.open||!online))loadCatalog(true)});
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&(!modal.open||!online||typeof newVKProfileScope!=='undefined'&&newVKProfileScope))loadCatalog(true)});
  // Bound the splash: an offline or slow network must never stop the site opening.
  let remembered=false;try{remembered=!!localStorage.getItem(rememberKey())}catch{}
  const hasSession=!!(vk||typeof socialSession==='function'&&socialSession()||remembered);

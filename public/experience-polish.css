@@ -109,3 +109,16 @@ html[data-theme] .hero .primary,html[data-theme] #member,html[data-theme] .movie
 
 /* Route navigation alone animates; replacing results never flashes the catalogue. */
 html[data-theme] #main>section{animation:none}
+
+
+/* Pull-to-refresh on touch screens; no page reload or movement of content. */
+@media(max-width:900px),(pointer:coarse){
+ html[data-theme][data-pull-refresh="1"],html[data-theme][data-pull-refresh="1"] body{overscroll-behavior-y:contain}
+}
+html[data-theme] .pullRefreshIndicator{position:fixed;z-index:1400;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);transform:translate(-50%,calc(var(--pull-offset,0px) - 70px));display:flex;align-items:center;gap:8px;max-width:calc(100vw - 24px);white-space:nowrap;pointer-events:none;border-radius:28px;padding:10px 15px;background:var(--panel);color:var(--ink);box-shadow:0 6px 25px var(--shadow);border:1px solid var(--stroke);font-weight:650;font-size:.81rem;transition:transform .18s ease,opacity .18s ease}
+html[data-theme][data-vk-shell] .pullRefreshIndicator{top:max(10px,var(--vkShellTop,0px))}
+html[data-theme] .pullRefreshIndicator i{width:16px;height:16px;flex-shrink:0;border:2px solid var(--stroke);border-top-color:var(--gold,#C7A65A);border-radius:50%}
+html[data-theme] .pullRefreshIndicator[data-state=loading] i{animation:wikiPullSpin .85s linear infinite}
+html[data-theme] .pullRefreshIndicator[data-state=result] i{border-color:var(--accent,#318060)}
+@keyframes wikiPullSpin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){html[data-theme] .pullRefreshIndicator{transition:none}html[data-theme] .pullRefreshIndicator[data-state=loading] i{animation:none}}
