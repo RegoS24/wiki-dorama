@@ -10,7 +10,7 @@ mkdir -p "$stage/public" "$stage/ru" "$backup/public"
 for entry in b0cd48db85fe3bb1fb7c1ec87b655c88ef30b15d:public/calendar-refresh.css 3849cc495d8ec21597fbfc8fc5efad23909af0bc:public/cinema.css e0d41acfcba68b0424bc88a83024542b14abb0aa:public/club.css ed3f4e0f156231b468c7f9d0e5ac2eaa81ad6ac7:public/community-refresh.css e29285d4d2acb0c0a6a1baa08c787a72d2a06d11:public/discovery-refresh.css 72b63ed1db7cd53541c507f01289155b72c320df:public/discussion.css fb6c2588855f1458837f21b581b98df4e38fd205:public/dorameter.css f7aaab50f67f5063dfee3e10f23c5c43ddc83aaf:public/frames.css 0c96b0068b009175ebc1983758059a4271108053:public/holiday.css 5d416d2f4ef695d34f7276297f6819b102a7af0c:public/profile-dashboard.css 4bc1b346f7d3ed0ce4cdfbe6cdb98f77bc441963:public/profile.css adee23b5d862fef7c8fd0b03793a967eef99c572:public/screen.css 47f3ecc8423fd5d5453dce693008c8885df55e27:public/style.css 3b6579e3d1a26d6399f0f4666f7949a97c247146:public/theatre.css 4ad2b6a2e1cb2283509d90370672488c1c686a3f:public/winter-theme.css c41165b562a16c348c5964c4d7cb6c2947385517:ru/index.html; do
   hash=${entry%%:*}
   file=${entry#*:}
-  curl --fail --silent --show-error --location --retry 2 --max-time 60 "https://raw.githubusercontent.com/RegoS24/wiki-dorama/$release/$file" -o "$stage/$file"
+  python3 -c 'import urllib.request,sys,pathlib; pathlib.Path(sys.argv[2]).write_bytes(urllib.request.urlopen(sys.argv[1],timeout=60).read())' "https://raw.githubusercontent.com/RegoS24/wiki-dorama/$release/$file" "$stage/$file"
   python3 -c 'import hashlib,sys; b=open(sys.argv[1],"rb").read(); assert hashlib.sha1(("blob "+str(len(b))+"\0").encode()+b).hexdigest()==sys.argv[2]' "$stage/$file" "$hash"
 done
 python3 - "$stage/ru/index.html" "$stage/index.html" "$release" <<'PY'
