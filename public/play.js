@@ -44,9 +44,10 @@ function watchSeconds(delta){me.seconds+=delta;yearRecord().seconds+=delta}
 function introAt(time,v){
  const skip=$('#skipSong');if(skip)skip.hidden=time>=v.intro;
 }
-function setupPlayerTools(d,v,src,session,start){
+function setupPlayerTools(d,v,src,session,start,plain=false){
  const frame=session.frame,box=frame.parentElement;
  const episode=epKey(v),wholeSerial=src.kodik&&/^\/serial\//.test(new URL(src.embed).pathname);
+ if(!plain){
  box.insertAdjacentHTML('beforeend',`<div class="bar playerActions">
  ${v.intro&&!src.kodik?'<button id="skipSong" class="secondary">Пропустить заставку ›</button>':''}
  <button class="link" id="miniPlayer" aria-pressed="false">Мини-плеер</button>
@@ -78,6 +79,7 @@ function setupPlayerTools(d,v,src,session,start){
    else frame.src=src.embed.replace('vkvideo.ru','vk.com')+'&js_api=1&autoplay=1&t='+v.intro;
    mark(d,1,v,v.intro);introAt(v.intro,v);
   };
+ }
  }
  if(!src.kodik)return;
  let last=null,stamp=0,started=false,ended=false,paused=true,duration=0,identityLost=false;

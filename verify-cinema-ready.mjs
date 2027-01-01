@@ -20,3 +20,9 @@ assert.match(src,/class="cinemaLive"/);assert.match(src,/id="wikiPlayerFull"/);a
 assert.match(css,/cinemaReadyStage[^}]*aspect-ratio:16\/9/);assert.match(css,/cinemaLive #screen iframe[^}]*aspect-ratio:16\/9/);
 assert.doesNotMatch(css,/cinemaLive #screen iframe[^}]*pointer-events:none/);
 console.log('OK: real available player keeps one themed shell, safe source and actual resume state, functioning start and fullscreen, native iframe controls exposed.');
+// A full-title source or single episode uses only the framed provider iframe.
+const beginDirect=src.indexOf('function renderKodikSeries('),endDirect=src.indexOf('function renderEpisodes(',beginDirect);
+let observedPlain=false;const frame={title:'',src:''},host={dataset:{},innerHTML:'',querySelector:()=>frame};
+const direct=runInNewContext(src.slice(beginDirect,endDirect)+';renderKodikSeries',{videoSource:url=>({kodik:true,embed:url}),stopVideo(){},playing:null,setupPlayerTools(d,v,s,session,start,plain){observedPlain=plain;assert.equal(start,0);assert.equal(session.frame,frame)}});
+const fixture={url:'https://kodikplayer.com/serial/123/fixture123',season:1,episode:1};direct({title:'Fixture'},[fixture],null,host);assert.match(host.innerHTML,/class="kodikFrame"/);assert.match(host.innerHTML,/<iframe/);assert.doesNotMatch(host.innerHTML,/<button|<select|autoplay|data-cinema-play/);assert.equal(frame.src,fixture.url);assert.equal(observedPlain,true);assert.match(css,/kodikFrame\{[^}]*border:1px solid var\(--stroke\)/);
+console.log('OK: full-title Kodik iframe has only a gold frame, no external controls or autoplay, safe tracking in background.');

@@ -3131,6 +3131,11 @@ html[data-theme] .studio .kodikStudio #episodeList{display:grid;gap:9px}
 html[data-theme] .studio .kodikImportRow .row{gap:8px;align-items:center;justify-content:space-between}
 html[data-theme] .cinemaDetail .cinemaSourceToolbar>span{font-size:.82rem;font-weight:650;flex:1}
 
+/* A complete Kodik iframe is the whole viewing area, with the site's gold trim. */
+html[data-theme] .cinemaDetail .kodikFrame{width:100%;min-width:0;margin:13px 0 0;padding:3px;border:1px solid var(--stroke);border-radius:16px;background:var(--panel);overflow:hidden;box-shadow:none}
+html[data-theme] .cinemaDetail .kodikFrame iframe{display:block;width:100%;height:auto;aspect-ratio:16/9;border:0;border-radius:12px;background:#050b08}
+@media(max-width:600px){html[data-theme] .cinemaDetail .kodikFrame{padding:2px;border-radius:12px;margin-top:10px}html[data-theme] .cinemaDetail .kodikFrame iframe{border-radius:9px}}
+
 /* Wiki Dorama · community. Uses theme tokens; no global overrides. */
 .communityHub{display:grid;gap:14px;min-width:0}
 .communityHero{display:grid;align-items:start;gap:10px;padding:20px;border:1px solid var(--stroke);border-radius:18px;background:linear-gradient(120deg,var(--wash),var(--panel));color:var(--ink)}
@@ -13088,7 +13093,7 @@ async function playVideo(d,v){
 function loadEpisodes(d){
  const host=$('#series');
  renderEpisodes(d);
- if(!auth.kodik||(!d.imdb&&!d.slug&&!d.kp))return;
+ if((d.videos||[]).some(kodikSeriesSource)||!auth.kodik||(!d.imdb&&!d.slug&&!d.kp))return;
  const info=document.createElement('small');info.textContent='Ищу серии на Kodik…';host.append(info);
  rpc('kodik',{id:d.id}).then(({videos})=>{
   if(!host.isConnected||!modal.open)return;if(playing){info.remove();return}
@@ -13118,15 +13123,21 @@ function cinemaPendingMarkup(d){
  '<div class="cinemaPendingSeek" role="slider" aria-label="Позиция просмотра" aria-disabled="true" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>'+
  '<div class="cinemaPendingRow">'+disabled('Воспроизвести',icon('play'))+disabled('Громкость',glyph('volume'))+'<span class="cinemaPendingClock">00:00 / —:—</span><span class="cinemaPendingSpacer"></span>'+disabled('Качество видео','HD','cinemaPendingQuality')+disabled('Скорость воспроизведения',icon('tune'))+disabled('Полноэкранный режим',glyph('full'))+'</div></div></div>';
 }
+// A manually supplied whole-title embed uses the provider interface itself.
+ // No extra controls, overlays, simulated transport, or automatic playback.
 function renderKodikSeries(d,list,selected,host){
- const v=list.includes(selected)?selected:list[0];host.dataset.selected=v.url;
- host.innerHTML=`<div class="cinemaLive"><div class="cinemaCompact cinemaSourceToolbar"><span class="hint">Плеер Kodik</span>${list.length>1?`<select aria-label="Источник плеера">${list.map((x,i)=>opt(x.url,v.url,x.voice&&!['Русский','Оригинал','Выбор в плеере'].includes(x.voice)?x.voice:'Плеер '+(i+1))).join('')}</select>`:''}<button class="primary" id="watch">▶ Смотреть</button>${episodes(d).some(x=>!kodikSeriesSource(x))?'<button type="button" class="link" data-cinema-detail-list>Отдельные серии</button>':''}</div><div id="screen">${cinemaReadyMarkup(d,v)}</div></div><p class="hint">Выбор серий и переводов внутри плеера, пока не подключён каталог API.</p>${issueBox(d,v)}`;
- const select=host.querySelector('.cinemaSourceToolbar select');if(select){select.onchange=()=>{const next=list.find(x=>x.url===select.value);if(!next)return;const wasPlaying=!!playing;stopVideo();renderKodikSeries(d,list,next,host);if(wasPlaying)playVideo(d,next)};if(typeof enhanceWikiSelect==='function')enhanceWikiSelect(select)}
- const play=()=>{playVideo(d,v)};$('#watch').onclick=play;host.querySelector('[data-cinema-play]').onclick=play;const back=host.querySelector('[data-cinema-detail-list]');if(back)back.onclick=()=>{stopVideo();renderEpisodes(d)};
+ const v=list.includes(selected)?selected:list[0],src=videoSource(v.url);
+ stopVideo();host.dataset.selected=v.url;
+ host.innerHTML='<div class="kodikFrame"><iframe title="Плеер Kodik" loading="lazy" allowfullscreen allow="encrypted-media; fullscreen; picture-in-picture" sandbox="allow-scripts allow-same-origin allow-forms allow-presentation"></iframe></div>';
+ const frame=host.querySelector('iframe'),session=playing={frame};
+ frame.title='Kodik · '+d.title;
+ setupPlayerTools(d,v,src,session,0,true);
+ frame.src=src.embed;
 }
 function renderEpisodes(d,selected){
  updateTopics(d);const all=episodes(d),host=$('#series'),direct=all.filter(v=>!kodikSeriesSource(v)),whole=all.filter(kodikSeriesSource);
- if(!direct.length&&whole.length){renderKodikSeries(d,whole,selected,host);return}
+ if(whole.length){renderKodikSeries(d,whole,selected,host);return}
+ if(direct.length===1&&videoSource(direct[0].url).kodik){renderKodikSeries(d,direct,selected,host);return}
  const list=direct;if(selected&&kodikSeriesSource(selected))selected=null;
  if(!list.length){host.innerHTML=cinemaPendingMarkup(d);return}
  const p=progress(d),first=list.filter(x=>x.season===list[0].season&&x.episode===list[0].episode);
@@ -15621,9 +15632,10 @@ function watchSeconds(delta){me.seconds+=delta;yearRecord().seconds+=delta}
 function introAt(time,v){
  const skip=$('#skipSong');if(skip)skip.hidden=time>=v.intro;
 }
-function setupPlayerTools(d,v,src,session,start){
+function setupPlayerTools(d,v,src,session,start,plain=false){
  const frame=session.frame,box=frame.parentElement;
  const episode=epKey(v),wholeSerial=src.kodik&&/^\/serial\//.test(new URL(src.embed).pathname);
+ if(!plain){
  box.insertAdjacentHTML('beforeend',`<div class="bar playerActions">
  ${v.intro&&!src.kodik?'<button id="skipSong" class="secondary">Пропустить заставку ›</button>':''}
  <button class="link" id="miniPlayer" aria-pressed="false">Мини-плеер</button>
@@ -15655,6 +15667,7 @@ function setupPlayerTools(d,v,src,session,start){
    else frame.src=src.embed.replace('vkvideo.ru','vk.com')+'&js_api=1&autoplay=1&t='+v.intro;
    mark(d,1,v,v.intro);introAt(v.intro,v);
   };
+ }
  }
  if(!src.kodik)return;
  let last=null,stamp=0,started=false,ended=false,paused=true,duration=0,identityLost=false;
