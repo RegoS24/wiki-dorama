@@ -1377,20 +1377,23 @@ html[data-theme] #memberForm .saveBar{box-shadow:none;background:var(--panel);bo
 #memberForm .memberFrameChoices{border:0;padding:0;margin:18px 0 20px;min-width:0}
 #memberForm .memberFrameChoices legend{font-weight:700;color:var(--ink);font-size:14px;margin-bottom:10px}
 #memberForm .memberFrameChoices>small{display:block;color:var(--muted);font-size:12px;margin-top:8px}
-.memberFrameGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+/* The frame picker uses the same circular grid as the avatar picker. */
+#memberForm .memberFrameGrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}
 .memberFrameChoice{position:relative;min-width:0;cursor:pointer}
 .memberFrameChoice>input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;margin:0;z-index:3}
-.memberFrameTile{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:3px;min-height:91px;padding:8px 3px;border:1px solid transparent;border-radius:12px;text-align:center;background:var(--wash);color:var(--ink)}
-.memberFrameTile b{font-size:11px;line-height:1.2;font-weight:650;overflow-wrap:anywhere}
-.memberFrameTile small{font-size:10px;color:var(--muted)}
-.memberFrameArt{display:grid;place-items:center;width:100%;height:53px;overflow:visible}
-.memberFrameArt .framedAvatar{width:37px;height:37px;aspect-ratio:1}
-.memberFrameArt .framedAvatar>img{width:100%;height:100%}
+.memberFrameTile{position:relative;display:grid;place-items:center;aspect-ratio:1;width:100%;padding:3px;border:2px solid transparent;border-radius:50%;box-sizing:border-box;background:transparent;color:var(--ink)}
+.memberFrameTile b{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.memberFrameArt{display:grid;place-items:center;width:100%;aspect-ratio:1;min-width:0;overflow:visible}
+#memberForm .memberFrameArt .framedAvatar{width:70%;height:auto;aspect-ratio:1;--ring-size:155%;margin:0}
+#memberForm .memberFrameArt .framedAvatar[data-ring="0"]{width:100%}
+.memberFrameArt .framedAvatar>img{width:100%;height:100%;object-fit:cover}
 .memberFrameChoice input:checked+.memberFrameTile{border-color:var(--nav-accent,var(--lilac));background:var(--chip)}
-.memberFrameChoice input:focus-visible+.memberFrameTile{outline:2px solid var(--nav-accent,var(--lilac));outline-offset:2px}
+.memberFrameChoice input:focus-visible+.memberFrameTile{outline:2px solid var(--nav-accent,var(--lilac));outline-offset:3px}
 .memberFrameChoice input:disabled{cursor:not-allowed}
-.memberFrameChoice input:disabled+.memberFrameTile{opacity:.55}
-@media(max-width:420px){.memberFrameGrid{gap:4px}.memberFrameTile{padding:7px 2px;min-height:88px}.memberFrameArt .framedAvatar{width:33px;height:33px}.memberFrameTile b{font-size:10px}}
+.memberFrameChoice input:disabled+.memberFrameTile .memberFrameArt{opacity:.55}
+.memberFrameLock{position:absolute;display:grid;place-items:center;right:0;bottom:0;width:18px;height:18px;border-radius:50%;background:var(--panel);color:var(--muted);border:1px solid var(--stroke);z-index:2}
+.memberFrameLock svg{width:11px;height:11px}
+@media(max-width:580px){#memberForm .memberFrameGrid{gap:4px}.memberFrameLock{width:15px;height:15px}.memberFrameLock svg{width:10px;height:10px}}
 
 /* Wiki Dorama — «Хвойный иней». Общие цвета интерфейса и новогодних акцентов. */
 html[data-theme=dark],html[data-theme=dark][data-season]{
@@ -16019,7 +16022,7 @@ function viewerSettings(part=0,preferred=null){
  const images=availablePortraitChoices();
  if(connection()?.photo_100)images.unshift([connection().photo_100,-1]);
  const face=images.some(([,i])=>preferred===i)?preferred:images.some(([,i])=>person?.portrait===i)?person.portrait:images[0][1];
- const frameChoices=()=>avatarFrames.map((f,id)=>{const available=frameAvailable(id);return '<label class="memberFrameChoice"><input type="radio" name="frame" value="'+id+'" '+(wornFrame()===id?'checked':'')+' '+(available?'':'disabled')+' aria-label="'+esc(f.name+(available?'':', закрыта'))+'"><span class="memberFrameTile"><span class="memberFrameArt">'+framedAvatar(avatarChoiceImg(face,images.find(([,i])=>i===face)[0]),id)+'</span><b>'+esc(f.name)+'</b>'+(available?'':'<small>Закрыта</small>')+'</span></label>';}).join('');
+ const frameChoices=()=>avatarFrames.map((f,id)=>{const available=frameAvailable(id);return '<label class="memberFrameChoice" title="'+esc(f.name+(available?'':', закрыта'))+'"><input type="radio" name="frame" value="'+id+'" '+(wornFrame()===id?'checked':'')+' '+(available?'':'disabled')+' aria-label="'+esc(f.name+(available?'':', закрыта'))+'"><span class="memberFrameTile"><span class="memberFrameArt">'+framedAvatar(avatarChoiceImg(face,images.find(([,i])=>i===face)[0]),id)+'</span><b>'+esc(f.name)+'</b>'+(available?'':'<span class="memberFrameLock" aria-hidden="true">'+icon('lock')+'</span>')+'</span></label>';}).join('');
  const prefsToggle=(name,text,check)=>`<label class="prefToggle">${text}<input type="checkbox" name="${name}" ${check?'checked':''}></label>`;
  accountDialog(signedIn()?'Настройки профиля':'Новый профиль',`<form id="memberForm" novalidate>
  <div class="sectionTabs">${['Профиль','Интересы','Просмотр'].map((t,i)=>`<button type="button" aria-pressed="${i===0}" data-part="${i}">${t}</button>`).join('')}</div>
