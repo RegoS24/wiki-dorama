@@ -1395,6 +1395,12 @@ html[data-theme] #memberForm .saveBar{box-shadow:none;background:var(--panel);bo
 .memberFrameLock svg{width:11px;height:11px}
 @media(max-width:580px){#memberForm .memberFrameGrid{gap:4px}.memberFrameLock{width:15px;height:15px}.memberFrameLock svg{width:10px;height:10px}}
 
+/* Profile editor: all twelve collection avatars use the same lock as frames. */
+#memberForm .memberAvatarChoice input{z-index:3}
+#memberForm .memberAvatarChoice input:disabled{cursor:not-allowed}
+#memberForm .memberAvatarChoice input:disabled+img{opacity:.55}
+#memberForm .memberAvatarChoice .memberFrameLock{pointer-events:none}
+
 /* Wiki Dorama — «Хвойный иней». Общие цвета интерфейса и новогодних акцентов. */
 html[data-theme=dark],html[data-theme=dark][data-season]{
  color-scheme:dark;
@@ -16036,17 +16042,22 @@ function profileAccess(){
 function viewerSettings(part=0,preferred=null){
  if(loginBusy)return message('Подожди завершения входа.');
  const person=account||devicePerson;
- const images=availablePortraitChoices();
+ const images=avatarCollection.map(a=>[portraits[a.id],a.id]);
  if(connection()?.photo_100)images.unshift([connection().photo_100,-1]);
- const face=images.some(([,i])=>preferred===i)?preferred:images.some(([,i])=>person?.portrait===i)?person.portrait:images[0][1];
- const frameChoices=()=>avatarFrames.map((f,id)=>{const available=frameAvailable(id);return '<label class="memberFrameChoice" title="'+esc(f.name+(available?'':', закрыта'))+'"><input type="radio" name="frame" value="'+id+'" '+(wornFrame()===id?'checked':'')+' '+(available?'':'disabled')+' aria-label="'+esc(f.name+(available?'':', закрыта'))+'"><span class="memberFrameTile"><span class="memberFrameArt">'+framedAvatar(avatarChoiceImg(face,images.find(([,i])=>i===face)[0]),id)+'</span><b>'+esc(f.name)+'</b>'+(available?'':'<span class="memberFrameLock" aria-hidden="true">'+icon('lock')+'</span>')+'</span></label>';}).join('');
+ const current=person?.portrait,legacyId=Number.isInteger(current)&&current>=0&&current<6?current:null;
+ const canChoosePortrait=id=>images.some(([,i])=>i===id)&&(id===-1||portraitAvailable(id));
+ const imageFor=id=>images.find(([,i])=>i===id)?.[0]||(legacyId!==null&&id===legacyId?portraits[id]:undefined);
+ // Retain a legacy avatar until the viewer explicitly selects a new open one.
+ const face=canChoosePortrait(preferred)?preferred:canChoosePortrait(current)?current:legacyId??images.find(([,i])=>canChoosePortrait(i))[1];
+ const avatarOption=([url,i])=>{const open=canChoosePortrait(i),name=portraitLabel(i);return `<label class="memberAvatarChoice" title="${esc(name+(open?'':', закрыта'))}"><input type="radio" name="face" value="${i}" ${face===i?'checked':''} ${open?'':'disabled'} aria-label="${esc(name+(open?'':', закрыта'))}">${avatarChoiceImg(i,url)}${open?'':'<span class="memberFrameLock" aria-hidden="true">'+icon('lock')+'</span>'}</label>`;};
+ const frameChoices=()=>avatarFrames.map((f,id)=>{const available=frameAvailable(id);return '<label class="memberFrameChoice" title="'+esc(f.name+(available?'':', закрыта'))+'"><input type="radio" name="frame" value="'+id+'" '+(wornFrame()===id?'checked':'')+' '+(available?'':'disabled')+' aria-label="'+esc(f.name+(available?'':', закрыта'))+'"><span class="memberFrameTile"><span class="memberFrameArt">'+framedAvatar(avatarChoiceImg(face,imageFor(face)),id)+'</span><b>'+esc(f.name)+'</b>'+(available?'':'<span class="memberFrameLock" aria-hidden="true">'+icon('lock')+'</span>')+'</span></label>';}).join('');
  const prefsToggle=(name,text,check)=>`<label class="prefToggle">${text}<input type="checkbox" name="${name}" ${check?'checked':''}></label>`;
  accountDialog(signedIn()?'Настройки профиля':'Новый профиль',`<form id="memberForm" novalidate>
  <div class="sectionTabs">${['Профиль','Интересы','Просмотр'].map((t,i)=>`<button type="button" aria-pressed="${i===0}" data-part="${i}">${t}</button>`).join('')}</div>
  <div class="memberParts">
  <section>
- <div class="miniBanner">${personalCoverView(me)}${framedAvatar(avatarChoiceImg(face,images.find(([,i])=>i===face)[0],'facePreview'))}</div>
- <fieldset class="faces"><legend>Аватар</legend>${images.map(([url,i])=>`<label><input type="radio" name="face" value="${i}" ${face===i?'checked':''} aria-label="${portraitLabel(i)}">${avatarChoiceImg(i,url)}</label>`).join('')}</fieldset>
+ <div class="miniBanner">${personalCoverView(me)}${framedAvatar(avatarChoiceImg(face,imageFor(face),'facePreview'))}</div>
+ <fieldset class="faces memberAvatarChoices"><legend>Аватар</legend>${images.map(avatarOption).join('')}</fieldset>
  <fieldset class="memberFrameChoices"><legend>Рамка аватара</legend><div class="memberFrameGrid">${frameChoices()}</div><small>Выбери открытую рамку. Она применится после сохранения.</small></fieldset>
  ${vkViewer&&!vkViewer.photo_100?`<button type="button" class="secondary" id="vkPhotoRetry">Загрузить фото из ВК</button><small id="vkPhotoStatus" role="status">${esc(vkPhotoStatus())}</small>`:''}
  <label class="editText">Имя или ник<input required autocomplete="nickname" name="nick" placeholder="Например, Сора" maxlength="32" value="${esc(signedIn()?profileName():'')}"></label>
@@ -16074,7 +16085,7 @@ function viewerSettings(part=0,preferred=null){
    if(!ok){status.textContent=vkPhotoStatus();return}
    if(!images.some(([,id])=>id===-1)){
     images.unshift([current.photo_100,-1]);
-    form.querySelector('fieldset.faces').querySelector('label').insertAdjacentHTML('beforebegin',`<label><input type="radio" name="face" value="-1" aria-label="Фото ВКонтакте">${avatarChoiceImg(-1,current.photo_100)}</label>`);
+    form.querySelector('.memberAvatarChoices').querySelector('label').insertAdjacentHTML('beforebegin',avatarOption([current.photo_100,-1]));
    }
    status.textContent='Фото ВК получено. Выбери его и сохрани профиль.';retry.hidden=true;
   }catch{if(form.isConnected)status.textContent=vkPhotoStatus()+' Повторить можно позже.'}
@@ -16090,8 +16101,8 @@ function viewerSettings(part=0,preferred=null){
  form.onchange=e=>{
   const field=e.target;
   if(field.name==='face'||field.name==='frame'){
-   const idx=Number(form.querySelector('input[name="face"]:checked')?.value),url=images.find(([,i])=>i===idx)?.[0],ring=Number(form.querySelector('input[name="frame"]:checked')?.value);
-   if(!url||!frameAvailable(ring))return;
+   const checked=form.querySelector('input[name="face"]:checked'),idx=checked?Number(checked.value):face,url=imageFor(idx),ring=Number(form.querySelector('input[name="frame"]:checked')?.value);
+   if(!url||!frameAvailable(ring)||(checked&&!canChoosePortrait(idx)))return;
    const preview=form.querySelector('.miniBanner .framedAvatar');
    if(preview)preview.outerHTML=framedAvatar(avatarChoiceImg(idx,url,'facePreview'),ring);
    if(field.name==='face')for(const art of form.querySelectorAll('.memberFrameArt')){const id=Number(art.closest('label').querySelector('input').value);art.innerHTML=framedAvatar(avatarChoiceImg(idx,url),id)}
@@ -16100,8 +16111,9 @@ function viewerSettings(part=0,preferred=null){
  };
  form.onsubmit=e=>{
   e.preventDefault();
-  const data=new FormData(form),name=String(data.get('nick')||'').trim(),portrait=Number(data.get('face')),bio=String(data.get('bio')||'').trim();
-  if(!name||name!==viewerName(name)||bio.length>120||/[<>]/.test(bio)||!images.some(([,i])=>i===portrait)){
+  const data=new FormData(form),name=String(data.get('nick')||'').trim(),faceValue=data.get('face'),portrait=faceValue===null?face:Number(faceValue),bio=String(data.get('bio')||'').trim();
+  if(!canChoosePortrait(portrait)&&!(faceValue===null&&legacyId!==null&&portrait===legacyId)){select(0);$('#accountError').textContent='Эта аватарка пока закрыта.';return}
+  if(!name||name!==viewerName(name)||bio.length>120||/[<>]/.test(bio)){
    select(0);form.elements.nick.focus();$('#accountError').textContent='Укажи имя до 32 символов. Убери угловые скобки из имени и описания.';return;
   }
   const selectedFrame=data.get('frame'),frame=selectedFrame===null?wornFrame():Number(selectedFrame);

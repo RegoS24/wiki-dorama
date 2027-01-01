@@ -370,3 +370,9 @@ html[data-theme] #memberForm .saveBar{box-shadow:none;background:var(--panel);bo
 .memberFrameLock{position:absolute;display:grid;place-items:center;right:0;bottom:0;width:18px;height:18px;border-radius:50%;background:var(--panel);color:var(--muted);border:1px solid var(--stroke);z-index:2}
 .memberFrameLock svg{width:11px;height:11px}
 @media(max-width:580px){#memberForm .memberFrameGrid{gap:4px}.memberFrameLock{width:15px;height:15px}.memberFrameLock svg{width:10px;height:10px}}
+
+/* Profile editor: all twelve collection avatars use the same lock as frames. */
+#memberForm .memberAvatarChoice input{z-index:3}
+#memberForm .memberAvatarChoice input:disabled{cursor:not-allowed}
+#memberForm .memberAvatarChoice input:disabled+img{opacity:.55}
+#memberForm .memberAvatarChoice .memberFrameLock{pointer-events:none}
