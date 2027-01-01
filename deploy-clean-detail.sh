@@ -26,13 +26,16 @@ pathlib.Path(dest).write_text(x)
 PY
 files="public/cinema.js public/play.js public/studio.js public/discovery-refresh.css public/library.js public/club-feed.js public/club-feed.css poster-worker.js index.html"
 for f in $files; do
- test -f "$f" && test ! -L "$f"
- cp -a "$f" "$backup/$f"
+ if [ -L "$f" ] || { [ -e "$f" ] && [ ! -f "$f" ]; }; then echo WIKI_UNEXPECTED_PATH; exit 1; fi
+ if [ -f "$f" ]; then cp -a "$f" "$backup/$f"; fi
 done
-rollback(){ for f in $files; do cp -a "$backup/$f" "$f.rollback"; mv -f "$f.rollback" "$f"; done; echo WIKI_KODIK_FRAME_ROLLBACK; }
+installed=""
+rollback(){ for f in $installed; do
+ if [ -f "$backup/$f" ]; then cp -a "$backup/$f" "$f.rollback"; mv -f "$f.rollback" "$f"; elif [ -f "$f" ] && cmp -s "$f" "$stage/$f"; then rm -- "$f"; fi
+done; echo WIKI_KODIK_FRAME_ROLLBACK; }
 trap rollback ERR
 for f in $files; do
- install -m 644 "$stage/$f" "$f.new"; mv -f "$f.new" "$f"
+ install -m 644 "$stage/$f" "$f.new"; mv -f "$f.new" "$f"; installed="$installed $f"
 done
 if command -v restorecon >/dev/null; then restorecon $files; fi
 trap - ERR
