@@ -96,7 +96,8 @@ html[data-theme] :is(input,select,textarea):focus-visible{outline-color:var(--fo
 html[data-theme] :is(.level,#feedback .spoilerCheck input,#series #auto){accent-color:var(--accent-bg)}
 html[data-theme] .progress i,html[data-theme] .level::-webkit-progress-bar{background:var(--neutral-stroke,var(--stroke))}
 html[data-theme] .progress i.done,html[data-theme] .level::-webkit-progress-value{background:var(--accent-bg)}
-html[data-theme] :is(.bottom,.saveBar,#editForm .actions){background:var(--panel);border-color:var(--stroke);box-shadow:0 -8px 15px var(--shadow)}
+/* Flat action bars in every dialog: theme rules must never restore a shadow. */
+html[data-theme] :is(.bottom,.saveBar,#editForm .actions){background:var(--panel);border-color:var(--stroke);box-shadow:none}
 html[data-theme] :is(.passport .danger,.order .remove,#editForm [role=alert],#accountError:not(:empty)){color:var(--danger)}
 html[data-theme] .passport #accountError:not(:empty){background:var(--danger-bg);color:var(--danger)}
 html[data-theme] .authConnection .authConnected{color:var(--success)}

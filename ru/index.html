@@ -395,7 +395,7 @@ select{font:inherit;background:var(--panel);color:inherit;border:1px solid var(-
 .years select{flex:1;min-width:0;color:var(--ink);background:var(--panel);height:45px}
 .check{cursor:pointer;min-height:44px}
 .check input{flex:none;padding:0;margin:0;width:20px;height:20px;accent-color:var(--lilac)}
-.bottom{justify-content:space-between;background:var(--panel);position:sticky;bottom:-32px;padding:12px 0 18px;box-shadow:0 -8px 15px var(--shadow);margin-top:12px}
+.bottom{justify-content:space-between;background:var(--panel);position:sticky;bottom:-32px;padding:12px 0 18px;box-shadow:none;margin-top:12px}
 .cast{gap:4px 18px;margin:-8px 0 10px;flex-wrap:wrap}
 .cast button{font-size:.92rem;min-height:32px;text-decoration:underline;text-underline-offset:4px;text-decoration-color:color-mix(in srgb,var(--lilac) 45%,transparent)}
 .poster span{position:relative}
@@ -1499,7 +1499,8 @@ html[data-theme] :is(input,select,textarea):focus-visible{outline-color:var(--fo
 html[data-theme] :is(.level,#feedback .spoilerCheck input,#series #auto){accent-color:var(--accent-bg)}
 html[data-theme] .progress i,html[data-theme] .level::-webkit-progress-bar{background:var(--neutral-stroke,var(--stroke))}
 html[data-theme] .progress i.done,html[data-theme] .level::-webkit-progress-value{background:var(--accent-bg)}
-html[data-theme] :is(.bottom,.saveBar,#editForm .actions){background:var(--panel);border-color:var(--stroke);box-shadow:0 -8px 15px var(--shadow)}
+/* Flat action bars in every dialog: theme rules must never restore a shadow. */
+html[data-theme] :is(.bottom,.saveBar,#editForm .actions){background:var(--panel);border-color:var(--stroke);box-shadow:none}
 html[data-theme] :is(.passport .danger,.order .remove,#editForm [role=alert],#accountError:not(:empty)){color:var(--danger)}
 html[data-theme] .passport #accountError:not(:empty){background:var(--danger-bg);color:var(--danger)}
 html[data-theme] .authConnection .authConnected{color:var(--success)}
