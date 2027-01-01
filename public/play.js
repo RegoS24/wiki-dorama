@@ -46,12 +46,12 @@ function introAt(time,v){
 }
 function setupPlayerTools(d,v,src,session,start){
  const frame=session.frame,box=frame.parentElement;
- const episode=epKey(v);
+ const episode=epKey(v),wholeSerial=src.kodik&&/^\/serial\//.test(new URL(src.embed).pathname);
  box.insertAdjacentHTML('beforeend',`<div class="bar playerActions">
  ${v.intro&&!src.kodik?'<button id="skipSong" class="secondary">Пропустить заставку ›</button>':''}
  <button class="link" id="miniPlayer" aria-pressed="false">Мини-плеер</button>
  <button class="link" id="talkEpisode">Обсудить серию</button></div>
- <details><summary>Сохранить время вручную</summary><form class="bar"><input aria-label="Минуты и секунды" placeholder="ММ:СС" value="${clock(start)}" maxlength="7" required><button class="secondary">Запомнить</button></form></details>
+ ${wholeSerial?'':`<details><summary>Сохранить время вручную</summary><form class="bar"><input aria-label="Минуты и секунды" placeholder="ММ:СС" value="${clock(start)}" maxlength="7" required><button class="secondary">Запомнить</button></form></details>`}
  <small>Если в плеере есть кнопка «Картинка в картинке», она откроет видео поверх других окон. Мини-плеер работает внутри карточки.</small>`);
  const mini=$('#miniPlayer');
  mini.onclick=()=>{
@@ -61,10 +61,10 @@ function setupPlayerTools(d,v,src,session,start){
  };
  const talk=$('#talkEpisode');
  talk.onclick=()=>{
-  const t=$('#threadFilters select');if(!t)return;t.value=episode;t.onchange?.();
+  const t=$('#threadFilters select');if(!t)return;if(wholeSerial&&!session.activeEpisode)return message('Сначала выбери серию в плеере.');t.value=session.activeEpisode?epKey(session.activeEpisode):episode;t.onchange?.();
   $('#reviews').scrollIntoView({block:'start'});
  };
- box.querySelector('form').onsubmit=e=>{
+ const manual=box.querySelector('form');if(manual)manual.onsubmit=e=>{
   e.preventDefault();const m=e.target.querySelector('input').value.trim().match(/^(\d{1,4}):([0-5]\d)$/);
   if(!m)return message('Введи время в формате ММ:СС');
   const sec=60*Number(m[1])+Number(m[2]);if(!sec&&me.marks)delete me.marks[d.id+'-'+episode];mark(d,1,v,sec);
@@ -81,8 +81,8 @@ function setupPlayerTools(d,v,src,session,start){
  }
  if(!src.kodik)return;
  let last=null,stamp=0,started=false,ended=false,paused=true,duration=0,identityLost=false;
- const origin=new URL(src.embed).origin;
- let active=v;
+ const origin=new URL(src.embed).origin,serialMode=/^[\/]serial[\/]/.test(new URL(src.embed).pathname);
+ identityLost=serialMode;let active=v;
  const begin=()=>{
   if(started)return;started=true;mark(d,1,active,resumeAt(d,active));rpc('visit',{id:d.id,kind:'play'}).catch(()=>{});
  };
@@ -93,12 +93,13 @@ function setupPlayerTools(d,v,src,session,start){
   if(m.key==='kodik_player_current_episode'){
    const season=Number(m.value?.season),episode=Number(m.value?.episode);
    if(!Number.isInteger(season)||!Number.isInteger(episode)||season<1||episode<1)return;
-   const title=m.value?.translation?.title;
+   const title=typeof m.value?.translation?.title==='string'?m.value.translation.title.trim().slice(0,60):'';
    const candidates=episodes(d).filter(x=>x.season===season&&x.episode===episode&&videoSource(x.url).kodik);
-   const matched=candidates.find(x=>x.voice===title)||candidates.find(x=>x.url===active.url)||null;
+   const matched=serialMode?{...v,season,episode,voice:title||'Выбор в плеере',track:m.value?.translation?.type==='subtitles'?'sub':m.value?.translation?.type==='voice'?'dub':v.track}:candidates.find(x=>x.voice===title)||candidates.find(x=>x.url===active.url)||null;
    if(!matched){paused=true;identityLost=true;return}
    identityLost=false;
-   if(matched.url!==active.url){active=matched;started=false;ended=false;last=null;duration=0;preferVoice(d,active)}
+   if(matched.url!==active.url||matched.season!==active.season||matched.episode!==active.episode||matched.voice!==active.voice){active=matched;started=false;ended=false;last=null;duration=0;if(!serialMode)preferVoice(d,active)}
+   if(serialMode){session.activeEpisode=active;const caption=$('#cinemaNowEpisode');if(caption)caption.textContent=d.title+' · Серия '+active.episode+(title?' · '+title:'')}
    return;
   }
   if(identityLost)return;
@@ -106,7 +107,7 @@ function setupPlayerTools(d,v,src,session,start){
   if(m.key==='kodik_player_pause'){paused=true;last=null;return}
   if(m.key==='kodik_player_duration_update'){const n=Number(m.value);if(Number.isFinite(n)&&n>0&&n<=86400)duration=n;return}
   if(m.key==='kodik_player_video_ended'){
-   if(!started||ended)return;ended=true;finish(d,active,true);return;
+   if(!started||ended)return;ended=true;if(serialMode){rememberEpisode(d,active);if(me.marks)delete me.marks[d.id+'-'+epKey(active)];me.finished=uniq([...me.finished,d.id+'/'+active.season+'/'+active.episode]);quest('episode');mark(d,d.count&&active.episode>=d.count?3:1,active,0);paused=true;const info=$('#playInfo');if(info)info.textContent='Серия '+active.episode+' просмотрена';return}finish(d,active,true);return;
   }
   if(m.key!=='kodik_player_time_update'&&m.key!=='kodik_player_seek')return;
   const time=Number(m.value?.time??m.value);

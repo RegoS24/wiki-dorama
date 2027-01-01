@@ -1,0 +1,22 @@
+import assert from 'node:assert/strict';
+import {readFileSync as read} from 'node:fs';
+import {runInNewContext} from 'node:vm';
+const src=read('public/cinema.js','utf8'),css=read('public/discovery-refresh.css','utf8');
+const start=src.indexOf('function kodikSeriesSource('),end=src.indexOf('async function playVideo(',start);
+const context={URL,videoSource:v=>({kodik:true,url:v}),resumeAt:()=>42,clock:s=>'0:'+s,esc:v=>String(v).replaceAll('<','&lt;').replaceAll('>','&gt;'),icon:()=>'<svg></svg>'};
+const render=runInNewContext(src.slice(start,end)+';cinemaReadyMarkup',context);
+const html=render({title:'<Фильм>'},{name:'Серия 1',voice:'<Русский>',episode:1,url:'https://kodikplayer.com/seria/1/fixture123'});
+assert.match(html,/data-cinema-play/);assert.match(html,/Продолжить с 0:42/);assert.match(html,/&lt;Фильм&gt;/);assert.match(html,/&lt;Русский&gt;/);assert.doesNotMatch(html,/<iframe|<video/);
+const whole=render({title:'Тест'},{name:'Серия 1',voice:'Выбор в плеере',episode:1,url:'https://kodikplayer.com/serial/1/fixture123'});
+assert.match(whole,/Плеер Kodik/);assert.doesNotMatch(whole,/Серия 1|0:42/);
+const studio=read('public/studio.js','utf8');
+const row=runInNewContext(studio.slice(studio.indexOf('function kodikRow('),studio.indexOf('function episodeForm('))+';kodikRow',{...context,kodikSeriesSource:v=>v.url.includes('/serial/'),field:(key,title,value)=>'<input name="'+key+'" value="'+value+'">',removeRow:'<button data-cut>Удалить</button>'});
+const rowHtml=row({url:'https://kodikplayer.com/serial/1/fixture123',season:1,episode:1});
+assert.match(rowHtml,/Плеер Kodik/);assert.doesNotMatch(rowHtml,/Подпись|Серия 1/);assert.match(rowHtml,/type="hidden" name="episode"/);
+assert.match(studio,/Добавить плеер/);assert.match(studio,/Подтянуть серии и озвучки из API/);assert.match(studio,/if\(kodikInput\(\).value.trim\(\)\)addKodik\(\)/);
+
+assert.match(src,/host\.querySelector\('\[data-cinema-play\]'\)\.onclick=play/);
+assert.match(src,/class="cinemaLive"/);assert.match(src,/id="wikiPlayerFull"/);assert.match(src,/setupPlayerTools\(d,v,src,session,start\)/);
+assert.match(css,/cinemaReadyStage[^}]*aspect-ratio:16\/9/);assert.match(css,/cinemaLive #screen iframe[^}]*aspect-ratio:16\/9/);
+assert.doesNotMatch(css,/cinemaLive #screen iframe[^}]*pointer-events:none/);
+console.log('OK: real available player keeps one themed shell, safe source and actual resume state, functioning start and fullscreen, native iframe controls exposed.');

@@ -129,9 +129,16 @@ function editActor(n){
   }catch(err){message(err.message)}finally{button.disabled=false;button.textContent='Опубликовать'}
  };
 }
-function episodeForm(v){
+function kodikRow(v){
+ const whole=kodikSeriesSource(v),label=whole?'Плеер Kodik':(v.voice||'Kodik')+' · серия '+v.episode;
+ const hidden=(key,val)=>`<input type="hidden" name="${key}" value="${esc(val)}">`;
+ return `<fieldset class="ep kodikImportRow"><div class="row"><b>${esc(label)}</b><small class="hint">${whole?'Весь сериал / фильм':'Данные перевода'}</small></div>${field('url','Ссылка iframe',v.url,'text',true)}${hidden('name',whole?'Плеер Kodik':v.name||'Серия '+v.episode)}${hidden('season',v.season||1)}${hidden('episode',v.episode||1)}${hidden('track',v.track||'dub')}${hidden('voice',whole?(v.voice&&!['Русский','Оригинал'].includes(v.voice)?v.voice:'Выбор в плеере'):v.voice||'Kodik')}${hidden('intro',v.intro||0)}${removeRow}</fieldset>`;
+}
+function episodeForm(v,advanced=false){
+ if(!advanced&&v.url){try{if(videoSource(v.url).kodik)return kodikRow(v)}catch{}}
  return `<fieldset class="ep">${field('name','Подпись',v.name,'text',true)}${field('url','Ссылка или iframe VK Видео / Kodik',v.url,'text',true)}<div class="bar">${field('season','Сезон',v.season||1,'number',true)}${field('episode','Серия',v.episode,'number',true)}</div>${trackSelect(v)}${field('voice','Студия или язык',v.voice||'Оригинал','text',true)}${field('intro','Конец заставки в секундах · 0 без пропуска',v.intro||0,'number')}${removeRow}</fieldset>`;
 }
+
 const values=row=>Object.fromEntries(Array.from(row.querySelectorAll('[name]'),x=>[x.name,x.value.trim()]));
 function editTitle(id,restore=false){
  if(!editor)return;
@@ -145,24 +152,44 @@ function editTitle(id,restore=false){
  ${id?'<img class="mini" data-poster-id="'+d.id+'" decoding="async" referrerpolicy="no-referrer" src="'+esc(art(d))+'" alt="">':''}${fileField('Новая обложка')}</div>
  ${airEditor(d)}
  <details><summary>Фото актёров</summary><div id="photos"></div><button type="button" class="link" id="plusPhoto">+ Фото</button></details>
- <h3>VK Видео и Kodik</h3><div id="episodeList">${(d.videos||[]).map((v,i)=>episodeForm({...v,episode:v.episode||i+1})).join('')}</div>
- <fieldset id="bulk"><legend>Импорт серий</legend>${field('links','Каждая ссылка или iframe с новой строки','','area')}<div class="bar">${field('season','Сезон',1,'number')}${field('episode','С серии',(d.videos||[]).length+1,'number')}</div>${trackSelect({track:'dub'})}${field('voice','Студия или язык','Русский')}<button class="secondary" type="button" id="plusVideo">+ Добавить в список</button></fieldset>
- <p class="hint">Пустое поле ссылок создаёт одну строку. Добавляй видео с разрешённым встраиванием. Публикация изменит каталог у всех зрителей.</p>${saveBtn}</form></div>`);
+ <section class="kodikStudio"><h3>Видео · Kodik</h3><p class="hint">Вставь код официального iframe целого сериала. Номер серии и подпись вводить не нужно.</p><fieldset><legend>Плеер на всю дораму</legend>${field('kodikEmbed','Ссылка или iframe Kodik','','area')}<div class="bar"><button class="primary" type="button" id="addKodikPlayer">Добавить плеер</button>${id&&auth.kodik?'<button class="secondary" type="button" id="loadKodikMetadata">Подтянуть серии и озвучки из API</button>':''}</div><small class="hint">${auth.kodik?'API доступен: студии и серии можно подтянуть автоматически.':'API Kodik не подключён. Для автоматических серий и озвучек нужен ключ в студии создателя.'}</small><p class="hint" id="kodikImportStatus" role="status"></p></fieldset><div id="episodeList">${(d.videos||[]).map((v,i)=>episodeForm({...v,episode:v.episode||i+1})).join('')}</div></section>
+ <details><summary>Дополнительно · отдельные серии и VK Видео</summary><fieldset id="bulk"><legend>Импорт отдельных серий</legend>${field('links','Каждая ссылка или iframe с новой строки','','area')}<div class="bar">${field('season','Сезон',1,'number')}${field('episode','С серии',(d.videos||[]).length+1,'number')}</div>${trackSelect({track:'dub'})}${field('voice','Студия или язык','Русский')}<button class="secondary" type="button" id="plusVideo">+ Добавить в список</button></fieldset>
+ <p class="hint">Пустое поле создаёт одну строку для ручного ввода.</p></details><p class="hint">Добавляй только плееры, на публичный показ которых есть разрешение. Публикация изменит каталог у всех зрителей.</p>${saveBtn}</form></div>`);
  if($('#importDates'))$('#importDates').onclick=e=>importDates(e.target,d);
  const addPhoto=(name='',pic='')=>$('#photos').insertAdjacentHTML('beforeend',`<fieldset data-pic="${pic}">${field('person','Актёр',name,'text',true)}${pic?'<img class="mini" src="'+mediaURL(pic)+'" alt="">':''}${fileField('Фото')}${removeRow}</fieldset>`);
  Object.entries(d.photos||{}).forEach(([n,pic])=>addPhoto(n,pic));
  $('#plusPhoto').onclick=()=>addPhoto();
+ const kodikInput=()=>$('#editMovie').elements.kodikEmbed;
+ const episodeRows=()=>Array.from($('#episodeList').querySelectorAll('.ep'),values);
+ function addKodik(){
+  const raw=kodikInput().value.trim();if(!raw)throw Error('Вставь iframe или ссылку Kodik.');
+  const source=videoSource(raw);if(!source.kodik||!kodikSeriesSource(source.url))throw Error('Нужен iframe всей дорамы или фильма. Для одной серии используй дополнительные настройки.');
+  if(episodeRows().some(v=>{try{return videoSource(v.url).url===source.url}catch{return false}}))throw Error('Этот плеер уже добавлен.');
+  $('#episodeList').insertAdjacentHTML('beforeend',kodikRow({url:source.url,season:1,episode:1,track:'dub',voice:'Выбор в плеере'}));
+  kodikInput().value='';$('#kodikImportStatus').textContent='Плеер добавлен в список. Нажми «Опубликовать», когда готово.';
+ }
+ $('#addKodikPlayer').onclick=()=>{try{addKodik()}catch(e){$('#kodikImportStatus').textContent=e.message}};
+ if($('#loadKodikMetadata'))$('#loadKodikMetadata').onclick=async e=>{
+  const button=e.target,status=$('#kodikImportStatus');button.disabled=true;status.textContent='Получаю данные от API…';
+  try{
+   const r=await rpc('kodik',{id});if(!status.isConnected)return;
+   const seen=new Set(episodeRows().map(v=>{try{return videoSource(v.url).url}catch{return v.url}}));let n=0,studios=new Set();
+   for(const v of (r.videos||[])){if(seen.size>=600)break;try{const parsed=videoSource(v.url);if(!parsed.kodik||kodikSeriesSource(parsed.url)||seen.has(parsed.url)||!v.voice||!Number.isInteger(v.season)||!Number.isInteger(v.episode))continue;seen.add(parsed.url);studios.add(v.voice);$('#episodeList').insertAdjacentHTML('beforeend',kodikRow({...v,url:parsed.url}));n++}catch{}}
+   status.textContent=n?'Добавлено '+n+' серий/переводов · студий: '+studios.size+'. Проверь список перед публикацией.':'Новых данных API не вернул.';
+  }catch(err){if(status.isConnected)status.textContent=err.message}finally{if(button.isConnected)button.disabled=false}
+ };
+
  function append(){
   const {links,season,episode,voice,track}=values($('#bulk'));
   const urls=links?links.split(/\n/).filter(s=>s.trim()).map(s=>videoSource(s).url):[''];
-  urls.forEach((url,i)=>$('#episodeList').insertAdjacentHTML('beforeend',episodeForm({name:'Серия '+(+episode+i),season,episode:+episode+i,voice,track,url})));
+  urls.forEach((url,i)=>$('#episodeList').insertAdjacentHTML('beforeend',episodeForm({name:'Серия '+(+episode+i),season,episode:+episode+i,voice,track,url},true)));
   $('#bulk textarea').value='';$('#bulk [name=episode]').value=+episode+urls.length;
  }
  $('#plusVideo').onclick=()=>{try{append()}catch(e){message(e.message)}};
  $('#editMovie').onsubmit=e=>{
   e.preventDefault();const form=e.target;
   publish(form.querySelector('[type=submit]'),async()=>{
-   if($('#bulk textarea').value.trim())append();
+   if(kodikInput().value.trim())addKodik();if($('#bulk textarea').value.trim())append();
    const meta=form.querySelector('.meta'),record=values(meta);
    for(const k of ['cast','genre'])record[k]=uniq(record[k].split(',').map(s=>s.trim()).filter(Boolean)).join(', ');
    record.air=form.elements.air.value;record.schedule=parseSchedule(form.elements.schedule.value);
