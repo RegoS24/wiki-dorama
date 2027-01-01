@@ -399,3 +399,14 @@ html[data-theme] body>header .trackBell{display:grid;visibility:visible;opacity:
 .rewardNotice>span:nth-child(2){min-width:0;overflow-wrap:anywhere}
 
 .rewardNotice>.trackEmblem{flex:none}
+
+/* Notification previews reuse the reward artwork, not generic alert icons. */
+.rewardNotice .rewardNoticeArt{width:64px;height:64px;flex:0 0 64px;display:grid;place-items:center;min-width:0}
+.rewardNotice .rewardNoticeArt>img{width:100%;height:100%;object-fit:contain;border-radius:8px}
+.rewardNotice .rewardNoticeArt .rewardNoticePoster{width:43px;height:60px;object-fit:cover}
+.rewardNotice .rewardNoticeArt .framedAvatar{width:48px;height:48px;display:block;flex:none}
+.rewardNotice .rewardNoticeArt .framedAvatar img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+.rewardNotice .rewardNoticeArt .trackEmblem,.rewardNotice .rewardNoticeArt .rewardTaskIcon{display:grid;place-items:center;flex:none;width:44px;height:44px}
+.rewardNotice .rewardNoticeLabel{color:var(--gold);font-weight:650}
+.rewardNotice .rewardNoticeCopy{gap:4px;min-width:0;flex:1}
+@media(max-width:400px){.rewardNotice .rewardNoticeArt{width:48px;height:48px;flex-basis:48px}.rewardNotice .rewardNoticeArt .framedAvatar{width:38px;height:38px}}

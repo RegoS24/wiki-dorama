@@ -1805,6 +1805,17 @@ html[data-theme] body>header .trackBell{display:grid;visibility:visible;opacity:
 
 .rewardNotice>.trackEmblem{flex:none}
 
+/* Notification previews reuse the reward artwork, not generic alert icons. */
+.rewardNotice .rewardNoticeArt{width:64px;height:64px;flex:0 0 64px;display:grid;place-items:center;min-width:0}
+.rewardNotice .rewardNoticeArt>img{width:100%;height:100%;object-fit:contain;border-radius:8px}
+.rewardNotice .rewardNoticeArt .rewardNoticePoster{width:43px;height:60px;object-fit:cover}
+.rewardNotice .rewardNoticeArt .framedAvatar{width:48px;height:48px;display:block;flex:none}
+.rewardNotice .rewardNoticeArt .framedAvatar img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+.rewardNotice .rewardNoticeArt .trackEmblem,.rewardNotice .rewardNoticeArt .rewardTaskIcon{display:grid;place-items:center;flex:none;width:44px;height:44px}
+.rewardNotice .rewardNoticeLabel{color:var(--gold);font-weight:650}
+.rewardNotice .rewardNoticeCopy{gap:4px;min-width:0;flex:1}
+@media(max-width:400px){.rewardNotice .rewardNoticeArt{width:48px;height:48px;flex-basis:48px}.rewardNotice .rewardNoticeArt .framedAvatar{width:38px;height:38px}}
+
 /* Approved clean Dorama-meter: one canvas, no frame around the photo or answers. */
 /* Scope the wide desktop dialog to this quiz only; the generic dialog is 560px. */
 html[data-theme] #modal:has(.dmShell){width:min(calc(100vw - 48px),1000px);max-width:calc(100vw - 48px);padding:clamp(22px,3vw,34px);max-height:calc(100dvh - 40px);overflow-y:auto;scrollbar-width:thin}
@@ -13614,19 +13625,44 @@ function mergeRewardNotifications(...lists){
  for(const list of lists)for(const e of Array.isArray(list)?list:[]){
   if(!e||typeof e.id!=='string'||e.id.length>120||!['quest','achievement','frame','avatar','card'].includes(e.kind)||typeof e.title!=='string'||typeof e.detail!=='string'||!Number.isFinite(e.stamp))continue;
   const old=rows.get(e.id),next={id:e.id,kind:e.kind,title:e.title.slice(0,160),detail:e.detail.slice(0,220),stamp:e.stamp,seen:!!e.seen||!!old?.seen};
+  const cardKey=e.cardKey||old?.cardKey;if(e.kind==='card'&&typeof cardKey==='string'&&/^[ad]:.{1,120}$/.test(cardKey))next.cardKey=cardKey;
   if(old&&old.stamp<next.stamp)next.stamp=old.stamp;
   rows.set(e.id,next);
  }
  return [...rows.values()].sort((a,b)=>b.stamp-a.stamp||a.id.localeCompare(b.id)).slice(0,100);
 }
-function rewardNotificationRows(){return mergeRewardNotifications(me?.rewardNotifications)}
-function recordRewardNotification(id,kind,title,detail){
- if(!me||rewardNotificationRows().some(e=>e.id===id))return false;
- me.rewardNotifications=mergeRewardNotifications(me.rewardNotifications,[{id,kind,title,detail,stamp:Date.now(),seen:false}]);return true;
+// Keep an account-scoped, monotonic read receipt even if an older cloud
+// snapshot is restored or a profile write is interrupted by page reload.
+function rewardReadKey(){
+ if(typeof localKey==='undefined')return '';
+ return account?account.draftId?'wiki_reward_read_v2_'+account.draftId:'':localKey+'_reward_read_v2';
+}
+function rewardReadReceipts(){
+ try{const key=rewardReadKey(),rows=key?JSON.parse(localStorage.getItem(key)||'[]'):[];return new Map((Array.isArray(rows)?rows:[]).filter(r=>Array.isArray(r)&&typeof r[0]==='string'&&r[0].length<=120&&Number.isFinite(r[1])))}catch{return new Map()}
+}
+function rememberRewardReads(rows){
+ const reads=rewardReadReceipts();let changed=false;
+ for(const e of rows)if(e.seen&&!reads.has(e.id)){reads.set(e.id,e.stamp);changed=true}
+ if(changed)try{const key=rewardReadKey();if(key)localStorage.setItem(key,JSON.stringify([...reads].sort((a,b)=>b[1]-a[1]).slice(0,2000)))}catch{}
+ return reads;
+}
+function rewardNotificationRows(){
+ const rows=mergeRewardNotifications(me?.rewardNotifications),reads=rememberRewardReads(rows);
+ return rows.map(e=>reads.has(e.id)&&!e.seen?{...e,seen:true}:e);
+}
+function reconcileRewardReads(){
+ if(!me)return false;
+ const rows=rewardNotificationRows(),old=mergeRewardNotifications(me.rewardNotifications),changed=rows.some((e,i)=>e.seen&&!old[i]?.seen);
+ if(changed)me.rewardNotifications=rows;
+ return changed;
+}
+function recordRewardNotification(id,kind,title,detail,cardKey){
+ if(!me||rewardNotificationRows().some(e=>e.id===id)||rewardReadReceipts().has(id))return false;
+ me.rewardNotifications=mergeRewardNotifications(me.rewardNotifications,[{id,kind,title,detail,cardKey,stamp:Date.now(),seen:false}]);return true;
 }
 function readRewardNotifications(){
  if(!me)return;
- me.rewardNotifications=rewardNotificationRows().map(e=>({...e,seen:true}));saveMe();
+ me.rewardNotifications=rewardNotificationRows().map(e=>({...e,seen:true}));rememberRewardReads(me.rewardNotifications);saveMe();
 }
 function saveMe(){
  if(!account){mergeGuest();mergeGuestHistory()}
@@ -13643,6 +13679,7 @@ window.addEventListener('storage',e=>{
  if(page==='profile'&&!modal.open)drawList();
 });
 const tasks={open:'Открой дораму',like:'Добавь в избранное',chat:'Спроси Вики',quiz:'Пройди дорамометр',gift:'Забери подарок',guess:'Угадай дораму',rate:'Оцени дораму',episode:'Посмотри серию'};
+const rewardTaskMeta={open:['play','data-lucky'],like:['heart','data-lucky'],chat:['glint','data-viki'],quiz:['star','data-quiz'],gift:['snow','data-present'],guess:['glint','data-guess'],rate:['star','data-lucky'],episode:['play','data-nav="catalog"']};
 const looks=['По сезону','Зима','Весна','Лето','Осень'];
 // Stable ornament IDs preserve the user's existing purchases and the six-ornament achievement.
 const decor=[
@@ -13698,7 +13735,7 @@ function quest(k){
  me.daily.push(k);
  if(typeof recordRewardNotification==='function')recordRewardNotification('quest:'+me.date+':'+k,'quest','Задание выполнено',tasks[k]+' · +'+(k==='gift'?15:5)+' XP');
  grant(k==='gift'?15:5);const owner=me,day=me.date;albumQuestReward().then(card=>{if(card&&me===owner){
-  const name=albumName(card);if(typeof recordRewardNotification==='function'&&recordRewardNotification('card:quest:'+day,'card','Карточка за задания',name))saveMe();
+  const name=albumName(card);if(typeof recordRewardNotification==='function'&&recordRewardNotification('card:quest:'+day,'card','Карточка за задания',name,card))saveMe();
   message('Карточка за задания: '+name);
  }}).catch(()=>{});
  document.querySelectorAll('[data-balance]').forEach(x=>x.textContent=me.coins);
@@ -13879,7 +13916,7 @@ function rewardEntries(){
 }
 function rewardDailyTasks(){
  const active=Object.keys(tasks).filter(k=>(festival()||!['gift','guess'].includes(k))&&(k!=='episode'||visible().some(d=>d.videos?.length)));
- const meta={open:['play','data-lucky'],like:['heart','data-lucky'],chat:['glint','data-viki'],quiz:['star','data-quiz'],gift:['snow','data-present'],guess:['glint','data-guess'],rate:['star','data-lucky'],episode:['play','data-nav="catalog"']};
+ const meta=rewardTaskMeta;
  return active.map(id=>({id,name:tasks[id],done:!!me.daily?.includes(id),points:id==='gift'?15:5,ico:meta[id][0],action:meta[id][1]}));
 }
 function rewardStats(rows){
@@ -13929,7 +13966,7 @@ function rewardDaily(daily){
  const done=daily.filter(x=>x.done).length;
  const ordered=[...daily].sort((a,b)=>Number(a.done)-Number(b.done));
  return `<section class="rewardPanel rewardDaily"><div class="rewardPanelHead"><div><h2>Задания на сегодня</h2><p>Обновляются в полночь по Москве.</p></div><span class="rewardCount">${done}/${daily.length}</span></div>
- <div class="rewardDailyList">${ordered.map(t=>`<div class="rewardDailyRow ${t.done?'is-done':''}"><span class="rewardTaskIcon">${icon(t.done?'check':t.ico)}</span><span class="rewardDailyName"><b>${esc(t.name)}</b><small>${t.done?'Выполнено':'+'+t.points+' XP · +'+t.points+' снежинок'}</small></span>${t.done?'<span class="rewardDone">'+icon('check')+' Готово</span>':'<button class="rewardTaskButton" '+t.action+'>Начать '+icon('prev')+'</button>'}</div>`).join('')}</div>
+ <div class="rewardDailyList">${ordered.map(t=>`<div class="rewardDailyRow ${t.done?'is-done':''}"><span class="rewardTaskIcon">${icon(t.ico)}</span><span class="rewardDailyName"><b>${esc(t.name)}</b><small>${t.done?'Выполнено':'+'+t.points+' XP · +'+t.points+' снежинок'}</small></span>${t.done?'<span class="rewardDone">'+icon('check')+' Готово</span>':'<button class="rewardTaskButton" '+t.action+'>Начать '+icon('prev')+'</button>'}</div>`).join('')}</div>
  <button class="link rewardLink" data-tree>Все задания и игры ${icon('prev')}</button></section>`;
 }
 function rewardGoldPreview(rows,stats){
@@ -14737,6 +14774,7 @@ function installProfile(acc,data,version,draft=null){
  if(account?.key!==acc.key)ratings=ratings.map(r=>({...r,mine:0}));
  account=Object.assign(acc,{name:data.name,portrait:data.portrait,version,draftPayload:draft?.payload,pending:!!draft,conflict:!!draft&&draft.version!==version,draftBase:draft&&draft.version!==version?draft.version:undefined,label:draft?(draft.version!==version?'Есть изменения на другом устройстве':'Восстановлены несохранённые изменения'):'Синхронизировано'});
  me=data.me;saved=new Set(data.likes);dirty=true;
+ const restoredRead=typeof reconcileRewardReads==='function'&&reconcileRewardReads();
  if(data.privateData&&typeof data.privateData==='object'){try{for(const [field,storage] of [['notes','_notes'],['ratings','_privateRatings']])if(data.privateData[field]&&typeof data.privateData[field]==='object')localStorage.setItem(localKey+storage,JSON.stringify(data.privateData[field]));}catch{}}
  earned.clear();
  if(data.holiday?.year===season(new Date())){
@@ -14749,7 +14787,7 @@ function installProfile(acc,data,version,draft=null){
   if(page!=='profile')drawList();
  }
  if(typeof refreshTracking==='function')refreshTracking().catch(()=>{});
- if(draft&&!account.conflict)queueProfile();
+ if((draft||restoredRead)&&!account.conflict)queueProfile();
 }
 async function reloadProfile(acc){
  const r=await profileRequest(acc,'read');
@@ -17228,6 +17266,17 @@ async function trackCall(op,fields={}){
 function resetTracking(){
  trackingSerial++;trackingCache=null;trackingOwner=null;trackingFlight=null;trackingLast=0;updateTrackingUI();
 }
+function episodeReadReceipt(e){return 'episode:'+e.id+':'+e.episode+':'+e.kind+':'+e.date}
+function trackingVisibleState(state){
+ if(!state||!Array.isArray(state.notifications)||typeof rewardReadReceipts!=='function')return state;
+ const receipts=rewardReadReceipts();let removed=0;
+ const notifications=state.notifications.map(e=>{if(!e.seen&&receipts.has(episodeReadReceipt(e))){removed++;return {...e,seen:true}}return e});
+ return {...state,notifications,unread:Math.max(0,(state.unread||0)-removed)};
+}
+function rememberEpisodeReads(state){
+ if(typeof rememberRewardReads!=='function'||!Array.isArray(state?.notifications))return;
+ rememberRewardReads(state.notifications.map(e=>({id:episodeReadReceipt(e),stamp:Date.now(),seen:true})));
+}
 function updateTrackingUI(){
  const active=trackingOwner===account?.key&&trackingCache;
  const enabled=new Set(active?.following?.map(x=>x.id)||[]);
@@ -17236,7 +17285,7 @@ function updateTrackingUI(){
   b.setAttribute('aria-pressed',String(on));b.innerHTML=icon(on?'check':'bell')+'<span>'+(on?'Отслеживаю':'Отслеживать')+'</span>';
  }
  const recent=typeof rewardNotificationRows==='function'?rewardNotificationRows():[];
- const n=(active?.unread||0)+recent.filter(e=>!e.seen).length;
+ const n=(trackingVisibleState(active)?.unread||0)+recent.filter(e=>!e.seen).length;
  for(const badge of document.querySelectorAll('[data-track-badge]')){badge.hidden=!n;badge.textContent=n>99?'99+':n||''}
  for(const bell of document.querySelectorAll('[data-track-inbox].trackBell'))bell.setAttribute('aria-label',n?'Уведомления · '+n+' новых':'Уведомления');
  const rewardsBox=modal.querySelector('#rewardInboxBody');if(rewardsBox)renderRewardInbox(rewardsBox);
@@ -17263,18 +17312,34 @@ async function refreshTracking(force=false){
 }
 function renderTrackingInbox(box,state){
  if(!box.isConnected)return;
+ state=trackingVisibleState(state);
  const rows=state.following,events=state.notifications;
  box.innerHTML=`<section class="trackInboxSection"><div class="trackSectionHead"><h3>Новые серии <span>${state.unread||0}</span></h3>${state.unread?'<button class="link" data-track-read>Прочитать все</button>':''}</div>
  ${events.length?'<div class="trackList">'+events.map(e=>{const d=movie(e.id);return `<button class="trackEvent ${e.seen?'':'trackUnread'}" data-open="${e.id}">${d?'<img alt="" src="'+esc(art(d))+'">':'<span class="trackEmblem">'+icon('bell')+'</span>'}<span><b>${esc(d?.title||'Дорама')}</b><small>${e.kind==='available'?'Серия добавлена в каталог':'Эфир по расписанию'} · ${esc(epText(e.episode))}</small><small>${esc(displayDate(e.date))}</small></span>${e.seen?'':'<i aria-label="Новое"></i>'}</button>`}).join('')+'</div>':'<div class="trackEmpty"><span class="trackEmblem">'+icon('bell')+'</span><b>Пока нет новых уведомлений</b><p>Здесь появятся напоминания о сериях выбранных дорам.</p></div>'}</section>
  <section class="trackInboxSection"><div class="trackSectionHead"><h3>Отслеживаемые <span>${rows.length}</span></h3><button class="link" data-nav="catalog" data-track-catalog>Найти онгоинги ›</button></div>
  ${rows.length?'<div class="trackList">'+rows.map(s=>{const d=movie(s.id);return `<div class="trackFollow"><button class="trackEvent" data-open="${s.id}">${d?'<img alt="" src="'+esc(art(d))+'">':''}<span><b>${esc(s.title)}</b><small>${s.ended?'Показ завершён':s.next?esc(epText(s.next.key))+' · '+esc(displayDate(s.next.date)):'Дата следующей серии уточняется'}</small></span></button><button class="secondary" data-track-remove="${s.id}" aria-label="Отключить уведомления: ${esc(s.title)}">Отключить</button></div>`}).join('')+'</div>':'<p class="hint">Открой онгоинг в каталоге и нажми «Отслеживать».</p>'}</section><section class="trackInboxSection"><h3>Способы доставки</h3>${trackingChannels(state)}</section>`;
 }
+function rewardNoticeVisual(e){
+ const [kind,id,task]=e.id.split(':');
+ if(e.kind==='achievement'&&kind==='achievement'&&typeof milestones!=='undefined'){
+  const item=milestones.find(x=>x[0]===id);if(item)return {name:item[1],detail:item[2],art:rewardArtwork({kind:'achievement',art:'badge-'+id+'.webp'})};
+ }
+ if(e.kind==='quest'&&kind==='quest'&&typeof rewardTaskMeta!=='undefined'&&Object.hasOwn(rewardTaskMeta,task)){
+  return {name:tasks[task],detail:e.detail,art:'<span class="rewardTaskIcon">'+icon(rewardTaskMeta[task][0])+'</span>'};
+ }
+ if(e.kind==='frame'&&kind==='frame'&&/^\d+$/.test(id)&&typeof avatarFrames!=='undefined'&&avatarFrames[+id])return {name:avatarFrames[+id].name,detail:avatarFrames[+id].task||e.detail,art:framePreview(+id)};
+ if(e.kind==='avatar'&&kind==='avatar'&&/^\d+$/.test(id)&&typeof avatarDefinition==='function'&&avatarDefinition(+id))return {name:avatarDefinition(+id).name,detail:avatarDefinition(+id).task||e.detail,art:avatarPreview(+id)};
+ if(e.kind==='card'&&typeof albumKeys==='function'){
+  const keys=albumKeys(),matches=keys.filter(k=>albumName(k)===e.detail),key=e.cardKey&&keys.includes(e.cardKey)?e.cardKey:matches.length===1?matches[0]:null;
+  if(key){const c=albumCard(key);if(c.image)return {name:c.name,detail:albumRanks[c.rank].name,art:'<img class="rewardNoticePoster" src="'+esc(c.image)+'" alt="" referrerpolicy="no-referrer" loading="lazy">'}}
+ }
+ return {name:e.detail,detail:'',art:'<span class="trackEmblem">'+icon(({quest:'check',achievement:'star',frame:'glint',avatar:'user',card:'sets'})[e.kind]||'bell')+'</span>'};
+}
 function renderRewardInbox(box){
  if(!box?.isConnected)return;
  const recent=typeof rewardNotificationRows==='function'?rewardNotificationRows():[],unread=recent.filter(e=>!e.seen).length;
- const marks={quest:'check',achievement:'star',frame:'glint',avatar:'user',card:'sets'};
  box.innerHTML='<section class="trackInboxSection"><div class="trackSectionHead"><h3>Достижения и задания <span>'+unread+'</span></h3>'+(unread?'<button class="link" data-reward-read>Прочитать все</button>':'')+'</div>'+
- (recent.length?'<div class="trackList">'+recent.map(e=>'<div class="trackEvent rewardNotice '+(e.seen?'':'trackUnread')+'"><span class="trackEmblem">'+icon(marks[e.kind]||'bell')+'</span><span><b>'+esc(e.title)+'</b><small>'+esc(e.detail)+'</small><small>'+esc(new Date(e.stamp).toLocaleString('ru-RU',{dateStyle:'medium',timeStyle:'short'}))+'</small></span>'+(e.seen?'':'<i aria-label="Новое"></i>')+'</div>').join('')+'</div>':'<div class="trackEmpty"><span class="trackEmblem">'+icon('star')+'</span><b>Пока нет уведомлений о наградах</b><p>Новые достижения и выполненные задания появятся здесь.</p></div>')+'</section>';
+ (recent.length?'<div class="trackList">'+recent.map(e=>{const v=rewardNoticeVisual(e);return '<div class="trackEvent rewardNotice '+(e.seen?'':'trackUnread')+'"><div class="rewardNoticeArt" data-kind="'+e.kind+'">'+v.art+'</div><span class="rewardNoticeCopy"><small class="rewardNoticeLabel">'+esc(e.title)+'</small><b>'+esc(v.name)+'</b>'+(v.detail&&v.detail!==v.name?'<small>'+esc(v.detail)+'</small>':'')+'<small>'+esc(new Date(e.stamp).toLocaleString('ru-RU',{dateStyle:'medium',timeStyle:'short'}))+'</small></span>'+(e.seen?'':'<i aria-label="Новое"></i>')+'</div>'}).join('')+'</div>':'<div class="trackEmpty"><span class="trackEmblem">'+icon('star')+'</span><b>Пока нет уведомлений о наградах</b><p>Новые достижения и выполненные задания появятся здесь.</p></div>')+'</section>';
 }
 async function openTrackingInbox(){
  show(titleBar('Уведомления')+'<div class="trackInbox"><section class="trackIntro"><span class="trackEmblem">'+icon('bell')+'</span><div><h3>Твои уведомления</h3><p>Достижения, задания, награды и новые серии любимых дорам.</p></div></section><div id="rewardInboxBody" aria-live="polite"></div><div id="trackInboxBody" aria-live="polite"></div></div>');
@@ -17282,7 +17347,7 @@ async function openTrackingInbox(){
  if(typeof rewardNotificationRows==='function'&&typeof readRewardNotifications==='function'&&rewardNotificationRows().some(e=>!e.seen)){readRewardNotifications();updateTrackingUI()}
  const box=$('#trackInboxBody');if(!account){box.innerHTML='<section class="trackInboxSection"><h3>Новые серии</h3><p class="hint">Для синхронизации подписок нужен общий облачный профиль. Награды на этом устройстве доступны выше.</p><button class="secondary" data-member="cloud-gate">Подключить профиль</button></section>'+trackingChannels();return}
  box.textContent='Загружаю уведомления…';
- try{const acc=account;if(trackingCache&&trackingOwner===acc.key)renderTrackingInbox(box,trackingCache);const state=await refreshTracking(true);if(box.isConnected&&account===acc&&state?.unread&&Number.isFinite(state.through)){await trackCall('track.read',{through:state.through});await refreshTracking(true)}}catch(e){if(box.isConnected)box.innerHTML='<p class="hint">'+esc(e.message)+'</p><button class="secondary" data-track-inbox>Повторить</button>'}
+ try{const acc=account;if(trackingCache&&trackingOwner===acc.key)renderTrackingInbox(box,trackingCache);const state=await refreshTracking(true);if(box.isConnected&&account===acc&&state?.unread&&Number.isFinite(state.through)){rememberEpisodeReads(state);updateTrackingUI();try{await trackCall('track.read',{through:state.through});await refreshTracking(true)}catch{/* Read receipts remain visible on this device and will be synced when the inbox is opened again. */}}}catch(e){if(box.isConnected)box.innerHTML='<p class="hint">'+esc(e.message)+'</p><button class="secondary" data-track-inbox>Повторить</button>'}
 }
 function initTracking(){
  document.addEventListener('click',async e=>{
@@ -17295,7 +17360,7 @@ function initTracking(){
   try{
    if(b.dataset.trackChannelOn){if(b.dataset.trackChannelOn==='gmail')await connectTrackingGmail();else await connectTrackingVK();return}
    if(b.dataset.trackChannelOff){await trackCall('track.channel.disable',{channel:b.dataset.trackChannelOff});await refreshTracking(true);message('Канал отключён');return}
-   if('trackRead'in b.dataset){await trackCall('track.read',{through:trackingCache?.through});await refreshTracking(true);return}
+   if('trackRead'in b.dataset){rememberEpisodeReads(trackingCache);updateTrackingUI();await trackCall('track.read',{through:trackingCache?.through});await refreshTracking(true);return}
    const id=+(b.dataset.trackToggle||b.dataset.trackRemove),enabled='trackToggle'in b.dataset&&b.getAttribute('aria-pressed')!=='true';
    await trackCall('track.set',{id,enabled});trackingLast=0;
    // Fetch the definitive state rather than relying on an optimistic local toggle.

@@ -158,6 +158,7 @@ function installProfile(acc,data,version,draft=null){
  if(account?.key!==acc.key)ratings=ratings.map(r=>({...r,mine:0}));
  account=Object.assign(acc,{name:data.name,portrait:data.portrait,version,draftPayload:draft?.payload,pending:!!draft,conflict:!!draft&&draft.version!==version,draftBase:draft&&draft.version!==version?draft.version:undefined,label:draft?(draft.version!==version?'Есть изменения на другом устройстве':'Восстановлены несохранённые изменения'):'Синхронизировано'});
  me=data.me;saved=new Set(data.likes);dirty=true;
+ const restoredRead=typeof reconcileRewardReads==='function'&&reconcileRewardReads();
  if(data.privateData&&typeof data.privateData==='object'){try{for(const [field,storage] of [['notes','_notes'],['ratings','_privateRatings']])if(data.privateData[field]&&typeof data.privateData[field]==='object')localStorage.setItem(localKey+storage,JSON.stringify(data.privateData[field]));}catch{}}
  earned.clear();
  if(data.holiday?.year===season(new Date())){
@@ -170,7 +171,7 @@ function installProfile(acc,data,version,draft=null){
   if(page!=='profile')drawList();
  }
  if(typeof refreshTracking==='function')refreshTracking().catch(()=>{});
- if(draft&&!account.conflict)queueProfile();
+ if((draft||restoredRead)&&!account.conflict)queueProfile();
 }
 async function reloadProfile(acc){
  const r=await profileRequest(acc,'read');

@@ -23,7 +23,7 @@ const suggest=()=>films,rail=(list,subtitle)=>list.map(d=>d.title+' '+subtitle(d
 const albumKeys=()=>me.cards.map(n=>'a:'+n);const myLists=()=>[],personalSets=()=>'',personalMode=()=>false,album=()=>'<p>Коллекция актёров</p>',awards=()=>'<span>Киноман</span>';
 const profileHeader=()=>'<header>Аватар</header>',profileAccess=()=>'<div>Связанные аккаунты</div>',providerButtons=()=>'<button>Войти через Google</button>',festival=()=>true;
 `;
-const api=runInNewContext([fixture,routeSrc,viewSrc,`({render:(part='overview')=>{profileSection=part;return profileView()},routeKey,parseProfileRoute,profileRoute,setPart:p=>profileSection=p,fill:()=>{me.history={1:{state:1,stamp:1,url:'url',time:75},2:{state:3,stamp:2}};me.finished=['1/1/1'];me.seconds=3600;saved.add(1)},setTab:n=>tabState=n,login:()=>account={label:'Синхронизировано'}})`].join('\n'));
+const api=runInNewContext([fixture,clip(js('games'),'const rewardTaskMeta=','const looks='),routeSrc,viewSrc,`({render:(part='overview')=>{profileSection=part;return profileView()},routeKey,parseProfileRoute,profileRoute,setPart:p=>profileSection=p,fill:()=>{me.history={1:{state:1,stamp:1,url:'url',time:75},2:{state:3,stamp:2}};me.finished=['1/1/1'];me.seconds=3600;saved.add(1)},setTab:n=>tabState=n,login:()=>account={label:'Синхронизировано'}})`].join('\n'));
 for(const section of ['overview','library','rewards','appearance','settings']){
  const html=api.render(section);
  const key=api.profileRoute(section);assert.equal(api.parseProfileRoute(key),section);assert.equal(api.routeKey(),key);

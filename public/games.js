@@ -29,19 +29,44 @@ function mergeRewardNotifications(...lists){
  for(const list of lists)for(const e of Array.isArray(list)?list:[]){
   if(!e||typeof e.id!=='string'||e.id.length>120||!['quest','achievement','frame','avatar','card'].includes(e.kind)||typeof e.title!=='string'||typeof e.detail!=='string'||!Number.isFinite(e.stamp))continue;
   const old=rows.get(e.id),next={id:e.id,kind:e.kind,title:e.title.slice(0,160),detail:e.detail.slice(0,220),stamp:e.stamp,seen:!!e.seen||!!old?.seen};
+  const cardKey=e.cardKey||old?.cardKey;if(e.kind==='card'&&typeof cardKey==='string'&&/^[ad]:.{1,120}$/.test(cardKey))next.cardKey=cardKey;
   if(old&&old.stamp<next.stamp)next.stamp=old.stamp;
   rows.set(e.id,next);
  }
  return [...rows.values()].sort((a,b)=>b.stamp-a.stamp||a.id.localeCompare(b.id)).slice(0,100);
 }
-function rewardNotificationRows(){return mergeRewardNotifications(me?.rewardNotifications)}
-function recordRewardNotification(id,kind,title,detail){
- if(!me||rewardNotificationRows().some(e=>e.id===id))return false;
- me.rewardNotifications=mergeRewardNotifications(me.rewardNotifications,[{id,kind,title,detail,stamp:Date.now(),seen:false}]);return true;
+// Keep an account-scoped, monotonic read receipt even if an older cloud
+// snapshot is restored or a profile write is interrupted by page reload.
+function rewardReadKey(){
+ if(typeof localKey==='undefined')return '';
+ return account?account.draftId?'wiki_reward_read_v2_'+account.draftId:'':localKey+'_reward_read_v2';
+}
+function rewardReadReceipts(){
+ try{const key=rewardReadKey(),rows=key?JSON.parse(localStorage.getItem(key)||'[]'):[];return new Map((Array.isArray(rows)?rows:[]).filter(r=>Array.isArray(r)&&typeof r[0]==='string'&&r[0].length<=120&&Number.isFinite(r[1])))}catch{return new Map()}
+}
+function rememberRewardReads(rows){
+ const reads=rewardReadReceipts();let changed=false;
+ for(const e of rows)if(e.seen&&!reads.has(e.id)){reads.set(e.id,e.stamp);changed=true}
+ if(changed)try{const key=rewardReadKey();if(key)localStorage.setItem(key,JSON.stringify([...reads].sort((a,b)=>b[1]-a[1]).slice(0,2000)))}catch{}
+ return reads;
+}
+function rewardNotificationRows(){
+ const rows=mergeRewardNotifications(me?.rewardNotifications),reads=rememberRewardReads(rows);
+ return rows.map(e=>reads.has(e.id)&&!e.seen?{...e,seen:true}:e);
+}
+function reconcileRewardReads(){
+ if(!me)return false;
+ const rows=rewardNotificationRows(),old=mergeRewardNotifications(me.rewardNotifications),changed=rows.some((e,i)=>e.seen&&!old[i]?.seen);
+ if(changed)me.rewardNotifications=rows;
+ return changed;
+}
+function recordRewardNotification(id,kind,title,detail,cardKey){
+ if(!me||rewardNotificationRows().some(e=>e.id===id)||rewardReadReceipts().has(id))return false;
+ me.rewardNotifications=mergeRewardNotifications(me.rewardNotifications,[{id,kind,title,detail,cardKey,stamp:Date.now(),seen:false}]);return true;
 }
 function readRewardNotifications(){
  if(!me)return;
- me.rewardNotifications=rewardNotificationRows().map(e=>({...e,seen:true}));saveMe();
+ me.rewardNotifications=rewardNotificationRows().map(e=>({...e,seen:true}));rememberRewardReads(me.rewardNotifications);saveMe();
 }
 function saveMe(){
  if(!account){mergeGuest();mergeGuestHistory()}
@@ -58,6 +83,7 @@ window.addEventListener('storage',e=>{
  if(page==='profile'&&!modal.open)drawList();
 });
 const tasks={open:'Открой дораму',like:'Добавь в избранное',chat:'Спроси Вики',quiz:'Пройди дорамометр',gift:'Забери подарок',guess:'Угадай дораму',rate:'Оцени дораму',episode:'Посмотри серию'};
+const rewardTaskMeta={open:['play','data-lucky'],like:['heart','data-lucky'],chat:['glint','data-viki'],quiz:['star','data-quiz'],gift:['snow','data-present'],guess:['glint','data-guess'],rate:['star','data-lucky'],episode:['play','data-nav="catalog"']};
 const looks=['По сезону','Зима','Весна','Лето','Осень'];
 // Stable ornament IDs preserve the user's existing purchases and the six-ornament achievement.
 const decor=[
@@ -113,7 +139,7 @@ function quest(k){
  me.daily.push(k);
  if(typeof recordRewardNotification==='function')recordRewardNotification('quest:'+me.date+':'+k,'quest','Задание выполнено',tasks[k]+' · +'+(k==='gift'?15:5)+' XP');
  grant(k==='gift'?15:5);const owner=me,day=me.date;albumQuestReward().then(card=>{if(card&&me===owner){
-  const name=albumName(card);if(typeof recordRewardNotification==='function'&&recordRewardNotification('card:quest:'+day,'card','Карточка за задания',name))saveMe();
+  const name=albumName(card);if(typeof recordRewardNotification==='function'&&recordRewardNotification('card:quest:'+day,'card','Карточка за задания',name,card))saveMe();
   message('Карточка за задания: '+name);
  }}).catch(()=>{});
  document.querySelectorAll('[data-balance]').forEach(x=>x.textContent=me.coins);
@@ -294,7 +320,7 @@ function rewardEntries(){
 }
 function rewardDailyTasks(){
  const active=Object.keys(tasks).filter(k=>(festival()||!['gift','guess'].includes(k))&&(k!=='episode'||visible().some(d=>d.videos?.length)));
- const meta={open:['play','data-lucky'],like:['heart','data-lucky'],chat:['glint','data-viki'],quiz:['star','data-quiz'],gift:['snow','data-present'],guess:['glint','data-guess'],rate:['star','data-lucky'],episode:['play','data-nav="catalog"']};
+ const meta=rewardTaskMeta;
  return active.map(id=>({id,name:tasks[id],done:!!me.daily?.includes(id),points:id==='gift'?15:5,ico:meta[id][0],action:meta[id][1]}));
 }
 function rewardStats(rows){
@@ -344,7 +370,7 @@ function rewardDaily(daily){
  const done=daily.filter(x=>x.done).length;
  const ordered=[...daily].sort((a,b)=>Number(a.done)-Number(b.done));
  return `<section class="rewardPanel rewardDaily"><div class="rewardPanelHead"><div><h2>Задания на сегодня</h2><p>Обновляются в полночь по Москве.</p></div><span class="rewardCount">${done}/${daily.length}</span></div>
- <div class="rewardDailyList">${ordered.map(t=>`<div class="rewardDailyRow ${t.done?'is-done':''}"><span class="rewardTaskIcon">${icon(t.done?'check':t.ico)}</span><span class="rewardDailyName"><b>${esc(t.name)}</b><small>${t.done?'Выполнено':'+'+t.points+' XP · +'+t.points+' снежинок'}</small></span>${t.done?'<span class="rewardDone">'+icon('check')+' Готово</span>':'<button class="rewardTaskButton" '+t.action+'>Начать '+icon('prev')+'</button>'}</div>`).join('')}</div>
+ <div class="rewardDailyList">${ordered.map(t=>`<div class="rewardDailyRow ${t.done?'is-done':''}"><span class="rewardTaskIcon">${icon(t.ico)}</span><span class="rewardDailyName"><b>${esc(t.name)}</b><small>${t.done?'Выполнено':'+'+t.points+' XP · +'+t.points+' снежинок'}</small></span>${t.done?'<span class="rewardDone">'+icon('check')+' Готово</span>':'<button class="rewardTaskButton" '+t.action+'>Начать '+icon('prev')+'</button>'}</div>`).join('')}</div>
  <button class="link rewardLink" data-tree>Все задания и игры ${icon('prev')}</button></section>`;
 }
 function rewardGoldPreview(rows,stats){
