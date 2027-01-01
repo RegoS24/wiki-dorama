@@ -236,7 +236,7 @@ document.addEventListener('click',e=>{
 });
 
 // A community feed only uses approved public posts and explicitly listed cards.
-const communityTabs={feed:'Комментарии',directory:'Подборки зрителей',following:'Мои подписки'};
+const communityTabs={feed:'Лента клуба',directory:'Зрители',collections:'Подборки',following:'Мои подписки'};
 function communityProfileCard(c){
  if(!cardSlug(c.slug))return '';
  const sets=Array.isArray(c.sets)?c.sets:[];
@@ -247,29 +247,71 @@ function communityThread(row){
  const d=movie(row.title);if(!available(d))return '';
  const isComment=row.kind==='comment',episode=String(row.episode||'');
  const text=`<p class="communityComment">${esc(row.comment||'')}</p>`;
- return `<article class="communityPost discussionPost clubDiscussionPost"><div class="communityPostTitle"><button class="communityDrama" data-open="${d.id}"><img src="${esc(art(d))}" alt="" data-poster-id="${d.id}" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span><b>${esc(d.title)}</b><small>Комментарий · ${d.year}</small></span></button><span class="communityTime">${esc(new Date(row.stamp).toLocaleDateString('ru-RU',{day:'numeric',month:'short'}))}</span></div><div class="communityAuthor">${typeof framedAvatar==='function'?framedAvatar('<img src="'+esc(portraits[row.portrait]||portraits[0])+'" alt="" loading="lazy">',Number(row.frame)||0):'<img src="'+esc(portraits[row.portrait]||portraits[0])+'" alt="" loading="lazy">'}${cardSlug(row.slug)?`<button class="link" data-viewer="${row.slug}">${esc(row.author||'Зритель')}</button>`:`<b>${esc(row.author||'Зритель')}</b>`}${/^[1-9]\d{0,3}:[1-9]\d{0,3}$/.test(episode)?`<small>${esc(epText(episode))}</small>`:''}</div>${row.spoiler?`<details class="communitySpoiler"><summary>Показать спойлер</summary>${text}</details>`:text}<button class="discussionReplyButton communityDiscussion" data-community-thread="${d.id}" data-community-kind="${isComment?'comment':'review'}" data-community-episode="${esc(episode)}">К комментариям</button></article>`;
+ return `<article class="communityPost discussionPost clubDiscussionPost"><div class="communityPostTitle"><button class="communityDrama" data-open="${d.id}"><img src="${esc(art(d))}" alt="" data-poster-id="${d.id}" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span><b>${esc(d.title)}</b><small>${isComment?'Комментарий':'Отзыв'} · ${d.year}</small></span></button><span class="communityTime">${esc(new Date(row.stamp).toLocaleDateString('ru-RU',{day:'numeric',month:'short'}))}</span></div><div class="communityAuthor">${typeof framedAvatar==='function'?framedAvatar('<img src="'+esc(portraits[row.portrait]||portraits[0])+'" alt="" loading="lazy">',Number(row.frame)||0):'<img src="'+esc(portraits[row.portrait]||portraits[0])+'" alt="" loading="lazy">'}${cardSlug(row.slug)?`<button class="link" data-viewer="${row.slug}">${esc(row.author||'Зритель')}</button>`:`<b>${esc(row.author||'Зритель')}</b>`}${/^[1-9]\d{0,3}:[1-9]\d{0,3}$/.test(episode)?`<small>${esc(epText(episode))}</small>`:''}</div>${row.spoiler?`<details class="communitySpoiler"><summary>Показать спойлер</summary>${text}</details>`:text}<button class="discussionReplyButton communityDiscussion" data-community-thread="${d.id}" data-community-kind="${isComment?'comment':'review'}" data-community-episode="${esc(episode)}">К обсуждению ›</button></article>`;
 }
-function communityHub(initial='feed'){
+// A full, shareable route; all public activity still comes from the existing
+// community read APIs, and profile publication continues to require consent.
+let communityActiveTab='feed',communityFollowingTab='profiles';
+function communityHub(initial=null){
+ if(initial&&Object.hasOwn(communityTabs,initial))communityActiveTab=initial;
+ if(modal.open)modal.close();
+ navigate('community');
+}
+function communityPublishedSets(rows){
+ return rows.flatMap(c=>cardSlug(c.slug)&&Array.isArray(c.sets)?c.sets.flatMap((set,index)=>{
+  if(!set||!Array.isArray(set.ids)||typeof set.title!=='string')return [];
+  const items=[...new Set(set.ids)].map(movie).filter(available);
+  return items.length?[{c,set,index,items}]:[];
+ }):[]);
+}
+function communityCollectionCard({c,set,index,items}){
+ const covers=items.slice(0,3).map(d=>`<img alt="" src="${esc(art(d))}" data-poster-id="${d.id}" loading="lazy" decoding="async" referrerpolicy="no-referrer">`).join('');
+ return `<article class="clubSetCard"><div class="clubSetArt" aria-hidden="true">${covers}</div><div class="clubSetCopy"><small class="communityEyebrow">ПОДБОРКА · ${labelCount(items.length)}</small><h3>${esc(set.title)}</h3><button class="link clubSetAuthor" data-viewer="${c.slug}">${esc(c.name)}</button><button class="secondary" data-community-set="${c.slug}" data-set-index="${index}">Открыть подборку ›</button></div></article>`;
+}
+function clubWeeklyPick(pool,now=new Date()){
+ const byId=new Map(pool.filter(available).map(d=>[d.id,d]));
+ const seasonSet=typeof collectionSeeds==='undefined'?null:collectionSeeds.find(c=>c.key==='winter');
+ const curated=(seasonSet?.ids||[]).map(id=>byId.get(id)).filter(available);
+ const source=curated.length?curated:[...byId.values()];
+ if(!source.length)return [];
+ const day=Math.floor(Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate())/86400000),week=Math.floor((day+3)/7),start=((week%source.length)+source.length)%source.length;
+ return Array.from({length:Math.min(3,source.length)},(_,i)=>source[(start+i)%source.length]);
+}
+function communityPageMarkup(tab,weekly,canPublish){
+ const cover=weekly.map(d=>`<img alt="" src="${esc(art(d))}" data-poster-id="${d.id}" loading="lazy" decoding="async" referrerpolicy="no-referrer">`).join('');
+ const pick=weekly[0];
+ return `<div class="communityHub communityPage"><button class="link clubBreadcrumb" data-nav="home">‹ Главная</button><section class="communityHero clubHero${cover?'':' clubHeroNoArt'}"><div class="clubHeroCopy"><small class="communityEyebrow">WIKI DORAMA · СООБЩЕСТВО</small><h1>Клуб зрителей</h1><p>Истории сближают. Обсуждай любимые дорамы, открывай новые подборки и находи зрителей с похожими вкусами.</p><div class="clubHeroActions"><button class="primary" data-club-catalog>${icon('search')} Выбрать дораму</button>${canPublish?`<button class="secondary" data-privacy>${icon('share')} Мой публичный профиль</button>`:''}</div></div>${cover?`<div class="clubHeroArt" aria-hidden="true">${cover}</div>`:''}</section><div class="communityTabs clubPageTabs" role="group" aria-label="Раздел клуба">${Object.entries(communityTabs).map(([v,n])=>`<button type="button" data-community-tab="${v}" aria-pressed="${v===tab}">${n}</button>`).join('')}</div><div class="clubPageLayout"><div class="clubMainColumn"><div class="clubSectionHeading"><div><small class="communityEyebrow">В КЛУБЕ</small><h2 id="communityHeading">${communityTabs[tab]}</h2></div><button class="link" data-community-refresh>Обновить</button></div><div id="communitySubtabs"></div><section id="communityResults" aria-live="polite"></section></div><aside class="clubSidebar">${pick?`<section class="clubSideCard clubWeekly"><small class="communityEyebrow">ВЫБОР WIKI DORAMA · ТЕМА НЕДЕЛИ</small><button class="clubWeeklyFilm" data-open="${pick.id}"><img alt="" src="${esc(art(pick))}" data-poster-id="${pick.id}" loading="lazy" decoding="async"><span><b>${esc(pick.title)}</b><small>${pick.year} · ${esc(pick.genre||'')}</small></span></button><p>Что тебя больше всего зацепило в этой истории?</p><button class="secondary" data-community-thread="${pick.id}" data-community-kind="comment">Обсудить дораму ›</button></section>`:''}<section class="clubSideCard"><small class="communityEyebrow">ПРИСОЕДИНЯЙСЯ</small><h3>Твоя история в клубе</h3><p>Публикуй подборки только по своему желанию. Личная библиотека и история просмотра останутся закрытыми.</p>${canPublish?'<button class="secondary" data-privacy>Настроить публичный профиль</button>':'<button class="secondary" data-club-login>Перейти к профилю</button>'}</section><section class="clubSideCard"><small class="communityEyebrow">ВМЕСТЕ СМОТРИМ</small><h3>Календарь дорам</h3><p>Узнай, когда выходят следующие серии любимых историй.</p><button class="secondary" data-calendar>Открыть календарь ›</button></section><section class="clubSideCard" id="clubActiveAuthors" hidden><small class="communityEyebrow">ЗРИТЕЛИ</small><h3>Авторы этой ленты</h3><div id="clubAuthorList"></div></section></aside></div></div>`;
+}
+function mountCommunityPage(area){
  const owner=account,scope=localKey;
- let tab=Object.hasOwn(communityTabs,initial)?initial:'feed',followTab='profiles',revision=0,offset=0,rows=[],busy=false;
- show(titleBar('Клуб зрителей')+`<div class="communityHub"><section class="communityHero"><small class="communityEyebrow">WIKI DORAMA · КЛУБ</small><p>Комментируй любимые истории, находи зрителей с похожими вкусами и делись подборками.</p>${personalMode()?'':`<button class="secondary" data-privacy>${icon('share')} Опубликовать мои подборки</button>`}</section><div class="communityTabs" role="group" aria-label="Раздел клуба">${Object.entries(communityTabs).map(([v,n])=>`<button type="button" data-community-tab="${v}" aria-pressed="${v===tab}">${n}</button>`).join('')}</div><div id="communitySubtabs"></div><section id="communityResults" aria-live="polite"></section></div>`);
- const root=modal.querySelector('.communityHub'),out=root.querySelector('#communityResults'),sub=root.querySelector('#communitySubtabs');
- const active=()=>root.isConnected&&account===owner&&localKey===scope;
+ let tab=Object.hasOwn(communityTabs,communityActiveTab)?communityActiveTab:'feed',followTab=communityFollowingTab,revision=0,offset=0,rows=[],busy=false;
+ area.innerHTML=communityPageMarkup(tab,clubWeeklyPick(visible()),!personalMode());
+ const root=area.querySelector('.communityPage'),out=root.querySelector('#communityResults'),sub=root.querySelector('#communitySubtabs');
+ const authorBox=root.querySelector('#clubActiveAuthors'),authorList=root.querySelector('#clubAuthorList');
+ function authors(){
+  const seen=new Set(),people=[];
+  if(!cards())for(const row of rows){const key=cardSlug(row.slug)?row.slug:null;if(!key||seen.has(key))continue;seen.add(key);people.push(row);if(people.length===5)break;}
+  authorBox.hidden=!people.length;
+  authorList.innerHTML=people.map(row=>`<button class="clubAuthor" data-viewer="${row.slug}">${framedAvatar('<img src="'+esc(portraits[Number(row.portrait)]||portraits[0])+'" alt="" loading="lazy">',Number(row.frame)||0)}<span>${esc(row.author||'Зритель')}</span></button>`).join('');
+ }
+ const active=()=>root.isConnected&&page==='community'&&account===owner&&localKey===scope;
  const following=()=>tab==='following';
- const cards=()=>tab==='directory'||following()&&followTab==='profiles';
+ const cards=()=>tab==='directory'||tab==='collections'||following()&&followTab==='profiles';
  function tabs(){
   root.querySelectorAll('[data-community-tab]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.communityTab===tab)));
+  root.querySelector('#communityHeading').textContent=communityTabs[tab];
   sub.innerHTML=following()&&owner?`<div class="communitySubtabs" role="group" aria-label="Подписки"><button data-follow-tab="profiles" aria-pressed="${followTab==='profiles'}">Профили</button><button data-follow-tab="posts" aria-pressed="${followTab==='posts'}">Публикации</button></div>`:'';
  }
  function empty(){
   if(tab==='feed')return '<div class="communityEmpty"><b>Первый комментарий ждёт тебя</b><p>Оставь комментарий в карточке любимой дорамы. После проверки он появится в клубе.</p><button class="secondary" data-club-catalog>Выбрать дораму</button></div>';
+  if(tab==='collections')return '<div class="communityEmpty"><b>Пока нет опубликованных подборок</b><p>Поделись собственной коллекцией, включив её в публичном профиле.</p><button class="secondary" data-privacy>Опубликовать подборку</button></div>';
   if(tab==='directory')return '<div class="communityEmpty"><b>Пока нет открытых профилей</b><p>В этом разделе появляются только зрители, которые сами включили размещение в клубе.</p><button class="secondary" data-privacy>Опубликовать мой профиль</button></div>';
   return `<div class="communityEmpty"><b>${cards()?'Пока нет подписок':'Пока нет публикаций'}</b><p>${cards()?'Подпишись на зрителя из клуба или открой публичный профиль по ссылке. Подписки видны только тебе.':'Здесь появятся проверенные отзывы и комментарии авторов твоих подписок.'}</p><button class="secondary" data-community-tab="directory">Найти зрителей</button></div>`;
  }
  async function load(append=false){
   if(!active()||append&&busy)return;
   const gen=++revision;
-  if(!append){rows=[];offset=0;out.innerHTML='<p class="communityNotice">Загрузка…</p>'}
+  if(!append){rows=[];offset=0;authors();out.innerHTML='<p class="communityNotice">Загрузка…</p>'}
   if(following()&&!owner){out.innerHTML='<div class="communityEmpty"><b>Подписки доступны после входа</b><p>Они сохраняются в облачном профиле и не видны другим пользователям.</p><button class="primary" data-club-login>Перейти к профилю</button></div>';return}
   if(personalMode()){out.innerHTML='<div class="communityEmpty"><b>Общий сервис временно недоступен</b><p>Личная библиотека продолжает работать. Для подписок и публикаций нужен доступ к общему сервису.</p><button class="secondary" data-community-retry>Повторить подключение</button></div>';return}
   busy=true;
@@ -278,9 +320,10 @@ function communityHub(initial='feed'){
    const result=await rpc(cards()?'community.list':'community.feed',{mode:following()?'following':'all',offset});
    if(gen!==revision||!active())return;
    if(!Array.isArray(result.items))throw Error('Некорректный ответ сервиса');
-   const seen=new Set(rows.map(r=>cards()?r.slug:r.id));rows.push(...result.items.filter(r=>!seen.has(cards()?r.slug:r.id)));
-   const content=rows.map(cards()?communityProfileCard:communityThread).join('');
-   out.innerHTML=content?`<div class="${cards()?'communityCardGrid':'communityFeed'}">${content}</div>`:empty();
+   const seen=new Set(rows.map(r=>cards()?r.slug:r.id));for(const row of result.items){const key=cards()?row.slug:row.id;if(key===undefined||seen.has(key))continue;seen.add(key);rows.push(row)}
+   const content=(tab==='collections'?communityPublishedSets(rows).map(communityCollectionCard):rows.map(cards()?communityProfileCard:communityThread)).join('');
+   out.innerHTML=content?`<div class="${tab==='collections'?'clubSetGrid':cards()?'communityCardGrid':'communityFeed'}">${content}</div>`:empty();
+   authors();
    offset=result.next;
    if(Number.isInteger(offset))out.insertAdjacentHTML('beforeend','<button class="secondary communityMore" data-community-more>Показать ещё</button>');
   }catch{if(gen===revision&&active())out.innerHTML='<div class="communityEmpty"><b>Не удалось загрузить клуб</b><p>Проверь подключение к интернету и попробуй снова.</p><button class="secondary" data-community-retry>Повторить</button></div>'}
@@ -289,12 +332,14 @@ function communityHub(initial='feed'){
  root.onclick=async e=>{
   const b=e.target.closest('button');if(!b||!active())return;
   const a=b.dataset;
-  if(a.communityTab&&Object.hasOwn(communityTabs,a.communityTab)){if(tab!==a.communityTab){tab=a.communityTab;tabs();load()}return}
-  if(a.followTab){if(followTab!==a.followTab){followTab=a.followTab;tabs();load()}return}
+  if(a.communityTab&&Object.hasOwn(communityTabs,a.communityTab)){if(tab!==a.communityTab){tab=communityActiveTab=a.communityTab;tabs();load()}return}
+  if(a.followTab){if(followTab!==a.followTab){followTab=communityFollowingTab=a.followTab;tabs();load()}return}
   if('communityMore'in a)return load(true);
+  if('communityRefresh'in a)return load();
+  if(a.communitySet){const c=rows.find(x=>x.slug===a.communitySet),set=c?.sets?.[Number(a.setIndex)];if(!set||!cardSlug(c.slug))return;try{const key=await collectionFingerprint(set);if(active())publicView(c.slug,key)}catch{message('Не удалось открыть подборку')}return}
   if('communityRetry'in a){b.disabled=true;await loadCatalog(true);if(active())load();return}
-  if('clubLogin'in a){modal.close();navigate('profile-settings');return}
-  if('clubCatalog'in a){modal.close();navigate('catalog');return}
+  if('clubLogin'in a){if(modal.open)modal.close();navigate('profile-settings');return}
+  if('clubCatalog'in a){if(modal.open)modal.close();navigate('catalog');return}
   if(a.communityThread){
    const d=movie(+a.communityThread);if(!available(d))return;details(d);
    if(personalMode())return;

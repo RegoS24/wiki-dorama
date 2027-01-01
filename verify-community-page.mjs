@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import {readFileSync as read} from 'node:fs';
+import {runInNewContext} from 'node:vm';
+const social=read('public/social.js','utf8'),discover=read('public/discover.js','utf8'),app=read('public/app.js','utf8');
+const src=social.slice(social.indexOf('const communityTabs='),social.indexOf('function mountCommunityPage('));
+const f=`const slug='a'.repeat(32),dramas=[{id:1,title:'Первый снег',year:2024,genre:'Романтика'},{id:2,title:'Дорама <2>',year:2025,genre:'Драма'},{id:3,title:'Скрытая',hidden:true}];const collectionSeeds=[{key:'winter',ids:[1,2,3]}];const cardSlug=s=>/^[a-f0-9]{32}$/.test(s);const movie=id=>dramas[id-1],available=d=>!!d&&!d.hidden,art=d=>'assets/'+d.id+'.webp',labelCount=n=>n+' дорам',icon=()=>'<svg></svg>',esc=v=>String(v).replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));let route='',closed=0;const modal={open:true,close(){closed++}};const navigate=r=>route=r;`;
+const api=runInNewContext(f+'\n'+src+'\n;({communityTabs,communityPublishedSets,communityCollectionCard,communityPageMarkup,clubWeeklyPick,communityHub,route:()=>route,closed:()=>closed,dramas,slug})');
+assert.deepEqual(Object.keys(api.communityTabs),['feed','directory','collections','following']);
+api.communityHub('collections');assert.equal(api.route(),'community');assert.equal(api.closed(),1);
+const sets=api.communityPublishedSets([{slug:api.slug,name:'<Зритель>',sets:[{title:'<Любимые>',ids:[1,1,2,3,999]},{title:'Пустая',ids:[]}]},{slug:'invalid',name:'Чужой',sets:[{title:'Плохая',ids:[1]}]}]);
+assert.equal(sets.length,1);assert.deepEqual(Array.from(sets[0].items,d=>d.id),[1,2]);
+const c=api.communityCollectionCard(sets[0]);assert.match(c,/&lt;Зритель&gt;/);assert.match(c,/&lt;Любимые&gt;/);assert.match(c,/data-community-set=/);assert.doesNotMatch(c,/assets\/3.webp|assets\/999.webp/);
+const weekly=api.clubWeeklyPick(api.dramas,new Date('2027-01-01T00:00:00Z'));assert.deepEqual(Array.from(weekly,d=>d.id).sort(),[1,2]);
+const html=api.communityPageMarkup('collections',weekly,true);assert.match(html,/<h1>Клуб зрителей<\/h1>/);assert.equal((html.match(/data-community-tab=/g)||[]).length,4);assert.match(html,/data-privacy/);assert.match(html,/data-community-thread=/);assert.match(html,/id="clubActiveAuthors" hidden/);assert.doesNotMatch(html,/Скрытая/);
+assert.doesNotMatch(api.communityPageMarkup('feed',[],false),/data-privacy/);assert.match(discover,/page==='community'\)\{mountCommunityPage\(area\)/);assert.match(discover,/\['home','catalog','collections','favorites','profile','community','search','latest'\]/);assert.match(app,/page==='community'/);
+assert.match(social,/rpc\(cards\(\)\?'community\.list':'community\.feed'/);assert.match(social,/page==='community'&&account===owner&&localKey===scope/);assert.match(social,/collectionFingerprint\(set\);if\(active\(\)\)publicView\(c.slug,key\)/);
+const css=read('public/community-refresh.css','utf8');assert.match(css,/\.clubPageLayout\{display:grid;grid-template-columns:minmax\(0,1fr\)/);assert.match(css,/@media \(max-width:740px\).*\.clubPageLayout\{grid-template-columns:minmax\(0,1fr\)/s);
+console.log('OK: full community route and four real tabs, unique public collection cards, valid weekly picks, escaped titles, owner opt-in and stale-response safeguards, responsive page layout.');

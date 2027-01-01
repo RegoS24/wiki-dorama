@@ -319,6 +319,7 @@ function drawList(){
  if(!area)return;
  if(page==='home'){
   replaceListMarkup(area,homeRows());
+ }else if(page==='community'){mountCommunityPage(area);
  }else if(page==="profile"){replaceListMarkup(area,profileView());
  }else if(page==='collections'&&!activeSet){
   replaceListMarkup(area,clubStrip()+personalSets()+collectionsOverview());
@@ -357,7 +358,7 @@ function navigate(where,historyMove=false){
  cancelLookupDraw();
  const profilePart=parseProfileRoute(where);
  const next=where===newTitles.key?newTitles:collections.find(c=>c.key===where);
- if(!profilePart&&!next&&!['home','catalog','collections','favorites','profile','search','latest'].includes(where))where='home';
+ if(!profilePart&&!next&&!['home','catalog','collections','favorites','profile','community','search','latest'].includes(where))where='home';
  const old=routeKey();offsets[old]=window.scrollY;
  activeSet=next||null;
  if(profilePart)profileSection=where==='profile'&&historyMove&&page==='profile'?profileSection:profilePart;
@@ -375,9 +376,9 @@ function navigate(where,historyMove=false){
  main.innerHTML=holidayHome();mountHoliday();
  }else{
  const title=next?.title||({catalog:'Каталог дорам',collections:'Подборки',favorites:'Избранное',profile:'Мой профиль'})[page];
- main.innerHTML=page==='profile'?'':(next?'<button class="link trail" data-nav="collections">'+icon('prev')+'Все подборки</button>':'')+'<div class="row inner"><h1>'+esc(title)+'</h1></div>'+(next?'<p class="subtitle">'+esc(next.desc)+'</p>':'')+(page!=='collections'&&page!=='profile'||next?toolsRow():'');
+ main.innerHTML=['profile','community'].includes(page)?'':(next?'<button class="link trail" data-nav="collections">'+icon('prev')+'Все подборки</button>':'')+'<div class="row inner"><h1>'+esc(title)+'</h1></div>'+(next?'<p class="subtitle">'+esc(next.desc)+'</p>':'')+(page!=='collections'&&page!=='profile'||next?toolsRow():'');
  }
- main.insertAdjacentHTML('beforeend','<section id="list" aria-label="'+(page==='profile'?'Личный профиль':'Дорамы')+'"></section>');
+ main.insertAdjacentHTML('beforeend','<section id="list" aria-label="'+(page==='profile'?'Личный профиль':page==='community'?'Клуб зрителей':'Дорамы')+'"></section>');
  if($('#lookup')){
   const input=$('#lookup');
   input.oninput=e=>{if(e.isComposing){searchState().q=e.target.value;cancelLookupDraw()}else queueLookupDraw(e.target)};
