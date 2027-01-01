@@ -1,13 +1,13 @@
 /* Wiki Dorama — programme guide. Compact cinematic cards, one shared theme palette. */
 html[data-theme] dialog:has(.calendarShell){width:min(94%,1060px);padding:clamp(18px,2.7vw,32px);border-radius:24px}
 .calendarShell{min-width:0;display:grid;gap:15px}
-.calHero{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:110px;padding:clamp(15px,2.2vw,24px);border-radius:20px;background:radial-gradient(ellipse at 86% 16%,#37705A 0%,transparent 55%),linear-gradient(112deg,var(--media-bg),var(--media-wash));border:1px solid #718c69;color:var(--media-ink);position:relative;overflow:hidden;isolation:isolate}
+.calHero{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:110px;padding:clamp(15px,2.2vw,24px);border-radius:20px;background:radial-gradient(ellipse at 86% 16%,#37705A 0%,transparent 55%),linear-gradient(112deg,var(--media-bg),var(--media-wash));border:1px solid var(--media-border);color:var(--media-ink);position:relative;overflow:hidden;isolation:isolate}
 .calHero:after{content:'';position:absolute;inset:auto -12% -70% auto;width:45%;height:160%;background:radial-gradient(ellipse,#ffcf7028,transparent 65%);pointer-events:none;z-index:-1}
 .calEyebrow{display:block;color:var(--lilac);letter-spacing:.13em;font-size:10px;font-weight:800;line-height:1.4;margin-bottom:8px}
 .calHero .calEyebrow{color:var(--media-gold)}
 .calHero h3{font-size:clamp(23px,3vw,34px);line-height:1.03;letter-spacing:-.05em;color:var(--media-ink);margin:0}
 .calHero p{max-width:62ch;margin:7px 0 0;color:var(--media-muted);font-size:.84rem;line-height:1.5}
-.calHeroDate{flex:0 0 110px;display:grid;justify-items:center;align-content:center;min-height:84px;padding:8px;border:1px solid #e6c68280;border-radius:16px;background:#ffffff0e;color:var(--media-gold);text-align:center;z-index:1}
+.calHeroDate{flex:0 0 110px;display:grid;justify-items:center;align-content:center;min-height:84px;padding:8px;border:1px solid var(--media-border);border-radius:16px;background:#ffffff0e;color:var(--media-gold);text-align:center;z-index:1}
 .calHeroDate span{font-size:.76rem;text-transform:capitalize}.calHeroDate strong{font-size:37px;line-height:1.02;font-weight:800;letter-spacing:-.05em;font-variant-numeric:tabular-nums}html[data-theme] .calHeroDate small{color:var(--media-muted);font-size:.68rem}
 html[data-theme] .calHeroDate .calHeroCount{font-size:.64rem;color:var(--media-gold);font-weight:750;margin-top:3px}
 .calTools{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(155px,1fr);gap:10px;align-items:end}

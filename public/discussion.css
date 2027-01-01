@@ -32,7 +32,7 @@ html[data-theme] .discussionSend:hover:not(:disabled){background:var(--accent-ho
 .discussionComposeNote{display:flex;gap:6px;align-items:flex-start;color:var(--muted);min-width:0}
 .discussionComposeNote svg{width:14px;height:14px;margin-top:1px;flex:none}
 html[data-theme] #feedback .discussionComposeNote small{font-size:.67rem;line-height:1.4;color:var(--muted)}
-.discussionComposeMode{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:5px 8px 5px 10px;background:var(--wash);border-left:3px solid var(--lilac);border-radius:8px;font-size:.78rem;color:var(--lilac);font-weight:750}
+.discussionComposeMode{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:5px 8px 5px 10px;background:var(--wash);border-left:3px solid var(--gold);border-radius:8px;font-size:.78rem;color:var(--lilac);font-weight:750}
 .discussionComposeMode>span{display:flex;align-items:center;gap:8px;min-width:0;overflow-wrap:anywhere}
 .discussionComposeMode svg{width:15px;height:15px;flex:none}
 .discussionIconBtn{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:8px;color:var(--muted)}
@@ -58,7 +58,7 @@ html[data-theme] .discussionPost.discussionReply{border-left:3px solid var(--con
 .discussionMenuPanel button:hover{background:var(--wash)}.discussionMenuPanel button.discussionDanger{color:var(--danger)}
 .discussionMovie{justify-self:start;align-items:center;gap:5px;font-weight:800;color:var(--lilac);font-size:.79rem;text-align:left}
 .discussionMovie svg{transform:rotate(180deg);width:13px;height:13px}
-.discussionQuote{display:flex;gap:6px;align-items:center;border-left:2px solid var(--lilac);padding:6px 9px;border-radius:6px;background:var(--wash);font-size:.74rem;line-height:1.35;color:var(--muted)}
+.discussionQuote{display:flex;gap:6px;align-items:center;border-left:2px solid var(--gold);padding:6px 9px;border-radius:6px;background:var(--wash);font-size:.74rem;line-height:1.35;color:var(--muted)}
 .discussionQuote svg{width:15px;height:15px;color:var(--lilac);flex:none}.discussionQuote b{font-weight:750;color:var(--ink)}
 .discussionContent{min-width:0}.discussionText{margin:0;max-width:75ch;font-size:.93rem;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
 .discussionSpoiler{border:1px dashed var(--control-border);padding:8px 10px;border-radius:10px;background:var(--wash)}
@@ -152,7 +152,7 @@ html[data-theme] #stars{flex-wrap:wrap;align-items:center}
 .discussionReportForm fieldset{margin:0;padding:4px 0 0;border:0;min-width:0;display:grid;gap:5px}
 .discussionReportForm legend{font-size:.72rem;font-weight:750;color:var(--muted);padding:0 0 4px}
 .discussionReportForm fieldset label{display:flex;align-items:center;gap:8px;padding:8px;border:1px solid var(--stroke);border-radius:8px;background:var(--panel);color:var(--ink);font-size:.81rem;cursor:pointer;min-height:36px}
-.discussionReportForm fieldset label:has(input:checked){border-color:var(--lilac)}
+.discussionReportForm fieldset label:has(input:checked){border-color:var(--gold)}
 .discussionReportForm input{accent-color:var(--accent-bg);margin:0;width:17px;height:17px;flex:none}
 .discussionReportActions{display:flex;justify-content:flex-end;align-items:center;gap:7px;flex-wrap:wrap}
 .discussionReportActions .secondary{min-height:36px;padding:7px 12px;font-size:.81rem}

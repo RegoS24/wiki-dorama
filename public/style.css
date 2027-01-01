@@ -1,6 +1,6 @@
 @font-face{font-family:Manrope;src:url(assets/manrope-latin-wght-normal.woff2);font-weight:200 800;font-display:swap}
 @font-face{font-family:Manrope;src:url(assets/manrope-cyrillic-wght-normal.woff2);font-weight:200 800;font-display:swap;unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
-:root{color-scheme:dark;--bg:#051F1C;--ink:#FFFBEE;--muted:#BDD6CA;--lilac:#FFDA89;--panel:#0C302A;--stroke:#31564A;--size:clamp(1rem,1.35vw,1.23rem);font:500 100%/1.45 Manrope,Arial,sans-serif}
+:root{color-scheme:dark;--bg:#051F1C;--ink:#FFFBEE;--muted:#BDD6CA;--lilac:#FFDA89;--panel:#0C302A;--stroke:#B89A5A;--neutral-stroke:#31564A;--control-border:#B89A5A;--size:clamp(1rem,1.35vw,1.23rem);font:500 100%/1.45 Manrope,Arial,sans-serif}
 *{box-sizing:border-box}
 body{margin:0 auto;width:min(94%,1370px);background:var(--bg);color:var(--ink);padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
 button,input{color:inherit;font:inherit;border:0}
@@ -55,7 +55,7 @@ footer a svg{background:var(--wash);border-radius:7px;padding:4px;width:25px;hei
 .filters button{padding:9px 16px;border-radius:40px;font-size:.94rem}
 .filters button[aria-pressed=true]{color:var(--accent-ink);background:var(--accent-bg)}
 .field{display:flex;align-items:center;gap:12px;border-radius:15px;background:var(--panel);padding:0 17px;color:var(--muted);border:1px solid var(--stroke)}
-.field:focus-within{border-color:var(--lilac)}
+.field:focus-within{border-color:var(--gold)}
 input:not([type=checkbox],[type=radio]){padding:15px 0;flex:1;min-width:0;background:transparent;color:var(--ink)}
 input::placeholder{color:var(--muted)}
 .empty{text-align:center;padding:68px 12px}
@@ -67,7 +67,7 @@ dialog::backdrop{background:#00110EBA;backdrop-filter:blur(6px)}
 .close{position:absolute;top:16px;right:16px;width:40px;background:#ffffff13}
 .step{font-weight:700;gap:8px;min-height:32px;margin-right:32px}
 .progress{display:flex;gap:6px;margin:18px 0 22px}
-.progress i{height:4px;background:var(--stroke);flex:1;border-radius:4px}
+.progress i{height:4px;background:var(--neutral-stroke,var(--stroke));flex:1;border-radius:4px}
 .progress i.done{background:var(--lilac)}
 dialog h2{font-size:1.68rem;letter-spacing:-.035em;line-height:1.22;outline:none!important}
 .answer{justify-content:space-between;text-align:left;width:100%;padding:14px 18px;font-weight:650;border-radius:15px;margin-top:12px}
@@ -129,7 +129,7 @@ dialog{padding:22px 18px;border-radius:22px}dialog h2{font-size:1.35rem}.info{ga
 #editForm label{display:block;font-size:.93rem;margin:14px 0;font-weight:700}
 .note{font-size:.875rem;color:var(--muted);margin:10px 0 14px}
 #editForm input,textarea{width:100%;background:var(--panel);color:var(--ink);font:500 1rem/1.5 Manrope,sans-serif;resize:vertical;border:1px solid var(--control-border);border-radius:10px;padding:10px 12px;margin:6px 0 0;display:block}
-#editForm input:focus,textarea:focus{border-color:var(--lilac)}
+#editForm input:focus,textarea:focus{border-color:var(--gold)}
 .videoRow{border:1px solid var(--stroke);border-radius:16px;padding:10px 12px 14px;margin-bottom:12px}
 .order{display:flex;align-items:center;font-size:.88rem}
 .order button{color:var(--lilac);min-width:36px;height:36px;font-size:1.3rem}

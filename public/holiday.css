@@ -8,7 +8,7 @@ header .search{margin-left:auto;flex:none}
 .slide[aria-hidden=true]{opacity:0;pointer-events:none}
 .slide p{max-width:48%}
 .slide .primary img{width:2.55em;margin:-.7em 0 -.5em -.9em}
-.controls,.frost{position:absolute;background:#041F1BC9;backdrop-filter:blur(10px);border:1px solid #ffffff36;right:2%;border-radius:28px;display:flex;align-items:center}
+.controls,.frost{position:absolute;background:#041F1BC9;backdrop-filter:blur(10px);border:1px solid var(--media-border);right:2%;border-radius:28px;display:flex;align-items:center}
 .controls{bottom:6%;padding:0 4px}
 .controls button,.frost{width:42px;height:42px;border-radius:50%}
 .controls button:hover,.frost:hover{background:#ffffff1a}
@@ -16,7 +16,7 @@ header .search{margin-left:auto;flex:none}
 .controls [data-index]:before{content:'';border-radius:10px;width:7px;height:7px;background:#ffffff80}
 .controls [aria-pressed=true]:before{background:var(--lilac);width:20px}
 [data-move="1"] svg{transform:rotate(180deg)}
-[data-pause] svg{width:18px;border-left:1px solid #ffffff47;padding-left:9px;box-sizing:content-box}
+[data-pause] svg{width:18px;border-left:1px solid var(--media-border);padding-left:9px;box-sizing:content-box}
 .frost{top:6%;color:var(--media-gold,#FFDB8B)}
 .frost[aria-pressed=false]:after{content:'';width:26px;height:2px;transform:rotate(-45deg);background:white;position:absolute;box-shadow:0 0 0 2px var(--media-bg,#041F1B)}
 .flakes{position:absolute;inset:0;overflow:hidden;pointer-events:none}
@@ -54,7 +54,7 @@ header .search{margin-left:auto;flex:none}
 .quests span{margin-left:auto;font-size:1.32em}
 .quests svg{color:var(--muted)}
 .quests .lit span,.quests .lit svg{color:#ffdb91;filter:drop-shadow(0 0 5px #ffae0077)}
-.suggestion{display:flex;gap:8px;align-items:center;width:100%;background:var(--panel);border:1px solid #ffffff15;padding:6px 10px 6px 6px;border-radius:15px}
+.suggestion{display:flex;gap:8px;align-items:center;width:100%;background:var(--panel);border:1px solid var(--media-border);padding:6px 10px 6px 6px;border-radius:15px}
 .suggestion button:first-child{text-align:left;justify-content:start;flex:1}
 .suggestion img{width:46px;height:60px;border-radius:10px;object-fit:cover}
 .suggestion small,.intro small,.surprise small{color:var(--muted);line-height:1.4}
@@ -175,13 +175,13 @@ html[data-theme] .hero.heroCinema .frost{right:3.1%;top:16px;box-shadow:none}
 html[data-theme] body:not(.no-event) .hero.heroCinema .flakes{opacity:.42}
 html[data-theme] body:not(.no-event) .hero.heroCinema .flakes i:nth-child(4n){width:8px!important;height:8px;filter:none}
 /* Seasonal greeting is a small warm-lit introduction, not a second loud hero. */
-html[data-theme] .heroHomeGreeting.newYearWelcome{min-height:84px;gap:14px;padding:12px clamp(18px,4.8vw,64px) 12px clamp(80px,11vw,155px);background:radial-gradient(ellipse at 7% 0%,#FFDA8F29,transparent 54%),linear-gradient(105deg,#163E31,#204537 64%,#3F3528);border:1px solid #DABB7460;border-radius:18px;box-shadow:none;color:#FFF7E4}
+html[data-theme] .heroHomeGreeting.newYearWelcome{min-height:84px;gap:14px;padding:12px clamp(18px,4.8vw,64px) 12px clamp(80px,11vw,155px);background:radial-gradient(ellipse at 7% 0%,#FFDA8F29,transparent 54%),linear-gradient(105deg,#163E31,#204537 64%,#3F3528);border:1px solid var(--media-border);border-radius:18px;box-shadow:none;color:#FFF7E4}
 html[data-theme] .heroHomeGreeting.newYearWelcome:before{opacity:.60;width:clamp(80px,13vw,184px);left:-10px}
 html[data-theme] .heroHomeGreeting.newYearWelcome:after{display:none}
 html[data-theme] .heroHomeGreeting .newYearMessage strong{font-size:clamp(20px,2.1vw,30px);color:inherit}
 html[data-theme] .heroHomeGreeting .newYearMessage small{color:#E9DFCA}
 html[data-theme] .heroHomeGreeting .newYearEyebrow{color:#FFE0A0;letter-spacing:.11em}
-html[data-theme=light] .heroHomeGreeting.newYearWelcome{background:radial-gradient(ellipse at 7% 0%,#E6C16B45,transparent 54%),linear-gradient(105deg,#F0E7D1,#FAF5E9 64%,#EBD9C0);color:#163E31;border-color:#BEA670}
+html[data-theme=light] .heroHomeGreeting.newYearWelcome{background:radial-gradient(ellipse at 7% 0%,#E6C16B45,transparent 54%),linear-gradient(105deg,#F0E7D1,#FAF5E9 64%,#EBD9C0);color:#163E31;border-color:var(--media-border)}
 html[data-theme=light] .heroHomeGreeting .newYearMessage small{color:#4C6356}
 html[data-theme=light] .heroHomeGreeting .newYearEyebrow{color:#805924}
 @media(max-width:1000px){html[data-theme] .hero.heroCinema .slide{padding-bottom:66px;min-height:390px;gap:22px}html[data-theme] .hero.heroCinema .slide h1{font-size:clamp(32px,4.6vw,49px)}html[data-theme] .hero.heroCinema .slide h1.longTitle{font-size:clamp(26px,3.35vw,37px)}}

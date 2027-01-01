@@ -5,14 +5,14 @@ header{gap:1.2vw}nav{gap:clamp(14px,2.1vw,30px)}
 .tag{color:#f6d69d;font-weight:800;letter-spacing:.14em;font-size:.73rem;margin-bottom:12px}
 .slide p{margin:14px 0 24px;color:var(--media-muted)}
 .bar,.metrics{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.glass,.badge{border:1px solid #ffffff47;background:#ffffff16;border-radius:26px;padding:12px 20px;backdrop-filter:blur(16px);font-weight:700}
+.glass,.badge{border:1px solid var(--media-border);background:#ffffff16;border-radius:26px;padding:12px 20px;backdrop-filter:blur(16px);font-weight:700}
 .activity{display:flex;gap:14px;margin:13px 0 22px}
 .activity button,.box{padding:18px;border:1px solid var(--stroke);border-radius:20px;background:linear-gradient(115deg,color-mix(in srgb,var(--lilac) 8%,transparent),transparent),var(--panel);overflow-wrap:anywhere}
 .activity button{flex:1;justify-content:flex-start;min-width:0;text-align:left;padding:8px 18px;gap:16px}
 .activity button>img{width:44px;height:53px;object-fit:cover;border-radius:9px}
 .activity button>span:last-child{display:grid;min-width:0}
 .activity button b{font-size:1.1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.activity button:hover,.box:hover{border-color:var(--lilac)}
+.activity button:hover,.box:hover{border-color:var(--gold)}
 .mascot{display:inline-grid;width:56px;flex:none;animation:floatFox 4s ease-in-out infinite}
 .mascot img,.fox .mascot img,.intro .mascot img{width:100%;margin:0;grid-area:1/1}
 .mascot img+img{opacity:0;animation:blink 4.5s infinite}
@@ -23,7 +23,7 @@ header{gap:1.2vw}nav{gap:clamp(14px,2.1vw,30px)}
 .no-event :is(.festive,.frost,.flakes){display:none}
 .note,.slim,small,.badge,.hint{color:var(--muted)}
 .note{margin:-10px 0 12px;font-size:.9rem}
-.rail{display:flex;overflow-x:auto;gap:16px;scroll-snap-type:x proximity;padding:5px 0 13px;scrollbar-color:var(--stroke) transparent;scrollbar-width:thin}
+.rail{display:flex;overflow-x:auto;gap:16px;scroll-snap-type:x proximity;padding:5px 0 13px;scrollbar-color:var(--neutral-stroke,var(--stroke)) transparent;scrollbar-width:thin}
 .rail button{display:block;position:relative;text-align:left;flex:0 0 max(155px,17%);min-width:0;scroll-snap-align:start}
 .rail img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:16px;transition:transform .35s}
 .rail b,.rail small{display:block;margin-top:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -47,7 +47,7 @@ dialog[open],#main>section{animation:appear .24s ease-out}
 #stars{gap:4px;margin-top:12px}#stars button{font-size:29px;color:var(--muted);width:33px}#stars .gold,#stars button:hover,.won{color:#ffce84}
 #stars small{margin-left:7px}
 .people button,.entry,.badge{padding:8px 13px;border:1px solid var(--stroke);border-radius:22px}
-.people img,.people i,.avatar{width:38px;height:38px;border-radius:50%;object-fit:cover;display:grid;place-items:center;background:var(--stroke);font-style:normal}
+.people img,.people i,.avatar{width:38px;height:38px;border-radius:50%;object-fit:cover;display:grid;place-items:center;background:var(--neutral-stroke,var(--stroke));font-style:normal}
 .portrait{display:grid;gap:8px;margin-bottom:16px}.portrait img{width:145px;border-radius:14px}
 #series .bar,#reviews,.form,.form label,.account,.games,.studio,.studio details[open] label,.studio fieldset{margin-block:12px}
 #screen iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:14px}
@@ -55,7 +55,7 @@ dialog[open],#main>section{animation:appear .24s ease-out}
 .form input:not([type=checkbox]),.form textarea,.form select,.film select{padding:11px 12px;border:1px solid var(--stroke);border-radius:12px;color:var(--ink);background:var(--bg);font:inherit;max-width:100%;min-width:0}
 .form input:not([type=checkbox]),.form textarea,.studio select{display:block;width:100%;margin-top:6px}
 .form textarea{min-height:84px;resize:vertical}
-.form input:focus,.form textarea:focus,.film select:focus{border-color:var(--lilac)}
+.form input:focus,.form textarea:focus,.film select:focus{border-color:var(--gold)}
 .form .bar label{flex:1;min-width:85px}
 .studio fieldset{min-width:0;border-radius:14px;border:1px solid var(--stroke)}
 summary{cursor:pointer;color:var(--lilac);padding:10px 0;font-weight:700}
@@ -70,11 +70,11 @@ button:disabled{opacity:.55;cursor:default}
 .ai{justify-content:space-between;font-size:.83rem;padding:0 14px;background:var(--wash)}
 .games,.outfits button{text-align:center}.games .bar{justify-content:center;margin:15px 0}
 .outfits{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:15px}
-.outfits button{display:grid;padding:8px}.outfits img{width:100%}.outfits [aria-pressed=true]{border-color:var(--lilac)}
+.outfits button{display:grid;padding:8px}.outfits img{width:100%}.outfits [aria-pressed=true]{border-color:var(--gold)}
 .firBox{position:relative;margin:auto;width:190px;height:195px}.firBox img{width:100%;height:100%;object-fit:contain}
 .firBox span{position:absolute;transform:translate(-50%,-50%);font-size:23px}
 [data-toy]{font-size:24px}
-.week{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.week button{padding:8px 0;background:var(--stroke);border-radius:9px}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.week button{padding:8px 0;background:var(--neutral-stroke,var(--stroke));border-radius:9px}
 .wheel{margin:30px auto;width:230px;height:230px;background:repeating-conic-gradient(from -30deg,#075440 0 60deg,#941533 60deg 120deg);border:4px solid #ffd397;border-radius:50%;display:grid;place-items:center;position:relative;transition:transform 2.6s cubic-bezier(.15,.55,.3,1);color:white}
 .wheel b{position:absolute;font-size:.93rem}.games:has(.wheel) p:after{content:"▼";display:block;color:#ffcd83;height:0;transform:translateY(13px);position:relative;z-index:1}
 .games>.link{display:block;margin:10px auto}

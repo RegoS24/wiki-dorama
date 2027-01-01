@@ -9,7 +9,7 @@ html[data-theme=light] .dmShell:before{background:radial-gradient(ellipse at 74%
 .dmEyebrow,.dmTopic,.dmChoose{font-size:11px;font-weight:800;letter-spacing:.11em;color:var(--dm-accent);text-transform:uppercase}
 .dmTitle{font-size:clamp(27px,4.6vw,42px);line-height:1.04;letter-spacing:-.03em}
 .dmStatus{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:13px;font-weight:700;gap:12px}
-.dmProgress{height:4px;border-radius:4px;background:var(--stroke);overflow:hidden}
+.dmProgress{height:4px;border-radius:4px;background:var(--neutral-stroke,var(--stroke));overflow:hidden}
 .dmProgress i{display:block;height:100%;border-radius:4px;background:#d7b778;transition:width .25s ease}
 .dmQuestion{position:relative;display:grid;grid-template-columns:minmax(0,1.17fr) minmax(0,.83fr);align-items:end;gap:clamp(12px,3vw,30px);min-height:clamp(250px,33vh,330px);padding:10px 0 0;margin:0;border:0;background:none}
 .dmQuestion .dmText{grid-column:1;grid-row:1;align-self:center;z-index:1;padding:12px 0}
@@ -81,8 +81,8 @@ html[data-theme] body:not(.no-event) #modal:has(.dmShell)::backdrop{
  background:url(assets/winter-fir-photo.webp) left top/clamp(105px,19vw,300px) auto no-repeat,radial-gradient(ellipse at 70% 22%,#254b3480,transparent 58%),#03120de8;
  backdrop-filter:blur(8px);
 }
-html[data-theme] body:not(.no-event) #modal:has(.dmShell)>.close{background:#112e23bb;border-color:#d6b46a66;color:#fff4db;z-index:4;box-shadow:none}
-html[data-theme=light] body:not(.no-event) #modal:has(.dmShell)>.close{background:#fffaf0cc;color:#214c37;border-color:#a47b4077}
+html[data-theme] body:not(.no-event) #modal:has(.dmShell)>.close{background:#112e23bb;border-color:var(--media-border);color:#fff4db;z-index:4;box-shadow:none}
+html[data-theme=light] body:not(.no-event) #modal:has(.dmShell)>.close{background:#fffaf0cc;color:#214c37;border-color:var(--media-border)}
 body:not(.no-event) .dmShell{--dm-accent:var(--dm-festive-gold);--ink:var(--dm-festive-ink);--muted:var(--dm-festive-muted);--focus:var(--dm-festive-gold);gap:13px;color:var(--ink)}
 body:not(.no-event) .dmShell:before{
  inset:-8px -20px auto;height:clamp(320px,47vh,460px);

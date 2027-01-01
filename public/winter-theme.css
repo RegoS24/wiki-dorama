@@ -2,11 +2,11 @@
 html[data-theme=dark],html[data-theme=dark][data-season]{
  color-scheme:dark;
  --bg:#051F1C;--panel:#0C302A;--wash:#154038;--chip:#214C40;
- --ink:#FFFBEE;--muted:#BDD6CA;--stroke:#31564A;--control-border:#81A799;
+ --ink:#FFFBEE;--muted:#BDD6CA;--stroke:#B89A5A;--control-border:#B89A5A;--neutral-stroke:#31564A;
  --lilac:#FFDA89;--accent-bg:#FFCF70;--accent-ink:#342006;--accent-hover:#FFE1A0;
  --gold:#FFDA89;--gold-bg:#FFCF70;--gold-ink:#342006;--gold-hover:#FFE1A0;
  --berry:#FF98A5;--danger:#FFC0C8;--danger-bg:#542032;--success:#98E8BE;--focus:#FFE19B;
- --holiday-a:#0B4033;--holiday-b:#12513F;--holiday-border:#857644;--shadow:rgba(0,12,10,.36);
+ --holiday-a:#0B4033;--holiday-b:#12513F;--holiday-border:var(--stroke);--shadow:rgba(0,12,10,.36);
  --toast-bg:#FFEDC4;--toast-ink:#19392F;--scroll:#709789;
  --welcome-a:#6C1025;--welcome-b:#AC1834;--welcome-line:#C99553;--light-opacity:1;
  --ribbon:#C6193B;--ribbon-hover:#DB2044;--ribbon-ink:#FFFFFF;--nav-accent:#FFDA89;
@@ -14,17 +14,17 @@ html[data-theme=dark],html[data-theme=dark][data-season]{
 html[data-theme=light]{
  color-scheme:light;
  --bg:#FFFAF1;--panel:#FFFEFA;--wash:#F1F4E9;--chip:#DDEEE3;
- --ink:#10382E;--muted:#486359;--stroke:#DADBC7;--control-border:#698579;
+ --ink:#10382E;--muted:#486359;--stroke:#A18445;--control-border:#A18445;--neutral-stroke:#DADBC7;
  --lilac:#106044;--accent-bg:#AB1232;--accent-ink:#FFFFFF;--accent-hover:#8F0E28;
  --gold:#82510A;--gold-bg:#FFCF70;--gold-ink:#342006;--gold-hover:#FFE1A0;
  --berry:#AE1338;--danger:#991734;--danger-bg:#FCE4E7;--success:#12603D;--focus:#AB1232;
- --holiday-a:#DDEFE4;--holiday-b:#F4F7E9;--holiday-border:#AF9558;--shadow:rgba(61,36,14,.14);
+ --holiday-a:#DDEFE4;--holiday-b:#F4F7E9;--holiday-border:var(--stroke);--shadow:rgba(61,36,14,.14);
  --toast-bg:#0A4837;--toast-ink:#FFFFFF;--scroll:#68877B;
  --welcome-a:#861128;--welcome-b:#BE1837;--welcome-line:#C79648;--light-opacity:.97;
  --ribbon:#B91034;--ribbon-hover:#930D29;--ribbon-ink:#FFFFFF;--nav-accent:#AB1232;
 }
 html[data-theme]{
- --media-bg:#041F1B;--media-ink:#FFFFFF;--media-muted:#FFFAEF;--media-wash:#10392F;
+ --media-border:#B89A5A;--media-bg:#041F1B;--media-ink:#FFFFFF;--media-muted:#FFFAEF;--media-wash:#10392F;
  --media-accent:#FFE5AF;--media-gold:#FFDB8B;--media-berry:#FF92A2;
  --welcome-ink:#FFFBED;--welcome-muted:#FFE9DC;--welcome-gold:#FFDF94;
  background:var(--bg);scrollbar-color:var(--scroll) var(--bg)
@@ -63,7 +63,7 @@ html[data-theme] :is(.secondary,.answer,.filters button,.field,.sort,.sort selec
  background:var(--panel);color:var(--ink);border-color:var(--control-border)
 }
 html[data-theme] :is(.secondary,.answer,.filters button,.field,.clubStrip button,.chip,.people button,.stateChoice,.entry,.watch,.circle:not(.like,.close),.deviceChoice):not([aria-pressed=true]):hover,html[data-theme] #filtersButton:not([aria-pressed=true]):hover,html[data-theme] #chosen button:not([aria-pressed=true]):hover{
- background:var(--wash);color:var(--ink);border-color:var(--lilac)
+ background:var(--wash);color:var(--ink);border-color:var(--gold)
 }
 html[data-theme] :is(.filters button,.secondary,.chip,.clubStrip button,.reactions button,.answer,.outfits button)[aria-pressed=true],
 html[data-theme] #list .filters button[aria-pressed=true],html[data-theme] #reviews .feedTabs button[aria-pressed=true]{
@@ -74,8 +74,8 @@ html[data-theme] .answer:after{border-color:var(--control-border)}
 html[data-theme] :is(.poster:hover b,.rail button:hover b){color:var(--lilac)}
 html[data-theme] :is(.poster span,.rail img,.avatar,.people i,.people img,.portrait img){background:var(--wash)}
 html[data-theme] .suggestion .circle[aria-pressed=true] svg{color:var(--berry);fill:currentColor}
-html[data-theme] :is(.like,.poster em){background:rgba(4,31,27,.9);color:white;border:1px solid #E1EEE455}
-html[data-theme] :is(.scrollArrow,dialog>.close){background:var(--media-wash);color:var(--media-ink);border:1px solid #D4E9DD64;box-shadow:0 6px 18px var(--shadow)}
+html[data-theme] :is(.like,.poster em){background:rgba(4,31,27,.9);color:white;border:1px solid var(--media-border)}
+html[data-theme] :is(.scrollArrow,dialog>.close){background:var(--media-wash);color:var(--media-ink);border:1px solid var(--media-border);box-shadow:0 6px 18px var(--shadow)}
 html[data-theme] :is(.scrollArrow,dialog>.close):hover{background:#245B47;color:white}
 html[data-theme] .activity button,
 html[data-theme] :is(.box,.account,.entry,.videoRow,.authConnection,.playerBox,.write,#reviews .write,.badge){
@@ -92,9 +92,9 @@ html[data-theme] :is(input:not([type=checkbox],[type=radio]),select,textarea,#ed
 html[data-theme] :is(.field input,#ask input){background:transparent}
 html[data-theme] :is(#lookup,input,textarea)::placeholder{color:var(--muted);opacity:1}
 html[data-theme] :is(select option,.sort option){color:var(--ink);background:var(--panel)}
-html[data-theme] :is(input,select,textarea):focus-visible{outline-color:var(--focus);border-color:var(--lilac)}
+html[data-theme] :is(input,select,textarea):focus-visible{outline-color:var(--focus);border-color:var(--gold)}
 html[data-theme] :is(.level,#feedback .spoilerCheck input,#series #auto){accent-color:var(--accent-bg)}
-html[data-theme] .progress i,html[data-theme] .level::-webkit-progress-bar{background:var(--stroke)}
+html[data-theme] .progress i,html[data-theme] .level::-webkit-progress-bar{background:var(--neutral-stroke,var(--stroke))}
 html[data-theme] .progress i.done,html[data-theme] .level::-webkit-progress-value{background:var(--accent-bg)}
 html[data-theme] :is(.bottom,.saveBar,#editForm .actions){background:var(--panel);border-color:var(--stroke);box-shadow:0 -8px 15px var(--shadow)}
 html[data-theme] :is(.passport .danger,.order .remove,#editForm [role=alert],#accountError:not(:empty)){color:var(--danger)}
@@ -109,7 +109,7 @@ html[data-theme] .genreGrid input:checked+span{color:var(--accent-ink);border-co
 html[data-theme] .sectionTabs{background:var(--wash);color:var(--muted)}
 html[data-theme] .sectionTabs button[aria-pressed=true]{background:var(--panel);color:var(--lilac);box-shadow:0 1px 5px var(--shadow)}
 html[data-theme] .authFlow :is(.deviceChoice,.authBack,.guestContinue,.accountLinks .link){background:var(--wash);color:var(--ink);border-color:var(--stroke)}
-html[data-theme] .authFlow :is(.deviceChoice,.authBack):hover{background:var(--chip);color:var(--ink);border-color:var(--lilac)}
+html[data-theme] .authFlow :is(.deviceChoice,.authBack):hover{background:var(--chip);color:var(--ink);border-color:var(--gold)}
 /* Brand buttons deliberately keep VK blue and Google's official color/logo. */
 html[data-theme] .provider.vkLogin{background:#087DF7;color:white}
 html[data-theme] .provider.vkLogin:hover{background:#0068D5;color:white}
@@ -123,7 +123,7 @@ html[data-theme] .hero .filmFacts,html[data-theme] .hero p,html[data-theme] .ide
 html[data-theme] .filmFacts span+span:before{background:var(--media-gold)}
 html[data-theme] .hero .bar .primary,html[data-theme] .identityHero .actionLine button.primary{background:var(--gold-bg);color:var(--gold-ink)}
 html[data-theme] .hero .bar .primary:hover,html[data-theme] .identityHero .actionLine button.primary:hover{background:var(--gold-hover);color:var(--gold-ink)}
-html[data-theme] .hero .bar :is(.glass,.glass:hover),html[data-theme] .hero .controls :is([data-move],[data-pause]),html[data-theme] .hero .frost{background:rgba(4,31,27,.82);color:white;border-color:#FFEDC366}
+html[data-theme] .hero .bar :is(.glass,.glass:hover),html[data-theme] .hero .controls :is([data-move],[data-pause]),html[data-theme] .hero .frost{background:rgba(4,31,27,.82);color:white;border-color:var(--media-border)}
 html[data-theme] .hero .controls :is([data-move],[data-pause]):hover,html[data-theme] .hero .frost:hover,html[data-theme] .hero .bar .glass:hover{background:#215242;color:var(--media-gold)}
 html[data-theme] .like[aria-pressed=true],html[data-theme] .hero .bar .favHero[aria-pressed=true]{color:var(--media-berry);background:var(--media-bg)}
 html[data-theme] :is(.like,.favHero)[aria-pressed=true] svg{fill:currentColor}
@@ -171,7 +171,7 @@ html[data-theme] .fate:after{background:#0A3328;border-color:var(--gold-bg);colo
 html[data-theme] .games:has(.wheel) p:after{color:var(--gold)}
 html[data-theme] .asia{background:#09372D}
 html[data-theme] .asia svg{fill:#2D6953;stroke:#9DCDB6}
-html[data-theme] .asia button{background:#07261FE6;color:white;border-color:#D7EDDF66}
+html[data-theme] .asia button{background:#07261FE6;color:white;border-color:var(--media-border)}
 html[data-theme] .asia button.stamped{color:var(--gold-ink);background:var(--gold-bg)}
 html[data-theme] .recap{background-image:linear-gradient(85deg,#05281FE8,#16453066),url(assets/winter.webp)}
 html[data-theme] #hoverCard{background:var(--panel);color:var(--ink);border-color:var(--control-border);box-shadow:0 6px 24px var(--shadow)}
@@ -267,11 +267,11 @@ html[data-theme] body:not(.no-event) footer:after{content:"";position:absolute;i
 @media(prefers-reduced-motion:reduce){html[data-theme] body:not(.no-event) .hero .flakes{display:none}}
 
 /* Shared surfaces, including authenticated profile actions which previously retained the navy glass background. */
-html[data-theme] :is(.hero .bar,.identityHero .actionLine) button.glass{background:var(--media-wash);color:var(--media-ink);border:1px solid #D4E9DD80;box-shadow:none}
+html[data-theme] :is(.hero .bar,.identityHero .actionLine) button.glass{background:var(--media-wash);color:var(--media-ink);border:1px solid var(--media-border);box-shadow:none}
 html[data-theme] :is(.hero .bar,.identityHero .actionLine) button.glass:is(:hover,:active){background:#245B47;border-color:var(--media-gold);color:var(--media-gold)}
 html[data-theme] .hero .tag{background:transparent;color:var(--media-gold);border:0;box-shadow:none;text-shadow:0 1px 3px var(--media-bg)}
 html[data-theme] :is(.faces img,.byline img,.personLine .avatar){background:var(--wash)}
-html[data-theme] .faces input:checked+img{background:var(--chip);border-color:var(--nav-accent)}
+html[data-theme] .faces input:checked+img{background:var(--chip);border-color:var(--gold)}
 html[data-theme] .cast button{text-decoration-color:var(--control-border)}
 html[data-theme] .cast button:hover{color:var(--lilac)}
 html[data-theme] .provider.google small{color:#5f6368;border-color:#dadce0}
