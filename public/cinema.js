@@ -311,12 +311,12 @@ function voteView(d){
  const summary=modal.querySelector('.bannerRating'),publicRating=ratingIndex().get(d.id);
  if(summary){summary.hidden=!publicRating;summary.textContent=publicRating?'★ '+ratingText(publicRating)+' · '+publicRating.count+' оценок':''}
  const vote=ratings.find(x=>x.title===d.id);
- $('#stars').innerHTML=[1,2,3,4,5].map(n=>`<button aria-label="${n} из 5" data-stars="${n}" class="${vote?.mine>=n?'gold':''}" ${account?'':'disabled'}>★</button>`).join('')+'<small>'+(vote?vote.average+' из 5 · оценок '+vote.n:'Оцени первым')+'</small>'+(account?'':'<button type="button" class="link" data-member="open">Войти, чтобы оценить</button>');
+ $('#stars').innerHTML=[1,2,3,4,5].map(n=>`<button aria-label="${n} из 5" data-stars="${n}" class="${vote?.mine>=n?'gold':''}" ${account?'':'disabled'}>★</button>`).join('')+'<small>'+(vote?vote.average+' из 5 · оценок '+vote.n:'Оцени первым')+'</small>'+(account?'':'<button type="button" class="link" data-member="cloud-gate">'+(typeof cloudGateLabel==='function'&&cloudGateLabel()!=='Войти'?'Подключить общий профиль':'Войти, чтобы оценить')+'</button>');
  $('#stars').onclick=async e=>{
   const stars=+e.target.dataset.stars;if(!stars)return;
-  if(!account){message('Войди, чтобы поставить оценку.');document.querySelector('[data-member="open"]')?.click();return}
-  try{
-   const r=await rpc('rate',{stars,id:d.id});ratings=ratings.filter(x=>x.title!==d.id).concat({...r,mine:stars});
+  if(!account){if(typeof openCloudGate==='function')openCloudGate();else message('Подключи профиль, чтобы поставить оценку.');return}
+  const acc=account;try{
+   const r=await rpc('rate',{stars,id:d.id});if(account!==acc)return;ratings=ratings.filter(x=>x.title!==d.id).concat({...r,mine:stars});
    if(+modal.dataset.titleId===d.id)voteView(d);quest('rate');
   }catch{message('Не удалось сохранить оценку')}
  };
@@ -403,11 +403,11 @@ async function actorRating(n,root){
  let busy=false;
  function draw(r){
   if(!root.isConnected)return;
-  root.innerHTML=`<div class="actorScoreSummary"><span class="actorScoreMark">★</span><div><b>${r.n?Number(r.average).toLocaleString('ru-RU',{maximumFractionDigits:1})+'/5':'Нет оценок'}</b><small>${r.n?'Оценок: '+r.n:'Оцени первым'}</small></div></div><div class="actorScoreActions"><div class="actorScoreStars" role="group" aria-label="Оценка актёра">${[1,2,3,4,5].map(x=>'<button aria-label="'+x+' из 5" data-actor-stars="'+x+'" aria-pressed="'+(x===r.mine)+'" class="'+(x<=r.mine?'selected':'')+'" '+(account?'':'disabled')+'>★</button>').join('')}</div><small>${account?(r.mine?'Твоя оценка: '+r.mine+'/5':'Поставь свою оценку'):'Войти, чтобы оценить'}</small>${account?'':'<button type="button" class="discussionReplyButton" data-member="open">Войти</button>'}</div>`;
+  root.innerHTML=`<div class="actorScoreSummary"><span class="actorScoreMark">★</span><div><b>${r.n?Number(r.average).toLocaleString('ru-RU',{maximumFractionDigits:1})+'/5':'Нет оценок'}</b><small>${r.n?'Оценок: '+r.n:'Оцени первым'}</small></div></div><div class="actorScoreActions"><div class="actorScoreStars" role="group" aria-label="Оценка актёра">${[1,2,3,4,5].map(x=>'<button aria-label="'+x+' из 5" data-actor-stars="'+x+'" aria-pressed="'+(x===r.mine)+'" class="'+(x<=r.mine?'selected':'')+'" '+(account?'':'disabled')+'>★</button>').join('')}</div><small>${account?(r.mine?'Твоя оценка: '+r.mine+'/5':'Поставь свою оценку'):(typeof cloudGateLabel==='function'&&cloudGateLabel()!=='Войти'?'Для оценки нужен общий профиль':'Войти, чтобы оценить')}</small>${account?'':'<button type="button" class="discussionReplyButton" data-member="cloud-gate">'+(typeof cloudGateLabel==='function'?cloudGateLabel():'Войти')+'</button>'}</div>`;
  }
  if(personalMode()){root.textContent='Оценки доступны при подключении к сервису.';return}
  try{draw(await rpc('actor.rating',{actorKey:key}))}catch{if(root.isConnected)root.textContent='Не удалось загрузить оценку.'}
- root.onclick=async e=>{const b=e.target.closest('[data-actor-stars]');if(!b||!account||busy)return;busy=true;try{draw(await rpc('actor.rate',{actorKey:key,stars:+b.dataset.actorStars}));message('Оценка сохранена')}catch(err){message(err.message)}finally{busy=false}};
+ root.onclick=async e=>{const b=e.target.closest('[data-actor-stars]');if(!b||!account||busy)return;busy=true;const acc=account;try{const result=await rpc('actor.rate',{actorKey:key,stars:+b.dataset.actorStars});if(account!==acc)return;draw(result);message('Оценка сохранена')}catch(err){message(err.message)}finally{busy=false}};
 }
 function actorDetailMarkup(n,list,pic,birth,localName,place,name,slug){
  const edit=actorEditFor(n),label=actorDisplayName(n);
@@ -442,7 +442,7 @@ async function actorPage(n){
  const list=visible().filter(d=>castOf(d).some(x=>personKey(x)===personKey(n))),pic=photoFor(n);
  const [name,,slug,birth,localName,place]=actorIndex.get(n)||[];
  list.sort((a,b)=>a.year-b.year||a.id-b.id);
- show(actorDetailMarkup(n,list,pic,birth,localName,place,name,slug));
+ show(actorDetailMarkup(n,list,pic,birth,localName,place,name,slug));modal.dataset.actorName=n;
  refreshHearts();actorRating(n,$('#actorRating'));reviews(null,'comment',n);
  moreAbout(n,list,$('.actorCard'),pic,actorEditFor(n)?.birth||birth);
 }

@@ -391,3 +391,10 @@ html[data-theme] .identityHero .profileSync{color:var(--media-muted);text-shadow
 .treeToyCard .treeToyOwned{color:var(--success)}.treeToyCard .treeToyShort{color:var(--muted)}
 @media(max-width:400px){.treeCollect{padding:9px;border-radius:20px}.treeCollectHead{padding:3px 4px 10px}.treeCollectHead small{font-size:.6rem}.games .treeCollectHead h3{font-size:1.3rem}.treeStage{min-height:248px}.treeArtwork{width:min(80%,190px)}.treeStore{gap:5px}.games .treeToyCard{min-height:112px;padding:6px 2px;border-radius:12px}.treeToyArt,.treeToyArt img{height:46px}.treeToyArt img{width:50px}.treeToyCard b{font-size:.66rem}.treeToyCard small{font-size:.73rem}.treeCollectProgress small{font-size:.66rem}}
 @media(prefers-reduced-motion:reduce){.games .treeToyCard{transition:none}.games .treeToyCard:not(:disabled):hover{transform:none}}
+
+/* The bell remains visible alongside VK safe-area controls. */
+html[data-theme] body>header .trackBell{display:grid;visibility:visible;opacity:1;flex-shrink:0}
+.rewardNotice{cursor:default;text-align:left;width:100%;box-sizing:border-box}
+.rewardNotice>span:nth-child(2){min-width:0;overflow-wrap:anywhere}
+
+.rewardNotice>.trackEmblem{flex:none}

@@ -33,6 +33,7 @@ function unlockFrames(notify=true){
  if(!fresh.length)return false;
  me.unlockedFrames=[...me.unlockedFrames||[],...fresh];
  if(notify){
+  if(typeof recordRewardNotification==='function')for(const id of fresh)recordRewardNotification('frame:'+id,'frame','Открыта рамка',avatarFrames[id].name);
   const owner=me;
   queueMicrotask(()=>{
    if(me===owner)message(fresh.length===1?'Открыта рамка «'+avatarFrames[fresh[0]].name+'»!':'Открыто рамок в профиле — '+fresh.length);
@@ -144,7 +145,7 @@ function unlockAvatars(notify=true){
  const fresh=avatarCollection.filter(a=>a.goal&&!portraitAvailable(a.id)&&Number(a.count())>=a.goal).map(a=>a.id);
  if(!fresh.length)return false;
  me.unlockedAvatars=[...new Set([...(Array.isArray(me.unlockedAvatars)?me.unlockedAvatars.filter(id=>id>=10&&id<=17):[]),...fresh])];
- if(notify){const owner=me;queueMicrotask(()=>{if(me===owner)message(fresh.length===1?'Открыта аватарка «'+avatarDefinition(fresh[0]).name+'»!':'Открыто новых аватарок: '+fresh.length)})}
+ if(notify){if(typeof recordRewardNotification==='function')for(const id of fresh)recordRewardNotification('avatar:'+id,'avatar','Открыта аватарка',avatarDefinition(id).name);const owner=me;queueMicrotask(()=>{if(me===owner)message(fresh.length===1?'Открыта аватарка «'+avatarDefinition(fresh[0]).name+'»!':'Открыто новых аватарок: '+fresh.length)})}
  return true;
 }
 function avatarMotionMarkup(id){

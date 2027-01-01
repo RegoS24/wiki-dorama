@@ -145,7 +145,7 @@ function reviews(d,kind='comment',actorName=null){
  if(subject){topic.onchange=()=>{composePost();load()};order.onchange=()=>load()}
  function composePost(action='',row,skipSave=false){
   if(!write)return;
-  if(!account){write.innerHTML='<div class="discussionLogin">'+discussionIcons.shield()+'<div><b>Войди, чтобы написать комментарий</b><p>Читать комментарии можно без аккаунта.</p></div><button type="button" class="discussionSend" data-member="open">Войти</button></div>';return}
+  if(!account){const connected=typeof cloudGateLabel==='function'&&cloudGateLabel()!=='Войти';write.innerHTML='<div class="discussionLogin">'+discussionIcons.shield()+'<div><b>'+(connected?'Подключи общий профиль, чтобы написать комментарий':'Войди, чтобы написать комментарий')+'</b><p>Читать комментарии можно без аккаунта.</p></div><button type="button" class="discussionSend" data-member="cloud-gate">'+(connected?'Подключить профиль':'Войти')+'</button></div>';return}
   if(!skipSave)saveDraft();
   mode=action;target=row;
   topic.hidden=!!actorKey;

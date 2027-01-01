@@ -20,12 +20,15 @@ async function socialRequest(op,fields={}){
  if(!r.ok||data.error)throw Object.assign(Error(data.error||'Не удалось открыть профиль.'),{status:r.status});return data;
 }
 async function confirmedVKStorage(code){
- if(!vkViewer||!trustedVKFrame())throw Error('Подтверди вход в мини-приложении ВК.');
+ const current=vkViewer;
+ if(!current||!trustedVKFrame()||!/^[a-f0-9]{32}$/i.test(code))throw Error('Подтверди вход в мини-приложении ВК.');
  const before=await bridgeRequest('VKWebAppStorageGet',{keys:[profileSlot]});
- if(!Array.isArray(before.keys)||before.keys.some(k=>k.key===profileSlot&&k.value&&k.value!==code))throw Error('Другой профиль уже привязан. Код ВК оставлен прежним.');
- await bridgeRequest('VKWebAppStorageSet',{key:profileSlot,value:code});
+ const rows=Array.isArray(before.keys)?before.keys.filter(k=>k?.key===profileSlot):[];
+ if(vkViewer!==current||rows.length!==1||typeof rows[0].value!=='string')throw Error('ВК не подтвердил хранилище. Повтори попытку.');
+ if(rows[0].value&&rows[0].value!==code)throw Error('Другой профиль уже привязан. Код ВК оставлен прежним.');
+ if(rows[0].value!==code)await bridgeRequest('VKWebAppStorageSet',{key:profileSlot,value:code});
  const r=await bridgeRequest('VKWebAppStorageGet',{keys:[profileSlot]});
- if(r.keys?.find(k=>k.key===profileSlot)?.value!==code)throw Error('ВК не подтвердил сохранение. Попробуй снова.');
+ if(vkViewer!==current||r.keys?.find(k=>k.key===profileSlot)?.value!==code)throw Error('ВК не подтвердил сохранение. Попробуй снова.');
 }
 async function socialLoad(data,provider){
  const acc=await accountKeys(data.code),record=await openProfile(acc,data.payload);
@@ -87,22 +90,42 @@ async function refreshSocialLinks(){
  const acc=account;if(!acc)return;
  try{const result=await socialRequest('auth.status',{code:acc.code});if(account===acc)acc.socialLinks=result.links}catch{}
 }
-async function ensureVKCloud(){
+// A cloud profile is provisioned only after a deliberate choice. Do not
+// replace an existing web/mini-app account on a temporary Bridge failure.
+let vkCloudFlight=null,vkCloudPending=null;
+async function ensureVKCloud(allowCreate=false){
  if(!vkViewer||!trustedVKFrame())throw Error('Войди через ВК в мини-приложении.');
- if(account){await confirmedVKStorage(account.code);account.linked=true}
- else{
-  // An existing VK profile may be temporarily inaccessible rather than absent.
-  const stored=await bridgeRequest('VKWebAppStorageGet',{keys:[profileSlot]});
-  const existing=stored.keys?.find(k=>k.key===profileSlot)?.value;
-  if(!Array.isArray(stored.keys))throw Error('ВК не подтвердил хранилище. Повтори попытку.');
-  if(existing){await connectProfile();if(!account)throw Error('Существующий профиль ВК пока недоступен. Повтори подключение.');return account}
-  const acc=await accountKeys(newProfileCode()),record=snapshotProfile(profileName(),devicePerson?.portrait??-1);
-  const payload=await sealProfile(acc,record),r=await profileRequest(acc,'register',{payload});
-  // Install only after VK has acknowledged the storage write and read-back.
-  await confirmedVKStorage(acc.code);acc.linked=true;installProfile(acc,record,r.version);
- }
- try{const data=await socialRequest('auth.vkconfirm',{code:account.code});account.socialLinks=data.links}catch{}
- return account;
+ const current=vkViewer;
+ if(vkCloudFlight?.viewer===current)return vkCloudFlight.promise;
+ const check=()=>{if(vkViewer!==current)throw Error('Профиль изменился.')};
+ const op=(async()=>{
+  if(account){const acc=account;await confirmedVKStorage(acc.code);check();if(account!==acc)throw Error('Профиль изменился.');acc.linked=true}
+  else{
+   const existing=await readVKProfileSlot();check();
+   if(existing)return restoreVKCloudCode(existing);
+   if(!allowCreate)throw Error('Существующая привязка ВК не найдена. Подключи профиль с сайта или создай новый.');
+   if(typeof pairingCode!=='undefined'&&pairingCode)throw Error('Сначала заверши привязку существующего профиля.');
+   let pending=vkCloudPending?.viewer===current?vkCloudPending:null;
+   if(!pending){
+    const acc=await accountKeys(newProfileCode()),record=snapshotProfile(profileName(),devicePerson?.portrait??-1);
+    const payload=await sealProfile(acc,record);check();
+    const r=await profileRequest(acc,'register',{payload});check();
+    pending=vkCloudPending={viewer:current,acc,record,version:r.version};
+   }
+   await confirmedVKStorage(pending.acc.code);check();
+   pending.acc.linked=true;sessionMessage='';installProfile(pending.acc,pending.record,pending.version);vkCloudPending=null;
+  }
+  const acc=account;
+  try{const data=await socialRequest('auth.vkconfirm',{code:acc.code});if(account===acc)acc.socialLinks=data.links}catch{}
+  return acc;
+ })();
+ vkCloudFlight={viewer:current,promise:op};
+ try{return await op}finally{if(vkCloudFlight?.promise===op)vkCloudFlight=null}
+}
+function vkCloudDialog(){
+ if(account)return navigate('profile');
+ if(!vkViewer||!trustedVKFrame())return signInChoices();
+ accountDialog('Подключить общий профиль',`<div class="authFlow"><p class="authLead">Вход ВКонтакте подтверждён. Чтобы оценки, комментарии, избранное, награды и прогресс синхронизировались, подключи один облачный профиль Wiki Dorama.</p><button class="primary" data-member="vk-cloud-restore">Восстановить сохранённый профиль ВК</button><button class="secondary" data-member="vk-code">Подключить профиль с сайта по коду привязки</button><button class="secondary" data-account="login">Войти по личному коду профиля</button><button class="secondary" data-member="vk-cloud-new">Создать новый общий профиль</button><p class="authNote">Если уже есть профиль на сайте, подключи его — не создавай второй.</p>${sessionMessage?'<small role="status">'+esc(sessionMessage)+'</small>':''}</div>`);
 }
 function connectionsPanel(){
  if(!connection()&&!account)return message('Сначала войди в профиль.');
@@ -119,7 +142,7 @@ function connectionsPanel(){
 async function showConnections(){await refreshSocialLinks();connectionsPanel()}
 async function startPair(target){
  if(target==='vk'&&location.hostname!=='wikidorama.online')throw Error('Теперь мини-приложение использует новую базу. Прежний профиль останется на этом сайте. Связать аккаунт с ВК можно на wikidorama.online.');
- if(target==='google')await ensureVKCloud();
+ if(target==='google'){if(!account&&vkViewer)return vkCloudDialog();await ensureVKCloud()}
  if(!account)throw Error('Сначала войди в облачный профиль.');
  const {pair}=await socialRequest('auth.pair',{code:account.code,target});
  const url=(target==='google'?(typeof newVKProfileScope!=='undefined'&&newVKProfileScope?'https://wikidorama.online/':'https://regos24.github.io/wiki-dorama/'):'https://vk.ru/app54996619')+'#link-'+pair;
@@ -144,15 +167,15 @@ function vkPairDialog(pair=''){
   if(!pairPattern.test(p))throw Error('Проверь одноразовый код.');
   const stored=await bridgeRequest('VKWebAppStorageGet',{keys:[profileSlot]});
   if(!Array.isArray(stored.keys)||stored.keys.some(k=>k.key===profileSlot&&k.value))throw Error('Не удалось подтвердить, что хранилище ВК свободно. Сначала восстанови имеющийся профиль.');
-  const localLikes=[...saved],localHistory=copyData(me.history||{}),localFinished=[...(me.finished||[])];
+  const localLikes=[...saved],localHistory=copyData(me.history||{}),localFinished=[...(me.finished||[])],localRewards=copyData(me.rewardNotifications||[]);
   const result=await socialRequest('auth.vk',{pair:p});const acc=await accountKeys(result.code),record=await openProfile(acc,result.payload);
   // Read-back avoids saying VK is linked if its own persistent storage failed.
   await confirmedVKStorage(result.code);acc.linked=true;acc.socialLinks=result.links;installProfile(acc,record,result.version);
   for(const id of localLikes)if(movie(id))saved.add(id);
   for(const [id,value] of Object.entries(localHistory))if(movie(+id)&&!me.history[id])me.history[id]=value;
-  me.finished=[...new Set([...me.finished,...localFinished])];queueProfile();
+  me.finished=[...new Set([...me.finished,...localFinished])];if(typeof mergeRewardNotifications==='function')me.rewardNotifications=mergeRewardNotifications(me.rewardNotifications,localRewards);queueProfile();
   try{const r=await socialRequest('auth.vkconfirm',{code:account.code});account.socialLinks=r.links}catch{}
-  pairingCode='';try{await flushProfile()}catch{}modal.close();navigate('profile');message('ВКонтакте подключён к общему профилю.');
+  pairingCode='';try{await flushProfile()}catch{}if(typeof finishCloudGate==='function')finishCloudGate();else{modal.close();navigate('profile')}message('ВКонтакте подключён к общему профилю.');
  })};
 }
 function handlePairAfterBoot(){if(!pairingCode)return;if(vkViewer)vkPairDialog(pairingCode);else if(googleOrigin())googlePairDialog(pairingCode)}
@@ -167,7 +190,8 @@ document.addEventListener('click',e=>{
  if(a==='pair-google'||a==='pair-vk')return guarded(()=>startPair(a==='pair-google'?'google':'vk'));
  if(a==='vk-code')return vkPairDialog();
  if(a==='google-code')return googleCodeDialog();
- if(a==='vk-cloud')return guarded(async()=>{await ensureVKCloud();connectionsPanel()});
+ if(a==='vk-cloud')return vkCloudDialog();
+ if(a==='vk-cloud-restore'||a==='vk-cloud-new')return guarded(async()=>{await ensureVKCloud(a==='vk-cloud-new');if(typeof finishCloudGate==='function')finishCloudGate();else{modal.close();navigate('profile')}message('Профиль подключён и синхронизирован')});
 });
 
 // Browser-only VK ID login returns to Wiki Dorama, never to the Mini App.

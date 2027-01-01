@@ -64,9 +64,9 @@ async function verifyRemote(urls,commit){
  const expected='<meta name="wiki-dorama-release" content="'+commit+'">';
  for(const url of urls){
   let confirmed=false;
-  for(let i=0;i<3;i++){
+  for(let i=0;i<5;i++){
    try{const u=new URL(url);u.searchParams.set('verify',commit);const r=await fetch(u,{redirect:'error',headers:{'Cache-Control':'no-cache'},signal:AbortSignal.timeout(20000)});if(r.ok){const html=await r.text();if(html.includes(expected)&&!html.includes('<meta name="local-edition"')){confirmed=true;break}}}catch{}
-   if(i<2)await new Promise(r=>setTimeout(r,5000));
+   if(i<4)await new Promise(r=>setTimeout(r,12000));
   }
   if(!confirmed)throw Error('VK returned a production URL, but the expected release is not yet verified. No retry of upload.');
  }
@@ -96,7 +96,7 @@ async function main(){
   const progress=()=>{for(const event of diagnosticEvents(out))if(!reported.has(event)){reported.add(event);console.log(event)}};
   const code=await new Promise((resolve,reject)=>{
    const child=spawn(process.execPath,[bin],{cwd:folder,env:{...process.env,XDG_CONFIG_HOME:folder,MINI_APPS_ACCESS_TOKEN:token,MINI_APPS_APP_ID:APP,MINI_APPS_ENVIRONMENT:'production',CI_URLS:'1',FORCE_COLOR:'0'},stdio:['ignore','pipe','pipe']});
-   const timeout=setTimeout(()=>{progress();child.kill('SIGTERM');reject(Error(reported.has('VK requested owner confirmation')&&!reported.has('VK reported owner confirmation completed')?'VK owner confirmation timed out; no automatic retry.':reported.size?'VK hosting timed out after reported milestones; no automatic retry.':'VK publisher timed out before any upload acknowledgement; no automatic retry.'))},480000);
+   const timeout=setTimeout(()=>{progress();child.kill('SIGTERM');reject(Error(reported.has('VK requested owner confirmation')&&!reported.has('VK reported owner confirmation completed')?'VK owner confirmation timed out; no automatic retry.':reported.size?'VK hosting timed out after reported milestones; no automatic retry.':'VK publisher timed out before any upload acknowledgement; no automatic retry.'))},900000);
    const read=data=>{out+=data.toString();if(out.length>262144){child.kill('SIGTERM');reject(Error('Publisher output exceeded safe limit.'));return}progress()};
    child.stdout.on('data',read);child.stderr.on('data',read);child.on('error',()=>{clearTimeout(timeout);reject(Error('Could not launch VK publisher.'))});child.on('close',status=>{clearTimeout(timeout);resolve(status??1)});
   });

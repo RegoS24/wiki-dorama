@@ -156,7 +156,9 @@ function installPullRefresh(){
  const root=document.scrollingElement||document.documentElement;
  const topOf=scope=>(scope===root?Math.max(0,window.scrollY||0):scope.scrollTop)<=1;
  const pickScope=target=>{
-  if(!target||target.closest('input,textarea,select,[contenteditable=true],video,iframe,.wikiSelectMenu,.vikiLog,.rail,.shelfRail,.hero'))return null;
+  // Home's hero has a direction-sensitive horizontal carousel. Let the pull
+  // gesture's own direction check reject its horizontal swipes, not all hero touches.
+  if(!target||target.closest('input,textarea,select,[contenteditable=true],video,iframe,.wikiSelectMenu,.vikiLog,.rail,.shelfRail'))return null;
   const scope=modal.open?(modal.contains(target)?modal:null):root;
   if(!scope||!topOf(scope))return null;
   for(let n=target;n&&n!==scope&&n!==document.body;n=n.parentElement){const css=getComputedStyle(n);if(/auto|scroll/.test(css.overflowY)&&n.scrollHeight>n.clientHeight+2)return null}
@@ -171,7 +173,7 @@ function installPullRefresh(){
  const finish=async scope=>{
   busy=true;drag=null;paint(scope,'Обновляем…','loading',pullRefreshThreshold);
   let ok=false;
-  try{ok=await loadCatalog(true)===true;if(ok){refreshSharedImages();retryPosters()}}catch{}
+  try{if(typeof refreshProfile==='function')await refreshProfile().catch(()=>{});ok=await loadCatalog(true)===true;if(ok){refreshSharedImages();retryPosters()}}catch{}
   paint(scope,ok?'Обновлено':'Не удалось обновить','result',pullRefreshThreshold);
   busy=false;hideTimer=setTimeout(clear,750);
  };

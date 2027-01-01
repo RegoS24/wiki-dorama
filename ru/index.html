@@ -1752,6 +1752,13 @@ html[data-theme] .identityHero .profileSync{color:var(--media-muted);text-shadow
 @media(max-width:400px){.treeCollect{padding:9px;border-radius:20px}.treeCollectHead{padding:3px 4px 10px}.treeCollectHead small{font-size:.6rem}.games .treeCollectHead h3{font-size:1.3rem}.treeStage{min-height:248px}.treeArtwork{width:min(80%,190px)}.treeStore{gap:5px}.games .treeToyCard{min-height:112px;padding:6px 2px;border-radius:12px}.treeToyArt,.treeToyArt img{height:46px}.treeToyArt img{width:50px}.treeToyCard b{font-size:.66rem}.treeToyCard small{font-size:.73rem}.treeCollectProgress small{font-size:.66rem}}
 @media(prefers-reduced-motion:reduce){.games .treeToyCard{transition:none}.games .treeToyCard:not(:disabled):hover{transform:none}}
 
+/* The bell remains visible alongside VK safe-area controls. */
+html[data-theme] body>header .trackBell{display:grid;visibility:visible;opacity:1;flex-shrink:0}
+.rewardNotice{cursor:default;text-align:left;width:100%;box-sizing:border-box}
+.rewardNotice>span:nth-child(2){min-width:0;overflow-wrap:anywhere}
+
+.rewardNotice>.trackEmblem{flex:none}
+
 /* Approved clean Dorama-meter: one canvas, no frame around the photo or answers. */
 /* Scope the wide desktop dialog to this quiz only; the generic dialog is 560px. */
 html[data-theme] #modal:has(.dmShell){width:min(calc(100vw - 48px),1000px);max-width:calc(100vw - 48px);padding:clamp(22px,3vw,34px);max-height:calc(100dvh - 40px);overflow-y:auto;scrollbar-width:thin}
@@ -3711,11 +3718,11 @@ html[data-theme][data-input-mode=keyboard] .searchbar>.field:has(#lookup:focus-v
 <button data-nav="home" data-icon="home">Главная</button>
 <button data-nav="catalog" data-icon="layers">Каталог</button>
 <button data-nav="collections" data-icon="sets">Подборки</button>
-<button data-nav="favorites" data-icon="heart">Избранное<span id="favCount" aria-hidden="true"></span></button>
+<button data-nav="favorites" data-icon="heart">Избранное</button>
 <button data-nav="profile" data-icon="user">Профиль</button>
 </nav>
 <button class="circle search" data-nav="search" data-icon="search" aria-label="Поиск"><span>Поиск</span></button>
-<button class="circle trackBell" data-track-inbox data-icon="bell" aria-label="Уведомления о сериях"><span data-track-badge hidden></span></button>
+<button class="circle trackBell" data-track-inbox data-icon="bell" aria-label="Уведомления"><span data-track-badge hidden></span></button>
 <button class="circle themeBtn" data-theme aria-label="Сменить тему">◐</button>
 <button class="fox" data-viki aria-label="Вики, помощница по дорамам"><img src="assets/viki-0.webp" alt="">Вики</button>
 <button id="member" data-member="open" data-icon="user">Войти</button>
@@ -10540,6 +10547,8 @@ const festival=()=>prefs.event&&isHoliday();
 const privatePosterCredits={"162":{"link":"https://www.tvmaze.com/shows/32272/im-not-a-robot","label":"Постер · MBC / TVmaze"},"163":{"link":"https://www.tvmaze.com/shows/41297/her-private-life","label":"Постер · tvN / TVmaze"},"165":{"link":"https://www.tvmaze.com/shows/26157/suspicious-partner","label":"Постер · SBS / TVmaze"},"166":{"link":"https://www.tvmaze.com/shows/31843/because-this-is-my-first-life","label":"Постер · tvN / TVmaze"},"171":{"link":"https://www.tvmaze.com/shows/77148/when-the-phone-rings","label":"Постер · MBC / TVmaze"},"173":{"link":"https://www.tvmaze.com/shows/40275/romance-is-a-bonus-book","label":"Постер · tvN / TVmaze"},"174":{"link":"https://www.tvmaze.com/shows/4913/she-was-pretty","label":"Постер · MBC / TVmaze"},"175":{"link":"https://www.tvmaze.com/shows/8634/oh-my-venus","label":"Постер · KBS2 / TVmaze"},"177":{"link":"https://www.tvmaze.com/shows/40186/touch-your-heart","label":"Постер · tvN / TVmaze"},"178":{"link":"https://www.tvmaze.com/shows/73789/the-trauma-code-heroes-on-call","label":"Постер · Netflix / TVmaze"},"179":{"link":"https://www.tvmaze.com/shows/52346/my-roommate-is-a-gumiho","label":"Постер · tvN / TVmaze"},"180":{"link":"https://www.tvmaze.com/shows/51522/run-on","label":"Постер · jTBC / TVmaze"},"182":{"link":"https://www.tvmaze.com/shows/7139/oh-my-ghost","label":"Постер · tvN / TVmaze"},"184":{"link":"https://www.tvmaze.com/shows/3199/kill-me-heal-me","label":"Постер · MBC / TVmaze"},"186":{"link":"https://www.tvmaze.com/shows/81448/study-group","label":"Постер · TVING / TVmaze"},"189":{"link":"https://www.tvmaze.com/shows/70384/deaths-game","label":"Постер · TVING / TVmaze"},"190":{"link":"https://www.tvmaze.com/shows/13236/who-are-you-school-2015","label":"Постер · KBS2 / TVmaze"},"193":{"link":"https://www.tvmaze.com/shows/80048/mr-plankton","label":"Постер · Netflix / TVmaze"},"196":{"link":"https://www.tvmaze.com/shows/83378/teach-you-a-lesson","label":"Постер · Netflix / TVmaze"},"197":{"link":"https://www.tvmaze.com/shows/49598/18-again","label":"Постер · jTBC / TVmaze"},"199":{"link":"https://www.tvmaze.com/shows/66735/the-good-bad-mother","label":"Постер · jTBC / TVmaze"},"200":{"link":"https://www.tvmaze.com/shows/85359/bon-appetit-your-majesty","label":"Постер · tvN / TVmaze"},"202":{"link":"https://www.tvmaze.com/shows/80053/can-this-love-be-translated","label":"Постер · Netflix / TVmaze"},"204":{"link":"https://www.tvmaze.com/shows/14844/love-in-the-moonlight","label":"Постер · KBS2 / TVmaze"},"205":{"link":"https://www.tvmaze.com/shows/38468/the-beauty-inside","label":"Постер · jTBC / TVmaze"},"206":{"link":"https://www.tvmaze.com/shows/40651/strangers-from-hell","label":"Постер · OCN / TVmaze"},"207":{"link":"https://www.tvmaze.com/shows/40397/he-is-psychometric","label":"Постер · tvN / TVmaze"},"210":{"link":"https://www.tvmaze.com/shows/22645/school-2017","label":"Постер · KBS2 / TVmaze"},"215":{"link":"https://www.tvmaze.com/shows/35256/something-in-the-rain","label":"Постер · jTBC / TVmaze"},"216":{"link":"https://www.tvmaze.com/shows/14365/doctors","label":"Постер · SBS / TVmaze"},"217":{"link":"https://www.tvmaze.com/shows/66490/celebrity","label":"Постер · Netflix / TVmaze"},"219":{"link":"https://www.tvmaze.com/shows/79364/family-by-choice","label":"Постер · jTBC / TVmaze"},"221":{"link":"https://www.tvmaze.com/shows/14839/uncontrollably-fond","label":"Постер · KBS2 / TVmaze"},"228":{"link":"https://www.tvmaze.com/shows/58674/the-sound-of-magic","label":"Постер · Netflix / TVmaze"},"229":{"link":"https://www.tvmaze.com/shows/45472/my-holo-love","label":"Постер · Netflix / TVmaze"},"230":{"link":"https://www.tvmaze.com/shows/67634/my-lovely-liar","label":"Постер · tvN / TVmaze"},"232":{"link":"https://www.tvmaze.com/shows/58188/snowdrop","label":"Постер · jTBC / TVmaze"},"234":{"link":"https://www.tvmaze.com/shows/38250/memories-of-the-alhambra","label":"Постер · tvN / TVmaze"},"236":{"link":"https://www.tvmaze.com/shows/81369/perfect-crown","label":"Постер · MBC / TVmaze"},"238":{"link":"https://www.tvmaze.com/shows/36718/clean-with-passion-for-now","label":"Постер · jTBC / TVmaze"},"241":{"link":"https://www.tvmaze.com/shows/36211/100-days-my-prince","label":"Постер · tvN / TVmaze"},"242":{"link":"https://www.tvmaze.com/shows/78453/no-gain-no-love","label":"Постер · tvN / TVmaze"},"243":{"link":"https://www.tvmaze.com/shows/41720/the-secret-life-of-my-secretary","label":"Постер · SBS / TVmaze"},"245":{"link":"https://www.tvmaze.com/shows/63239/daily-dose-of-sunshine","label":"Постер · Netflix / TVmaze"},"246":{"link":"https://www.tvmaze.com/shows/81891/my-dearest-nemesis","label":"Постер · tvN / TVmaze"},"248":{"link":"https://www.tvmaze.com/shows/46520/record-of-youth","label":"Постер · tvN / TVmaze"},"249":{"link":"https://www.tvmaze.com/shows/77391/undercover-high-school","label":"Постер · MBC / TVmaze"},"252":{"link":"https://www.tvmaze.com/shows/59817/forecasting-love-and-weather","label":"Постер · jTBC / TVmaze"},"254":{"link":"https://www.tvmaze.com/shows/22988/introverted-boss","label":"Постер · tvN / TVmaze"},"255":{"link":"https://www.tvmaze.com/shows/71546/castaway-diva","label":"Постер · tvN / TVmaze"},"257":{"link":"https://www.tvmaze.com/shows/60557/soundtrack-1","label":"Постер · Disney+ / TVmaze"},"258":{"link":"https://www.tvmaze.com/shows/43565/melting-me-softly","label":"Постер · tvN / TVmaze"},"264":{"link":"https://www.tvmaze.com/shows/74797/hierarchy","label":"Постер · Netflix / TVmaze"},"266":{"link":"https://www.tvmaze.com/shows/36185/lawless-lawyer","label":"Постер · tvN / TVmaze"},"268":{"link":"https://www.tvmaze.com/shows/72504/night-has-come","label":"Постер · U+ Mobile TV / TVmaze"},"272":{"link":"https://www.tvmaze.com/shows/41832/the-tale-of-nokdu","label":"Постер · KBS2 / TVmaze"},"273":{"link":"https://www.tvmaze.com/shows/22466/exo-next-door","label":"Постер · Naver TV / TVmaze"},"275":{"link":"https://www.tvmaze.com/shows/80609/the-wonderfools","label":"Постер · Netflix / TVmaze"},"279":{"link":"https://www.tvmaze.com/shows/41817/when-the-camellia-blooms","label":"Постер · KBS2 / TVmaze"},"281":{"link":"https://www.tvmaze.com/shows/42068/search-www","label":"Постер · tvN / TVmaze"},"283":{"link":"https://www.tvmaze.com/shows/53828/law-school","label":"Постер · jTBC / TVmaze"},"253":{"link":"https://www.tvmaze.com/shows/78417/resident-playbook","label":"Постер · tvN / TVmaze"},"288":{"link":"https://www.tvmaze.com/shows/66446/vigilante","label":"Постер · Disney+ / TVmaze"},"290":{"link":"https://www.tvmaze.com/shows/48172/the-romance-of-tiger-and-rose","label":"Постер · Tencent QQ / TVmaze"},"291":{"link":"https://www.tvmaze.com/shows/41814/rookie-historian-goo-hae-ryung","label":"Постер · MBC / TVmaze"},"293":{"link":"https://www.tvmaze.com/shows/60169/juvenile-justice","label":"Постер · Netflix / TVmaze"},"296":{"link":"https://www.tvmaze.com/shows/73921/a-killer-paradox","label":"Постер · Netflix / TVmaze"},"299":{"link":"https://www.tvmaze.com/shows/63547/once-upon-a-small-town","label":"Постер · Kakao TV / TVmaze"},"300":{"link":"https://www.tvmaze.com/shows/50728/love-is-sweet","label":"Постер · iQIYI / TVmaze"},"302":{"link":"https://www.tvmaze.com/shows/45680/hi-bye-mama","label":"Постер · tvN / TVmaze"},"306":{"link":"https://www.tvmaze.com/shows/33843/the-smile-has-left-your-eyes","label":"Постер · tvN / TVmaze"},"307":{"link":"https://www.tvmaze.com/shows/79952/good-boy","label":"Постер · jTBC / TVmaze"},"310":{"link":"https://www.tvmaze.com/shows/49254/do-do-sol-sol-la-la-sol","label":"Постер · KBS2 / TVmaze"},"311":{"link":"https://www.tvmaze.com/shows/52096/she-would-never-know","label":"Постер · jTBC / TVmaze"},"312":{"link":"https://www.tvmaze.com/shows/74406/pyramid-game","label":"Постер · TVING / TVmaze"},"314":{"link":"https://www.tvmaze.com/shows/31991/black","label":"Постер · OCN / TVmaze"},"317":{"link":"https://www.tvmaze.com/shows/59338/ghost-doctor","label":"Постер · tvN / TVmaze"},"320":{"link":"https://www.tvmaze.com/shows/42120/doctor-john","label":"Постер · SBS / TVmaze"},"321":{"link":"https://www.tvmaze.com/shows/80052/genie-make-a-wish","label":"Постер · Netflix / TVmaze"},"322":{"link":"https://www.tvmaze.com/shows/3267/blood","label":"Постер · KBS2 / TVmaze"},"327":{"link":"https://www.tvmaze.com/shows/63092/love-in-contract","label":"Постер · tvN / TVmaze"},"329":{"link":"https://www.tvmaze.com/shows/71833/the-story-of-parks-marriage-contract","label":"Постер · MBC / TVmaze"},"330":{"link":"https://www.tvmaze.com/shows/53607/navillera","label":"Постер · tvN / TVmaze"},"331":{"link":"https://www.tvmaze.com/shows/66448/mask-girl","label":"Постер · Netflix / TVmaze"},"332":{"link":"https://www.tvmaze.com/shows/36500/come-and-hug-me","label":"Постер · MBC / TVmaze"},"333":{"link":"https://www.tvmaze.com/shows/76909/my-sweet-mobster","label":"Постер · jTBC / TVmaze"},"334":{"link":"https://www.tvmaze.com/shows/86342/dear-x","label":"Постер · TVING / TVmaze","rev":"c9bd95077f3d"},"335":{"link":"https://www.tvmaze.com/shows/71229/serendipitys-embrace","label":"Постер · tvN / TVmaze"},"337":{"link":"https://www.tvmaze.com/shows/39732/my-strange-hero","label":"Постер · SBS / TVmaze"},"340":{"link":"https://www.tvmaze.com/shows/83971/tastefully-yours","label":"Постер · ENA / TVmaze"},"341":{"link":"https://www.tvmaze.com/shows/38716/encounter","label":"Постер · tvN / TVmaze","rev":"bf477f9913f1"},"344":{"link":"https://www.tvmaze.com/shows/90007/take-charge-of-my-heart","label":"Постер · Netflix / TVmaze"},"349":{"link":"https://www.tvmaze.com/shows/62255/cafe-minamdang","label":"Постер · KBS2 / TVmaze"},"350":{"link":"https://www.tvmaze.com/shows/79124/the-trunk","label":"Постер · Netflix / TVmaze"},"352":{"link":"https://www.tvmaze.com/shows/50242/the-silent-sea","label":"Постер · Netflix / TVmaze"},"355":{"link":"https://www.tvmaze.com/shows/68812/story-of-kunning-palace","label":"Постер · iQIYI / TVmaze"},"357":{"link":"https://www.tvmaze.com/shows/87085/would-you-marry-me","label":"Постер · SBS / TVmaze"},"358":{"link":"https://www.tvmaze.com/shows/73181/flex-x-cop","label":"Постер · SBS / TVmaze"},"1982":{"link":"https://www.tvmaze.com/shows/89632/tantara","label":"Постер · Netflix / TVmaze"},"1983":{"link":"https://www.tvmaze.com/shows/94959/happy-anding","label":"Постер · tvN / TVmaze"},"362":{"link":"https://www.tvmaze.com/shows/81207/shine-on-me","label":"Постер · Zhejiang TV / TVmaze"},"367":{"link":"https://www.tvmaze.com/shows/82168/friendly-rivalry","label":"Постер · U+ Mobile TV / TVmaze"},"368":{"link":"https://www.tvmaze.com/shows/36198/hymn-of-death","label":"Постер · SBS / TVmaze"},"370":{"link":"https://www.tvmaze.com/shows/70147/my-dearest","label":"Постер · MBC / TVmaze"},"372":{"link":"https://www.tvmaze.com/shows/33813/radio-romance","label":"Постер · KBS2 / TVmaze"},"378":{"link":"https://www.tvmaze.com/shows/82080/the-potato-lab","label":"Постер · tvN / TVmaze"},"379":{"link":"https://www.tvmaze.com/shows/66498/behind-your-touch","label":"Постер · jTBC / TVmaze"},"380":{"link":"https://www.tvmaze.com/shows/77070/miss-night-and-day","label":"Постер · jTBC / TVmaze"},"383":{"link":"https://www.tvmaze.com/shows/18629/tomorrow-with-you","label":"Постер · tvN / TVmaze"},"384":{"link":"https://www.tvmaze.com/shows/9425/moorim-school","label":"Постер · KBS2 / TVmaze"},"387":{"link":"https://www.tvmaze.com/shows/73689/mercy-for-none","label":"Постер · Netflix / TVmaze"},"388":{"link":"https://www.tvmaze.com/shows/55100/racket-boys","label":"Постер · SBS / TVmaze"},"389":{"link":"https://www.tvmaze.com/shows/38606/where-stars-land","label":"Постер · SBS / TVmaze"},"395":{"link":"https://www.tvmaze.com/shows/66009/revenant","label":"Постер · SBS / TVmaze"},"399":{"link":"https://www.tvmaze.com/shows/14836/beautiful-gong-shim","label":"Постер · SBS / TVmaze"},"401":{"link":"https://www.tvmaze.com/shows/46325/memorist","label":"Постер · tvN / TVmaze"},"402":{"link":"https://www.tvmaze.com/shows/40400/kill-it","label":"Постер · OCN / TVmaze"},"409":{"link":"https://www.tvmaze.com/shows/2520/orange-marmalade","label":"Постер · KBS2 / TVmaze"},"412":{"link":"https://www.tvmaze.com/shows/59918/thirty-nine","label":"Постер · jTBC / TVmaze"},"413":{"link":"https://www.tvmaze.com/shows/78560/fated-hearts","label":"Постер · iQIYI / TVmaze"},"415":{"link":"https://www.tvmaze.com/shows/3870/falling-for-innocence","label":"Постер · jTBC / TVmaze"},"416":{"link":"https://www.tvmaze.com/shows/79942/brewing-love","label":"Постер · ENA / TVmaze"},"417":{"link":"https://www.tvmaze.com/shows/10308/the-producers","label":"Постер · KBS2 / TVmaze"},"420":{"link":"https://www.tvmaze.com/shows/51443/live-on","label":"Постер · jTBC / TVmaze"},"421":{"link":"https://www.tvmaze.com/shows/38101/the-guest","label":"Постер · OCN / TVmaze"},"423":{"link":"https://www.tvmaze.com/shows/46270/find-me-in-your-memory","label":"Постер · MBC / TVmaze"},"424":{"link":"https://www.tvmaze.com/shows/36397/wok-of-love","label":"Постер · SBS / TVmaze"},"426":{"link":"https://www.tvmaze.com/shows/3383/hyde-jekyll-me","label":"Постер · SBS / TVmaze"},"428":{"link":"https://www.tvmaze.com/shows/48300/intense-love","label":"Постер · Mango TV / TVmaze"},"432":{"link":"https://www.tvmaze.com/shows/49474/do-you-like-brahms","label":"Постер · SBS / TVmaze"},"437":{"link":"https://www.tvmaze.com/shows/64228/the-fabulous","label":"Постер · Netflix / TVmaze"},"438":{"link":"https://www.tvmaze.com/shows/54048/sell-your-haunted-house","label":"Постер · KBS2 / TVmaze","rev":"f3a23047d574"},"446":{"link":"https://www.tvmaze.com/shows/32074/mad-dog","label":"Постер · KBS2 / TVmaze"},"451":{"link":"https://www.tvmaze.com/shows/65512/call-it-love","label":"Постер · Disney+ / TVmaze"},"453":{"link":"https://www.tvmaze.com/shows/81529/nine-puzzles","label":"Постер · Disney+ / TVmaze"},"455":{"link":"https://www.tvmaze.com/shows/25723/man-to-man","label":"Постер · jTBC / TVmaze"},"462":{"link":"https://www.tvmaze.com/shows/44870/love-with-flaws","label":"Постер · MBC / TVmaze"},"464":{"link":"https://www.tvmaze.com/shows/49872/my-unicorn-girl","label":"Постер · iQIYI / TVmaze"},"467":{"link":"https://www.tvmaze.com/shows/41295/be-melodramatic","label":"Постер · jTBC / TVmaze"},"471":{"link":"https://www.tvmaze.com/shows/36193/familiar-wife","label":"Постер · tvN / TVmaze"},"474":{"link":"https://www.tvmaze.com/shows/3196/angry-mom","label":"Постер · MBC / TVmaze"},"476":{"link":"https://www.tvmaze.com/shows/71384/dear-hongrang","label":"Постер · Netflix / TVmaze"},"480":{"link":"https://www.tvmaze.com/shows/3176/the-scholar-who-walks-the-night","label":"Постер · MBC / TVmaze"},"485":{"link":"https://www.tvmaze.com/shows/87314/spirit-fingers","label":"Постер · TVING / TVmaze"},"486":{"link":"https://www.tvmaze.com/shows/80247/love-your-enemy","label":"Постер · tvN / TVmaze"},"487":{"link":"https://www.tvmaze.com/shows/72633/karma","label":"Постер · Netflix / TVmaze"},"489":{"link":"https://www.tvmaze.com/shows/49851/kiss-goblin","label":"Постер · Naver TV / TVmaze"},"490":{"link":"https://www.tvmaze.com/shows/53813/so-not-worth-it","label":"Постер · Netflix / TVmaze"},"492":{"link":"https://www.tvmaze.com/shows/67107/the-frog","label":"Постер · Netflix / TVmaze"},"497":{"link":"https://www.tvmaze.com/shows/13501/marriage-contract","label":"Постер · MBC / TVmaze"},"500":{"link":"https://www.tvmaze.com/shows/9438/remember-war-of-the-son","label":"Постер · SBS / TVmaze"},"501":{"link":"https://www.tvmaze.com/shows/14835/lucky-romance","label":"Постер · MBC / TVmaze"},"502":{"link":"https://www.tvmaze.com/shows/60766/again-my-life","label":"Постер · SBS / TVmaze"},"503":{"link":"https://www.tvmaze.com/shows/55661/police-university","label":"Постер · KBS2 / TVmaze"},"504":{"link":"https://www.tvmaze.com/shows/40131/the-school-nurse-files","label":"Постер · Netflix / TVmaze"},"505":{"link":"https://www.tvmaze.com/shows/63075/if-you-wish-upon-me","label":"Постер · KBS2 / TVmaze"},"506":{"link":"https://www.tvmaze.com/shows/44335/psychopath-diary","label":"Постер · tvN / TVmaze"},"507":{"link":"https://www.tvmaze.com/shows/36505/miss-hammurabi","label":"Постер · jTBC / TVmaze"},"510":{"link":"https://www.tvmaze.com/shows/19719/defendant","label":"Постер · SBS / TVmaze"},"513":{"link":"https://www.tvmaze.com/shows/39981/the-crowned-clown","label":"Постер · tvN / TVmaze"},"514":{"link":"https://www.tvmaze.com/shows/28738/strongest-deliveryman","label":"Постер · KBS2 / TVmaze"},"517":{"link":"https://www.tvmaze.com/shows/3167/yong-pal","label":"Постер · SBS / TVmaze"},"515":{"link":"https://www.tvmaze.com/shows/82107/how-dare-you","label":"Постер · iQIYI / TVmaze"},"520":{"link":"https://www.tvmaze.com/shows/61271/from-now-on-showtime","label":"Постер · MBC / TVmaze"},"526":{"link":"https://www.tvmaze.com/shows/91453/see-you-at-work-tomorrow","label":"Постер · tvN / TVmaze"},"528":{"link":"https://www.tvmaze.com/shows/73388/perfect-match","label":"Постер · Mango TV / TVmaze"},"530":{"link":"https://www.tvmaze.com/shows/78393/romance-in-the-house","label":"Постер · jTBC / TVmaze"},"535":{"link":"https://www.tvmaze.com/shows/39121/the-last-empress","label":"Постер · SBS / TVmaze"},"536":{"link":"https://www.tvmaze.com/shows/80054/the-price-of-confession","label":"Постер · Netflix / TVmaze"},"538":{"link":"https://www.tvmaze.com/shows/36188/life-on-mars","label":"Постер · OCN / TVmaze"},"542":{"link":"https://www.tvmaze.com/shows/36181/rich-man","label":"Постер · DramaX / TVmaze"},"544":{"link":"https://www.tvmaze.com/shows/33822/devilish-joy","label":"Постер · DramaX / TVmaze"},"545":{"link":"https://www.tvmaze.com/shows/42895/graceful-family","label":"Постер · MBN / TVmaze"},"546":{"link":"https://www.tvmaze.com/shows/86706/never-ending-summer","label":"Постер · Mango TV / TVmaze"},"554":{"link":"https://www.tvmaze.com/shows/78676/cinderella-at-2-am","label":"Постер · Coupang Play / TVmaze","rev":"d53414b5af91"},"557":{"link":"https://www.tvmaze.com/shows/42270/le-coup-de-foudre","label":"Постер · Youku / TVmaze","rev":"d6f0025153fb"},"558":{"link":"https://www.tvmaze.com/shows/60462/she-and-her-perfect-husband","label":"Постер · Tencent QQ / TVmaze","rev":"fe5c833e6ba9"},"559":{"link":"https://www.tvmaze.com/shows/55058/one-ordinary-day","label":"Постер · Coupang Play / TVmaze","rev":"a5280ff3f1e0"},"564":{"link":"https://www.tvmaze.com/shows/46377/365-repeat-the-year","label":"Постер · MBC / TVmaze","rev":"e1df12a25cc9"},"565":{"link":"https://www.tvmaze.com/shows/84119/the-first-night-with-the-duke","label":"Постер · KBS2 / TVmaze","rev":"e63a3b000b6e"},"571":{"link":"https://www.tvmaze.com/shows/49597/zombie-detective","label":"Постер · KBS2 / TVmaze","rev":"76f9c8ec284d"},"572":{"link":"https://www.tvmaze.com/shows/71487/coroners-diary","label":"Постер · iQIYI / TVmaze","rev":"6b5245fd7869"},"574":{"link":"https://www.tvmaze.com/shows/89051/dream-to-you","label":"Постер · ENA / TVmaze","rev":"db0f410412d0"},"576":{"link":"https://www.tvmaze.com/shows/12744/high-end-crush","label":"Постер · Naver TV / TVmaze","rev":"893e92da4999"},"577":{"link":"https://www.tvmaze.com/shows/52859/you-are-my-spring","label":"Постер · tvN / TVmaze","rev":"6b2d136e3d92"},"586":{"link":"https://www.tvmaze.com/shows/72788/the-story-of-pearl-girl","label":"Постер · Youku / TVmaze","rev":"11b46ac86965"},"587":{"link":"https://www.tvmaze.com/shows/52524/forever-love","label":"Постер · Tencent QQ / TVmaze","rev":"a78d33543713"},"588":{"link":"https://www.tvmaze.com/shows/71198/guardians-of-the-dafeng","label":"Постер · Tencent QQ / TVmaze","rev":"bac2fc8c78c8"},"589":{"link":"https://www.tvmaze.com/shows/78490/what-comes-after-love","label":"Постер · Coupang Play / TVmaze","rev":"4fe060112eb6"},"591":{"link":"https://www.tvmaze.com/shows/14837/the-sound-of-your-heart","label":"Постер · Naver TV / TVmaze","rev":"a0cc9f54def2"},"592":{"link":"https://www.tvmaze.com/shows/33833/mother","label":"Постер · tvN / TVmaze","rev":"70855d3e2a29"},"596":{"link":"https://www.tvmaze.com/shows/48725/my-girl","label":"Постер · Youku / TVmaze","rev":"cbb858bdb267"},"598":{"link":"https://www.tvmaze.com/shows/32002/revolutionary-love","label":"Постер · tvN / TVmaze","rev":"38ef08cee1b9"},"602":{"link":"https://www.tvmaze.com/shows/43075/gank-your-heart","label":"Постер · Mango TV / TVmaze","rev":"bea077a224df"},"610":{"link":"https://www.tvmaze.com/shows/58580/school-2021","label":"Постер · KBS2 / TVmaze","rev":"26b9d1f12b66"},"616":{"link":"https://www.tvmaze.com/shows/37425/witchs-love","label":"Постер · MBN / TVmaze","rev":"8e9ef9ea7367"},"618":{"link":"https://www.tvmaze.com/shows/3179/warm-and-cozy","label":"Постер · MBC / TVmaze","rev":"437443cc0703"},"619":{"link":"https://www.tvmaze.com/shows/37210/legend-of-fu-yao","label":"Постер · Zhejiang TV / TVmaze","rev":"808254dc7165"},"620":{"link":"https://www.tvmaze.com/shows/42755/catch-the-ghost","label":"Постер · tvN / TVmaze","rev":"9d07d4b45fac"},"623":{"link":"https://www.tvmaze.com/shows/47667/more-than-friends","label":"Постер · jTBC / TVmaze","rev":"73278b8e16fc"},"631":{"link":"https://www.tvmaze.com/shows/23935/my-sassy-girl","label":"Постер · SBS / TVmaze","rev":"1733364e6ebf"},"634":{"link":"https://www.tvmaze.com/shows/31524/temperature-of-love","label":"Постер · SBS / TVmaze","rev":"9f84e162e242"},"637":{"link":"https://www.tvmaze.com/shows/3863/d-day","label":"Постер · jTBC / TVmaze","rev":"b90f79818e29"},"638":{"link":"https://www.tvmaze.com/shows/56089/the-veil","label":"Постер · MBC / TVmaze","rev":"12c4dba5c445"},"641":{"link":"https://www.tvmaze.com/shows/41811/flower-crew-joseon-marriage-agency","label":"Постер · jTBC / TVmaze","rev":"88f76bf5366e"},"642":{"link":"https://www.tvmaze.com/shows/64153/our-blooming-youth","label":"Постер · tvN / TVmaze","rev":"7fb035d0607d"},"643":{"link":"https://www.tvmaze.com/shows/81446/oh-my-ghost-clients","label":"Постер · MBC / TVmaze","rev":"35e1d9786906"},"647":{"link":"https://www.tvmaze.com/shows/60623/the-king-of-pigs","label":"Постер · TVING / TVmaze","rev":"d146ac3275ec"},"650":{"link":"https://www.tvmaze.com/shows/71836/will-love-in-spring","label":"Постер · Tencent QQ / TVmaze","rev":"45294a3225c2"},"651":{"link":"https://www.tvmaze.com/shows/54178/now-we-are-breaking-up","label":"Постер · SBS / TVmaze","rev":"374742534e7f"},"658":{"link":"https://www.tvmaze.com/shows/41809/my-absolute-boyfriend","label":"Постер · SBS / TVmaze","rev":"71d2abccafca"},"661":{"link":"https://www.tvmaze.com/shows/45606/tell-me-what-you-saw","label":"Постер · OCN / TVmaze","rev":"e151fdd0f902"},"684":{"link":"https://www.tvmaze.com/shows/54328/the-rational-life","label":"Постер · Hunan TV / TVmaze","rev":"dc92336349bc"},"687":{"link":"https://www.tvmaze.com/shows/32212/witchs-court","label":"Постер · KBS2 / TVmaze","rev":"117ac752b6fb"},"683":{"link":"https://www.tvmaze.com/shows/57881/melancholia","label":"Постер · tvN / TVmaze","rev":"6335f6c30b8e"},"688":{"link":"https://www.tvmaze.com/shows/75747/frankly-speaking","label":"Постер · jTBC / TVmaze","rev":"33c7568319be"},"690":{"link":"https://www.tvmaze.com/shows/73761/branding-in-seongsu","label":"Постер · U+ Mobile TV / TVmaze","rev":"72901cf26779"},"691":{"link":"https://www.tvmaze.com/shows/29560/criminal-minds","label":"Постер · tvN / TVmaze","rev":"7b3db3e583a4"},"696":{"link":"https://www.tvmaze.com/shows/3380/ho-gus-love","label":"Постер · tvN / TVmaze","rev":"acbda0899303"},"698":{"link":"https://www.tvmaze.com/shows/33364/jugglers","label":"Постер · KBS2 / TVmaze","rev":"a3cafa7da708"},"701":{"link":"https://www.tvmaze.com/shows/14832/mirror-of-the-witch","label":"Постер · jTBC / TVmaze","rev":"d1c1927508ef"},"703":{"link":"https://www.tvmaze.com/shows/14805/entertainer","label":"Постер · SBS / TVmaze","rev":"49b211ba4a89"},"706":{"link":"https://www.tvmaze.com/shows/12423/the-time-we-were-not-in-love","label":"Постер · SBS / TVmaze","rev":"ac4ee9e66d75"},"707":{"link":"https://www.tvmaze.com/shows/76656/veil-of-shadows","label":"Постер · Youku / TVmaze","rev":"bfbec8315ff6"},"1989":{"link":"https://www.tvmaze.com/shows/11930/shining-inheritance","label":"Постер · SBS / TVmaze · русская локализация официального постера","localized":true,"rev":"e563677aae04"},"1990":{"link":"https://www.tvmaze.com/shows/2834/youre-beautiful","label":"Постер · SBS / TVmaze · русская локализация официального постера","localized":true,"rev":"697b6bbe8cf8"},"1991":{"link":"https://www.tvmaze.com/shows/17318/sungkyunkwan-scandal","label":"Постер · KBS2 / TVmaze · русская локализация официального постера","localized":true,"rev":"d4ee7dbfb10b"},"1992":{"link":"https://www.tvmaze.com/shows/8325/my-girlfriend-is-a-gumiho","label":"Постер · SBS / TVmaze · русская локализация официального постера","localized":true,"rev":"195096da6ee8"},"1993":{"link":"https://www.tvmaze.com/seasons/11360/dream-high-season-1","label":"Постер · KBS2 / TVmaze · русская локализация официального постера","localized":true,"rev":"e4c6e27cd48e"},"714":{"link":"https://www.tvmaze.com/shows/41818/designated-survivor-60-days","label":"Постер · tvN / TVmaze"},"715":{"link":"https://www.tvmaze.com/shows/49876/my-love-enlighten-me","label":"Постер · Tencent QQ / TVmaze"},"716":{"link":"https://www.tvmaze.com/shows/84839/love-for-you","label":"Постер · Hunan TV / TVmaze"},"718":{"link":"https://www.tvmaze.com/shows/92181/notes-from-the-last-row","label":"Постер · Netflix / TVmaze"},"719":{"link":"https://www.tvmaze.com/shows/49746/private-lives","label":"Постер · jTBC / TVmaze"},"720":{"link":"https://www.tvmaze.com/shows/23627/the-miracle","label":"Постер · Naver TV / TVmaze"},"721":{"link":"https://www.tvmaze.com/shows/46037/legend-of-fei","label":"Постер · Hunan TV / TVmaze"},"722":{"link":"https://www.tvmaze.com/shows/19890/sweet-stranger-and-me","label":"Постер · KBS2 / TVmaze"},"724":{"link":"https://www.tvmaze.com/shows/92034/the-apartment-job","label":"Постер · jTBC / TVmaze"},"725":{"link":"https://www.tvmaze.com/shows/69341/not-others","label":"Постер · ENA / TVmaze"},"726":{"link":"https://www.tvmaze.com/shows/73184/knight-flower","label":"Постер · MBC / TVmaze"},"727":{"link":"https://www.tvmaze.com/shows/81648/queen-mantis","label":"Постер · SBS / TVmaze"},"732":{"link":"https://www.tvmaze.com/shows/80583/way-back-love","label":"Постер · tvN / TVmaze"},"735":{"link":"https://www.tvmaze.com/shows/73182/captivating-the-king","label":"Постер · tvN / TVmaze"},"738":{"link":"https://www.tvmaze.com/shows/83880/moon-river","label":"Постер · MBC / TVmaze"},"739":{"link":"https://www.tvmaze.com/shows/36920/moonshine-and-valentine","label":"Постер · Tencent QQ / TVmaze"},"743":{"link":"https://www.tvmaze.com/shows/72960/like-flowers-in-sand","label":"Постер · ENA / TVmaze"},"745":{"link":"https://www.tvmaze.com/shows/32271/suits","label":"Постер · KBS2 / TVmaze"},"746":{"link":"https://www.tvmaze.com/shows/89480/positively-yours","label":"Постер · Channel A / TVmaze"},"748":{"link":"https://www.tvmaze.com/shows/46481/love-better-than-immortality","label":"Постер · Youku / TVmaze"},"754":{"link":"https://www.tvmaze.com/shows/29550/hospital-ship","label":"Постер · MBC / TVmaze"},"755":{"link":"https://www.tvmaze.com/shows/75646/the-midnight-romance-in-hagwon","label":"Постер · tvN / TVmaze"},"756":{"link":"https://www.tvmaze.com/shows/47911/kairos","label":"Постер · MBC / TVmaze"},"758":{"link":"https://www.tvmaze.com/shows/74505/the-spirealm","label":"Постер · iQIYI / TVmaze"},"759":{"link":"https://www.tvmaze.com/shows/53348/go-go-squid-2-dtappledogs-time","label":"Постер · iQIYI / TVmaze"},"762":{"link":"https://www.tvmaze.com/shows/38984/i-picked-up-a-star-on-the-road","label":"Постер · wavve / TVmaze"},"765":{"link":"https://www.tvmaze.com/shows/6201/six-flying-dragons","label":"Постер · SBS / TVmaze"},"766":{"link":"https://www.tvmaze.com/shows/63285/good-job","label":"Постер · ENA / TVmaze"},"767":{"link":"https://www.tvmaze.com/shows/33842/a-poem-a-day","label":"Постер · tvN / TVmaze"},"768":{"link":"https://www.tvmaze.com/shows/51150/love-in-time","label":"Постер · Youku / TVmaze"},"769":{"link":"https://www.tvmaze.com/shows/51596/the-blooms-at-ruyi-pavilion","label":"Постер · iQIYI / TVmaze"},"774":{"link":"https://www.tvmaze.com/shows/38295/the-third-charm","label":"Постер · jTBC / TVmaze"},"778":{"link":"https://www.tvmaze.com/shows/64082/love-is-for-suckers","label":"Постер · ENA / TVmaze"},"780":{"link":"https://www.tvmaze.com/shows/49255/alice","label":"Постер · SBS / TVmaze"},"784":{"link":"https://www.tvmaze.com/shows/36717/life","label":"Постер · jTBC / TVmaze"},"786":{"link":"https://www.tvmaze.com/shows/92867/a-bona-fide-killer","label":"Постер · MBC / TVmaze"},"790":{"link":"https://www.tvmaze.com/shows/26151/the-package","label":"Постер · jTBC / TVmaze"},"791":{"link":"https://www.tvmaze.com/shows/86741/ms-incognito","label":"Постер · ENA / TVmaze"},"798":{"link":"https://www.tvmaze.com/shows/37611/sweet-dreams","label":"Постер · Hunan TV / TVmaze"},"799":{"link":"https://www.tvmaze.com/shows/81194/motel-california","label":"Постер · MBC / TVmaze"},"804":{"link":"https://www.tvmaze.com/shows/31272/somehow-18","label":"Постер · jTBC / TVmaze"},"814":{"link":"https://www.tvmaze.com/shows/77880/ashes-to-crown","label":"Постер · Youku / TVmaze"},"815":{"link":"https://www.tvmaze.com/shows/31965/avengers-social-club","label":"Постер · tvN / TVmaze"},"816":{"link":"https://www.tvmaze.com/shows/68117/delightfully-deceitful","label":"Постер · tvN / TVmaze"},"817":{"link":"https://www.tvmaze.com/shows/43311/unrequited-love","label":"Постер · Tencent QQ / TVmaze"},"818":{"link":"https://www.tvmaze.com/shows/33284/two-cops","label":"Постер · MBC / TVmaze"},"822":{"link":"https://www.tvmaze.com/shows/24241/my-runway","label":"Постер · Netflix / TVmaze"},"825":{"link":"https://www.tvmaze.com/shows/48635/well-dominated-love","label":"Постер · Mango TV / TVmaze"},"826":{"link":"https://www.tvmaze.com/shows/46034/handsome-siblings","label":"Постер · CCTV-8 / TVmaze"},"830":{"link":"https://www.tvmaze.com/shows/90111/still-shining","label":"Постер · jTBC / TVmaze"},"831":{"link":"https://www.tvmaze.com/shows/83435/heavenly-ever-after","label":"Постер · jTBC / TVmaze"},"835":{"link":"https://www.tvmaze.com/shows/47123/oh-my-baby","label":"Постер · tvN / TVmaze"},"839":{"link":"https://www.tvmaze.com/shows/46659/when-my-love-blooms","label":"Постер · tvN / TVmaze"},"841":{"link":"https://www.tvmaze.com/shows/75814/si-jin","label":"Постер · Tencent QQ / TVmaze"},"847":{"link":"https://www.tvmaze.com/shows/29554/reunited-worlds","label":"Постер · SBS / TVmaze"},"849":{"link":"https://www.tvmaze.com/shows/64454/chicken-nugget","label":"Постер · Netflix / TVmaze"},"856":{"link":"https://www.tvmaze.com/shows/51466/river-where-the-moon-rises","label":"Постер · KBS2 / TVmaze"},"857":{"link":"https://www.tvmaze.com/shows/86534/a-hundred-memories","label":"Постер · jTBC / TVmaze"},"861":{"link":"https://www.tvmaze.com/shows/75964/a-splendid-match","label":"Постер · Mango TV / TVmaze"},"862":{"link":"https://www.tvmaze.com/shows/72396/love-song-for-illusion","label":"Постер · KBS2 / TVmaze"},"865":{"link":"https://www.tvmaze.com/shows/88355/the-judge-returns","label":"Постер · MBC / TVmaze"},"866":{"link":"https://www.tvmaze.com/shows/48984/mr-honesty","label":"Постер · Tencent QQ / TVmaze"},"869":{"link":"https://www.tvmaze.com/shows/77919/unveil-jadewind","label":"Постер · CCTV-8 / TVmaze"},"870":{"link":"https://www.tvmaze.com/shows/64736/the-bequeathed","label":"Постер · Netflix / TVmaze"},"871":{"link":"https://www.tvmaze.com/shows/22631/solomons-perjury","label":"Постер · jTBC / TVmaze"},"872":{"link":"https://www.tvmaze.com/shows/58363/my-fated-boy","label":"Постер · Youku / TVmaze"},"873":{"link":"https://www.tvmaze.com/shows/49282/in-a-class-of-her-own","label":"Постер · iQIYI / TVmaze"},"874":{"link":"https://www.tvmaze.com/shows/54134/dark-hole","label":"Постер · OCN / TVmaze"},"876":{"link":"https://www.tvmaze.com/shows/66186/delivery-man","label":"Постер · ENA / TVmaze"},"877":{"link":"https://www.tvmaze.com/shows/56816/you-raise-me-up","label":"Постер · wavve / TVmaze"},"878":{"link":"https://www.tvmaze.com/shows/39335/children-of-nobody","label":"Постер · MBC / TVmaze"},"880":{"link":"https://www.tvmaze.com/shows/92789/mousetrap","label":"Постер · Netflix / TVmaze"},"885":{"link":"https://www.tvmaze.com/shows/48527/my-dear-lady","label":"Постер · Sohu TV / TVmaze"},"886":{"link":"https://www.tvmaze.com/shows/46645/born-again","label":"Постер · KBS2 / TVmaze"},"893":{"link":"https://www.tvmaze.com/shows/3867/my-love-eun-dong","label":"Постер · jTBC / TVmaze"},"894":{"link":"https://www.tvmaze.com/shows/45541/the-game-towards-zero","label":"Постер · MBC / TVmaze"},"895":{"link":"https://www.tvmaze.com/shows/29535/my-golden-life","label":"Постер · KBS2 / TVmaze"},"901":{"link":"https://www.tvmaze.com/shows/52796/luca-the-beginning","label":"Постер · tvN / TVmaze"},"902":{"link":"https://www.tvmaze.com/shows/83924/second-shot-at-love","label":"Постер · tvN / TVmaze"},"904":{"link":"https://www.tvmaze.com/shows/78395/bad-memory-eraser","label":"Постер · MBN / TVmaze"},"905":{"link":"https://www.tvmaze.com/shows/49107/birthcare-center","label":"Постер · tvN / TVmaze"},"910":{"link":"https://www.tvmaze.com/shows/66948/the-forbidden-flower","label":"Постер · Tencent QQ / TVmaze"},"915":{"link":"https://www.tvmaze.com/shows/37457/lovely-horribly","label":"Постер · KBS2 / TVmaze"},"919":{"link":"https://www.tvmaze.com/shows/87086/last-summer","label":"Постер · KBS2 / TVmaze"},"920":{"link":"https://www.tvmaze.com/shows/58673/let-me-be-your-knight","label":"Постер · SBS / TVmaze"},"931":{"link":"https://www.tvmaze.com/shows/91016/the-scandal","label":"Постер · Netflix / TVmaze"},"937":{"link":"https://www.tvmaze.com/shows/86295/my-youth","label":"Постер · jTBC / TVmaze"},"940":{"link":"https://www.tvmaze.com/shows/84039/spring-of-youth","label":"Постер · SBS / TVmaze"},"942":{"link":"https://www.tvmaze.com/shows/62421/shining-for-one-thing","label":"Постер · iQIYI / TVmaze"},"945":{"link":"https://www.tvmaze.com/shows/45652/please-love-me","label":"Постер · Mango TV / TVmaze"},"946":{"link":"https://www.tvmaze.com/shows/33967/misty","label":"Постер · jTBC / TVmaze"},"950":{"link":"https://www.tvmaze.com/shows/80363/face-me","label":"Постер · KBS2 / TVmaze"},"954":{"link":"https://www.tvmaze.com/shows/79833/doubt","label":"Постер · MBC / TVmaze"},"963":{"link":"https://www.tvmaze.com/shows/40393/possessed","label":"Постер · OCN / TVmaze"},"967":{"link":"https://www.tvmaze.com/shows/66493/song-of-the-bandits","label":"Постер · Netflix / TVmaze"},"969":{"link":"https://www.tvmaze.com/shows/38085/the-ghost-detective","label":"Постер · KBS2 / TVmaze"},"971":{"link":"https://www.tvmaze.com/shows/52974/the-rebel-princess","label":"Постер · Youku / TVmaze"},"973":{"link":"https://www.tvmaze.com/shows/45207/the-love-by-hypnotic","label":"Постер · Tencent QQ / TVmaze"},"974":{"link":"https://www.tvmaze.com/shows/69077/miraculous-brothers","label":"Постер · jTBC / TVmaze"},"975":{"link":"https://www.tvmaze.com/shows/60388/the-autumn-ballad","label":"Постер · Tencent QQ / TVmaze"},"977":{"link":"https://www.tvmaze.com/shows/81645/the-art-of-negotiation","label":"Постер · jTBC / TVmaze"},"979":{"link":"https://www.tvmaze.com/shows/78039/the-auditors","label":"Постер · tvN / TVmaze"},"980":{"link":"https://www.tvmaze.com/shows/80664/check-in-hanyang","label":"Постер · Channel A / TVmaze"},"981":{"link":"https://www.tvmaze.com/shows/66447/queenmaker","label":"Постер · Netflix / TVmaze"},"985":{"link":"https://www.tvmaze.com/shows/44783/queen-love-and-war","label":"Постер · TV Chosun / TVmaze"},"994":{"link":"https://www.tvmaze.com/shows/35240/the-flames-daughter","label":"Постер · Youku / TVmaze"},"999":{"link":"https://www.tvmaze.com/shows/33830/my-first-love","label":"Постер · OCN / TVmaze"},"1000":{"link":"https://www.tvmaze.com/shows/43772/the-lies-within","label":"Постер · OCN / TVmaze"},"1001":{"link":"https://www.tvmaze.com/shows/80685/namib","label":"Постер · ENA / TVmaze"},"1005":{"link":"https://www.tvmaze.com/shows/9327/imaginary-cat","label":"Постер · MBC Every1 / TVmaze"},"1007":{"link":"https://www.tvmaze.com/shows/42417/level-up","label":"Постер · DramaX / TVmaze"},"1015":{"link":"https://www.tvmaze.com/shows/7045/bubblegum","label":"Постер · tvN / TVmaze"},"1016":{"link":"https://www.tvmaze.com/shows/50672/sparkle-love","label":"Постер · Mango TV / TVmaze"},"1017":{"link":"https://www.tvmaze.com/shows/85594/overdo","label":"Постер · Jiangsu TV / TVmaze"},"1018":{"link":"https://www.tvmaze.com/shows/41005/confession","label":"Постер · tvN / TVmaze"},"1019":{"link":"https://www.tvmaze.com/shows/28875/i-order-you","label":"Постер · SBS Plus / TVmaze"},"1022":{"link":"https://www.tvmaze.com/shows/40398/my-fellow-citizens","label":"Постер · KBS2 / TVmaze"},"1026":{"link":"https://www.tvmaze.com/shows/33275/money-flower","label":"Постер · MBC / TVmaze"},"1027":{"link":"https://www.tvmaze.com/shows/40650/when-the-devil-calls-your-name","label":"Постер · tvN / TVmaze"},"1029":{"link":"https://www.tvmaze.com/shows/29551/20th-century-boy-and-girl","label":"Постер · MBC / TVmaze"},"1031":{"link":"https://www.tvmaze.com/shows/49814/cheat-on-me-if-you-can","label":"Постер · KBS2 / TVmaze"},"1035":{"link":"https://www.tvmaze.com/shows/66077/flight-to-you","label":"Постер · CCTV-8 / TVmaze"},"1036":{"link":"https://www.tvmaze.com/shows/80524/blood-river","label":"Постер · Youku / TVmaze"},"1039":{"link":"https://www.tvmaze.com/shows/62503/destined-to-meet-you","label":"Постер · Youku / TVmaze"},"1041":{"link":"https://www.tvmaze.com/shows/20305/my-wifes-having-an-affair-this-week","label":"Постер · jTBC / TVmaze"},"1045":{"link":"https://www.tvmaze.com/shows/46986/your-highness-the-class-monitor","label":"Постер · Tencent QQ / TVmaze"},"1047":{"link":"https://www.tvmaze.com/shows/40392/beautiful-world","label":"Постер · jTBC / TVmaze"},"1052":{"link":"https://www.tvmaze.com/shows/48834/fake-princess","label":"Постер · Mango TV / TVmaze"},"1053":{"link":"https://www.tvmaze.com/shows/85748/my-girlfriend-is-the-man","label":"Постер · KBS2 / TVmaze"},"1054":{"link":"https://www.tvmaze.com/shows/45029/good-casting","label":"Постер · SBS / TVmaze"},"1064":{"link":"https://www.tvmaze.com/shows/53488/how-to-be-thirty","label":"Постер · Kakao TV / TVmaze"},"1066":{"link":"https://www.tvmaze.com/shows/71973/angels-fall-sometimes","label":"Постер · Tencent QQ / TVmaze"},"1067":{"link":"https://www.tvmaze.com/shows/44041/leverage","label":"Постер · TV Chosun / TVmaze"},"1068":{"link":"https://www.tvmaze.com/shows/50477/the-spies-who-loved-me","label":"Постер · MBC / TVmaze"},"1069":{"link":"https://www.tvmaze.com/shows/46306/sweet-tai-chi","label":"Постер · Youku / TVmaze"},"1070":{"link":"https://www.tvmaze.com/shows/37458/mama-fairy-and-the-woodcutter","label":"Постер · tvN / TVmaze"},"1071":{"link":"https://www.tvmaze.com/shows/9437/good-bye-mr-black","label":"Постер · MBC / TVmaze"},"1072":{"link":"https://www.tvmaze.com/shows/19594/ice-fantasy","label":"Постер · Hunan TV / TVmaze"},"1076":{"link":"https://www.tvmaze.com/shows/93548/the-ordinary-jackpot","label":"Постер · TVING / TVmaze"},"1079":{"link":"https://www.tvmaze.com/shows/40388/i-will-never-let-you-go","label":"Постер · Zhejiang TV / TVmaze"},"1084":{"link":"https://www.tvmaze.com/shows/31446/girls-generation-1979","label":"Постер · KBS2 / TVmaze"},"1089":{"link":"https://www.tvmaze.com/shows/85845/love-take-two","label":"Постер · tvN / TVmaze"},"1091":{"link":"https://www.tvmaze.com/shows/63839/alice-the-final-weapon","label":"Постер · Watcha / TVmaze"},"1093":{"link":"https://www.tvmaze.com/shows/44640/never-twice","label":"Постер · MBC / TVmaze"},"1096":{"link":"https://www.tvmaze.com/shows/37186/to-jenny","label":"Постер · KBS2 / TVmaze"},"1098":{"link":"https://www.tvmaze.com/shows/40202/flipped","label":"Постер · Tencent QQ / TVmaze"},"1101":{"link":"https://www.tvmaze.com/shows/53132/always-have-always-will","label":"Постер · Youku / TVmaze"},"1102":{"link":"https://www.tvmaze.com/shows/3434/missing-noir-m","label":"Постер · OCN / TVmaze"},"1108":{"link":"https://www.tvmaze.com/shows/48180/ancient-detective","label":"Постер · Youku / TVmaze"},"1109":{"link":"https://www.tvmaze.com/shows/73971/19th-floor","label":"Постер · Mango TV / TVmaze"},"1110":{"link":"https://www.tvmaze.com/shows/26834/medical-examiner-dr-qin","label":"Постер · Sohu TV / TVmaze"},"1112":{"link":"https://www.tvmaze.com/shows/86605/royal-betrothal","label":"Постер · Mango TV / TVmaze"},"1113":{"link":"https://www.tvmaze.com/shows/35667/my-unfortunate-boyfriend","label":"Постер · MBC Dramanet / TVmaze"},"1116":{"link":"https://www.tvmaze.com/shows/44924/diary-of-a-prosecutor","label":"Постер · jTBC / TVmaze"},"1128":{"link":"https://www.tvmaze.com/shows/79771/iron-family","label":"Постер · KBS2 / TVmaze"},"1130":{"link":"https://www.tvmaze.com/shows/33969/grand-prince","label":"Постер · TV Chosun / TVmaze"},"1131":{"link":"https://www.tvmaze.com/shows/32826/last-minute-romance","label":"Постер · Naver TV / TVmaze"},"1140":{"link":"https://www.tvmaze.com/shows/60838/assistant-of-superstar","label":"Постер · Youku / TVmaze"},"1142":{"link":"https://www.tvmaze.com/shows/61821/welcome-to-wedding-hell","label":"Постер · Kakao TV / TVmaze"},"1145":{"link":"https://www.tvmaze.com/shows/42627/the-lost-tomb-2","label":"Постер · Tencent QQ / TVmaze"},"1146":{"link":"https://www.tvmaze.com/shows/62087/insider","label":"Постер · jTBC / TVmaze"},"1148":{"link":"https://www.tvmaze.com/shows/14921/go-princess-go","label":"Постер · LeTV / TVmaze"},"1150":{"link":"https://www.tvmaze.com/shows/56610/make-a-wish","label":"Постер · iQIYI / TVmaze"},"1152":{"link":"https://www.tvmaze.com/shows/48874/parallel-love","label":"Постер · Tencent QQ / TVmaze"},"1156":{"link":"https://www.tvmaze.com/shows/45113/black-dog","label":"Постер · tvN / TVmaze"},"1158":{"link":"https://www.tvmaze.com/shows/69780/love-is-panacea","label":"Постер · Youku / TVmaze"},"1159":{"link":"https://www.tvmaze.com/shows/54304/bossam-steal-the-fate","label":"Постер · MBN / TVmaze"},"1162":{"link":"https://www.tvmaze.com/shows/51174/the-moon-brightens-for-you","label":"Постер · iQIYI / TVmaze"},"1163":{"link":"https://www.tvmaze.com/shows/38583/mr-swimmer","label":"Постер · Mango TV / TVmaze"},"1165":{"link":"https://www.tvmaze.com/shows/83190/marry-me-again","label":"Постер · Tencent QQ / TVmaze"},"1166":{"link":"https://www.tvmaze.com/shows/45492/touch","label":"Постер · Channel A / TVmaze"},"1169":{"link":"https://www.tvmaze.com/shows/54751/replay-the-moment-when-it-starts-again","label":"Постер · Daum TvPot / TVmaze"},"1175":{"link":"https://www.tvmaze.com/shows/44055/walk-into-your-memory","label":"Постер: TVmaze · Tencent QQ"},"1176":{"link":"https://www.tvmaze.com/shows/74487/missing-crown-prince","label":"Постер: TVmaze · MBN"},"1178":{"link":"https://www.tvmaze.com/shows/56311/the-flaming-heart","label":"Постер: TVmaze · Youku"},"1179":{"link":"https://www.tvmaze.com/shows/13511/ms-temper-nam-jung-gi","label":"Постер: TVmaze · jTBC"},"1180":{"link":"https://www.tvmaze.com/shows/39122/feel-good-to-die","label":"Постер: TVmaze · KBS2"},"1181":{"link":"https://www.tvmaze.com/shows/3868/a-divorce-lawyer-in-love","label":"Постер: TVmaze · SBS"},"1183":{"link":"https://www.tvmaze.com/shows/47530/legend-of-awakening","label":"Постер: TVmaze · iQIYI"},"1184":{"link":"https://www.tvmaze.com/shows/56112/court-lady","label":"Постер: TVmaze · iQIYI"},"1185":{"link":"https://www.tvmaze.com/shows/42434/the-great-show","label":"Постер: TVmaze · tvN"},"1186":{"link":"https://www.tvmaze.com/shows/69367/exploration-method-of-love","label":"Постер: TVmaze · Mango TV"},"1187":{"link":"https://www.tvmaze.com/shows/56957/the-queen-of-attack","label":"Постер: TVmaze · Mango TV"},"1188":{"link":"https://www.tvmaze.com/shows/13727/jackpot","label":"Постер: TVmaze · SBS"},"1189":{"link":"https://www.tvmaze.com/shows/20261/the-mystic-nine","label":"Постер: TVmaze · iQIYI"},"1190":{"link":"https://www.tvmaze.com/shows/85942/my-lovely-journey","label":"Постер: TVmaze · Channel A"},"1191":{"link":"https://www.tvmaze.com/shows/57748/reflection-of-you","label":"Постер: TVmaze · jTBC"},"1193":{"link":"https://www.tvmaze.com/shows/48419/and-the-winner-is-love","label":"Постер: TVmaze · iQIYI"},"1195":{"link":"https://www.tvmaze.com/shows/43437/pegasus-market","label":"Постер · tvN / TVmaze"},"1196":{"link":"https://www.tvmaze.com/shows/47611/the-changan-youth","label":"Постер · Mango TV / Tencent WeTV / TVmaze"},"1199":{"link":"https://www.tvmaze.com/shows/52421/you-complete-me","label":"Постер · Tencent WeTV / TVmaze"},"1202":{"link":"https://www.tvmaze.com/shows/61386/green-mothers-club","label":"Постер · JTBC / Netflix / TVmaze"},"1205":{"link":"https://www.tvmaze.com/shows/41034/time-teaches-me-to-love","label":"Постер · iQIYI / TVmaze"},"1206":{"link":"https://www.tvmaze.com/shows/53902/dr-brain","label":"Постер · Apple TV / TVmaze"},"1208":{"link":"https://www.tvmaze.com/shows/90180/the-practical-guide-to-love","label":"Постер · JTBC / SLL / TVmaze"},"1209":{"link":"https://www.tvmaze.com/shows/36186/sketch","label":"Постер · JTBC / TVmaze"},"1211":{"link":"https://www.tvmaze.com/shows/56858/couple-of-mirrors","label":"Постер · Bilibili / TVmaze"},"1212":{"link":"https://www.tvmaze.com/shows/28736/woman-of-dignity","label":"Постер · JTBC / Netflix / TVmaze"},"1216":{"link":"https://www.tvmaze.com/shows/72654/our-interpreter","label":"Постер · Hunan TV / Mango TV / iQIYI / TVmaze"},"1217":{"link":"https://www.tvmaze.com/shows/54814/qian-qing-ren-bu-zhi","label":"Постер · Anhui TV / Tencent WeTV / TVmaze"},"1218":{"link":"https://www.tvmaze.com/shows/58352/sweet-sweet","label":"Постер · Tencent / Rakuten Viki / TVmaze"},"1219":{"link":"https://www.tvmaze.com/shows/69845/butterflied-lover","label":"Постер · Mango TV / Rakuten Viki / TVmaze"}};
 // Verified local correction: do not fall back to the stale private copy until it is replaced.
 const correctedLocalPosters={7:{url:'https://static.tvmaze.com/uploads/images/original_untouched/431/1078810.jpg',link:'https://www.tvmaze.com/shows/64293/first-love',label:'Постер · Netflix / TVmaze',privatePending:true}};
+const sharedPosterCredits={"2462":{"cover":"c8728214e15bebf866f2a857b554fec96dc86e665564a93df71918efdd0120b0.webp","link":"https://www.tvmaze.com/shows/67622/gold-leaf","label":"Постер · TVmaze"},"2465":{"cover":"97829e312c4e7eb2fe57e00b5a8d6c79f75ea88619a3ae06a2803b9e1c99f1ec.webp","link":"https://www.tvmaze.com/shows/60102/the-making-of-an-ordinary-woman","label":"Постер · TVmaze"},"2466":{"cover":"85cc52776e96f4e46cc82284ae1dd18cab8a553b0436b05f19d18cb3bf465062.webp","link":"https://www.tvmaze.com/shows/36359/a-boy-named-flora-a","label":"Постер · TVmaze"},"2467":{"cover":"9ee957f980e86c0eef2c01cc353abc99e830fe162d2e9ebc379a6633eda8223a.webp","link":"https://www.tvmaze.com/shows/62115/the-fearless","label":"Постер · TVmaze"},"2471":{"cover":"773f2003dba3f873bc771c4509e4d03f6360ebfe186d3ea5d0e30efc6b4f236f.webp","link":"https://www.tvmaze.com/shows/81716/a-taiwanese-tale-of-two-cities","label":"Постер · TVmaze"},"2464":{"cover":"42c256c014cf08fc651622b5cc7e312e22f12f9771fa5c8488326d10ebaeca37.webp","link":"https://www.tvmaze.com/shows/58425/rainless-love-in-a-godless-land","label":"Постер · TVmaze"},"2469":{"cover":"7db762244ddcbd7ee232a6ad9edb97bd1d6e66278fcaf6ab8d40a22dc81f461f.webp","link":"https://www.tvmaze.com/shows/74430/the-accidental-influencer","label":"Постер · TVmaze"},"2470":{"cover":"44434f6a8d3d3c21b124d232f513bc07f41a861e2618f8834bc0c8c979bd5557.webp","link":"https://www.tvmaze.com/shows/52799/futmallscom","label":"Постер · TVmaze"},"2477":{"cover":"98e2f510e80b7b28ed4f0d3a669837f1e85d69f8b315f5cdc702c6a56ba3e8bb.webp","link":"https://www.tvmaze.com/shows/8018/ti-amo-chocolate","label":"Постер · TVmaze"},"2479":{"cover":"4961d72a60bfe17703830b1614c4bd3866be5b062d518144d3e2454e36300a1f.webp","link":"https://www.tvmaze.com/shows/11216/fall-in-love-with-me","label":"Постер · TVmaze"},"2489":{"cover":"6ef79a911bec5560f195f60e9d29d764020006b267ae7a164f19253f1a79b42d.webp","link":"https://www.tvmaze.com/shows/96618/here-we-belong","label":"Постер · TVmaze"},"2492":{"cover":"d5ab92c9906a2d523b74b98681bf6964ef0713ec2eb7db551c9bd21058c6743b.webp","link":"https://www.tvmaze.com/shows/90445/reboot","label":"Постер · TVmaze"},"2494":{"cover":"3aae7250fc81525df130f250128b373870a7047bbfdec8735976ef781e1ff18e.webp","link":"https://www.tvmaze.com/shows/94134/extraordinary-attorney-minami","label":"Постер · TVmaze"},"2496":{"cover":"b5ba996b1ed7a4b88ef5f490ebb30e32389ee8d62a99d25666443ffde8d060c3.webp","link":"https://www.tvmaze.com/shows/73035/gekokujo-kyuji","label":"Постер · TVmaze"},"2497":{"cover":"ea755c31ce575c41e692da38e66538f684a03ca6a26c943a23393f2fc3896a71.webp","link":"https://www.tvmaze.com/shows/61516/tokyo-mer-hashiru-kinkyuukyuumeishitsu","label":"Постер · TVmaze"},"2498":{"cover":"1566afe39cde38fdb80f85d0c1d9f2533db0e80458a67c38d56cfb0ae34fd50f.webp","link":"https://www.tvmaze.com/shows/2849/the-emperors-cook","label":"Постер · TVmaze"},"2499":{"cover":"05febce082e946bf72afa2018ea7f52cca34dd14a5f5ea0febcbb7ca06b5fcc7.webp","link":"https://www.tvmaze.com/shows/61551/papadol","label":"Постер · TVmaze"},"2501":{"cover":"3de378ad9f0936f2961a7c8e854066091600afa923b9ffff58b38e766c9205c7.webp","link":"https://www.tvmaze.com/shows/61227/ore-no-ie-no-hanashi","label":"Постер · TVmaze"},"2503":{"cover":"c8bc9041d7931abcbece952b8d046e7af25f4565cef9081ef30bc8cc54d5c0c1.webp","link":"https://www.tvmaze.com/shows/71243/my-second-aoharu","label":"Постер · TVmaze"},"2504":{"cover":"512653327cf1e1c78328cdd705e607951b4f03671f7eaf4d1a57fcf863f51c6d.webp","link":"https://www.tvmaze.com/shows/6895/ryusei-no-kizuna","label":"Постер · TVmaze"},"2505":{"cover":"f5ec883575dd85327242a802687b9de277e331bbd4bbe8be793a08ff35a7fc58.webp","link":"https://www.tvmaze.com/shows/57503/promise-cinderella","label":"Постер · TVmaze"},"2506":{"cover":"4c17e0bee9fa9f5f981eb5d14898e3548e5a02f35e8010ff26cb00a37138229d.webp","link":"https://www.tvmaze.com/shows/74237/eye-love-you","label":"Постер · TVmaze"},"2507":{"cover":"a8d9a72bba4d8eca359653dcb471e6ec3a26d8fc2254c4e47d8e50362c2feed5.webp","link":"https://www.tvmaze.com/shows/38009/stepmother-and-daughters-blues","label":"Постер · TVmaze"}};
+const sharedPosterCredit=d=>sharedPosterCredits[d.id]?.cover===d.cover?sharedPosterCredits[d.id]:null;
 const officialLinks=d=>[
  d.viki&&['Viki','https://www.viki.com/tv/'+d.viki],
  d.kp&&['Кинопоиск','https://www.kinopoisk.ru/series/'+d.kp+'/'],
@@ -10548,7 +10557,8 @@ const officialLinks=d=>[
  d.sourceUrl&&['Источник дорамы',d.sourceUrl],
  privatePosterCredits[d.id]&&[privatePosterCredits[d.id].label,privatePosterCredits[d.id].link],
  correctedLocalPosters[d.id]&&[correctedLocalPosters[d.id].label,correctedLocalPosters[d.id].link],
- privatePosterCredits[d.id]&&['Данные TVmaze · CC BY-SA','https://www.tvmaze.com/api'],
+ sharedPosterCredit(d)&&[sharedPosterCredit(d).label,sharedPosterCredit(d).link],
+ (privatePosterCredits[d.id]||sharedPosterCredit(d))&&['Данные TVmaze · CC BY-SA','https://www.tvmaze.com/api'],
  !privatePosterCredits[d.id]&&d.posterSource&&['Постер · '+(d.posterCredit||'издатель'),d.posterSource]
 ].filter(Boolean).map(([label,url])=>`<a class="link" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${label} ↗</a>`).join('');
 // Free Wikimedia Commons portraits; exact canonical actor matches from Wikipedia pageimages (pilicense=free).
@@ -10990,7 +11000,7 @@ function reviews(d,kind='comment',actorName=null){
  if(subject){topic.onchange=()=>{composePost();load()};order.onchange=()=>load()}
  function composePost(action='',row,skipSave=false){
   if(!write)return;
-  if(!account){write.innerHTML='<div class="discussionLogin">'+discussionIcons.shield()+'<div><b>Войди, чтобы написать комментарий</b><p>Читать комментарии можно без аккаунта.</p></div><button type="button" class="discussionSend" data-member="open">Войти</button></div>';return}
+  if(!account){const connected=typeof cloudGateLabel==='function'&&cloudGateLabel()!=='Войти';write.innerHTML='<div class="discussionLogin">'+discussionIcons.shield()+'<div><b>'+(connected?'Подключи общий профиль, чтобы написать комментарий':'Войди, чтобы написать комментарий')+'</b><p>Читать комментарии можно без аккаунта.</p></div><button type="button" class="discussionSend" data-member="cloud-gate">'+(connected?'Подключить профиль':'Войти')+'</button></div>';return}
   if(!skipSave)saveDraft();
   mode=action;target=row;
   topic.hidden=!!actorKey;
@@ -11367,7 +11377,9 @@ function installPullRefresh(){
  const root=document.scrollingElement||document.documentElement;
  const topOf=scope=>(scope===root?Math.max(0,window.scrollY||0):scope.scrollTop)<=1;
  const pickScope=target=>{
-  if(!target||target.closest('input,textarea,select,[contenteditable=true],video,iframe,.wikiSelectMenu,.vikiLog,.rail,.shelfRail,.hero'))return null;
+  // Home's hero has a direction-sensitive horizontal carousel. Let the pull
+  // gesture's own direction check reject its horizontal swipes, not all hero touches.
+  if(!target||target.closest('input,textarea,select,[contenteditable=true],video,iframe,.wikiSelectMenu,.vikiLog,.rail,.shelfRail'))return null;
   const scope=modal.open?(modal.contains(target)?modal:null):root;
   if(!scope||!topOf(scope))return null;
   for(let n=target;n&&n!==scope&&n!==document.body;n=n.parentElement){const css=getComputedStyle(n);if(/auto|scroll/.test(css.overflowY)&&n.scrollHeight>n.clientHeight+2)return null}
@@ -11382,7 +11394,7 @@ function installPullRefresh(){
  const finish=async scope=>{
   busy=true;drag=null;paint(scope,'Обновляем…','loading',pullRefreshThreshold);
   let ok=false;
-  try{ok=await loadCatalog(true)===true;if(ok){refreshSharedImages();retryPosters()}}catch{}
+  try{if(typeof refreshProfile==='function')await refreshProfile().catch(()=>{});ok=await loadCatalog(true)===true;if(ok){refreshSharedImages();retryPosters()}}catch{}
   paint(scope,ok?'Обновлено':'Не удалось обновить','result',pullRefreshThreshold);
   busy=false;hideTimer=setTimeout(clear,750);
  };
@@ -12848,12 +12860,12 @@ function voteView(d){
  const summary=modal.querySelector('.bannerRating'),publicRating=ratingIndex().get(d.id);
  if(summary){summary.hidden=!publicRating;summary.textContent=publicRating?'★ '+ratingText(publicRating)+' · '+publicRating.count+' оценок':''}
  const vote=ratings.find(x=>x.title===d.id);
- $('#stars').innerHTML=[1,2,3,4,5].map(n=>`<button aria-label="${n} из 5" data-stars="${n}" class="${vote?.mine>=n?'gold':''}" ${account?'':'disabled'}>★</button>`).join('')+'<small>'+(vote?vote.average+' из 5 · оценок '+vote.n:'Оцени первым')+'</small>'+(account?'':'<button type="button" class="link" data-member="open">Войти, чтобы оценить</button>');
+ $('#stars').innerHTML=[1,2,3,4,5].map(n=>`<button aria-label="${n} из 5" data-stars="${n}" class="${vote?.mine>=n?'gold':''}" ${account?'':'disabled'}>★</button>`).join('')+'<small>'+(vote?vote.average+' из 5 · оценок '+vote.n:'Оцени первым')+'</small>'+(account?'':'<button type="button" class="link" data-member="cloud-gate">'+(typeof cloudGateLabel==='function'&&cloudGateLabel()!=='Войти'?'Подключить общий профиль':'Войти, чтобы оценить')+'</button>');
  $('#stars').onclick=async e=>{
   const stars=+e.target.dataset.stars;if(!stars)return;
-  if(!account){message('Войди, чтобы поставить оценку.');document.querySelector('[data-member="open"]')?.click();return}
-  try{
-   const r=await rpc('rate',{stars,id:d.id});ratings=ratings.filter(x=>x.title!==d.id).concat({...r,mine:stars});
+  if(!account){if(typeof openCloudGate==='function')openCloudGate();else message('Подключи профиль, чтобы поставить оценку.');return}
+  const acc=account;try{
+   const r=await rpc('rate',{stars,id:d.id});if(account!==acc)return;ratings=ratings.filter(x=>x.title!==d.id).concat({...r,mine:stars});
    if(+modal.dataset.titleId===d.id)voteView(d);quest('rate');
   }catch{message('Не удалось сохранить оценку')}
  };
@@ -12940,11 +12952,11 @@ async function actorRating(n,root){
  let busy=false;
  function draw(r){
   if(!root.isConnected)return;
-  root.innerHTML=`<div class="actorScoreSummary"><span class="actorScoreMark">★</span><div><b>${r.n?Number(r.average).toLocaleString('ru-RU',{maximumFractionDigits:1})+'/5':'Нет оценок'}</b><small>${r.n?'Оценок: '+r.n:'Оцени первым'}</small></div></div><div class="actorScoreActions"><div class="actorScoreStars" role="group" aria-label="Оценка актёра">${[1,2,3,4,5].map(x=>'<button aria-label="'+x+' из 5" data-actor-stars="'+x+'" aria-pressed="'+(x===r.mine)+'" class="'+(x<=r.mine?'selected':'')+'" '+(account?'':'disabled')+'>★</button>').join('')}</div><small>${account?(r.mine?'Твоя оценка: '+r.mine+'/5':'Поставь свою оценку'):'Войти, чтобы оценить'}</small>${account?'':'<button type="button" class="discussionReplyButton" data-member="open">Войти</button>'}</div>`;
+  root.innerHTML=`<div class="actorScoreSummary"><span class="actorScoreMark">★</span><div><b>${r.n?Number(r.average).toLocaleString('ru-RU',{maximumFractionDigits:1})+'/5':'Нет оценок'}</b><small>${r.n?'Оценок: '+r.n:'Оцени первым'}</small></div></div><div class="actorScoreActions"><div class="actorScoreStars" role="group" aria-label="Оценка актёра">${[1,2,3,4,5].map(x=>'<button aria-label="'+x+' из 5" data-actor-stars="'+x+'" aria-pressed="'+(x===r.mine)+'" class="'+(x<=r.mine?'selected':'')+'" '+(account?'':'disabled')+'>★</button>').join('')}</div><small>${account?(r.mine?'Твоя оценка: '+r.mine+'/5':'Поставь свою оценку'):(typeof cloudGateLabel==='function'&&cloudGateLabel()!=='Войти'?'Для оценки нужен общий профиль':'Войти, чтобы оценить')}</small>${account?'':'<button type="button" class="discussionReplyButton" data-member="cloud-gate">'+(typeof cloudGateLabel==='function'?cloudGateLabel():'Войти')+'</button>'}</div>`;
  }
  if(personalMode()){root.textContent='Оценки доступны при подключении к сервису.';return}
  try{draw(await rpc('actor.rating',{actorKey:key}))}catch{if(root.isConnected)root.textContent='Не удалось загрузить оценку.'}
- root.onclick=async e=>{const b=e.target.closest('[data-actor-stars]');if(!b||!account||busy)return;busy=true;try{draw(await rpc('actor.rate',{actorKey:key,stars:+b.dataset.actorStars}));message('Оценка сохранена')}catch(err){message(err.message)}finally{busy=false}};
+ root.onclick=async e=>{const b=e.target.closest('[data-actor-stars]');if(!b||!account||busy)return;busy=true;const acc=account;try{const result=await rpc('actor.rate',{actorKey:key,stars:+b.dataset.actorStars});if(account!==acc)return;draw(result);message('Оценка сохранена')}catch(err){message(err.message)}finally{busy=false}};
 }
 function actorDetailMarkup(n,list,pic,birth,localName,place,name,slug){
  const edit=actorEditFor(n),label=actorDisplayName(n);
@@ -12979,7 +12991,7 @@ async function actorPage(n){
  const list=visible().filter(d=>castOf(d).some(x=>personKey(x)===personKey(n))),pic=photoFor(n);
  const [name,,slug,birth,localName,place]=actorIndex.get(n)||[];
  list.sort((a,b)=>a.year-b.year||a.id-b.id);
- show(actorDetailMarkup(n,list,pic,birth,localName,place,name,slug));
+ show(actorDetailMarkup(n,list,pic,birth,localName,place,name,slug));modal.dataset.actorName=n;
  refreshHearts();actorRating(n,$('#actorRating'));reviews(null,'comment',n);
  moreAbout(n,list,$('.actorCard'),pic,actorEditFor(n)?.birth||birth);
 }
@@ -13277,6 +13289,7 @@ function mergeGuest(){
  const other=local('_cinema',null);if(!other)return;
  for(const [key,value] of Object.entries(other)){
   if(key==='history')continue;
+  if(key==='rewardNotifications'){me[key]=mergeRewardNotifications(me[key],value);continue}
   if(['unlockedFrames','unlockedAchievements','unlockedAvatars','albumCards','albumClaimed','cards'].includes(key)&&Array.isArray(value)){me[key]=uniq([...(me[key]||[]),...value]);continue}
   if(JSON.stringify(me[key])===guestSnapshot[key])me[key]=value;
  }
@@ -13293,9 +13306,30 @@ function mergeGuestHistory(){
   if(modal.open&&modal.dataset.titleId===id)setStatusLabel(p.state);
  }
 }
+// Notification history belongs to the same account-scoped profile as rewards.
+function mergeRewardNotifications(...lists){
+ const rows=new Map();
+ for(const list of lists)for(const e of Array.isArray(list)?list:[]){
+  if(!e||typeof e.id!=='string'||e.id.length>120||!['quest','achievement','frame','avatar','card'].includes(e.kind)||typeof e.title!=='string'||typeof e.detail!=='string'||!Number.isFinite(e.stamp))continue;
+  const old=rows.get(e.id),next={id:e.id,kind:e.kind,title:e.title.slice(0,160),detail:e.detail.slice(0,220),stamp:e.stamp,seen:!!e.seen||!!old?.seen};
+  if(old&&old.stamp<next.stamp)next.stamp=old.stamp;
+  rows.set(e.id,next);
+ }
+ return [...rows.values()].sort((a,b)=>b.stamp-a.stamp||a.id.localeCompare(b.id)).slice(0,100);
+}
+function rewardNotificationRows(){return mergeRewardNotifications(me?.rewardNotifications)}
+function recordRewardNotification(id,kind,title,detail){
+ if(!me||rewardNotificationRows().some(e=>e.id===id))return false;
+ me.rewardNotifications=mergeRewardNotifications(me.rewardNotifications,[{id,kind,title,detail,stamp:Date.now(),seen:false}]);return true;
+}
+function readRewardNotifications(){
+ if(!me)return;
+ me.rewardNotifications=rewardNotificationRows().map(e=>({...e,seen:true}));saveMe();
+}
 function saveMe(){
  if(!account){mergeGuest();mergeGuestHistory()}
  unlockFrames();unlockAvatars();unlockAchievements();
+ if(typeof updateTrackingUI==='function')updateTrackingUI();
  if(account){queueProfile();return true}
  const ok=persist('_cinema',me);if(ok)rememberGuest();return ok;
 }
@@ -13303,6 +13337,7 @@ window.addEventListener('storage',e=>{
  if(account||e.key!==localKey+'_cinema')return;
  mergeGuest();mergeGuestHistory();rememberGuest();
  if(!modal.open){applyLook();paintMember()}
+ if(typeof updateTrackingUI==='function')updateTrackingUI();
  if(page==='profile'&&!modal.open)drawList();
 });
 const tasks={open:'Открой дораму',like:'Добавь в избранное',chat:'Спроси Вики',quiz:'Пройди дорамометр',gift:'Забери подарок',guess:'Угадай дораму',rate:'Оцени дораму',episode:'Посмотри серию'};
@@ -13341,6 +13376,7 @@ function startProfile(){
  me={history:{},finished:[],seconds:0,auto:true,xp:0,coins:0,daily:[],cards:[],toys:[],gifts:[],look:0,theme:vk?'auto':'dark',...local('_cinema',{})};
  if(starting&&['auto','dark','light'].includes(mode))me.theme=mode;
  rememberGuest();restoreFrames();applyLook();resetDay();
+ if(typeof updateTrackingUI==='function')updateTrackingUI();
 }
 function resetDay(){
  if(me.date===today())return;
@@ -13357,7 +13393,12 @@ function quest(k){
   if(!received)me.gifts=[...(me.gifts||[]),day];
   if(received||marked){if(!marked)me.daily.push(k);if(!received||!marked)saveMe();return}
  }else if(me.daily.includes(k))return;
- me.daily.push(k);grant(k==='gift'?15:5);albumQuestReward().then(card=>{if(card)message('Карточка за задания: '+albumName(card))}).catch(()=>{});
+ me.daily.push(k);
+ if(typeof recordRewardNotification==='function')recordRewardNotification('quest:'+me.date+':'+k,'quest','Задание выполнено',tasks[k]+' · +'+(k==='gift'?15:5)+' XP');
+ grant(k==='gift'?15:5);const owner=me,day=me.date;albumQuestReward().then(card=>{if(card&&me===owner){
+  const name=albumName(card);if(typeof recordRewardNotification==='function'&&recordRewardNotification('card:quest:'+day,'card','Карточка за задания',name))saveMe();
+  message('Карточка за задания: '+name);
+ }}).catch(()=>{});
  document.querySelectorAll('[data-balance]').forEach(x=>x.textContent=me.coins);
 }
 function foxIndex(){
@@ -13405,7 +13446,12 @@ function achievementRows(){
 function unlockAchievements(){
  const before=(me.unlockedAchievements||[]).length;
  const unlocked=achievementRows().filter(x=>x.won).map(x=>x.id);
- if(unlocked.length!==before||unlocked.some(x=>!me.unlockedAchievements?.includes(x))){me.unlockedAchievements=unlocked;return true}
+ if(unlocked.length!==before||unlocked.some(x=>!me.unlockedAchievements?.includes(x))){
+  const fresh=achievementRows().filter(x=>x.won&&!me.unlockedAchievements?.includes(x.id));
+  me.unlockedAchievements=unlocked;
+  if(typeof recordRewardNotification==='function')for(const x of fresh)recordRewardNotification('achievement:'+x.id,'achievement','Достижение получено',x.name);
+  return true;
+ }
  return false;
 }
 function awards(){
@@ -13504,7 +13550,7 @@ function profileOverview(){
  <section class="dashPanel dashNextReward">${sectionHead('Ближайшая награда','')}
  ${next?`<div class="dashRewardPreview">${framePreview(nextReward)}<div><b>${next.name}</b><small>${next.task}</small>${frameStatus(nextReward,true)}</div></div><button class="link" data-try-frame="${nextReward}">Посмотреть задание ›</button>`:'<p>Все четыре коллекционные рамки получены!</p>'}
  <button class="link" data-nav="profile-rewards">Все награды ›</button></section></aside>
- </div><section class="dashPanel">${sectionHead('Твой киномир','Персональные инструменты и активности')}<div class="dashShortcuts">${profileCard('Дорамный паспорт','Карта просмотренных стран','data-map','layers')}${profileCard('Мой год в дорамах','Персональная статистика','data-year','star')}${profileCard('Дорама-метр','15 вопросов · новый набор','data-quiz','glint')}${profileCard('Календарь','Премьеры и новые серии','data-calendar','sets')}${profileCard('Уведомления','Отслеживаемые дорамы и новые серии','data-track-inbox','bell')}${profileCard('Для двоих','Совпадение вкусов','data-match','heart')}${profileCard('Колесо судьбы','Случайная дорама','data-fate','glint')}${profileCard('Кто ты в дораме?','Тест на персонажа','data-character','user')}${personalMode()?'':profileCard('Сообщество','Обсуждения и подборки зрителей','data-community','user')}</div></section>`;
+ </div><section class="dashPanel">${sectionHead('Твой киномир','Персональные инструменты и активности')}<div class="dashShortcuts">${profileCard('Дорамный паспорт','Карта просмотренных стран','data-map','layers')}${profileCard('Мой год в дорамах','Персональная статистика','data-year','star')}${profileCard('Дорама-метр','15 вопросов · новый набор','data-quiz','glint')}${profileCard('Календарь','Премьеры и новые серии','data-calendar','sets')}${profileCard('Уведомления','Награды, задания и новые серии','data-track-inbox','bell')}${profileCard('Для двоих','Совпадение вкусов','data-match','heart')}${profileCard('Колесо судьбы','Случайная дорама','data-fate','glint')}${profileCard('Кто ты в дораме?','Тест на персонажа','data-character','user')}${personalMode()?'':profileCard('Сообщество','Обсуждения и подборки зрителей','data-community','user')}</div></section>`;
 }
 function profileLibrary(){
  const counts=[1,2,3,4].map(state=>visible().filter(d=>progress(d).state===state).length);
@@ -13747,6 +13793,7 @@ function unlockFrames(notify=true){
  if(!fresh.length)return false;
  me.unlockedFrames=[...me.unlockedFrames||[],...fresh];
  if(notify){
+  if(typeof recordRewardNotification==='function')for(const id of fresh)recordRewardNotification('frame:'+id,'frame','Открыта рамка',avatarFrames[id].name);
   const owner=me;
   queueMicrotask(()=>{
    if(me===owner)message(fresh.length===1?'Открыта рамка «'+avatarFrames[fresh[0]].name+'»!':'Открыто рамок в профиле — '+fresh.length);
@@ -13858,7 +13905,7 @@ function unlockAvatars(notify=true){
  const fresh=avatarCollection.filter(a=>a.goal&&!portraitAvailable(a.id)&&Number(a.count())>=a.goal).map(a=>a.id);
  if(!fresh.length)return false;
  me.unlockedAvatars=[...new Set([...(Array.isArray(me.unlockedAvatars)?me.unlockedAvatars.filter(id=>id>=10&&id<=17):[]),...fresh])];
- if(notify){const owner=me;queueMicrotask(()=>{if(me===owner)message(fresh.length===1?'Открыта аватарка «'+avatarDefinition(fresh[0]).name+'»!':'Открыто новых аватарок: '+fresh.length)})}
+ if(notify){if(typeof recordRewardNotification==='function')for(const id of fresh)recordRewardNotification('avatar:'+id,'avatar','Открыта аватарка',avatarDefinition(id).name);const owner=me;queueMicrotask(()=>{if(me===owner)message(fresh.length===1?'Открыта аватарка «'+avatarDefinition(fresh[0]).name+'»!':'Открыто новых аватарок: '+fresh.length)})}
  return true;
 }
 function avatarMotionMarkup(id){
@@ -14401,6 +14448,29 @@ async function rememberAccount(acc,remember){
   else throw Error();
  }catch{sessionMessage='Автовход недоступен. Сохрани личный код.'}
 }
+// The VK viewer is not a cloud account. An empty, acknowledged slot is
+// deliberately distinguished from a timeout, missing record or malformed code.
+async function readVKProfileSlot(){
+ const current=vkViewer;
+ if(!current||!trustedVKFrame())throw Error('Открой мини-приложение ВК.');
+ const {keys}=await bridgeRequest('VKWebAppStorageGet',{keys:[profileSlot]});
+ if(vkViewer!==current)throw Error('Профиль изменился.');
+ const rows=Array.isArray(keys)?keys.filter(x=>x?.key===profileSlot):[];
+ if(rows.length!==1||typeof rows[0].value!=='string')throw Error('ВК не подтвердил хранилище профиля. Повтори проверку.');
+ const code=rows[0].value;
+ if(code&&!/^[a-f0-9]{32}$/i.test(code))throw Error('Сохранённая привязка ВК повреждена. Не создаём другой профиль.');
+ return code;
+}
+async function restoreVKCloudCode(code){
+ const current=vkViewer;
+ if(!current||!code)throw Error('ВК не передал привязку профиля.');
+ const acc=await accountKeys(code),r=await reloadProfile(acc);
+ if(vkViewer!==current||account&&account.key!==acc.key)throw Error('Профиль изменился.');
+ acc.linked=true;sessionMessage='';
+ await installRecoveredProfile(acc,r.data,r.version,r.payload);
+ if(typeof socialRequest==='function'){try{const status=await socialRequest('auth.vkconfirm',{code:acc.code});if(account===acc)acc.socialLinks=status.links}catch{}}
+ return acc;
+}
 async function connectProfile(tryVK=false){
  if(account||googleViewer||loginBusy)return;
  if(vk&&!tryVK&&local('_signedOut',false))return;
@@ -14412,16 +14482,13 @@ async function connectProfile(tryVK=false){
    if(!vkViewer){if(tryVK)await bridgeRequest('VKWebAppInit');else if(!await init)throw Error()}
    if(!vkViewer){const user=readVKViewer(await bridgeRequest('VKWebAppGetUserInfo'));activateViewer('vk',user);loadSaved()}
    if(!vkViewer)return;
-   try{
-    const r=await bridgeRequest('VKWebAppStorageGet',{keys:[profileSlot]});
-    code=r.keys.find(x=>x.key===profileSlot)?.value||'';
-   }catch{sessionMessage='ВК не ответил на запрос синхронизации. Можно войти по коду.'}
-  }else{if(typeof resumeGoogle==='function'&&await resumeGoogle())return;try{code=localStorage.getItem(rememberKey())||''}catch{}}
-  if(code){
-   const acc=await accountKeys(code),r=await reloadProfile(acc);
-   acc.linked=!!vk;sessionMessage='';
-   await installRecoveredProfile(acc,r.data,r.version,r.payload);
-   if(vkViewer&&typeof socialRequest==='function'){try{const status=await socialRequest('auth.vkconfirm',{code:acc.code});acc.socialLinks=status.links}catch{}}
+   try{code=await readVKProfileSlot()}catch(e){sessionMessage=e.message||'ВК не ответил на запрос синхронизации.';return}
+   if(code)await restoreVKCloudCode(code);
+   else sessionMessage='ВК подтверждён. Подключи общий профиль для оценок, комментариев и синхронизации.';
+  }else{
+   if(typeof resumeGoogle==='function'&&await resumeGoogle())return;
+   try{code=localStorage.getItem(rememberKey())||''}catch{}
+   if(code){const acc=await accountKeys(code),r=await reloadProfile(acc);acc.linked=false;sessionMessage='';await installRecoveredProfile(acc,r.data,r.version,r.payload)}
   }
  }catch(e){
   sessionMessage=code?'Автовход не удался. Проверь подключение или введи личный код.':'ВК не передал данные. Открой мини-приложение внутри ВК или создай профиль на устройстве.';
@@ -14429,9 +14496,10 @@ async function connectProfile(tryVK=false){
  }finally{
   loginBusy=false;updateViewer();
   if(tryVK){
+   if(vkViewer&&!account&&typeof vkCloudDialog==='function'){vkCloudDialog();return}
    if(vkViewer&&modal.querySelector('[data-signin]')&&modal.open)modal.close();
    if(vkViewer&&page!=='profile')navigate('profile');
-   message(vkViewer?'Вход выполнен':sessionMessage||'Открой приложение внутри ВК.');
+   message(account?'Вход выполнен · профиль синхронизирован':sessionMessage||'Открой приложение внутри ВК.');
   }
  }
 }
@@ -14439,7 +14507,7 @@ function logoutProfile(deleted=false){
  clearTimeout(profileTimer);profileTimer=null;
  try{localStorage.removeItem(rememberKey())}catch{}
  if(googleViewer||vkWebViewer){if(googleViewer)window.google?.accounts?.id?.disableAutoSelect();if(typeof clearSocialSession==='function')clearSocialSession()}
- account=null;vkViewer=null;googleViewer=null;vkWebViewer=null;sessionMessage='';
+ account=null;vkViewer=null;googleViewer=null;vkWebViewer=null;sessionMessage='';if(typeof cloudGateReturn!=='undefined')cloudGateReturn=null;
  if(typeof resetTracking==='function')resetTracking();
  switchStorage(guestKey);
  if(vk)persist('_signedOut',true);
@@ -14487,18 +14555,24 @@ function editAccount(mode){
   guarded(async()=>{
    if(login){
     const acc=await accountKeys(data.get('pass')),r=await reloadProfile(acc);
+    if(vkViewer&&data.has('remember')&&typeof confirmedVKStorage==='function'){await confirmedVKStorage(acc.code);acc.linked=true}
     sessionMessage='';await installRecoveredProfile(acc,r.data,r.version,r.payload);
-    await rememberAccount(acc,data.has('remember'));updateViewer();modal.close();message('С возвращением, '+account.name+'!');
+    if(vkViewer&&acc.linked){try{const status=await socialRequest('auth.vkconfirm',{code:acc.code});if(account===acc)acc.socialLinks=status.links}catch{}}
+    else await rememberAccount(acc,data.has('remember'));
+    updateViewer();if(typeof cloudGateReturn!=='undefined'&&cloudGateReturn&&typeof finishCloudGate==='function')finishCloudGate();else modal.close();message('С возвращением, '+account.name+'!');
     return;
    }
    const name=data.get('nick').trim(),portrait=Number(data.get('face'));
    if(!name||name.length>32||!choices.some(([,id])=>id===portrait)||/[<>\x00-\x1f]/.test(name))throw Error('Введи имя без угловых скобок, до 32 символов.');
+   if(vkViewer&&data.has('remember')){const existing=await readVKProfileSlot();if(existing)throw Error('ВК уже связан с профилем. Восстанови его, чтобы не создать дубль.')}
    const acc=await accountKeys(newProfileCode());
    const record=snapshotProfile(name,portrait);
    const payload=await sealProfile(acc,record);
    const r=await profileRequest(acc,'register',{payload});
+   if(vkViewer&&data.has('remember')&&typeof confirmedVKStorage==='function'){await confirmedVKStorage(acc.code);acc.linked=true}
    sessionMessage='';installProfile(acc,record,r.version);
-   await rememberAccount(acc,data.has('remember'));
+   if(vkViewer&&acc.linked){try{const status=await socialRequest('auth.vkconfirm',{code:acc.code});if(account===acc)acc.socialLinks=status.links}catch{}}
+   else await rememberAccount(acc,data.has('remember'));
    updateViewer();codeDialog(true);
   });
  };
@@ -15628,6 +15702,24 @@ const googleWebClientId='624740521925-1ohdhftu58jfjmt0dk7uau3a0rg7l0vg.apps.goog
 'use strict';
 // A social sign-in can open the same encrypted cloud profile across providers.
 const signedIn=()=>!!(account||connection()||devicePerson);
+const cloudGateLabel=()=>vkViewer&&!account?'Подключить общий профиль':'Войти';
+let cloudGateReturn=null;
+function openCloudGate(){
+ if(loginBusy)return message('Проверяем профиль…');
+ if(vkViewer&&!account&&typeof vkCloudDialog==='function'){
+  cloudGateReturn=modal.open?(modal.dataset.titleId?{id:+modal.dataset.titleId}:modal.dataset.actorName?{actor:modal.dataset.actorName}:modal.querySelector('#trackInboxBody')?{inbox:true}:null):null;
+  return vkCloudDialog();
+ }
+ return signInChoices();
+}
+function finishCloudGate(){
+ const target=cloudGateReturn;cloudGateReturn=null;modal.close();
+ if(target?.id&&available(movie(target.id)))return details(movie(target.id));
+ if(target?.actor)return actorPage(target.actor);
+ if(target?.inbox)return openTrackingInbox();
+ navigate('profile');
+}
+
 const providerName=()=>account?.socialLinks?.google&&account?.socialLinks?.vk?'Google + ВКонтакте':googleViewer?'Google':vkViewer||vkWebViewer?'ВКонтакте':account?'Wiki Dorama':devicePerson?'На устройстве':'Без входа';
 const validClient=()=>/^[0-9]+-[A-Za-z0-9_-]+\.apps\.googleusercontent\.com$/.test(googleWebClientId);
 const googleSite=(typeof newVKProfileScope!=='undefined'&&newVKProfileScope||location.hostname==='wikidorama.online')?'https://wikidorama.online/#profile':'https://regos24.github.io/wiki-dorama/ru/#profile';
@@ -15828,11 +15920,13 @@ function providerButtons(google=true){
 function cloudActions(){
  if(account)return `<div class="accountLinks"><button class="link" data-account="sync">Синхронизация</button><button class="link" data-account="code">Личный код</button><button class="link" data-account="delete">Удалить профиль</button></div><small id="syncState">${esc(account.label)}</small>`;
  if(localEdition)return '';
+ if(vkViewer&&!account)return '<div class="accountLinks"><button class="primary" data-member="cloud-gate">Подключить общий профиль</button></div>';
  if(personalMode())return '<button class="link" data-account="checkOnline">Проверить связь с облаком</button>';
  return '<div class="accountLinks"><button class="link" data-account="login">Войти по коду</button><button class="link" data-account="new">Создать облачный профиль</button></div>';
 }
 function signInChoices(){
  if(loginBusy)return message('Проверяем профиль…');
+ if(vkViewer&&!account&&typeof vkCloudDialog==='function')return vkCloudDialog();
  accountDialog('Вход в Wiki Dorama',`<div class="authFlow" data-signin><p class="authLead">${vk?'Выбери удобный способ входа, чтобы настроить личный профиль.':'Сохраняй любимые дорамы, историю и настройки в своём профиле.'}</p>
  ${providerButtons()}<div class="authDivider"><span>или</span></div><button class="secondary deviceChoice" data-account="device">${icon('user')}${devicePerson?'Настроить профиль':'Создать профиль на устройстве'}</button>
  ${cloudActions()}${!vk&&typeof googleOrigin==='function'&&googleOrigin()?'<button class="secondary authBack" data-member="google-code">У меня есть код привязки</button>':''}${page!=='profile'?'<button class="link guestContinue" data-member="library">Открыть мой профиль</button>':''}<p class="authNote">${vk?'Вход через ВК использует имя и фото аккаунта.'+(typeof newVKProfileScope!=='undefined'&&newVKProfileScope?' Прежняя библиотека сохранена отдельно. Создай новый облачный профиль или привяжи профиль с wikidorama.online в настройках.':''):location.hostname==='wikidorama.online'?'Вход через VK ID вернёт тебя на этот сайт. Google и гостевой профиль также доступны в браузере.':'Вход через ВК откроет новую версию мини-приложения с отдельной базой. Твой профиль этой версии сайта остаётся здесь.'}</p></div>`);
@@ -15861,7 +15955,7 @@ function copyGuestLibrary(){
 }
 function profileHeader(){
  const active=signedIn(),title=loginBusy&&!active?'Открываем профиль…':active?profileName():'Твой киномир';
- const badge=active?providerName()+(account&&connection()?' · Облако':''):'Личный киномир · Wiki Dorama';
+ const badge=active?providerName()+(account&&connection()?' · Облако':vkViewer&&!account?' · облако не подключено':''):'Личный киномир · Wiki Dorama';
  const bio=me.bio||(!active?'Собирай любимые дорамы, следи за сериями и открывай новые истории.':'');
  const cover=me.cover==null&&festival()?{...me,cover:3}:me;
  return `<div class="identityHero ${active?'identified':''}">
@@ -15873,7 +15967,7 @@ function profileHeader(){
  <div class="actionLine">${'<button '+(loginBusy?'disabled':'')+' class="'+(active||fileEdition?'primary':'link')+'" data-account="device">'+icon('edit')+(active?'Редактировать профиль':'Создать профиль на устройстве')+'</button>'}
  ${devicePerson&&!connection()&&!account&&!fileEdition?'<button class="glass" data-member="signin">Войти</button>':''}
  ${active?'<button class="glass" data-nav="profile-settings">'+icon('tune')+'Настройки</button>':''}</div>
- ${account?'<small class="profileSync" data-sync-label>'+esc(account.label)+'</small>':active?'<small class="profileSync">Данные на этом устройстве</small>':''}
+ ${account?'<small class="profileSync" data-sync-label>'+esc(account.label)+'</small>':active?'<small class="profileSync">'+(vkViewer?'ВК подтверждён · подключи общий профиль':'Данные на этом устройстве')+'</small>':''}
  </div></div>`;
 }
 function profileAccess(){
@@ -15966,6 +16060,7 @@ function viewerSettings(part=0,preferred=null){
 document.addEventListener('click',e=>{
  const action=e.target.closest('[data-member]')?.dataset.member;
  if(action==='open')return signedIn()?navigate('profile'):signInChoices();
+ if(action==='cloud-gate')return openCloudGate();
  if(action==='library'){modal.close();navigate('profile');return}
  if(action==='google')return signGoogle();
  if(action==='vk-web')return signVKWeb();
@@ -16000,12 +16095,15 @@ async function socialRequest(op,fields={}){
  if(!r.ok||data.error)throw Object.assign(Error(data.error||'Не удалось открыть профиль.'),{status:r.status});return data;
 }
 async function confirmedVKStorage(code){
- if(!vkViewer||!trustedVKFrame())throw Error('Подтверди вход в мини-приложении ВК.');
+ const current=vkViewer;
+ if(!current||!trustedVKFrame()||!/^[a-f0-9]{32}$/i.test(code))throw Error('Подтверди вход в мини-приложении ВК.');
  const before=await bridgeRequest('VKWebAppStorageGet',{keys:[profileSlot]});
- if(!Array.isArray(before.keys)||before.keys.some(k=>k.key===profileSlot&&k.value&&k.value!==code))throw Error('Другой профиль уже привязан. Код ВК оставлен прежним.');
- await bridgeRequest('VKWebAppStorageSet',{key:profileSlot,value:code});
+ const rows=Array.isArray(before.keys)?before.keys.filter(k=>k?.key===profileSlot):[];
+ if(vkViewer!==current||rows.length!==1||typeof rows[0].value!=='string')throw Error('ВК не подтвердил хранилище. Повтори попытку.');
+ if(rows[0].value&&rows[0].value!==code)throw Error('Другой профиль уже привязан. Код ВК оставлен прежним.');
+ if(rows[0].value!==code)await bridgeRequest('VKWebAppStorageSet',{key:profileSlot,value:code});
  const r=await bridgeRequest('VKWebAppStorageGet',{keys:[profileSlot]});
- if(r.keys?.find(k=>k.key===profileSlot)?.value!==code)throw Error('ВК не подтвердил сохранение. Попробуй снова.');
+ if(vkViewer!==current||r.keys?.find(k=>k.key===profileSlot)?.value!==code)throw Error('ВК не подтвердил сохранение. Попробуй снова.');
 }
 async function socialLoad(data,provider){
  const acc=await accountKeys(data.code),record=await openProfile(acc,data.payload);
@@ -16067,22 +16165,42 @@ async function refreshSocialLinks(){
  const acc=account;if(!acc)return;
  try{const result=await socialRequest('auth.status',{code:acc.code});if(account===acc)acc.socialLinks=result.links}catch{}
 }
-async function ensureVKCloud(){
+// A cloud profile is provisioned only after a deliberate choice. Do not
+// replace an existing web/mini-app account on a temporary Bridge failure.
+let vkCloudFlight=null,vkCloudPending=null;
+async function ensureVKCloud(allowCreate=false){
  if(!vkViewer||!trustedVKFrame())throw Error('Войди через ВК в мини-приложении.');
- if(account){await confirmedVKStorage(account.code);account.linked=true}
- else{
-  // An existing VK profile may be temporarily inaccessible rather than absent.
-  const stored=await bridgeRequest('VKWebAppStorageGet',{keys:[profileSlot]});
-  const existing=stored.keys?.find(k=>k.key===profileSlot)?.value;
-  if(!Array.isArray(stored.keys))throw Error('ВК не подтвердил хранилище. Повтори попытку.');
-  if(existing){await connectProfile();if(!account)throw Error('Существующий профиль ВК пока недоступен. Повтори подключение.');return account}
-  const acc=await accountKeys(newProfileCode()),record=snapshotProfile(profileName(),devicePerson?.portrait??-1);
-  const payload=await sealProfile(acc,record),r=await profileRequest(acc,'register',{payload});
-  // Install only after VK has acknowledged the storage write and read-back.
-  await confirmedVKStorage(acc.code);acc.linked=true;installProfile(acc,record,r.version);
- }
- try{const data=await socialRequest('auth.vkconfirm',{code:account.code});account.socialLinks=data.links}catch{}
- return account;
+ const current=vkViewer;
+ if(vkCloudFlight?.viewer===current)return vkCloudFlight.promise;
+ const check=()=>{if(vkViewer!==current)throw Error('Профиль изменился.')};
+ const op=(async()=>{
+  if(account){const acc=account;await confirmedVKStorage(acc.code);check();if(account!==acc)throw Error('Профиль изменился.');acc.linked=true}
+  else{
+   const existing=await readVKProfileSlot();check();
+   if(existing)return restoreVKCloudCode(existing);
+   if(!allowCreate)throw Error('Существующая привязка ВК не найдена. Подключи профиль с сайта или создай новый.');
+   if(typeof pairingCode!=='undefined'&&pairingCode)throw Error('Сначала заверши привязку существующего профиля.');
+   let pending=vkCloudPending?.viewer===current?vkCloudPending:null;
+   if(!pending){
+    const acc=await accountKeys(newProfileCode()),record=snapshotProfile(profileName(),devicePerson?.portrait??-1);
+    const payload=await sealProfile(acc,record);check();
+    const r=await profileRequest(acc,'register',{payload});check();
+    pending=vkCloudPending={viewer:current,acc,record,version:r.version};
+   }
+   await confirmedVKStorage(pending.acc.code);check();
+   pending.acc.linked=true;sessionMessage='';installProfile(pending.acc,pending.record,pending.version);vkCloudPending=null;
+  }
+  const acc=account;
+  try{const data=await socialRequest('auth.vkconfirm',{code:acc.code});if(account===acc)acc.socialLinks=data.links}catch{}
+  return acc;
+ })();
+ vkCloudFlight={viewer:current,promise:op};
+ try{return await op}finally{if(vkCloudFlight?.promise===op)vkCloudFlight=null}
+}
+function vkCloudDialog(){
+ if(account)return navigate('profile');
+ if(!vkViewer||!trustedVKFrame())return signInChoices();
+ accountDialog('Подключить общий профиль',`<div class="authFlow"><p class="authLead">Вход ВКонтакте подтверждён. Чтобы оценки, комментарии, избранное, награды и прогресс синхронизировались, подключи один облачный профиль Wiki Dorama.</p><button class="primary" data-member="vk-cloud-restore">Восстановить сохранённый профиль ВК</button><button class="secondary" data-member="vk-code">Подключить профиль с сайта по коду привязки</button><button class="secondary" data-account="login">Войти по личному коду профиля</button><button class="secondary" data-member="vk-cloud-new">Создать новый общий профиль</button><p class="authNote">Если уже есть профиль на сайте, подключи его — не создавай второй.</p>${sessionMessage?'<small role="status">'+esc(sessionMessage)+'</small>':''}</div>`);
 }
 function connectionsPanel(){
  if(!connection()&&!account)return message('Сначала войди в профиль.');
@@ -16099,7 +16217,7 @@ function connectionsPanel(){
 async function showConnections(){await refreshSocialLinks();connectionsPanel()}
 async function startPair(target){
  if(target==='vk'&&location.hostname!=='wikidorama.online')throw Error('Теперь мини-приложение использует новую базу. Прежний профиль останется на этом сайте. Связать аккаунт с ВК можно на wikidorama.online.');
- if(target==='google')await ensureVKCloud();
+ if(target==='google'){if(!account&&vkViewer)return vkCloudDialog();await ensureVKCloud()}
  if(!account)throw Error('Сначала войди в облачный профиль.');
  const {pair}=await socialRequest('auth.pair',{code:account.code,target});
  const url=(target==='google'?(typeof newVKProfileScope!=='undefined'&&newVKProfileScope?'https://wikidorama.online/':'https://regos24.github.io/wiki-dorama/'):'https://vk.ru/app54996619')+'#link-'+pair;
@@ -16124,15 +16242,15 @@ function vkPairDialog(pair=''){
   if(!pairPattern.test(p))throw Error('Проверь одноразовый код.');
   const stored=await bridgeRequest('VKWebAppStorageGet',{keys:[profileSlot]});
   if(!Array.isArray(stored.keys)||stored.keys.some(k=>k.key===profileSlot&&k.value))throw Error('Не удалось подтвердить, что хранилище ВК свободно. Сначала восстанови имеющийся профиль.');
-  const localLikes=[...saved],localHistory=copyData(me.history||{}),localFinished=[...(me.finished||[])];
+  const localLikes=[...saved],localHistory=copyData(me.history||{}),localFinished=[...(me.finished||[])],localRewards=copyData(me.rewardNotifications||[]);
   const result=await socialRequest('auth.vk',{pair:p});const acc=await accountKeys(result.code),record=await openProfile(acc,result.payload);
   // Read-back avoids saying VK is linked if its own persistent storage failed.
   await confirmedVKStorage(result.code);acc.linked=true;acc.socialLinks=result.links;installProfile(acc,record,result.version);
   for(const id of localLikes)if(movie(id))saved.add(id);
   for(const [id,value] of Object.entries(localHistory))if(movie(+id)&&!me.history[id])me.history[id]=value;
-  me.finished=[...new Set([...me.finished,...localFinished])];queueProfile();
+  me.finished=[...new Set([...me.finished,...localFinished])];if(typeof mergeRewardNotifications==='function')me.rewardNotifications=mergeRewardNotifications(me.rewardNotifications,localRewards);queueProfile();
   try{const r=await socialRequest('auth.vkconfirm',{code:account.code});account.socialLinks=r.links}catch{}
-  pairingCode='';try{await flushProfile()}catch{}modal.close();navigate('profile');message('ВКонтакте подключён к общему профилю.');
+  pairingCode='';try{await flushProfile()}catch{}if(typeof finishCloudGate==='function')finishCloudGate();else{modal.close();navigate('profile')}message('ВКонтакте подключён к общему профилю.');
  })};
 }
 function handlePairAfterBoot(){if(!pairingCode)return;if(vkViewer)vkPairDialog(pairingCode);else if(googleOrigin())googlePairDialog(pairingCode)}
@@ -16147,7 +16265,8 @@ document.addEventListener('click',e=>{
  if(a==='pair-google'||a==='pair-vk')return guarded(()=>startPair(a==='pair-google'?'google':'vk'));
  if(a==='vk-code')return vkPairDialog();
  if(a==='google-code')return googleCodeDialog();
- if(a==='vk-cloud')return guarded(async()=>{await ensureVKCloud();connectionsPanel()});
+ if(a==='vk-cloud')return vkCloudDialog();
+ if(a==='vk-cloud-restore'||a==='vk-cloud-new')return guarded(async()=>{await ensureVKCloud(a==='vk-cloud-new');if(typeof finishCloudGate==='function')finishCloudGate();else{modal.close();navigate('profile')}message('Профиль подключён и синхронизирован')});
 });
 
 // Browser-only VK ID login returns to Wiki Dorama, never to the Mini App.
@@ -16478,7 +16597,6 @@ function writeVKLiked(cached){
 }
 function refreshHearts(){
  bindRails();
- $('#favCount').textContent=saved.size||'';
  document.querySelectorAll('[data-like]').forEach(b=>{
  const id=Number(b.dataset.like), liked=saved.has(id);
  b.setAttribute('aria-pressed',String(liked));
@@ -16487,7 +16605,7 @@ function refreshHearts(){
  });
 }
 function show(content){stopVideo();clearPreview();
- delete modal.dataset.titleId;
+ delete modal.dataset.titleId;delete modal.dataset.actorName;
  toast.textContent='';document.body.append(toast);
  modal.innerHTML='<button class="circle close" data-close aria-label="Закрыть">'+icon('close')+'</button>'+content;
  if(!modal.open)modal.showModal();
@@ -16769,8 +16887,11 @@ function updateTrackingUI(){
   const on=enabled.has(+b.dataset.trackToggle);
   b.setAttribute('aria-pressed',String(on));b.innerHTML=icon(on?'check':'bell')+'<span>'+(on?'Отслеживаю':'Отслеживать')+'</span>';
  }
- const badge=document.querySelector('[data-track-badge]'),bell=document.querySelector('[data-track-inbox].trackBell');
- if(badge){const n=active?.unread||0;badge.hidden=!n;badge.textContent=n>99?'99+':n||'';if(bell)bell.setAttribute('aria-label',n?'Уведомления о сериях · '+n+' новых':'Уведомления о сериях')}
+ const recent=typeof rewardNotificationRows==='function'?rewardNotificationRows():[];
+ const n=(active?.unread||0)+recent.filter(e=>!e.seen).length;
+ for(const badge of document.querySelectorAll('[data-track-badge]')){badge.hidden=!n;badge.textContent=n>99?'99+':n||''}
+ for(const bell of document.querySelectorAll('[data-track-inbox].trackBell'))bell.setAttribute('aria-label',n?'Уведомления · '+n+' новых':'Уведомления');
+ const rewardsBox=modal.querySelector('#rewardInboxBody');if(rewardsBox)renderRewardInbox(rewardsBox);
  const settings=document.querySelector('[data-tracking-settings]');if(settings&&active)settings.innerHTML=trackingChannels(active);
  const box=modal.querySelector('#trackInboxBody');
  if(box&&active)renderTrackingInbox(box,active);
@@ -16800,18 +16921,28 @@ function renderTrackingInbox(box,state){
  <section class="trackInboxSection"><div class="trackSectionHead"><h3>Отслеживаемые <span>${rows.length}</span></h3><button class="link" data-nav="catalog" data-track-catalog>Найти онгоинги ›</button></div>
  ${rows.length?'<div class="trackList">'+rows.map(s=>{const d=movie(s.id);return `<div class="trackFollow"><button class="trackEvent" data-open="${s.id}">${d?'<img alt="" src="'+esc(art(d))+'">':''}<span><b>${esc(s.title)}</b><small>${s.ended?'Показ завершён':s.next?esc(epText(s.next.key))+' · '+esc(displayDate(s.next.date)):'Дата следующей серии уточняется'}</small></span></button><button class="secondary" data-track-remove="${s.id}" aria-label="Отключить уведомления: ${esc(s.title)}">Отключить</button></div>`}).join('')+'</div>':'<p class="hint">Открой онгоинг в каталоге и нажми «Отслеживать».</p>'}</section><section class="trackInboxSection"><h3>Способы доставки</h3>${trackingChannels(state)}</section>`;
 }
+function renderRewardInbox(box){
+ if(!box?.isConnected)return;
+ const recent=typeof rewardNotificationRows==='function'?rewardNotificationRows():[],unread=recent.filter(e=>!e.seen).length;
+ const marks={quest:'check',achievement:'star',frame:'glint',avatar:'user',card:'sets'};
+ box.innerHTML='<section class="trackInboxSection"><div class="trackSectionHead"><h3>Достижения и задания <span>'+unread+'</span></h3>'+(unread?'<button class="link" data-reward-read>Прочитать все</button>':'')+'</div>'+
+ (recent.length?'<div class="trackList">'+recent.map(e=>'<div class="trackEvent rewardNotice '+(e.seen?'':'trackUnread')+'"><span class="trackEmblem">'+icon(marks[e.kind]||'bell')+'</span><span><b>'+esc(e.title)+'</b><small>'+esc(e.detail)+'</small><small>'+esc(new Date(e.stamp).toLocaleString('ru-RU',{dateStyle:'medium',timeStyle:'short'}))+'</small></span>'+(e.seen?'':'<i aria-label="Новое"></i>')+'</div>').join('')+'</div>':'<div class="trackEmpty"><span class="trackEmblem">'+icon('star')+'</span><b>Пока нет уведомлений о наградах</b><p>Новые достижения и выполненные задания появятся здесь.</p></div>')+'</section>';
+}
 async function openTrackingInbox(){
- show(titleBar('Уведомления')+'<div class="trackInbox"><section class="trackIntro"><span class="trackEmblem">'+icon('bell')+'</span><div><h3>Твоя очередь новых серий</h3><p>Эфиры любимых онгоингов и появление новых серий в каталоге.</p></div></section><div id="trackInboxBody" aria-live="polite"></div></div>');
- const box=$('#trackInboxBody');if(!account){box.innerHTML='<div class="trackEmpty"><b>Войди, чтобы отслеживать дорамы</b><p>Подписки и история уведомлений сохраняются в облачном профиле.</p><button class="primary" data-member="open">Войти в аккаунт</button></div>'+trackingChannels();return}
+ show(titleBar('Уведомления')+'<div class="trackInbox"><section class="trackIntro"><span class="trackEmblem">'+icon('bell')+'</span><div><h3>Твои уведомления</h3><p>Достижения, задания, награды и новые серии любимых дорам.</p></div></section><div id="rewardInboxBody" aria-live="polite"></div><div id="trackInboxBody" aria-live="polite"></div></div>');
+ renderRewardInbox($('#rewardInboxBody'));
+ if(typeof rewardNotificationRows==='function'&&typeof readRewardNotifications==='function'&&rewardNotificationRows().some(e=>!e.seen)){readRewardNotifications();updateTrackingUI()}
+ const box=$('#trackInboxBody');if(!account){box.innerHTML='<section class="trackInboxSection"><h3>Новые серии</h3><p class="hint">Для синхронизации подписок нужен общий облачный профиль. Награды на этом устройстве доступны выше.</p><button class="secondary" data-member="cloud-gate">Подключить профиль</button></section>'+trackingChannels();return}
  box.textContent='Загружаю уведомления…';
- try{if(trackingCache&&trackingOwner===account.key)renderTrackingInbox(box,trackingCache);await refreshTracking(true)}catch(e){if(box.isConnected)box.innerHTML='<p class="hint">'+esc(e.message)+'</p><button class="secondary" data-track-inbox>Повторить</button>'}
+ try{const acc=account;if(trackingCache&&trackingOwner===acc.key)renderTrackingInbox(box,trackingCache);const state=await refreshTracking(true);if(box.isConnected&&account===acc&&state?.unread&&Number.isFinite(state.through)){await trackCall('track.read',{through:state.through});await refreshTracking(true)}}catch(e){if(box.isConnected)box.innerHTML='<p class="hint">'+esc(e.message)+'</p><button class="secondary" data-track-inbox>Повторить</button>'}
 }
 function initTracking(){
  document.addEventListener('click',async e=>{
-  const b=e.target.closest('[data-track-inbox],[data-track-toggle],[data-track-remove],[data-track-read],[data-track-channel-on],[data-track-channel-off]');
+  const b=e.target.closest('[data-track-inbox],[data-track-toggle],[data-track-remove],[data-track-read],[data-reward-read],[data-track-channel-on],[data-track-channel-off]');
   if(!b)return;
   if('trackInbox'in b.dataset){openTrackingInbox();return}
-  if(!account){message('Войди в облачный профиль, чтобы получать уведомления.');document.querySelector('[data-member="open"]')?.click();return}
+  if('rewardRead'in b.dataset){if(typeof readRewardNotifications==='function')readRewardNotifications();updateTrackingUI();return}
+  if(!account){if(typeof openCloudGate==='function')openCloudGate();else message('Подключи общий профиль, чтобы получать уведомления.');return}
   if(b.disabled)return;b.disabled=true;
   try{
    if(b.dataset.trackChannelOn){if(b.dataset.trackChannelOn==='gmail')await connectTrackingGmail();else await connectTrackingVK();return}

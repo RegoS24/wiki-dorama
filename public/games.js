@@ -6,6 +6,7 @@ function mergeGuest(){
  const other=local('_cinema',null);if(!other)return;
  for(const [key,value] of Object.entries(other)){
   if(key==='history')continue;
+  if(key==='rewardNotifications'){me[key]=mergeRewardNotifications(me[key],value);continue}
   if(['unlockedFrames','unlockedAchievements','unlockedAvatars','albumCards','albumClaimed','cards'].includes(key)&&Array.isArray(value)){me[key]=uniq([...(me[key]||[]),...value]);continue}
   if(JSON.stringify(me[key])===guestSnapshot[key])me[key]=value;
  }
@@ -22,9 +23,30 @@ function mergeGuestHistory(){
   if(modal.open&&modal.dataset.titleId===id)setStatusLabel(p.state);
  }
 }
+// Notification history belongs to the same account-scoped profile as rewards.
+function mergeRewardNotifications(...lists){
+ const rows=new Map();
+ for(const list of lists)for(const e of Array.isArray(list)?list:[]){
+  if(!e||typeof e.id!=='string'||e.id.length>120||!['quest','achievement','frame','avatar','card'].includes(e.kind)||typeof e.title!=='string'||typeof e.detail!=='string'||!Number.isFinite(e.stamp))continue;
+  const old=rows.get(e.id),next={id:e.id,kind:e.kind,title:e.title.slice(0,160),detail:e.detail.slice(0,220),stamp:e.stamp,seen:!!e.seen||!!old?.seen};
+  if(old&&old.stamp<next.stamp)next.stamp=old.stamp;
+  rows.set(e.id,next);
+ }
+ return [...rows.values()].sort((a,b)=>b.stamp-a.stamp||a.id.localeCompare(b.id)).slice(0,100);
+}
+function rewardNotificationRows(){return mergeRewardNotifications(me?.rewardNotifications)}
+function recordRewardNotification(id,kind,title,detail){
+ if(!me||rewardNotificationRows().some(e=>e.id===id))return false;
+ me.rewardNotifications=mergeRewardNotifications(me.rewardNotifications,[{id,kind,title,detail,stamp:Date.now(),seen:false}]);return true;
+}
+function readRewardNotifications(){
+ if(!me)return;
+ me.rewardNotifications=rewardNotificationRows().map(e=>({...e,seen:true}));saveMe();
+}
 function saveMe(){
  if(!account){mergeGuest();mergeGuestHistory()}
  unlockFrames();unlockAvatars();unlockAchievements();
+ if(typeof updateTrackingUI==='function')updateTrackingUI();
  if(account){queueProfile();return true}
  const ok=persist('_cinema',me);if(ok)rememberGuest();return ok;
 }
@@ -32,6 +54,7 @@ window.addEventListener('storage',e=>{
  if(account||e.key!==localKey+'_cinema')return;
  mergeGuest();mergeGuestHistory();rememberGuest();
  if(!modal.open){applyLook();paintMember()}
+ if(typeof updateTrackingUI==='function')updateTrackingUI();
  if(page==='profile'&&!modal.open)drawList();
 });
 const tasks={open:'Открой дораму',like:'Добавь в избранное',chat:'Спроси Вики',quiz:'Пройди дорамометр',gift:'Забери подарок',guess:'Угадай дораму',rate:'Оцени дораму',episode:'Посмотри серию'};
@@ -70,6 +93,7 @@ function startProfile(){
  me={history:{},finished:[],seconds:0,auto:true,xp:0,coins:0,daily:[],cards:[],toys:[],gifts:[],look:0,theme:vk?'auto':'dark',...local('_cinema',{})};
  if(starting&&['auto','dark','light'].includes(mode))me.theme=mode;
  rememberGuest();restoreFrames();applyLook();resetDay();
+ if(typeof updateTrackingUI==='function')updateTrackingUI();
 }
 function resetDay(){
  if(me.date===today())return;
@@ -86,7 +110,12 @@ function quest(k){
   if(!received)me.gifts=[...(me.gifts||[]),day];
   if(received||marked){if(!marked)me.daily.push(k);if(!received||!marked)saveMe();return}
  }else if(me.daily.includes(k))return;
- me.daily.push(k);grant(k==='gift'?15:5);albumQuestReward().then(card=>{if(card)message('Карточка за задания: '+albumName(card))}).catch(()=>{});
+ me.daily.push(k);
+ if(typeof recordRewardNotification==='function')recordRewardNotification('quest:'+me.date+':'+k,'quest','Задание выполнено',tasks[k]+' · +'+(k==='gift'?15:5)+' XP');
+ grant(k==='gift'?15:5);const owner=me,day=me.date;albumQuestReward().then(card=>{if(card&&me===owner){
+  const name=albumName(card);if(typeof recordRewardNotification==='function'&&recordRewardNotification('card:quest:'+day,'card','Карточка за задания',name))saveMe();
+  message('Карточка за задания: '+name);
+ }}).catch(()=>{});
  document.querySelectorAll('[data-balance]').forEach(x=>x.textContent=me.coins);
 }
 function foxIndex(){
@@ -134,7 +163,12 @@ function achievementRows(){
 function unlockAchievements(){
  const before=(me.unlockedAchievements||[]).length;
  const unlocked=achievementRows().filter(x=>x.won).map(x=>x.id);
- if(unlocked.length!==before||unlocked.some(x=>!me.unlockedAchievements?.includes(x))){me.unlockedAchievements=unlocked;return true}
+ if(unlocked.length!==before||unlocked.some(x=>!me.unlockedAchievements?.includes(x))){
+  const fresh=achievementRows().filter(x=>x.won&&!me.unlockedAchievements?.includes(x.id));
+  me.unlockedAchievements=unlocked;
+  if(typeof recordRewardNotification==='function')for(const x of fresh)recordRewardNotification('achievement:'+x.id,'achievement','Достижение получено',x.name);
+  return true;
+ }
  return false;
 }
 function awards(){
@@ -233,7 +267,7 @@ function profileOverview(){
  <section class="dashPanel dashNextReward">${sectionHead('Ближайшая награда','')}
  ${next?`<div class="dashRewardPreview">${framePreview(nextReward)}<div><b>${next.name}</b><small>${next.task}</small>${frameStatus(nextReward,true)}</div></div><button class="link" data-try-frame="${nextReward}">Посмотреть задание ›</button>`:'<p>Все четыре коллекционные рамки получены!</p>'}
  <button class="link" data-nav="profile-rewards">Все награды ›</button></section></aside>
- </div><section class="dashPanel">${sectionHead('Твой киномир','Персональные инструменты и активности')}<div class="dashShortcuts">${profileCard('Дорамный паспорт','Карта просмотренных стран','data-map','layers')}${profileCard('Мой год в дорамах','Персональная статистика','data-year','star')}${profileCard('Дорама-метр','15 вопросов · новый набор','data-quiz','glint')}${profileCard('Календарь','Премьеры и новые серии','data-calendar','sets')}${profileCard('Уведомления','Отслеживаемые дорамы и новые серии','data-track-inbox','bell')}${profileCard('Для двоих','Совпадение вкусов','data-match','heart')}${profileCard('Колесо судьбы','Случайная дорама','data-fate','glint')}${profileCard('Кто ты в дораме?','Тест на персонажа','data-character','user')}${personalMode()?'':profileCard('Сообщество','Обсуждения и подборки зрителей','data-community','user')}</div></section>`;
+ </div><section class="dashPanel">${sectionHead('Твой киномир','Персональные инструменты и активности')}<div class="dashShortcuts">${profileCard('Дорамный паспорт','Карта просмотренных стран','data-map','layers')}${profileCard('Мой год в дорамах','Персональная статистика','data-year','star')}${profileCard('Дорама-метр','15 вопросов · новый набор','data-quiz','glint')}${profileCard('Календарь','Премьеры и новые серии','data-calendar','sets')}${profileCard('Уведомления','Награды, задания и новые серии','data-track-inbox','bell')}${profileCard('Для двоих','Совпадение вкусов','data-match','heart')}${profileCard('Колесо судьбы','Случайная дорама','data-fate','glint')}${profileCard('Кто ты в дораме?','Тест на персонажа','data-character','user')}${personalMode()?'':profileCard('Сообщество','Обсуждения и подборки зрителей','data-community','user')}</div></section>`;
 }
 function profileLibrary(){
  const counts=[1,2,3,4].map(state=>visible().filter(d=>progress(d).state===state).length);

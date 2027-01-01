@@ -198,6 +198,29 @@ async function rememberAccount(acc,remember){
   else throw Error();
  }catch{sessionMessage='Автовход недоступен. Сохрани личный код.'}
 }
+// The VK viewer is not a cloud account. An empty, acknowledged slot is
+// deliberately distinguished from a timeout, missing record or malformed code.
+async function readVKProfileSlot(){
+ const current=vkViewer;
+ if(!current||!trustedVKFrame())throw Error('Открой мини-приложение ВК.');
+ const {keys}=await bridgeRequest('VKWebAppStorageGet',{keys:[profileSlot]});
+ if(vkViewer!==current)throw Error('Профиль изменился.');
+ const rows=Array.isArray(keys)?keys.filter(x=>x?.key===profileSlot):[];
+ if(rows.length!==1||typeof rows[0].value!=='string')throw Error('ВК не подтвердил хранилище профиля. Повтори проверку.');
+ const code=rows[0].value;
+ if(code&&!/^[a-f0-9]{32}$/i.test(code))throw Error('Сохранённая привязка ВК повреждена. Не создаём другой профиль.');
+ return code;
+}
+async function restoreVKCloudCode(code){
+ const current=vkViewer;
+ if(!current||!code)throw Error('ВК не передал привязку профиля.');
+ const acc=await accountKeys(code),r=await reloadProfile(acc);
+ if(vkViewer!==current||account&&account.key!==acc.key)throw Error('Профиль изменился.');
+ acc.linked=true;sessionMessage='';
+ await installRecoveredProfile(acc,r.data,r.version,r.payload);
+ if(typeof socialRequest==='function'){try{const status=await socialRequest('auth.vkconfirm',{code:acc.code});if(account===acc)acc.socialLinks=status.links}catch{}}
+ return acc;
+}
 async function connectProfile(tryVK=false){
  if(account||googleViewer||loginBusy)return;
  if(vk&&!tryVK&&local('_signedOut',false))return;
@@ -209,16 +232,13 @@ async function connectProfile(tryVK=false){
    if(!vkViewer){if(tryVK)await bridgeRequest('VKWebAppInit');else if(!await init)throw Error()}
    if(!vkViewer){const user=readVKViewer(await bridgeRequest('VKWebAppGetUserInfo'));activateViewer('vk',user);loadSaved()}
    if(!vkViewer)return;
-   try{
-    const r=await bridgeRequest('VKWebAppStorageGet',{keys:[profileSlot]});
-    code=r.keys.find(x=>x.key===profileSlot)?.value||'';
-   }catch{sessionMessage='ВК не ответил на запрос синхронизации. Можно войти по коду.'}
-  }else{if(typeof resumeGoogle==='function'&&await resumeGoogle())return;try{code=localStorage.getItem(rememberKey())||''}catch{}}
-  if(code){
-   const acc=await accountKeys(code),r=await reloadProfile(acc);
-   acc.linked=!!vk;sessionMessage='';
-   await installRecoveredProfile(acc,r.data,r.version,r.payload);
-   if(vkViewer&&typeof socialRequest==='function'){try{const status=await socialRequest('auth.vkconfirm',{code:acc.code});acc.socialLinks=status.links}catch{}}
+   try{code=await readVKProfileSlot()}catch(e){sessionMessage=e.message||'ВК не ответил на запрос синхронизации.';return}
+   if(code)await restoreVKCloudCode(code);
+   else sessionMessage='ВК подтверждён. Подключи общий профиль для оценок, комментариев и синхронизации.';
+  }else{
+   if(typeof resumeGoogle==='function'&&await resumeGoogle())return;
+   try{code=localStorage.getItem(rememberKey())||''}catch{}
+   if(code){const acc=await accountKeys(code),r=await reloadProfile(acc);acc.linked=false;sessionMessage='';await installRecoveredProfile(acc,r.data,r.version,r.payload)}
   }
  }catch(e){
   sessionMessage=code?'Автовход не удался. Проверь подключение или введи личный код.':'ВК не передал данные. Открой мини-приложение внутри ВК или создай профиль на устройстве.';
@@ -226,9 +246,10 @@ async function connectProfile(tryVK=false){
  }finally{
   loginBusy=false;updateViewer();
   if(tryVK){
+   if(vkViewer&&!account&&typeof vkCloudDialog==='function'){vkCloudDialog();return}
    if(vkViewer&&modal.querySelector('[data-signin]')&&modal.open)modal.close();
    if(vkViewer&&page!=='profile')navigate('profile');
-   message(vkViewer?'Вход выполнен':sessionMessage||'Открой приложение внутри ВК.');
+   message(account?'Вход выполнен · профиль синхронизирован':sessionMessage||'Открой приложение внутри ВК.');
   }
  }
 }
@@ -236,7 +257,7 @@ function logoutProfile(deleted=false){
  clearTimeout(profileTimer);profileTimer=null;
  try{localStorage.removeItem(rememberKey())}catch{}
  if(googleViewer||vkWebViewer){if(googleViewer)window.google?.accounts?.id?.disableAutoSelect();if(typeof clearSocialSession==='function')clearSocialSession()}
- account=null;vkViewer=null;googleViewer=null;vkWebViewer=null;sessionMessage='';
+ account=null;vkViewer=null;googleViewer=null;vkWebViewer=null;sessionMessage='';if(typeof cloudGateReturn!=='undefined')cloudGateReturn=null;
  if(typeof resetTracking==='function')resetTracking();
  switchStorage(guestKey);
  if(vk)persist('_signedOut',true);
@@ -284,18 +305,24 @@ function editAccount(mode){
   guarded(async()=>{
    if(login){
     const acc=await accountKeys(data.get('pass')),r=await reloadProfile(acc);
+    if(vkViewer&&data.has('remember')&&typeof confirmedVKStorage==='function'){await confirmedVKStorage(acc.code);acc.linked=true}
     sessionMessage='';await installRecoveredProfile(acc,r.data,r.version,r.payload);
-    await rememberAccount(acc,data.has('remember'));updateViewer();modal.close();message('С возвращением, '+account.name+'!');
+    if(vkViewer&&acc.linked){try{const status=await socialRequest('auth.vkconfirm',{code:acc.code});if(account===acc)acc.socialLinks=status.links}catch{}}
+    else await rememberAccount(acc,data.has('remember'));
+    updateViewer();if(typeof cloudGateReturn!=='undefined'&&cloudGateReturn&&typeof finishCloudGate==='function')finishCloudGate();else modal.close();message('С возвращением, '+account.name+'!');
     return;
    }
    const name=data.get('nick').trim(),portrait=Number(data.get('face'));
    if(!name||name.length>32||!choices.some(([,id])=>id===portrait)||/[<>\x00-\x1f]/.test(name))throw Error('Введи имя без угловых скобок, до 32 символов.');
+   if(vkViewer&&data.has('remember')){const existing=await readVKProfileSlot();if(existing)throw Error('ВК уже связан с профилем. Восстанови его, чтобы не создать дубль.')}
    const acc=await accountKeys(newProfileCode());
    const record=snapshotProfile(name,portrait);
    const payload=await sealProfile(acc,record);
    const r=await profileRequest(acc,'register',{payload});
+   if(vkViewer&&data.has('remember')&&typeof confirmedVKStorage==='function'){await confirmedVKStorage(acc.code);acc.linked=true}
    sessionMessage='';installProfile(acc,record,r.version);
-   await rememberAccount(acc,data.has('remember'));
+   if(vkViewer&&acc.linked){try{const status=await socialRequest('auth.vkconfirm',{code:acc.code});if(account===acc)acc.socialLinks=status.links}catch{}}
+   else await rememberAccount(acc,data.has('remember'));
    updateViewer();codeDialog(true);
   });
  };

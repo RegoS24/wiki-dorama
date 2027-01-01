@@ -1,6 +1,24 @@
 'use strict';
 // A social sign-in can open the same encrypted cloud profile across providers.
 const signedIn=()=>!!(account||connection()||devicePerson);
+const cloudGateLabel=()=>vkViewer&&!account?'Подключить общий профиль':'Войти';
+let cloudGateReturn=null;
+function openCloudGate(){
+ if(loginBusy)return message('Проверяем профиль…');
+ if(vkViewer&&!account&&typeof vkCloudDialog==='function'){
+  cloudGateReturn=modal.open?(modal.dataset.titleId?{id:+modal.dataset.titleId}:modal.dataset.actorName?{actor:modal.dataset.actorName}:modal.querySelector('#trackInboxBody')?{inbox:true}:null):null;
+  return vkCloudDialog();
+ }
+ return signInChoices();
+}
+function finishCloudGate(){
+ const target=cloudGateReturn;cloudGateReturn=null;modal.close();
+ if(target?.id&&available(movie(target.id)))return details(movie(target.id));
+ if(target?.actor)return actorPage(target.actor);
+ if(target?.inbox)return openTrackingInbox();
+ navigate('profile');
+}
+
 const providerName=()=>account?.socialLinks?.google&&account?.socialLinks?.vk?'Google + ВКонтакте':googleViewer?'Google':vkViewer||vkWebViewer?'ВКонтакте':account?'Wiki Dorama':devicePerson?'На устройстве':'Без входа';
 const validClient=()=>/^[0-9]+-[A-Za-z0-9_-]+\.apps\.googleusercontent\.com$/.test(googleWebClientId);
 const googleSite=(typeof newVKProfileScope!=='undefined'&&newVKProfileScope||location.hostname==='wikidorama.online')?'https://wikidorama.online/#profile':'https://regos24.github.io/wiki-dorama/ru/#profile';
@@ -201,11 +219,13 @@ function providerButtons(google=true){
 function cloudActions(){
  if(account)return `<div class="accountLinks"><button class="link" data-account="sync">Синхронизация</button><button class="link" data-account="code">Личный код</button><button class="link" data-account="delete">Удалить профиль</button></div><small id="syncState">${esc(account.label)}</small>`;
  if(localEdition)return '';
+ if(vkViewer&&!account)return '<div class="accountLinks"><button class="primary" data-member="cloud-gate">Подключить общий профиль</button></div>';
  if(personalMode())return '<button class="link" data-account="checkOnline">Проверить связь с облаком</button>';
  return '<div class="accountLinks"><button class="link" data-account="login">Войти по коду</button><button class="link" data-account="new">Создать облачный профиль</button></div>';
 }
 function signInChoices(){
  if(loginBusy)return message('Проверяем профиль…');
+ if(vkViewer&&!account&&typeof vkCloudDialog==='function')return vkCloudDialog();
  accountDialog('Вход в Wiki Dorama',`<div class="authFlow" data-signin><p class="authLead">${vk?'Выбери удобный способ входа, чтобы настроить личный профиль.':'Сохраняй любимые дорамы, историю и настройки в своём профиле.'}</p>
  ${providerButtons()}<div class="authDivider"><span>или</span></div><button class="secondary deviceChoice" data-account="device">${icon('user')}${devicePerson?'Настроить профиль':'Создать профиль на устройстве'}</button>
  ${cloudActions()}${!vk&&typeof googleOrigin==='function'&&googleOrigin()?'<button class="secondary authBack" data-member="google-code">У меня есть код привязки</button>':''}${page!=='profile'?'<button class="link guestContinue" data-member="library">Открыть мой профиль</button>':''}<p class="authNote">${vk?'Вход через ВК использует имя и фото аккаунта.'+(typeof newVKProfileScope!=='undefined'&&newVKProfileScope?' Прежняя библиотека сохранена отдельно. Создай новый облачный профиль или привяжи профиль с wikidorama.online в настройках.':''):location.hostname==='wikidorama.online'?'Вход через VK ID вернёт тебя на этот сайт. Google и гостевой профиль также доступны в браузере.':'Вход через ВК откроет новую версию мини-приложения с отдельной базой. Твой профиль этой версии сайта остаётся здесь.'}</p></div>`);
@@ -234,7 +254,7 @@ function copyGuestLibrary(){
 }
 function profileHeader(){
  const active=signedIn(),title=loginBusy&&!active?'Открываем профиль…':active?profileName():'Твой киномир';
- const badge=active?providerName()+(account&&connection()?' · Облако':''):'Личный киномир · Wiki Dorama';
+ const badge=active?providerName()+(account&&connection()?' · Облако':vkViewer&&!account?' · облако не подключено':''):'Личный киномир · Wiki Dorama';
  const bio=me.bio||(!active?'Собирай любимые дорамы, следи за сериями и открывай новые истории.':'');
  const cover=me.cover==null&&festival()?{...me,cover:3}:me;
  return `<div class="identityHero ${active?'identified':''}">
@@ -246,7 +266,7 @@ function profileHeader(){
  <div class="actionLine">${'<button '+(loginBusy?'disabled':'')+' class="'+(active||fileEdition?'primary':'link')+'" data-account="device">'+icon('edit')+(active?'Редактировать профиль':'Создать профиль на устройстве')+'</button>'}
  ${devicePerson&&!connection()&&!account&&!fileEdition?'<button class="glass" data-member="signin">Войти</button>':''}
  ${active?'<button class="glass" data-nav="profile-settings">'+icon('tune')+'Настройки</button>':''}</div>
- ${account?'<small class="profileSync" data-sync-label>'+esc(account.label)+'</small>':active?'<small class="profileSync">Данные на этом устройстве</small>':''}
+ ${account?'<small class="profileSync" data-sync-label>'+esc(account.label)+'</small>':active?'<small class="profileSync">'+(vkViewer?'ВК подтверждён · подключи общий профиль':'Данные на этом устройстве')+'</small>':''}
  </div></div>`;
 }
 function profileAccess(){
@@ -339,6 +359,7 @@ function viewerSettings(part=0,preferred=null){
 document.addEventListener('click',e=>{
  const action=e.target.closest('[data-member]')?.dataset.member;
  if(action==='open')return signedIn()?navigate('profile'):signInChoices();
+ if(action==='cloud-gate')return openCloudGate();
  if(action==='library'){modal.close();navigate('profile');return}
  if(action==='google')return signGoogle();
  if(action==='vk-web')return signVKWeb();
