@@ -268,9 +268,22 @@ function episodeGrid(d,seasons,v){
   return `<button type="button" class="episodeTile" data-episode-number="${number}" aria-pressed="${number===v.episode}" aria-label="Серия ${number}${checked?', просмотрена':''}">${number}${checked?'<span aria-hidden="true">✓</span>':''}</button>`;
  }).join('')+'</div>';
 }
+// A real, non-playing visual shell. Never invent episode/translation or quality data.
+function cinemaPendingMarkup(d){
+ const paths={volume:'<path d="M3 9h4l5-4v14l-5-4H3zm12-2a7 7 0 0 1 0 10m3-13a10 10 0 0 1 0 16"/>',full:'<path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/>'};
+ const glyph=k=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+paths[k]+'</svg>';
+ const disabled=(label,content,cls='')=>'<button type="button" disabled class="cinemaPendingControl '+cls+'" aria-label="'+label+'">'+content+'</button>';
+ return '<div class="cinemaPending" aria-label="Плеер Wiki Dorama">'+
+ '<div class="cinemaPendingBackdrop" aria-hidden="true"></div>'+
+ '<div class="cinemaPendingToolbar">'+disabled('Выбор серии','Серия <span>⌄</span>','cinemaPendingPick')+disabled('Выбор озвучки','Озвучка <span>⌄</span>','cinemaPendingPick')+'</div>'+
+ '<div class="cinemaPendingCenter" role="status">'+disabled('Воспроизвести',icon('play'),'cinemaPendingPlay')+'<b>Серии пока недоступны</b><small>Просмотр откроется после подключения серий.</small></div>'+
+ '<div class="cinemaPendingTransport">'+
+ '<input class="cinemaPendingSeek" type="range" min="0" max="100" value="0" disabled aria-label="Позиция просмотра">'+
+ '<div class="cinemaPendingRow">'+disabled('Воспроизвести',icon('play'))+disabled('Громкость',glyph('volume'))+'<span class="cinemaPendingClock">00:00 / —:—</span><span class="cinemaPendingSpacer"></span>'+disabled('Качество видео','HD','cinemaPendingQuality')+disabled('Скорость воспроизведения',icon('tune'))+disabled('Полноэкранный режим',glyph('full'))+'</div></div></div>';
+}
 function renderEpisodes(d,selected){
  updateTopics(d);const list=episodes(d),host=$('#series');
- if(!list.length){host.innerHTML='<div class="cinemaPending" role="status"><span class="cinemaPendingIcon" aria-hidden="true">'+icon('play')+'</span><b>Серии пока недоступны</b><small>Плеер появится здесь, когда будут доступны разрешённые серии.</small></div>';return}
+ if(!list.length){host.innerHTML=cinemaPendingMarkup(d);return}
  const p=progress(d),first=list.filter(x=>x.season===list[0].season&&x.episode===list[0].episode);
  const pref=me.voiceById?.[d.id],pool=list.filter(x=>x.season===p.season&&x.episode===p.episode);
  const match=pool.length?pool:first;
