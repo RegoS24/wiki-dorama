@@ -319,7 +319,7 @@ function drawList(){
  if(!area)return;
  if(page==='home'){
   replaceListMarkup(area,homeRows());
- }else if(page==='community'){mountCommunityPage(area);
+ }else if(page==='community'){mountClubFeedPage(area);
  }else if(page==="profile"){replaceListMarkup(area,profileView());
  }else if(page==='collections'&&!activeSet){
   replaceListMarkup(area,clubStrip()+personalSets()+collectionsOverview());

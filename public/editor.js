@@ -46,7 +46,7 @@ async function rpc(op,fields={}){
   if(!r.ok)throw Error('Открой панель под аккаунтом владельца');
   ticket=await r.json();
  }
- const r=await serviceRequest(op,JSON.stringify({op,key:identity,ticket,...fields,profileKey:['load','rate','actor.rating','actor.rate','reviews','feedback','revise','remove','comment.report','myPosts','myCard','react','publishCard','problem','community.list','community.feed','community.state','community.follow'].includes(op)?account?.key:undefined}));
+ const r=await serviceRequest(op,JSON.stringify({op,key:identity,ticket,...fields,profileKey:['load','rate','actor.rating','actor.rate','reviews','feedback','revise','remove','comment.report','myPosts','myCard','react','publishCard','problem','community.list','community.feed','community.state','community.follow','club.feed','club.post','club.publish','club.comments','club.comment','club.react','club.vote','club.image','club.report','club.moderate','club.leaders','club.awards','club.claim'].includes(op)?account?.key:undefined}));
  let result;
  try{result=await r.json()}catch{const e=Error('Некорректный ответ сервиса');e.status=r.status;throw e}
  if(!r.ok||result.error){const e=Error(result.error||'Нет подключения к каталогу');e.status=r.status;throw e}

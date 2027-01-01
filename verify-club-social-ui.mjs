@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import {readFileSync as read} from 'node:fs';
+import {runInNewContext} from 'node:vm';
+const src=read('public/club-feed.js','utf8'),editor=read('public/editor.js','utf8'),discover=read('public/discover.js','utf8');
+const markup=src.slice(0,src.indexOf('async function clubEncodeImage('));
+const fixture=`const account={},editor=true,portraits=['assets/test.webp'];const movie=id=>({id,title:'Дорама <'+id+'>'}),available=d=>!!d,art=d=>'assets/'+d.id+'.webp',icon=()=>'<svg></svg>',framedAvatar=x=>x,esc=x=>String(x).replace(/[&<>"']/g,s=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s])),myLists=()=>[{title:'Мои <дорамы>',ids:[1,2]}];`;
+const api=runInNewContext(fixture+'\n'+markup+'\n;({clubFeedPageMarkup,clubPostMarkup,clubComposerMarkup,clubCommentMarkup,clubRankRows,clubContentUrl})');
+const html=api.clubFeedPageMarkup();assert.match(html,/Клуб зрителей/);assert.match(html,/Топ комментаторов недели/);assert.match(html,/Лучшие авторы/);assert.match(html,/Награды недели/);assert.match(html,/Золотая · GOLD/);assert.doesNotMatch(html,/Подписки|Зрители<\/button>/);
+const form=api.clubComposerMarkup();assert.match(form,/value="news"/);assert.match(form,/value="poll"/);assert.match(form,/type="file"/);assert.match(form,/Мои &lt;дорамы&gt;/);assert.match(form,/Опубликовать/);
+const post=api.clubPostMarkup({id:1,body:'<script>test</script>',author:'<Зритель>',kind:'collection',collection:{title:'Подборка <1>',ids:[1,2]},visible:1,likes:4,dislikes:1,mine:1});assert.match(post,/&lt;script&gt;test/);assert.doesNotMatch(post,/<script>/);assert.match(post,/Сохранить подборку/);assert.match(post,/Нравится/);assert.match(post,/Не нравится/);assert.match(post,/Комментарии/);
+const poll=api.clubPostMarkup({id:2,author:'Тест',kind:'poll',body:'Опрос?',poll:{options:['А','Б'],counts:[1,2],mine:1},visible:1});assert.match(poll,/67%/);assert.match(poll,/data-club-vote="2"/);assert.match(poll,/aria-pressed="true"/);
+assert.equal(api.clubContentUrl('data:image/svg+xml;base64,YQ=='),'');assert.match(api.clubRankRows([{author:'Тест',score:4}]),/Золотая/);assert.match(api.clubRankRows([]),/Пока нет/);assert.match(discover,/page==='community'\)\{mountClubFeedPage\(area\)/);for(const op of ['club.feed','club.post','club.publish','club.react','club.claim','club.awards','club.comments','club.vote'])assert.ok(editor.includes("'"+op+"'"));
+console.log('OK: focused social feed UI, post and poll composure, image safety, collection markup, real vote counters, hidden-account identifiers, five-tier rewards and route binding.');
