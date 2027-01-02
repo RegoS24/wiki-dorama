@@ -26,3 +26,12 @@ let observedPlain=false;const frame={title:'',src:''},host={dataset:{},innerHTML
 const direct=runInNewContext(src.slice(beginDirect,endDirect)+';renderKodikSeries',{videoSource:url=>({kodik:true,embed:url}),stopVideo(){},playing:null,setupPlayerTools(d,v,s,session,start,plain){observedPlain=plain;assert.equal(start,0);assert.equal(session.frame,frame)}});
 const fixture={url:'https://kodikplayer.com/serial/123/fixture123',season:1,episode:1};direct({title:'Fixture'},[fixture],null,host);assert.match(host.innerHTML,/class="kodikFrame"/);assert.match(host.innerHTML,/<iframe/);assert.doesNotMatch(host.innerHTML,/<button|<select|autoplay|data-cinema-play/);assert.equal(frame.src,fixture.url);assert.equal(observedPlain,true);assert.match(css,/kodikFrame\{[^}]*border:1px solid var\(--stroke\)/);
 console.log('OK: full-title Kodik iframe has only a gold frame, no external controls or autoplay, safe tracking in background.');
+
+// The provider owns fullscreen; ordinary gold framing must not limit the fullscreen viewport.
+assert.match(src, /<iframe[^>]+allowfullscreen[^>]+fullscreen; picture-in-picture/);
+assert.match(css, /kodikFrame iframe:is\(:fullscreen, :-webkit-full-screen\)/);
+const fullRule=css.match(/kodikFrame iframe:is\(:fullscreen, :-webkit-full-screen\),\s*html[^\{]+\{([^}]+)\}/)?.[1];
+assert.ok(fullRule);
+for(const declaration of ['width:100%!important','height:100%!important','aspect-ratio:auto!important','max-width:none!important','max-height:none!important','border-radius:0!important'])assert.ok(fullRule.includes(declaration));
+assert.match(css,/kodikFrame iframe\{[^}]*aspect-ratio:16\/9/);
+console.log('OK: native fullscreen expands the iframe to the available viewport; the normal 16:9 frame remains unchanged.');
