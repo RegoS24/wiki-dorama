@@ -430,14 +430,19 @@ function rewardNoticeVisual(e){
  if(e.kind==='frame'&&kind==='frame'&&/^\d+$/.test(id)&&typeof avatarFrames!=='undefined'&&avatarFrames[+id])return {name:avatarFrames[+id].name,detail:avatarFrames[+id].task||e.detail,art:framePreview(+id)};
  if(e.kind==='avatar'&&kind==='avatar'&&/^\d+$/.test(id)&&typeof avatarDefinition==='function'&&avatarDefinition(+id))return {name:avatarDefinition(+id).name,detail:avatarDefinition(+id).task||e.detail,art:avatarPreview(+id)};
  if(e.kind==='card'&&typeof albumKeys==='function'){
-  const keys=albumKeys(),matches=keys.filter(k=>albumName(k)===e.detail),key=e.cardKey&&keys.includes(e.cardKey)?e.cardKey:matches.length===1?matches[0]:null;
-  if(key){const c=albumCard(key);if(c.image)return {name:c.name,detail:albumRanks[c.rank].name,art:'<img class="rewardNoticePoster" src="'+esc(c.image)+'" alt="" referrerpolicy="no-referrer" loading="lazy">'}}
+  const keys=albumKeys(),matches=keys.filter(k=>albumName(k)===e.detail),key=e.cardKey&&/^[ad]:.{1,120}$/.test(e.cardKey)?e.cardKey:matches.length===1?matches[0]:null;
+  if(key){
+   const c=albumCard(key),r=albumRanks[c.rank];
+   if(r){const photo=c.image?'<img class="rewardNoticeCardPhoto" src="'+esc(c.image)+'" alt="" referrerpolicy="no-referrer" decoding="sync">':'<span class="rewardNoticeCardFallback">'+icon('sets')+'</span>';
+    return {name:c.name,detail:r.name,art:'<span class="rewardNoticeCard noticeRarity-'+c.rank+'" aria-label="'+esc(r.name)+'">'+photo+'<img class="rewardNoticeCardFrame" src="'+esc(albumArt(r.art))+'" alt="" decoding="sync"></span>'};
+   }
+  }
  }
  return {name:e.detail,detail:'',art:'<span class="trackEmblem">'+icon(({quest:'check',achievement:'star',frame:'glint',avatar:'user',card:'sets'})[e.kind]||'bell')+'</span>'};
 }
 function notificationRows(state=trackingOwner===account?.key?trackingCache:null){
  const rewards=typeof visibleRewardNotifications==='function'?visibleRewardNotifications():[];
- const rows=rewards.map(e=>{const v=rewardNoticeVisual(e);return {id:e.id,kind:e.kind,seen:e.seen,stamp:e.stamp,name:v.name||e.title,label:e.title,art:v.art}});
+ const rows=rewards.map(e=>{const v=rewardNoticeVisual(e);return {id:e.id,kind:e.kind,seen:e.seen,stamp:e.stamp,name:v.name||e.title,label:e.title+(e.kind==='card'&&v.detail?' · '+v.detail:''),art:v.art}});
  for(const e of trackingVisibleState(state)?.notifications||[]){
   const d=movie(e.id),name=d?.title||'Дорама',stamp=Number.isFinite(e.stamp)?e.stamp:Date.parse(e.date);
   rows.push({id:episodeReadReceipt(e),kind:'episode',seen:!!e.seen,stamp:Number.isFinite(stamp)?stamp:0,name:name+' · '+epText(e.episode),label:e.kind==='available'?'Серия добавлена в каталог':'Эфир по расписанию',art:d?'<img class="rewardNoticePoster" alt="" src="'+esc(art(d))+'">':'<span class="trackEmblem">'+icon('bell')+'</span>'});

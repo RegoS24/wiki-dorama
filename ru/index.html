@@ -1837,6 +1837,17 @@ html[data-theme] body>header .trackBell{display:grid;visibility:visible;opacity:
 .noticeEmpty p{margin:0}
 @media(max-width:540px){.noticeRow{grid-template-columns:48px minmax(0,1fr);gap:8px 10px;padding:10px}.noticeRow .rewardNoticeArt{width:48px;height:48px}.noticeActions{grid-column:2;flex-direction:row;justify-content:flex-start;gap:8px}.noticeActions button{min-height:36px;padding:5px 8px}.noticeCopy b{font-size:.94rem}}
 
+/* Miniature collectible artwork: the exact album regalia is layered over the
+   original photograph, never replaced with a generic outline or avatar frame. */
+.noticeRow .rewardNoticeArt[data-kind=card]{height:78px;overflow:visible}
+.rewardNoticeCard{display:block;position:relative;width:56px;aspect-ratio:3/4;isolation:isolate;overflow:visible;flex:none}
+.rewardNoticeCardPhoto,.rewardNoticeCardFallback{position:absolute;inset:8% 6% 3%;width:88%;height:89%;object-fit:cover;object-position:center 35%;border-radius:8%;display:grid;place-items:center;z-index:1;background:var(--panel)}
+.rewardNoticeCardFallback svg{width:55%;height:55%;color:var(--gold)}
+.rewardNoticeCard .rewardNoticeCardFrame{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;display:block;z-index:2;pointer-events:none;border-radius:0}
+.rewardNoticeCard.noticeRarity-3 .rewardNoticeCardFrame{filter:drop-shadow(0 0 2px #d9463960)}
+.rewardNoticeCard.noticeRarity-4 .rewardNoticeCardFrame{filter:drop-shadow(0 0 3px #f7cc817f)}
+@media(max-width:540px){.noticeRow .rewardNoticeArt[data-kind=card]{height:64px}.rewardNoticeCard{width:48px}}
+
 /* Approved clean Dorama-meter: one canvas, no frame around the photo or answers. */
 /* Scope the wide desktop dialog to this quiz only; the generic dialog is 560px. */
 html[data-theme] #modal:has(.dmShell){width:min(calc(100vw - 48px),1000px);max-width:calc(100vw - 48px);padding:clamp(22px,3vw,34px);max-height:calc(100dvh - 40px);overflow-y:auto;scrollbar-width:thin}
@@ -17536,14 +17547,19 @@ function rewardNoticeVisual(e){
  if(e.kind==='frame'&&kind==='frame'&&/^\d+$/.test(id)&&typeof avatarFrames!=='undefined'&&avatarFrames[+id])return {name:avatarFrames[+id].name,detail:avatarFrames[+id].task||e.detail,art:framePreview(+id)};
  if(e.kind==='avatar'&&kind==='avatar'&&/^\d+$/.test(id)&&typeof avatarDefinition==='function'&&avatarDefinition(+id))return {name:avatarDefinition(+id).name,detail:avatarDefinition(+id).task||e.detail,art:avatarPreview(+id)};
  if(e.kind==='card'&&typeof albumKeys==='function'){
-  const keys=albumKeys(),matches=keys.filter(k=>albumName(k)===e.detail),key=e.cardKey&&keys.includes(e.cardKey)?e.cardKey:matches.length===1?matches[0]:null;
-  if(key){const c=albumCard(key);if(c.image)return {name:c.name,detail:albumRanks[c.rank].name,art:'<img class="rewardNoticePoster" src="'+esc(c.image)+'" alt="" referrerpolicy="no-referrer" loading="lazy">'}}
+  const keys=albumKeys(),matches=keys.filter(k=>albumName(k)===e.detail),key=e.cardKey&&/^[ad]:.{1,120}$/.test(e.cardKey)?e.cardKey:matches.length===1?matches[0]:null;
+  if(key){
+   const c=albumCard(key),r=albumRanks[c.rank];
+   if(r){const photo=c.image?'<img class="rewardNoticeCardPhoto" src="'+esc(c.image)+'" alt="" referrerpolicy="no-referrer" decoding="sync">':'<span class="rewardNoticeCardFallback">'+icon('sets')+'</span>';
+    return {name:c.name,detail:r.name,art:'<span class="rewardNoticeCard noticeRarity-'+c.rank+'" aria-label="'+esc(r.name)+'">'+photo+'<img class="rewardNoticeCardFrame" src="'+esc(albumArt(r.art))+'" alt="" decoding="sync"></span>'};
+   }
+  }
  }
  return {name:e.detail,detail:'',art:'<span class="trackEmblem">'+icon(({quest:'check',achievement:'star',frame:'glint',avatar:'user',card:'sets'})[e.kind]||'bell')+'</span>'};
 }
 function notificationRows(state=trackingOwner===account?.key?trackingCache:null){
  const rewards=typeof visibleRewardNotifications==='function'?visibleRewardNotifications():[];
- const rows=rewards.map(e=>{const v=rewardNoticeVisual(e);return {id:e.id,kind:e.kind,seen:e.seen,stamp:e.stamp,name:v.name||e.title,label:e.title,art:v.art}});
+ const rows=rewards.map(e=>{const v=rewardNoticeVisual(e);return {id:e.id,kind:e.kind,seen:e.seen,stamp:e.stamp,name:v.name||e.title,label:e.title+(e.kind==='card'&&v.detail?' · '+v.detail:''),art:v.art}});
  for(const e of trackingVisibleState(state)?.notifications||[]){
   const d=movie(e.id),name=d?.title||'Дорама',stamp=Number.isFinite(e.stamp)?e.stamp:Date.parse(e.date);
   rows.push({id:episodeReadReceipt(e),kind:'episode',seen:!!e.seen,stamp:Number.isFinite(stamp)?stamp:0,name:name+' · '+epText(e.episode),label:e.kind==='available'?'Серия добавлена в каталог':'Эфир по расписанию',art:d?'<img class="rewardNoticePoster" alt="" src="'+esc(art(d))+'">':'<span class="trackEmblem">'+icon('bell')+'</span>'});
