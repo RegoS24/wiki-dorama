@@ -23,9 +23,19 @@ console.log('OK: real available player keeps one themed shell, safe source and a
 // A full-title source or single episode uses only the framed provider iframe.
 const beginDirect=src.indexOf('function renderKodikSeries('),endDirect=src.indexOf('function renderEpisodes(',beginDirect);
 let observedPlain=false;const frame={title:'',src:''},host={dataset:{},innerHTML:'',querySelector:()=>frame};
-const direct=runInNewContext(src.slice(beginDirect,endDirect)+';renderKodikSeries',{videoSource:url=>({kodik:true,embed:url}),stopVideo(){},playing:null,setupPlayerTools(d,v,s,session,start,plain){observedPlain=plain;assert.equal(start,0);assert.equal(session.frame,frame)}});
+const direct=runInNewContext(src.slice(beginDirect,endDirect)+';renderKodikSeries',{URL,videoSource:url=>({kodik:true,embed:url}),stopVideo(){},playing:null,setupPlayerTools(d,v,s,session,start,plain){observedPlain=plain;assert.equal(start,0);assert.equal(session.frame,frame)}});
 const fixture={url:'https://kodikplayer.com/serial/123/fixture123',season:1,episode:1};direct({title:'Fixture'},[fixture],null,host);assert.match(host.innerHTML,/class="kodikFrame"/);assert.match(host.innerHTML,/<iframe/);assert.doesNotMatch(host.innerHTML,/<button|<select|autoplay|data-cinema-play/);assert.equal(frame.src,fixture.url);assert.equal(observedPlain,true);assert.match(css,/kodikFrame\{[^}]*border:1px solid var\(--stroke\)/);
 console.log('OK: full-title Kodik iframe has only a gold frame, no external controls or autoplay, safe tracking in background.');
+
+const drama2019='https://kodikplayer.com/serial/24058/f1c8e07c4632f9302be450514767a0fb/720p';
+const incorrectAnime='https://kodikplayer.com/serial/74740/a254a197a57ca98584c72eec34a12ee5/720p';
+for(const url of [drama2019,incorrectAnime]){
+ const v={url,season:1,episode:1};direct({id:3515,title:'Левша Эрэн'},[v],null,host);
+ assert.equal(frame.src,drama2019+'?only_translations=993,869');
+ direct({id:999,title:'Other drama'},[v],null,host);assert.equal(frame.src,url);
+}
+console.log('OK: only verified 2019 Eren translations, stale wrong player replaced, other title and normal controls untouched.');
+
 
 // The provider owns fullscreen; ordinary gold framing must not limit the fullscreen viewport.
 assert.match(src, /<iframe[^>]+allowfullscreen[^>]+fullscreen; picture-in-picture/);

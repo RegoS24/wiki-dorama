@@ -13224,6 +13224,14 @@ function cinemaPendingMarkup(d){
  // No extra controls, overlays, simulated transport, or automatic playback.
 function renderKodikSeries(d,list,selected,host){
  const v=list.includes(selected)?selected:list[0],src=videoSource(v.url);
+ // Kodik mislabeled the 2026 animated adaptation of Hidarikiki no Eren as the
+ // 2019 drama. Keep the two 2020 live-action translations available, never
+ // the mismatched Freedub Studio translation. Scope to the confirmed title.
+ if(String(d.id)==='3515'){
+  const path=new URL(src.embed).pathname;
+  if(/^\/serial\/74740\//.test(path))src.embed='https://kodikplayer.com/serial/24058/f1c8e07c4632f9302be450514767a0fb/720p';
+  if(/^\/serial\/(24058|23579)\//.test(new URL(src.embed).pathname))src.embed+='?only_translations=993,869';
+ }
  stopVideo();host.dataset.selected=v.url;
  host.innerHTML='<div class="kodikFrame"><iframe title="Плеер Kodik" loading="lazy" allowfullscreen allow="encrypted-media; fullscreen; picture-in-picture" sandbox="allow-scripts allow-same-origin allow-forms allow-presentation"></iframe></div>';
  const frame=host.querySelector('iframe'),session=playing={frame};
