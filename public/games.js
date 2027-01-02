@@ -164,6 +164,7 @@ function quest(k){
   if(received||marked){if(!marked)me.daily.push(k);if(!received||!marked)saveMe();return}
  }else if(me.daily.includes(k))return;
  me.daily.push(k);
+ if(typeof collectionRecordDay==='function')collectionRecordDay(me);
  if(typeof recordRewardNotification==='function')recordRewardNotification('quest:'+me.date+':'+k,'quest','Задание выполнено',tasks[k]+' · +'+(k==='gift'?15:5)+' XP');
  grant(k==='gift'?15:5);const owner=me,day=me.date;albumQuestReward().then(card=>{if(card&&me===owner){
   const name=albumName(card);if(typeof recordRewardNotification==='function'&&recordRewardNotification('card:quest:'+day,'card','Карточка за задания',name,card))saveMe();
@@ -426,7 +427,7 @@ function profileRewards(){
  else if(rewardTab==='avatars')content='<section class="rewardPanel rewardCollection dashAvatars">'+avatarGallery()+'</section>';
  else if(rewardTab==='cards')content=rewardCardsPanel();
  else content=`<div class="rewardOverview"><section class="rewardPanel rewardGoals"><div class="rewardPanelHead"><div><h2>Ближайшие цели</h2><p>Награды, до которых тебе осталось меньше всего.</p></div><span class="rewardCount">${best.length}</span></div><div class="rewardGoalsList">${best.length?best.map(rewardGoalCard).join(''):'<p class="rewardEmpty">Все награды уже получены. Отличная коллекция!</p>'}</div><div class="rewardMiniStats">${[['achievements','Достижения',stats.achievement],['frames','Рамки',stats.frame],['avatars','Аватарки',stats.avatar]].map(([key,title,stat])=>`<button data-reward-tab="${key}"><strong>${stat.won}/${stat.total}</strong><span>${title}</span><progress aria-label="${title}" max="${stat.total}" value="${stat.won}"></progress></button>`).join('')}</div></section>${rewardDaily(daily)}</div>${rewardGoldPreview(rows,stats)}`;
- return '<div class="rewardHub">'+rewardHero(rows,stats,daily)+rewardNavigation(stats)+'<div class="rewardTabContent">'+content+'</div></div>';
+ return '<div class="rewardHub">'+rewardHero(rows,stats,daily)+'<button class="secondary ccEntry" data-nav="collection-center">'+icon('sets')+' Коллекционный центр '+icon('prev')+'</button>'+rewardNavigation(stats)+'<div class="rewardTabContent">'+content+'</div></div>';
 }
 function profileAppearance(){
  const selected=presetCoverIndex(me),custom=privateCoverData(me);

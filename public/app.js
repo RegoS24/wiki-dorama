@@ -168,7 +168,7 @@ modal.onclick=e=>{
  const r=modal.getBoundingClientRect();
  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close();
 };
-modal.onclose=()=>{stopVideo();if(account?.pending&&!account.conflict)flushProfile().catch(()=>{});if(modal.querySelector(".passport"))modal.replaceChildren();if(page==="profile"||page==="home"||page==='collections'||page==='community'||page==='catalog'&&searchState().air)drawList();modal.querySelector("iframe")?.remove();toast.textContent='';document.body.append(toast)};
+modal.onclose=()=>{stopVideo();if(account?.pending&&!account.conflict)flushProfile().catch(()=>{});if(modal.querySelector(".passport"))modal.replaceChildren();if(page==="profile"||page==="home"||page==='collections'||page==='community'||page==='collection-center'||page==='catalog'&&searchState().air)drawList();modal.querySelector("iframe")?.remove();toast.textContent='';document.body.append(toast)};
 if('scrollRestoration' in history)history.scrollRestoration='manual';
 function deepLink(){
  if(clubLink(location.hash))return;
