@@ -9,9 +9,10 @@
 .ccEyebrow svg,.ccTodayHead svg{width:15px;height:15px;color:var(--cc-gold);flex:none}
 .ccHero h1{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:clamp(26px,3.8vw,52px);letter-spacing:-.03em;line-height:1.04;margin:7px 0 4px;color:var(--ink)}
 .ccHero p{font-size:clamp(14px,1.3vw,19px);font-weight:600;line-height:1.25;color:var(--muted);margin:0}
-.ccHeroArt{display:block;width:100%;height:auto;max-height:430px;min-height:0;object-fit:contain;align-self:center;filter:none;margin:-14px 0 -12px;pointer-events:none}
-.ccAlbum{align-self:end;display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;border:1px solid var(--cc-line)!important;border-radius:12px;padding:7px 23px;font-weight:750;font-size:clamp(15px,1.4vw,19px);z-index:1;color:var(--ink);background:var(--panel)!important}
+.ccHeroArt{display:block;width:100%;height:auto;max-height:490px;min-height:0;object-fit:contain;align-self:center;filter:none;margin:-14px 0 -12px;pointer-events:none}
+html[data-theme] .ccPage .ccAlbum{align-self:end;display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;border:1px solid var(--cc-line)!important;border-radius:12px;padding:7px 23px;font-weight:750;font-size:clamp(15px,1.4vw,19px);z-index:1;color:var(--ink)!important;background:var(--panel)!important}
 .ccAlbum svg,.ccSection .ccArrow svg{width:20px;height:20px;color:var(--cc-gold)}
+.ccAlbum svg:last-child{transform:rotate(180deg)}
 .ccToday{display:grid;grid-template-rows:auto repeat(3,minmax(100px,1fr));gap:10px;padding:13px 12px;align-content:stretch}
 .ccTodayHead{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin:0 0 4px}
 .ccTodayHead h2{display:flex;align-items:center;gap:5px;flex:1;font-family:Georgia,'Times New Roman',serif;font-size:clamp(20px,2vw,28px);margin:0;color:var(--ink)}
