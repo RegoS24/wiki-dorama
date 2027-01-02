@@ -11495,7 +11495,7 @@ function clubPostMarkup(r){
 }
 function clubCommentMarkup(c){return `<article class="clubComment" data-club-comment-id="${c.id}"><div class="clubPostMeta">${clubFeedAvatar(c)}<div><b>${esc(c.author||'Зритель')}</b><small>${clubFeedDate(c.created)}${c.parent?' · ответ':''}</small></div>${c.visible!==1?'<small class="clubChip">На проверке</small>':''}</div><p class="clubPostBody">${esc(c.body)}</p>${c.visible===1?`<div class="clubPostActions">${clubReactionMarkup(c,'comment')}<button class="link" data-club-reply="${c.id}" data-post="${c.post}" ${account?'':'disabled'}>Ответить</button>${account&&!c.own?`<button class="link" data-club-report="comment" data-entry="${c.id}">Жалоба</button>`:''}</div>`:''}${editor?`<button class="link" data-club-moderate="comment" data-entry="${c.id}" data-post="${c.post}" data-action="${c.visible?'hide':'approve'}">${c.visible?'Скрыть':'Опубликовать'}</button>`:''}</article>`}
 function clubRankRows(rows){return rows.length?rows.map((r,i)=>`<div class="clubLeaderboardRow"><span class="clubRankNumber">${i+1}</span>${clubFeedAvatar(r)}<div><b>${esc(r.author||'Зритель')}</b><small>${clubRankNames[4-i]} · ${Number(r.score)||0} очков</small></div></div>`).join(''):'<p class="hint">Пока нет участников с положительным рейтингом.</p>'}
-function clubComposerTeaser(){return `<button class="clubComposeTeaser" data-club-compose><span class="clubComposeAvatar">${icon('user')}</span><span class="clubComposeText"><b>${account?'Поделись впечатлениями':'Присоединяйся к обсуждению'}</b><small>Текст · фото · опрос · подборка</small></span><span class="clubComposeAction">${account?'Написать':'Войти'}</span></button>`}
+function clubComposerTeaser(){return `<button class="clubComposeTeaser" data-club-compose><span class="clubComposeAvatar">${icon('user')}</span><span class="clubComposeText"><b>${account?'Поделись впечатлениями':typeof vkViewer!=='undefined'&&vkViewer?'Заверши вход, чтобы общаться':'Присоединяйся к обсуждению'}</b><small>Текст · фото · опрос · подборка</small></span><span class="clubComposeAction">${account?'Написать':typeof vkViewer!=='undefined'&&vkViewer?'Продолжить с ВК':'Войти'}</span></button>`}
 function clubFeedPageMarkup(){return `<section class="clubSocialPage"><button class="link clubBreadcrumb" data-nav="home">‹ Главная</button><section class="clubSocialHero"><div><small class="communityEyebrow">WIKI DORAMA · СООБЩЕСТВО</small><h1>Клуб зрителей</h1><p>Делись впечатлениями, обсуждай дорамы и находи единомышленников.</p></div><div class="clubHeroEmblem" aria-hidden="true"><span>✦</span><svg viewBox="0 0 128 90" fill="none"><rect x="11" y="12" width="106" height="66" rx="8"/><path d="M30 12v66M98 12v66M11 27h19M11 45h19M11 63h19M98 27h19M98 45h19M98 63h19"/><path d="m60 31 19 14-19 14z"/></svg></div></section><div class="clubSocialLayout"><div class="clubSocialMain"><div class="clubFeedHeading"><div><h2 data-club-feed-title>Общая лента</h2><small>Публикации сообщества</small></div>${editor?'<button class="secondary" data-club-moderation aria-pressed="false">Модерация</button>':''}</div><div id="clubComposer">${clubComposerTeaser()}</div><section id="clubPosts" aria-live="polite"></section></div><aside class="clubSocialSide"><div class="clubSidebarTitle"><small>СООБЩЕСТВО</small><h2>Итоги недели</h2></div><section class="clubSideCard"><h3>Топ комментаторов недели</h3><div id="clubCommentLeaders">Загрузка…</div></section><section class="clubSideCard"><h3>Лучшие авторы</h3><div id="clubAuthorLeaders">Загрузка…</div></section><section class="clubSideCard"><h3>Лучшие комментарии</h3><div id="clubBestComments">Загрузка…</div></section><section class="clubSideCard clubPrizeCard"><h3>Награды недели</h3><ol class="clubRankPrizes">${clubRankNames.slice().reverse().map((n,i)=>`<li><span class="clubPrizeMark" data-tier="${4-i}" style="--tier:${albumRanks[4-i].color}">${i+1}</span><b>${n}</b></li>`).join('')}</ol><small>За следующие победы — новые карточки той же редкости.</small><div id="clubAwards"></div></section></aside></div></section>`}
 
 function clubComposerMarkup(){const sets=myLists();return `<form class="clubWriteForm" id="clubWriteForm"><h2>Новая публикация</h2><label>Тип<select name="kind"><option value="post">Пост</option><option value="poll">Опрос</option><option value="collection">Моя подборка</option>${editor?'<option value="news">Новость</option>':''}</select></label><textarea name="body" maxlength="1800" rows="4" placeholder="Что обсудим?" aria-label="Текст публикации"></textarea><div data-club-poll-fields hidden><small>От двух до шести вариантов</small>${Array.from({length:6},(_,i)=>`<input name="option" maxlength="80" placeholder="Вариант ${i+1}" aria-label="Вариант ${i+1}">`).join('')}</div><label data-club-collection-fields hidden>Подборка<select name="set"><option value="">Выбрать</option>${sets.map((x,i)=>`<option value="${i}">${esc(x.title)} · ${x.ids?.length||0}</option>`).join('')}</select></label><label>Фото<input name="image" type="file" accept="image/jpeg,image/png,image/webp"></label><img class="clubComposerPreview" alt="Предпросмотр фото" hidden><small>Публикация станет публичной после модерации. Не публикуй чужие личные данные.</small><div class="clubPostActions"><button type="button" class="link" data-club-cancel>Отмена</button><button type="submit" class="primary">Опубликовать</button></div><p role="status" data-club-status></p></form>`}
@@ -11504,7 +11504,7 @@ function mountClubFeedPage(area){
  const owner=account,scope=localKey;area.innerHTML=clubFeedPageMarkup();const root=area.querySelector('.clubSocialPage'),out=root.querySelector('#clubPosts'),composer=root.querySelector('#clubComposer');let rows=[],next=null,seq=0,busy=false,attachment='',photoSeq=0,pending=false;
  const active=()=>root.isConnected&&page==='community'&&account===owner&&localKey===scope;
  const identityFields=()=>({author:profileName(),portrait:Math.max(0,chosenPortrait()),frame:wornFrame()});
- const login=()=>signInChoices();
+ const login=()=>typeof openCloudGate==='function'?openCloudGate():signInChoices();
  function setPending(value){pending=!!value&&editor;root.querySelector('[data-club-feed-title]').textContent=pending?'На модерации':'Общая лента';const b=root.querySelector('[data-club-moderation]');if(b){b.textContent=pending?'Вернуться в ленту':'Модерация';b.setAttribute('aria-pressed',String(pending))}}
  async function load(append=false){if(!active()||append&&busy)return;const gen=++seq;busy=true;if(!append){rows=[];next=null;out.innerHTML='<p class="communityNotice">Загрузка…</p>'}try{const result=await rpc('club.feed',{offset:append?next||0:0,pending});if(!active()||gen!==seq)return;if(!Array.isArray(result.items))throw Error('Лента пока недоступна');const seen=new Set(rows.map(r=>r.id));for(const r of result.items)if(Number.isSafeInteger(r.id)&&!seen.has(r.id)){seen.add(r.id);rows.push(r)}next=result.next;out.innerHTML=rows.map(clubPostMarkup).join('')||(pending?'<div class="communityEmpty"><b>Нет публикаций на проверке</b></div>':'<div class="communityEmpty"><b>Пока нет публикаций</b><p>Начни разговор о любимой дораме.</p><button class="primary" data-club-compose>Написать пост</button></div>');if(Number.isInteger(next))out.insertAdjacentHTML('beforeend','<button class="secondary communityMore" data-club-more>Загрузить ещё</button>');for(const p of out.querySelectorAll('[data-club-picture]'))loadPhoto(p)}catch(e){if(active()&&gen===seq)out.innerHTML='<div class="communityEmpty"><b>Общая лента недоступна</b><p>Новые публикации не будут сохраняться, пока сервер клуба не подключён.</p><button class="secondary" data-club-refresh>Повторить</button></div>'}finally{if(gen===seq)busy=false}}
  async function loadPhoto(el){try{const id=Number(el.dataset.clubPicture),r=await rpc('club.image',{id});if(active()&&el.isConnected&&clubContentUrl(r.image))el.innerHTML='<img loading="lazy" alt="Фото публикации" src="'+esc(r.image)+'">'}catch{}}
@@ -13249,7 +13249,7 @@ function voteView(d){
  const summary=modal.querySelector('.bannerRating'),publicRating=ratingIndex().get(d.id);
  if(summary){summary.hidden=!publicRating;summary.textContent=publicRating?'★ '+ratingText(publicRating)+' · '+publicRating.count+' оценок':''}
  const vote=ratings.find(x=>x.title===d.id);
- $('#stars').innerHTML=[1,2,3,4,5].map(n=>`<button aria-label="${n} из 5" data-stars="${n}" class="${vote?.mine>=n?'gold':''}" ${account?'':'disabled'}>★</button>`).join('')+'<small>'+(vote?vote.average+' из 5 · оценок '+vote.n:'Оцени первым')+'</small>'+(account?'':'<button type="button" class="link" data-member="cloud-gate">'+(typeof cloudGateLabel==='function'&&cloudGateLabel()!=='Войти'?'Подключить общий профиль':'Войти, чтобы оценить')+'</button>');
+ $('#stars').innerHTML=[1,2,3,4,5].map(n=>`<button aria-label="${n} из 5" data-stars="${n}" class="${vote?.mine>=n?'gold':''}" ${account?'':'disabled'}>★</button>`).join('')+'<small>'+(vote?vote.average+' из 5 · оценок '+vote.n:'Оцени первым')+'</small>'+(account?'':'<button type="button" class="link" data-member="cloud-gate">'+(typeof cloudGateLabel==='function'&&cloudGateLabel()!=='Войти'?cloudGateLabel():'Войти, чтобы оценить')+'</button>');
  $('#stars').onclick=async e=>{
   const stars=+e.target.dataset.stars;if(!stars)return;
   if(!account){if(typeof openCloudGate==='function')openCloudGate();else message('Подключи профиль, чтобы поставить оценку.');return}
@@ -13341,7 +13341,7 @@ async function actorRating(n,root){
  let busy=false;
  function draw(r){
   if(!root.isConnected)return;
-  root.innerHTML=`<div class="actorScoreSummary"><span class="actorScoreMark">★</span><div><b>${r.n?Number(r.average).toLocaleString('ru-RU',{maximumFractionDigits:1})+'/5':'Нет оценок'}</b><small>${r.n?'Оценок: '+r.n:'Оцени первым'}</small></div></div><div class="actorScoreActions"><div class="actorScoreStars" role="group" aria-label="Оценка актёра">${[1,2,3,4,5].map(x=>'<button aria-label="'+x+' из 5" data-actor-stars="'+x+'" aria-pressed="'+(x===r.mine)+'" class="'+(x<=r.mine?'selected':'')+'" '+(account?'':'disabled')+'>★</button>').join('')}</div><small>${account?(r.mine?'Твоя оценка: '+r.mine+'/5':'Поставь свою оценку'):(typeof cloudGateLabel==='function'&&cloudGateLabel()!=='Войти'?'Для оценки нужен общий профиль':'Войти, чтобы оценить')}</small>${account?'':'<button type="button" class="discussionReplyButton" data-member="cloud-gate">'+(typeof cloudGateLabel==='function'?cloudGateLabel():'Войти')+'</button>'}</div>`;
+  root.innerHTML=`<div class="actorScoreSummary"><span class="actorScoreMark">★</span><div><b>${r.n?Number(r.average).toLocaleString('ru-RU',{maximumFractionDigits:1})+'/5':'Нет оценок'}</b><small>${r.n?'Оценок: '+r.n:'Оцени первым'}</small></div></div><div class="actorScoreActions"><div class="actorScoreStars" role="group" aria-label="Оценка актёра">${[1,2,3,4,5].map(x=>'<button aria-label="'+x+' из 5" data-actor-stars="'+x+'" aria-pressed="'+(x===r.mine)+'" class="'+(x<=r.mine?'selected':'')+'" '+(account?'':'disabled')+'>★</button>').join('')}</div><small>${account?(r.mine?'Твоя оценка: '+r.mine+'/5':'Поставь свою оценку'):(typeof cloudGateLabel==='function'&&cloudGateLabel()!=='Войти'?'Заверши вход, чтобы поставить оценку':'Войти, чтобы оценить')}</small>${account?'':'<button type="button" class="discussionReplyButton" data-member="cloud-gate">'+(typeof cloudGateLabel==='function'?cloudGateLabel():'Войти')+'</button>'}</div>`;
  }
  if(personalMode()){root.textContent='Оценки доступны при подключении к сервису.';return}
  try{draw(await rpc('actor.rating',{actorKey:key}))}catch{if(root.isConnected)root.textContent='Не удалось загрузить оценку.'}
@@ -14924,12 +14924,14 @@ async function rememberAccount(acc,remember){
 async function readVKProfileSlot(){
  const current=vkViewer;
  if(!current||!trustedVKFrame())throw Error('Открой мини-приложение ВК.');
+ current.profileSlotStatus='unknown';
  const {keys}=await bridgeRequest('VKWebAppStorageGet',{keys:[profileSlot]});
  if(vkViewer!==current)throw Error('Профиль изменился.');
  const rows=Array.isArray(keys)?keys.filter(x=>x?.key===profileSlot):[];
  if(rows.length!==1||typeof rows[0].value!=='string')throw Error('ВК не подтвердил хранилище профиля. Повтори проверку.');
  const code=rows[0].value;
  if(code&&!/^[a-f0-9]{32}$/i.test(code))throw Error('Сохранённая привязка ВК повреждена. Не создаём другой профиль.');
+ current.profileSlotStatus=code?'linked':'empty';
  return code;
 }
 async function restoreVKCloudCode(code){
@@ -16176,12 +16178,12 @@ const googleWebClientId='624740521925-1ohdhftu58jfjmt0dk7uau3a0rg7l0vg.apps.goog
 'use strict';
 // A social sign-in can open the same encrypted cloud profile across providers.
 const signedIn=()=>!!(account||connection()||devicePerson);
-const cloudGateLabel=()=>vkViewer&&!account?'Подключить общий профиль':'Войти';
+const cloudGateLabel=()=>vkViewer&&!account?'Продолжить с ВК':'Войти';
 let cloudGateReturn=null;
 function openCloudGate(){
  if(loginBusy)return message('Проверяем профиль…');
  if(vkViewer&&!account&&typeof vkCloudDialog==='function'){
-  cloudGateReturn=modal.open?(modal.dataset.titleId?{id:+modal.dataset.titleId}:modal.dataset.actorName?{actor:modal.dataset.actorName}:modal.querySelector('#trackInboxBody')?{inbox:true}:null):null;
+  cloudGateReturn=modal.open?(modal.dataset.titleId?{id:+modal.dataset.titleId}:modal.dataset.actorName?{actor:modal.dataset.actorName}:modal.querySelector('#notificationInboxBody, #trackInboxBody')?{inbox:true}:null):page==='community'?{route:'community'}:null;
   return vkCloudDialog();
  }
  return signInChoices();
@@ -16191,6 +16193,7 @@ function finishCloudGate(){
  if(target?.id&&available(movie(target.id)))return details(movie(target.id));
  if(target?.actor)return actorPage(target.actor);
  if(target?.inbox)return openTrackingInbox();
+ if(target?.route)return navigate(target.route);
  navigate('profile');
 }
 
@@ -16394,7 +16397,7 @@ function providerButtons(google=true){
 function cloudActions(){
  if(account)return `<div class="accountLinks"><button class="link" data-account="sync">Синхронизация</button><button class="link" data-account="code">Личный код</button><button class="link" data-account="delete">Удалить профиль</button></div><small id="syncState">${esc(account.label)}</small>`;
  if(localEdition)return '';
- if(vkViewer&&!account)return '<div class="accountLinks"><button class="primary" data-member="cloud-gate">Подключить общий профиль</button></div>';
+ if(vkViewer&&!account)return '<div class="accountLinks"><button class="primary" data-member="cloud-gate">Продолжить с ВК</button></div>';
  if(personalMode())return '<button class="link" data-account="checkOnline">Проверить связь с облаком</button>';
  return '<div class="accountLinks"><button class="link" data-account="login">Войти по коду</button><button class="link" data-account="new">Создать облачный профиль</button></div>';
 }
@@ -16429,7 +16432,7 @@ function copyGuestLibrary(){
 }
 function profileHeader(){
  const active=signedIn(),title=loginBusy&&!active?'Открываем профиль…':active?profileName():'Твой киномир';
- const badge=active?providerName()+(account&&connection()?' · Облако':vkViewer&&!account?' · облако не подключено':''):'Личный киномир · Wiki Dorama';
+ const badge=active?providerName()+(account&&connection()?' · Облако':vkViewer&&!account?' · завершить вход':''):'Личный киномир · Wiki Dorama';
  const bio=me.bio||(!active?'Собирай любимые дорамы, следи за сериями и открывай новые истории.':'');
  const cover=me.cover==null&&festival()?{...me,cover:3}:me;
  return `<div class="identityHero ${active?'identified':''}">
@@ -16440,8 +16443,8 @@ function profileHeader(){
  ${loginBusy?'<span>Проверяем вход…</span>':!active?providerButtons():''}
  <div class="actionLine">${'<button '+(loginBusy?'disabled':'')+' class="'+(active||fileEdition?'primary':'link')+'" data-account="device">'+icon('edit')+(active?'Редактировать профиль':'Создать профиль на устройстве')+'</button>'}
  ${devicePerson&&!connection()&&!account&&!fileEdition?'<button class="glass" data-member="signin">Войти</button>':''}
- ${active?'<button class="glass" data-nav="profile-settings">'+icon('tune')+'Настройки</button>':''}</div>
- ${account?'<small class="profileSync" data-sync-label>'+esc(account.label)+'</small>':active?'<small class="profileSync">'+(vkViewer?'ВК подтверждён · подключи общий профиль':'Данные на этом устройстве')+'</small>':''}
+ ${active?'<button class="glass" data-nav="profile-settings">'+icon('tune')+'Настройки</button>':''}${vkViewer&&!account&&!loginBusy?'<button class="primary" data-member="cloud-gate">Продолжить с ВК</button>':''}</div>
+ ${account?'<small class="profileSync" data-sync-label>'+esc(account.label)+'</small>':active?'<small class="profileSync">'+(vkViewer?'Остался один шаг для оценок, клуба и синхронизации':'Данные на этом устройстве')+'</small>':''}
  </div></div>`;
 }
 function profileAccess(){
@@ -16690,7 +16693,11 @@ async function ensureVKCloud(allowCreate=false){
 function vkCloudDialog(){
  if(account)return navigate('profile');
  if(!vkViewer||!trustedVKFrame())return signInChoices();
- accountDialog('Подключить общий профиль',`<div class="authFlow"><p class="authLead">Вход ВКонтакте подтверждён. Чтобы оценки, комментарии, избранное, награды и прогресс синхронизировались, подключи один облачный профиль Wiki Dorama.</p><button class="primary" data-member="vk-cloud-restore">Восстановить сохранённый профиль ВК</button><button class="secondary" data-member="vk-code">Подключить профиль с сайта по коду привязки</button><button class="secondary" data-account="login">Войти по личному коду профиля</button><button class="secondary" data-member="vk-cloud-new">Создать новый общий профиль</button><p class="authNote">Если уже есть профиль на сайте, подключи его — не создавай второй.</p>${sessionMessage?'<small role="status">'+esc(sessionMessage)+'</small>':''}</div>`);
+ accountDialog('Продолжить с ВКонтакте',`<div class="authFlow authVKContinue"><p class="authLead">Вход в ВК подтверждён. Остался один шаг: подключи профиль, чтобы ставить оценки, общаться в клубе и сохранять карточки.</p><button class="primary" data-member="vk-cloud-continue">Продолжить с ВК</button><small class="authNote">Если профиль уже был связан, он восстановится. Если его нет, будет создан новый.</small><button class="secondary" data-member="vk-cloud-existing">У меня уже есть профиль</button>${sessionMessage?'<small role="status">'+esc(sessionMessage)+'</small>':''}</div>`);
+}
+function vkExistingDialog(){
+ if(!vkViewer||!trustedVKFrame())return signInChoices();
+ accountDialog('Твой существующий профиль',`<div class="authFlow"><p class="authLead">Если ты уже собираешь карточки на сайте, подключи эту же коллекцию к ВК.</p><button class="primary" data-member="vk-cloud-restore">Восстановить связанный профиль</button><a class="provider" href="https://wikidorama.online/#profile-settings" target="_blank" rel="noopener noreferrer">Открыть настройки сайта</a><p class="authNote">На сайте выбери «Связанные аккаунты» → «Привязать ВКонтакте». Нажми ссылку, чтобы вернуться в приложение.</p><button class="secondary" data-member="vk-code">У меня есть код привязки</button><details><summary>Другой способ восстановления</summary><button class="link" data-account="login">Войти по личному коду профиля</button></details><button class="link authBack" data-member="vk-cloud">Назад</button></div>`);
 }
 function connectionsPanel(){
  if(!connection()&&!account)return message('Сначала войди в профиль.');
@@ -16724,26 +16731,53 @@ function googlePairDialog(pair){
  accountDialog('Привязать Google',`<div class="authFlow"><p class="authLead">Вход добавит твой Google-аккаунт к библиотеке, из которой создана ссылка.</p><button class="primary" data-member="confirm-google-pair">Подтвердить через Google</button><button class="secondary authBack" data-close>Отмена</button></div>`);
  pairingCode=pair;
 }
+// A deliberate link keeps both libraries; the already-existing common wallet
+// and selected appearance remain authoritative to prevent double grants.
+function mergeVKLocalProgress(target,localProgress){
+ if(!target||!localProgress)return;
+ target.history=target.history||{};
+ for(const [id,value] of Object.entries(localProgress.history||{}))if(movie(+id)&&!target.history[id])target.history[id]=value;
+ for(const field of ['finished','albumCards','cards','albumClaimed','unlockedFrames','unlockedAchievements','unlockedAvatars','gifts','toys'])if(Array.isArray(localProgress[field]))target[field]=[...new Set([...(Array.isArray(target[field])?target[field]:[]),...localProgress[field]])];
+ if(target.date===localProgress.date&&Array.isArray(localProgress.daily)){target.daily=[...new Set([...(target.daily||[]),...localProgress.daily])];target.spun=!!(target.spun||localProgress.spun)}
+ if(typeof mergeRewardNotifications==='function')target.rewardNotifications=mergeRewardNotifications(target.rewardNotifications,localProgress.rewardNotifications);
+ if(typeof mergeNoticeActions==='function')target.notificationActions=mergeNoticeActions(target.notificationActions,localProgress.notificationActions);
+ if(localProgress.albumQuestDate&&(!target.albumQuestDate||localProgress.albumQuestDate>target.albumQuestDate)){target.albumQuestDate=localProgress.albumQuestDate;target.albumQuestKey=localProgress.albumQuestKey}
+ if(localProgress.albumGift?.date&&(!target.albumGift?.date||localProgress.albumGift.date>target.albumGift.date||localProgress.albumGift.date===target.albumGift.date&&target.albumGift.pending&&!localProgress.albumGift.pending))target.albumGift=copyData(localProgress.albumGift);
+ const a=target.collectionCenter,b=localProgress.collectionCenter;
+ if(b&&typeof b==='object'&&!Array.isArray(b)){
+  if(!a||typeof a!=='object'||Array.isArray(a))target.collectionCenter=copyData(b);
+  else{a.claims={...(b.claims||{}),...(a.claims||{})};a.days=[...new Set([...(a.days||[]),...(b.days||[])])].sort().slice(-366);a.crossSolved=!!(a.crossSolved||b.crossSolved);
+   a.games=a.games||{};for(const [mode,g] of Object.entries(b.games||{}))if(!a.games[mode]||g.day>a.games[mode].day||g.day===a.games[mode].day&&(g.round>a.games[mode].round||g.solved&&!a.games[mode].solved))a.games[mode]=copyData(g);
+   if(b.daily&&(!a.daily||b.daily.day>a.daily.day))a.daily=copyData(b.daily);a.fragments=Math.max(Number(a.fragments)||0,Number(b.fragments)||0);
+  }
+ }
+}
 function vkPairDialog(pair=''){
  if(!vkViewer||!trustedVKFrame())return message('Открой Wiki Dorama внутри ВК.');
  if(account)return accountDialog('Привязать ВК',`<p>У ВК уже есть облачный профиль. Чтобы не перезаписать данные, привязка другого профиля заблокирована. Открой настройки связанного профиля.</p><button class="secondary" data-member="connections">К аккаунтам</button>`);
- accountDialog('Привязать ВКонтакте',`<form class="form authFlow" id="vkPairForm"><p class="authLead">Вставь одноразовый код, полученный в настройках профиля на wikidorama.online.</p><label>Код привязки<input name="pair" autocomplete="off" spellcheck="false" maxlength="64" value="${esc(pair)}" required></label><p class="authNote">После подтверждения ВК откроет тот же облачный профиль. Локальные избранное и история будут добавлены без замены уже сохранённых данных.</p><button class="primary">Привязать аккаунт</button></form>`);
+ accountDialog('Привязать ВКонтакте',`<form class="form authFlow" id="vkPairForm"><p class="authLead">Вставь одноразовый код, полученный в настройках профиля на wikidorama.online.</p><label>Код привязки<input name="pair" autocomplete="off" spellcheck="false" maxlength="64" value="${esc(pair)}" required></label><p class="authNote">После подтверждения ВК откроет тот же облачный профиль. Избранное, история, карточки и достижения будут объединены. Баланс общего профиля сохранится.</p><button class="primary">Привязать аккаунт</button></form>`);
  $('#vkPairForm').onsubmit=e=>{e.preventDefault();const p=String(new FormData(e.target).get('pair')||'').trim();guarded(async()=>{
   if(!pairPattern.test(p))throw Error('Проверь одноразовый код.');
-  const stored=await bridgeRequest('VKWebAppStorageGet',{keys:[profileSlot]});
-  if(!Array.isArray(stored.keys)||stored.keys.some(k=>k.key===profileSlot&&k.value))throw Error('Не удалось подтвердить, что хранилище ВК свободно. Сначала восстанови имеющийся профиль.');
-  const localLikes=[...saved],localHistory=copyData(me.history||{}),localFinished=[...(me.finished||[])],localRewards=copyData(me.rewardNotifications||[]);
-  const result=await socialRequest('auth.vk',{pair:p});const acc=await accountKeys(result.code),record=await openProfile(acc,result.payload);
+  const owner=vkViewer, check=()=>{if(vkViewer!==owner||account)throw Error('Профиль изменился. Открой привязку заново.')};
+  const stored=await readVKProfileSlot();check();
+  if(stored)throw Error('В ВК уже есть связанный профиль. Восстанови его, чтобы не потерять коллекцию.');
+  const localLikes=[...saved],localProgress=copyData(me);
+  const result=await socialRequest('auth.vk',{pair:p});check();const acc=await accountKeys(result.code),record=await openProfile(acc,result.payload);check();
   // Read-back avoids saying VK is linked if its own persistent storage failed.
-  await confirmedVKStorage(result.code);acc.linked=true;acc.socialLinks=result.links;installProfile(acc,record,result.version);
+  await confirmedVKStorage(result.code);check();acc.linked=true;acc.socialLinks=result.links;installProfile(acc,record,result.version);
   for(const id of localLikes)if(movie(id))saved.add(id);
-  for(const [id,value] of Object.entries(localHistory))if(movie(+id)&&!me.history[id])me.history[id]=value;
-  me.finished=[...new Set([...me.finished,...localFinished])];if(typeof mergeRewardNotifications==='function')me.rewardNotifications=mergeRewardNotifications(me.rewardNotifications,localRewards);queueProfile();
+  mergeVKLocalProgress(me,localProgress);queueProfile();
   try{const r=await socialRequest('auth.vkconfirm',{code:account.code});account.socialLinks=r.links}catch{}
   pairingCode='';try{await flushProfile()}catch{}if(typeof finishCloudGate==='function')finishCloudGate();else{modal.close();navigate('profile')}message('ВКонтакте подключён к общему профилю.');
  })};
 }
-function handlePairAfterBoot(){if(!pairingCode)return;if(vkViewer)vkPairDialog(pairingCode);else if(googleOrigin())googlePairDialog(pairingCode)}
+let vkSetupPromptShown=false;
+function handlePairAfterBoot(){
+ if(pairingCode){if(vkViewer)vkPairDialog(pairingCode);else if(googleOrigin())googlePairDialog(pairingCode);return}
+ // Only prompt after VK actually confirmed an empty slot. Never create a
+ // profile on a timeout and never silently replace an existing binding.
+ if(vkViewer&&!account&&vkViewer.profileSlotStatus==='empty'&&!modal.open&&!vkSetupPromptShown&&!loginBusy){vkSetupPromptShown=true;cloudGateReturn={route:routeKey()};vkCloudDialog()}
+}
 const retrySocialSession=()=>{if(!account&&!connection()&&(socialSession()||vkWebSession())&&googleOrigin()&&!loginBusy&&!modal.open)connectProfile().catch(()=>{})};
 window.addEventListener('online',retrySocialSession);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)retrySocialSession()});
@@ -16756,7 +16790,8 @@ document.addEventListener('click',e=>{
  if(a==='vk-code')return vkPairDialog();
  if(a==='google-code')return googleCodeDialog();
  if(a==='vk-cloud')return vkCloudDialog();
- if(a==='vk-cloud-restore'||a==='vk-cloud-new')return guarded(async()=>{await ensureVKCloud(a==='vk-cloud-new');if(typeof finishCloudGate==='function')finishCloudGate();else{modal.close();navigate('profile')}message('Профиль подключён и синхронизирован')});
+ if(a==='vk-cloud-existing')return vkExistingDialog();
+ if(a==='vk-cloud-restore'||a==='vk-cloud-new'||a==='vk-cloud-continue')return guarded(async()=>{await ensureVKCloud(a!=='vk-cloud-restore');if(typeof finishCloudGate==='function')finishCloudGate();else{modal.close();navigate('profile')}message('Профиль подключён и синхронизирован')});
 });
 
 // Browser-only VK ID login returns to Wiki Dorama, never to the Mini App.

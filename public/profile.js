@@ -204,12 +204,14 @@ async function rememberAccount(acc,remember){
 async function readVKProfileSlot(){
  const current=vkViewer;
  if(!current||!trustedVKFrame())throw Error('Открой мини-приложение ВК.');
+ current.profileSlotStatus='unknown';
  const {keys}=await bridgeRequest('VKWebAppStorageGet',{keys:[profileSlot]});
  if(vkViewer!==current)throw Error('Профиль изменился.');
  const rows=Array.isArray(keys)?keys.filter(x=>x?.key===profileSlot):[];
  if(rows.length!==1||typeof rows[0].value!=='string')throw Error('ВК не подтвердил хранилище профиля. Повтори проверку.');
  const code=rows[0].value;
  if(code&&!/^[a-f0-9]{32}$/i.test(code))throw Error('Сохранённая привязка ВК повреждена. Не создаём другой профиль.');
+ current.profileSlotStatus=code?'linked':'empty';
  return code;
 }
 async function restoreVKCloudCode(code){

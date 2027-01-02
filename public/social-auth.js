@@ -125,7 +125,11 @@ async function ensureVKCloud(allowCreate=false){
 function vkCloudDialog(){
  if(account)return navigate('profile');
  if(!vkViewer||!trustedVKFrame())return signInChoices();
- accountDialog('Подключить общий профиль',`<div class="authFlow"><p class="authLead">Вход ВКонтакте подтверждён. Чтобы оценки, комментарии, избранное, награды и прогресс синхронизировались, подключи один облачный профиль Wiki Dorama.</p><button class="primary" data-member="vk-cloud-restore">Восстановить сохранённый профиль ВК</button><button class="secondary" data-member="vk-code">Подключить профиль с сайта по коду привязки</button><button class="secondary" data-account="login">Войти по личному коду профиля</button><button class="secondary" data-member="vk-cloud-new">Создать новый общий профиль</button><p class="authNote">Если уже есть профиль на сайте, подключи его — не создавай второй.</p>${sessionMessage?'<small role="status">'+esc(sessionMessage)+'</small>':''}</div>`);
+ accountDialog('Продолжить с ВКонтакте',`<div class="authFlow authVKContinue"><p class="authLead">Вход в ВК подтверждён. Остался один шаг: подключи профиль, чтобы ставить оценки, общаться в клубе и сохранять карточки.</p><button class="primary" data-member="vk-cloud-continue">Продолжить с ВК</button><small class="authNote">Если профиль уже был связан, он восстановится. Если его нет, будет создан новый.</small><button class="secondary" data-member="vk-cloud-existing">У меня уже есть профиль</button>${sessionMessage?'<small role="status">'+esc(sessionMessage)+'</small>':''}</div>`);
+}
+function vkExistingDialog(){
+ if(!vkViewer||!trustedVKFrame())return signInChoices();
+ accountDialog('Твой существующий профиль',`<div class="authFlow"><p class="authLead">Если ты уже собираешь карточки на сайте, подключи эту же коллекцию к ВК.</p><button class="primary" data-member="vk-cloud-restore">Восстановить связанный профиль</button><a class="provider" href="https://wikidorama.online/#profile-settings" target="_blank" rel="noopener noreferrer">Открыть настройки сайта</a><p class="authNote">На сайте выбери «Связанные аккаунты» → «Привязать ВКонтакте». Нажми ссылку, чтобы вернуться в приложение.</p><button class="secondary" data-member="vk-code">У меня есть код привязки</button><details><summary>Другой способ восстановления</summary><button class="link" data-account="login">Войти по личному коду профиля</button></details><button class="link authBack" data-member="vk-cloud">Назад</button></div>`);
 }
 function connectionsPanel(){
  if(!connection()&&!account)return message('Сначала войди в профиль.');
@@ -159,26 +163,53 @@ function googlePairDialog(pair){
  accountDialog('Привязать Google',`<div class="authFlow"><p class="authLead">Вход добавит твой Google-аккаунт к библиотеке, из которой создана ссылка.</p><button class="primary" data-member="confirm-google-pair">Подтвердить через Google</button><button class="secondary authBack" data-close>Отмена</button></div>`);
  pairingCode=pair;
 }
+// A deliberate link keeps both libraries; the already-existing common wallet
+// and selected appearance remain authoritative to prevent double grants.
+function mergeVKLocalProgress(target,localProgress){
+ if(!target||!localProgress)return;
+ target.history=target.history||{};
+ for(const [id,value] of Object.entries(localProgress.history||{}))if(movie(+id)&&!target.history[id])target.history[id]=value;
+ for(const field of ['finished','albumCards','cards','albumClaimed','unlockedFrames','unlockedAchievements','unlockedAvatars','gifts','toys'])if(Array.isArray(localProgress[field]))target[field]=[...new Set([...(Array.isArray(target[field])?target[field]:[]),...localProgress[field]])];
+ if(target.date===localProgress.date&&Array.isArray(localProgress.daily)){target.daily=[...new Set([...(target.daily||[]),...localProgress.daily])];target.spun=!!(target.spun||localProgress.spun)}
+ if(typeof mergeRewardNotifications==='function')target.rewardNotifications=mergeRewardNotifications(target.rewardNotifications,localProgress.rewardNotifications);
+ if(typeof mergeNoticeActions==='function')target.notificationActions=mergeNoticeActions(target.notificationActions,localProgress.notificationActions);
+ if(localProgress.albumQuestDate&&(!target.albumQuestDate||localProgress.albumQuestDate>target.albumQuestDate)){target.albumQuestDate=localProgress.albumQuestDate;target.albumQuestKey=localProgress.albumQuestKey}
+ if(localProgress.albumGift?.date&&(!target.albumGift?.date||localProgress.albumGift.date>target.albumGift.date||localProgress.albumGift.date===target.albumGift.date&&target.albumGift.pending&&!localProgress.albumGift.pending))target.albumGift=copyData(localProgress.albumGift);
+ const a=target.collectionCenter,b=localProgress.collectionCenter;
+ if(b&&typeof b==='object'&&!Array.isArray(b)){
+  if(!a||typeof a!=='object'||Array.isArray(a))target.collectionCenter=copyData(b);
+  else{a.claims={...(b.claims||{}),...(a.claims||{})};a.days=[...new Set([...(a.days||[]),...(b.days||[])])].sort().slice(-366);a.crossSolved=!!(a.crossSolved||b.crossSolved);
+   a.games=a.games||{};for(const [mode,g] of Object.entries(b.games||{}))if(!a.games[mode]||g.day>a.games[mode].day||g.day===a.games[mode].day&&(g.round>a.games[mode].round||g.solved&&!a.games[mode].solved))a.games[mode]=copyData(g);
+   if(b.daily&&(!a.daily||b.daily.day>a.daily.day))a.daily=copyData(b.daily);a.fragments=Math.max(Number(a.fragments)||0,Number(b.fragments)||0);
+  }
+ }
+}
 function vkPairDialog(pair=''){
  if(!vkViewer||!trustedVKFrame())return message('Открой Wiki Dorama внутри ВК.');
  if(account)return accountDialog('Привязать ВК',`<p>У ВК уже есть облачный профиль. Чтобы не перезаписать данные, привязка другого профиля заблокирована. Открой настройки связанного профиля.</p><button class="secondary" data-member="connections">К аккаунтам</button>`);
- accountDialog('Привязать ВКонтакте',`<form class="form authFlow" id="vkPairForm"><p class="authLead">Вставь одноразовый код, полученный в настройках профиля на wikidorama.online.</p><label>Код привязки<input name="pair" autocomplete="off" spellcheck="false" maxlength="64" value="${esc(pair)}" required></label><p class="authNote">После подтверждения ВК откроет тот же облачный профиль. Локальные избранное и история будут добавлены без замены уже сохранённых данных.</p><button class="primary">Привязать аккаунт</button></form>`);
+ accountDialog('Привязать ВКонтакте',`<form class="form authFlow" id="vkPairForm"><p class="authLead">Вставь одноразовый код, полученный в настройках профиля на wikidorama.online.</p><label>Код привязки<input name="pair" autocomplete="off" spellcheck="false" maxlength="64" value="${esc(pair)}" required></label><p class="authNote">После подтверждения ВК откроет тот же облачный профиль. Избранное, история, карточки и достижения будут объединены. Баланс общего профиля сохранится.</p><button class="primary">Привязать аккаунт</button></form>`);
  $('#vkPairForm').onsubmit=e=>{e.preventDefault();const p=String(new FormData(e.target).get('pair')||'').trim();guarded(async()=>{
   if(!pairPattern.test(p))throw Error('Проверь одноразовый код.');
-  const stored=await bridgeRequest('VKWebAppStorageGet',{keys:[profileSlot]});
-  if(!Array.isArray(stored.keys)||stored.keys.some(k=>k.key===profileSlot&&k.value))throw Error('Не удалось подтвердить, что хранилище ВК свободно. Сначала восстанови имеющийся профиль.');
-  const localLikes=[...saved],localHistory=copyData(me.history||{}),localFinished=[...(me.finished||[])],localRewards=copyData(me.rewardNotifications||[]);
-  const result=await socialRequest('auth.vk',{pair:p});const acc=await accountKeys(result.code),record=await openProfile(acc,result.payload);
+  const owner=vkViewer, check=()=>{if(vkViewer!==owner||account)throw Error('Профиль изменился. Открой привязку заново.')};
+  const stored=await readVKProfileSlot();check();
+  if(stored)throw Error('В ВК уже есть связанный профиль. Восстанови его, чтобы не потерять коллекцию.');
+  const localLikes=[...saved],localProgress=copyData(me);
+  const result=await socialRequest('auth.vk',{pair:p});check();const acc=await accountKeys(result.code),record=await openProfile(acc,result.payload);check();
   // Read-back avoids saying VK is linked if its own persistent storage failed.
-  await confirmedVKStorage(result.code);acc.linked=true;acc.socialLinks=result.links;installProfile(acc,record,result.version);
+  await confirmedVKStorage(result.code);check();acc.linked=true;acc.socialLinks=result.links;installProfile(acc,record,result.version);
   for(const id of localLikes)if(movie(id))saved.add(id);
-  for(const [id,value] of Object.entries(localHistory))if(movie(+id)&&!me.history[id])me.history[id]=value;
-  me.finished=[...new Set([...me.finished,...localFinished])];if(typeof mergeRewardNotifications==='function')me.rewardNotifications=mergeRewardNotifications(me.rewardNotifications,localRewards);queueProfile();
+  mergeVKLocalProgress(me,localProgress);queueProfile();
   try{const r=await socialRequest('auth.vkconfirm',{code:account.code});account.socialLinks=r.links}catch{}
   pairingCode='';try{await flushProfile()}catch{}if(typeof finishCloudGate==='function')finishCloudGate();else{modal.close();navigate('profile')}message('ВКонтакте подключён к общему профилю.');
  })};
 }
-function handlePairAfterBoot(){if(!pairingCode)return;if(vkViewer)vkPairDialog(pairingCode);else if(googleOrigin())googlePairDialog(pairingCode)}
+let vkSetupPromptShown=false;
+function handlePairAfterBoot(){
+ if(pairingCode){if(vkViewer)vkPairDialog(pairingCode);else if(googleOrigin())googlePairDialog(pairingCode);return}
+ // Only prompt after VK actually confirmed an empty slot. Never create a
+ // profile on a timeout and never silently replace an existing binding.
+ if(vkViewer&&!account&&vkViewer.profileSlotStatus==='empty'&&!modal.open&&!vkSetupPromptShown&&!loginBusy){vkSetupPromptShown=true;cloudGateReturn={route:routeKey()};vkCloudDialog()}
+}
 const retrySocialSession=()=>{if(!account&&!connection()&&(socialSession()||vkWebSession())&&googleOrigin()&&!loginBusy&&!modal.open)connectProfile().catch(()=>{})};
 window.addEventListener('online',retrySocialSession);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)retrySocialSession()});
@@ -191,7 +222,8 @@ document.addEventListener('click',e=>{
  if(a==='vk-code')return vkPairDialog();
  if(a==='google-code')return googleCodeDialog();
  if(a==='vk-cloud')return vkCloudDialog();
- if(a==='vk-cloud-restore'||a==='vk-cloud-new')return guarded(async()=>{await ensureVKCloud(a==='vk-cloud-new');if(typeof finishCloudGate==='function')finishCloudGate();else{modal.close();navigate('profile')}message('Профиль подключён и синхронизирован')});
+ if(a==='vk-cloud-existing')return vkExistingDialog();
+ if(a==='vk-cloud-restore'||a==='vk-cloud-new'||a==='vk-cloud-continue')return guarded(async()=>{await ensureVKCloud(a!=='vk-cloud-restore');if(typeof finishCloudGate==='function')finishCloudGate();else{modal.close();navigate('profile')}message('Профиль подключён и синхронизирован')});
 });
 
 // Browser-only VK ID login returns to Wiki Dorama, never to the Mini App.

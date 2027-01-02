@@ -1,12 +1,12 @@
 'use strict';
 // A social sign-in can open the same encrypted cloud profile across providers.
 const signedIn=()=>!!(account||connection()||devicePerson);
-const cloudGateLabel=()=>vkViewer&&!account?'Подключить общий профиль':'Войти';
+const cloudGateLabel=()=>vkViewer&&!account?'Продолжить с ВК':'Войти';
 let cloudGateReturn=null;
 function openCloudGate(){
  if(loginBusy)return message('Проверяем профиль…');
  if(vkViewer&&!account&&typeof vkCloudDialog==='function'){
-  cloudGateReturn=modal.open?(modal.dataset.titleId?{id:+modal.dataset.titleId}:modal.dataset.actorName?{actor:modal.dataset.actorName}:modal.querySelector('#trackInboxBody')?{inbox:true}:null):null;
+  cloudGateReturn=modal.open?(modal.dataset.titleId?{id:+modal.dataset.titleId}:modal.dataset.actorName?{actor:modal.dataset.actorName}:modal.querySelector('#notificationInboxBody, #trackInboxBody')?{inbox:true}:null):page==='community'?{route:'community'}:null;
   return vkCloudDialog();
  }
  return signInChoices();
@@ -16,6 +16,7 @@ function finishCloudGate(){
  if(target?.id&&available(movie(target.id)))return details(movie(target.id));
  if(target?.actor)return actorPage(target.actor);
  if(target?.inbox)return openTrackingInbox();
+ if(target?.route)return navigate(target.route);
  navigate('profile');
 }
 
@@ -219,7 +220,7 @@ function providerButtons(google=true){
 function cloudActions(){
  if(account)return `<div class="accountLinks"><button class="link" data-account="sync">Синхронизация</button><button class="link" data-account="code">Личный код</button><button class="link" data-account="delete">Удалить профиль</button></div><small id="syncState">${esc(account.label)}</small>`;
  if(localEdition)return '';
- if(vkViewer&&!account)return '<div class="accountLinks"><button class="primary" data-member="cloud-gate">Подключить общий профиль</button></div>';
+ if(vkViewer&&!account)return '<div class="accountLinks"><button class="primary" data-member="cloud-gate">Продолжить с ВК</button></div>';
  if(personalMode())return '<button class="link" data-account="checkOnline">Проверить связь с облаком</button>';
  return '<div class="accountLinks"><button class="link" data-account="login">Войти по коду</button><button class="link" data-account="new">Создать облачный профиль</button></div>';
 }
@@ -254,7 +255,7 @@ function copyGuestLibrary(){
 }
 function profileHeader(){
  const active=signedIn(),title=loginBusy&&!active?'Открываем профиль…':active?profileName():'Твой киномир';
- const badge=active?providerName()+(account&&connection()?' · Облако':vkViewer&&!account?' · облако не подключено':''):'Личный киномир · Wiki Dorama';
+ const badge=active?providerName()+(account&&connection()?' · Облако':vkViewer&&!account?' · завершить вход':''):'Личный киномир · Wiki Dorama';
  const bio=me.bio||(!active?'Собирай любимые дорамы, следи за сериями и открывай новые истории.':'');
  const cover=me.cover==null&&festival()?{...me,cover:3}:me;
  return `<div class="identityHero ${active?'identified':''}">
@@ -265,8 +266,8 @@ function profileHeader(){
  ${loginBusy?'<span>Проверяем вход…</span>':!active?providerButtons():''}
  <div class="actionLine">${'<button '+(loginBusy?'disabled':'')+' class="'+(active||fileEdition?'primary':'link')+'" data-account="device">'+icon('edit')+(active?'Редактировать профиль':'Создать профиль на устройстве')+'</button>'}
  ${devicePerson&&!connection()&&!account&&!fileEdition?'<button class="glass" data-member="signin">Войти</button>':''}
- ${active?'<button class="glass" data-nav="profile-settings">'+icon('tune')+'Настройки</button>':''}</div>
- ${account?'<small class="profileSync" data-sync-label>'+esc(account.label)+'</small>':active?'<small class="profileSync">'+(vkViewer?'ВК подтверждён · подключи общий профиль':'Данные на этом устройстве')+'</small>':''}
+ ${active?'<button class="glass" data-nav="profile-settings">'+icon('tune')+'Настройки</button>':''}${vkViewer&&!account&&!loginBusy?'<button class="primary" data-member="cloud-gate">Продолжить с ВК</button>':''}</div>
+ ${account?'<small class="profileSync" data-sync-label>'+esc(account.label)+'</small>':active?'<small class="profileSync">'+(vkViewer?'Остался один шаг для оценок, клуба и синхронизации':'Данные на этом устройстве')+'</small>':''}
  </div></div>`;
 }
 function profileAccess(){
