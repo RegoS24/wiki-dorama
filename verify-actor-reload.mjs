@@ -72,6 +72,17 @@ assert.match(current.photoFor(actor),/\/media\/c{64}\.webp$/);assert.match(curre
 const alias=[...current.actorIndex.keys()].find(n=>n!==actor&&current.personKey(n)===actorId);if(alias)assert.equal(current.photoFor(alias),current.photoFor(actor));
 current.setActorRecords({});assert.equal(current.photoFor(actor),example);
 console.log('OK: independent actor profile override takes precedence for all aliases; canonical identity remains stable');
+for(const name of ['Сон Дон-иль','Масаки Суда','Путтичай Касетсин']){
+ assert.match(current.photoFor(name),/^https:\/\/static\.tvmaze\.com\/uploads\/images\//);
+ assert.match(current.actorChip(name),/data-actor=/);
+}
+assert.equal(current.personKey('Gong Yoo'),current.personKey('Кон Ю'));
+assert.equal(current.photoFor('Gong Yoo'),current.photoFor('Кон Ю'));
+current.setActorRecords({'Сон Дон-иль':{name:'Сон Дон-иль',photo:'d'.repeat(64)+'.webp',rev:1}});
+assert.match(current.photoFor('Сон Дон-иль'),/\/media\/d{64}\.webp$/);
+current.setActorRecords({});
+console.log('OK: imported exact actor photos, verified aliases, and manual-photo precedence.');
+
 
 for(const id of [1989,1990,1991,1992,1993]){
  const credit=current.privatePosterCredits[id];assert.equal(credit.localized,true);assert.match(credit.rev,/^[a-f0-9]{12}$/);
