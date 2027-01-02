@@ -94,15 +94,19 @@ function rememberWikiActor(name,photo){
 }
 const imageURLs=sources=>[...new Set(sources.filter(Boolean).flatMap(x=>{try{return [new URL(x,document.baseURI).href]}catch{return []}}))];
 const privateMediaImage=(kind,id)=>!fileEdition&&id!==undefined&&id!==null?service+'/media/'+kind+'/'+encodeURIComponent(String(id))+(kind==='poster'&&/^[a-f0-9]{12}$/.test(privatePosterCredits[id]?.rev||'')?'?v='+privatePosterCredits[id].rev:''):'';
+// Old catalogue posters have a public same-site proxy. Try it before the
+// missing private-media route or third-party requests; never replace a saved,
+// packaged, localized or explicitly revisioned cover.
+const cataloguePosterProxy=d=>service==='https://wikidorama.online'&&!fileEdition&&!localEdition&&d.id>=1&&d.id<=1894&&!d.cover&&!storedArt(d.id)&&!privatePosterCredits[d.id]?.rev&&!correctedLocalPosters[d.id]?service+'/poster/'+d.id:'';
 const posterSources=d=>{
- const local=storedArt(d.id),manual=!localEdition&&d.cover&&mediaURL(d.cover),remote=!correctedLocalPosters[d.id]?.privatePending&&privateMediaImage('poster',d.id);
+ const local=storedArt(d.id),manual=!localEdition&&d.cover&&mediaURL(d.cover),remote=!correctedLocalPosters[d.id]?.privatePending&&privateMediaImage('poster',d.id),proxy=cataloguePosterProxy(d);
  // A localized packaged poster must not silently revert to an old-language
  // thumbnail from the browser's unversioned cache or an external provider.
  if(privatePosterCredits[d.id]?.localized)return imageURLs([manual,local,remote,!fileEdition&&local&&service+'/app/public/'+local]);
- return imageURLs([manual,local,correctedLocalPosters[d.id]?.url,remote,publisherPosters[d.id],d.poster,d.imdb&&imdbPoster(d.imdb),!fileEdition&&!correctedLocalPosters[d.id]?.privatePending&&d.id>=1&&d.id<=1894&&service+'/poster/'+d.id]);
+ return imageURLs([manual,local,correctedLocalPosters[d.id]?.url,proxy,remote,publisherPosters[d.id],d.poster,d.imdb&&imdbPoster(d.imdb),!fileEdition&&!correctedLocalPosters[d.id]?.privatePending&&d.id>=1&&d.id<=1894&&service+'/poster/'+d.id]);
 };
 // Preserve only a successfully decoded, source-checked public poster between visits.
-const posterHistoryKey='wiki_dorama_poster_source_v1';
+const posterHistoryKey='wiki_dorama_poster_source_v2';
 let posterHistory=Object.create(null),posterHistoryTimer;
 try{Object.assign(posterHistory,JSON.parse(localStorage.getItem(posterHistoryKey)||'{}'))}catch{}
 function flushPosterHistory(){

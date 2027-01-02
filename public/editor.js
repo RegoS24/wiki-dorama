@@ -29,7 +29,7 @@ function cardThumbUrl(src){
  }catch{return ''}
 }
 function cardThumbAttrs(src){const thumb=cardThumbUrl(src);return thumb?' srcset="'+esc(thumb)+'" data-card-thumb="1"':''}
-const art=d=>fileEdition?fileCover(d):!localEdition&&d.cover?mediaURL(d.cover):preferredPoster(d,storedArt(d.id)||privateMediaImage('poster',d.id)||publisherPosters[d.id]||d.poster||'icon.svg');
+const art=d=>fileEdition?fileCover(d):!localEdition&&d.cover?mediaURL(d.cover):preferredPoster(d,storedArt(d.id)||cataloguePosterProxy(d)||privateMediaImage('poster',d.id)||publisherPosters[d.id]||d.poster||'icon.svg');
 const available=d=>!!d&&!d.hidden,visible=()=>dramas.filter(available);
 const movie=id=>dramas[id-1];
 let identity,ticket,viewer={},prefs={},report={},auth={},ratings=[],popular=[],online=false,oldDrafts={};

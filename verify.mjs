@@ -174,6 +174,20 @@ assert.match(images.photoFor('Кон Ю'), /media\/actor\/440-/,'stored URL must
 delete images.actorHistory['Кон Ю'];
 assert.ok(images.actorWikiPhotos.size>=740);assert.match(images.actorWikiPhotos.get('Пэ Ён Джун').url,/thumb.wikimedia.org/);assert.match(images.actorWikiPhotos.get('Пэ Ён Джун').link,/commons.wikimedia.org\/wiki\/File:/);assert.equal(images.wikiPhoto('https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Kaho-sign.png/330px-Kaho-sign.png'),null);
 assert.ok(images.posterSources(images.movie(8)).some(x=>x.includes('tt14819828')));
+for(const host of ['wikidorama.online','prod-app54996619-4fc8a94b9519.pages-ac.vk-apps.ru']){
+ const p=runInNewContext(librarySource+'\n'+readFileSync('public/editor.js','utf8')+'\n;({art,movie,posterSources})',{
+  URL,location:{hostname:host},window:{addEventListener(){}},document:{addEventListener(){},querySelector(){},baseURI:'https://'+host+'/public/'}
+ });
+ const proxyTitle=p.movie(161),proxy=p.art(proxyTitle);
+ assert.equal(proxy,'https://wikidorama.online/poster/161');
+ assert.equal(p.posterSources(proxyTitle)[0],proxy);
+ assert.ok(p.posterSources(proxyTitle).some(u=>u.includes('i.mydramalist.com')));
+ const custom={...proxyTitle,cover:'a'.repeat(64)+'.webp'};
+ assert.match(p.art(custom),/\/media\/a{64}\.webp$/);
+ assert.match(p.posterSources(custom)[0],/\/media\/a{64}\.webp$/);
+ assert.match(p.art(p.movie(334)),/\/media\/poster\/334\?v=[a-f0-9]{12}$/);
+}
+console.log('OK: website and VK first use the site poster proxy; uploaded and revisioned artwork retain priority');
 console.log('OK: 263 local authentic thumbnails, all 251 provenance records, no old illustrations, verified Business Proposal fallback and every cast name has a photo source');
 
 const clubApi=runInNewContext(librarySource+'\n'+['editor','holiday','cinema','games','club','play','desk'].map(n=>readFileSync('public/'+n+'.js','utf8')).join('\n')+
