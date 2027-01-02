@@ -3178,6 +3178,17 @@ html[data-theme] .cinemaDetail .cinemaSourceToolbar>span{font-size:.82rem;font-w
 html[data-theme] .cinemaDetail .kodikFrame{width:100%;min-width:0;margin:13px 0 0;padding:3px;border:1px solid var(--stroke);border-radius:16px;background:var(--panel);overflow:hidden;box-shadow:none}
 html[data-theme] .cinemaDetail .kodikFrame iframe{display:block;width:100%;height:auto;aspect-ratio:16/9;border:0;border-radius:12px;background:#050b08}
 @media(max-width:600px){html[data-theme] .cinemaDetail .kodikFrame{padding:2px;border-radius:12px;margin-top:10px}html[data-theme] .cinemaDetail .kodikFrame iframe{border-radius:9px}}
+/* Keep the 16:9 gold frame in the detail view only. When the provider requests
+   fullscreen, size its iframe to the actual WebView viewport, not its usual aspect ratio.
+   The browser owns entry/exit and the provider retains its own video scaling. */
+html[data-theme] .cinemaDetail .kodikFrame iframe:is(:fullscreen, :-webkit-full-screen),
+html[data-theme] .cinemaDetail .cinemaLive #screen iframe:is(:fullscreen, :-webkit-full-screen){
+ position:fixed!important;inset:0!important;width:100%!important;height:100%!important;
+ min-width:0!important;min-height:0!important;max-width:none!important;max-height:none!important;
+ aspect-ratio:auto!important;margin:0!important;padding:0!important;border:0!important;
+ border-radius:0!important;box-shadow:none!important;background:#000!important;
+}
+
 html[data-theme] .cinemaDetail .detailCredits{margin-top:8px;font-size:.78rem;color:var(--muted)}
 html[data-theme] .cinemaDetail .detailCredits summary{cursor:pointer;color:var(--muted);font-weight:600}
 html[data-theme] .cinemaDetail .detailCredits .refs{font-size:.77rem;gap:8px}
