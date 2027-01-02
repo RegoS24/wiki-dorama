@@ -78,9 +78,12 @@ for(const name of ['Сон Дон-иль','Масаки Суда','Путтич�
 }
 assert.equal(current.personKey('Gong Yoo'),current.personKey('Кон Ю'));
 assert.equal(current.photoFor('Gong Yoo'),current.photoFor('Кон Ю'));
+assert.equal(current.personKey('Ю Ин-на'),current.personKey('Yoo In Na'));assert.equal(current.photoFor('Ю Ин-на'),current.photoFor('Yoo In Na'));
 current.setActorRecords({'Сон Дон-иль':{name:'Сон Дон-иль',photo:'d'.repeat(64)+'.webp',rev:1}});
 assert.match(current.photoFor('Сон Дон-иль'),/\/media\/d{64}\.webp$/);
 current.setActorRecords({});
+assert.match(current.photoFor("Томохиса Ямасита"),/^https:\/\/static\.tvmaze\.com\/uploads\/images\//);
+assert.match(current.photoFor('Чхве Джон-у'),/^https:\/\/(thumb|upload)\.wikimedia\.org\/wikipedia\/commons\//);
 console.log('OK: imported exact actor photos, verified aliases, and manual-photo precedence.');
 
 
