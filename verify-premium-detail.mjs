@@ -56,3 +56,11 @@ context.editor=false;assert.doesNotMatch(api.actorDetailMarkup('Хикари',[d
 assert.doesNotMatch(actor,/Профиль на MyDramaList|mydramalist\.com\/people/);
 const links=fs.readFileSync('public/library.js','utf8').match(/const officialLinks=d=>\[[\s\S]*?\].filter\(Boolean\)/)[0];assert.doesNotMatch(links,/\['(?:Viki|Кинопоиск|MyDramaList|IMDb|Источник дорамы)'/);assert.doesNotMatch(fs.readFileSync('public/library.js','utf8'),/Биография · Википедия/);assert.match(markup,/Авторство материалов/);
 console.log('OK: no outbound catalogue/profile navigation, attribution and licensing credits retained.');
+
+const attributionSource=fs.readFileSync('public/library.js','utf8');
+const creditStart=attributionSource.indexOf('const sharedPosterCredits='); const creditEnd=attributionSource.indexOf('// Only provenance',creditStart);
+const credit=vm.runInNewContext(attributionSource.slice(creditStart,creditEnd)+'\n;sharedPosterCredit');
+const addedCredit=credit({"id": 3571, "cover": "d7c651008196af9c808426dd41603e86b289f36ccf4655050199371e9c7415ac.webp"});
+assert.equal(addedCredit.label,'Постер · MyDramaList');assert.equal(addedCredit.link,"https://mydramalist.com/809794-park-hanhoo-s-manager");
+assert.equal(credit({id:3571,cover:'new-user-cover.webp'}),null,'replacement suppresses stale poster attribution');
+console.log('OK: new poster attribution is tied to exact uploaded cover, manual replacement suppresses old source.');
