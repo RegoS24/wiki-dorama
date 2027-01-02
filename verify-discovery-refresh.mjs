@@ -33,7 +33,10 @@ for(const markup of [rendered,shelf,ranked]){
  assert.match(markup,/class="catalogRating" aria-label="Рейтинг/);
  assert.match(markup,/data-like="1" aria-pressed="true"/);
  assert.match(markup,/data-poster-id="1"/);
+ assert.doesNotMatch(markup,/dramaEpisodes|▶\s*2/);
 }
+assert.deepEqual(filter({videos:true}),[1]);
+assert.equal(dramas[0].videos.length,2);
 assert.match(ranked,/class="dramaRank" aria-label="Место 1"/);
 assert.doesNotMatch(shelf,/class="dramaRank"/);
 assert.match(app.rail([dramas[3]]),/data-like="4" aria-pressed="false"/);

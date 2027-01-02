@@ -2887,8 +2887,7 @@ html[data-theme] .dramaCard>.poster>small{
  margin:4px 0 0;padding:0;font-size:clamp(.75rem,.98vw,.86rem);
  line-height:1.4;color:var(--muted);
 }
-html[data-theme] .dramaCard .catalogRating,
-html[data-theme] .dramaCard .dramaEpisodes{
+html[data-theme] .dramaCard .catalogRating{
  position:absolute;z-index:1;left:8px;top:8px;bottom:auto;
  width:auto;height:auto;display:inline-flex;align-items:center;
  padding:4px 7px;border-radius:7px;line-height:1.1;font-style:normal;
@@ -2897,7 +2896,6 @@ html[data-theme] .dramaCard .dramaEpisodes{
  border:1px solid var(--control-border);
 }
 html[data-theme] .dramaCard.hasRank .catalogRating{top:40px}
-html[data-theme] .dramaCard .dramaEpisodes{top:auto;bottom:8px;color:var(--media-ink)}
 html[data-theme] .dramaCard>.dramaFavorite{
  position:absolute;z-index:2;right:8px;top:8px;display:inline-flex;
  justify-content:center;align-items:center;width:34px;height:34px;
@@ -2920,7 +2918,7 @@ html[data-theme] .shelfRail .rail.ranked .dramaCard:first-child .dramaRank{
 @media (hover:hover) and (pointer:fine){
  /* The cover stays visually clean until the user interacts; keyboard focus
     exposes the same controls, and saved hearts remain visible. */
- html[data-theme] .dramaCard:not(:hover):not(:focus-within) :is(.catalogRating,.dramaEpisodes),
+ html[data-theme] .dramaCard:not(:hover):not(:focus-within) .catalogRating,
  html[data-theme] .dramaCard:not(:hover):not(:focus-within)>.dramaFavorite:not([aria-pressed=true]){opacity:0}
  html[data-theme] .dramaCard:hover>.poster>.dramaArt{transform:translateY(-4px)}
  html[data-theme] .dramaCard:hover>.dramaFavorite{transform:translateY(-4px)}
@@ -12220,7 +12218,7 @@ function sourceTitles(){
 // A single cover card for catalogue, recommendations, collections and related titles.
 function dramaCard(d,{subtitle=d.year+' · '+d.genre,rank=0,eager=false,priority=false,score}={}){
  const rating=score?.get(d.id),liked=saved.has(d.id);
- return `<article class="dramaCard${rank?' hasRank':''}"><button class="poster" data-open="${d.id}"><span class="dramaArt"><img src="${esc(art(d))}"${typeof cardThumbAttrs==='function'?cardThumbAttrs(art(d)): ''} alt="" data-poster-id="${d.id}" decoding="async" referrerpolicy="no-referrer" loading="${eager?'eager':'lazy'}" fetchpriority="${priority?'high':'auto'}">${rank?'<strong class="dramaRank" aria-label="Место '+rank+'">'+rank+'</strong>':''}${d.videos?.length?'<em class="dramaEpisodes">▶ '+d.videos.length+'</em>':''}${rating?'<i class="catalogRating" aria-label="Рейтинг '+ratingText(rating)+'">★ '+rating.average.toLocaleString('ru-RU',{maximumFractionDigits:1})+'</i>':''}</span><b>${escapeText(d.title)}</b><small>${esc(subtitle)}</small></button><button class="like circle dramaFavorite" data-like="${d.id}" aria-pressed="${liked}" aria-label="${esc((liked?'Убрать из избранного. ':'В избранное. ')+d.title)}">${icon('heart')}</button></article>`;
+ return `<article class="dramaCard${rank?' hasRank':''}"><button class="poster" data-open="${d.id}"><span class="dramaArt"><img src="${esc(art(d))}"${typeof cardThumbAttrs==='function'?cardThumbAttrs(art(d)): ''} alt="" data-poster-id="${d.id}" decoding="async" referrerpolicy="no-referrer" loading="${eager?'eager':'lazy'}" fetchpriority="${priority?'high':'auto'}">${rank?'<strong class="dramaRank" aria-label="Место '+rank+'">'+rank+'</strong>':''}${rating?'<i class="catalogRating" aria-label="Рейтинг '+ratingText(rating)+'">★ '+rating.average.toLocaleString('ru-RU',{maximumFractionDigits:1})+'</i>':''}</span><b>${escapeText(d.title)}</b><small>${esc(subtitle)}</small></button><button class="like circle dramaFavorite" data-like="${d.id}" aria-pressed="${liked}" aria-label="${esc((liked?'Убрать из избранного. ':'В избранное. ')+d.title)}">${icon('heart')}</button></article>`;
 }
 function posters(items,{initial=true}={}){
  const score=ratingIndex();
