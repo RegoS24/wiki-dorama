@@ -84,6 +84,8 @@ assert.match(current.photoFor('Сон Дон-иль'),/\/media\/d{64}\.webp$/);
 current.setActorRecords({});
 assert.match(current.photoFor("Томохиса Ямасита"),/^https:\/\/static\.tvmaze\.com\/uploads\/images\//);
 assert.match(current.photoFor('Чхве Джон-у'),/^https:\/\/(thumb|upload)\.wikimedia\.org\/wikipedia\/commons\//);
+assert.match(current.photoFor('Ким Гап-су'),/^https:\/\/(thumb|upload)\.wikimedia\.org\/wikipedia\/commons\//);
+assert.match(current.actorChip('Ким Гап-су'),/data-actor=/);
 console.log('OK: imported exact actor photos, verified aliases, and manual-photo precedence.');
 
 
