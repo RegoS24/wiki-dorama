@@ -1,0 +1,36 @@
+name: Collection center isolated visual QA
+on:
+  push:
+    branches: [preview/collection-center-20270102]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - name: Verify source and generated release
+        run: |
+          npm run build
+          git diff --exit-code -- index.html poster-worker.js ru/index.html
+          npm test
+      - name: Browser QA using runner Chrome
+        run: |
+          npm install --prefix "$RUNNER_TEMP/cc-browser" --no-audit --no-fund --ignore-scripts playwright-core@1.62.1
+          export CC_PLAYWRIGHT_PATH="$RUNNER_TEMP/cc-browser/node_modules/playwright-core"
+          export CC_CHROME="$(command -v google-chrome || command -v chromium)"
+          test -x "$CC_CHROME"
+          export CC_ARTIFACTS="$RUNNER_TEMP/cc-qa"
+          node verify-collection-browser.cjs
+      - name: Save QA screenshots
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: collection-center-qa
+          path: ${{ runner.temp }}/cc-qa/
+          if-no-files-found: warn
+          retention-days: 2
